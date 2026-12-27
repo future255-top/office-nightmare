@@ -33,4 +33,4 @@
 
   - [ ] 20c / MVP 2.0 – iba 4 hrdinovia a 2 bossovia do prvého playtestu; zvyšok 10/10 a 45 kômb odložiť. Nové role a 3 štartovné karty/hero, nové karty a level-up, slovenské analytické názvy, jedinečné ilustrácie a individuálne farebné podpisy (Chronos červená). Pracovný návrh [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md), hodnoty ešte schváliť a testovať. Samostatný profil bez zásahu do 1.x.
 
-  - [ ] 20d / 2.02.3 Dva pôvodné low-poly boss koncepty (Excel Hydra a Deadline Keeper) vytvorené 27.12.2026. Čakajú na schválenie, model sheets, GLB rig a animácie; podrobnosti v BOSSES.md.
+  - [ ] 20d / 2.02.3 Dva pôvodné low-poly boss koncepty (Excel Hydra a Deadline Keeper) vytvorené 27.12.2026. Oba vizuálne koncepty schválené 27.12.2026; zostávajú model sheets, GLB rig a animácie; podrobnosti v BOSSES.md.

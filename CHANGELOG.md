@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: schválenie konceptov bossov
+- Excel Hydra a Deadline Keeper vizuálne schválení; modelovanie a animácie ešte neimplementované. Dokumentačný checkpoint, pôvodná hra nezmenená.
+
 ## 2026-12-27 – 2.0: schválené predlohy hrdinov a koncepty bossov
 - Použiť už dodané polygonálne postavičky ako konkrétny vzhľad hrdinov; zachovať oblečenie a doplniť len nenápadný fantasy prvok. Vytvorené 2 samostatné originálne obrazové koncepty bossov Excel Hydra a Deadline Keeper, čakajú na vizuálne schválenie. Nie sú to hotové 3D modely. Žiadna zmena 1.x.
 

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – schválenie vizuálu oboch bossov MVP
+- Používateľ výslovne schválil zobrazené koncepty Excel Hydra a Deadline Keeper (identifikátory v BOSSES.md). Zachovať ich dizajn a živý low-poly štýl pri model sheets, 3D modeloch, kostrách a animáciách. Nezamieňať schválený obrázok za hotový 3D asset. 2.02.3 zostáva otvorený pre model sheets a arény. Ďalší technický krok: dokončiť 2.01.1, následne 2.01.2/2.01.3 izolovaný prototyp. 1.x nezmenená, 0/12 implementačných blokov.
+
+
 ## 2026-12-27 – konkrétne polygonálne predlohy a koncepty bossov
 - Používateľ potvrdil, že už dodaná 3×3 montáž obsahuje konkrétne schválené predlohy postáv, nie iba štýlovú referenciu. Zachovať civilný vzhľad a len malý fantasy akcent. Pôvodné fotografie už nevyžadovať. Chronos muž uprostred, ďalšie identity MVP explicitne priradiť pred modelovaním. Montáž dostupná v projektových zdrojoch; nevkladať do verejného GitHubu.
 - Vytvorené 2 originálne PNG koncepty Excel Hydra a Deadline Keeper v jednotnom živom low-poly štýle, 1672×941, vizuálne skontrolované; podrobnosti a identifikátory v BOSSES.md. Oba čakajú na schválenie. 2.02.1/2.02.3 čiastočne spracované, nie dokončené modely, žiadna implementácia 3D, 1.x nezmenená. Stav 0/12 implementačných blokov.
