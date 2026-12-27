@@ -7,7 +7,12 @@
   <title>Office Nightmares 2.0 – technický prototyp</title>
 </head>
 <body>
-  <main class="workspace">
+  <section id="startup" role="status" aria-live="polite">
+    <p id="startup-message">Načítavam herné súbory…</p>
+    <button id="startup-retry" type="button" hidden>Skúsiť znova</button>
+    <noscript>Na spustenie hry potrebuješ JavaScript.</noscript>
+  </section>
+  <main inert class="workspace">
     <header class="topbar"><h1>Office Nightmares <strong>2.0</strong></h1><p>Technický prototyp</p></header>
     <section class="viewport" aria-label="Testovacia 3D scéna">
       <canvas id="scene" aria-hidden="true"></canvas>

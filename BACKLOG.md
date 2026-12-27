@@ -60,6 +60,6 @@
 
   - [x] 20k / MVP Chronos 2.0 tematická zmena: premenované štyri karty na Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin; art námety matematické, pôvodné interné ID a efekty nezmenené. 78/78 unit, build, 3/3 targeting/browser a regresné simulácie PASS (27.12.2026).
   - [ ] 20l / 2.02.1–2.03 Chronos visual: červené čísla/funkcie/matice, drobný matematický doplnok namiesto magických hodiniek; bez časových efektov. Nový model sheet a samostatné card art/animácie na schválenie. Návrh A má staré motívy, pri implementácii nepreberať (27.12.2026).
-  - [ ] 20m / 2.01.4 Landscape shell a bezpečné načítanie.
+  - [x] 20m / 2.01.4 Landscape shell a bezpečné načítanie.
     - [x] 20m.1 / 2.01.4a Safe-area, scroll min. 84 px kariet bez zmeny arény, ovládanie dotykom a klávesnicovým fokusom, otočenie a regresie. 88/88 unit, build, 4/4 landscape browser + 15/15 regresné browser kontroly PASS (27.12.2026).
-    - [ ] 20m.2 / 2.01.4b Offline/načítavanie assetov, chyby a retry.
+    - [x] 20m.2 / 2.01.4b Offline/načítavanie statických súborov prototypu, watchdog a error/retry, kompletná versioned cache a scope izolácia. 88/88 unit, build, 6/6 startup/offline browser + 19/19 regresie PASS (28.12.2026). Budúce GLB/audio a fyzické zariadenia v ďalších blokoch.

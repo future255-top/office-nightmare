@@ -77,3 +77,5 @@ try {
 }
 window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); });
 if (import.meta.hot) import.meta.hot.dispose(dispose);
+
+window.officeNightmaresStartup?.ready();

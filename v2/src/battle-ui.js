@@ -224,3 +224,5 @@ function dispose(){
 }
 if(import.meta.hot)import.meta.hot.dispose(dispose);
 render();
+
+window.officeNightmaresStartup?.ready();

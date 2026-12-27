@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.4b – bezpečné načítanie a offline/retry. 2.01.4a stabilizoval landscape, scroll pásu kariet, safe-area a klávesnicu. Boj s oboma bossmi a progres sú integrovane; žiadne finálne assety ani nasadenie na verejný playtest 1.x.
+2.01.5 – základy výkonu a asset budget. 2.01.4 je uzavretý: landscape, scroll kariet, safe-area, klávesnica, bezpečné načítanie a offline po pripravení cache. Boj s oboma bossmi a progres sú integrované; žiadne finálne assety ani nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -76,3 +76,7 @@ Rozšírené testy in-flight context loss, controller timeout pri neukončenom W
 ## Landscape a ovládanie (2.01.4a)
 
 Pevná aréna s posúvateľným pásom kariet (min. 84 CSS px), safe-area a klávesnicový fokus pre dvojkrokové hranie. Štyri testované landscape viewporty, až 7 kariet, emulovaný dotykový swipe a otočenie. [LANDSCAPE_BASELINE.md](LANDSCAPE_BASELINE.md). Po builde spusti `node tests/landscape-browser.mjs`.
+
+## Bezpečné načítanie a offline (2.01.4b)
+
+Produkčný Vite build generuje versioned service worker. Prvý online štart pripraví cache; offline funguje až po úspešnej príprave. Retry chyby nevymazáva profil. Po builde spusti `node tests/startup-offline-browser.mjs`. [OFFLINE_BASELINE.md](OFFLINE_BASELINE.md). Dev server worker neregistruje.

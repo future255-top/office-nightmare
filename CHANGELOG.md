@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 – 2.0: bezpečné načítanie a offline (nepublikované)
+- Nezávislý boot watchdog a retry bez zmeny profilu, offline po úspešnej príprave cache; Vite relatívne cesty a verzovaný service worker, atomická aktivácia po kompletnom stiahnutí.
+- Izolovaný scope, sekvenčný precache/timeout a MIME kontrola, bez zásahu do cudzích aplikácií ani mechaník. Worker je nepovinný.
+- 88/88 unit, build, 6/6 startup/offline + 19/19 regresné browser kontroly PASS. 2.01.4 uzavretý; 2.01.5 nasleduje.
+
 ## 2026-12-27 – 2.0: landscape shell a klávesnicové ovládanie (nepublikované)
 - Safe-area, kompaktné landscape HUD, pás kariet s horizontálnym scrollom a min. 84 CSS px šírkou. Aréna nemení veľkosť pri zmene počtu kariet.
 - Zachovanie scrollu a klávesnicového fokusu pri výbere, Enter/Tab/Escape, emulovaný dotyk/swipe a otočenie bez zmeny stavu. Mechaniky a finálny vizuálny smer nezmenené.

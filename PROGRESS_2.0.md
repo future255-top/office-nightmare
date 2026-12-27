@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.01.4b: bezpečné načítanie, offline a retry
+- Lokálne pracovisko obnovené z posledného GitHub checkpointu, 56/56 v2 blobov zhodných s parentom 5a08d7f0bdfb72767929592efe89c71adaea3ab5. Lokálna záloha `Office_Nightmares_v2_before_2.01.4b.tar.gz` SHA256 db61ee4957e7b24645baee6b07ea19f9bd107dc2fc999edad7870a1c849f3eca.
+- Inline boot watchdog/error/retry nezávislý od externého bundle; inert ovládanie počas štartu. Vite generuje relatívne odkazy a versioned service worker s kompletným precache 7 súborov, kontrolou HTTP/MIME, sekvenčným timeoutom a odstránením neúplnej cache. Worker je nepovinný, len pre build, scope v2; žiadne zmeny uloženia či pravidiel.
+- 88/88 unit, Vite multi-entry build, 6/6 startup/offline browser, 4/4 landscape, 5/5 battle UI, 5/5 calibration smoke, 5/5 presentation lifecycle PASS. Overené chyby modulu/CSS, retry, timeout/late load, failed precache a obnova, offline nový tab, skutočný support, reload s prerušeným pokusom, oba vstupy, legacy cache izolácia a zablokovaný worker. [v2/OFFLINE_BASELINE.md](v2/OFFLINE_BASELINE.md).
+- 2.01.4 uzavretý na úrovni technického prototypu. Offline až po pripravení cache; fyzické zariadenie, HTTPS deploy a budúce GLB/audio ešte neoverené; žiadna publikácia. Nasleduje 2.01.5 základy výkonu, potom 2.02.1–2.03 vizuálne podklady/modely.
+
 ## 2026-12-27 – 2.01.4a: landscape, safe-area, scroll kariet a klávesnica
 - Pred zásahom 54/54 zhodných lokálnych v2 blobov voči parent 052df675bdf287d08dff0acbd808cf9d76e5a23e, záloha `Office_Nightmares_v2_before_2.01.4a.tar.gz` SHA256 2d8bec72061e46db173425d6fae69a1dbb2fcd89038823a0a7baf9cba7fd4197.
 - Stabilný landscape/100dvh s fallbackom, safe-area, kompaktné HUD pri nízkom displeji, 84 CSS px min. karty a horizontálny scroll výhradne v tray. Fokus pri dvojkrokovom klávesnicovom ovládaní a návrate z výberu, scroll zachovaný pri rerenderi; engine, uloženia, A2 a B1 nezmenené.
