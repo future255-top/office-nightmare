@@ -50,3 +50,6 @@ Obaja musia byť poraziteľní vo viacerých zostavách (4 choose 3 = 4). Pred m
 
 ## Testy akceptácie MVP
 Presne 4 hrdinské identity, 2 bossovia, 3 štartovné karty na každého, unikátne ID a ilustrácie všetkých kariet; správne farby, slovenčina, role, damage, HP, energia, balík/odklad a opakovanie; výhra/prvý loot, ďalšia karta, upgrade, unlock druhej arény, retry, save/reload/reset bez zásahu do v1.5; mobile landscape a desktop. Balans 4 trojčlenných zostáv: prvé víťazstvo a druhý boss, rôzne poradia kariet; neoznačiť za schválené pred reálnym playtestom.
+
+## Ovládanie výberom cieľa (27.12.2026)
+Prvý klik/dotyk vyberie kartu bez spotreby energie/použitia. Druhý klik/dotyk na platnú entitu vykoná akciu: útok na aktuálneho bossa, individuálny support/hybrid na živého spojenca; tímový efekt klik na ľubovoľného živého spojenca, utility/self efekt klik na vlastníka karty. Pri nesprávnom cieli sa karta nepoužije. Výber zmeniť klikom na inú kartu, zrušiť opätovným klikom na tú istú alebo explicitne (napr. Escape). GUI zvýrazní platné ciele; vizuál najprv schváliť. Adaptér a testy v [v2/TARGETING_BASELINE.md](v2/TARGETING_BASELINE.md), skutočný DOM/raycast ešte nie.

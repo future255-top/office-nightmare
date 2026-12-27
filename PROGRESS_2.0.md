@@ -1,5 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3c3b: dvojkrokové hranie kariet (technická logika)
+- Požiadavka používateľa: prvý klik vyberie kartu, druhý klik na živého hrdinu (support) alebo aktuálneho bossa (útok) ju zahrá. Žiadne automatické použitie pri výbere. Plošný tímový efekt potvrdiť na ľubovoľnom živom hrdinovi, utility/self na vlastníkovi; hybrid s ally cieľom klik na spojenca. Klik na inú kartu zmení výber, rovnakú zruší. Neplatný cieľ nič nespotrebuje.
+- Pred zásahom 32/32 v2 blobov zhodných s GitHub checkpointom a926d7db906b87dd971a6c9c84982073a6234dc7. Záloha Office_Nightmares_v2_before_2.01.3c3b.tar.gz SHA256 d08a95eeaa88497a15fb97c32fa021f728decc186cc74580a81ef166495b1ec9.
+- `v2/src/game/card-targeting.js` – selekčný adaptér nad game-session, explicitná validácia cieľa, session + selection revision token, zrušenie výberu, busy/double click/stale; len správny druhý klik odošle príkaz enginu. Žiadna zmena engine/kariet, zatiaľ bez napojenia na produkčný DOM/Three.js raycast. Konkrétny vizuál zvýraznenia kariet/cieľov schváliť pred implementáciou.
+- 77/77 unit PASS (12 targeting), Vite build PASS, 3/3 targeting browser runtime PASS (1280×720, 844×390, 390×844; programové interakcie na nezmenenej kalibračnej stránke, nie reálny raycast/DOM klik). [v2/TARGETING_BASELINE.md](v2/TARGETING_BASELINE.md). Žiadna zmena verejnej 1.x hry.
+- 2.01.3c3a návrh A stále čaká na výslovný súhlas. Po schválení napojiť ovládanie a renderer na session/targeting. Podblok c3b logicky hotový, celý c3 zostáva otvorený.
+
 ## 2026-12-27 – 2.01.3c3a: návrh bojového rozhrania A (čaká na schválenie)
 - V chate predložený originálny 16:9 obrazový mockup bojového rozhrania: Excel Hydra podľa schváleného konceptu, nočná otvorená kancelária, trojica civilných polygonálnych hrdinov zozadu/zboku, kompaktné údaje hore a samostatná karta/ovládacia lišta dole. Pracovné priradenie Aegis/Ember k bunkám predlohy ešte potvrdiť; Chronos v strede. Konkrétne hodnoty úvodného súboja podľa aktuálneho enginu (Hydra 80 HP, energia 4, presne päť štartovných kariet podľa seedu 99). Návrh nepredstavuje hotové 3D modely, finálne ilustrácie jednotlivých kariet ani implementované UI. Návrh a súkromné predlohy zostávajú v chate, nie vo verejnom repozitári.
 - Stav: **čaká na výslovné schválenie**, prípadne revíziu. Neimplementovať grafiku bez neho; ďalšie scény, model sheets, animácie a konkrétne finálne karty predložiť a schváliť samostatne. Žiadny zásah do herného kódu 2.0 ani verejnej 1.x hry; dokumentačný checkpoint, 2.01.3c3 ešte otvorený.

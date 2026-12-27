@@ -52,3 +52,7 @@ node tests/simulate-campaign.mjs
 ## Session (2.01.3c2)
 
 `src/game/game-session.js`: programový kontrakt menu a kampane, uloženie pokusu/výsledku ešte pred animáciou, odmeny, retry, potvrdený reset, recovery pri chybe zápisu alebo poškodenom profile. Uloženie výhradne do kľúča 2.0. Po reloade aktívneho boja retry od 1. ťahu. Pokiaľ zápis terminálneho výsledku zlyhá, drží sa v pamäti a vyžaduje retrySave; pri zavretí stránky pred úspešným uložením sa môže stratiť. Testy a kontrakt [SESSION_BASELINE.md](SESSION_BASELINE.md). Žiadne nové UI ani grafické assety; schválenie nového vizuálu vždy pred implementáciou.
+
+## Dvojkrokový výber cieľa (2.01.3c3b)
+
+`src/game/card-targeting.js`: vyber kartu, potom klikni na platnú entitu. Útok → boss, jednoúčelový support → živý spojenec, tímový efekt → ľubovoľný živý spojenec, utility/self → vlastník karty. Žiadny zásah do enginu pri prvom alebo nesprávnom kliku. Revízie blokujú dvojklik/stale. [TARGETING_BASELINE.md](TARGETING_BASELINE.md). DOM/Three.js raycast sa pripojí až po schválení vizuálov.

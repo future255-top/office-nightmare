@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: 2.01.3c3b dvojkrokové hranie kariet (nepublikovaný)
+- Prvý klik iba vyberá kartu, druhý správny cieľ ju aktivuje: hrdina pre support, boss pre útok, tímový efekt cez živého spojenca a utility/self cez vlastníka. Zmena/zrušenie výberu, validácia a stale/doubleclick guard. 77/77 unit, build, 3/3 targeting browser runtime PASS. Technický adaptér zatiaľ bez DOM/raycast; návrh A čaká na schválenie. Žiadna nová grafika ani zmena 1.x.
+
 ## 2026-12-27 – 2.0: 2.01.3c2 session a kampaň (nepublikovaný)
 - Session controller, uloženie pokusu a výsledku pred animáciou, odmeny, retry/abandon, potvrdený nový profil/reset, validácia a retrySave pri chybe zápisu, stale guard. 65/65 unit, build, 3/3 nový session browser runtime s reálnym localStorage/reload/reset a 8/8 regresný browser runtime/smoke PASS. Bez napojenia na produkčný HUD/renderer, žiadna nová grafika ani zmena 1.x.
 
