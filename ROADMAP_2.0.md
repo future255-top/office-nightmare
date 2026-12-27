@@ -7,27 +7,30 @@ Založené 27.12.2026. **Stav: plánovanie, nie implementovaná hra.** Centráln
 - **Landscape 16:9**, primárne na šírku aj na mobile. Na iných landscape pomeroch strán adaptívne, bez orezania kariet, hrdinov, bossa a ovládania; pri portréte slušná výzva otočiť mobil, nie skrytý či nefunkčný obsah. Fullscreen/orientation lock iba ak ho prehliadač podporuje a používateľ aktivuje; hra musí fungovať aj bez neho.
 - Originálne kartové RPG v prekliatej nočnej kancelárii. Veľká priestorová scéna (cieľ približne 65–75 % hernej plochy), pohľad spoza trojice hrdinov, boss v centre, kompaktné zdravie/intencie hore, karty a ovládanie dole, bez prekrývania bojiska. Spoločný tmavomodrý a decentne zlatý vizuál, čitateľnosť na mobile.
 - **Hrdinovia primárne nosia moderné kancelárske oblečenie, NIE fantasy kostýmy.** Bežné saká, košele, blúzky, kancelárske nohavice, sukne, šaty, kardigány, vesty, tenisky/poltopánky podľa individuality. Približne 85–90 % civilný vzhľad a 10–15 % jemný magický akcent je pracovná výtvarná pomôcka, nie presná metrika. Farby, typ vlasov, tvár, silueta, spôsob práce s mágiou a role zostávajú rozpoznateľné. Magický efekt sa prejavuje hlavne pri schopnosti (lúč, runa na doplnku, svetelný ochranný predmet, pracovnícka karta, tablet/pero/kompaktný fokus). Žiadne veľké plášte, koruny, rytierske brnenia, epické rúcha, prehnané zbrane alebo generické stredoveké výstroje. Bossovia môžu byť fantastické príšery z kancelárskych tém a majú výrazný vizuál.
+- **Primárna predloha oblečenia:** súkromné referenčné fotografie používateľa pre príslušného hrdinu; odtiaľ vychádza strih, farby, vrstvenie, vzor, materiál a charakteristické doplnky. Fotografie momentálne nie sú v dostupných projektových podkladoch; používateľ ich pošle znova. Nevymýšľať finálny outfit bez predlohy, pri nejasnosti sa spýtať. Zachovať civilný charakter, doplniť len drobný magický akcent. Predlohy použiť výhradne ako súkromné vizuálne referencie, nikdy ich necommitovať do verejného repozitára ani neuvádzať reálne mená. Hotové originálne fiktívne koncepty schváliť pred riggingom.
 - Referenčné koncepty: pôvodný 16:9 obraz „Excel Hydra v nočnej kancelárii“, menu, „Prism Burst zasahuje Excel Hydru“, „Hydra útočí: trojitý výdych“, „Nový ťah: Karty proti Excel Hydre“. Určujú kompozíciu, svetlo, atmosféru, materiály, pozíciu hrdinov, karty, efekty a UI. **Ich fantasy kostýmy už nie sú schválenou predlohou**; pred modelovaním hrdinov vytvoriť nové kancelárske referencie. Obrázky sú koncepty, nie herné assety ani dôkaz implementácie.
 - Three.js je preferované 3D vykreslenie. Cieľom sú skutočné priestorové modely s funkčnou kostrou/animáciou (glTF/GLB, skeletal alebo vhodná artikulovaná animácia), nie len billboarding statických obrázkov a výmena PNG. UI zostáva HTML/CSS (alebo ekvivalent prístupnej vrstvy nad WebGL). Oddeliť pravidlá kartového enginu od grafiky, animácií a zvuku.
 - Cieľový rozsah: 10 identít hrdinov a minimálne ich 70 existujúcich kariet; 45 unikátnych kômb; dve použiteľné kombá z troch dvojíc zostavy (konkrétny predbojový výber ešte schváliť); 10 bossov podľa [BOSSES.md](BOSSES.md), vrátane Excel Hydry ako prvého a Power BI na úrovni 4. Zachovať všetky relevantné schválené požiadavky [BACKLOG.md](BACKLOG.md), zmeny balansu robiť až po testoch. Pokračovanie, Nová hra s potvrdením, retry, obchod, výbava, trvalé bonusy, NEW, progres a obtiažnosť fungujú aj v 2.0.
 - Skutočné mená kolegov, súkromné fotky a neverejné informácie nepatria do verejného repozitára. Originálne dizajny a povolené assety; viesť zoznam pôvodu a licencií. Nová hudba a SFX výhradne originálne/legálne použiteľné.
 
-### Predbežný kancelársky styling (na schválenie pred 3D modelovaním)
+### Kancelársky styling – čaká na referenčné fotografie
 
-| Hrdina | Civilný look | Jemný magický podpis |
+Predbežné návrhy oblečenia sa nahrádzajú skutočnou fotografickou predlohou pre každého hrdinu. Farebné podpisy mágie ostávajú orientačné a nie sú predpisom konkrétneho oblečenia.
+
+| Hrdina | Civilný look | Jemný magický podpis (návrh) |
 |---|---|---|
-| Aegis | tmavomodré sako, biela košeľa, elegantné nohavice | modrý holografický štít, malé kovové manžety |
-| Chronos | moderná vesta alebo sako, košeľa, hodinky | časové kruhy z hodiniek, tyrkysové svetlo |
-| Ember | bordová blúzka, tmavé nohavice, tenký opasok | žeravé prsty alebo kompaktný fokus |
-| Elixir | svetlozelený kardigán/blúzka, pohodlné kancelárske nohavice | zelená liečivá aura, drobný prívesok |
-| Oracle | dlhé svetlohnedé vlasy, fialové sako alebo blúzka | drobný kryštálový prívesok, priesvitné runy |
-| Nox | minimalistické antracitové sako a čierna košeľa | tieňová stopa a krátka magická čepeľ len pri útoku |
-| Volt | moderná svetlá košeľa, tmavá vesta, energetický doplnok | jemné zlaté blesky okolo ruky alebo pera |
-| Hex | rovné hnedé vlasy, tmavá elegantná blúzka/sako | magentová runa na náramku a glitch efekt |
-| Nexus | petrolejové sako alebo košeľa, jednoduchá silueta | tyrkysové spojovacie svetelné vlákna |
-| Aurora | blond vlasy, krémové/biele sako, zlatý jemný doplnok | tyrkysový svetelný fokus, zlaté slnečné motívy len pri kúzle |
+| Aegis | Podľa referenčnej fotografie (čaká sa) | modrý holografický štít, malé kovové manžety |
+| Chronos | Podľa referenčnej fotografie (čaká sa) | časové kruhy z hodiniek, tyrkysové svetlo |
+| Ember | Podľa referenčnej fotografie (čaká sa) | žeravé prsty alebo kompaktný fokus |
+| Elixir | Podľa referenčnej fotografie (čaká sa) | zelená liečivá aura, drobný prívesok |
+| Oracle | Podľa referenčnej fotografie (čaká sa) | drobný kryštálový prívesok, priesvitné runy |
+| Nox | Podľa referenčnej fotografie (čaká sa) | tieňová stopa a krátka magická čepeľ len pri útoku |
+| Volt | Podľa referenčnej fotografie (čaká sa) | jemné zlaté blesky okolo ruky alebo pera |
+| Hex | Podľa referenčnej fotografie (čaká sa) | magentová runa na náramku a glitch efekt |
+| Nexus | Podľa referenčnej fotografie (čaká sa) | tyrkysové spojovacie svetelné vlákna |
+| Aurora | Podľa referenčnej fotografie (čaká sa) | tyrkysový svetelný fokus, zlaté slnečné motívy len pri kúzle |
 
-Ide o návrhy, nie nové schválené portréty; upraviť podľa existujúcej identity [HEROES.md](HEROES.md). Civilný dress code je záväzný.
+Civilný dress code je záväzný; konkrétne outfity až po schválení nových konceptov podľa fotografií.
 
 ## 2. Vývojové bloky a podbloky
 
@@ -42,7 +45,7 @@ Ide o návrhy, nie nové schválené portréty; upraviť podľa existujúcej ide
 **Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
 
 ### 2.02 – Visual Bible / výtvarná identita
-- [ ] 2.02.1 Nové kancelárske koncepty Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus, Aurora (po skupinách); detaily outfitov a jednoduché magické doplnky. Používateľ schváli konzistentný dress code.
+- [ ] 2.02.1 Nové kancelárske koncepty Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus, Aurora (po skupinách); najprv získať a priradiť súkromné fotografie k herným ID, potom detaily outfitov podľa ich strihov/farieb/materiálov a jednoduché magické doplnky. Nepoužívať nevymyslené alebo nepotvrdené predlohy. Používateľ schváli konkrétne outfity a konzistentný dress code pred výrobou.
 - [ ] 2.02.2 Model sheets (front, side, rear), proporcie, výraz, farebná paleta, malé charakteristické doplnky, tváre fiktívnych postáv; zachovať identity z 1.x.
 - [ ] 2.02.3 Výtvarné návrhy 10 bossov a 10 tematických kancelárskych priestorov podľa BOSSES.md; model sheet Excel Hydry (všetky tri hlavy, spoločné telo). Podrobný návrh otvorenej kancelárie, svetlo a kompozícia.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.

@@ -21,5 +21,5 @@ Oracle: dlhé svetlohnedé vlasy. Hex: rovné hnedé vlasy. Aurora: blond vlasy,
 
 Doplniť všetkých 45 dvojíc až po audite kompletného rosteru a schopností.
 
-## Záväzný visual direction pre 2.0
-Existing 1.x vzhľad a assety sú zachované. Pre novú 2.0 sa však všetkých desať hrdinov prepracuje na moderné civilné kancelárske oblečenie (saká, košele, blúzky, vesty, kancelárske nohavice, sukne, šaty), iba jemný fantasy akcent a magické efekty pri kúzlach. Zachovať vlasy, farebnú identitu, jedinečnú siluetu a schopnosti. Aurora: blond vlasy, krémové/biele sako, decentný zlatý doplnok a tyrkysová mágia, nie magické rúcho/koruna. Aegis už nenosí rytierske brnenie. Ember civilný bordový outfit. Ďalšie návrhy, schvaľovanie a model sheets: [ROADMAP_2.0.md](ROADMAP_2.0.md). Žiadne skutočné mená kolegov ani súkromné fotografie v repozitári.
+## Záväzný výtvarný smer pre 2.0
+Existujúci vzhľad a assety 1.x sú zachované. Pre novú 2.0 sa všetkých desať hrdinov prepracuje na moderné civilné kancelárske oblečenie, **primárne podľa súkromných referenčných fotografií používateľa** (strih, farba, vrstvy, vzory, materiály, doplnky), iba s jemným magickým akcentom. Zachovať fiktívnu identitu, vlasy a schopnosti. Predošlé návrhy konkrétnych odevov boli len dočasné, nahradia ich fotografie. Fotografie momentálne chýbajú, používateľ ich pošle znova; netvoriť finálne outfity naslepo. Fotografie sa neukladajú do verejného repozitára ani sa nezverejňujú skutočné mená. Schválené originálne koncepty/model sheets následne v [ROADMAP_2.0.md](ROADMAP_2.0.md).

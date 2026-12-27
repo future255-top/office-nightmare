@@ -16,3 +16,5 @@ GitHub je centrálne úložisko. Po každom podbloku aktualizuj PROGRESS.md, BAC
 
 ## Samostatný projekt Office Nightmares 2.0
 Pri úlohe k 2.0 načítaj ROADMAP_2.0.md a PROGRESS_2.0.md, pracuj izolovane na vetve `v2-3d`, nereštartuj existujúcu hru a nepublikuj rozpracované 3D zmeny na 1.x playtest. Landscape 16:9, Three.js skutočné 3D animácie, moderné civilné kancelárske oblečenie s malým fantasy akcentom. Staršie obrazové koncepty s fantasy odevmi sú len kompozičné/atmosférické referencie. Schváľ prvý plnohodnotný 3D vertical slice pred výrobou celého rosteru/kampane. Po každom podbloku aktualizuj PROGRESS_2.0.md a súvisiaci BACKLOG/CHANGELOG. Pre v1.x zostáva ROADMAP.md a PROGRESS.md.
+
+Pri návrhu hrdinov 2.0 vychádzaj pri oblečení z používateľových súkromných referenčných fotografií priradených k hernému ID; ak chýbajú alebo sú nejasné, vyžiadaj si ich namiesto vymýšľania finálneho outfitu. Zachovaj strih, farebnosť, vrstvenie a drobné doplnky, pridaj len subtílnu mágiu. Žiadne súkromné fotografie do verejného GitHubu, žiadne reálne mená. Odevy potvrdiť pred 3D modelovaním.

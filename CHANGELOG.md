@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: predlohy odevov (dokumentácia)
+- Civilný kancelársky outfit každého hrdinu sa bude odvodzovať z referenčných fotografií používateľa, nie z predbežných generických návrhov. Fotografie vyžiadať znova a nepoužiť ako verejné assety. Kód a nasadenie nezmenené.
+
 ## 2026-12-27 – Office Nightmares 2.0 / plánovanie (bez vydania)
 - Založená samostatná 3D roadmapa a checkpointy, 12 blokov s podblokmi, landscape 16:9, skutočné 3D modely/animácie, kancelárske oblečenie s malým fantasy akcentom. Staršie obrázky sú kompozičný koncept, nie predloha outfitov. Žiadne funkčné zmeny 1.x, publikovaný playtest v1.5 zachovaný.
 

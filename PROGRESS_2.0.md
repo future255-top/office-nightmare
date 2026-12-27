@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – doplnenie výtvarnej požiadavky
+- Používateľ spresnil: oblečenie 2.0 vychádza primárne zo skutočných outfitov na referenčných fotografiách; fotografie nie sú v dostupných projektových podkladoch, požiadame o ich opätovné zaslanie podľa herných mien. Necommitovať fotografie, nemeniť 1.x assety. Predbežné outfit návrhy nahradia schválené koncepty z fotografií. Blok 2.02.1 čaká na predlohy, technický blok 2.01 je naďalej možný. Stav implementácie 0/12.
+
 ## 2026-12-27 – 2.0 projekt založený (plánovanie)
 - Stav: **0/12 implementačných blokov dokončených**. Oddelený plán [ROADMAP_2.0.md](ROADMAP_2.0.md).
 - Baseline: verejná 1.x hra v1.5 / Sites v15, zdrojový commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185; GitHub kód 6f009be6161f7c4295f65207b7d883f0195fac30. Existujúca hra, assety, save a 1.x roadmapa sa nemenia.
