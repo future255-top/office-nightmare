@@ -26,6 +26,7 @@ try{
       if(!s.startBattle({bossId:'excel-hydra',team:['aegis','chronos','ember'],seed:99},s.snapshot().revision).ok)throw Error('battle');
       const t=createCardTargeting(s);
       const tok=()=>t.snapshot().token;
+      const mathNames=s.snapshot().battle.view.hand.filter(c=>c.heroId==='chronos').map(c=>c.name);
       const selected=t.selectCard('aegis-validacia',tok());
       const initialEnergy=s.snapshot().battle.state.energy;
       const wrongHero=await t.clickTarget('excel-hydra',tok());
@@ -37,13 +38,13 @@ try{
       const duplicate=await t.clickTarget('excel-hydra',nextToken);
       const attack=await p;
       const state=s.snapshot().battle.state;
-      return {selected:selected.ok,selectedAttack:selectedAttack.ok,initialEnergy,
+      return {mathNames,selected:selected.ok,selectedAttack:selectedAttack.ok,initialEnergy,
         wrongHero:wrongHero.error,wrongBoss:wrongBoss.error,duplicate:duplicate.error,
         support:support.ok,attack:attack.ok,shield:state.heroes.find(h=>h.id==='ember').shield,
         hp:state.boss.hp,energy:state.energy,cleared:t.snapshot().selectedCardId===null,
         legacy:localStorage.getItem('office-nightmare-profile-v3')};
     });
-    assert.deepEqual(result,{selected:true,selectedAttack:true,initialEnergy:4,wrongHero:'INVALID_TARGET',
+    assert.deepEqual(result,{mathNames:['Absolútna hodnota','Súčet hodnôt'],selected:true,selectedAttack:true,initialEnergy:4,wrongHero:'INVALID_TARGET',
       wrongBoss:'INVALID_TARGET',duplicate:'STALE_SELECTION',support:true,attack:true,shield:8,hp:71,energy:2,
       cleared:true,legacy:'{"coins":77}'});
     assert.deepEqual(errors,[]);

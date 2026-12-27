@@ -27,7 +27,7 @@ Schválená dodaná polygonálna montáž je konkrétna predloha vzhľadu; fareb
 | Hrdina | Civilný look | Jemný magický podpis (návrh) |
 |---|---|---|
 | Aegis | Podľa dodanej polygonálnej montáže | modrý holografický štít, malé kovové manžety |
-| Chronos | Podľa dodanej polygonálnej montáže, približne 30 rokov, prirodzené plné vlasy bez dojmu plešiny | červené časové kruhy z hodiniek |
+| Chronos | Podľa dodanej polygonálnej montáže, približne 30 rokov, prirodzené plné vlasy bez dojmu plešiny | červené čísla, funkcie a matice, drobný prívesok Σ namiesto magických hodiniek |
 | Ember | Podľa dodanej polygonálnej montáže | žeravé prsty alebo kompaktný fokus |
 | Elixir | Podľa dodanej polygonálnej montáže | zelená liečivá aura, drobný prívesok |
 | Oracle | Podľa dodanej polygonálnej montáže | drobný kryštálový prívesok, priesvitné runy |
@@ -40,6 +40,8 @@ Schválená dodaná polygonálna montáž je konkrétna predloha vzhľadu; fareb
 Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie buniek k herným ID, subtílne magické prvky a spresnený model Chronosa.
 
 **Spresnenie používateľa (27.12.2026):** Chronos má pri 3D modelovaní pôsobiť ako muž približne vo veku 30 rokov. Zachovať okuliare, upravenú bradu, civilnú károvanú košeľu a doplnky podľa predlohy, ale navrhnúť mladšiu tvár a prirodzené plné vlasy bez dojmu plešiny/ustupujúcej vlasovej línie. Model sheet najprv predložiť na schválenie. Každý hrdina má konzistentnú hlavnú farebnú identitu medzi magickými efektmi, doplnkami a kartami (rám, detaily, dominantné tóny unikátnej ilustrácie). Oblečenie z predlohy nepremaľovať len kvôli farbe karty; zjednotenie môže byť cez kúzla. Chronos červená, Aegis modrá, Ember oranžová, Elixir zelená. Karty jedinečné, nie identický obrázok prefarbený do rôznych farieb.
+
+**Chronos 2.0 – matematika, nie čas (27.12.2026):** Chronos zostáva meno hrdinu a červený fighter, ale tematika je odteraz čísla, matematické funkcie, analýza dát a výpočty. Žiadne časové kúzla, hodiny, ciferníky, hodinky ako magický fokus, kalendáre alebo manipulácia s časom. Pri tvorbe 3D modelu zachovať civilnú košeľu, okuliare a bradu, mladší vzhľad približne 30 rokov a plné vlasy; časový doplnok z predlohy nahradiť malým červeným príveskom so znakom Σ alebo kompaktným analytickým fokusom (návrh na schválenie). Mágia: červené holografické čísla, matematické operátory, zátvorky, grafy a matice, nie časové kruhy. Všetky štyri karty majú jedinečný matematický art: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin. Návrh A obsahuje starý časový motív a názvy; Chronosova časť je nahradená týmto zadaním, nie schváleným finálnym artom.
 
 ## 2. Vývojové bloky a podbloky
 

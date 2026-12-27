@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: Chronos matematický fighter (nepublikovaný)
+- Štyri kúzla premenované a art námety zmenené z času na matematiku: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin. ID, herné hodnoty a profily nezmenené; 78/78 testov, build, 3/3 runtime, 1 056 regresných simulácií s identickými výsledkami. Vizuálny návrh postavy a art zostávajú na schválenie, bez zásahu do v1.x.
+
 ## 2026-12-27 – 2.0: spresnenie dizajnu hrdinov (dokumentácia)
 - Chronos pri tvorbe 3D postavy približne 30 rokov s prirodzenými plnými vlasmi; farba kariet, magických efektov a doplnkov konzistentná pre každú identitu. Opravený tyrkysový popis Chronosa v roadmape, nový vizuál až na schválenie. Kód a existujúci playtest nezmenené.
 

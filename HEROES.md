@@ -6,7 +6,9 @@ Iba štyria hrdinovia: Chronos (navrhovaný červený Fighter), Aegis (modrý Ta
 ## Vizuálny smer 2.0
 Pre 3D verziu platí živý expresívny low-poly štýl podľa používateľovej montáže (27.12.2026): viditeľné fazety na modeloch a vlasoch, výrazné tváre, prirodzené pózy, kancelárske oblečenie s malým magickým akcentom, skutočné plynulé 3D animácie. Montáž je potvrdená konkrétna predloha všetkých zobrazených postáv; zachovať ich oblečenie, účesy, tváre a siluety. Chronos je muž v strede; ďalšie tri identity MVP priradiť podľa potvrdených buniek. Podrobnosti a schvaľovanie: [ROADMAP_2.0.md](ROADMAP_2.0.md). Nižšie uvedené opisy fantasy odevov platia pre 1.x, nie pre 2.0.
 
-Známe herné názvy: Chronos (čas), Ember (oheň), Aegis (obrana), Elixir (liečenie), Nox (temnota), Oracle (proroctvo), Hex (kliatby). Ďalšie existujúce postavy zistiť zo zdroja, nevymýšľať. Aurora je od v1.5 desiata hrateľná postava. Volt a Nexus sú ďalšie existujúce postavy.
+**Chronos 2.0:** červený matematický analytik; vek približne 30 rokov, civilná károvaná košeľa, okuliare, upravená brada, mladšia tvár a plné vlasy. Magické prvky: číslice, funkcie, matice, znak Σ, bez časového motívu; nový model sheet predložiť na schválenie. Jeho kúzla: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin.
+
+Známe herné názvy v historickej verzii 1.x: Chronos (čas), Ember (oheň), Aegis (obrana), Elixir (liečenie), Nox (temnota), Oracle (proroctvo), Hex (kliatby). Ďalšie existujúce postavy zistiť zo zdroja, nevymýšľať. Aurora je od v1.5 desiata hrateľná postava. Volt a Nexus sú ďalšie existujúce postavy.
 
 Oracle: dlhé svetlohnedé vlasy. Hex: rovné hnedé vlasy. Aurora: blond vlasy, bielo-zlatý fantasy odev, tyrkysová mágia. Zachovať existujúci výtvarný štýl. Referenčné fotografie zostávajú v pôvodnom chate, nie v balíku. Od v1.4 majú Oracle a Hex nové fiktívne portréty, zadné idle a cast pózy podľa textového opisu a existujúcich atlasov (dist/assets/heroes-v14/). Fotografie neboli dostupné a nepoužili sa. V príbehových scénach zatiaľ pôvodné ilustrácie. Schopnosti nezmenené.
 

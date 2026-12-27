@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – Chronos: matematické kúzla a vizuálne zadanie
+- Používateľ výslovne žiada čísla a funkcie namiesto časových kúziel. Chronos zostáva červený fighter s rovnakými štatistikami a herným menom. Katalóg aktualizovaný: Absolútna hodnota (1, 9 útok), Náhodná vzorka (1, 2 karty), Súčet hodnôt (2, 14 útok), Maticový súčin (3, 21 útok, odomykateľná). Matematické originálne art námety bez hodín/kalendára. Interné ID, art ID, náklady, efekty, ranky, ciele a schémy ostali identické; netreba migráciu profilu.
+- Pred zásahom 36/36 v2 blobov zhodných s GitHub checkpointom 6cf9935259bb59fb4451f889cf89e182dcffb396. Záloha Office_Nightmares_v2_before_chronos_math.tar.gz SHA256 e5457a5ca8a3a9a49fe2ef183a139cbca4deaa62a212eb7ebecfdc0790f2e787.
+- 78/78 unit PASS (nový test názvov/ID/efektov), build PASS, 3/3 targeting browser runtime PASS vrátane overenia nových názvov v read modeli. 512 základných + 544 kampaňových simulácií, výsledky identické s 2.01.3b. Žiadna zmena 1.x.
+- Vizuálne zadanie: pri 3D postave mladší vzhľad (~30 rokov), civilné oblečenie, červené matematické efekty, čísla, operátory a matice, drobný matematický magický doplnok namiesto časového. Koncept HUD A má starú tematiku Chronosa; konkrétne nové vizuály predložiť na schválenie, nevyrábať ich teraz. Finálne UI ešte neimplementované.
+
 ## 2026-12-27 – spresnenie vizuálnej identity hrdinov (dokumentácia)
 - Používateľovi Chronos v návrhu bojového HUD A pripadá príliš starý/plešatý. Pri 3D modelovaní približne 30 rokov, prirodzené plné vlasy, zachované civilné oblečenie, okuliare a brada podľa predlohy; najprv model sheet na schválenie. Žiadna úprava celého mockupu teraz.
 - Zjednotiť približnú farbu kariet s hlavnou farbou hrdinu/magických kúziel: Chronos červená, Aegis modrá, Ember oranžová, Elixir zelená. Nemeniť schválený outfit len kvôli farbe karty; unikátne art motívy zostávajú. Opravený starý tyrkysový podpis Chronosa v roadmape na červený. Žiadna implementácia ani zmena kódu; HUD A stále čaká na výslovné schválenie.

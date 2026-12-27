@@ -12,7 +12,7 @@ Stav 27.12.2026: izolovaný engine 2.01.3a a progres 2.01.3b implementované a o
 ## Navrhované štatistiky
 | Hrdina | Rola | HP | ATK | Farba | Identita |
 |---|---|---:|---:|---|---|
-| Chronos | Fighter | 32 | 7 | červená | presné zásahy, manipulácia s balíkom |
+| Chronos | Fighter | 32 | 7 | červená | čísla, matematické operácie, výpočty, vzorkovanie |
 | Aegis | Tank | 48 | 4 | modrá | štíty, presmerovanie útokov |
 | Ember | Fighter | 28 | 9 | oranžová | damage, spálenie a oslabenie |
 | Elixir | Support | 34 | 3 | zelená | liečenie, ochrana, udržateľnosť |
@@ -22,9 +22,9 @@ Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každ�
 ## 12 základných kariet (pracovný návrh)
 | ID | Hrdina | Slovenský názov | Energia | Základný efekt | Návrh originálnej ilustrácie |
 |---|---|---|---:|---|---|
-| chrono-rez | Chronos | Časový rez | 1 | 9 damage | červená trhlina v časovej osi záznamov |
-| chrono-posun | Chronos | Posun obdobia | 1 | potiahni 2 karty | červený kalendár skladajúci sa do časových kruhov |
-| chrono-prepocet | Chronos | Spätný prepočet | 2 | 14 damage | hodiny a vizuálny prepočet oživenej tabuľky |
+| chrono-rez | Chronos | Absolútna hodnota | 1 | 9 damage | záporné čísla a červené zvislé matematické zátvorky sústredené do lúča |
+| chrono-posun | Chronos | Náhodná vzorka | 1 | potiahni 2 karty | dva červené dátové uzly vystupujú z bodového grafu |
+| chrono-prepocet | Chronos | Súčet hodnôt | 2 | 14 damage | červený znak sigma zlučuje prúdy čísel |
 | aegis-validacia | Aegis | Validácia dát | 1 | 8 štítu zvolenému spojencovi | modrá ochranná kupola nad validovaným dátovým blokom |
 | aegis-duplicity | Aegis | Kontrola duplicít | 1 | 6 damage | modrá čepeľ rozbíja dvojitý dátový klon |
 | aegis-zaloha | Aegis | Záložná kópia | 2 | 5 štítu všetkým živým | tri modré datové kryštály v ochrannom poli |
@@ -37,7 +37,7 @@ Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každ�
 
 ## Progres – ďalšie 4 karty (implementovaný pracovný model)
 Za prvú výhru nad Hydrou aj Keeperom hráč dostane jednu voľbu: odomknutie novej karty ktoréhokoľvek zo štyroch hrdinov alebo rank II už získanej karty. Hydra odomkne Keepera; pred ďalším súbojom vybrať čakajúcu odmenu. Opakované výhry nedávajú ďalšie odmeny. Celkom 2 voľby za kampaň. Získaná karta sa automaticky pridáva do balíka, keď jej vlastník patrí do vybranej trojice. Rank II nemení energiu ani trvanie, zvyšuje damage/individuálny heal a štít o 2, plošný heal a štít/draw/stavové efekty o 1 podľa efektu. Vylepšenia zachovať po prehre a reštarte; potvrdený reset iba 2.0 profilu. Prebiehajúci boj zatiaľ neukladá jednotlivé akcie. UI odmien/resetu ešte nie je implementované; hodnoty pracovné.
-- Chronos: **Uzávierka obdobia** – 3 energie, 21 damage.
+- Chronos: **Maticový súčin** – 3 energie, 21 damage; priestorové červené matice čísel a geometrická vlna.
 - Aegis: **Ochrana dátového skladu** – 1 energia, 5 vlastného štítu a presmerovanie najbližšieho jednotarget útoku na živého Aegis; plošný útok neovplyvní.
 - Ember: **Zlyhanie makra** – 2 energie, 9 damage + 4 spálenia pred každou z dvoch nasledujúcich boss akcií.
 - Elixir: **Automatická obnova** – 2 energie, 4 HP okamžite a 4 HP počas každého z dvoch nasledujúcich ťahov; bez vzkriesenia. Periodické efekty sa obnovia, nie sčítajú.
@@ -55,4 +55,7 @@ Presne 4 hrdinské identity, 2 bossovia, 3 štartovné karty na každého, unik�
 Prvý klik/dotyk vyberie kartu bez spotreby energie/použitia. Druhý klik/dotyk na platnú entitu vykoná akciu: útok na aktuálneho bossa, individuálny support/hybrid na živého spojenca; tímový efekt klik na ľubovoľného živého spojenca, utility/self efekt klik na vlastníka karty. Pri nesprávnom cieli sa karta nepoužije. Výber zmeniť klikom na inú kartu, zrušiť opätovným klikom na tú istú alebo explicitne (napr. Escape). GUI zvýrazní platné ciele; vizuál najprv schváliť. Adaptér a testy v [v2/TARGETING_BASELINE.md](v2/TARGETING_BASELINE.md), skutočný DOM/raycast ešte nie.
 
 ## Farebná jednota postáv a kariet
-Hlavné farby kariet a kúziel sa približne zhodujú, nie je potrebné prefarbiť civilnú predlohu oblečenia. Chronos červené časové kúzla a karty, Aegis modré štíty a karty, Ember oranžový oheň a karty, Elixir zelené liečenie a karty. Rám a farebný podpis sú jednotné v rámci hrdinu, obsah ilustrácie každého kúzla je odlišný. Chronos v 3D má pôsobiť ako muž približne vo veku 30 rokov s prirodzenými plnými vlasmi, zachovať okuliare, bradu a civilný outfit z predlohy. Model sheets a finálny art až po schválení.
+Hlavné farby kariet a kúziel sa približne zhodujú, nie je potrebné prefarbiť civilnú predlohu oblečenia. Chronos červené matematické kúzla a karty, Aegis modré štíty a karty, Ember oranžový oheň a karty, Elixir zelené liečenie a karty. Rám a farebný podpis sú jednotné v rámci hrdinu, obsah ilustrácie každého kúzla je odlišný. Chronos v 3D má pôsobiť ako muž približne vo veku 30 rokov s prirodzenými plnými vlasmi, zachovať okuliare, bradu a civilný outfit z predlohy. Model sheets a finálny art až po schválení.
+
+**Chronos 2.0 – matematika, nie čas (27.12.2026):** Chronos zostáva meno hrdinu a červený fighter, ale tematika je odteraz čísla, matematické funkcie, analýza dát a výpočty. Žiadne časové kúzla, hodiny, ciferníky, hodinky ako magický fokus, kalendáre alebo manipulácia s časom. Pri tvorbe 3D modelu zachovať civilnú košeľu, okuliare a bradu, mladší vzhľad približne 30 rokov a plné vlasy; časový doplnok z predlohy nahradiť malým červeným príveskom so znakom Σ alebo kompaktným analytickým fokusom (návrh na schválenie). Mágia: červené holografické čísla, matematické operátory, zátvorky, grafy a matice, nie časové kruhy. Všetky štyri karty majú jedinečný matematický art: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin. Návrh A obsahuje starý časový motív a názvy; Chronosova časť je nahradená týmto zadaním, nie schváleným finálnym artom.
+Identifikátory kariet a art ID zámerne nezmenené (kompatibilita uložených profilov a replayov); rovnaké energie, účinky, ranky, ciele a čísla. Kód už používa nové slovenské názvy a art námety; finálne vizuály až po schválení.

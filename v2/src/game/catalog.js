@@ -25,9 +25,9 @@ const card = (id, heroId, name, cost, target, effects, artConcept, starter=true)
   ({id, heroId, name, cost, target, effects, artId:'card-'+id, artConcept, starter});
 
 export const CARDS = deepFreeze([
-  card('chrono-rez','chronos','Časový rez',1,'boss',[{type:'damage',bonus:2}],'Červená trhlina v časovej osi záznamov'),
-  card('chrono-posun','chronos','Posun obdobia',1,'none',[{type:'draw',amount:2}],'Kalendár skladajúci sa do časových kruhov'),
-  card('chrono-prepocet','chronos','Spätný prepočet',2,'boss',[{type:'damage',bonus:7}],'Hodiny a prepočet oživenej tabuľky'),
+  card('chrono-rez','chronos','Absolútna hodnota',1,'boss',[{type:'damage',bonus:2}],'Červené zvislé matematické zátvorky premieňajú záporné čísla na sústredený lúč'),
+  card('chrono-posun','chronos','Náhodná vzorka',1,'none',[{type:'draw',amount:2}],'Dva červené dátové uzly vystupujú z rozptýleného bodového grafu'),
+  card('chrono-prepocet','chronos','Súčet hodnôt',2,'boss',[{type:'damage',bonus:7}],'Žiariaci červený znak sigma zlučuje prúdy čísel do jedného zásahu'),
   card('aegis-validacia','aegis','Validácia dát',1,'ally',[{type:'shield',amount:8}],'Ochranná kupola nad validovaným dátovým blokom'),
   card('aegis-duplicity','aegis','Kontrola duplicít',1,'boss',[{type:'damage',bonus:2}],'Modrá čepeľ rozbíja dvojitý dátový klon'),
   card('aegis-zaloha','aegis','Záložná kópia',2,'team',[{type:'shieldAll',amount:5}],'Tri dátové kryštály v ochrannom poli'),
@@ -37,11 +37,14 @@ export const CARDS = deepFreeze([
   card('elixir-obnova','elixir','Obnova dát',1,'ally',[{type:'heal',amount:7}],'Regenerujúce fragmenty dát'),
   card('elixir-hodnoty','elixir','Doplnenie hodnôt',2,'team',[{type:'healAll',amount:5}],'Zelené svetlo vypĺňa prázdne bunky'),
   card('elixir-korekcia','elixir','Korekcia výstupu',1,'ally',[{type:'damage',bonus:2},{type:'shield',amount:3}],'Zelený lúč opravuje poškodený výstup'),
-  card('chrono-uzavierka','chronos','Uzávierka obdobia',3,'boss',[{type:'damage',bonus:14}],'Červená časová pečať uzatvára veľký dátový cyklus',false),
+  card('chrono-uzavierka','chronos','Maticový súčin',3,'boss',[{type:'damage',bonus:14}],'Dve priestorové červené matice čísel sa prepoja do geometrickej vlny',false),
   card('aegis-sklad','aegis','Ochrana dátového skladu',1,'none',[{type:'redirect'},{type:'shieldSelf',amount:5}],'Modrý trezor s dátovými blokmi a ochrannými ramenami',false),
   card('ember-makro','ember','Zlyhanie makra',2,'boss',[{type:'damage',bonus:0},{type:'burnOverTime',amount:4,turns:2}],'Reťaz horiacich makier a rozpadajúcich sa inštrukcií',false),
   card('elixir-autoobnova','elixir','Automatická obnova',2,'ally',[{type:'heal',amount:4},{type:'regen',amount:4,turns:2}],'Zelená automatická opravná slučka s obnovovanými dátami',false)
 ]);
+
+// Chronos's original internal IDs intentionally remain stable, including in
+// existing saves and replay records. Public names and art concepts are mathematical.
 
 // Initial numeric values and intent rotation will be calibrated after progression.
 export const BOSSES = deepFreeze([

@@ -239,3 +239,22 @@ test('same action trace, including discard reshuffling, is deterministic',()=>{
   }
   assert.deepEqual(run(),run());
 });
+
+test('Chronos uses mathematical operations and retains stable card/art IDs and gameplay values',()=>{
+  const expected=[
+    ['chrono-rez','Absolútna hodnota',1,9,true],
+    ['chrono-posun','Náhodná vzorka',1,2,true],
+    ['chrono-prepocet','Súčet hodnôt',2,14,true],
+    ['chrono-uzavierka','Maticový súčin',3,21,false]
+  ];
+  const s=start();
+  for(const [id,name,cost,amount,starter] of expected){
+    const c=CARD_BY_ID[id],v=cardView(s,id);
+    assert.equal(c.name,name);assert.equal(c.cost,cost);assert.equal(c.starter,starter);
+    assert.equal(v.effects[0].amount,amount);
+    assert.equal(c.artId,'card-'+id);
+    assert.equal(v.color,HERO_BY_ID.chronos.color);
+    assert.doesNotMatch(c.artConcept,/hodiny|hodiniek|časov|kalendár/i);
+  }
+  assert.equal(new Set(expected.map(([id])=>CARD_BY_ID[id].artConcept)).size,4);
+});

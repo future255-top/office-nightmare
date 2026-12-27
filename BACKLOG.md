@@ -51,3 +51,6 @@
   - [ ] 20i / všetky grafické podbloky 2.0: povinný vizuálny návrh v chate a výslovné schválenie pred finálnou tvorbou/implementáciou; scény, menu/HUD, karty, hrdinovia, bossovia, modely, animácie, efekty a ostatná grafika. Revízie znovu predložiť, zaznamenať schvaľovací stav. Trvalé akceptačné pravidlo podľa AGENTS.md (2026-12-27).
 
   - [ ] 20j / 2.02.1–2.03.1 Chronos vo veku približne 30 rokov, plné prirodzené vlasy bez dojmu plešiny, okuliare/brada/košeľa podľa predlohy. Model sheet predložiť na schválenie. Farebne prepojiť kúzla, magické doplnky a karty každého hrdinu (Chronos červená, Aegis modrá, Ember oranžová, Elixir zelená); unikátne ilustrácie zachovať a civilný outfit kvôli farbe nepremaľovať (27.12.2026).
+
+  - [x] 20k / MVP Chronos 2.0 tematická zmena: premenované štyri karty na Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin; art námety matematické, pôvodné interné ID a efekty nezmenené. 78/78 unit, build, 3/3 targeting/browser a regresné simulácie PASS (27.12.2026).
+  - [ ] 20l / 2.02.1–2.03 Chronos visual: červené čísla/funkcie/matice, drobný matematický doplnok namiesto magických hodiniek; bez časových efektov. Nový model sheet a samostatné card art/animácie na schválenie. Návrh A má staré motívy, pri implementácii nepreberať (27.12.2026).

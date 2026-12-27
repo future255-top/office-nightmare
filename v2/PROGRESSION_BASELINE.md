@@ -4,7 +4,7 @@ Implementované izolované pravidlá, nie používateľské rozhranie. Pôvodný
 
 ## Karty a odmeny
 - 12 štartovných a 4 ďalšie karty. Každý hrdina začína s tromi.
-- Chronos (červená): Uzávierka obdobia (3 energie, 21 damage).
+- Chronos (červená): Maticový súčin (3 energie, 21 damage).
 - Aegis (modrá): Ochrana dátového skladu (1 energia, 5 vlastného štítu a presmerovanie najbližšieho jednotarget útoku na živého Aegis; plošný útok sa nepresmeruje).
 - Ember (oranžová): Zlyhanie makra (2 energie, 9 damage + 4 spálenia pred každou z dvoch nasledujúcich boss akcií, spálenie ignoruje štít).
 - Elixir (zelená): Automatická obnova (2 energie, okamžité liečenie 4 HP + regenerácia 4 HP počas dvoch nasledujúcich ťahov, nezachraňuje padlého hrdinu). Opätovná aplikácia obnoví trvanie periodického efektu, nesčítava vrstvy.
