@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b2d">
+  <title>Office Nightmares 2.0 – bojový prototyp A2</title>
+</head>
+<body>
+  <main class="battle-shell" aria-label="Bojový prototyp 2.0">
+    <header class="fight-top">
+      <div class="turn-panel"><strong id="level">LEVEL —</strong><span id="turn">ŤAH —</span></div>
+      <button type="button" class="boss-hp" id="boss-target" disabled><strong id="boss-name">Office Nightmares 2.0</strong><span class="meter"><span id="boss-fill"></span><span id="boss-health">—</span></span></button>
+      <div class="intent" id="intent">Technický prototyp</div>
+    </header>
+    <section class="arena viewport" aria-label="Technické 3D bojisko">
+      <canvas id="battle-scene" aria-label="Klikateľná 3D testovacia scéna"></canvas>
+      <div id="fallback" hidden>3D nie je dostupné. Použi tlačidlá hrdinov a bossa.</div>
+      <div class="hero-strip" id="heroes" aria-label="Hrdinovia"></div>
+      <p class="prototype-label">TESTOVACIA GEOMETRIA · NIE FINÁLNY ART</p>
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card-tray" aria-label="Karty a ovládanie">
+      <div class="resources"><strong id="energy">—/4</strong><span id="draw">Balík —</span><span id="discard">Odklad —</span></div>
+      <div id="hand" class="hand"></div>
+      <button type="button" id="end-turn" class="end-turn" disabled>UKONČIŤ ŤAH</button>
+      <section id="qa-controls" class="qa-controls" hidden aria-label="Dočasné testovacie ovládanie kampane"></section>
+    </section>
+  </main>
+  <script type="module" src="/src/battle-ui.js"></script>
+</body>
+</html>

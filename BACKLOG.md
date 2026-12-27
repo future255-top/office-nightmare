@@ -44,9 +44,12 @@
   - [ ] 20h / 2.01.3c Controller, deterministický replay, event queue a ochrana pred dvojklikom; napojenie pravidiel a profilu na HUD/renderer, testy.
     - [x] 20h.1 / 2.01.3c1 Controller/read model, revision guard, event queue, skip/timeout, replay. 50/50 unit, build, 3/3 controller browser runtime, 3/3 kalibračný smoke + 2/2 fallback PASS (27.12.2026).
     - [x] 20h.2 / 2.01.3c2 Session a campaign/profile-storage integrácia, persist výsledku pred animáciou, retry, odmena, potvrdený reset a obnova pri chybe. 65/65 unit, build, 3/3 session browser runtime/localStorage reload/reset a regresné browser smoke PASS (27.12.2026).
-    - [ ] 20h.3 / 2.01.3c3 Vizuály HUD/ovládania a animácie na výslovné schválenie v chate; potom integrácia HUD/renderer a ovládania. Návrh bojového rozhrania A2 (revízia A: matematický Chronos, mladší vzhľad, zvýraznenie platných hrdinov po výbere support karty) predložený 27.12.2026, čaká na schválenie (iba koncept).
+    - [ ] 20h.3 / 2.01.3c3 Vizuály HUD/ovládania a animácie na výslovné schválenie v chate; potom integrácia HUD/renderer a ovládania. Návrh bojového rozhrania A2 (revízia A) výslovne schválený 27.12.2026; finálne assety, modely a animácie schváliť samostatne.
       - [x] 20h.3b / 2.01.3c3b Prvý klik vyberie kartu, druhý klik na hrdinu (support) či bossa (útok) ju aktivuje. Programová targeting vrstva a testy 77/77 unit, build, 3/3 browser runtime (27.12.2026).
       - [ ] 20h.3c / 2.01.3c3c Zviazať výber kariet a klik/dotyk na skutočné 3D entity, zvýrazniť oprávnené ciele po schválení vizuálu, overiť skutočné ovládanie.
+        - [x] 20h.3c1 / 2.01.3c3c1 battle.html technický HUD A2, Three.js raycast, ovládanie/HP a pevná aréna s proxy. 78/78 unit, build, 5/5 battle browser a 5/5 calibration regresia PASS.
+        - [ ] 20h.3c2 / 2.01.3c3c2 Integračné UI testy oboch bossov, odmien, výberu tímu, uloženia/resetu a prechodov.
+        - [ ] 20h.3c3 / 2.01.3c3c3 Presentation eventy/animácie po schválení vizuálu, testy.
 
   - [ ] 20i / všetky grafické podbloky 2.0: povinný vizuálny návrh v chate a výslovné schválenie pred finálnou tvorbou/implementáciou; scény, menu/HUD, karty, hrdinovia, bossovia, modely, animácie, efekty a ostatná grafika. Revízie znovu predložiť, zaznamenať schvaľovací stav. Trvalé akceptačné pravidlo podľa AGENTS.md (2026-12-27).
 

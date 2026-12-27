@@ -1,0 +1,146 @@
+import './battle-ui.css';
+import {createGameSession} from './game/game-session.js';
+import {createCardTargeting} from './game/card-targeting.js';
+import {mountBattleRenderer} from './battle-renderer.js';
+
+const $=id=>document.getElementById(id);
+const arena=document.querySelector('.arena');
+let session,targeting,renderer,errorText='',disposed=false,queued=false,projection={};
+const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
+const button=(text,action,disabled=false)=>{
+  const e=node('button',text);e.type='button';e.disabled=disabled;e.addEventListener('click',action);return e;
+};
+const percent=(hp,max)=>max?Math.max(0,Math.min(100,hp/max*100))+'%':'0%';
+const errors={INVALID_TARGET:'Neplatný cieľ.',NO_CARD_SELECTED:'Najprv vyber kartu.',NOT_ENOUGH_ENERGY:'Nedostatok energie.',BUSY:'Počkaj na dokončenie akcie.',STALE_SESSION:'Stav sa zmenil.',STALE_SELECTION:'Výber sa zmenil.',STORAGE_WRITE_FAILED:'Uloženie zlyhalo.',STORAGE_UNAVAILABLE:'Úložisko nie je dostupné.',CORRUPT_PROFILE:'Poškodené uloženie.',RESET_CANCELLED:'Nová hra bola zrušená.',STALE_PROFILE:'Profil sa zmenil v inom okne. Vráť sa k uloženému profilu.'};
+function message(code){return errors[code]??String(code??'');}
+function queueRender(){
+  if(queued||disposed)return;queued=true;
+  queueMicrotask(()=>{queued=false;if(session&&targeting&&!disposed)render();});
+}
+function finish(result){errorText=result.ok?'':message(result.error);render();return result;}
+async function chooseTarget(id,token=targeting.snapshot().token){
+  const result=await targeting.clickTarget(id,token);if(!disposed)finish(result);
+}
+function chooseCard(id,token){finish(targeting.selectCard(id,token));}
+function run(action){const result=action(session.snapshot().revision);finish(result);}
+function project(positions){
+  projection=positions;
+  for(const el of document.querySelectorAll('[data-entity]')){
+    const p=positions[el.dataset.entity];
+    if(p){el.dataset.hitX=String(p.x);el.dataset.hitY=String(p.y);}
+    else{delete el.dataset.hitX;delete el.dataset.hitY;}
+  }
+}
+function targetButton(el,id,selection,color){
+  el.dataset.entity=id??'';
+  const valid=!!id&&selection.eligibleTargetIds.includes(id);
+  el.disabled=!valid;el.classList.toggle('targetable',valid);
+  el.style.setProperty('--target-color',color);
+  el.setAttribute('aria-disabled',String(!valid));
+}
+const effectText=e=>{
+  switch(e.type){
+    case 'damage':return e.amount+' útok';
+    case 'shield':case 'shieldSelf':return e.amount+' štít';
+    case 'shieldAll':return e.amount+' štít všetkým';
+    case 'heal':return e.amount+' liečenie';
+    case 'healAll':return e.amount+' HP všetkým';
+    case 'draw':return '+'+e.amount+' karty';
+    case 'burn':return e.amount+' spálenie';
+    case 'burnOverTime':return e.amount+' spálenie × '+e.turns;
+    case 'regen':return e.amount+' obnova × '+e.turns;
+    case 'redirect':return 'Presmeruj útok';
+    case 'weaken':return '−'+e.amount+' útok bossa';
+    default:return e.type;
+  }
+};
+function makeCard(card,selection){
+  const el=button(undefined,()=>chooseCard(card.id,selection.token),!card.enabled);
+  el.className='card-btn';el.style.setProperty('--hero',card.color);
+  el.dataset.cardId=card.id;el.dataset.selected=String(selection.selectedCardId===card.id);
+  el.setAttribute('aria-pressed',el.dataset.selected);
+  el.setAttribute('aria-label',card.name+', energia '+card.cost+', '+card.effects.map(effectText).join(', '));
+  const name=node('span',undefined,'card-name');
+  name.append(node('span',String(card.cost),'cost'),node('span',card.name+(card.rank===2?' II':'')));
+  // Placeholder for each distinct illustration. No unapproved card artwork.
+  const art=node('span',undefined,'card-art');
+  art.append(node('span',card.effects.some(e=>e.type==='damage')?'◆':card.target==='ally'||card.target==='team'?'◇':'▤'),node('small','ART PROXY'));
+  el.append(name,art,node('span',card.effects.map(effectText).join(' + '),'card-effect'));
+  return el;
+}
+function renderQA(s){
+  const box=$('qa-controls'),show=s.stage!=='battle';box.hidden=!show;box.replaceChildren();
+  if(!show)return;
+  const title=node('p','Technické ovládanie kampane · nie finálne menu');
+  const status=node('p'),actions=node('div',undefined,'qa-actions');
+  const add=(text,fn,disabled=false)=>actions.append(button(text,()=>run(fn),disabled));
+  switch(s.stage){
+    case 'new':
+      status.textContent='Začni nový izolovaný 2.0 profil.';
+      add('Nový profil',rev=>session.newGame({},rev));break;
+    case 'ready':case 'result':case 'completed':
+      status.textContent=s.stage==='completed'?'Kampaň dokončená':s.lastResult?.result==='defeat'?'Prehra – zopakuj pokus':'Vyber bossa';
+      for(const b of s.bosses)add(b.name,rev=>session.startBattle({bossId:b.id,team:s.profile.team,seed:99},rev),!b.unlocked);
+      if(s.lastResult?.result==='defeat')add('Zopakovať',rev=>session.retryBattle({},rev));
+      add('Nová hra',rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev));break;
+    case 'interrupted':
+      status.textContent='Prerušený súboj – zopakuj od prvého ťahu.';
+      add('Zopakovať',rev=>session.retryBattle({},rev));
+      add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));break;
+    case 'reward':
+      status.textContent='Vyber jednu odmenu';
+      for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>session.claim({kind:reward.kind,cardId:reward.cardId},rev));break;
+    case 'save-error':
+      status.textContent=message(s.saveError);
+      add('Zopakovať uloženie',rev=>session.retrySave(rev));
+      add('Načítať profil',rev=>session.reload({confirmed:window.confirm('Opustiť neuložený výsledok?')},rev));break;
+    case 'storage-error':
+      status.textContent=message(s.loadError);
+      add('Načítať profil',rev=>session.reload({},rev));
+      if(s.loadError==='CORRUPT_PROFILE')add('Nový profil',rev=>session.newGame({confirmed:window.confirm('Nahradiť poškodený profil 2.0?')},rev));break;
+    default:status.textContent=s.stage;
+  }
+  if(errorText)status.textContent+=' · '+errorText;
+  box.append(title,status,actions);
+}
+function render(){
+  if(disposed||!session||!targeting)return;
+  const s=session.snapshot(),sel=targeting.snapshot(),view=s.battle?.view;
+  const selected=view?.hand.find(c=>c.id===sel.selectedCardId);
+  const targetColor=selected?.color??'#62d9ff';
+  // A2 uses blue for an ally target; attack and utility follow the card color.
+  const color=selected?.target==='ally'||selected?.target==='team'?'#62d9ff':targetColor;
+  $('level').textContent='LEVEL '+(s.bosses.find(b=>b.id===view?.boss.id)?.level??'—');
+  $('turn').textContent='ŤAH '+(view?.turn??'—');
+  $('boss-name').textContent=view?.boss.name??'Office Nightmares 2.0';
+  $('boss-fill').style.width=percent(view?.boss.hp,view?.boss.maxHp);
+  $('boss-health').textContent=view?view.boss.hp+' / '+view.boss.maxHp+(view.boss.shield?' · štít '+view.boss.shield:''):'—';
+  const boss=$('boss-target');targetButton(boss,view?.boss.id,sel,color);
+  boss.onclick=()=>chooseTarget(view.boss.id,sel.token);
+  const intent=view?.intent;
+  $('intent').textContent=intent?intent.name+' · '+intent.amount+(intent.targets.length?' → '+intent.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id).join(', '):''):'Technický prototyp';
+  const heroes=$('heroes');heroes.replaceChildren();
+  for(const h of view?.heroes??[]){
+    const el=button(undefined,()=>chooseTarget(h.id,sel.token));
+    el.className='hero-target';el.dataset.fallen=String(h.hp===0);el.style.setProperty('--hero',h.color);
+    const meter=node('span',undefined,'meter'),fill=node('span'),txt=node('span',h.hp+' / '+h.maxHp+(h.shield?' · štít '+h.shield:''));
+    fill.style.width=percent(h.hp,h.maxHp);meter.append(fill,txt);el.append(node('strong',h.name),meter);targetButton(el,h.id,sel,color);heroes.append(el);
+  }
+  $('energy').textContent=(view?.energy??'—')+'/4';$('draw').textContent='Balík '+(view?.drawCount??'—');$('discard').textContent='Odklad '+(view?.discardCount??'—');
+  const hand=$('hand');hand.replaceChildren();hand.style.setProperty('--count',Math.max(1,view?.hand.length??0));
+  for(const card of view?.hand??[])hand.append(makeCard(card,sel));
+  const end=$('end-turn');end.disabled=!view?.endTurnEnabled||s.busy||s.stage!=='battle';
+  end.onclick=async()=>finish(await session.dispatch({type:'endTurn'},s.revision));
+  $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':s.stage==='battle'?'Vyber kartu':'');
+  renderQA(s);renderer?.sync(view,sel,color);project(projection);
+}
+
+let storage;try{storage=window.localStorage;}catch{}
+session=createGameSession({storage,publish:queueRender});
+targeting=createCardTargeting(session);
+renderer=mountBattleRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&targeting.snapshot().canCancel){e.preventDefault();finish(targeting.cancel(targeting.snapshot().token));}});
+function dispose(){if(disposed)return;disposed=true;renderer.dispose();session.dispose();}
+window.addEventListener('pagehide',event=>{if(!event.persisted)dispose();});
+if(import.meta.hot)import.meta.hot.dispose(dispose);
+render();

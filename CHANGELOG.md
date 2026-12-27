@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: A2 schválené, technický bojový HUD (nepublikovaný)
+- Nový izolovaný battle.html s HUD podľa schváleného rozloženia A2, skutočnými kartami/session, výberom cieľa cez Three.js raycast/HP tlačidlá, klávesnicou a WebGL fallback. Testovacia geometria a card art proxy, nie finálne modely/arty/animácie ani menu. 78/78 unit, multi-entry build, 5/5 battle UI browser + 5/5 kalibračný smoke PASS. Verejná 1.x nezmenená.
+
 ## 2026-12-27 – 2.0: revízia vizuálu HUD A2 (návrh, bez implementácie)
 - Predložený v chate upravený mockup bojového rozhrania s matematickým Chronosom, mladšou siluetou a výberom platného spojenca pri podpornej karte. Čaká na schválenie; kód a verejný playtest 1.x nezmenené.
 

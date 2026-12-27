@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.3c3 – najprv návrh bojového HUD/ovládania a vizuálov na výslovné schválenie v chate, potom napojenie HUD/renderer. 2.01.3c1/c2 controller, replay, session a uloženia sú implementované a izolovane otestované. Žiadne nasadenie na verejný playtest 1.x.
+2.01.3c3c2 – integračné UI testy celej dvojlevelovej kampane, odmeny, výber 3/4, retry/reset, uloženie a prechody. A2 layout schválený a technický battle.html funkčný, nové grafické návrhy zvlášť. 2.01.3c1/c2 controller, replay, session a uloženia sú implementované. Žiadne nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -56,3 +56,7 @@ node tests/simulate-campaign.mjs
 ## Dvojkrokový výber cieľa (2.01.3c3b)
 
 `src/game/card-targeting.js`: vyber kartu, potom klikni na platnú entitu. Útok → boss, jednoúčelový support → živý spojenec, tímový efekt → ľubovoľný živý spojenec, utility/self → vlastník karty. Žiadny zásah do enginu pri prvom alebo nesprávnom kliku. Revízie blokujú dvojklik/stale. [TARGETING_BASELINE.md](TARGETING_BASELINE.md). DOM/Three.js raycast sa pripojí až po schválení vizuálov.
+
+## Technický bojový prototyp A2 (2.01.3c3c1)
+
+Po schválení obrazového návrhu A2 má Vite samostatný vstup `battle.html`: otvor `/battle.html` na lokálnej adrese vypísanej `npm run dev` alebo `npm run preview`. Hrateľný boj cez raycast/HP tlačidlá, skutočné karty a session profil, pevný HUD; viditeľne označené testovacie modely a art proxy. Kalibračná `index.html` ostáva dostupná. Žiadna publikácia. Podrobnosti [BATTLE_UI_BASELINE.md](BATTLE_UI_BASELINE.md).
