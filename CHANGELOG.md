@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 – 01.6 / v1.0
+- Regresný audit všetkých 6 bossov, 9 hrdinov, 30 WebP, 10 vložených príbehových obrázkov a 14 MP3; všetky pôvodné médiá nezmenené.
+- Pri chybe atlasu alebo renderovania funkčná statická bojová scéna so správnym bossom a zostavou; nezávislé načítanie útočných póz, rezervné obrázky mapy a príbehu, opakovateľné načítanie zvukov.
+- Testy 8/8 PASS, overenie obtiažností PASS (100/99/84 dokončených zo 100 kampaní), browser QA všetkých bossov a hrdinov, útoku a protiútoku a umelého výpadku atlasu. Hardvérové WebGL a fyzický mobil neoverené.
+- Publikované Sites v10, public, commit 9cc9471a60ee5dbee137864212c75473e2b32d9b. Celý blok 01 dokončený.
+
 ## 2026-12-27 – 01.5 / v0.9
 - Po prehre priamo retry, zmena tímu, mapa (zachovaná miestnosť), obchod a výbava; pokračovanie s nezmeneným uloženým progresom.
 - Opakované víťazstvo má samostatný výsledok, coiny bez ďalšej trvalej odmeny. Zjednotený náhľad a skutočná výplata (18 %, min. 15).

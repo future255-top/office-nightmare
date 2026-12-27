@@ -1,5 +1,7 @@
 # Aktualizačné bloky
 
+Stav 27.12.2026: **1/8 blokov dokončených** – blok 01 (podbloky 01.1–01.6), v1.0. Nasleduje 02.1 (Hero Management: detail hrdinu medzi bojmi).
+
 | Blok | Názov | Rozsah backlogu |
 |---|---|---|
 | 01 | Foundation & Stability | 1,4,5,7,9,11,19; záloha ako prvá |

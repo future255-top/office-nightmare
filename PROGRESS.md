@@ -1,5 +1,16 @@
 # Stav k 27.12.2026
 
+## Checkpoint 01.6 – Foundation & Stability: regresný audit assetov
+- Stav: 01.1–01.6 dokončené; 1/8 celých aktualizačných blokov.
+- Verzia hry v1.0, Sites verzia 10, zdrojový commit 9cc9471a60ee5dbee137864212c75473e2b32d9b; úspešne publikované na existujúcom playtest URL s verejným prístupom.
+- Záloha v0.9 pred zásahom: Sites commit a530fe5cd64137d3066b03334d08a9d933399c05, GitHub commit d96fc2acd8dc97cc7ceff76d0a2bd0961238924a; lokálny ZIP archív overený.
+- Overených 30 WebP, 10 vložených JPEG príbehov, 14 MP3, všetky odkazy na assety a atlasové bunky pre 6 bossov a 9 hrdinov. Úplná dekódovateľnosť obrázkov a zvukov, neprázdne atlasové bunky. Pôvodné obrázky, hudba a audio súbory ostali nezmenené.
+- Pri nedostupnom základnom atlase, kontexte alebo chybe renderovania hra použije statický náhradný obraz konkrétneho bossa a zostavy; skryje ho až po úspešnom vykreslení scény. Voliteľné útočné atlasy sa načítavajú nezávisle. Mapa pri chybe samostatného obrázka použije atlas; príbeh pri chybe vloženého obrázka skúsi pôvodný WebP, následne titulok s čitateľným dejom. Neúspešné načítanie zvuku sa necachuje natrvalo. Engine, obtiažnosť, progres, ekonomika a pôvodné médiá bez zmien.
+- Zmenené: dist/audio.js, dist/game.js, dist/index.html, dist/motion.js, dist/v6.css, tests/controller.test.cjs a nový tests/assets.test.cjs.
+- Test: `node --test tests/*.test.cjs` – 8/8 PASS; nový audit assetov vrátane simulácie nedostupného atlasu, voliteľných póz, straty kontextu, statickej rezervy, opakovaného načítania zvuku a príbehového obrázka. `node tests/difficulty.test.cjs --verify` – PASS (100/99/84 zo 100 simulovaných kampaní; 600/621/761 pokusov; nezmenené oproti v0.9). Syntax, whitespace a úplné dekódovanie médií PASS.
+- Browser QA: na 320×568, 390×844, 510×936 overené všetky mapové obrázky, šesť bossov a deväť hrdinov v bojových scénach; úmyselne nedostupný atlas pri Audit Archon → statická scéna so správnym bossom, všetky tri postavy a hrateľná karta; normálne scény, útok a protiútok v 2D režime funkčné. WebGL strata kontextu overená automatizovane, hardvérové WebGL, fyzický mobil a subjektívny mix zvuku neoverené; širší bod 06 ostáva otvorený.
+- Ďalší blok 02 Hero Management, podblok 02.1: audit a základ detailu hrdinu medzi bojmi (backlog 17); následne výbava, porovnanie a perzistencia, rozdelené do menších podblokov.
+
 ## Checkpoint 01.5 – Foundation & Stability: prehra, farmenie a nová hra
 - Stav: 01.1–01.5 dokončené; 0/8 celých aktualizačných blokov.
 - Verzia hry v0.9, Sites verzia 9, zdrojový commit a530fe5cd64137d3066b03334d08a9d933399c05; úspešne publikované na existujúcom playtest URL s verejným prístupom.

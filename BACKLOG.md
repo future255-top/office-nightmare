@@ -10,7 +10,7 @@
 - [ ] 08 Zobraziť všetky dostupné kombá pre zostavu, zvýrazniť vhodné karty, názov, efekt, animáciu.
 - [x] 09 Prehra nesmie resetovať hru: retry, zmena zostavy, návrat na zvolenú mapovú miestnosť a farmenie, obchod/výbava. Zachované progres, mince, odomknutia, permanentné bonusy. Opakované víťazstvo dá presné coiny (18 %, min. 15), bez ďalšej trvalej odmeny. 7/7 testov PASS, browser QA prehry Level 4 na troch viewportoch. Publikované v0.9. (2026-12-27)
 - [ ] 10 Po finálnom bossovi príbehový epilóg, rozhovory hrdinov, kancelársky humor, záverečné štatistiky.
-- [ ] 11 Regresný test načítania obrázkov bossov (aktuálne podľa používateľa fungujú).
+- [x] 11 Regresný audit načítania obrázkov všetkých šiestich bossov, deviatich hrdinov, 30 WebP, 10 vložených príbehových JPEG a 14 MP3. Náhradné vykreslenie pri chybe atlasu/kontextu, obnoviteľné načítanie zvuku a príbehových obrázkov; 8/8 testov PASS, browser QA troch viewportov vrátane simulovaného výpadku, v1.0. Fyzické zariadenia a širší audit ostávajú v bode 06. (2026-12-27)
 - [ ] 12 Prológ aj epilóg: automatický motion comic, 2.5D parallax, živé postavy, pohyb kamery, plynulé prechody, hudba, dialógové bubliny smerujúce k hovoriacemu, časovanie podľa textu, Pause/Resume/Skip. Prológ 60–90 s, epilóg 45–75 s, 5–8 scén (schválený koncept). Epilóg podľa víťaznej zostavy. Referencie na ďalšie overenie: Gravity Rush 2, E.X. Troopers, Max Payne 2.
 - [ ] 13 Každá dvojica z 10 hrdinov má vlastné kombo (45). Tri hrdinovia tvoria 3 dvojice; používateľ chce 2 použiteľné kombá v boji, návrh výberu dvoch pred bojom zatiaľ nepotvrdený. Rôzne damage, heal, shield, taktické efekty, vlastné animácie a zvuky.
 - [ ] 14 Desať bossov podľa BOSSES.md; unikátne tematické útoky a stupňovanie mechaník.

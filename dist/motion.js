@@ -3,7 +3,7 @@ window.NightmareMotion=(()=>{
 let canvas=document.getElementById('actors'),stage=document.getElementById('battle'), gl=null, ctx=null, prog=null, mesh=null, vao=null, shaderLoc={}, actors={}, bosses=[], attackActors={}, attackBosses=[], ready=false, active=false, state=null, frame=0, anims={}, bossAnim=null, last=0;
 const ids=['aegis','chronos','ember'];
 const mode=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const load=s=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=s});
+const load=s=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Asset could not load: '+s));i.src=s});
 function scratch(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function crop(image,x,y,w,h){const c=scratch(w,h);c.getContext('2d').drawImage(image,x,y,w,h,0,0,w,h);return c}
 function sliceHeroes(img){
@@ -49,23 +49,52 @@ function makeProgram(){
  mesh=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(grid),gl.STATIC_DRAW);mesh.count=grid.length/2;const uv=gl.getAttribLocation(prog,'a_uv');gl.enableVertexAttribArray(uv);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,0);
  for(const key of ['rect','time','kind','idx','pose','hurt','cast','idle','texture','alpha','color','flip'])shaderLoc[key]=gl.getUniformLocation(prog,'u_'+key);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
- }catch(e){if(gl){const replace=canvas.cloneNode();canvas.replaceWith(replace);canvas=replace;gl=null}ctx=canvas.getContext('2d')}
+ }catch(e){if(gl){const replace=canvas.cloneNode();canvas.replaceWith(replace);canvas=replace;gl=null}try{ctx=canvas.getContext('2d')}catch{ctx=null}}
 }
 function tex(img){const o={img,ratio:img.width/img.height};if(gl){o.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o.texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)}return o}
-makeProgram();
+const fallbackBoss=document.getElementById('fallbackBoss'),fallbackArt=document.getElementById('fallbackBossArt'),fallbackName=document.getElementById('fallbackBossName'),fallbackHeroes=document.getElementById('fallbackHeroes');
+let fallbackSprite=null,fallbackTeam='';
+function showFallback(){stage.classList.remove('motion-ready');stage.dataset.renderer='fallback'}
+function disableMotion(error){ready=false;if(frame)cancelAnimationFrame(frame);frame=0;showFallback();if(error)console.warn('Battle animation unavailable; static scene active',error)}
+function updateFallback(s){
+ if(!s)return;
+ const sprite=s.config.sprite;
+ if(fallbackSprite!==sprite){
+  fallbackSprite=sprite;fallbackBoss.className='fallback-boss boss'+sprite;fallbackName.textContent=s.config.boss;
+  fallbackArt.classList.remove('hidden');fallbackArt.alt=s.config.boss;
+  fallbackArt.onerror=()=>{fallbackBoss.classList.add('art-failed');fallbackArt.classList.add('hidden')};
+  fallbackArt.onload=()=>{fallbackBoss.classList.remove('art-failed');fallbackArt.classList.remove('hidden')};
+  fallbackArt.src='assets/map-boss-'+sprite+'.webp?v=4';
+ }
+ const signature=s.heroes.map(h=>h.id+':'+(h.hp>0)).join('|');if(signature===fallbackTeam)return;fallbackTeam=signature;
+ fallbackHeroes.replaceChildren(...s.heroes.map(h=>{const el=document.createElement('div'),photo=document.createElement('span'),name=document.createElement('strong');el.className='fallback-hero'+(h.hp>0?'':' defeated');photo.className='portrait '+h.id;name.textContent=h.name;el.append(photo,name);return el}));
+}
+makeProgram();showFallback();
+canvas.addEventListener('webglcontextlost',()=>disableMotion('Graphics context lost'));
 function cells(img,cols,rows){const out=[];for(let i=0;i<cols*rows;i++){const w=Math.floor(img.width/cols),h=Math.floor(img.height/rows);out.push(tex(crop(img,(i%cols)*w,Math.floor(i/cols)*h,w,h)))}return out}
-Promise.all([load('assets/hero-action.webp?v=5'),load('assets/hero-action2.webp?v=5'),load('assets/boss-action.webp?v=5')]).then(([a,b,c])=>{cells(a,3,1).forEach((o,i)=>attackActors[ids[i]]=o);cells(b,3,2).forEach((o,i)=>attackActors[['oracle','elixir','nox','volt','hex','nexus'][i]]=o);attackBosses=cells(c,3,2)}).catch(e=>console.warn('Action poses unavailable',e));
-Promise.all([load('assets/hero-sprites.webp'),load('assets/boss-sprites.webp'),load('assets/hero-sprites-rear.webp?v=4').catch(()=>load('assets/hero-sprites2.webp')),load('assets/boss-sprites2.webp')]).then(([h,b,h2,b2])=>{sliceHeroes(h).forEach((a,i)=>actors[ids[i]]=tex(a));let hw=Math.floor(h2.width/3),hh=Math.floor(h2.height/2);['oracle','elixir','nox','volt','hex','nexus'].forEach((id,i)=>actors[id]=tex(crop(h2,(i%3)*hw,Math.floor(i/3)*hh,hw,hh)));let bw=Math.floor(b.width/2),bh=Math.floor(b.height/2);bosses=[0,1,2,3].map(i=>tex(crop(b,(i%2)*bw,Math.floor(i/2)*bh,bw,bh)));bosses.push(...[0,1].map(i=>tex(crop(b2,i*Math.floor(b2.width/2),0,Math.floor(b2.width/2),b2.height))));ready=true;stage.classList.add('motion-ready');if(active&&!frame)frame=requestAnimationFrame(loop)}).catch(e=>console.warn('Battle sprites could not load',e));
+// Optional poses load independently: one failed download must not disable the other poses.
+load('assets/hero-action.webp?v=5').then(a=>cells(a,3,1).forEach((o,i)=>attackActors[ids[i]]=o)).catch(e=>console.warn('Starter action poses unavailable',e));
+load('assets/hero-action2.webp?v=5').then(b=>cells(b,3,2).forEach((o,i)=>attackActors[['oracle','elixir','nox','volt','hex','nexus'][i]]=o)).catch(e=>console.warn('Additional action poses unavailable',e));
+load('assets/boss-action.webp?v=5').then(c=>{attackBosses=cells(c,3,2)}).catch(e=>console.warn('Boss action poses unavailable',e));
+Promise.all([load('assets/hero-sprites.webp'),load('assets/boss-sprites.webp'),load('assets/hero-sprites-rear.webp?v=4').catch(()=>load('assets/hero-sprites2.webp')),load('assets/boss-sprites2.webp')]).then(([h,b,h2,b2])=>{
+ if(!gl&&!ctx)throw Error('No drawing context available');
+ if(gl?.isContextLost())throw Error('Graphics context lost');
+ sliceHeroes(h).forEach((a,i)=>actors[ids[i]]=tex(a));let hw=Math.floor(h2.width/3),hh=Math.floor(h2.height/2);['oracle','elixir','nox','volt','hex','nexus'].forEach((id,i)=>actors[id]=tex(crop(h2,(i%3)*hw,Math.floor(i/3)*hh,hw,hh)));
+ let bw=Math.floor(b.width/2),bh=Math.floor(b.height/2);bosses=[0,1,2,3].map(i=>tex(crop(b,(i%2)*bw,Math.floor(i/2)*bh,bw,bh)));bosses.push(...[0,1].map(i=>tex(crop(b2,i*Math.floor(b2.width/2),0,Math.floor(b2.width/2),b2.height))));
+ ready=true;if(active&&!frame)frame=requestAnimationFrame(loop)
+}).catch(disableMotion);
 function sample(anim,t){if(!anim)return 0;let q=(t-anim.start)/anim.duration;if(q<0||q>=1)return 0;return Math.pow(Math.sin(Math.PI*q),1.12)}
 function poseBlend(anim,t){if(!anim||!["attack","cast","block"].includes(anim.type)||mode())return 0;const q=(t-anim.start)/anim.duration;if(q<.12||q>.88)return 0;return Math.min(1,(q-.12)/.12,(.88-q)/.14)}
 function draw(o,r,t,kind,idx,pose,hurt,cast,alpha,color,flip=false){if(!o||alpha<=0)return;const [x,y,w,h]=r;
  if(gl){const q=shaderLoc;gl.bindTexture(gl.TEXTURE_2D,o.texture);gl.uniform1i(q.texture,0);gl.uniform4f(q.rect,x,y,w,h);gl.uniform1f(q.time,t);gl.uniform1f(q.kind,kind);gl.uniform1f(q.idx,idx);gl.uniform1f(q.pose,pose);gl.uniform1f(q.hurt,hurt);gl.uniform1f(q.cast,cast);gl.uniform1f(q.alpha,alpha);gl.uniform1f(q.idle,mode()?0:1);gl.uniform3fv(q.color,color);gl.uniform1f(q.flip,flip?1:0);gl.drawArrays(gl.TRIANGLES,0,mesh.count)}
  else if(ctx){const W=canvas.width,H=canvas.height;ctx.save();ctx.globalAlpha=alpha;ctx.translate((x+w/2)*W,(y+h)*H);ctx.rotate(mode()?0:Math.sin(t*2.2+idx)*.013+hurt*.025);if(flip)ctx.scale(-1,1);ctx.drawImage(o.img,-w*W/2,-h*H,w*W,h*H);ctx.restore()}
 }
-function loop(ms){frame=0;if(!active||!ready||!state)return;frame=requestAnimationFrame(loop);if(ms-last<27)return;last=ms;const bounds=canvas.getBoundingClientRect();if(bounds.width<2||bounds.height<2)return;const dpr=Math.min(devicePixelRatio||1,2),W=bounds.width,H=bounds.height,w=Math.round(W*dpr),h=Math.round(H*dpr);
+function loop(ms){frame=0;if(!active||!ready||!state)return;frame=requestAnimationFrame(loop);if(ms-last<27)return;last=ms;try{renderFrame(ms)}catch(e){disableMotion(e)}}
+function renderFrame(ms){if(gl?.isContextLost())throw Error('Graphics context lost');const bounds=canvas.getBoundingClientRect();if(bounds.width<2||bounds.height<2)return;const dpr=Math.min(devicePixelRatio||1,2),W=bounds.width,H=bounds.height,w=Math.round(W*dpr),h=Math.round(H*dpr);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;if(gl)gl.viewport(0,0,w,h)}
  if(gl)gl.clear(gl.COLOR_BUFFER_BIT);else ctx.clearRect(0,0,w,h);
  const t=ms/1000,b=state.boss,boss=bosses[state.config.sprite],bAtk=bossAnim?.type==='attack'?sample(bossAnim,ms):0,bHit=bossAnim?.type==='hurt'?sample(bossAnim,ms):0;
+ if(!boss||state.heroes.some(h=>!actors[h.id]))throw Error('Battle sprite missing for current encounter');
  const bossKind=state.config.sprite===0?1:2;
  const bh=Math.min(H*.86,W*.96/boss.ratio),bw=bh*boss.ratio,bx=(W-bw)/2,by=H*.018;
  const bossAlpha=b.hp>0?1:Math.max(.09,.65-bHit*.4);
@@ -84,11 +113,12 @@ function loop(ms){frame=0;if(!active||!ready||!state)return;frame=requestAnimati
 
  }
 
+ stage.classList.add('motion-ready');stage.dataset.renderer=gl?'webgl':'2d';
 }
-function setState(s){state=s}
-function show(s){state=s;active=true;if(ready&&!frame)frame=requestAnimationFrame(loop)}
+function setState(s){state=s;updateFallback(s)}
+function show(s){state=s;updateFallback(s);active=true;if(ready&&!frame)frame=requestAnimationFrame(loop)}
 function hide(){active=false;if(frame)cancelAnimationFrame(frame);frame=0}
-function reset(s){state=s;anims={};bossAnim=null}
+function reset(s){state=s;anims={};bossAnim=null;showFallback();updateFallback(s)}
 function act(card,events){
  const time=performance.now(),offense=events.some(e=>e.type==="damage");anims[card.hero]={type:offense?"attack":"cast",start:time,duration:1000};
  for(const e of events){if(e.type==="damage")bossAnim={type:"hurt",start:time+350,duration:670};if(e.target!=="boss"&&e.target!==card.hero&&["block","heal","energy"].includes(e.type))anims[e.target]={type:e.type==="block"?"block":"cast",start:time+250,duration:730}}

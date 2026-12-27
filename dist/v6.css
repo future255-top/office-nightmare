@@ -161,3 +161,29 @@
 .reset-confirm .modal .secondary {border-color:#d0827a;color:#ffcbba;background:#472136}
 .reset-confirm .modal p b {color:#f7d8c6}
 @media(max-height:650px){.modal .score-row{margin:8px 0}.modal .btn{margin-top:7px}.modal .modal-sigil{width:42px;height:42px;font-size:23px;margin-bottom:6px}.modal h2{margin-bottom:5px}}
+
+/* v1.0 – battle stays readable even when a sprite atlas or GPU is unavailable. */
+.battle .arena-art {background-image:url('assets/office-stage.webp');background-size:cover;background-position:center 55%;transform:none}
+.battle[data-level="2"] .arena-art {filter:hue-rotate(25deg) saturate(.85)}
+.battle[data-level="3"] .arena-art {filter:hue-rotate(322deg) saturate(1.05)}
+.battle[data-level="4"] .arena-art {filter:hue-rotate(310deg) saturate(1.05) brightness(.77)}
+.battle[data-level="5"] .arena-art {filter:hue-rotate(293deg) saturate(.9)}
+.battle[data-level="6"] .arena-art {filter:hue-rotate(40deg) brightness(.77)}
+.arena-fallback {position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,36%);gap:2px;z-index:-1;pointer-events:none}
+.motion-ready .arena-fallback {display:none}
+.fallback-boss {min-width:0;min-height:0;position:relative;display:grid;place-items:center;isolation:isolate}
+.fallback-boss img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #090511)}
+.fallback-boss strong {position:absolute;bottom:2px;max-width:95%;padding:2px 6px;border-radius:4px;background:#170c25c9;color:#f5dcff;font-size:clamp(10px,2.4vw,14px);line-height:1.15;text-align:center}
+.fallback-heroes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;justify-items:center;min-height:0;padding:0 6px 4px;align-items:end}
+.fallback-hero {display:grid;grid-template-rows:minmax(0,1fr) auto;max-width:100%;width:min(95%,100px);height:100%;min-height:0;text-align:center}
+.fallback-hero .portrait {min-height:0;display:block;background-repeat:no-repeat;background-size:322% auto;border:1px solid #ba94d88c;border-radius:7px;box-shadow:0 4px 8px #0007;background-color:#251630}
+.fallback-hero strong {font-size:clamp(10px,2.3vw,12px);line-height:1.2;color:#fff4ff;background:#170c25c9}
+.fallback-hero.defeated {opacity:.25;filter:grayscale(1)}
+.fallback-boss.art-failed::before,.room-art.art-failed::before {content:"";position:absolute;inset:0;background-image:url('assets/boss-sprites.webp');background-size:200% 200%;background-repeat:no-repeat;z-index:-1}
+.boss0.art-failed::before {background-position:0 0}.boss1.art-failed::before {background-position:100% 0}
+.boss2.art-failed::before {background-position:0 100%}.boss3.art-failed::before {background-position:100% 100%}
+.boss4.art-failed::before,.boss5.art-failed::before {background-image:url('assets/boss-sprites2.webp');background-size:200% 100%}
+.boss4.art-failed::before {background-position:0 0}.boss5.art-failed::before {background-position:100% 0}
+.fallback-boss.art-failed::before {width:min(100%,36dvh);aspect-ratio:1;max-height:100%;margin:auto}
+.room-art.art-failed::before {z-index:0}
+.story-art-fallback {position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:radial-gradient(ellipse,#4b265e,#160e25 72%);color:#e6c6ff;font-size:24px;font-weight:800}

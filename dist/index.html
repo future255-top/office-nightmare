@@ -11,16 +11,16 @@
 <link rel="stylesheet" href="v3.css?v=5">
 <link rel="stylesheet" href="v4.css?v=5">
 <link rel="stylesheet" href="v5.css?v=6">
-<link rel="stylesheet" href="v6.css?v=9">
+<link rel="stylesheet" href="v6.css?v=10">
 <script src="engine.js?v=9" defer></script>
-<script src="motion.js?v=7" defer></script>
-<script src="audio.js?v=5" defer></script>
-<script src="game.js?v=9" defer></script>
+<script src="motion.js?v=10" defer></script>
+<script src="audio.js?v=10" defer></script>
+<script src="game.js?v=10" defer></script>
 </head>
 <body>
 <main id="game" class="game" data-screen="menu" aria-label="Office Nightmare">
 <section id="menuScreen" class="menu-screen">
-  <div class="menu-nav"><span>AFTER HOURS v0.9</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
+  <div class="menu-nav"><span>AFTER HOURS v1.0</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
   <div class="menu-art"></div>
   <div class="menu-bottom">
     <div class="title-lockup"><span class="title-mark">◈</span><h1>OFFICE<span>NIGHTMARE</span></h1><p>Kancelária ožíva po zotmení.</p></div>
@@ -45,7 +45,7 @@
 </section>
 <section id="storyScreen" class="story-screen sub-screen" aria-label="Príbeh">
 <div class="sub-top"><span id="storyEpisode">PROLÓG</span><button id="storySkip" class="menu-secondary">Preskočiť</button></div>
-<div class="story-picture"><img id="storyArt" alt=""><div id="storyPager" class="story-pager"></div></div>
+<div class="story-picture"><img id="storyArt" alt=""><div id="storyArtFallback" class="story-art-fallback hidden" aria-hidden="true"></div><div id="storyPager" class="story-pager"></div></div>
 <div class="story-copy"><h2 id="storyTitle"></h2><p id="storyNarration"></p><div class="dialogue"><strong id="storySpeaker"></strong><p id="storyDialogue"></p></div><div id="storyReward" class="story-reward hidden"></div></div>
 <div class="story-nav"><button id="storyPrev" class="menu-secondary">‹</button><button id="storyShop" class="menu-secondary hidden">Obchod</button><button id="storyNext" class="menu-play">ĎALEJ ›</button></div>
 </section>
@@ -75,6 +75,7 @@
   <div class="arena-stage" id="arenaStage">
     <div class="arena-art"></div><div class="arena-glow"></div>
     <canvas id="actors" class="actors" aria-hidden="true"></canvas>
+    <div id="arenaFallback" class="arena-fallback" aria-hidden="true"><div id="fallbackBoss" class="fallback-boss"><img id="fallbackBossArt" alt=""><strong id="fallbackBossName"></strong></div><div id="fallbackHeroes" class="fallback-heroes"></div></div>
     <div class="arena-vignette"></div>
     <div id="combatFx" class="combat-fx" aria-hidden="true"></div><div id="targetFx" class="target-fx" aria-hidden="true"></div>
     <div class="combat-text" id="combatText" aria-live="polite"></div>

@@ -21,7 +21,7 @@ const assertImage=()=>{const src=el("storyArt").src;assert(src.startsWith("data:
 assert(!elements.has("bossHeads"),"Hydra must not have a separate head HUD");
 assert(elements.has("arenaStage")&&elements.has("battleHud"),"Dedicated arena and HUD regions required");
 assert(html.indexOf('id="battleHud"')<html.indexOf('id="arenaStage"')&&html.indexOf('id="arenaStage"')<html.indexOf('id="actors"'),"HUD must not overlay the actors");
-assert.equal(el("game").dataset.screen,"story");for(let i=0;i<4;i++){assertImage();click("storyNext")}
+assert.equal(el("game").dataset.screen,"story");assertImage();el("storyArt").onerror();assert.equal(el("storyArt").src,"assets/intro-0.webp?v=4");el("storyArt").onerror();assert.equal(el("storyArtFallback").textContent,"Piatok. 17:59.");assert(!el("storyArtFallback").classList.contains("hidden"));run("drawStory()");assert(el("storyArtFallback").classList.contains("hidden"));for(let i=0;i<4;i++){assertImage();click("storyNext")}
 assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[0]});assert.equal(run("profile.difficulty"),"easy");click("startGame");assert.equal(el("game").dataset.screen,"map");
 assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
 for(let level=1;level<=6;level++){
