@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Ember model sheet R1 (nepublikované)
+- Používateľ potvrdil predlohu Ember v hornej strednej bunke; predložený 6-pohľadový návrh s oranžovou ohnivou mágiou, čaká na schválenie. Bez kódových zmien a publikácie.
+
 ## 2026-12-28 – 2.0: Aegis R1 schválený (nepublikované)
 - Používateľ výslovne schválil šesťpohľadový Aegis model sheet. Nasleduje Ember po potvrdení predlohy. Bez zmeny enginu alebo hotového rigu.
 

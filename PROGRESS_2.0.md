@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1c: Ember model sheet R1 – čaká na schválenie
+- Používateľ výslovne potvrdil Ember v hornej strednej bunke montáže. Pred dokumentačnou úpravou parent 899fe8330d13d6b1dedd68b7e79c65ad16062fae, lokálna záloha `Office_Nightmares_v2_before_2.02.1c_docs.json` SHA256 589da92a34f746c3ae3384b0599791406ecbd162ad1e40b119c98c2885457c90.
+- V chate predložený súkromný 2D model sheet R1 (SHA256 0a1e4a915ea3fe39954965d2686e9d5ad555926cc4722402a9c0d308da0b81a6), šesť pohľadov: front/side/back A-pose, idle, ohnivý cast s oranžovými grafovými fragmentmi, bojový postoj po kúzle. Blond bob, bordový sveter, červený šál, tmavé nohavice s manžetami a hnedé členkové topánky; jemný magický pohyb a žiara šálu. Pózy prirodzené, bez zbroje. Štýl zladený s Chronosom a Aegis. Čaká na schválenie/revíziu, nie hotový GLB/rig. Návrh nie je verejne uložený.
+- Bez zmeny enginu/publikácie, nové engine testy sa nespúšťali. Nasleduje schválenie/revízia Ember R1, až potom ďalšia postava.
+
 ## 2026-12-28 – 2.02.1b: Aegis R1 výslovne schválený
 - Používateľ „ano“ potvrdil predložený šesťpohľadový Aegis model sheet R1 SHA256 787cc16ee986363601cac67f3424c9aeef9ef7fb9bede230fdbc8acb7e788ef2. Predloha ľavá horná bunka, civilný outfit a modrá ochranná mágia uzamknuté. Ide o 2D podklad, nie hotový 3D model/rig.
 - Dokumentačný checkpoint parent 2c71bfcb9969f7852321ef10520a51ad3fd9be51, lokálna záloha `Office_Nightmares_v2_before_Aegis_approval_docs.json` SHA256 aab6b98a169a62ae56d781992ca61937d581737727cc88b8762ecb385e321a51. Bez kódu, bez nových engine testov a publikácie. Nasleduje Ember, najprv potvrdiť presnú bunku montáže (navrhnutá horná stredná bunka).
