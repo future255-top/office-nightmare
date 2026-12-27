@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – zmena scope a návrh hrateľnosti MVP
+- Používateľ požaduje prepracovať mechaniku: iba 4 hrdinovia, 2 bossovia v prvej verzii, role Tank/Fighter/Support, tri štartovné karty na každého, nové karty a vylepšenia postupom, slovenské analytické názvy, farba hrdinu (Chronos červená), unikátne obrázky každej karty. Vytvorený [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md) s pracovným návrhom štyroch hrdinov/dvoch bossov, 12 základných a 4 odomykateľných kariet; presné hodnoty a zvyšné návrhy neschválené a neimplementované. Roadmapa prioritizuje MVP, veľký roster/kampaň/kombá odložené.
+- Audit 2.01.1 (prerušený pred konečným checkpointom): lokálny zdroj Sites 15238f0 má 79 tracked súborov; všetkých 79 Git blob SHA sa zhoduje s v2-3d na 1d315cd. 39 WebP, 14 MP3; engine 10 hrdinov, 70 kariet, 5 kômb, 6 bossov, profil schema 6. Node 24.24.0, 12/12 pôvodných test suite súborov PASS. ZIP záloha v1.5 overená unzip, SHA256 bad6d9195ed73894aa09bbb33577077aa59e3b1a1dd413171552cfae6e89097e; trvalý GitHub checkpoint vetva backup/v1.5-before-v2 na 6f009be6161f7c4295f65207b7d883f0195fac30. Browser smoke neprebehol (lokálny Chromium launcher bez binárky); fyzický mobile/desktop test zostáva otvorený. Pôvodná hra nezmenená. Audit dokončiť ako krátky checkpoint, potom 2.01.2/2.01.3 po schválení mechaniky. 0/12 implementačných blokov.
+
+
 ## 2026-12-27 – schválený výtvarný smer: živý low-poly
 - Používateľ poskytol referenčnú montáž deviatich štylizovaných polygonálnych civilných postáv a výslovne požaduje tento živý polygonálny štýl. Má prednosť pred realistickým stvárnením starších konceptov. Záväzné: zámerné fazety, expresívne tváre, prirodzené pózy a oblečenie, jemná mágia, plynulá skutočná 3D animácia, koherentní bossovia a prostredia. Konkrétne outfity a identity ešte potvrdiť; montáž necommitovaná. Dokumentačný checkpoint, 0/12 implementačných blokov dokončených, 1.x kód a nasadenie nezmenené. Ďalší krok: 2.01.1, výtvarne 2.02.1–2.02.2.
 

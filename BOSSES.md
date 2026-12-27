@@ -1,5 +1,8 @@
 # Kampaň – cieľový návrh
 
+## MVP 2.0
+Záväzný počet: iba 2 bossovia. Návrh podľa poradia nižšie: Excel Hydra a Deadline Keeper, dve originálne živé štylizované polygonálne arény/modely. Rozšírenie 3–10 až po výslovnom potvrdení používateľa. Nové slovenské názvy a pracovný návrh útokov: [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md).
+
 Poradie 1–10 je aktuálny návrh po pripomienkach. Excel Hydra musí byť prvá; level 4 je výhradne Power BI, bez tlačiarne. Tlačiareň bola vyradená. Ostatné koncepty overiť voči existujúcej hre.
 
 | Level | Boss | Útoky a mechaniky |

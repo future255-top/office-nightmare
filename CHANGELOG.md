@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: zúženie MVP a nový návrh hrateľnosti (dokumentácia)
+- Prvá verzia obmedzená na 4 hrdinov, 2 bossov, 3 štartovné karty na hrdinu. Vlastné role, nové karty/upgrady, slovenské analytické mená, jedinečné ilustrácie a farby. Návrh pravidiel v GAMEPLAY_2.0.md; rozšírenie odložené. Existujúci zdroj a verejný playtest 1.x nezmenený.
+
 ## 2026-12-27 – 2.0: živý polygonálny štýl (dokumentácia)
 - Záväzná vizuálna referencia: expresívne štylizované low-poly modely v civilnom oblečení s jemnou mágiou, viditeľnými fazetami a skutočnými plynulými animáciami. Upravené výtvarné bloky, pravidlá pre hrdinov, akceptácia vertical slice a backlog; staršie koncepty určujú iba kompozíciu a atmosféru. Referenčný obrázok sa nezverejňuje. Herný kód, assety a nasadenie nezmenené.
 

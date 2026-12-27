@@ -30,3 +30,5 @@
   - [ ] 20a / 2.02.1 Oblečenie všetkých hrdinov 2.0 odvodiť z používateľových súkromných referenčných fotografií (nie náhodných fantasy ani generických kancelárskych outfitov). Fotografie opätovne vyžiadať, priradiť k herným identitám, schváliť koncepty pred modelovaním; do verejného repozitára iba originálne herné assety a dokumentácia bez súkromných fotiek/reálnych mien.
 
   - [ ] 20b / 2.02.1–2.03.2 Živý štylizovaný low-poly podľa používateľovej referenčnej montáže (27.12.2026): výrazné fazety, prirodzené civilné siluety, expresívne tváre a plynulá 3D animácia. Tento smer má prednosť pred realistickým renderovaním starších konceptov. Koherentný vizuál bossov a prostredí; finálnu kvalitu schváliť pri vertical slice. Štýl je schválený, konkrétne modely a outfity zatiaľ nie.
+
+  - [ ] 20c / MVP 2.0 – iba 4 hrdinovia a 2 bossovia do prvého playtestu; zvyšok 10/10 a 45 kômb odložiť. Nové role a 3 štartovné karty/hero, nové karty a level-up, slovenské analytické názvy, jedinečné ilustrácie a individuálne farebné podpisy (Chronos červená). Pracovný návrh [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md), hodnoty ešte schváliť a testovať. Samostatný profil bez zásahu do 1.x.

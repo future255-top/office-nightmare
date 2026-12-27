@@ -1,5 +1,8 @@
 # Hrdinovia
 
+## MVP 2.0 – návrh hrateľnosti
+Iba štyria hrdinovia: Chronos (navrhovaný červený Fighter), Aegis (modrý Tank), Ember (oranžový Fighter), Elixir (zelený Support); roly, štatistiky, tri štartovné karty a návrh ďalších kariet v [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md). Roster a hodnoty čakajú na potvrdenie/testy. Anglické názvy a hodnoty 1.x nižšie sú historický základ, nie predpis 2.0. Zvyšných šesť postáv odložených.
+
 ## Vizuálny smer 2.0
 Pre 3D verziu platí živý expresívny low-poly štýl podľa používateľovej montáže (27.12.2026): viditeľné fazety na modeloch a vlasoch, výrazné tváre, prirodzené pózy, kancelárske oblečenie s malým magickým akcentom, skutočné plynulé 3D animácie. Oblečenie podľa potvrdených referencií; montáž sama neurčuje priradenie outfitov ku konkrétnym hrdinom. Podrobnosti a schvaľovanie: [ROADMAP_2.0.md](ROADMAP_2.0.md). Nižšie uvedené opisy fantasy odevov platia pre 1.x, nie pre 2.0.
 

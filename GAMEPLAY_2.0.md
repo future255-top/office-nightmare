@@ -1,0 +1,51 @@
+# Office Nightmares 2.0 – prototyp novej hrateľnosti
+
+Stav 27.12.2026: záväzné požiadavky používateľa a pracovný návrh na potvrdenie, nie implementované pravidlá.
+
+## Rozsah prvej hrateľnej verzie (MVP)
+- Používateľ výslovne obmedzil prvú verziu na **4 hrdinov, 2 bossov**, kartové kúzla a základný progres. Nevyrábať zvyšné modely, bossov, arény, karty ani veľký systém kômb pred schválením tejto verzie.
+- Každý hrdina začína s presne **3 unikátnymi kartami**, rola je Tank / Fighter / Support; HP, atak a sila/typ kariet podľa role. Nové karty sa odomykajú a získané karty sa dajú postupne vylepšovať.
+- Slovenské názvy všetkých kúziel s odkazmi na analytickú prácu (CRM, reporting, SQL, SAS, Excel, Power BI, kontrola dát, uzávierky). Herné mená hrdinov ostávajú. Každý hrdina má vlastnú farebnú identitu kariet, Chronos červenú. Každé odlišné kúzlo má originálnu unikátnu ilustráciu – nie prefarbenú rovnakú ilustráciu; čitateľný rámec, energetická cena a efekt. Low-poly kancelárska fantasy podľa schváleného výtvarného smeru. Aj bossovia a prostredia v polygonálnom štýle.
+- Navrhovaný prvý roster: Aegis, Chronos, Ember, Elixir, všetci 4 dostupní od štartu prototypu; hráč vyberie 3 na súboj. Bossovia: Excel Hydra, Deadline Keeper (podľa BOSSES.md). Toto priradenie, štatistiky, efekty, cena a odmeny sú **návrh, nie potvrdený balans**.
+- Pôvodný 1.x kartový engine je zdroj auditu a regresie; v2 má vlastné pravidlá a vlastné izolované uloženia. Nesmie prepísať 1.x uloženia ani identifikovať nové karty ako staré bez výslovného mapovania. Migrácia až po schválení novej mechaniky.
+
+## Navrhované štatistiky
+| Hrdina | Rola | HP | ATK | Farba | Identita |
+|---|---|---:|---:|---|---|
+| Chronos | Fighter | 32 | 7 | červená | presné zásahy, manipulácia s balíkom |
+| Aegis | Tank | 48 | 4 | modrá | štíty, presmerovanie útokov |
+| Ember | Fighter | 28 | 9 | oranžová | damage, spálenie a oslabenie |
+| Elixir | Support | 34 | 3 | zelená | liečenie, ochrana, udržateľnosť |
+
+Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každého vznikne 9-kartový balík. Na začiatku ťahu 5 kariet, spoločná energia 4, zahrané/nezahrané karty do odkladu, po vyčerpaní premiešať. Útoky bossa vopred avizované; štíty pohltia damage do konca nasledujúcej boss akcie. Boss vykoná akciu po ukončení hráčovho ťahu. ATK určuje útočné hodnoty (napr. ATK + modifikátor karty); tabuľka uvádza výsledok pri základnej štatistike, nie hodnotu pridanú k ATK druhýkrát. Heal/štít nezávisia priamo od ATK. Bez dodatočnej komplikácie s pasívami/kombami v prvej skúške; pridávať ich po overení základných rolí. Presné pravidlá dohodnúť a simulovať.
+
+## 12 základných kariet (pracovný návrh)
+| ID | Hrdina | Slovenský názov | Energia | Základný efekt | Návrh originálnej ilustrácie |
+|---|---|---|---:|---|---|
+| chrono-rez | Chronos | Časový rez | 1 | 9 damage | červená trhlina v časovej osi záznamov |
+| chrono-posun | Chronos | Posun obdobia | 1 | potiahni 2 karty | červený kalendár skladajúci sa do časových kruhov |
+| chrono-prepocet | Chronos | Spätný prepočet | 2 | 14 damage | hodiny a vizuálny prepočet oživenej tabuľky |
+| aegis-validacia | Aegis | Validácia dát | 1 | 8 štítu zvolenému spojencovi | modrá ochranná kupola nad validovaným dátovým blokom |
+| aegis-duplicity | Aegis | Kontrola duplicít | 1 | 6 damage | modrá čepeľ rozbíja dvojitý dátový klon |
+| aegis-zaloha | Aegis | Záložná kópia | 2 | 5 štítu všetkým živým | tri modré datové kryštály v ochrannom poli |
+| ember-odchylka | Ember | Kritická odchýlka | 1 | 11 damage | oranžový explodujúci odľahlý bod grafu |
+| ember-pretazenie | Ember | Preťaženie výpočtu | 2 | 15 damage + 2 spálenie na najbližšej boss akcii | prehriaty oranžový procesor s plameňmi |
+| ember-formula | Ember | Chybná formula | 1 | nasledujúci útok bossa -3 damage na cieľ (návrh) | prasknutá oranžová formula viažuca bossa |
+| elixir-obnova | Elixir | Obnova dát | 1 | liečenie 7 HP zvolenému spojencovi | zelené regenerujúce fragmenty dát |
+| elixir-hodnoty | Elixir | Doplnenie hodnôt | 2 | liečenie 5 HP každému živému | zelené svetlo vypĺňa prázdne bunky |
+| elixir-korekcia | Elixir | Korekcia výstupu | 1 | 5 damage a 3 štít zvolenému spojencovi | zelený lúč opravuje poškodený výstup |
+
+## Progres – ďalšie 4 karty, návrh pre prvé 2 levely
+Po výhre nad Hydrou získaj odmenu: odomkni jednu novú kartu vybraného hrdinu alebo vylepši jednu existujúcu. Zároveň odomkni druhého bossa. Pri ďalšom postupe/odmene sprístupni ďalšie schopnosti, nikdy bezhranične nafukovať balík. Návrh: 4 odomykateľné karty celkovo v prototype (16 unikátnych ilustrácií spolu), jedna per hrdina, rank II mení efekt karty v predvídateľnej miere, bez ďalšej ilustrácie tej istej schopnosti; upgrade je vizuálne viditeľný rámcom/rankom. Vylepšenia zachovať pri prehre a reštarte; nová hra po potvrdení resetuje výhradne 2.0 profil. Rozhodnúť, ako hráč vybavuje odomknuté karty a získava ďalšie odmeny bez exploitu.
+- Chronos: **Uzávierka obdobia** – silný časový zásah.
+- Aegis: **Ochrana dátového skladu** – presmeruje najbližší jednotarget útok na tank (neovplyvní plošný útok).
+- Ember: **Zlyhanie makra** – silné spálenie v nasledujúcich ťahoch.
+- Elixir: **Automatická obnova** – postupné liečenie.
+
+## 2 bossovia (návrh)
+1. Excel Hydra: tri hlavy, spoločná HP lišta, predvídateľný útok na jedného / plošný trojitý výdych / obnova štítu. Príklad názvov: Kruhový odkaz, Chyba vzorca, Trojitý výdych. Prvá aréna otvorená kancelária.
+2. Deadline Keeper: rast tlaku, avizovaná uzávierka, pri nízkom HP zmena fázy. Príklad názvov: Tlak termínu, Posledná uzávierka, Nadčas. Druhá aréna rokovacia miestnosť. Obaja živé polygonálne 3D modely, vlastné idle, attack, hit a defeat animácie. HP a poškodenie kalibrovať testovaním.
+Obaja musia byť poraziteľní vo viacerých zostavách (4 choose 3 = 4). Pred masovou tvorbou 3D assetov overiť pravidlá izolovaným testovacím prototypom. Rozšírenie na 10 postáv a 10 bossov až po výslovnom súhlase používateľa.
+
+## Testy akceptácie MVP
+Presne 4 hrdinské identity, 2 bossovia, 3 štartovné karty na každého, unikátne ID a ilustrácie všetkých kariet; správne farby, slovenčina, role, damage, HP, energia, balík/odklad a opakovanie; výhra/prvý loot, ďalšia karta, upgrade, unlock druhej arény, retry, save/reload/reset bez zásahu do v1.5; mobile landscape a desktop. Balans 4 trojčlenných zostáv: prvé víťazstvo a druhý boss, rôzne poradia kariet; neoznačiť za schválené pred reálnym playtestom.
