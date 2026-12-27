@@ -68,3 +68,7 @@ Po schválení obrazového návrhu A2 má Vite samostatný vstup `battle.html`: 
 ## Presentation adaptér (2.01.3c3c3b)
 
 Schválené storyboardy B1/B1.1-R1 sú napojené na udalosti cez technický 3D proxy pohyb, štít a animáciu tray. Karty a HP sa prezentujú po jednotlivých udalostiach; engine už medzitým bezpečne commitol výsledok. Na preskočenie počas akcie slúži tlačidlo Preskočiť animáciu alebo Escape; systémové reduced motion je rešpektované. [PRESENTATION_BASELINE.md](PRESENTATION_BASELINE.md). Nie sú to finálne anatomické rigy/GLB ani finálne art assety.
+
+## Stabilita prezentácie (2.01.3c3c3c)
+
+Rozšírené testy in-flight context loss, controller timeout pri neukončenom WAAPI, prepnutie reduced motion, lifecycle, skip/reload pri už uloženej terminálnej výhre. [PRESENTATION_LIFECYCLE_QA.md](PRESENTATION_LIFECYCLE_QA.md). Technický proxy pipeline otestovaný, ďalší krok 2.01.4.

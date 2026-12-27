@@ -6,6 +6,7 @@ const pulse=t=>Math.sin(Math.PI*Math.max(0,Math.min(1,t)));
  * All transient geometry and handlers are released on abort/context loss. */
 export function createProxyMotion({scene,markers,reduced=false,clock=()=>performance.now()}){
   let active=null,disposed=false;
+  const isReduced=()=>typeof reduced==='function'?reduced():reduced;
   const byId=id=>markers.find(m=>m.mesh.visible&&m.mesh.userData.entityId===id);
   function finish(){
     const a=active;if(!a)return;
@@ -19,7 +20,7 @@ export function createProxyMotion({scene,markers,reduced=false,clock=()=>perform
     const mesh=new THREE.Mesh(geometry,material);scene.add(mesh);return mesh;
   }
   function animate(spec,signal){
-    if(disposed||reduced||signal.aborted||!spec.duration||['draw','discard','none'].includes(spec.kind))return Promise.resolve();
+    if(disposed||isReduced()||signal.aborted||!spec.duration||['draw','discard','none'].includes(spec.kind))return Promise.resolve();
     finish();
     const source=byId(spec.source),targets=spec.targets.map(byId).filter(Boolean);
     if(!targets.length)return Promise.resolve();
@@ -39,7 +40,7 @@ export function createProxyMotion({scene,markers,reduced=false,clock=()=>perform
     for(const m of markers){m.mesh.position.x=m.baseX;m.mesh.position.z=m.baseZ;}
     const a=active;if(!a)return;
     const t=Math.max(0,Math.min(1,(ms-a.start)/a.spec.duration));
-    if(a.signal.aborted||t>=1){finish();return;}
+    if(a.signal.aborted||isReduced()||t>=1){finish();return;}
     const {spec,source,targets,objects}=a;
     if((spec.kind==='cast'||spec.kind==='boss')&&source){
       const midpoint=new THREE.Vector3();for(const m of targets)midpoint.add(m.mesh.position);midpoint.divideScalar(targets.length);

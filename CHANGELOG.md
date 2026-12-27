@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: stabilita presentation adaptéra (nepublikované)
+- WAAPI abort robustný aj pri neukončenej animácii, in-flight WebGL fallback, dynamické reduced motion, lifecycle a synchronizácia motion metadát. Testy skip/reload počas už uloženej výhry. 88/88 unit, Vite multi-entry build, 5/5 lifecycle browser, 2/2 presentation browser, 5/5 battle UI + 5/5 kalibračné smoke, 2/2 celé kampane PASS. Finálne rigy, zvuk, fyzické zariadenia a výkon ostávajú. Verejná 1.x nezmenená.
+
 ## 2026-12-27 – 2.0: B1 schválené, technické proxy animácie (nepublikované)
 - Presentation adaptér, HUD synchronizovaný s eventmi, proxy pohyb zdroja a cieľa, štít/heal/hit, deal/discard, skip a reduced motion. 84/84 unit, Vite multi-entry build, 2/2 nové presentation browser, 5/5 battle UI + 5/5 kalibračné smoke, 2/2 celé kampane s prezentáciou PASS. Anatómia finálnych modelov/rigov ostáva na ďalšie výtvarné bloky. Verejná 1.x nezmenená.
 

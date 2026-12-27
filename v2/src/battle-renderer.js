@@ -5,15 +5,16 @@ import {createProxyMotion} from './battle-motion.js';
 export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTargetToken=()=>null,onProjection=()=>{}}){
   let renderer,calibration,observer,motion,frame=0,dead=false;
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let down=null;
   function dispose(){
     if(dead)return;dead=true;cancelAnimationFrame(frame);observer?.disconnect();
     canvas.removeEventListener('pointerdown',onDown);canvas.removeEventListener('pointerup',onUp);
-    canvas.removeEventListener('pointercancel',onCancel);
+    canvas.removeEventListener('pointercancel',onCancel);canvas.removeEventListener('webglcontextlost',onContextLost);
     motion?.dispose();if(calibration)disposeCalibrationScene(calibration);renderer?.dispose();
   }
-  function fail(){dispose();canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';}
+  function fail(){dispose();canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';onProjection({});}
+  function onContextLost(event){event.preventDefault();fail();}
   function onDown(e){if(e.isPrimary&&e.button===0)down={id:e.pointerId,x:e.clientX,y:e.clientY,token:getTargetToken()};}
   function onCancel(){down=null;}
   function onUp(e){
@@ -57,7 +58,7 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
   function tick(ms){
     if(dead)return;
     try{
-      if(!reduced)animateCalibrationScene(calibration,ms/1e3);
+      if(!reduced.matches)animateCalibrationScene(calibration,ms/1e3);
       motion?.tick(ms);draw();frame=requestAnimationFrame(tick);
     }catch{fail();}
   }
@@ -78,8 +79,8 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     }
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    motion=createProxyMotion({scene:calibration.scene,markers:calibration.markers,reduced});
-    canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fail();},{once:true});
+    motion=createProxyMotion({scene:calibration.scene,markers:calibration.markers,reduced:()=>reduced.matches});
+    canvas.addEventListener('webglcontextlost',onContextLost,{once:true});
     canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onCancel);
     observer=new ResizeObserver(resize);observer.observe(viewport);
     viewport.dataset.renderer='three';resize();frame=requestAnimationFrame(tick);

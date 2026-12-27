@@ -10,6 +10,7 @@ const $=id=>document.getElementById(id);
 const arena=document.querySelector('.arena');
 let session,targeting,renderer,presentation,lastSettledView,errorText='',disposed=false,queued=false,projection={};
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionToken=null;
 const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const button=(text,action,disabled=false)=>{
   const e=node('button',text);e.type='button';e.disabled=disabled;e.addEventListener('click',action);return e;
@@ -174,19 +175,33 @@ presentation=createBattlePresentation({
     // Let the session's initial queued busy render settle before DOM tweens.
     await Promise.resolve();
     if(signal.aborted||reducedMotion.matches)return;
+    const token=Symbol('motion');motionToken=token;
+    const cleanup=()=>{if(motionToken!==token)return;motionToken=null;delete arena.dataset.motion;delete arena.dataset.motionSource;delete arena.dataset.motionTargets;};
+    signal.addEventListener('abort',cleanup,{once:true});
     arena.dataset.motion=spec.kind;arena.dataset.motionSource=spec.source??'';arena.dataset.motionTargets=(spec.targets??[]).join(',');
     try{
-      if(spec.kind==='draw'||spec.kind==='discard')await animateTray(spec,signal,$('hand'),document.querySelector('.resources'),{reduced:reducedMotion.matches});
+      if(spec.kind==='draw'||spec.kind==='discard')await animateTray(spec,signal,$('hand'),$(spec.kind==='draw'?'draw':'discard'),{reduced:reducedMotion.matches});
       else await renderer?.animate(spec,signal);
-    }finally{delete arena.dataset.motion;delete arena.dataset.motionSource;delete arena.dataset.motionTargets;}
+    }finally{signal.removeEventListener('abort',cleanup);cleanup();}
   }
 });
 session=createGameSession({storage,publish:queueRender,present:presentation.present});
 
 targeting=createCardTargeting(session);
 renderer=mountBattleRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();finish(targeting.cancel(targeting.snapshot().token));}});
-function dispose(){if(disposed)return;disposed=true;session.dispose();renderer.dispose();presentation.reset();}
-window.addEventListener('pagehide',event=>{if(!event.persisted)dispose();});
+function onKeydown(e){if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();finish(targeting.cancel(targeting.snapshot().token));}}
+function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
+function onPageHide(event){if(event.persisted){session.skipPresentation();}else dispose();}
+function onPageShow(event){if(event.persisted)queueRender();}
+document.addEventListener('keydown',onKeydown);
+window.addEventListener('pagehide',onPageHide);
+window.addEventListener('pageshow',onPageShow);
+reducedMotion.addEventListener('change',onPreferenceChange);
+function dispose(){
+  if(disposed)return;disposed=true;session.dispose();renderer.dispose();presentation.reset();
+  document.removeEventListener('keydown',onKeydown);
+  window.removeEventListener('pagehide',onPageHide);window.removeEventListener('pageshow',onPageShow);
+  reducedMotion.removeEventListener('change',onPreferenceChange);
+}
 if(import.meta.hot)import.meta.hot.dispose(dispose);
 render();

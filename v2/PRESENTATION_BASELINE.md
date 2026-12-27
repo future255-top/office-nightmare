@@ -24,3 +24,5 @@ Premenná CHROMIUM_EXECUTABLE je voliteľná pri nainštalovanom Playwright Chro
 - 5/5 battle UI regresia (vrátane WebGL fallback a straty kontextu pri výbere), 5/5 kalibračné smoke PASS.
 - 2/2 celé kampane cez UI so zapnutým presentation adaptérom (desktop 1280×720 a emulovaný dotyk 844×390): Hydra 4. ťah, Keeper 5. ťah, odmeny, rank II, reload, retry, reset a simulovaná chyba ukladania na desktope PASS.
 - Nasledujúci malý blok 2.01.3c3c3c: rozšírený browser lifecycle/timeout/fallback počas aktívnej animácie, skip pri terminálnej výhre, cleanup a regressions. Fyzické zariadenia ani finálna anatómia rigu zatiaľ neoverené; zmeny nie sú publikované.
+
+**Nadväzujúci checkpoint 2.01.3c3c3c:** výsledky rozšíreného testovania a spevnenie životného cyklu v [PRESENTATION_LIFECYCLE_QA.md](PRESENTATION_LIFECYCLE_QA.md). Finálne rigy/GLB nie sú súčasťou tohto technického podbloku.
