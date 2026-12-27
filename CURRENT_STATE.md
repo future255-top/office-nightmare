@@ -1,7 +1,8 @@
 # Existujúca hra – overený stav zdroja 27.12.2026
 
 - Názov: Office Nightmares. Playtest: https://office-nightmare-playtest.dewybiscuit2.chatgpt.site
-- Aktuálna verzia: v0.6 / Sites verzia 6, zdrojový commit 62aa422cab299fcf3d33807f7980d43f00aa94f9.\n- Originálny zdroj: c224903db07cfd14e4254adf5fde3178b68e63ef, statický HTML/CSS/JS v dist/. Assets v dist/assets/ (grafika a audio), testy v tests/.
+- Aktuálna verzia: v0.6 / Sites verzia 6, zdrojový commit 62aa422cab299fcf3d33807f7980d43f00aa94f9.
+- Originálny zdroj: c224903db07cfd14e4254adf5fde3178b68e63ef, statický HTML/CSS/JS v dist/. Assets v dist/assets/ (grafika a audio), testy v tests/.
 - 9 hrdinov: Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus. 63 kariet, 5 existujúcich kômb.
 - 6 bossov: Excel Hydra, Report Wraith, Deadline Titan, Closing Colossus, Project Chimera, Audit Archon.
 - Obtiažnosti easy/normal/hard (Ľahká/Stredná/Ťažká). Existujú perzistentný progres, odmeny, obchod s kúzlami, výbava, voľby udalostí, prológ a záchranné scény.
