@@ -9,7 +9,8 @@ const HEROES=[
 {id:"nox",name:"Nox",max:27,atk:9,def:3,role:"Tieňová čepel",color:"#db83ff",portrait:"nox",bio:"Preráža obranu a kradne životy."},
 {id:"volt",name:"Volt",max:28,atk:8,def:4,role:"Blesková mágka",color:"#ffdc75",portrait:"volt",bio:"Rýchle údery, energia a blesková reťaz."},
 {id:"hex",name:"Hex",max:30,atk:6,def:5,role:"Sabotérka",color:"#f886e7",portrait:"hex",bio:"Oslabuje bossa a ničí jeho štíty."},
-{id:"nexus",name:"Nexus",max:34,atk:4,def:6,role:"Spojovateľka",color:"#6cf5ed",portrait:"nexus",bio:"Posilňuje a uzdravuje celý tím."}
+{id:"nexus",name:"Nexus",max:34,atk:4,def:6,role:"Spojovateľka",color:"#6cf5ed",portrait:"nexus",bio:"Posilňuje a uzdravuje celý tím."},
+{id:"aurora",name:"Aurora",max:33,atk:6,def:6,role:"Svetelná mágka",color:"#f8df98",portrait:"aurora",bio:"Spája žiarivé útoky s ochranou a liečením tímu."}
 ];
 const START_TEAM=["aegis","chronos","ember"], HERO=Object.fromEntries(HEROES.map(h=>[h.id,h]));
 const LEVELS=[
@@ -28,7 +29,7 @@ const DIFFICULTIES={
 function difficulty(id){return DIFFICULTIES[id]||DIFFICULTIES.normal}
 function levelConfig(l,id){const d=difficulty(id),r=(v,f)=>Math.round(v*f);return {...l,max:r(l.max,d.hp),block:r(l.block,d.armor),bite:r(l.bite,d.damage*(l.id>=2&&l.id<=4&&d.id!=="easy"?1.13:1)),sweep:r(l.sweep,d.damage*(l.id>=2&&l.id<=4&&d.id!=="easy"?1.13:1)),fortify:r(l.fortify,d.armor),growth:Math.max(1,r(l.growth,d.rage)),difficulty:d.id}}
 const CARDS=[];
-function spell(hero,id,name,cost,kind,value,price=0,extra={}){const icons={attack:"⚔",guard:"⬡",allGuard:"⬢",guardAttack:"✦",shift:"⌛",heal:"♥",allHeal:"✚",burn:"♨",pierce:"⟡",drain:"☾",drawAttack:"✧",weaken:"⌁",break:"⚡"};CARDS.push({hero,id,name,cost,kind,value,price,icon:icons[kind]||"◈",...extra})}
+function spell(hero,id,name,cost,kind,value,price=0,extra={}){const icons={attack:"⚔",guard:"⬡",allGuard:"⬢",guardAttack:"✦",shift:"⌛",heal:"♥",allHeal:"✚",burn:"♨",pierce:"⟡",drain:"☾",drawAttack:"✧",weaken:"⌁",break:"⚡",prism:"✧",rising:"☀"};CARDS.push({hero,id,name,cost,kind,value,price,icon:icons[kind]||"◈",...extra})}
 spell("aegis","strike-a","Shield Bash",1,"attack",5);spell("aegis","guard-a","Shield Wall",1,"guard",10);spell("aegis","firewall","Firewall",2,"allGuard",8);spell("aegis","bulwark","Bulwark",2,"guardAttack",6,0,{block:6});spell("aegis","aegis-rampart","Rampart",2,"allGuard",12,35);spell("aegis","aegis-avenger","Avenger",2,"guardAttack",11,48,{block:10});spell("aegis","aegis-sanctum","Sanctum",3,"allGuard",19,68);
 spell("chronos","strike-c","Time Bolt",1,"attack",6);spell("chronos","guard-c","Time Shield",1,"guard",6);spell("chronos","shift","Time Shift",2,"shift",4);spell("chronos","rewind","Rewind",2,"heal",8);spell("chronos","chrono-fracture","Temporal Fracture",2,"weaken",7,35,{damage:8});spell("chronos","chrono-loop","Time Loop",1,"drawAttack",7,48,{draw:2});spell("chronos","chrono-reversal","Reversal",3,"allHeal",10,68);
 spell("ember","strike-e","Ember Strike",1,"attack",9);spell("ember","guard-e","Flame Veil",1,"guard",3);spell("ember","fireburst","Fireburst",2,"attack",12);spell("ember","overload","Overload",3,"burn",16);spell("ember","ember-scorch","Scorch",1,"burn",7,35);spell("ember","ember-meteor","Meteor",3,"attack",27,48);spell("ember","ember-inferno","Inferno",3,"burn",23,68,{burnPower:5});
@@ -38,6 +39,7 @@ spell("nox","nox-strike","Shadow Strike",1,"attack",10);spell("nox","nox-vanish"
 spell("volt","volt-zap","Static Strike",1,"attack",8);spell("volt","volt-field","Static Field",1,"guard",5);spell("volt","volt-chain","Chain Reaction",2,"drawAttack",13,0,{draw:1});spell("volt","volt-charge","Overcharge",2,"shift",4);spell("volt","volt-surge","Power Surge",1,"attack",13,35);spell("volt","volt-thunder","Thunderclap",2,"break",15,48);spell("volt","volt-storm","Storm Circuit",3,"drawAttack",26,68,{draw:2});
 spell("hex","hex-code","Malicious Code",1,"attack",7);spell("hex","hex-lock","Deadlock",1,"weaken",6,0,{damage:2});spell("hex","hex-scan","Script Shield",1,"guard",6);spell("hex","hex-hack","System Breach",2,"break",13);spell("hex","hex-patch","Sabotage",1,"weaken",9,35,{damage:4});spell("hex","hex-crash","Kernel Crash",2,"break",20,48);spell("hex","hex-zero","Zero Day",3,"pierce",29,68);
 spell("nexus","nexus-pulse","Link Pulse",1,"attack",7);spell("nexus","nexus-link","Link Protocol",1,"guard",9);spell("nexus","nexus-net","Team Network",2,"allGuard",7);spell("nexus","nexus-sync","Harmonic Sync",2,"allHeal",6);spell("nexus","nexus-shield","Mesh Shield",2,"allGuard",13,35);spell("nexus","nexus-repair","Full Restore",2,"allHeal",10,48);spell("nexus","nexus-hive","Hive Pulse",3,"drawAttack",23,68,{draw:2});
+spell("aurora","aurora-flare","Solar Flare",1,"attack",7);spell("aurora","aurora-shield","Radiant Shield",1,"guard",8);spell("aurora","aurora-prism","Prism Burst",2,"prism",8,0,{heal:3});spell("aurora","aurora-dawn","Dawn Ward",2,"allGuard",7);spell("aurora","aurora-lance","Sun Lance",2,"pierce",14,35);spell("aurora","aurora-halo","Halo",2,"allHeal",8,48);spell("aurora","aurora-rising","Rising Sun",3,"rising",19,68);
 const BY_ID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const START=["guard-a","strike-c","strike-e","strike-a","guard-c"];
 const METADATA={
@@ -49,7 +51,8 @@ const METADATA={
  nox:[4,9,12,"Tieň: prvý zásah do neoznačeného bossa v ťahu +1 poškodenie."],
  volt:[6,10,10,"Nabitie: prvý útok v každom treťom ťahu vráti 1 energiu."],
  hex:[8,7,7,"Sabotáž: prvý útok do štítu v ťahu zničí 2 štítu navyše."],
- nexus:[9,6,5,"Sieť: na začiatku tretieho ťahu všetci živí spojenci získajú 2 HP."]
+ nexus:[9,6,5,"Sieť: na začiatku tretieho ťahu všetci živí spojenci získajú 2 HP."],
+ aurora:[9,7,7,"Dawnlight: každá tretia zahraná karta Aurory dá +5 štítu živému spojencovi s najnižším percentom HP."]
 };
 for(const h of HEROES){const [int,speed,crit,passive]=METADATA[h.id];Object.assign(h,{int,speed,crit,passive})}
 const GEAR=[
@@ -79,9 +82,10 @@ const LESSONS=[
 ];
 const STATUS_CARDS={"elixir-sap":"poison","nox-blade":"bleed","chrono-fracture":"freeze","oracle-forecast":"mark","oracle-reveal":"mark","volt-thunder":"stun","hex-lock":"freeze"};
 function stageOf(p){return Math.min(7,(p?.completed?.length||0)+1)}
-function heroStage(id){return START_TEAM.includes(id)?1:(LEVELS.find(x=>x.rescue===id)?.id||0)+1}
+function heroUnlockLevel(id){return id==="aurora"?4:LEVELS.find(x=>x.rescue===id)?.id||0}
+function heroStage(id){return heroUnlockLevel(id)+1}
 function gate(c){const i=CARDS.filter(x=>x.hero===c.hero).indexOf(c),start=heroStage(c.hero);if(i<2)return start;if(i===2)return Math.min(7,start+1);if(i===3)return Math.min(7,start+2);return Math.min(7,Math.max(start+1,[3,4,6][i-4]||3))}
-function unlockStage(c){return ({"aegis-rampart":2,"ember-scorch":2,"overload":2,"fireburst":1,"firewall":2,"shift":2,"elixir-mist":2,"oracle-ward":3,"nox-blade":4,"volt-chain":5,"volt-thunder":5,"hex-scan":6})[c.id]||gate(c)}
+function unlockStage(c){return ({"aegis-rampart":2,"ember-scorch":2,"overload":2,"fireburst":1,"firewall":2,"shift":2,"elixir-mist":2,"oracle-ward":3,"nox-blade":4,"volt-chain":5,"volt-thunder":5,"hex-scan":6,"aurora-prism":5,"aurora-dawn":6,"aurora-rising":6})[c.id]||gate(c)}
 function rankCap(p){return stageOf(p)>=5?3:stageOf(p)>=3?2:1}
 function availability(p,c){const rank=rankOf(p,c),stage=unlockStage(c);return{rank,stage,locked:!rank&&stageOf(p)<stage,cap:rankCap(p),upgradeLocked:rank>=rankCap(p)&&rank<3}}
 function equip(p,id,item){if(!unlockedHeroes(p).includes(id)||item&&!p.inventory.includes(item))return false;if(item){for(const h in p.equipment)if(p.equipment[h]===item)delete p.equipment[h];p.equipment[id]=item}else delete p.equipment[id];return true}
@@ -102,14 +106,14 @@ function completedList(a){return Array.isArray(a)?[...new Set(a.filter(x=>Number
 function healthRewards(ids,completed){return completedList(ids).filter(l=>l<LEVELS.length&&completed.includes(l))}
 function permanentHp(p){return 4*healthRewards(p?.hpRewards,p?.completed||[]).length}
 function heroStats(p,id){const h={...HERO[id]},g=GEAR_BY[p?.equipment?.[id]];if(g)for(const key of ["max","atk","def","int","speed","crit"])h[key]+=g[key]||0;h.max+=permanentHp(p);return{...h,item:g?.id}}
-function unlockedHeroes(p){return [...START_TEAM,...LEVELS.filter(l=>p.completed.includes(l.id)).map(l=>l.rescue)]}
+function unlockedHeroes(p){return HEROES.filter(h=>START_TEAM.includes(h.id)||p.completed.includes(heroUnlockLevel(h.id))).map(h=>h.id)}
 function nextLevel(p){return LEVELS.find(l=>!p.completed.includes(l.id))?.id||LEVELS.length}
 function normalizeProfile(raw,legacy=[]){const old=raw&&typeof raw==="object"&&!Array.isArray(raw),completed=completedList(old?raw.completed:legacy),unlocked=unlockedHeroes({completed});const coins=old&&Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,999999):LEVELS.filter(l=>completed.includes(l.id)).reduce((n,l)=>n+l.reward,0);const ranks={};for(const c of CARDS){if(!unlocked.includes(c.hero))continue;const r=old&&raw.ranks&&Number.isInteger(raw.ranks[c.id])?clamp(raw.ranks[c.id],0,3):0;if(r>0)ranks[c.id]=r}let team=old&&Array.isArray(raw.team)?[...new Set(raw.team.filter(x=>unlocked.includes(x)))].slice(0,3):START_TEAM.slice();for(const id of START_TEAM)if(team.length<3&&!team.includes(id))team.push(id);const inventory=[...new Set([...(old&&Array.isArray(raw.inventory)?raw.inventory.filter(x=>GEAR_BY[x]):[]),...completed.map(l=>GEAR[l-1].id)])];const equipment={};if(old&&raw.equipment)for(const h of unlocked){const item=raw.equipment[h];if(inventory.includes(item)&&!Object.values(equipment).includes(item))equipment[h]=item}// Migrate the still-active old HP boon exactly once; past consumed choices were not stored.
 const hpRewards=healthRewards(old?raw.hpRewards:[],completed),legacyHp=old&&raw.version!==6&&raw.boon?.hp===4?raw.boon.level-1:0;
 if(Number.isInteger(legacyHp)&&legacyHp>=1&&legacyHp<LEVELS.length&&completed.includes(legacyHp)&&!completed.includes(legacyHp+1)&&!hpRewards.includes(legacyHp))hpRewards.push(legacyHp);
 hpRewards.sort((a,b)=>a-b);
 const boon=old&&raw.boon?.energy===-1&&Number.isInteger(raw.boon.level)&&raw.boon.level>=2&&raw.boon.level<=LEVELS.length&&!completed.includes(raw.boon.level)?{level:raw.boon.level,energy:-1}:null;
-const p={version:6,completed,coins,ranks,team,hpRewards,introSeen:old?!!raw.introSeen:false,difficulty:old&&DIFFICULTIES[raw.difficulty]?raw.difficulty:null,inventory,equipment,lessonsSeen:old&&Array.isArray(raw.lessonsSeen)?raw.lessonsSeen.filter(x=>Number.isInteger(x)&&x>=1&&x<=6):[],pendingEvent:old&&raw.pendingEvent&&Number.isInteger(raw.pendingEvent.after)&&raw.pendingEvent.after>=1&&raw.pendingEvent.after<LEVELS.length&&completed.includes(raw.pendingEvent.after)?raw.pendingEvent:null,boon};p.unread=normalizeUnread(p,old?raw.unread:null);return p}
+const p={version:6,auroraIntroduced:true,completed,coins,ranks,team,hpRewards,introSeen:old?!!raw.introSeen:false,difficulty:old&&DIFFICULTIES[raw.difficulty]?raw.difficulty:null,inventory,equipment,lessonsSeen:old&&Array.isArray(raw.lessonsSeen)?raw.lessonsSeen.filter(x=>Number.isInteger(x)&&x>=1&&x<=6):[],pendingEvent:old&&raw.pendingEvent&&Number.isInteger(raw.pendingEvent.after)&&raw.pendingEvent.after>=1&&raw.pendingEvent.after<LEVELS.length&&completed.includes(raw.pendingEvent.after)?raw.pendingEvent:null,boon};p.unread=normalizeUnread(p,old?raw.unread:null);if(completed.includes(4)&&(!old||raw.auroraIntroduced!==true)){markUnread(p,"heroes",["aurora"]);markUnread(p,"cards",noticeCandidates(p,"cards").filter(id=>BY_ID[id].hero==="aurora"))}return p}
 // Additive save field: pre-1.3 campaigns begin with no retroactive notices.
 function noticeCandidates(p,kind){
  const heroes=unlockedHeroes(p);
@@ -136,7 +140,7 @@ function rankOf(p,c){return c?(p?.ranks?.[c.id]||(!c.price&&stageOf(p)>=unlockSt
 function upgradeCost(c,rank){return rank===0?c.price:rank===1?36+(c.price?8:0):rank===2?65+(c.price?10:0):0}
 function purchase(p,id){const c=BY_ID[id];if(!c||!unlockedHeroes(p).includes(c.hero))return{ok:false,error:"Hrdina je zamknutý."};const r=rankOf(p,c);if(!r&&stageOf(p)<unlockStage(c))return{ok:false,error:"Odomkne sa v kapitole "+unlockStage(c)+"."};if(r>=3)return{ok:false,error:"Schopnosť je na maxime."};if(r>=rankCap(p))return{ok:false,error:"Vyššia úroveň sa odomkne postupom."};const cost=upgradeCost(c,r);if(p.coins<cost)return{ok:false,error:"Nedostatok coinov."};p.coins-=cost;p.ranks[id]=r+1;if(!r)markUnread(p,"cards",[id]);return{ok:true,cost,rank:r+1}}
 function victoryCoins(p,l){const cfg=LEVELS.find(x=>x.id===l);return cfg?(p.completed.includes(l)?Math.max(15,Math.round(cfg.reward*.18)):cfg.reward):0}
-function awardVictory(p,l,rng=Math.random){const cfg=LEVELS.find(x=>x.id===l);if(!cfg||l>nextLevel(p))return{ok:false,coins:0,rescue:null};const first=!p.completed.includes(l);const coins=victoryCoins(p,l);p.coins+=coins;if(first){const prior=noticeCandidates(p,"cards");p.completed.push(l);p.completed.sort((a,b)=>a-b);const item=GEAR[l-1].id;if(!p.inventory.includes(item)){p.inventory.push(item);markUnread(p,"items",[item])}markUnread(p,"heroes",[cfg.rescue]);markUnread(p,"cards",noticeCandidates(p,"cards").filter(id=>!prior.includes(id)));if(p.boon?.level===l)p.boon=null;if(l<6)p.pendingEvent={after:l,type:Math.floor(rng()*EVENTS.length)}}return{ok:true,coins,rescue:first?cfg.rescue:null,first,item:first?GEAR[l-1].id:null}}
+function awardVictory(p,l,rng=Math.random){const cfg=LEVELS.find(x=>x.id===l);if(!cfg||l>nextLevel(p))return{ok:false,coins:0,rescue:null};const first=!p.completed.includes(l);const coins=victoryCoins(p,l);p.coins+=coins;if(first){const prior=noticeCandidates(p,"cards"),priorHeroes=unlockedHeroes(p);p.completed.push(l);p.completed.sort((a,b)=>a-b);const item=GEAR[l-1].id;if(!p.inventory.includes(item)){p.inventory.push(item);markUnread(p,"items",[item])}markUnread(p,"heroes",unlockedHeroes(p).filter(id=>!priorHeroes.includes(id)));markUnread(p,"cards",noticeCandidates(p,"cards").filter(id=>!prior.includes(id)));if(p.boon?.level===l)p.boon=null;if(l<6)p.pendingEvent={after:l,type:Math.floor(rng()*EVENTS.length)}}return{ok:true,coins,rescue:first?cfg.rescue:null,first,item:first?GEAR[l-1].id:null}}
 function effectiveCard(c,rank=1){const extra=rank-1,inc=v=>Math.max(1,Math.round(v*.18));const val=c.kind==="shift"?c.value:c.value+extra*inc(c.value);const r={...c,rank,value:val};for(const key of ["block","damage","heal","burnPower"])if(c[key])r[key]=c[key]+extra*inc(c[key]);if(c.kind==="shift"&&extra>0)r.value=val+extra;if(c.kind==="burn"&&!r.burnPower)r.burnPower=3+extra;return r}
 function describe(c){let base=describeBase(c);const desc={poison:" Jed: 2 HP počas 2 ťahov.",bleed:" Krvácanie: 3 HP počas 2 ťahov.",freeze:" Mraz: ruší špeciál alebo oslabí ďalší útok.",mark:" Označí cieľ (+20 % ďalší zásah).",stun:" Omráči bossa na jeden ťah (imunita 2 ťahy)."};return base+(desc[STATUS_CARDS[c.id]]||"")}
 function describeBase(c){switch(c.kind){
@@ -153,10 +157,12 @@ case "drain":return "Udelí "+c.value+" poškodenia a obnoví hrdinovi "+c.heal+
 case "drawAttack":return "Udelí "+c.value+" poškodenia a potiahne "+c.draw+" kariet.";
 case "weaken":return "Zníži najbližší nepriateľský útok o "+c.value+" a udelí "+c.damage+" poškodenia.";
 case "break":return "Zruší štít nepriateľa a udelí "+c.value+" poškodenia.";
+case "prism":return "Udelí "+c.value+" poškodenia a obnoví každému živému spojencovi "+c.heal+" HP.";
+case "rising":return "Udelí "+c.value+" poškodenia. Ďalšie útoky Aurory do konca nasledujúceho ťahu získajú +2 poškodenia.";
 default:return "";
 }}
 function deckFor(team,p){return CARDS.filter(c=>team.includes(c.hero)&&rankOf(p,c)>0).map(c=>c.id)}
-function getCard(s,id){const c=BY_ID[id];if(!c)return null;const r=effectiveCard(c,s.ranks[id]||1),h=s.heroes.find(h=>h.id===c.hero)||HERO[c.hero];const atk=Math.floor(h.atk/5),magic=Math.floor(h.int/5);if(["attack","pierce","burn","drain","drawAttack","break","guardAttack"].includes(c.kind))r.value+=atk;if(c.kind==="weaken")r.damage+=atk;if(["heal","allHeal"].includes(c.kind))r.value+=magic;if(r.heal)r.heal+=magic;return r}
+function getCard(s,id){const c=BY_ID[id];if(!c)return null;const r=effectiveCard(c,s.ranks[id]||1),h=s.heroes.find(h=>h.id===c.hero)||HERO[c.hero];const atk=Math.floor(h.atk/5),magic=Math.floor(h.int/5);if(["attack","pierce","burn","drain","drawAttack","break","guardAttack","prism","rising"].includes(c.kind))r.value+=atk;if(h.id==="aurora"&&h.radianceUntil>=s.turn&&["attack","prism","rising","pierce"].includes(c.kind))r.value+=2;if(c.kind==="weaken")r.damage+=atk;if(["heal","allHeal"].includes(c.kind))r.value+=magic;if(r.heal)r.heal+=magic;return r}
 function createGame(rng=Math.random,level=1,team=START_TEAM,profile=null){
  const p=profile||normalizeProfile(null,[]),cfg=levelConfig(LEVELS.find(x=>x.id===level)||LEVELS[0],p.difficulty), permitted=profile?unlockedHeroes(p):HEROES.map(h=>h.id);
  team=[...new Set((Array.isArray(team)?team:START_TEAM).filter(x=>HERO[x]&&permitted.includes(x)))].slice(0,3);for(const h of START_TEAM)if(team.length<3&&!team.includes(h))team.push(h);
@@ -164,10 +170,10 @@ function createGame(rng=Math.random,level=1,team=START_TEAM,profile=null){
  const pairPriorities=[["oracle","hex","oracle-forecast","hex-code"],["ember","volt","overload","volt-zap"],["chronos","nox","strike-c","nox-strike"],["aegis","elixir","guard-a","elixir-recharge"],["chronos","ember","strike-c","strike-e"]];
  const pair=pairPriorities.find(([a,b,x,y])=>team.includes(a)&&team.includes(b)&&deck.includes(x)&&deck.includes(y));
  
- if(defaultTeam)hand=START.filter(x=>deck.includes(x));else{hand=team.map(h=>deck.find(id=>BY_ID[id].hero===h&&["attack","pierce","drawAttack","drain"].includes(BY_ID[id].kind))||deck.find(id=>BY_ID[id].hero===h));const support=shuffle(deck.filter(x=>!hand.includes(x)&&["guard","allGuard","heal","shift","allHeal","weaken","guardAttack"].includes(BY_ID[x].kind)),rng);hand.push(...support.slice(0,2))}
+ if(defaultTeam)hand=START.filter(x=>deck.includes(x));else{hand=team.map(h=>deck.find(id=>BY_ID[id].hero===h&&["attack","pierce","drawAttack","drain"].includes(BY_ID[id].kind))||deck.find(id=>BY_ID[id].hero===h));const support=shuffle(deck.filter(x=>!hand.includes(x)&&["guard","allGuard","heal","shift","allHeal","weaken","guardAttack","prism"].includes(BY_ID[x].kind)),rng);hand.push(...support.slice(0,2))}
  if(pair){const opening=[pair[2],pair[3]];for(const h of team){const card=deck.find(id=>BY_ID[id].hero===h&&!opening.includes(id)&&["guard","heal","allGuard"].includes(BY_ID[id].kind));if(card&&opening.length<4)opening.push(card)}hand=[...new Set([...opening,...hand])].slice(0,5)}
  if(hand.length<5)hand.push(...deck.filter(x=>!hand.includes(x)).slice(0,5-hand.length));
- const boon=p.boon?.level===level?p.boon:null;const s={level:cfg.id,config:cfg,turn:1,energy:5+(boon?.energy||0),maxEnergy:5,heroes:team.map(id=>{const h=heroStats(p,id);return{...h,hp:h.max,block:0}}),boss:{hp:cfg.max,max:cfg.max,block:cfg.block,burn:0,burnPower:3,rage:0,weak:0,stage:1,status:{},immunity:0},hand,draw:shuffle(deck.filter(c=>!hand.includes(c)),rng),discard:[],deck:deck.slice(),ranks:{...p.ranks},log:[cfg.boss+" napadol kanceláriu. Priprav svoj tím."],phase:"player",actions:0,shiftUsed:false,healPenalty:0,intent:null,rng,chapter:stageOf(p),combo:{},used:{},passiveUsed:false};s.intent=nextIntent(s);return s}
+ const boon=p.boon?.level===level?p.boon:null;const s={level:cfg.id,config:cfg,turn:1,energy:5+(boon?.energy||0),maxEnergy:5,heroes:team.map(id=>{const h=heroStats(p,id);return{...h,hp:h.max,block:0,...(id==="aurora"?{dawnlight:0,radianceUntil:0}:{})}}),boss:{hp:cfg.max,max:cfg.max,block:cfg.block,burn:0,burnPower:3,rage:0,weak:0,stage:1,status:{},immunity:0},hand,draw:shuffle(deck.filter(c=>!hand.includes(c)),rng),discard:[],deck:deck.slice(),ranks:{...p.ranks},log:[cfg.boss+" napadol kanceláriu. Priprav svoj tím."],phase:"player",actions:0,shiftUsed:false,healPenalty:0,intent:null,rng,chapter:stageOf(p),combo:{},used:{},passiveUsed:false};s.intent=nextIntent(s);return s}
 function nextIntent(s){
  const list=alive(s);if(!list.length)return null;
  const turn=s.turn,cfg=s.config,slot=(turn-1)%6,d=difficulty(cfg.difficulty);
@@ -240,9 +246,12 @@ case "pierce":damage(c.value,true);break;
 case "drain":damage(c.value);heal(owner,c.heal);break;
 case "drawAttack":damage(c.value);giveCards(s,c.draw);break;
 case "weaken":s.boss.weak=Math.min(25,s.boss.weak+c.value);damage(c.damage);events.push({type:"weaken",value:c.value,target:"boss"});s.intent=nextIntent(s);break;
+case "prism":damage(c.value);alive(s).forEach(h=>heal(h,c.heal));break;
+case "rising":damage(c.value);owner.radianceUntil=s.turn+1;note(s,"Aurora · Rising Sun: +2 poškodenia do konca nasledujúceho ťahu.");break;
 case "break":{const n=s.boss.block;s.boss.block=0;events.push({type:"break",value:n,target:"boss"});damage(c.value);break}
 }
 const status=STATUS_CARDS[c.id];if(status&&s.boss.hp>0){if(status==="stun"&&s.boss.immunity>0){note(s,"Boss je dočasne imúnny voči omráčeniu.")}else{if(status==="freeze"&&s.boss.immunity>0)note(s,"Boss je odolný voči mrazu.");else{s.boss.status[status]=["poison","bleed"].includes(status)?2:1;if(status==="stun"||status==="freeze")s.boss.immunity=3;events.push({type:"status",value:1,target:"boss",name:{poison:"JED",bleed:"KRVÁCANIE",mark:"OZNAČENIE",freeze:"MRAZ",stun:"OMRÁČENIE"}[status]});note(s,"Efekt: "+events.at(-1).name)}}}
+if(owner.id==="aurora"){owner.dawnlight=(owner.dawnlight+1)%3;if(owner.dawnlight===0){const weakest=alive(s).reduce((a,b)=>a.hp/a.max<=b.hp/b.max?a:b);guard(weakest,5);note(s,"Aurora · Dawnlight: ochrana "+weakest.name+".")}}
 s.discard.push(id);settle(s);return{ok:true,card:c,events};
 }
 function endTurn(s){if(s.phase!=="player")return{ok:false,error:"Nie je tvoj ťah."};let events=[];s.phase="enemy";
@@ -274,5 +283,5 @@ if(s.boss.stage===1&&s.boss.hp<=s.boss.max*.45&&difficulty(s.config.difficulty).
 s.discard.push(...s.hand);s.hand=[];s.heroes.forEach(h=>h.block=0);s.turn++;s.energy=s.maxEnergy-(intent.kind==="corrupt"?intent.amount:0);s.shiftUsed=false;s.combo={};s.used={};if(s.boss.immunity)s.boss.immunity--;if(s.turn%3===0&&alive(s).some(h=>h.id==="chronos")){s.energy++;note(s,"Chronos · +1 energia.")}if(s.turn%3===0&&alive(s).some(h=>h.id==="nexus")){alive(s).forEach(h=>h.hp=Math.min(h.max,h.hp+2));note(s,"Nexus · obnova tímu.")}giveCards(s,5+(s.turn%3===0&&alive(s).some(h=>h.speed>=9)?1:0));s.phase="player";
 if(!s.hand.some(id=>s.heroes.some(h=>h.id===BY_ID[id].hero&&h.hp>0))){const usable=id=>s.heroes.some(h=>h.id===BY_ID[id].hero&&h.hp>0);let candidate=s.draw.findIndex(usable);if(candidate>=0){s.discard.push(s.hand.pop());s.hand.push(s.draw.splice(candidate,1)[0])}else{candidate=s.discard.findIndex(usable);if(candidate>=0){s.discard.push(s.hand.pop());s.hand.push(s.discard.splice(candidate,1)[0])}}}
 s.intent=nextIntent(s);return{ok:true,events,intent}}
-return{GEAR,GEAR_BY,COMBOS,LESSONS,EVENTS,stageOf,unlockStage,rankCap,availability,equip,activeCombos,resolveEvent,permanentHp,heroStats,DIFFICULTIES,difficulty,levelConfig,LEVELS,HEROES,CARDS,BY_ID,HERO,START_TEAM,createGame,canPlay,play,endTurn,alive,normalizeProfile,normalizeUnread,acknowledged,unlockedHeroes,nextLevel,rankOf,upgradeCost,purchase,victoryCoins,awardVictory,effectiveCard,describe,getCard,deckFor};
+return{GEAR,GEAR_BY,COMBOS,LESSONS,EVENTS,stageOf,unlockStage,rankCap,availability,equip,activeCombos,resolveEvent,permanentHp,heroStats,heroUnlockLevel,DIFFICULTIES,difficulty,levelConfig,LEVELS,HEROES,CARDS,BY_ID,HERO,START_TEAM,createGame,canPlay,play,endTurn,alive,normalizeProfile,normalizeUnread,acknowledged,unlockedHeroes,nextLevel,rankOf,upgradeCost,purchase,victoryCoins,awardVictory,effectiveCard,describe,getCard,deckFor};
 });

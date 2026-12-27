@@ -39,7 +39,7 @@ for(const h of E.HEROES)for(const id of ["",...p.inventory]){
  for(const stat of plan.differences)assert.equal(hero[stat.key],stat.after);
  assert.equal(hero.hp,hero.max);
 }
-assert.equal(checked,81);
+assert.equal(checked,90);
 const list=H.equipmentContent(H.snapshot(p,"aegis"),p);
 assert.equal((list.match(/class="hero-inventory-item/g)||[]).length,9);
 assert(list.includes('data-equipment-item="mouse" disabled'));
@@ -51,4 +51,4 @@ assert.equal(transfer.differences.find(x=>x.key==="max").delta,-4);
 assert.equal(transfer.differences.find(x=>x.key==="crit").delta,5);
 assert(H.equipmentContent(H.snapshot(p,"hex"),p,"badge").includes("+5 p. b."));
 assert.equal(JSON.stringify(p),before);
-console.log("PASS: 81 equipment comparisons across 9 heroes, all base/bonus stats match real battle, transfers/unequip/inventory uniqueness, invalid items, read-only preview.");
+console.log("PASS: 90 equipment comparisons across 10 heroes, all base/bonus stats match real battle, transfers/unequip/inventory uniqueness, invalid items, read-only preview.");

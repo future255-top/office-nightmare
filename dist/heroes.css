@@ -158,3 +158,12 @@ button[data-new-count]:not([data-new-count=""])::after{content:attr(data-new-cou
 .oracle-redesign .team-card .hero-art.oracle,.hex-redesign .team-card .hero-art.hex {
  background-size:cover,cover;background-position:center 15%,center;
 }
+
+/* v1.5 — Aurora uses the approved independent character artwork. */
+.portrait.aurora,.card-art.aurora{
+ background-image:url("assets/heroes-v15/aurora-portrait.webp"),radial-gradient(ellipse at 68% 32%,#4b705d 0%,#263d3d 55%,#161c2c 100%);
+ background-size:cover,cover;background-position:center 15%,center;background-repeat:no-repeat;
+}
+.card-art.aurora{background-position-y:15%!important}
+.hero-panel .portrait.aurora,.hero-roster-tile .portrait.aurora,.shop-hero .portrait.aurora{background-size:135% auto,cover;background-position:27% 10%,center}
+.team-card .hero-art.aurora{background-size:cover,cover;background-position:center 15%,center}

@@ -31,9 +31,9 @@ function snapshot(profile,id,team=profile.team){
 function roster(p,id,team){
   const owned=E.unlockedHeroes(p),unread=E.normalizeUnread(p);
   return E.HEROES.map(h=>{
-    const open=owned.includes(h.id),selected=id===h.id,inTeam=team.includes(h.id),level=E.LEVELS.find(l=>l.rescue===h.id);
+    const open=owned.includes(h.id),selected=id===h.id,inTeam=team.includes(h.id),level=E.heroUnlockLevel(h.id);
     const isNew=unread.heroes.includes(h.id)||unread.cards.some(c=>E.BY_ID[c].hero===h.id);
-    const status=open?(inTeam?"V tíme":"Rezerva"):"Level "+level.id;
+    const status=open?(inTeam?"V tíme":"Rezerva"):"Level "+level;
     return '<button class="hero-roster-tile'+(selected?' active':'')+(!open?' unowned':'')+'" data-detail-hero="'+h.id+'" aria-label="'+esc(h.name)+', '+esc(open?status:"zamknutý, "+status)+(isNew?", nové":"")+'" aria-pressed="'+selected+'" '+(!open?'disabled':'')+' style="--hero-accent:'+h.color+'"><span class="portrait '+h.id+'" aria-hidden="true"></span><strong>'+esc(h.name)+'</strong>'+badge(isNew)+'<small>'+(open?'':'🔒 ')+esc(status)+'</small></button>';
   }).join("");
 }

@@ -21,6 +21,8 @@ function actions(s){
  case "drain":v=dmg(c.value)+heal(c.heal,owner);break;
  case "drawAttack":v=dmg(c.value)+c.draw*3;break;
  case "weaken":v=dmg(c.damage)+(c.id==="oracle-forecast"?3:0)+alive.reduce((z,x)=>z+guard(c.value,x),0);break;
+ case "prism":v=dmg(c.value)+alive.reduce((z,x)=>z+heal(c.heal,x),0);break;
+ case "rising":v=dmg(c.value)+2;break;
  case "break":v=dmg(c.value,true)+s.boss.block*.5;break;
  }
  // Prevent fatal attack before damage unless a lethal card.
@@ -51,7 +53,7 @@ for(const mode of ["easy","normal","hard"]){
   for(let l=1;l<=6;l++){reached[l-1]++;const team=seed%5===0&&l>=4?["aegis","chronos","nox"]:seed%5===1&&l>=2?["aegis","ember","elixir"]:seed%5===2&&l>=5?["aegis","ember","volt"]:seed%5===3&&l>=6?["aegis","oracle","hex"]:p.team;
    buy(p,team,l);if(p.pendingEvent)E.resolveEvent(p,seed%3);p.inventory.slice(0,3).forEach((item,i)=>E.equip(p,team[i],item));let won=false;
    for(let tryNo=0;tryNo<5;tryNo++){attempts++;const r=fight(p,l,team,rng);r.specials.forEach(x=>specials.add(x));if(r.win){if(tryNo===0)firstWins[l-1]++;turns[l-1].push(r.turn);won=true;break}}
-   if(!won){all=false;break}const r=E.awardVictory(p,l,rng);assert(r.ok&&r.first&&r.rescue);assert.equal(E.unlockedHeroes(p).length,l+3);
+   if(!won){all=false;break}const r=E.awardVictory(p,l,rng);assert(r.ok&&r.first&&r.rescue);assert.equal(E.unlockedHeroes(p).length,l+3+(l>=4?1:0));
   }
   if(all)finished++;
  }

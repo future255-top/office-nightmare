@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 – 03.2 / v1.5
+- Aurora je desiata hrdinka; schválený originálny bielo-zlatý portrét, zadná idle a cast póza. Odomknutie po Leveli 4 spolu s Volt; kompatibilné staré uložené kampane, jednorazové NEW.
+- Dawnlight (+5 štítu každú tretiu kartu Aurory), sedem nových kariet vrátane Prism Burst a Rising Sun; integrácia zostavy, detailu, obchodu, animovaného boja a statického fallbacku. Existujúci bossovia, odmeny, staré scény a hudba ostávajú.
+- 12/12 testov PASS, 300 kampaní PASS (100/99/84), 90 dodatočných súbojov Aurory (87 výhier). Browser QA 390/540 px a skutočný Prism Burst. Fyzické zariadenie a celkový balans neoverené.
+- Publikované Sites v15, public, commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185. Blok 03 dokončený, nasleduje 04.1.
+
 ## 2026-12-27 – 03.1 / v1.4
 - Oracle a Hex: šesť nových transparentných WebP portrétov, zadných idle a útočných póz v pôvodnom výtvarnom štýle. Svetlejšie dlhé vlasy Oracle a rovné tmavšie hnedé vlasy Hex, odlíšené kryštálové/magentové kúzlo. Referencie pôvodné herné assety a textový opis, nie nedostupné súkromné fotografie.
 - Nový vzhľad v detaile, zostave, obchode, kartách a animovanom boji; nezávislý fallback na staré portréty/atlas pri zlyhaní. Staré ilustrácie vrátane záchranných scén zachované. Bez mechanických zmien a migrácie profilu.

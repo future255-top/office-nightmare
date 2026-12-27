@@ -27,7 +27,7 @@ assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{
 assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
 const detailClick=(id,key,value,disabled=false)=>click(id,{closest:()=>({dataset:{[key]:value},disabled})});
 const initialSave=store.get("office-nightmare-profile-v3"),initialProfile=JSON.stringify(run("profile"));
-click("mapHeroes");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroCount").textContent,"3 / 9 odomknutých");assert.equal(el("heroName").textContent,"Aegis");assert.equal((el("heroRoster").innerHTML.match(/disabled/g)||[]).length,6);
+click("mapHeroes");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroCount").textContent,"3 / 10 odomknutých");assert.equal(el("heroName").textContent,"Aegis");assert.equal((el("heroRoster").innerHTML.match(/disabled/g)||[]).length,7);
 assert(el("heroDetail").innerHTML.includes(E.HERO.aegis.passive));assert(el("heroDetail").innerHTML.includes("Bez nasadeného predmetu"));
 detailClick("heroRoster","detailHero","nexus",true);assert.equal(el("heroName").textContent,"Aegis");
 detailClick("heroRoster","detailHero","chronos");assert.equal(el("heroName").textContent,"Chronos");
@@ -58,7 +58,7 @@ for(let level=1;level<=6;level++){
   }
   if(run("state.phase")==="player"){click("end");flush()}
  }
- assert.equal(run("state.phase"),"victory","level "+level);assert.equal(el("game").dataset.screen,"story");assertImage();assert(el("storyReward").textContent.includes(E.LEVELS[level-1].rescue[0].toUpperCase()+E.LEVELS[level-1].rescue.slice(1)));click("storyNext");
+ assert.equal(run("state.phase"),"victory","level "+level);assert.equal(el("game").dataset.screen,"story");assertImage();assert(el("storyReward").textContent.includes(E.LEVELS[level-1].rescue[0].toUpperCase()+E.LEVELS[level-1].rescue.slice(1)));if(level===4)assert(el("storyReward").textContent.includes("Aurora odomknutá"));click("storyNext");
  if(level<6){assert.equal(el("game").dataset.screen,"event");click("eventChoices",{closest:()=>({dataset:{choice:"0"}})});assert.equal(run("E.permanentHp(profile)"),4*level);assert(el("modalContent").innerHTML.includes("+"+4*level+" HP"));assert.equal(E.permanentHp(JSON.parse(store.get("office-nightmare-profile-v3"))),4*level);click("modalPrimary")}
  assert.equal(el("game").dataset.screen,"map");assert.equal(run("profile.completed.length"),level);
  if(level===1){
@@ -69,8 +69,8 @@ for(let level=1;level<=6;level++){
  }
 assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,Math.max(0,5-level));
 }
-assert.equal(run("E.unlockedHeroes(profile).length"),9);assert.equal(run("profile.inventory.length"),6);assert.equal(run("profile.lessonsSeen.length"),6);click("mapGear");assert.equal(el("game").dataset.screen,"gear");assert(el("gearList").innerHTML.includes("Blesková myš"));el("gearList").handlers.change({target:{dataset:{gear:"mouse"},value:"ember"}});assert.equal(run("profile.equipment.ember"),"mouse");click("gearBack");
-run("chosenLevel=2;drawMap()");click("mapHeroes");assert.equal(el("heroCount").textContent,"9 / 9 odomknutých");
+assert.equal(run("E.unlockedHeroes(profile).length"),10);assert.equal(run("profile.inventory.length"),6);assert.equal(run("profile.lessonsSeen.length"),6);click("mapGear");assert.equal(el("game").dataset.screen,"gear");assert(el("gearList").innerHTML.includes("Blesková myš"));el("gearList").handlers.change({target:{dataset:{gear:"mouse"},value:"ember"}});assert.equal(run("profile.equipment.ember"),"mouse");click("gearBack");
+run("chosenLevel=2;drawMap()");click("mapHeroes");assert.equal(el("heroCount").textContent,"10 / 10 odomknutých");
 const finalProfile=JSON.stringify(run("profile")),finalSave=store.get("office-nightmare-profile-v3");
 for(const h of E.HEROES){
  detailClick("heroRoster","detailHero",h.id);assert.equal(el("heroName").textContent,h.name);detailClick("heroTabs","heroTab","overview");assert(el("heroDetail").innerHTML.includes(h.passive));assert(el("heroDetail").innerHTML.includes("<strong>"+E.heroStats(run("profile"),h.id).max+"</strong>"));assert(el("heroDetail").innerHTML.includes("+20 trvalých HP"));if(h.id==="ember")assert(el("heroDetail").innerHTML.includes("Blesková myš"));
@@ -133,6 +133,6 @@ const fresh=code=>vm.runInContext(code,resetReload);assert.equal(el("game").data
 click("storySkip");assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[1]});click("startGame");assert.equal(el("game").dataset.screen,"map");assert.equal(fresh("chosenLevel"),1);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
 click("enterLevel");assert.equal(fresh("E.unlockedHeroes(profile).length"),3);click("teamFight");assert.equal(el("modalTitle").textContent,E.LESSONS[0].title);click("modalPrimary");assert.equal(fresh("state.level"),1);assert.equal(fresh("state.phase"),"player");for(const h of fresh("state.heroes"))assert.equal(h.max,E.HERO[h.id].max);
 console.log("PASS: direct equipment preview, cancel, equip, transfer, storage failure, remove, reserve, draft, reload and battle HP.");
-console.log("PASS: hero dossier: all 9 heroes, all tabs, locked/owned cards, gear, combos, unsaved squad, routes and read-only profile.");
+console.log("PASS: hero dossier: all 10 heroes, all tabs, locked/owned cards, gear, combos, unsaved squad, routes and read-only profile.");
 console.log("PASS: defeat, retry, team/shop/map routes, replay rewards, reset cancel/failure/confirm, reload, and fresh Level 1.");
 console.log("PASS: game controller completed all six battles, all six embedded rescue images, fog of war, visual event feedback, difficulty selection, persisted progression and rescue replay.");

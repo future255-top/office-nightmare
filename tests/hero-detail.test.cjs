@@ -8,7 +8,7 @@ assert.equal(chrono.cards.find(c=>c.id==="strike-c").description,E.describe(E.ge
 assert.equal(chrono.combos.find(c=>c.partner==="ember").active,true);
 assert.equal(chrono.combos.find(c=>c.partner==="nox").partnerOwned,false);
 assert(H.content(chrono,"abilities").includes("Náhľad rank I"));
-assert.equal((H.roster(fresh,"chronos",fresh.team).match(/disabled/g)||[]).length,6);
+assert.equal((H.roster(fresh,"chronos",fresh.team).match(/disabled/g)||[]).length,7);
 const p=E.normalizeProfile({completed:[1,2,3,4,5,6],hpRewards:[1,2,3,4,5],team:["oracle","hex","nexus"],coins:500,difficulty:"normal",inventory:["badge","key","coffee"],equipment:{oracle:"badge",hex:"key",nexus:"coffee"},ranks:{"oracle-forecast":3,"hex-code":2}});
 const before=JSON.stringify(p);
 assert.equal(E.permanentHp(p),20);
@@ -36,4 +36,4 @@ const draft=["chronos","nox","nexus"];
 assert(H.snapshot(p,"chronos",draft).combos.some(c=>c.name==="Dvojitý zásah"&&c.active));
 assert(H.snapshot(p,"chronos",draft).combos.some(c=>c.name==="Časová iskra"&&c.available&&!c.active));
 assert.equal(JSON.stringify(p),before);assert.deepEqual(draft,["chronos","nox","nexus"]);
-console.log("PASS: all 9 hero dossiers, 63 cards, 5 combos; effective stats and ranks match engine, reserve and locked states, draft team, no profile mutation.");
+console.log("PASS: all 10 hero dossiers, 70 cards, 5 combos; effective stats and ranks match engine, reserve and locked states, draft team, no profile mutation.");

@@ -85,13 +85,15 @@ const redesignLoads=heroRedesigns.map(async ([id,portrait,idle,cast])=>{
  try{const [,rest,action]=await Promise.all([load(portrait),load(idle),load(cast)]);document.documentElement?.classList.add(id+'-redesign');return {id,rest,action}}
  catch(e){console.warn('Redesigned art unavailable, using original: '+id,e);return null}
 });
+// Aurora has no legacy atlas. Idle can still animate if the optional cast pose fails.
+redesignLoads.push((async()=>{try{const rest=await load('assets/heroes-v15/aurora-idle.webp');const action=await load('assets/heroes-v15/aurora-cast.webp').catch(()=>null);return {id:'aurora',rest,action}}catch(e){console.warn('Aurora idle unavailable; static encounter fallback',e);return null}})());
 load('assets/boss-action.webp?v=5').then(c=>{attackBosses=cells(c,3,2)}).catch(e=>console.warn('Boss action poses unavailable',e));
 Promise.all([load('assets/hero-sprites.webp'),load('assets/boss-sprites.webp'),load('assets/hero-sprites-rear.webp?v=4').catch(()=>load('assets/hero-sprites2.webp')),load('assets/boss-sprites2.webp'),Promise.all(redesignLoads)]).then(([h,b,h2,b2,redesigns])=>{
  if(!gl&&!ctx)throw Error('No drawing context available');
  if(gl?.isContextLost())throw Error('Graphics context lost');
  sliceHeroes(h).forEach((a,i)=>actors[ids[i]]=tex(a));let hw=Math.floor(h2.width/3),hh=Math.floor(h2.height/2);['oracle','elixir','nox','volt','hex','nexus'].forEach((id,i)=>actors[id]=tex(crop(h2,(i%3)*hw,Math.floor(i/3)*hh,hw,hh)));
  // Apply both poses and portrait class together, or preserve the previous character.
- for(const art of redesigns){if(!art)continue;actors[art.id]=tex(art.rest);attackActors[art.id]=tex(art.action)}
+ for(const art of redesigns){if(!art)continue;actors[art.id]=tex(art.rest);if(art.action)attackActors[art.id]=tex(art.action)}
  let bw=Math.floor(b.width/2),bh=Math.floor(b.height/2);bosses=[0,1,2,3].map(i=>tex(crop(b,(i%2)*bw,Math.floor(i/2)*bh,bw,bh)));bosses.push(...[0,1].map(i=>tex(crop(b2,i*Math.floor(b2.width/2),0,Math.floor(b2.width/2),b2.height))));
  ready=true;if(active&&!frame)frame=requestAnimationFrame(loop)
 }).catch(disableMotion);
@@ -106,7 +108,7 @@ function renderFrame(ms){if(gl?.isContextLost())throw Error('Graphics context lo
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;if(gl)gl.viewport(0,0,w,h)}
  if(gl)gl.clear(gl.COLOR_BUFFER_BIT);else ctx.clearRect(0,0,w,h);
  const t=ms/1000,b=state.boss,boss=bosses[state.config.sprite],bAtk=bossAnim?.type==='attack'?sample(bossAnim,ms):0,bHit=bossAnim?.type==='hurt'?sample(bossAnim,ms):0;
- if(!boss||state.heroes.some(h=>!actors[h.id]))throw Error('Battle sprite missing for current encounter');
+ if(!boss||state.heroes.some(h=>!actors[h.id])){showFallback();return}
  const bossKind=state.config.sprite===0?1:2;
  const bh=Math.min(H*.86,W*.96/boss.ratio),bw=bh*boss.ratio,bx=(W-bw)/2,by=H*.018;
  const bossAlpha=b.hp>0?1:Math.max(.09,.65-bHit*.4);

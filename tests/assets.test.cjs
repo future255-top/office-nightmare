@@ -13,7 +13,7 @@ const images=fs.readdirSync(asset("")).filter(f=>f.endsWith(".webp")),audio=fs.r
 assert.equal(images.length,30);assert.equal(audio.length,14);
 for(const f of images){const [w,h]=webpDimensions(asset(f));assert(w>=500&&h>=500,f)}
 for(const f of audio){const b=fs.readFileSync(asset("audio/"+f));assert(b.length>1000&&((b.toString("ascii",0,3)==="ID3")||(b[0]===255&&(b[1]&224)===224)),f)}
-const redesigns=["oracle","hex"].flatMap(id=>["portrait","idle","cast"].map(p=>"heroes-v14/"+id+"-"+p+".webp"));
+const redesigns=["oracle","hex","aurora"].flatMap(id=>["portrait","idle","cast"].map(p=>(id==="aurora"?"heroes-v15/":"heroes-v14/")+id+"-"+p+".webp"));
 for(const f of redesigns){
  assert.deepEqual(webpDimensions(asset(f)),[512,512],f);
  const b=fs.readFileSync(asset(f));assert.equal(b.toString("ascii",12,16),"VP8X");assert(b[20]&16,"Expected alpha channel: "+f);
@@ -54,7 +54,7 @@ function mockMotion(fail=[]){
  // Oracle and Hex use the new matching portrait, idle and actual attack art.
  const redesigned=E.createGame(()=>.42,6,["oracle","hex","aegis"],p);
  assert(qa.root.classList.contains("oracle-redesign"));assert(qa.root.classList.contains("hex-redesign"));
- for(const f of redesigns)assert(qa.loaded.includes(f),f);
+ for(const f of redesigns.filter(f=>!f.includes("aurora-portrait")))assert(qa.loaded.includes(f),f);
  qa.api.reset(redesigned);qa.api.show(redesigned);qa.draws.length=0;qa.tick(8000);
  assert(qa.draws.some(x=>typeof x==="string"&&x.includes("heroes-v14/oracle-idle.webp")));
  assert(qa.draws.some(x=>typeof x==="string"&&x.includes("heroes-v14/hex-idle.webp")));qa.api.hide();
@@ -72,6 +72,14 @@ function mockMotion(fail=[]){
  assert(artFail.draws.some(x=>typeof x==="string"&&x.includes("heroes-v14/hex-idle.webp")));
  assert.equal(artFail.stage.dataset.renderer,"2d");artFail.api.hide();
 
+ const aurora=E.createGame(()=>.42,5,["aurora","hex","aegis"],p);
+ const light=mockMotion();await light.wait();light.api.reset(aurora);light.api.show(aurora);light.tick(1000);light.api.act({hero:"aurora"},[{type:"damage",target:"boss"}]);light.tick(1500);
+ assert(light.draws.some(x=>typeof x==="string"&&x.includes("heroes-v15/aurora-idle.webp")));
+ assert(light.draws.some(x=>typeof x==="string"&&x.includes("heroes-v15/aurora-cast.webp")));light.api.hide();
+ const missingPose=mockMotion(["heroes-v15/aurora-cast.webp"]);await missingPose.wait();missingPose.api.reset(aurora);missingPose.api.show(aurora);missingPose.tick(1000);
+ assert.equal(missingPose.stage.dataset.renderer,"2d");assert(missingPose.draws.some(x=>typeof x==="string"&&x.includes("aurora-idle.webp")));
+ const missingIdle=mockMotion(["heroes-v15/aurora-idle.webp"]);await missingIdle.wait();missingIdle.api.reset(aurora);missingIdle.api.show(aurora);missingIdle.tick(1000);assert.equal(missingIdle.stage.dataset.renderer,"fallback");
+ missingIdle.api.reset(redesigned);missingIdle.api.show(redesigned);missingIdle.tick(2000);assert.equal(missingIdle.stage.dataset.renderer,"2d");
  // A failed base sheet keeps the correct boss and party visible in the static scene.
  const broken=mockMotion(["boss-sprites2.webp"]);await broken.wait();const s=E.createGame(()=>.42,6,teams[2],p);broken.api.reset(s);broken.api.show(s);broken.tick(1000);assert.equal(broken.stage.dataset.renderer,"fallback");assert(!broken.stage.classList.contains("motion-ready"));assert.equal(broken.elements.get("fallbackBossName").textContent,E.LEVELS[5].boss);assert(broken.elements.get("fallbackBossArt").src.includes("map-boss-5.webp"));assert.equal(broken.elements.get("fallbackHeroes").children.length,3);broken.elements.get("fallbackBossArt").onerror();assert(broken.elements.get("fallbackBoss").classList.contains("art-failed"));
  const optional=mockMotion(["hero-action2.webp","hero-sprites-rear.webp"]);await optional.wait();optional.api.reset(s);optional.api.show(s);optional.tick(1000);assert.equal(optional.stage.dataset.renderer,"2d");assert(optional.loaded.includes("hero-sprites2.webp"));
@@ -81,5 +89,5 @@ function mockMotion(fail=[]){
  class AudioContext{constructor(){this.state="running";this.currentTime=0;this.destination={}}createGain(){return{gain:gain(),connect(){}}}createDynamicsCompressor(){return{threshold:gain(),ratio:gain(),connect(){}}}createBufferSource(){return{connect(){},playbackRate:{value:1},start(){played.push(this.buffer.name)},stop(){}}}decodeAudioData(b){return Promise.resolve(b)}}
  const audioSandbox={window:{AudioContext},document:{addEventListener(){}},fetch:async url=>{const name=url.split("/").at(-1).split(".mp3")[0];requests.push(name);if(failOnce.delete(name))return{ok:false};return{ok:true,arrayBuffer:async()=>({name})}},setTimeout:()=>1,clearTimeout(){}};
  vm.runInContext(sound,vm.createContext(audioSandbox));const mixer=audioSandbox.window.NightmareAudio;mixer.init();await new Promise(r=>setImmediate(r));assert.equal(requests.filter(x=>x==="blade").length,1);mixer.play("attack","aegis");await new Promise(r=>setImmediate(r));assert.equal(requests.filter(x=>x==="blade").length,2);assert(played.includes("blade"));mixer.play("attack","aegis");await new Promise(r=>setImmediate(r));assert.equal(requests.filter(x=>x==="blade").length,2);
- console.log("PASS: 30 original images + 6 new character images, 14 audio files, 10 embedded stories, all asset references, all 6 boss atlas cells and 9 heroes, Oracle and Hex portrait/idle/action and per-hero art fallback, optional pose failure, base sheet failure, context loss, static fallback and audio retry.");
+ console.log("PASS: 30 original images + 9 new character images, 14 audio files, 10 embedded stories, all asset references, all 6 boss atlas cells and 10 heroes, Oracle and Hex portrait/idle/action and per-hero art fallback, optional pose failure, base sheet failure, context loss, static fallback and audio retry.");
 })().catch(err=>{console.error(err);process.exitCode=1});
