@@ -49,3 +49,5 @@
       - [ ] 20h.3c / 2.01.3c3c Zviazať výber kariet a klik/dotyk na skutočné 3D entity, zvýrazniť oprávnené ciele po schválení vizuálu, overiť skutočné ovládanie.
 
   - [ ] 20i / všetky grafické podbloky 2.0: povinný vizuálny návrh v chate a výslovné schválenie pred finálnou tvorbou/implementáciou; scény, menu/HUD, karty, hrdinovia, bossovia, modely, animácie, efekty a ostatná grafika. Revízie znovu predložiť, zaznamenať schvaľovací stav. Trvalé akceptačné pravidlo podľa AGENTS.md (2026-12-27).
+
+  - [ ] 20j / 2.02.1–2.03.1 Chronos vo veku približne 30 rokov, plné prirodzené vlasy bez dojmu plešiny, okuliare/brada/košeľa podľa predlohy. Model sheet predložiť na schválenie. Farebne prepojiť kúzla, magické doplnky a karty každého hrdinu (Chronos červená, Aegis modrá, Ember oranžová, Elixir zelená); unikátne ilustrácie zachovať a civilný outfit kvôli farbe nepremaľovať (27.12.2026).

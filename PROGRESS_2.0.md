@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – spresnenie vizuálnej identity hrdinov (dokumentácia)
+- Používateľovi Chronos v návrhu bojového HUD A pripadá príliš starý/plešatý. Pri 3D modelovaní približne 30 rokov, prirodzené plné vlasy, zachované civilné oblečenie, okuliare a brada podľa predlohy; najprv model sheet na schválenie. Žiadna úprava celého mockupu teraz.
+- Zjednotiť približnú farbu kariet s hlavnou farbou hrdinu/magických kúziel: Chronos červená, Aegis modrá, Ember oranžová, Elixir zelená. Nemeniť schválený outfit len kvôli farbe karty; unikátne art motívy zostávajú. Opravený starý tyrkysový podpis Chronosa v roadmape na červený. Žiadna implementácia ani zmena kódu; HUD A stále čaká na výslovné schválenie.
+
 ## 2026-12-27 – 2.01.3c3b: dvojkrokové hranie kariet (technická logika)
 - Požiadavka používateľa: prvý klik vyberie kartu, druhý klik na živého hrdinu (support) alebo aktuálneho bossa (útok) ju zahrá. Žiadne automatické použitie pri výbere. Plošný tímový efekt potvrdiť na ľubovoľnom živom hrdinovi, utility/self na vlastníkovi; hybrid s ally cieľom klik na spojenca. Klik na inú kartu zmení výber, rovnakú zruší. Neplatný cieľ nič nespotrebuje.
 - Pred zásahom 32/32 v2 blobov zhodných s GitHub checkpointom a926d7db906b87dd971a6c9c84982073a6234dc7. Záloha Office_Nightmares_v2_before_2.01.3c3b.tar.gz SHA256 d08a95eeaa88497a15fb97c32fa021f728decc186cc74580a81ef166495b1ec9.

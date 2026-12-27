@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: spresnenie dizajnu hrdinov (dokumentácia)
+- Chronos pri tvorbe 3D postavy približne 30 rokov s prirodzenými plnými vlasmi; farba kariet, magických efektov a doplnkov konzistentná pre každú identitu. Opravený tyrkysový popis Chronosa v roadmape, nový vizuál až na schválenie. Kód a existujúci playtest nezmenené.
+
 ## 2026-12-27 – 2.0: 2.01.3c3b dvojkrokové hranie kariet (nepublikovaný)
 - Prvý klik iba vyberá kartu, druhý správny cieľ ju aktivuje: hrdina pre support, boss pre útok, tímový efekt cez živého spojenca a utility/self cez vlastníka. Zmena/zrušenie výberu, validácia a stale/doubleclick guard. 77/77 unit, build, 3/3 targeting browser runtime PASS. Technický adaptér zatiaľ bez DOM/raycast; návrh A čaká na schválenie. Žiadna nová grafika ani zmena 1.x.
 

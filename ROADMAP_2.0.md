@@ -27,7 +27,7 @@ Schválená dodaná polygonálna montáž je konkrétna predloha vzhľadu; fareb
 | Hrdina | Civilný look | Jemný magický podpis (návrh) |
 |---|---|---|
 | Aegis | Podľa dodanej polygonálnej montáže | modrý holografický štít, malé kovové manžety |
-| Chronos | Podľa dodanej polygonálnej montáže | časové kruhy z hodiniek, tyrkysové svetlo |
+| Chronos | Podľa dodanej polygonálnej montáže, približne 30 rokov, prirodzené plné vlasy bez dojmu plešiny | červené časové kruhy z hodiniek |
 | Ember | Podľa dodanej polygonálnej montáže | žeravé prsty alebo kompaktný fokus |
 | Elixir | Podľa dodanej polygonálnej montáže | zelená liečivá aura, drobný prívesok |
 | Oracle | Podľa dodanej polygonálnej montáže | drobný kryštálový prívesok, priesvitné runy |
@@ -37,7 +37,9 @@ Schválená dodaná polygonálna montáž je konkrétna predloha vzhľadu; fareb
 | Nexus | Podľa dodanej polygonálnej montáže | tyrkysové spojovacie svetelné vlákna |
 | Aurora | Podľa dodanej polygonálnej montáže | tyrkysový svetelný fokus, zlaté slnečné motívy len pri kúzle |
 
-Civilný dress code a konkrétne vzhľady sú schválené; potvrdiť iba priradenie buniek k herným ID a subtílne magické prvky.
+Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie buniek k herným ID, subtílne magické prvky a spresnený model Chronosa.
+
+**Spresnenie používateľa (27.12.2026):** Chronos má pri 3D modelovaní pôsobiť ako muž približne vo veku 30 rokov. Zachovať okuliare, upravenú bradu, civilnú károvanú košeľu a doplnky podľa predlohy, ale navrhnúť mladšiu tvár a prirodzené plné vlasy bez dojmu plešiny/ustupujúcej vlasovej línie. Model sheet najprv predložiť na schválenie. Každý hrdina má konzistentnú hlavnú farebnú identitu medzi magickými efektmi, doplnkami a kartami (rám, detaily, dominantné tóny unikátnej ilustrácie). Oblečenie z predlohy nepremaľovať len kvôli farbe karty; zjednotenie môže byť cez kúzla. Chronos červená, Aegis modrá, Ember oranžová, Elixir zelená. Karty jedinečné, nie identický obrázok prefarbený do rôznych farieb.
 
 ## 2. Vývojové bloky a podbloky
 

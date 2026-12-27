@@ -53,3 +53,6 @@ Presne 4 hrdinské identity, 2 bossovia, 3 štartovné karty na každého, unik�
 
 ## Ovládanie výberom cieľa (27.12.2026)
 Prvý klik/dotyk vyberie kartu bez spotreby energie/použitia. Druhý klik/dotyk na platnú entitu vykoná akciu: útok na aktuálneho bossa, individuálny support/hybrid na živého spojenca; tímový efekt klik na ľubovoľného živého spojenca, utility/self efekt klik na vlastníka karty. Pri nesprávnom cieli sa karta nepoužije. Výber zmeniť klikom na inú kartu, zrušiť opätovným klikom na tú istú alebo explicitne (napr. Escape). GUI zvýrazní platné ciele; vizuál najprv schváliť. Adaptér a testy v [v2/TARGETING_BASELINE.md](v2/TARGETING_BASELINE.md), skutočný DOM/raycast ešte nie.
+
+## Farebná jednota postáv a kariet
+Hlavné farby kariet a kúziel sa približne zhodujú, nie je potrebné prefarbiť civilnú predlohu oblečenia. Chronos červené časové kúzla a karty, Aegis modré štíty a karty, Ember oranžový oheň a karty, Elixir zelené liečenie a karty. Rám a farebný podpis sú jednotné v rámci hrdinu, obsah ilustrácie každého kúzla je odlišný. Chronos v 3D má pôsobiť ako muž približne vo veku 30 rokov s prirodzenými plnými vlasmi, zachovať okuliare, bradu a civilný outfit z predlohy. Model sheets a finálny art až po schválení.
