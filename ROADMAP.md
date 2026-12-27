@@ -1,6 +1,6 @@
 # Aktualizačné bloky
 
-Stav 27.12.2026: **2/8 blokov dokončených** – blok 01 (01.1–01.6), blok 02 (02.1–02.3, v1.3). Nasleduje 03.1: Oracle/Hex – audit referencií a vizuálny redesign bez zmeny schopností; Aurora v ďalšom podbloku. Voliteľné viacnásobné sloty 17d posúdiť pri balanse v bloku 06.
+Stav 27.12.2026: **2/8 blokov dokončených** – blok 01 (01.1–01.6), blok 02 (02.1–02.3), blok 03 rozpracovaný (03.1 Oracle/Hex dokončený, v1.4). Nasleduje 03.2: Aurora – audit odomknutia a schopností, implementácia/balans, vytvorenie grafiky a integrácia po podblokoch. Voliteľné viacnásobné sloty 17d posúdiť pri balanse v bloku 06.
 
 | Blok | Názov | Rozsah backlogu |
 |---|---|---|

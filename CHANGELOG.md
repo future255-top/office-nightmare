@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 – 03.1 / v1.4
+- Oracle a Hex: šesť nových transparentných WebP portrétov, zadných idle a útočných póz v pôvodnom výtvarnom štýle. Svetlejšie dlhé vlasy Oracle a rovné tmavšie hnedé vlasy Hex, odlíšené kryštálové/magentové kúzlo. Referencie pôvodné herné assety a textový opis, nie nedostupné súkromné fotografie.
+- Nový vzhľad v detaile, zostave, obchode, kartách a animovanom boji; nezávislý fallback na staré portréty/atlas pri zlyhaní. Staré ilustrácie vrátane záchranných scén zachované. Bez mechanických zmien a migrácie profilu.
+- 11/11 testov PASS, verifikácia 300 kampaní PASS (100/99/84); browser QA troch viewportov, skutočné Oracle → Hex kombo proti Audit Archon. Fyzický mobil a hardvérové WebGL neoverené.
+- Publikované Sites v14, public, commit 85bb588d1bf9610698e5df9c99139e2db0b04933. Nasleduje 03.2 Aurora.
+
 ## 2026-12-27 – 02.3 / v1.3
 - NEW pri prvom zachránení hrdinu, novom predmete, novo dostupnej alebo naučenej schopnosti; upozornenia na loot v príbehu a eventoch, počítadlá a explicitné potvrdenie prezretia v detaile, obchode a inventári.
 - Read status perzistentný, bezpečný zápis, migrácia starších profilov bez falošných noviniek, reset s kampaňou. Replay a rank upgrade nevytvárajú nové označenia. Pôvodný balans, ceny, odmeny, grafika, zvuk a jeden predmet na hrdinu zachované.

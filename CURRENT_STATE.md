@@ -1,7 +1,7 @@
 # Existujúca hra – overený stav zdroja 27.12.2026
 
 - Názov: Office Nightmares. Playtest: https://office-nightmare-playtest.dewybiscuit2.chatgpt.site
-- Aktuálna verzia: v1.3 / Sites verzia 13, zdrojový commit c609ddbd370d69b63696087abdb9a78f971ad4be; prístup public.
+- Aktuálna verzia: v1.4 / Sites verzia 14, zdrojový commit 85bb588d1bf9610698e5df9c99139e2db0b04933; prístup public.
 - Originálny zdroj: c224903db07cfd14e4254adf5fde3178b68e63ef, statický HTML/CSS/JS v dist/. Assets v dist/assets/ (grafika a audio), testy v tests/.
 - 9 hrdinov: Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus. 63 kariet, 5 existujúcich kômb.
 - 6 bossov: Excel Hydra, Report Wraith, Deadline Titan, Closing Colossus, Project Chimera, Audit Archon.
@@ -15,5 +15,6 @@
 - Od v1.1: Hrdinovia z menu/mapy a Detail pri výbere tímu; odomknuté rezervy, všetky efektívne štatistiky, pasíva, sedem kariet na hrdinu s rankom/odomknutím, existujúce kombá a nasadený predmet. Odkazy do existujúceho obchodu/výbavy s návratom na detail; rozpracovaná zostava a zvolená miestnosť zachované. Prezeranie nič neukladá, engine a profil v6 nezmenené. 9/9 testov a simulácie PASS; browser QA 3 viewportov vrátane zmeny výbavy, kúpy a návratu do boja. Fyzický mobil neoverený.
 - Od v1.2: štvrtá karta Výbava v detaile, inventár s držiteľmi, náhľad pred/po/rozdiel všetkých 6 štatistík a straty pôvodného držiteľa. Potvrdené nasadenie, výmena, presun, odobratie; zrušenie alebo neúspešný zápis nič nemenia. Jeden predmet na hrdinu, unikátne predmety, profil v6, engine a ostatné mechaniky bez zmeny. 10/10 testov, 81 porovnaní a verifikácia 300 kampaní PASS. Browser QA troch viewportov vrátane zmeny výbavy rezervy a reálneho boja. Fyzický mobil neoverený.
 - Od v1.3: NEW a perzistentné počítadlá nových hrdinov, predmetov, dostupných alebo naučených kúziel. Bez falošných upozornení zo starého save, bez duplicít po replay, upgrade alebo prezeraní. Potvrdenie prezretia v detaile, obchode a inventári, odolnosť voči chybe zápisu, reset s kampaňou; profil v6 s novým voliteľným unread. Balans a assety bez zmeny. 11/11 testov a verifikácia 300 kampaní PASS, browser QA 3 viewportov a reload. Fyzický mobil neoverený.
-- Bloky 01 a 02 dokončené (2/8); nasleduje 03.1 Oracle/Hex. Voliteľné sloty odložené na audit v bloku 06.
+- Od v1.4: Oracle/Hex nové portréty a zadné idle/cast pózy (6 transparentných WebP), výrazne odlišné účesy, zachovaný pôvodný výtvarný štýl a farby kúziel. Pri chybe novej grafiky nezávislý návrat k pôvodnému vzhľadu. Profil, engine, schopnosti, progres, zvuk a staré assety vrátane príbehových scén nezmenené. 11/11 testov, verifikácia 300 kampaní PASS, browser QA 3 viewportov a reálne kombo Oracle/Hex. Nedostupné fotografie nepoužité; fyzický mobil a hardvérový WebGL neoverené.
+- Bloky 01 a 02 dokončené (2/8); 03.1 dokončený, nasleduje 03.2 Aurora. Voliteľné sloty odložené na audit v bloku 06.
 - Ostatné otvorené požiadavky viď BACKLOG.md a ROADMAP.md.

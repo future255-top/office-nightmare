@@ -74,12 +74,24 @@ canvas.addEventListener('webglcontextlost',()=>disableMotion('Graphics context l
 function cells(img,cols,rows){const out=[];for(let i=0;i<cols*rows;i++){const w=Math.floor(img.width/cols),h=Math.floor(img.height/rows);out.push(tex(crop(img,(i%cols)*w,Math.floor(i/cols)*h,w,h)))}return out}
 // Optional poses load independently: one failed download must not disable the other poses.
 load('assets/hero-action.webp?v=5').then(a=>cells(a,3,1).forEach((o,i)=>attackActors[ids[i]]=o)).catch(e=>console.warn('Starter action poses unavailable',e));
-load('assets/hero-action2.webp?v=5').then(b=>cells(b,3,2).forEach((o,i)=>attackActors[['oracle','elixir','nox','volt','hex','nexus'][i]]=o)).catch(e=>console.warn('Additional action poses unavailable',e));
+load('assets/hero-action2.webp?v=5').then(b=>cells(b,3,2).forEach((o,i)=>attackActors[['oracle','elixir','nox','volt','hex','nexus'][i]]??=o)).catch(e=>console.warn('Additional action poses unavailable',e));
+// Each redesigned hero has independent art; retain original portrait and paired
+// poses if a new image fails. Do not let a late legacy atlas overwrite new art.
+const heroRedesigns=[
+ ['oracle','assets/heroes-v14/oracle-portrait.webp','assets/heroes-v14/oracle-idle.webp','assets/heroes-v14/oracle-cast.webp'],
+ ['hex','assets/heroes-v14/hex-portrait.webp','assets/heroes-v14/hex-idle.webp','assets/heroes-v14/hex-cast.webp']
+];
+const redesignLoads=heroRedesigns.map(async ([id,portrait,idle,cast])=>{
+ try{const [,rest,action]=await Promise.all([load(portrait),load(idle),load(cast)]);document.documentElement?.classList.add(id+'-redesign');return {id,rest,action}}
+ catch(e){console.warn('Redesigned art unavailable, using original: '+id,e);return null}
+});
 load('assets/boss-action.webp?v=5').then(c=>{attackBosses=cells(c,3,2)}).catch(e=>console.warn('Boss action poses unavailable',e));
-Promise.all([load('assets/hero-sprites.webp'),load('assets/boss-sprites.webp'),load('assets/hero-sprites-rear.webp?v=4').catch(()=>load('assets/hero-sprites2.webp')),load('assets/boss-sprites2.webp')]).then(([h,b,h2,b2])=>{
+Promise.all([load('assets/hero-sprites.webp'),load('assets/boss-sprites.webp'),load('assets/hero-sprites-rear.webp?v=4').catch(()=>load('assets/hero-sprites2.webp')),load('assets/boss-sprites2.webp'),Promise.all(redesignLoads)]).then(([h,b,h2,b2,redesigns])=>{
  if(!gl&&!ctx)throw Error('No drawing context available');
  if(gl?.isContextLost())throw Error('Graphics context lost');
  sliceHeroes(h).forEach((a,i)=>actors[ids[i]]=tex(a));let hw=Math.floor(h2.width/3),hh=Math.floor(h2.height/2);['oracle','elixir','nox','volt','hex','nexus'].forEach((id,i)=>actors[id]=tex(crop(h2,(i%3)*hw,Math.floor(i/3)*hh,hw,hh)));
+ // Apply both poses and portrait class together, or preserve the previous character.
+ for(const art of redesigns){if(!art)continue;actors[art.id]=tex(art.rest);attackActors[art.id]=tex(art.action)}
  let bw=Math.floor(b.width/2),bh=Math.floor(b.height/2);bosses=[0,1,2,3].map(i=>tex(crop(b,(i%2)*bw,Math.floor(i/2)*bh,bw,bh)));bosses.push(...[0,1].map(i=>tex(crop(b2,i*Math.floor(b2.width/2),0,Math.floor(b2.width/2),b2.height))));
  ready=true;if(active&&!frame)frame=requestAnimationFrame(loop)
 }).catch(disableMotion);

@@ -135,3 +135,26 @@ button[data-new-count]:not([data-new-count=""])::after{content:attr(data-new-cou
 #heroSeen{display:block;margin-top:3px;padding:3px 6px;font-size:10px}
 #shopNotice,#gearNotice{margin:4px 0}
 .loot-alert{color:#ffe0a2;font-weight:700}
+
+/* v1.4 – independent Oracle and Hex artwork; legacy atlas stays the fallback. */
+.oracle-redesign .portrait.oracle,.oracle-redesign .card-art.oracle {
+ background-image:url("assets/heroes-v14/oracle-portrait.webp"),radial-gradient(ellipse at 68% 32%,#45236c 0%,#1b1434 55%,#130b24 100%);
+}
+.hex-redesign .portrait.hex,.hex-redesign .card-art.hex {
+ background-image:url("assets/heroes-v14/hex-portrait.webp"),radial-gradient(ellipse at 68% 32%,#562255 0%,#21132c 55%,#130b24 100%);
+}
+.oracle-redesign .portrait.oracle,.hex-redesign .portrait.hex,
+.oracle-redesign .card-art.oracle,.hex-redesign .card-art.hex {
+ background-size:cover,cover;background-position:center 15%,center;background-repeat:no-repeat;
+}
+.oracle-redesign .card-art.oracle,.hex-redesign .card-art.hex {
+ background-position-y:15%!important;
+}
+.oracle-redesign .hero-panel .portrait.oracle,.hex-redesign .hero-panel .portrait.hex,
+.oracle-redesign .hero-roster-tile .portrait.oracle,.hex-redesign .hero-roster-tile .portrait.hex,
+.oracle-redesign .shop-hero .portrait.oracle,.hex-redesign .shop-hero .portrait.hex {
+ background-size:135% auto,cover;background-position:27% 10%,center;
+}
+.oracle-redesign .team-card .hero-art.oracle,.hex-redesign .team-card .hero-art.hex {
+ background-size:cover,cover;background-position:center 15%,center;
+}

@@ -1,5 +1,16 @@
 # Stav k 27.12.2026
 
+## Checkpoint 03.1 – Heroes Reborn: Oracle a Hex
+- Stav: bloky 01 a 02 dokončené (2/8), blok 03 rozpracovaný, podblok 03.1 dokončený v rozsahu portrétov a bojových póz.
+- Verzia hry v1.4, Sites verzia 14, zdrojový commit 85bb588d1bf9610698e5df9c99139e2db0b04933; úspešne publikované na existujúcom playtest URL s verejným prístupom.
+- Záloha v1.3 pred zásahom: Sites commit c609ddbd370d69b63696087abdb9a78f971ad4be, GitHub commit d3c278103172d200d2309f0eebd8d6207ad3b662; ZIP archív vytvorený a overený.
+- Referencie: HEROES.md predpisuje Oracle dlhé svetlohnedé vlasy a Hex rovné hnedé vlasy. Pôvodné fotografie nie sú v dostupnom projekte; nové fiktívne ilustrácie vznikli z existujúcich herných atlasov party-a/party-c/hero-sprites-rear/hero-action2 a textových pokynov. Neobsahujú súkromné fotky ani reálne mená. Oracle dlhé svetlejšie hnedé vlasy, kryštály a modrofialový orb; Hex rovné tmavšie hnedé vlasy, vyšívané runy a magentový zámok.
+- Šesť samostatných WebP 512×512 s priehľadnosťou (portrait, idle, cast pre každú), spolu 482792 B. Nové portréty v detaile, zostave, obchode, kartách, kombo/party a statickom fallbacku. Boj používa dvojicu nových zadných póz; nová grafika je nezávislá pre každého hrdinu a pri výpadku jednej z trojice zostane celý pôvodný vzhľad daného hrdinu; ostatní nie sú ovplyvnení. Neskôr dokončený pôvodný atlas nemôže prepísať novú útočnú pózu. Pôvodné assety vrátane príbehových záchranných scén zachované (scény s pôvodným vzhľadom ostávajú na filmový blok 07).
+- Zmenené: dist/assets/heroes-v14/{oracle,hex}-{portrait,idle,cast}.webp (6 nových), dist/motion.js, dist/heroes.css, dist/index.html, tests/assets.test.cjs. Engine, karty, kombá, profil, ekonomika, zvuk a ostatné postavy bez zmien.
+- Test: `node --test tests/*.test.cjs` – 11/11 PASS, kontrola alpha WebP, oboch nových idle/cast póz v mock 2D rendri, nezávislé načítanie, simulovaný výpadok Oracle cast s celým starým fallbackom a zachovanou Hex, všetky originálne assety/bossovia/progres. `node tests/difficulty.test.cjs --verify` – PASS (100/99/84 zo 100 simulovaných kampaní; 600/621/761 pokusov; nezmenené). Syntax a diff whitespace PASS.
+- Browser QA 320×568 Oracle detail, 390×844 Hex detail a reálny Level 6 (2D renderer), 510×936 zostava s oboma hrdinkami, portréty v kartách a battle idle, skutočné Forecast → Malicious Code: štít 14→9→0, boss 275→268 HP a viditeľná Hex útočná póza. Fyzický mobil a hardvérové WebGL neoverené; testovacie fixture odstránené pred publikovaním.
+- Ďalší podblok 03.2: Aurora – desiata hrdinka, najprv audit mechaniky odomknutia (6 bossov dnes odomyká 6 rezerv), návrh a implementácia schopností/Dawnlight, balans, grafika a integrácia po menších krokoch; publikovať len funkčnú verziu.
+
 ## Checkpoint 02.3 – Hero Management: NEW a loot upozornenia
 - Stav: bloky 01 a 02 dokončené (02.1–02.3); 2/8 celých aktualizačných blokov.
 - Verzia hry v1.3, Sites verzia 13, zdrojový commit c609ddbd370d69b63696087abdb9a78f971ad4be; úspešne publikované na existujúcom playtest URL s verejným prístupom.
