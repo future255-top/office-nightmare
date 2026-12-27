@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Aegis model sheet R1 (nepublikované)
+- Používateľ potvrdil predlohu Aegis v ľavej hornej bunke; predložený 6-pohľadový návrh s modrou ochrannou mágiou, čaká na schválenie. Bez kódových zmien a publikácie.
+
 ## 2026-12-28 – 2.0: schválený Chronos model sheet R1 (nepublikované)
 - Používateľ výslovne schválil šesťpohľadový model sheet. Vzhľad uzamknutý pre budúce modelovanie; ďalšia postava jednotlivo po potvrdení bunky. Žiadna zmena enginu ani hotový rig.
 

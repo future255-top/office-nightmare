@@ -26,7 +26,7 @@ Schválená dodaná polygonálna montáž je konkrétna predloha vzhľadu; fareb
 
 | Hrdina | Civilný look | Jemný magický podpis (návrh) |
 |---|---|---|
-| Aegis | Podľa dodanej polygonálnej montáže | modrý holografický štít, malé kovové manžety |
+| Aegis | Potvrdená ľavá horná bunka: sivý rolák, krémové nohavice, tmavý cop, strieborný polmesiac | modrý holografický štít, subtílna modrá žiara prívesku pri obrane |
 | Chronos | Podľa dodanej polygonálnej montáže, približne 30 rokov, prirodzené plné vlasy bez dojmu plešiny | červené čísla, funkcie a matice, drobný prívesok Σ namiesto magických hodiniek |
 | Ember | Podľa dodanej polygonálnej montáže | žeravé prsty alebo kompaktný fokus |
 | Elixir | Podľa dodanej polygonálnej montáže | zelená liečivá aura, drobný prívesok |
@@ -76,7 +76,8 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
 ### 2.02 – Visual Bible / výtvarná identita
 - [ ] 2.02.1 Priradiť existujúce schválené polygonálne postavy z montáže k Aegis/Chronos/Ember/Elixir (MVP); zachovať civilné oblečenie, tváre, vlasy a siluetu, pridať len malý fantasy prvok. Chronos je muž v strede. Nežiadať znovu fotografie a negenerovať nové outfity; iba pri nejasnosti priradenie buniek potvrdiť.
   - [x] 2.02.1a Chronos – model sheet R1 (6 pohľadov: front/side/back, idle, cast, guard) výslovne schválený používateľom 28.12.2026; bez modelovania.
-  - [ ] 2.02.1b–d Ostatní traja MVP hrdinovia, postupne po schválení predchádzajúceho; potvrdiť nejednoznačné priradenia k montáži.
+  - [ ] 2.02.1b Aegis – potvrdená ľavá horná bunka, model sheet R1 predložený 28.12.2026 (6 pohľadov: front/side/back, idle, support cast, guard); čaká na schválenie/revíziu.
+  - [ ] 2.02.1c–d Ember a Elixir, jednotlivo po schválení predchádzajúceho; potvrdiť nejednoznačné priradenia k montáži.
 - [ ] 2.02.2 Model sheets (front, side, rear), viditeľná fazetovaná geometria, proporcie, výraz, farebná paleta, malé charakteristické doplnky, tváre fiktívnych postáv; zachovať identity z 1.x. Jedna postava naraz, viac pohľadov/póz pre aktuálnu postavu, výslovné schválenie pred ďalšou.
 - [ ] 2.02.3 Výtvarné návrhy iba 2 bossov (dva samostatné originálne 2D koncepty používateľom schválené 27.12.2026; ďalší krok model sheets prostredia a bossov; BOSSES.md) (Excel Hydra a Deadline Keeper) v koherentnom štylizovanom polygonálnom jazyku a 2 tematických kancelárskych priestorov podľa BOSSES.md; model sheet Excel Hydry (všetky tri hlavy, spoločné telo). Podrobný návrh otvorenej kancelárie, svetlo a kompozícia.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.
@@ -175,6 +176,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.1b** (ďalší hrdina, Aegis: potvrdiť konkrétnu bunku montáže, potom model sheet na schválenie). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.1b** (Aegis R1 predložený, čaká na výslovné schválenie/revíziu; potom ďalšia postava). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

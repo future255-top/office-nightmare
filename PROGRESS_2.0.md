@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1b: Aegis model sheet R1 – čaká na schválenie
+- Používateľ výslovne potvrdil Aegis v ľavej hornej bunke montáže. Pred dokumentačnou úpravou parent 7e5189a13e62c403dd9e9b62d03139ecb38c614f, lokálna záloha `Office_Nightmares_v2_before_2.02.1b_docs.json` SHA256 66d152890f252d904b3a7d4f004779a233abbd92c6b266c7b9ae59de5fc48d49.
+- V chate predložený súkromný 2D model sheet R1 (SHA256 787cc16ee986363601cac67f3424c9aeef9ef7fb9bede230fdbc8acb7e788ef2), šesť pohľadov: front/side/back A-pose, idle, support cast s modrou holografickou ochrannou kupolou a obranný postoj s modrým štítom. Sivý rolák, krémové široké nohavice, svetlé tenisky, nízky tmavý cop, strieborné kruhové náušnice/polmesiac a hodinky podľa predlohy, prirodzená anatómia. Štýl a kompozícia zladené so schváleným Chronos R1. Čaká na schválenie/revíziu, nie hotový GLB/rig. Návrh nie je verejne uložený.
+- Bez zmeny enginu alebo publikácie, preto nové engine testy neboli spustené. Nasleduje schválenie/revízia Aegis R1, až potom ďalšia postava.
+
 ## 2026-12-28 – 2.02.1a: Chronos R1 výslovne schválený
 - Používateľ odpovedal „schvalujem“ na predložený šesťpohľadový Chronos model sheet R1. Schválený presne návrh identifikovaný SHA256 10cdc8df8ddf0870fe6bab18ef7d44894f4eb54cb909597960897de6e28a878e. Vzhľad uzamknutý; pri zásadnej odchýlke znovu schváliť. Návrh nie je hotový 3D model/rig/animácia.
 - Dokumentačný checkpoint parent 6d6c4872642c506e23129eea6f277591bdff66cc, záloha `Office_Nightmares_v2_before_Chronos_approval_docs.json` SHA256 952d769be13bbcb24d3aeae6113333dd30813c041404f1b516e3021288736c04. Bez kódu, bez nových engine testov a publikácie. Nasleduje ďalší hrdina jednotlivo: navrhnutá Aegis, pred generovaním potvrdiť presnú bunku montáže (nebola jednoznačne určená).
