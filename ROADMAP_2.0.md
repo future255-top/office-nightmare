@@ -29,7 +29,7 @@ Schválená dodaná polygonálna montáž je konkrétna predloha vzhľadu; fareb
 | Aegis | Potvrdená ľavá horná bunka: sivý rolák, krémové nohavice, tmavý cop, strieborný polmesiac | modrý holografický štít, subtílna modrá žiara prívesku pri obrane |
 | Chronos | Podľa dodanej polygonálnej montáže, približne 30 rokov, prirodzené plné vlasy bez dojmu plešiny | červené čísla, funkcie a matice, drobný prívesok Σ namiesto magických hodiniek |
 | Ember | Potvrdená horná stredná bunka: blond bob, bordový sveter, červený šál, tmavé nohavice, hnedé topánky | oranžové ohnivé kúzla, jemná žiara konca šálu |
-| Elixir | Podľa dodanej polygonálnej montáže | zelená liečivá aura, drobný prívesok |
+| Elixir | Potvrdená ľavá stredná bunka: kučeravé hnedé vlasy, krémový top, zelené nohavice, hnedá taška | zelená liečivá aura, fľaštička a listové dátové fragmenty |
 | Oracle | Podľa dodanej polygonálnej montáže | drobný kryštálový prívesok, priesvitné runy |
 | Nox | Podľa dodanej polygonálnej montáže | tieňová stopa a krátka magická čepeľ len pri útoku |
 | Volt | Podľa dodanej polygonálnej montáže | jemné zlaté blesky okolo ruky alebo pera |
@@ -78,7 +78,7 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
   - [x] 2.02.1a Chronos – model sheet R1 (6 pohľadov: front/side/back, idle, cast, guard) výslovne schválený používateľom 28.12.2026; bez modelovania.
   - [x] 2.02.1b Aegis – potvrdená ľavá horná bunka, model sheet R1 (6 pohľadov: front/side/back, idle, support cast, guard) výslovne schválený 28.12.2026; bez modelovania.
   - [x] 2.02.1c Ember – potvrdená horná stredná bunka, model sheet R1 (6 pohľadov: front/side/back, idle, cast, combat recovery) výslovne schválený 28.12.2026; bez modelovania.
-  - [ ] 2.02.1d Elixir – po schválení Ember, potvrdiť konkrétnu bunku montáže.
+  - [ ] 2.02.1d Elixir – potvrdená ľavá stredná bunka, model sheet R1 predložený 28.12.2026 (6 pohľadov: front/side/back, idle, heal, support cast); čaká na schválenie/revíziu.
 - [ ] 2.02.2 Model sheets (front, side, rear), viditeľná fazetovaná geometria, proporcie, výraz, farebná paleta, malé charakteristické doplnky, tváre fiktívnych postáv; zachovať identity z 1.x. Jedna postava naraz, viac pohľadov/póz pre aktuálnu postavu, výslovné schválenie pred ďalšou.
 - [ ] 2.02.3 Výtvarné návrhy iba 2 bossov (dva samostatné originálne 2D koncepty používateľom schválené 27.12.2026; ďalší krok model sheets prostredia a bossov; BOSSES.md) (Excel Hydra a Deadline Keeper) v koherentnom štylizovanom polygonálnom jazyku a 2 tematických kancelárskych priestorov podľa BOSSES.md; model sheet Excel Hydry (všetky tri hlavy, spoločné telo). Podrobný návrh otvorenej kancelárie, svetlo a kompozícia.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.
@@ -177,6 +177,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.1d** (Elixir: potvrdiť konkrétnu bunku montáže, potom model sheet na schválenie). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.1d** (Elixir R1 predložený, čaká na výslovné schválenie/revíziu; potom bossovia jednotlivo). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

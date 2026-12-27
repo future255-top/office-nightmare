@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1d: Elixir model sheet R1 – čaká na schválenie
+- Používateľ výslovne potvrdil Elixir v ľavej strednej bunke montáže; všetky štyri identity MVP sú jednoznačne priradené. Pred dokumentačnou úpravou parent 88f4143e877a61927f2373a5273ee6c52a0c4c31, lokálna záloha `Office_Nightmares_v2_before_2.02.1d_docs.json` SHA256 5cb64bba8bf569dd3c2bc2b671a86751a86cef6ea925382100795843ec460dcf.
+- V chate predložený súkromný 2D model sheet R1 (SHA256 c1762f4f4f73aa80777e8982b9efed763f61110dcbd4075fa5f83e841011f694), šesť pohľadov: front/side/back A-pose, idle, zelené jednocieľové liečenie a podporný cast. Dlhé hnedé kučery, krémový top, zelené nohavice, hnedé topánky, hnedá taška s bylinkami, zelená fľaštička a subtílne regenerujúce zelené dáta/listové fragmenty. Štýl zladený s Chronosom, Aegis a Ember. Čaká na schválenie/revíziu, nie hotový GLB/rig. Návrh nie je verejne uložený.
+- Bez zmeny enginu/publikácie, nové engine testy sa nespúšťali. Nasleduje schválenie/revízia Elixir R1, potom samostatné vizuály bossov.
+
 ## 2026-12-28 – 2.02.1c: Ember R1 výslovne schválený
 - Používateľ „ano“ potvrdil predložený šesťpohľadový Ember model sheet R1 SHA256 0a1e4a915ea3fe39954965d2686e9d5ad555926cc4722402a9c0d308da0b81a6. Predloha horná stredná bunka, civilný outfit, ohnivá oranžová mágia, jemne žiariaci/pohyblivý šál uzamknuté. Vizuálny 2D podklad, nie hotový 3D model/rig.
 - Dokumentačný checkpoint parent 4d746758a26c386a7d549e1312a7a88074703967, lokálna záloha `Office_Nightmares_v2_before_Ember_approval_docs.json` SHA256 51cf2daa80f5164f3962f5b9179d2f2bbcf3885f7143349508894ec241550cc5. Bez kódu, bez nových engine testov a publikácie. Nasleduje Elixir, najprv potvrdiť presnú bunku montáže (navrhnutá ľavá stredná).

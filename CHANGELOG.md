@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Elixir model sheet R1 (nepublikované)
+- Používateľ potvrdil predlohu Elixir v ľavej strednej bunke; predložený 6-pohľadový návrh so zelenou liečivou mágiou, čaká na schválenie. Bez kódových zmien a publikácie.
+
 ## 2026-12-28 – 2.0: Ember R1 schválený (nepublikované)
 - Používateľ výslovne schválil šesťpohľadový Ember model sheet. Nasleduje Elixir po potvrdení predlohy. Bez zmeny enginu alebo hotového rigu.
 
