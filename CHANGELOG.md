@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: schvaľovací workflow grafiky (dokumentácia)
+- Každý nový vizuál najprv konkrétnym náhľadom v chate a až po výslovnom schválení používateľom finálna produkcia. Platí pre všetky grafické podbloky. Žiadne nové assety ani zmeny herného kódu.
+
 ## 2026-12-27 – 2.0: 2.01.3b progres (nepublikovaný)
 - Štyri odomykateľné slovenské analytické kúzla, rank II, odmeny za prvé víťazstvá, otvorenie druhého levelu, retry a izolovaný profil s potvrdeným resetom; validácia, ochrana stale pokusu a duplicitnej odmeny. 37/37 testov, základ 508/512 výhier; vetvená kampaň 32/32 Hydra a 506/512 Keeper, 0 timeoutov, build PASS. UI/finálny art a fyzický mobil ešte otvorené; balans pracovný.
 - Obnovený celý backlog z predchádzajúceho checkpointu po dokumentačnej regresii; žiadny zásah do pôvodného playtestu.

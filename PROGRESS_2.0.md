@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – záväzný workflow schvaľovania vizuálov
+- Na žiadosť používateľa musí každý nový grafický návrh najprv prejsť schválením vizuálneho náhľadu priamo v chate; až potom finálna výroba/implementácia. Pravidlo pre všetky grafické bloky v AGENTS.md, ROADMAP_2.0.md a BACKLOG.md. Mechanický checkpoint 2.01.3b nezmenený, 2.01.3c nasleduje; iba dokumentačná zmena, bez zmeny hry, bez potreby opakovať herné testy.
+
 ## 2026-12-27 – 2.01.3b: odmeny, ďalšie karty a izolovaný profil
 - Dokončený podblok 2.01.3b; celý blok 2.01 ešte otvorený (2/5 hlavných podblokov + 2.01.3a/b). Pred zásahom overené 18/18 v2 blobov zhodných s GitHub checkpointom 9afb120fc978e63e9952741bd516f7846c866fc0; lokálna záloha Office_Nightmares_v2_before_2.01.3b.tar.gz SHA256 7d07550dfe56abcda75a99e969548a2b58769c73bdc75fe66cc8384a6a734f98.
 - Katalóg 16 unikátnych kúziel (12 štartovných + 4 ďalšie), rank II, presmerovanie single útoku, časované spálenie a regenerácia; odmeny iba za prvé víťazstvo každého bossa, otvorenie Keepera, retry a bezpečné reset API. Odomknutá karta sa pridá do balíka pri výbere jej vlastníka. Vlastný profil schema 1/kľúč office-nightmares:v2:campaign:v1, validácia, kontrola revízie, potvrdený reset a ochrana poškodeného uloženia. Bez zásahu do 1.x. Živý boj akciu po akcii sa zatiaľ neukladá.
