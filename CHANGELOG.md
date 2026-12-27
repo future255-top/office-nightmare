@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: 2.01.3c2 session a kampaň (nepublikovaný)
+- Session controller, uloženie pokusu a výsledku pred animáciou, odmeny, retry/abandon, potvrdený nový profil/reset, validácia a retrySave pri chybe zápisu, stale guard. 65/65 unit, build, 3/3 nový session browser runtime s reálnym localStorage/reload/reset a 8/8 regresný browser runtime/smoke PASS. Bez napojenia na produkčný HUD/renderer, žiadna nová grafika ani zmena 1.x.
+
 ## 2026-12-27 – 2.0: 2.01.3c1 controller (nepublikovaný)
 - Izolovaný battle controller/read model HUD, akcie s revíziou a busy guard, sekvenčné eventy, skip/timeout/dispose a deterministický replay. 50/50 unit, build, 3/3 controller runtime v prehliadači, 3/3 kalibračné viewporty a 2/2 WebGL fallback PASS; regresné simulácie nezmenené. Controller ešte nepripojený k produkčnému UI/profilu, žiadna nová grafika ani zmena 1.x.
 

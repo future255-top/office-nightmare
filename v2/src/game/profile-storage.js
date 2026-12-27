@@ -12,8 +12,8 @@ export function readCampaign(storage) {
   if(raw===null) return ok(null);
   try {
     const profile=JSON.parse(raw);
-    return validProfile(profile)?ok(profile):fail('CORRUPT_PROFILE');
-  } catch { return fail('CORRUPT_PROFILE'); }
+    return validProfile(profile)?ok(profile):{...fail('CORRUPT_PROFILE'),raw};
+  } catch { return {...fail('CORRUPT_PROFILE'),raw}; }
 }
 
 function write(storage,next,previous) {

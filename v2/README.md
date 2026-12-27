@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.3c2 – session controller, spojenie bojového controllera s kampaňou, profilom a odmenami; následne po schválení konkrétnych vizuálov HUD/renderer (2.01.3c3). 2.01.3c1 controller a replay sú implementované a izolovane otestované. Žiadne nasadenie na verejný playtest 1.x.
+2.01.3c3 – najprv návrh bojového HUD/ovládania a vizuálov na výslovné schválenie v chate, potom napojenie HUD/renderer. 2.01.3c1/c2 controller, replay, session a uloženia sú implementované a izolovane otestované. Žiadne nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -48,3 +48,7 @@ node tests/simulate-campaign.mjs
 ## Controller (2.01.3c1)
 
 `src/game/battle-controller.js`: read model HUD, akcie s revíziou, blokovanie počas sekvenčnej prezentácie udalostí, skip/timeout/dispose a deterministický replay. Existujúca kalibračná stránka ostáva nezmenená; aktuálne ide o programový kontrakt a testy, nie o hotové ovládanie hry. Podrobnosti [CONTROLLER_BASELINE.md](CONTROLLER_BASELINE.md). Všetky nové vizuály vyžadujú predchádzajúce schválenie používateľom.
+
+## Session (2.01.3c2)
+
+`src/game/game-session.js`: programový kontrakt menu a kampane, uloženie pokusu/výsledku ešte pred animáciou, odmeny, retry, potvrdený reset, recovery pri chybe zápisu alebo poškodenom profile. Uloženie výhradne do kľúča 2.0. Po reloade aktívneho boja retry od 1. ťahu. Pokiaľ zápis terminálneho výsledku zlyhá, drží sa v pamäti a vyžaduje retrySave; pri zavretí stránky pred úspešným uložením sa môže stratiť. Testy a kontrakt [SESSION_BASELINE.md](SESSION_BASELINE.md). Žiadne nové UI ani grafické assety; schválenie nového vizuálu vždy pred implementáciou.
