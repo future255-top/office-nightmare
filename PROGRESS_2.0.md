@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – B1.1-R1: prirodzená reakcia Ember na support (návrh)
+- Pripomienka k príliš otočenej hlave Ember v dolnom pravom zábere. Upravený konkrétny záber predložený v chate, Ember zostáva v prirodzenej bojovej orientácii na Hydru. Pravidlo anatomicky koordinovaných pohybov zapísané do AGENTS, roadmapy a [ANIMATION_STORYBOARD_2.0.md](ANIMATION_STORYBOARD_2.0.md). B1 čaká na výslovné schválenie; bez zmeny kódu či publikácie.
+
 ## 2026-12-27 – 2.01.3c3c3a: B1 storyboardy pohybu (ČAKÁ NA SCHVÁLENIE)
 - Dva 16:9 obrazové návrhy predložené v chate: B1.1 Chronosov matematický útok a Aegisina ochrana Ember; B1.2 Hydra útok a reakcia hrdinu, nový ťah/ťahanie kariet. Zachovanie civilných polygonálnych hrdinov, A2 pevnej arény/viditeľnosti aktérov a samostatného tray. Ilustračné hodnoty a názvy v mockupoch nemenia engine. [ANIMATION_STORYBOARD_2.0.md](ANIMATION_STORYBOARD_2.0.md) obsahuje sekvencie, orientačné trvanie, event mapu, plán QA a identifikáciu obrázkov. Vizuály zatiaľ NESCHVÁLENÉ; kód animácií neimplementovaný.
 - Záloha 45 súborov `Office_Nightmares_v2_before_2.01.3c3c3a.tar.gz`, SHA256 ad8039e2190865dc14896979720d14d05d092e2f5a605da4a3bef88d39ed7f08, parent 5b35c4a3f38909b2a8d66a40ce5ee847880a95ee. Nezmenený engine 78/78 unit PASS. Žiadne nasadenie; 1.x nedotknutá.

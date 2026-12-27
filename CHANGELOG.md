@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: B1.1-R1, prirodzená reakcia Ember (návrh)
+- Revízia poslednej pózy pri prijatí podpory a zásada prirodzene koordinovaných pohybov pre všetky postavy. Bez zmien enginu, animácií alebo nasadenia.
+
 ## 2026-12-27 – 2.0: návrh animácií B1 (čaká na schválenie)
 - Dva storyboardy predložené: matematický útok Chronosa, ochrana Aegis, útok/reakcia Hydry a ťahanie kariet. Dokumentovaný event kontrakt, časové návrhy, plán animácií. 78/78 unit nezmeneného enginu PASS. Žiadne animácie zatiaľ neimplementované ani publikované.
 
