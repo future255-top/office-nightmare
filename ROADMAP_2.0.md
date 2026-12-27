@@ -70,7 +70,7 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
 - [x] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
   - [x] 2.01.4a Landscape safe-area, posúvateľný pás 6–7 kariet, klávesnicový fokus a regresie; 88/88 unit, build, 4/4 landscape browser, 5/5 battle UI, 5/5 kalibračné smoke, 5/5 lifecycle PASS. [v2/LANDSCAPE_BASELINE.md](v2/LANDSCAPE_BASELINE.md).
   - [x] 2.01.4b Boot watchdog/error/retry, precache verzií a offline po úspešnej príprave cache, izolovaný scope; 88/88 unit, build, 6/6 nové startup/offline browser + 19/19 regresné kontroly PASS. [v2/OFFLINE_BASELINE.md](v2/OFFLINE_BASELINE.md). Finálne GLB/audio a fyzické zariadenia v ďalších blokoch.
-- [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
+- [x] 2.01.5 Základy výkonu: pixel cap 1,2 M desktop/0,6 M mobil; adaptívne rozlíšenie, render-on-demand, telemetria a pracovné limity 150k tris/100 calls, 25 MiB prvý súboj. 92/92 unit, build, 5/5 performance browser + 25/25 regresné kontroly PASS; pred/po a obmedzenia [v2/PERFORMANCE_BASELINE.md](v2/PERFORMANCE_BASELINE.md). Meranie fyzického zariadenia a validácia budúcich GLB v následných blokoch.
 **Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
 
 ### 2.02 – Visual Bible / výtvarná identita
@@ -173,6 +173,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.5** (základy výkonu a asset budget), potom 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.1** (potvrdenie priradenia dodaných polygonálnych vzhľadov k MVP hrdinom a príprava schvaľovaných vizuálov pred finálnym modelovaním). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

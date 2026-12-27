@@ -63,3 +63,4 @@
   - [x] 20m / 2.01.4 Landscape shell a bezpečné načítanie.
     - [x] 20m.1 / 2.01.4a Safe-area, scroll min. 84 px kariet bez zmeny arény, ovládanie dotykom a klávesnicovým fokusom, otočenie a regresie. 88/88 unit, build, 4/4 landscape browser + 15/15 regresné browser kontroly PASS (27.12.2026).
     - [x] 20m.2 / 2.01.4b Offline/načítavanie statických súborov prototypu, watchdog a error/retry, kompletná versioned cache a scope izolácia. 88/88 unit, build, 6/6 startup/offline browser + 19/19 regresie PASS (28.12.2026). Budúce GLB/audio a fyzické zariadenia v ďalších blokoch.
+  - [x] 20n / 2.01.5 Základ výkonu: pixel cap, adaptívna kvalita, render-on-demand, hidden pause, telemetria a pracovný GLB budget. 92/92 unit, build, 5/5 performance browser + 25/25 regresné kontroly PASS (28.12.2026). Fyzický mobil, final GLB/audio a asset validator zostávajú v 2.03–2.12.

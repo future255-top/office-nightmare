@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 – 2.0: render budget a základ výkonu (nepublikované)
+- Pixel cap, adaptívna kvalita a render-on-demand, pauza pri skrytí, telemetria a pracovné limity pre budúce low-poly assety. CSS a mechaniky nezmenené.
+- Meranie headless: desktop buffer o 36,6 % menší; nečinné vykresľovanie zastavené. 92/92 unit, build, 5/5 performance browser a 25/25 regresie PASS. 2.02.1 nasleduje.
+
 ## 2026-12-28 – 2.0: bezpečné načítanie a offline (nepublikované)
 - Nezávislý boot watchdog a retry bez zmeny profilu, offline po úspešnej príprave cache; Vite relatívne cesty a verzovaný service worker, atomická aktivácia po kompletnom stiahnutí.
 - Izolovaný scope, sekvenčný precache/timeout a MIME kontrola, bez zásahu do cudzích aplikácií ani mechaník. Worker je nepovinný.

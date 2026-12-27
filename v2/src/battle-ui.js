@@ -183,7 +183,7 @@ function render(){
   const end=$('end-turn');end.disabled=!view?.endTurnEnabled||s.busy||s.stage!=='battle';
   end.onclick=async e=>{const result=await session.dispatch({type:'endTurn'},s.revision);if(!disposed){finish(result);if(e.detail===0&&result.ok)focusAfterAction();}};
   $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':s.stage==='battle'?'Vyber kartu':'');
-  renderQA(s);renderer?.sync(view,sel,color);project(projection);
+  renderQA(s);renderer?.sync(view,sel,color,s.stage==='battle'||s.busy);project(projection);
   if(focusedCard)focusEnabled(cardControl(focusedCard),true);else if(focusedEntity)focusEnabled(entityControl(focusedEntity),true);
 }
 
@@ -210,15 +210,16 @@ targeting=createCardTargeting(session);
 renderer=mountBattleRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
 function onKeydown(e){if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
+function onVisibilityChange(){if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
 function onPageHide(event){if(event.persisted){session.skipPresentation();}else dispose();}
 function onPageShow(event){if(event.persisted)queueRender();}
-document.addEventListener('keydown',onKeydown);
+document.addEventListener('keydown',onKeydown);document.addEventListener('visibilitychange',onVisibilityChange);
 window.addEventListener('pagehide',onPageHide);
 window.addEventListener('pageshow',onPageShow);
 reducedMotion.addEventListener('change',onPreferenceChange);
 function dispose(){
   if(disposed)return;disposed=true;session.dispose();renderer.dispose();presentation.reset();
-  document.removeEventListener('keydown',onKeydown);
+  document.removeEventListener('keydown',onKeydown);document.removeEventListener('visibilitychange',onVisibilityChange);
   window.removeEventListener('pagehide',onPageHide);window.removeEventListener('pageshow',onPageShow);
   reducedMotion.removeEventListener('change',onPreferenceChange);
 }

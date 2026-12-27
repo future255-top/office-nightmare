@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import {createCalibrationScene,animateCalibrationScene,disposeCalibrationScene} from './scene.js';
 import {createProxyMotion} from './battle-motion.js';
+import {createRenderBudget,configureViewportBudget,resizeDrawingBuffer,createRenderTelemetry} from './render-budget.js';
 /** Existing calibration geometry only; never presents these as final models. */
 export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTargetToken=()=>null,onProjection=()=>{}}){
-  let renderer,calibration,observer,motion,frame=0,dead=false;
+  let renderer,calibration,observer,motion,telemetry,frame=0,dead=false,animated=false;
+  const budget=createRenderBudget(),projected=new THREE.Vector3();
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let down=null;
@@ -11,9 +13,11 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     if(dead)return;dead=true;cancelAnimationFrame(frame);observer?.disconnect();
     canvas.removeEventListener('pointerdown',onDown);canvas.removeEventListener('pointerup',onUp);
     canvas.removeEventListener('pointercancel',onCancel);canvas.removeEventListener('webglcontextlost',onContextLost);
+    document.removeEventListener('visibilitychange',onVisibility);reduced.removeEventListener('change',onPreference);
+    window.removeEventListener('scroll',onScroll,true);
     motion?.dispose();if(calibration)disposeCalibrationScene(calibration);renderer?.dispose();
   }
-  function fail(){dispose();canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';onProjection({});}
+  function fail(){dispose();canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';delete viewport.dataset.perf;onProjection({});}
   function onContextLost(event){event.preventDefault();fail();}
   function onDown(e){if(e.isPrimary&&e.button===0)down={id:e.pointerId,x:e.clientX,y:e.clientY,token:getTargetToken()};}
   function onCancel(){down=null;}
@@ -30,36 +34,45 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     const rect=canvas.getBoundingClientRect(),positions={};
     for(const m of calibration.markers){
       if(!m.mesh.visible||!m.mesh.userData.entityId)continue;
-      const p=m.mesh.getWorldPosition(new THREE.Vector3()).project(calibration.camera);
+      const p=m.mesh.getWorldPosition(projected).project(calibration.camera);
       positions[m.mesh.userData.entityId]={x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2};
     }
     onProjection(positions);
   }
-  function draw(){
+  const continuous=()=>!dead&&!document.hidden&&animated&&!reduced.matches;
+  const mode=()=>document.hidden?'hidden':continuous()?'animated':'static';
+  function stopFrame(){if(frame)cancelAnimationFrame(frame);frame=0;budget.resetTiming();}
+  function schedule(){if(continuous()&&!frame)frame=requestAnimationFrame(tick);else if(!continuous())stopFrame();}
+  function draw(force=false){
+    if(dead||document.hidden){telemetry?.publish(mode(),{force:true});return;}
     for(const m of calibration.markers)if(m.shield?.visible)m.shield.position.copy(m.mesh.position);
     renderer.render(calibration.scene,calibration.camera);project();
+    telemetry?.publish(mode(),{drawn:true,force});
   }
+  function refresh(){if(dead)return;try{draw(true);schedule();}catch{fail();}}
+  function onVisibility(){down=null;stopFrame();refresh();}
+  function onPreference(){stopFrame();refresh();}
+  function onScroll(){if(!dead&&!document.hidden&&!continuous())project();}
   function resize(){
     if(dead)return;
     try{
       const {width,height}=viewport.getBoundingClientRect();if(width<=0||height<=0)return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-      renderer.setSize(width,height,false);
+      configureViewportBudget(budget,viewport);resizeDrawingBuffer(renderer,budget,canvas);
       calibration.camera.aspect=width/height;
       const spread=Math.min(5.2,Math.max(1.7,calibration.camera.aspect*1.65));
       for(const [i,m] of calibration.markers.entries()){
         if(i!==3){m.baseX=(i-1)*spread;m.mesh.position.x=m.baseX;m.ring.position.x=m.baseX;}
       }
-      // Widen vertical FOV on narrow portrait screens while keeping the same arena.
       calibration.camera.fov=calibration.camera.aspect<1.6?50:42;
-      calibration.camera.updateProjectionMatrix();draw();
+      calibration.camera.updateProjectionMatrix();refresh();
     }catch{fail();}
   }
   function tick(ms){
-    if(dead)return;
+    frame=0;if(!continuous())return;
     try{
-      if(!reduced.matches)animateCalibrationScene(calibration,ms/1e3);
-      motion?.tick(ms);draw();frame=requestAnimationFrame(tick);
+      const changed=budget.observe(ms);if(changed)resizeDrawingBuffer(renderer,budget,canvas);
+      animateCalibrationScene(calibration,ms/1e3);
+      motion?.tick(ms);draw(changed);schedule();
     }catch{fail();}
   }
   try{
@@ -79,15 +92,18 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     }
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    motion=createProxyMotion({scene:calibration.scene,markers:calibration.markers,reduced:()=>reduced.matches});
+    motion=createProxyMotion({scene:calibration.scene,markers:calibration.markers,reduced:()=>reduced.matches||document.hidden});
+    telemetry=createRenderTelemetry({viewport,renderer,canvas,budget});
     canvas.addEventListener('webglcontextlost',onContextLost,{once:true});
     canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onCancel);
     observer=new ResizeObserver(resize);observer.observe(viewport);
-    viewport.dataset.renderer='three';resize();frame=requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange',onVisibility);reduced.addEventListener('change',onPreference);window.addEventListener('scroll',onScroll,true);
+    viewport.dataset.renderer='three';resize();
   }catch{fail();}
-  function sync(view,selection,color='#62d9ff'){
+  function sync(view,selection,color='#62d9ff',running=true){
     if(dead||!calibration)return;
     const units=view?[...view.heroes,view.boss]:[];
+    animated=running&&units.some(unit=>unit.hp>0);
     for(const [i,m] of calibration.markers.entries()){
       const unit=units[i],eligible=!!unit&&selection?.eligibleTargetIds.includes(unit.id);
       m.mesh.visible=!!unit&&unit.hp>0;
@@ -97,7 +113,7 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
       m.ring.visible=eligible&&m.mesh.visible;m.ring.material.color.set(color);
       m.shield.visible=!!unit&&unit.hp>0&&unit.shield>0;
     }
-    try{draw();}catch{fail();}
+    refresh();
   }
   return {sync,dispose,animate:(spec,signal)=>motion?.animate(spec,signal)??Promise.resolve()};
 }

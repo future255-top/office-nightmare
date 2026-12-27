@@ -1,5 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.01.5: rozpočet výkonu, adaptívne rozlíšenie a render-on-demand
+- Overených 60/60 v2 blobov voči parentu 7caa3ea7c8746009cd3861ad5db870354b29f319, lokálna záloha `Office_Nightmares_v2_before_2.01.5.tar.gz` SHA256 7d1e17145f1389df05fda739e08c66a595728596ff2132f0bfd3d09118c8dccb.
+- Spoločný pixel budget 1,2 M desktop/0,6 M mobil, max DPR 1,75, štyri adaptívne úrovne a hysterézia, telemetria calls/triangles/pixels/frameMs, event-driven render pri nečinnosti/reduced motion, pauza pri skrytí a bezpečný skip prezentácie. Bez zmeny rozloženia, enginu a vizuálnych assetov.
+- Headless SwiftShader pred/po pri zhodnej scéne: desktop 1 890 560 → 1 198 848 px (−36,6 %), mobile 630 679 → 599 040 px (−5 %); nečinné clear volania 34/45 → 0, reduced-motion aktívny boj 106 → 0 za 1,8 s. Syntetická záťaž adaptovala desktop na 865 636 px. Pracovné budúce limity 150k tris/100 calls, prvý súboj ≤25 MiB, rozpis pre GLB/texture v [v2/PERFORMANCE_BASELINE.md](v2/PERFORMANCE_BASELINE.md).
+- 92/92 unit, build, 5/5 performance kontroly (desktop/mobil/reduced, skrytie + slow-frame, statická kalibrácia), 4/4 landscape, 5/5 battle UI, 5/5 kalibračné smoke, 5/5 presentation lifecycle, 6/6 startup/offline PASS. Bez fyzického GPU/mobilného FPS merania alebo finálnych rigov. Žiadna publikácia.
+- Technický blok 2.01 uzavretý na úrovni proxy prototypu. Najbližší krok 2.02.1 priradenie dodaných polygonálnych vzhľadov k MVP hrdinom a schvaľovanie vizuálnych podkladov, potom modelovanie. Limity revidovať pri skutočných modeloch.
+
 ## 2026-12-28 – 2.01.4b: bezpečné načítanie, offline a retry
 - Lokálne pracovisko obnovené z posledného GitHub checkpointu, 56/56 v2 blobov zhodných s parentom 5a08d7f0bdfb72767929592efe89c71adaea3ab5. Lokálna záloha `Office_Nightmares_v2_before_2.01.4b.tar.gz` SHA256 db61ee4957e7b24645baee6b07ea19f9bd107dc2fc999edad7870a1c849f3eca.
 - Inline boot watchdog/error/retry nezávislý od externého bundle; inert ovládanie počas štartu. Vite generuje relatívne odkazy a versioned service worker s kompletným precache 7 súborov, kontrolou HTTP/MIME, sekvenčným timeoutom a odstránením neúplnej cache. Worker je nepovinný, len pre build, scope v2; žiadne zmeny uloženia či pravidiel.

@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.5 – základy výkonu a asset budget. 2.01.4 je uzavretý: landscape, scroll kariet, safe-area, klávesnica, bezpečné načítanie a offline po pripravení cache. Boj s oboma bossmi a progres sú integrované; žiadne finálne assety ani nasadenie na verejný playtest 1.x.
+2.02.1 – priradenie dodaných polygonálnych vzhľadov k MVP hrdinom a vizuálna príprava na schválenie. 2.01.5 zaviedol adaptívny render budget a meranie, 2.01.4 bezpečné načítanie/offline. Žiadne finálne assety ani nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -80,3 +80,7 @@ Pevná aréna s posúvateľným pásom kariet (min. 84 CSS px), safe-area a klá
 ## Bezpečné načítanie a offline (2.01.4b)
 
 Produkčný Vite build generuje versioned service worker. Prvý online štart pripraví cache; offline funguje až po úspešnej príprave. Retry chyby nevymazáva profil. Po builde spusti `node tests/startup-offline-browser.mjs`. [OFFLINE_BASELINE.md](OFFLINE_BASELINE.md). Dev server worker neregistruje.
+
+## Výkon (2.01.5)
+
+Zdieľaný render budget pre kalibráciu aj boj: pixel cap 1,2 M desktop / 0,6 M mobil, adaptívna mierka, render-on-demand pri nečinnosti/reduced motion, telemetria `data-perf`. [PERFORMANCE_BASELINE.md](PERFORMANCE_BASELINE.md) obsahuje pracovné asset limity, skutočné merania pred/po a obmedzenia. Po builde spusti `node tests/performance-browser.mjs`.
