@@ -1,0 +1,73 @@
+/* v1.1 — between-battle hero dossier */
+.game[data-screen="heroes"] {display:block}
+.game:not([data-screen="heroes"]) .hero-screen {display:none!important}
+.hero-screen {gap:9px;--hero-accent:#bba2ef}
+.hero-screen .sub-top {min-height:44px}
+.hero-screen .sub-top .icon-btn {min-width:40px;height:40px}
+.hero-screen .sub-heading p {font-size:13px}
+.hero-roster {flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 6px;scroll-snap-type:x proximity}
+.hero-roster-tile {flex:0 0 70px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:4px 3px 5px;border:1px solid #73548d;border-radius:8px;background:#1f142f}
+.hero-roster-tile .portrait {display:block;width:60px;height:49px;background-size:322% auto;background-position-y:24%;background-repeat:no-repeat;border:0;border-radius:5px}
+.hero-roster-tile strong {font-size:13px;line-height:1.15}
+.hero-roster-tile small {font-size:11px;color:#cbb6df;line-height:1.15}
+.hero-roster-tile.active {border-color:var(--hero-accent);background:#342344;box-shadow:inset 0 0 10px color-mix(in srgb,var(--hero-accent) 20%,transparent)}
+.hero-roster-tile.unowned {opacity:.57;filter:grayscale(.7)}
+.hero-identity {flex:none;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px;padding:10px;border:1px solid color-mix(in srgb,var(--hero-accent) 70%,#291b40);border-radius:11px;background:linear-gradient(130deg,color-mix(in srgb,var(--hero-accent) 13%,#1a102a),#160e23 80%)}
+.hero-identity>.portrait {width:104px;height:110px;border:1px solid color-mix(in srgb,var(--hero-accent) 70%,#291b40);background-size:322% auto;background-position-y:18%;background-repeat:no-repeat}
+.hero-identity h2 {font-size:24px;color:var(--hero-accent);line-height:1.1}
+.hero-identity #heroRole {font-size:14px;color:#e3cce9;margin:4px 0}
+.hero-identity #heroBio {font-size:13px;color:#d9cae7;line-height:1.35;margin:5px 0;overflow-wrap:anywhere}
+.hero-team-status {display:inline-block;font-size:12px;font-weight:700;color:#e7d8f6;padding:3px 8px;background:#3a254a;border:1px solid #74568a;border-radius:5px}
+.hero-team-status.in-team {color:#b5f2d4;border-color:#629a8d;background:#153b3a}
+.hero-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:none}
+.hero-tabs button {min-width:0;min-height:42px;padding:7px 3px;background:#241632;color:#dfc8ed;border:1px solid #73548d;border-radius:7px;font-size:14px;font-weight:700}
+.hero-tabs button[aria-pressed="true"] {border-color:var(--hero-accent);background:color-mix(in srgb,var(--hero-accent) 22%,#251832);color:#fff4ff}
+.hero-detail {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 3px 6px;display:flex;flex-direction:column;gap:9px}
+.hero-detail h3 {font-size:15px;margin:0;color:#ffe9ff;font-weight:800}
+.hero-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hero-stat {display:flex;flex-direction:column;gap:4px;background:#1a102b;border:1px solid #76578d88;padding:9px 10px;border-radius:8px;min-width:0}
+.hero-stat span {font-size:13px;color:#d8bfe9}
+.hero-stat strong {font-size:22px;line-height:1.05;color:var(--hero-accent);font-weight:850}
+.hero-stat small {font-size:12px;line-height:1.2;color:#dec6e8}
+.hero-hp-reward {font-size:13px;color:#9be7b9;background:#12332c;border:1px solid #44896e;border-radius:7px;padding:8px;line-height:1.3}
+.hero-info-box,.hero-ability,.hero-combo {padding:11px 10px;border:1px solid #75548f99;border-radius:8px;background:#1a102a;min-width:0}
+.hero-info-box p,.hero-ability p,.hero-combo p,.hero-content-intro p {font-size:14px;line-height:1.4;color:#e4d3ee;margin:6px 0 0;overflow-wrap:anywhere}
+.hero-passive {border-left:3px solid var(--hero-accent)}
+.hero-equipped {display:flex;align-items:center;gap:10px;margin-top:8px}
+.hero-equipped>span {font-size:26px;color:#ffdca0;background:#37294a;border:1px solid #8a638f;border-radius:7px;min-width:40px;text-align:center;padding:5px}
+.hero-equipped strong {font-size:15px;color:#ffe2ab}
+.hero-action {width:100%;margin-top:8px;min-height:39px;font-size:14px}
+.hero-abilities {display:flex;flex-direction:column;gap:7px}
+.hero-ability {display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px}
+.hero-ability-icon {display:grid;place-items:center;align-self:start;min-height:32px;background:#402b55;border:1px solid #8f6aa5;border-radius:6px;font-size:20px;color:var(--hero-accent)}
+.hero-ability-head {display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.hero-ability-head strong {font-size:15px;overflow-wrap:anywhere}
+.hero-ability-head span {white-space:nowrap;font-size:13px;color:#9edfd4;font-weight:700}
+.hero-ability-status {display:block;color:#9de2b2;font-size:12px;margin-top:4px}
+.hero-ability.unavailable {border-style:dashed;background:#1b1426}
+.hero-ability.unavailable .hero-ability-status {color:#e1c4a0}
+.hero-preview {font-size:12px;color:#ceb7dd}
+.hero-combo {display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px}
+.hero-combo>.portrait {width:56px;height:64px;background-size:322% auto;background-position-y:20%;background-repeat:no-repeat}
+.hero-combo strong {font-size:15px;color:#f5dcff}
+.hero-combo small {display:block;margin-top:3px;font-size:13px;color:#cbb8df}
+.hero-combo.active {border-color:#72cea9;background:#17312c}
+.hero-combo-status {display:inline-block;margin-top:7px;font-size:12px;font-weight:700;border-radius:4px;padding:4px 6px;background:#372744;color:#e4cbe9}
+.hero-combo.active .hero-combo-status {background:#23553f;color:#b8f5d3}
+.team-entry {display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0}
+.team-entry .team-card {flex:1;width:100%}
+.team-entry .team-detail-btn {border:1px solid #775890;border-radius:6px;padding:7px 3px;min-height:35px;background:#2c1d40;font-size:13px;line-height:1.2;color:#ead6fa;font-weight:700}
+.map-tools {display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}
+.map-tools .wallet {font-size:12px;padding:7px 5px}
+.map-tools .menu-secondary {font-size:12px;padding:7px 3px;white-space:nowrap;min-width:0}
+@media(min-width:450px){.hero-stats {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:650px){
+ .hero-screen {gap:6px}
+ .hero-identity {grid-template-columns:76px minmax(0,1fr);padding:7px;gap:9px}
+ .hero-identity>.portrait {width:76px;height:83px}
+ .hero-identity h2 {font-size:21px}
+ .hero-identity #heroBio {font-size:12px}
+ .hero-roster-tile .portrait {height:37px;width:53px}
+ .hero-roster-tile {flex-basis:65px}
+ .hero-tabs button {min-height:38px}
+}

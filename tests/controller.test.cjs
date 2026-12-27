@@ -1,4 +1,4 @@
-const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),E=require("../dist/engine.js"),{actions,buy,seeded}=require("./difficulty.test.cjs");
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),E=require("../dist/engine.js"),Heroes=require("../dist/hero-detail.js"),{actions,buy,seeded}=require("./difficulty.test.cjs");
 const html=fs.readFileSync("dist/index.html","utf8");
 const store=new Map(),elements=new Map();let timers=new Map(),time=0,timerId=0,storageFail=false;
 class El{
@@ -7,10 +7,11 @@ class El{
 }
 for(const match of html.matchAll(/id="([^"]+)"/g))elements.set(match[1],new El(match[1]));
 const difficultyButtons=Object.keys(E.DIFFICULTIES).map(id=>{const b=new El();b.dataset.difficulty=id;return b});
-const document={getElementById:id=>{assert(elements.has(id),"Missing HTML id "+id);return elements.get(id)},querySelectorAll:s=>s==="[data-difficulty]"?difficultyButtons:[],createElement:()=>new El(),addEventListener(){}};
+const tabButtons=["overview","abilities","combos"].map(tab=>{const b=new El();b.dataset.heroTab=tab;return b});
+const document={getElementById:id=>{assert(elements.has(id),"Missing HTML id "+id);return elements.get(id)},querySelectorAll:s=>s==="[data-difficulty]"?difficultyButtons:s==="[data-hero-tab]"?tabButtons:[],createElement:()=>new El(),addEventListener(){}};
 const mockAudio={scene(){},play(){},toggle(){},impact(){}},mockMotion={hide(){},show(){},reset(){},setState(){},act(){},enemy(){}};
 const rng=seeded(993),math=Object.create(Math);math.random=rng;
-const sandbox={document,window:{OfficeBattle:E,NightmareMotion:mockMotion,NightmareAudio:mockAudio},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>{if(storageFail&&k==="office-nightmare-profile-v3")throw Error("Storage blocked");store.set(k,v)}},Math:math,
+const sandbox={document,window:{OfficeBattle:E,NightmareHeroes:Heroes,NightmareMotion:mockMotion,NightmareAudio:mockAudio},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>{if(storageFail&&k==="office-nightmare-profile-v3")throw Error("Storage blocked");store.set(k,v)}},Math:math,
 setTimeout:(fn,delay)=>{const id=++timerId;timers.set(id,{fn,at:time+delay});return id},clearTimeout:id=>timers.delete(id),console};
 const context=vm.createContext(sandbox);vm.runInContext(fs.readFileSync("dist/game.js","utf8"),context);
 const run=code=>vm.runInContext(code,context);
@@ -24,6 +25,21 @@ assert(html.indexOf('id="battleHud"')<html.indexOf('id="arenaStage"')&&html.inde
 assert.equal(el("game").dataset.screen,"story");assertImage();el("storyArt").onerror();assert.equal(el("storyArt").src,"assets/intro-0.webp?v=4");el("storyArt").onerror();assert.equal(el("storyArtFallback").textContent,"Piatok. 17:59.");assert(!el("storyArtFallback").classList.contains("hidden"));run("drawStory()");assert(el("storyArtFallback").classList.contains("hidden"));for(let i=0;i<4;i++){assertImage();click("storyNext")}
 assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[0]});assert.equal(run("profile.difficulty"),"easy");click("startGame");assert.equal(el("game").dataset.screen,"map");
 assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
+const detailClick=(id,key,value,disabled=false)=>click(id,{closest:()=>({dataset:{[key]:value},disabled})});
+const initialSave=store.get("office-nightmare-profile-v3"),initialProfile=JSON.stringify(run("profile"));
+click("mapHeroes");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroCount").textContent,"3 / 9 odomknutých");assert.equal(el("heroName").textContent,"Aegis");assert.equal((el("heroRoster").innerHTML.match(/disabled/g)||[]).length,6);
+assert(el("heroDetail").innerHTML.includes(E.HERO.aegis.passive));assert(el("heroDetail").innerHTML.includes("Bez nasadeného predmetu"));
+detailClick("heroRoster","detailHero","nexus",true);assert.equal(el("heroName").textContent,"Aegis");
+detailClick("heroRoster","detailHero","chronos");assert.equal(el("heroName").textContent,"Chronos");
+detailClick("heroTabs","heroTab","abilities");assert(el("heroDetail").innerHTML.includes("2 / 7"));assert(el("heroDetail").innerHTML.includes("Time Bolt"));assert.equal(tabButtons[1].attrs["aria-pressed"],"true");
+detailClick("heroTabs","heroTab","combos");assert(el("heroDetail").innerHTML.includes("Časová iskra"));assert(el("heroDetail").innerHTML.includes("Aktívne v zostave"));assert(el("heroDetail").innerHTML.includes("Partner ešte neodomknutý"));
+detailClick("heroTabs","heroTab","overview");detailClick("heroDetail","heroAction","gear");assert.equal(el("game").dataset.screen,"gear");click("gearBack");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroName").textContent,"Chronos");
+detailClick("heroTabs","heroTab","abilities");detailClick("heroDetail","heroAction","shop");assert.equal(el("game").dataset.screen,"shop");assert.equal(run("shopHero"),"chronos");click("shopBack");assert.equal(el("game").dataset.screen,"heroes");assert.equal(run("detailTab"),"abilities");
+click("heroBack");assert.equal(el("game").dataset.screen,"map");assert.equal(run("chosenLevel"),1);
+click("enterLevel");const originalTeam=JSON.stringify(run("chosenTeam"));detailClick("teamGrid","team","chronos");const draft=JSON.stringify(run("chosenTeam"));assert.notEqual(draft,originalTeam);assert.equal(run("chosenTeam.length"),2);
+detailClick("teamGrid","teamDetail","chronos");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroName").textContent,"Chronos");assert.equal(el("heroTeamStatus").textContent,"Rezerva");detailClick("heroTabs","heroTab","combos");assert(el("heroDetail").innerHTML.includes("Dostupné · mimo zostavy"));click("heroBack");assert.equal(el("game").dataset.screen,"team");assert.equal(JSON.stringify(run("chosenTeam")),draft);assert(el("teamFight").disabled);click("teamBack");
+assert.equal(JSON.stringify(run("profile")),initialProfile);assert.equal(store.get("office-nightmare-profile-v3"),initialSave);
+
 for(let level=1;level<=6;level++){
  const profile=run("profile");buy(profile,profile.team,level);
  click("enterLevel");assert.equal(el("game").dataset.screen,"team");for(const h of E.HEROES.filter(h=>E.unlockedHeroes(profile).includes(h.id))){
@@ -47,6 +63,14 @@ for(let level=1;level<=6;level++){
  assert.equal(el("game").dataset.screen,"map");assert.equal(run("profile.completed.length"),level);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,Math.max(0,5-level));
 }
 assert.equal(run("E.unlockedHeroes(profile).length"),9);assert.equal(run("profile.inventory.length"),6);assert.equal(run("profile.lessonsSeen.length"),6);click("mapGear");assert.equal(el("game").dataset.screen,"gear");assert(el("gearList").innerHTML.includes("Blesková myš"));el("gearList").handlers.change({target:{dataset:{gear:"mouse"},value:"ember"}});assert.equal(run("profile.equipment.ember"),"mouse");click("gearBack");
+run("chosenLevel=2;drawMap()");click("mapHeroes");assert.equal(el("heroCount").textContent,"9 / 9 odomknutých");
+const finalProfile=JSON.stringify(run("profile")),finalSave=store.get("office-nightmare-profile-v3");
+for(const h of E.HEROES){
+ detailClick("heroRoster","detailHero",h.id);assert.equal(el("heroName").textContent,h.name);detailClick("heroTabs","heroTab","overview");assert(el("heroDetail").innerHTML.includes(h.passive));assert(el("heroDetail").innerHTML.includes("<strong>"+E.heroStats(run("profile"),h.id).max+"</strong>"));assert(el("heroDetail").innerHTML.includes("+20 trvalých HP"));if(h.id==="ember")assert(el("heroDetail").innerHTML.includes("Blesková myš"));
+ detailClick("heroTabs","heroTab","abilities");assert.equal((el("heroDetail").innerHTML.match(/data-ability=/g)||[]).length,7);
+ detailClick("heroTabs","heroTab","combos");if(h.id==="nexus")assert(el("heroDetail").innerHTML.includes("zatiaľ nemá vlastné kombo"));
+}
+click("heroBack");assert.equal(run("chosenLevel"),2);assert.equal(JSON.stringify(run("profile")),finalProfile);assert.equal(store.get("office-nightmare-profile-v3"),finalSave);
 run("chosenLevel=2;drawMap()");click("rescueReplay");assertImage();assert.equal(el("storyTitle").textContent,"Proroctvo reportov");click("storyNext");assert.equal(run("chosenLevel"),2);
 // Reload the actual controller from localStorage and check the same effective HP in roster/shop/replay.
 const reload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync("dist/game.js","utf8"),reload);
@@ -83,5 +107,6 @@ const resetReload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync
 const fresh=code=>vm.runInContext(code,resetReload);assert.equal(el("game").dataset.screen,"story");assert.equal(fresh("profile.completed.length"),0);assert.equal(fresh("E.permanentHp(profile)"),0);assert.equal(fresh("profile.coins"),0);assert.equal(fresh("profile.difficulty"),null);
 click("storySkip");assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[1]});click("startGame");assert.equal(el("game").dataset.screen,"map");assert.equal(fresh("chosenLevel"),1);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
 click("enterLevel");assert.equal(fresh("E.unlockedHeroes(profile).length"),3);click("teamFight");assert.equal(el("modalTitle").textContent,E.LESSONS[0].title);click("modalPrimary");assert.equal(fresh("state.level"),1);assert.equal(fresh("state.phase"),"player");for(const h of fresh("state.heroes"))assert.equal(h.max,E.HERO[h.id].max);
+console.log("PASS: hero dossier: all 9 heroes, all tabs, locked/owned cards, gear, combos, unsaved squad, routes and read-only profile.");
 console.log("PASS: defeat, retry, team/shop/map routes, replay rewards, reset cancel/failure/confirm, reload, and fresh Level 1.");
 console.log("PASS: game controller completed all six battles, all six embedded rescue images, fog of war, visual event feedback, difficulty selection, persisted progression and rescue replay.");

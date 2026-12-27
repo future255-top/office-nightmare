@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 – 02.1 / v1.1
+- Obrazovka Hrdinovia prístupná z menu, mapy aj tlačidla Detail pri výbere tímu; 9 hrdinov vrátane odomknutých rezerv a označených zamknutých. Ponechané pôvodné ovládanie zostavy.
+- Prehľad efektívnych HP, sily, obrany, inteligencie, rýchlosti, kritických zásahov, základov/bonusov, pasíva a aktuálnej výbavy; schopnosti s rankmi, cenou energie a odomknutím; existujúce kombá s partnerom a stavom v zostave.
+- Prechod do existujúceho obchodu/výbavy a návrat s aktualizovanými hodnotami; zachovaná rozpracovaná zostava aj mapa. Samotné prezeranie nemení profil, engine ani pôvodnú grafiku.
+- 9/9 testov PASS; simulácie 300 kampaní bezo zmeny (100/99/84 dokončených); browser QA troch viewportov, skutočná zmena predmetu, kúpa kúzla, výber tímu a vstup do boja. Fyzický mobil neoverený.
+- Publikované Sites v11, public, commit 5141413d4b1b5d077b25598c58786bd1661617ce. Ďalší podblok 02.2 – priama správa výbavy a porovnanie.
+
 ## 2026-12-27 – 01.6 / v1.0
 - Regresný audit všetkých 6 bossov, 9 hrdinov, 30 WebP, 10 vložených príbehových obrázkov a 14 MP3; všetky pôvodné médiá nezmenené.
 - Pri chybe atlasu alebo renderovania funkčná statická bojová scéna so správnym bossom a zostavou; nezávislé načítanie útočných póz, rezervné obrázky mapy a príbehu, opakovateľné načítanie zvukov.

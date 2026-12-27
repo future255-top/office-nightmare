@@ -1,5 +1,17 @@
 # Stav k 27.12.2026
 
+## Checkpoint 02.1 – Hero Management: detail hrdinu
+- Stav: 01 dokončený, 02.1 dokončený; 1/8 celých aktualizačných blokov.
+- Verzia hry v1.1, Sites verzia 11, zdrojový commit 5141413d4b1b5d077b25598c58786bd1661617ce; úspešne publikované na existujúcom playtest URL s verejným prístupom.
+- Záloha v1.0 pred zásahom: Sites commit 9cc9471a60ee5dbee137864212c75473e2b32d9b, GitHub commit a9575a90c42023d185bb18cde6cede2416c886e9; lokálny ZIP archív overený.
+- Samostatná obrazovka Hrdinovia je dostupná z hlavného menu aj mapy. Pri výbere tímu má každý odomknutý hrdina samostatné tlačidlo Detail; klik na pôvodnú kartu naďalej vyberá/odoberá člena tímu. Horný pás hrdinov zahŕňa odomknuté rezervy aj zamknutých (neaktívne tlačidlá s podmienkou odomknutia). Detail ukazuje skutočnú rozpracovanú zostavu, návrat ju nezmaže a nemení zvolenú miestnosť.
+- Prehľad: portrét, rola, popis, pasívum, všetkých 6 efektívnych štatistík (základ/bonus), trvalé HP už zahrnuté, nasadený predmet alebo prázdny slot. Schopnosti: 7 kariet každého hrdinu vrátane ranku, ceny energie, odomknutia, ceny nákupu a opisov z enginu s aktuálnou silou/inteligenciou a rankom (náhľad rank I pre neodomknuté). Kombá: existujúce dvojice, partner, efekt, stav v zostave/odomknutie. Nexus zatiaľ nemá vlastné kombo; rozšírenie 45 dvojíc ostáva v bloku 04.
+- Priamy vstup do existujúcej výbavy alebo obchodu konkrétneho hrdinu a návrat na rovnaký detail/tab s čerstvými hodnotami. V 02.1 sa nemení model jedného predmetu na hrdinu, ceny, engine, médiá ani formát profilu. Samotné prezeranie detailu nič neukladá. Nasadenie/výmena/odobratie v novom detaile, porovnanie a loot upozornenia sú v ďalších podblokoch 02.
+- Zmenené: dist/game.js, dist/index.html, dist/hero-detail.js (nový read-only modul), dist/heroes.css (nový), tests/controller.test.cjs, tests/hero-detail.test.cjs (nový).
+- Test: `node --test tests/*.test.cjs` – 9/9 PASS; 9 hrdinov, 63 kariet, 5 kômb, porovnanie s engine, stat bonusy výbavy/HP, ranky, zamknuté/rezervné, návrat do rozpracovanej zostavy a stav profilu bez zmeny. `node tests/difficulty.test.cjs --verify` – PASS (100/99/84 zo 100 simulovaných kampaní; 600/621/761 pokusov; nezmenené oproti v1.0). Syntax a diff whitespace PASS.
+- Browser QA na 320×568, 390×844, 510×936 s izolovanými testovacími profilmi 3/6/9 odomknutých hrdinov: prehľad a všetky taby, horizontálne rolovanie portrétov, najmenšia mapa bez horizontálneho pretečenia, skutočné ranky, kombo rezervy, Nexus bez komba. Hex 54→50 HP po presunutí kľúča Nexusovi, návrat do detailu potvrdil nový predmet aj kúpu Sabotage. Návrat do rozpracovanej zostavy na Leveli 2 zachoval 2/3, potom pridaný Nox a úspešný vstup do súboja s Aegis/Ember/Nox. Fyzický mobil neoverený; testovacie fixture odstránené pred publikovaním.
+- Ďalší podblok 02.2: priama správa existujúcich predmetov v detaile (nasadiť/vymeniť/odobrať, prehľad dostupných predmetov a porovnanie výsledných štatistík). Samostatne navrhnúť NEW/loot a prípadné rozšírenie slotov po overení mechaník.
+
 ## Checkpoint 01.6 – Foundation & Stability: regresný audit assetov
 - Stav: 01.1–01.6 dokončené; 1/8 celých aktualizačných blokov.
 - Verzia hry v1.0, Sites verzia 10, zdrojový commit 9cc9471a60ee5dbee137864212c75473e2b32d9b; úspešne publikované na existujúcom playtest URL s verejným prístupom.
