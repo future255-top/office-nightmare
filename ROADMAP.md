@@ -2,7 +2,7 @@
 
 | Blok | Názov | Rozsah backlogu |
 |---|---|---|
-| 01 | Foundation & Stability | 1,4,5,7,9,11; záloha ako prvá |
+| 01 | Foundation & Stability | 1,4,5,7,9,11,19; záloha ako prvá |
 | 02 | Hero Management | 17 |
 | 03 | Heroes Reborn | 2,3 |
 | 04 | Combat Synergy | 8,13 |

@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),E=require("../dist/engine.js"),{actions,buy,seeded}=require("./difficulty.test.cjs");
 const html=fs.readFileSync("dist/index.html","utf8");
-const store=new Map(),elements=new Map();let timers=new Map(),time=0,timerId=0;
+const store=new Map(),elements=new Map();let timers=new Map(),time=0,timerId=0,storageFail=false;
 class El{
  constructor(id=""){this.id=id;this.dataset={};this.style={setProperty(){}};this.innerHTML="";this.textContent="";this.src="";this.attrs={};this.children=[];this.handlers={};this.disabled=false;this.scrollLeft=0;this.offsetWidth=1;this._classes=new Set();this.classList={add:(...x)=>x.forEach(v=>this._classes.add(v)),remove:(...x)=>x.forEach(v=>this._classes.delete(v)),contains:x=>this._classes.has(x),toggle:(x,v)=>{if(v===undefined)v=!this._classes.has(x);v?this._classes.add(x):this._classes.delete(x);return v}};this.parentElement={querySelector:()=>null};}
  setAttribute(k,v){this.attrs[k]=v}addEventListener(k,f){this.handlers[k]=f}replaceChildren(){this.children=[]}append(n){this.children.push(n)}focus(){}
@@ -10,7 +10,7 @@ const difficultyButtons=Object.keys(E.DIFFICULTIES).map(id=>{const b=new El();b.
 const document={getElementById:id=>{assert(elements.has(id),"Missing HTML id "+id);return elements.get(id)},querySelectorAll:s=>s==="[data-difficulty]"?difficultyButtons:[],createElement:()=>new El(),addEventListener(){}};
 const mockAudio={scene(){},play(){},toggle(){},impact(){}},mockMotion={hide(){},show(){},reset(){},setState(){},act(){},enemy(){}};
 const rng=seeded(993),math=Object.create(Math);math.random=rng;
-const sandbox={document,window:{OfficeBattle:E,NightmareMotion:mockMotion,NightmareAudio:mockAudio},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},Math:math,
+const sandbox={document,window:{OfficeBattle:E,NightmareMotion:mockMotion,NightmareAudio:mockAudio},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>{if(storageFail&&k==="office-nightmare-profile-v3")throw Error("Storage blocked");store.set(k,v)}},Math:math,
 setTimeout:(fn,delay)=>{const id=++timerId;timers.set(id,{fn,at:time+delay});return id},clearTimeout:id=>timers.delete(id),console};
 const context=vm.createContext(sandbox);vm.runInContext(fs.readFileSync("dist/game.js","utf8"),context);
 const run=code=>vm.runInContext(code,context);
@@ -53,4 +53,35 @@ const reload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync("dis
 const after=code=>vm.runInContext(code,reload);assert.equal(after("E.permanentHp(profile)"),20);assert.equal(after("profile.completed.length"),6);
 click("menuShop");assert(el("shopHeroInfo").innerHTML.includes("+"+20+" trvalo"));assert(el("shopHeroInfo").innerHTML.includes("♥ "+after("E.heroStats(profile,shopHero).max")+" HP"));click("shopBack");
 click("startGame");after("chosenLevel=1;drawMap()");click("enterLevel");assert(el("teamGrid").innerHTML.includes("+20 trvalo"));click("teamFight");assert.equal(el("game").dataset.screen,"battle");for(const h of after("state.heroes"))assert.equal(h.max,E.heroStats(after("profile"),h.id).max);
+// Lose an actual battle by skipping all turns (without changing the real profile).
+const saveKey="office-nightmare-profile-v3",legacyKey="office-nightmare-completed-v2";
+function lose(){
+ const before=JSON.stringify(after("profile"));let turns=0;
+ while(after("state.phase")==="player"&&turns++<100){click("end");flush()}
+ assert.equal(after("state.phase"),"defeat");assert.equal(el("modalTitle").textContent,"Tím porazený");assert(el("modalContent").innerHTML.includes("zostali uložené"));assert(!el("resultActions").classList.contains("hidden"));assert.equal(JSON.stringify(after("profile")),before);assert.equal(store.get(saveKey),before);
+}
+lose();const lostTeam=JSON.stringify(after("profile.team"));click("modalPrimary");assert.equal(after("state.level"),1);assert.equal(after("state.phase"),"player");assert.equal(JSON.stringify(after("profile.team")),lostTeam);for(const h of after("state.heroes"))assert.equal(h.hp,h.max);
+lose();click("resultTeam");assert.equal(el("game").dataset.screen,"team");assert.equal(after("chosenLevel"),1);
+for(const id of ["chronos","nox"])click("teamGrid",{closest:()=>({dataset:{team:id},disabled:false})});click("teamFight");assert(after("state.heroes.some(h=>h.id==='nox')"));
+lose();click("resultShop");assert.equal(el("game").dataset.screen,"shop");assert.equal(after("chosenLevel"),1);click("shopGear");assert.equal(el("game").dataset.screen,"gear");click("gearBack");assert.equal(el("game").dataset.screen,"shop");click("shopBack");assert.equal(el("game").dataset.screen,"map");assert.equal(after("chosenLevel"),1);
+// Another defeat returns to the selected level, not the last unlocked room.
+click("enterLevel");click("teamFight");lose();click("modalSecondary");assert.equal(el("game").dataset.screen,"map");assert.equal(after("chosenLevel"),1);
+const pBefore=JSON.parse(store.get(saveKey)),reward=E.victoryCoins(pBefore,1);assert(el("mapSelection").innerHTML.includes(reward+" coinov"));assert(el("enterLevel").innerHTML.includes("ZOPAKOVAŤ"));
+click("enterLevel");click("teamFight");let rounds=0;while(after("state.phase")==="player"&&rounds++<60){
+ for(let n=0;n<16&&after("state.phase")==="player";n++){const a=actions(after("state"))[0];if(!a||a.score<=.4)break;after("target="+JSON.stringify(a.target)+";chooseCard("+JSON.stringify(a.id)+");playSelected()");flush()}
+ if(after("state.phase")==="player"){click("end");flush()}
+}
+assert.equal(after("state.phase"),"victory");assert.equal(el("modalTitle").textContent,"Opakované víťazstvo");assert(el("modalContent").innerHTML.includes("+"+reward+" coinov"));const pAfter=JSON.parse(store.get(saveKey));assert.equal(pAfter.coins,pBefore.coins+reward);assert.deepEqual({...pAfter,coins:pBefore.coins},pBefore);assert(!pAfter.pendingEvent);
+click("modalSecondary");assert.equal(el("game").dataset.screen,"map");assert.equal(after("chosenLevel"),1);click("mapBack");
+assert.equal(el("game").dataset.screen,"menu");click("menuNewGame");assert.equal(el("modalTitle").textContent,"Začať novú hru?");assert(el("modalContent").innerHTML.includes("Vymaže sa"));assert.equal(el("modalPrimary").textContent,"ZRUŠIŤ");click("modalPrimary");assert.equal(store.get(saveKey),JSON.stringify(pAfter));assert.equal(after("profile.completed.length"),6);
+// If saving is blocked, do not erase or change the current profile.
+click("menuNewGame");storageFail=true;click("modalSecondary");storageFail=false;assert.equal(el("modalTitle").textContent,"Nová hra sa nepodarila uložiť");assert.equal(store.get(saveKey),JSON.stringify(pAfter));assert.equal(after("profile.completed.length"),6);click("modalPrimary");
+// Confirm reset explicitly: fresh campaign AND legacy fallback, while sound preference is kept.
+click("menuSound");const savedSound=store.get("office-nightmare-sound");click("menuNewGame");click("modalSecondary");assert.equal(el("game").dataset.screen,"story");assert.equal(el("storyTitle").textContent,"Piatok. 17:59.");assert.equal(store.get("office-nightmare-sound"),savedSound);
+assert.deepEqual(JSON.parse(store.get(saveKey)),E.normalizeProfile(null));assert.deepEqual(JSON.parse(store.get(legacyKey)),[]);assert.equal(after("completed.length"),0);
+const resetReload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync("dist/game.js","utf8"),resetReload);
+const fresh=code=>vm.runInContext(code,resetReload);assert.equal(el("game").dataset.screen,"story");assert.equal(fresh("profile.completed.length"),0);assert.equal(fresh("E.permanentHp(profile)"),0);assert.equal(fresh("profile.coins"),0);assert.equal(fresh("profile.difficulty"),null);
+click("storySkip");assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[1]});click("startGame");assert.equal(el("game").dataset.screen,"map");assert.equal(fresh("chosenLevel"),1);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
+click("enterLevel");assert.equal(fresh("E.unlockedHeroes(profile).length"),3);click("teamFight");assert.equal(el("modalTitle").textContent,E.LESSONS[0].title);click("modalPrimary");assert.equal(fresh("state.level"),1);assert.equal(fresh("state.phase"),"player");for(const h of fresh("state.heroes"))assert.equal(h.max,E.HERO[h.id].max);
+console.log("PASS: defeat, retry, team/shop/map routes, replay rewards, reset cancel/failure/confirm, reload, and fresh Level 1.");
 console.log("PASS: game controller completed all six battles, all six embedded rescue images, fog of war, visual event feedback, difficulty selection, persisted progression and rescue replay.");

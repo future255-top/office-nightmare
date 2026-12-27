@@ -152,3 +152,12 @@
 
 /* v0.8 — earned campaign HP in the roster. */
 .team-card-info .team-hp {color:#a7e9bc;font-weight:650;line-height:1.35;margin-top:3px}
+
+/* v0.9 — campaign actions and intentional reset. */
+.menu-links .new-game {color:#ffd2bd;border-color:#ad725d;background:#29162a}
+.result-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.result-actions .btn {padding:8px 4px;min-height:44px;font-size:12px;line-height:1.2}
+.reset-confirm .modal-sigil {border-color:#e49978;color:#ffd2bd}
+.reset-confirm .modal .secondary {border-color:#d0827a;color:#ffcbba;background:#472136}
+.reset-confirm .modal p b {color:#f7d8c6}
+@media(max-height:650px){.modal .score-row{margin:8px 0}.modal .btn{margin-top:7px}.modal .modal-sigil{width:42px;height:42px;font-size:23px;margin-bottom:6px}.modal h2{margin-bottom:5px}}

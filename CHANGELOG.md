@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 – 01.5 / v0.9
+- Po prehre priamo retry, zmena tímu, mapa (zachovaná miestnosť), obchod a výbava; pokračovanie s nezmeneným uloženým progresom.
+- Opakované víťazstvo má samostatný výsledok, coiny bez ďalšej trvalej odmeny. Zjednotený náhľad a skutočná výplata (18 %, min. 15).
+- Pridaná „Nová hra“ v menu s explicitným potvrdením úplného resetu kampane; zachovaný zvuk, čistý profil a legacy fallback, prológ a výber obtiažnosti. Zrušenie ani zlyhanie uloženia nemenia existujúci profil.
+- Testy 7/7 PASS, verifikácia 300 kampaní PASS (100/99/84). Browser QA prehry Level 4 na 320×568, 390×844, 510×936; retry/zmena tímu/obchod/mapa a reset/reload na testovacom profile úspešné. Fyzický mobil neoverený.
+- Publikované Sites v9, public, commit a530fe5cd64137d3066b03334d08a9d933399c05.
+
 ## 2026-12-27 – 01.4 / v0.8
 - +4 max. HP z medzilevelovej udalosti je trvalá kumulatívna odmena pre všetkých hrdinov (aj rezervných a budúcich), len po prvom víťazstve, max. +20. Aktuálne HP sa na začiatku boja rovná novému max HP; výbava sa pripočíta.
 - Schéma profilu 6: uložené kapitoly s HP odmenou, migrácia aktívneho starého boonu, ochrana pred duplicitou. Historické už spotrebované voľby nie je možné obnoviť.

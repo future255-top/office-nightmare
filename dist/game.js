@@ -4,9 +4,9 @@ const E=window.OfficeBattle, $=id=>document.getElementById(id);
 let state=E.createGame(), selected=null, target="aegis", locked=false, soundOn=true, fxTimer=null, resultTimer=null, modalAction=null, modalSecondAction=null, screen="menu", chosenLevel=1, epoch=0;
 const Motion=window.NightmareMotion, SFX=window.NightmareAudio;
 function readStorage(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
-function writeStorage(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+function writeStorage(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
 const storedProfile=readStorage("office-nightmare-profile-v3",null);
-let profile=E.normalizeProfile(storedProfile,readStorage("office-nightmare-completed-v2",[]));const completed=profile.completed;
+let profile=E.normalizeProfile(storedProfile,readStorage("office-nightmare-completed-v2",[]));let completed=profile.completed;
 soundOn=readStorage("office-nightmare-sound",true)!==false;
 let storyReplay=false,gearReturn="menu";
 let chosenTeam=profile.team.slice(), shopHero="aegis", shopReturn="menu", storyPages=[], storyIndex=0, storyMode="intro", lastReward=null;
@@ -18,11 +18,22 @@ function toggleSound(){soundOn=!soundOn;SFX.toggle(soundOn);syncSound();writeSto
 function switchScreen(next){screen=next;$("game").dataset.screen=next;$("mapScreen").classList.toggle("hidden",next!=="map");closeModal();SFX.scene(next==="battle"?"battle":"menu");if(next==="battle")Motion.show(state);else Motion.hide()}
 function stopBattle(){epoch++;clearTimeout(resultTimer);clearTimeout(fxTimer);locked=false}
 function menu(){stopBattle();switchScreen("menu");$("menuProgress").textContent=completed.length+" / "+E.LEVELS.length+" bossovia";$("menuProgressBar").style.width=(completed.length/E.LEVELS.length*100)+"%";$("menuCoins").textContent=profile.coins;$("menuDifficulty").textContent=E.DIFFICULTIES[profile.difficulty]?.label||"Vybrať obtiažnosť";$("startGame").innerHTML=(completed.length?"POKRAČOVAŤ":"HRAŤ")+' <span>◈</span>'}
+function confirmNewGame(){
+ modal("Začať novú hru?","↻",'<p>Začneš od prológu a Levelu 1. <b>Vymaže sa súčasný postup, mince, odomknutí hrdinovia, kúzla, výbava a trvalé HP bonusy.</b></p><p>Nastavenie zvuku zostane zachované. Túto zmenu nemožno vrátiť.</p>',"ZRUŠIŤ","ÁNO, ZAČAŤ ODZNOVA",closeModal,"reset-confirm",resetCampaign);
+}
+function resetCampaign(){
+ const fresh=E.normalizeProfile(null,[]);
+ if(!writeStorage("office-nightmare-profile-v3",fresh)){modal("Nová hra sa nepodarila uložiť","!","<p>Prehliadač neumožnil uložiť novú hru. Pôvodný postup zostáva bez zmeny.</p>","ROZUMIEM","",closeModal);return}
+ // The full profile is authoritative; clear the legacy fallback too.
+ writeStorage("office-nightmare-completed-v2",fresh.completed);
+ stopBattle();profile=fresh;completed=profile.completed;chosenLevel=1;chosenTeam=profile.team.slice();selected=null;target=profile.team[0];lastReward=null;
+ shopHero="aegis";shopReturn="menu";gearReturn="menu";state=E.createGame(Math.random,1,profile.team,profile);$("targetFx").replaceChildren();beginIntro();
+}
 function map(reset=true){stopBattle();if(profile.pendingEvent){eventScreen();return}if(reset)chosenLevel=unlocked();switchScreen("map");drawMap()}
 function difficultyScreen(){stopBattle();switchScreen("difficulty");for(const b of document.querySelectorAll("[data-difficulty]"))b.setAttribute("aria-pressed",String(profile.difficulty===b.dataset.difficulty));}
 function drawMap(){const limit=unlocked();$("mapProgress").textContent=completed.length+" / "+E.LEVELS.length+" bossovia · "+E.difficulty(profile.difficulty).label;$("mapCoins").textContent=profile.coins;
  $("mapRooms").innerHTML=E.LEVELS.map(l=>{const done=completed.includes(l.id),open=l.id<=limit,base='<span class="room-level">LEVEL '+l.id+'</span><span class="room-state">'+(done?'✓':open?'⚔':'🔒')+'</span>';return '<button class="room '+(done?'freed ':open?'current ':'locked ')+(chosenLevel===l.id?'selected':'')+'" data-level="'+l.id+'" aria-label="Level '+l.id+', '+(open?escapeHTML(l.name)+', '+escapeHTML(l.boss)+', '+(done?'porazený':'odomknutý'):'neobjavená miestnosť')+'" aria-pressed="'+(l.id===chosenLevel)+'" '+(open?'':'disabled')+'>'+base+(open?'<span class="room-art"><img src="assets/map-boss-'+l.sprite+'.webp?v=4" alt=""></span><span class="room-info"><strong>'+escapeHTML(l.name)+'</strong><small>'+escapeHTML(l.boss)+'</small></span>':'<span class="room-mystery" aria-hidden="true">?</span><span class="room-info"><strong>Neobjavená miestnosť</strong><small>Poraz predchádzajúceho bossa</small></span>')+'</button>'}).join("");
- const l=E.LEVELS[chosenLevel-1],cfg=E.levelConfig(l,profile.difficulty);$("mapSelection").innerHTML='<strong style="color:'+l.color+'">'+escapeHTML(l.boss)+'</strong><p>'+escapeHTML(l.description)+' · '+cfg.max+' HP</p><div class="level-reward">◉ '+(completed.includes(l.id)?Math.round(l.reward*.25):l.reward)+' coinov'+(!completed.includes(l.id)?' · Osloboď kolegu':' · Opakovaný súboj')+'</div>';$("rescueReplay").classList.toggle("hidden",!completed.includes(l.id));$("enterLevel").disabled=chosenLevel>limit;$("enterLevel").innerHTML='VYBRAŤ TÍM <span>⚔</span>';
+ const l=E.LEVELS[chosenLevel-1],cfg=E.levelConfig(l,profile.difficulty);$("mapSelection").innerHTML='<strong style="color:'+l.color+'">'+escapeHTML(l.boss)+'</strong><p>'+escapeHTML(l.description)+' · '+cfg.max+' HP</p><div class="level-reward">◉ '+(E.victoryCoins(profile,l.id))+' coinov'+(!completed.includes(l.id)?' · Osloboď kolegu':' · Opakovanie bez ďalšej trvalej odmeny')+'</div>';$("rescueReplay").classList.toggle("hidden",!completed.includes(l.id));$("enterLevel").disabled=chosenLevel>limit;$("enterLevel").innerHTML=(completed.includes(l.id)?'ZOPAKOVAŤ SÚBOJ':'VYBRAŤ TÍM')+' <span>⚔</span>';
 }
 const INTRO=[
 {img:"intro-0.webp",title:"Piatok. 17:59.",narration:"V kancelárii už všetci myslia len na víkend. Zostáva posledný report.",speaker:"Chronos",dialogue:"Ešte posledný refresh a ideme domov."},
@@ -145,30 +156,40 @@ function pass(){if(locked||state.phase!=="player")return;locked=true;selected=nu
 const run=epoch;setTimeout(()=>{if(run!==epoch||screen!=="battle")return;const r=E.endTurn(state);if(state.heroes.find(h=>h.id===target)?.hp<=0)target=E.alive(state)[0]?.id||"aegis";$("hand").scrollLeft=0;render();reportEvents(r.events,null,r.intent);if(endIfDone())return;setTimeout(()=>{if(run===epoch&&screen==="battle"){locked=false;render()}},1050)},260)}
 function modal(title,sigil,body,primary,second,action,style="",secondary=null){
 $("modal").className="modal-layer "+style;$("modalTitle").textContent=title;$("modalSigil").textContent=sigil;$("modalContent").innerHTML=body;
-$("modalPrimary").textContent=primary;$("modalSecondary").classList.toggle("hidden",!second);$("modalSecondary").textContent=second||"";
+$("modalPrimary").textContent=primary;$("modalSecondary").classList.toggle("hidden",!second);$("modalSecondary").textContent=second||"";$("resultActions").classList.add("hidden");
 modalAction=action;modalSecondAction=secondary;$("modalPrimary").focus()
 }
-function closeModal(){$("modal").classList.add("hidden");modalAction=null;modalSecondAction=null}
+function closeModal(){$("modal").classList.add("hidden");$("resultActions").classList.add("hidden");modalAction=null;modalSecondAction=null}
 function showHelp(){if(!$("modal").classList.contains("hidden"))return;modal("Ako bojovať","◈",'<p>Poraz bossa skôr, než zničí všetkých troch hrdinov. Každé víťazstvo odomyká ďalšiu miestnosť.</p><ol><li>Každý ťah máš 5 bodov energie a 5 kariet. Potiahni rukou do strán.</li><li>Klikni na kartu a potom na <b>Použiť</b>. Štít alebo liečenie môžeš priradiť kliknutím na portrét hrdinu.</li><li>Boss vopred ukazuje svoj ďalší útok. Obranné štíty pohlcujú poškodenie a po útoku sa vynulujú.</li><li>Zvyšné karty sa na konci ťahu odložia a premiešajú späť do balíka. Vyradený hrdina už svoje karty nepoužije.</li></ol><p><b>Štatistiky:</b> Sila pridáva poškodenie (+1 za 5), obrana znižuje každý zásah (−1 za 4), inteligencia zvyšuje liečenie (+1 za 5), rýchlosť 9+ pridá kartu každý tretí ťah, kritický zásah pridá 35 % poškodenia.</p><p><b>Kombo:</b> zahraj schopnosti v uvedenom poradí v jednom ťahu. Zapálenie môže pokračovať aj do ďalšieho.</p>',screen==="battle"?"Späť do boja":"Rozumiem","",closeModal)}
 function showLog(){const rows=state.log.slice().reverse().map(x=>'<div class="log-item">'+escapeHTML(x)+'</div>').join("");modal("Priebeh súboja","▤",'<div class="log-list">'+rows+'</div>',"Pokračovať","",closeModal)}
-function showResult(){locked=true;const win=state.phase==="victory";sound(win?"victory":"defeat");if(win){rescueStory();return}const last=state.level===E.LEVELS.length;modal(win?(last?"Kancelária oslobodená!":"Boss porazený!"):"Tím porazený",win?"✧":"✕",'<p>'+(win?(last?"Všetky miestnosti sú odomknuté. Gratulujeme!":"Porazil si "+escapeHTML(state.config.boss)+". Ďalší level je odomknutý."):"Skús inú taktiku a chráň oslabených hrdinov.")+'</p><div class="score-row"><div class="score-box"><strong>'+state.turn+'</strong><small>Ťahy</small></div><div class="score-box"><strong>'+state.actions+'</strong><small>Karty</small></div><div class="score-box"><strong>'+E.alive(state).length+'/3</strong><small>Hrdinovia</small></div></div>',win?"POKRAČOVAŤ NA MAPU":"SKÚSIŤ ZNOVA",win?"HRAŤ ZNOVA":"SPÄŤ NA MAPU",win?map:()=>startLevel(state.level),win?"victory":"defeat",win?()=>startLevel(state.level):map)}
+function showResult(){
+ locked=true;const win=state.phase==="victory",level=state.level;sound(win?"victory":"defeat");
+ if(win&&lastReward?.first){rescueStory();return}
+ const body=win?'<p>'+escapeHTML(state.config.boss)+' je znova porazený. <b>+'+lastReward.coins+' coinov</b> pridaných do peňaženky.</p><p>Trvalé odmeny sa udeľujú iba pri prvom víťazstve.</p>':'<p>Skús inú taktiku. <b>Tvoj postup, mince, kúzla, výbava a trvalé HP bonusy zostali uložené.</b></p><p>Na mape môžeš zopakovať ľahšiu miestnosť a zarobiť coiny na vylepšenia.</p>';
+ const score='<div class="score-row"><div class="score-box"><strong>'+state.turn+'</strong><small>Ťahy</small></div><div class="score-box"><strong>'+state.actions+'</strong><small>Karty</small></div><div class="score-box"><strong>'+E.alive(state).length+'/3</strong><small>Hrdinovia</small></div></div>';
+ modal(win?"Opakované víťazstvo":"Tím porazený",win?"✧":"✕",body+score,win?"ZOPAKOVAŤ SÚBOJ":"SKÚSIŤ ZNOVA","SPÄŤ NA MAPU",()=>startLevel(level),win?"victory":"defeat",()=>map(false));
+ $("resultActions").classList.remove("hidden");
+}
+function fromResult(destination){if(screen!=="battle"||!["victory","defeat"].includes(state.phase)||$("resultActions").classList.contains("hidden"))return;chosenLevel=state.level;stopBattle();if(destination==="team")team();else shop("map")}
+
 $("hand").addEventListener("click",ev=>{const b=ev.target.closest("[data-card]");if(b)chooseCard(b.dataset.card)});
 $("party").addEventListener("click",ev=>{const b=ev.target.closest("[data-hero]");if(b&&!locked){target=b.dataset.hero;sound("ui");render()}});
 $("play").addEventListener("click",playSelected);$("end").addEventListener("click",pass);
 $("help").addEventListener("click",showHelp);$("menuHelp").addEventListener("click",showHelp);$("history").addEventListener("click",showLog);
 for(const id of ["sound","menuSound","mapSound"])$(id).addEventListener("click",toggleSound);
 $("startGame").addEventListener("click",()=>{SFX.toggle(soundOn);sound("ui");if(!profile.difficulty)difficultyScreen();else map()});
-$("menuDifficulty").addEventListener("click",difficultyScreen);
+$("menuDifficulty").addEventListener("click",difficultyScreen);$("menuNewGame").addEventListener("click",confirmNewGame);
+$("resultTeam").addEventListener("click",()=>fromResult("team"));$("resultShop").addEventListener("click",()=>fromResult("shop"));
 $("difficultyBack").addEventListener("click",()=>{if(profile.difficulty)menu()});
 $("difficultyChoices").addEventListener("click",ev=>{const b=ev.target.closest("[data-difficulty]");if(b&&E.DIFFICULTIES[b.dataset.difficulty]){profile.difficulty=b.dataset.difficulty;saveProfile();menu()}});
 $("rescueReplay").addEventListener("click",()=>rescueStory(chosenLevel,true));
 $("mapBack").addEventListener("click",()=>{sound("ui");menu()});
 $("mapRooms").addEventListener("click",ev=>{const b=ev.target.closest("[data-level]");if(b&&!b.disabled){chosenLevel=Number(b.dataset.level);sound("ui");drawMap()}});
 $("enterLevel").addEventListener("click",team);
-$("battleBack").addEventListener("click",()=>{if(locked)return;modal("Opustiť súboj?","‹","<p>Aktuálny súboj sa ukončí. Už odomknuté levely zostanú uložené.</p>","SPÄŤ NA MAPU","POKRAČOVAŤ V BOJI",map,"",closeModal)});
+$("battleBack").addEventListener("click",()=>{if(locked)return;modal("Opustiť súboj?","‹","<p>Aktuálny súboj sa ukončí. Už odomknuté levely zostanú uložené.</p>","SPÄŤ NA MAPU","POKRAČOVAŤ V BOJI",()=>map(false),"",closeModal)});
 $("modalPrimary").addEventListener("click",()=>{if(modalAction)modalAction()});
 $("modalSecondary").addEventListener("click",()=>{if(modalSecondAction)modalSecondAction();else closeModal()});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("modal").classList.contains("hidden")&&state.phase==="player")closeModal();if(screen!=="battle"||!$("modal").classList.contains("hidden")||locked)return;if(ev.key==="Enter"&&ev.target.tagName!=="BUTTON")playSelected()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("modal").classList.contains("hidden")&&(screen!=="battle"||state.phase==="player"))closeModal();if(screen!=="battle"||!$("modal").classList.contains("hidden")||locked)return;if(ev.key==="Enter"&&ev.target.tagName!=="BUTTON")playSelected()});
 $("menuStory").addEventListener("click",beginIntro);
 $("storySkip").addEventListener("click",finishStory);
 $("storyPrev").addEventListener("click",()=>{if(storyIndex>0){storyIndex--;drawStory()}});

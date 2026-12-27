@@ -1,4 +1,4 @@
-# Schválené požiadavky a návrhy (18 bodov)
+# Schválené požiadavky a návrhy (19 bodov)
 
 - [x] 01 Získaný originál Sites c224903; záloha ZIP s kódom, grafikou a audiom; 61 identických blobov v GitHube; baseline 6/6 testov. (2026-12-27)
 - [ ] 02 Oracle a Hex: upraviť vzhľad podľa referencií, odlíšiť postavy, zachovať schopnosti a štýl; portréty aj bojové modely.
@@ -8,7 +8,7 @@
 - [ ] 06 Testovať všetkých hrdinov, levely, mobil/desktop, zdieľanie, publikovanie a zálohu.
 - [x] 07 +4 HP odmena je od v0.8 voliteľná trvalá kumulatívna odmena pri prvom víťazstve (levely 1–5, max. +20). Platí pre aktívnych, rezervných aj neskôr odomknutých hrdinov; boj začína plným novým max HP, výbava sa sčíta. Viditeľná v zostave, obchode a boji, zachovaná po reload/retry/replay; aktívny starý HP boon migrovaný, spotrebované historické voľby nie sú dostupné. 7/7 testov PASS; browser QA Level 3→4 a výmena Nox, desktop + mobilné viewporty. (2026-12-27)
 - [ ] 08 Zobraziť všetky dostupné kombá pre zostavu, zvýrazniť vhodné karty, názov, efekt, animáciu.
-- [ ] 09 Prehra nesmie resetovať hru: retry, zmena zostavy, návrat na nižší level na farmenie mincí, obchod. Zachovať progres, mince, odomknutia, permanentné bonusy. Permanentná HP odmena iba za prvé víťazstvo už implementovaná v 01.4; UI prehra/retry a farmenie sa preveria v 01.5.
+- [x] 09 Prehra nesmie resetovať hru: retry, zmena zostavy, návrat na zvolenú mapovú miestnosť a farmenie, obchod/výbava. Zachované progres, mince, odomknutia, permanentné bonusy. Opakované víťazstvo dá presné coiny (18 %, min. 15), bez ďalšej trvalej odmeny. 7/7 testov PASS, browser QA prehry Level 4 na troch viewportoch. Publikované v0.9. (2026-12-27)
 - [ ] 10 Po finálnom bossovi príbehový epilóg, rozhovory hrdinov, kancelársky humor, záverečné štatistiky.
 - [ ] 11 Regresný test načítania obrázkov bossov (aktuálne podľa používateľa fungujú).
 - [ ] 12 Prológ aj epilóg: automatický motion comic, 2.5D parallax, živé postavy, pohyb kamery, plynulé prechody, hudba, dialógové bubliny smerujúce k hovoriacemu, časovanie podľa textu, Pause/Resume/Skip. Prológ 60–90 s, epilóg 45–75 s, 5–8 scén (schválený koncept). Epilóg podľa víťaznej zostavy. Referencie na ďalšie overenie: Gravity Rush 2, E.X. Troopers, Max Payne 2.
@@ -18,3 +18,5 @@
 - [ ] 16 Medium náročnejšie; návrh +15 % HP, +20 % damage, +25 % špeciálne útoky oproti súčasnému Medium, overiť simuláciami, nie slepo aplikovať. Easy/Medium/Hard/Nightmare sú navrhované úrovne.
 - [ ] 17 Medzi bojmi klik na hrdinu otvorí schopnosti, pasíva, kombá, štatistiky a výbavu; nasadiť/vymeniť/odobrať predmety, porovnanie štatistík, NEW, upozornenie na loot, perzistencia aj pri zmene zostavy, prístup k rezervám. Sloty zbraň/brnenie/amulet sú návrh.
 - [ ] 18 Audio: nahradiť Temporal Fracture hlbokým magickým zvukom narušenia času bez pískania; unikátne špeciálne spelly, ultimátky, kombá, bossovia, odlíšenie heal/shield/crit/debuff, synchronizácia, normalizácia hlasitosti, prevencia prekrývania, oddelená hlasitosť hudby a SFX.
+
+- [x] 19 Nová hra: z hlavného menu explicitne potvrdiť úplný reset kampane (progres, mince, hrdinovia, kúzla, výbava, trvalé bonusy, obtiažnosť a legacy fallback), zvuk zachovať. Zrušenie a neúspešný zápis nič nezmažú, po potvrdení a reloade čistý prológ a Level 1. Otestované automatizovane aj v lokálnom prehliadači; produkčný profil sa sám nezresetuje. v0.9. (2026-12-27)

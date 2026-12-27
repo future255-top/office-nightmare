@@ -11,22 +11,22 @@
 <link rel="stylesheet" href="v3.css?v=5">
 <link rel="stylesheet" href="v4.css?v=5">
 <link rel="stylesheet" href="v5.css?v=6">
-<link rel="stylesheet" href="v6.css?v=8">
-<script src="engine.js?v=8" defer></script>
+<link rel="stylesheet" href="v6.css?v=9">
+<script src="engine.js?v=9" defer></script>
 <script src="motion.js?v=7" defer></script>
 <script src="audio.js?v=5" defer></script>
-<script src="game.js?v=8" defer></script>
+<script src="game.js?v=9" defer></script>
 </head>
 <body>
 <main id="game" class="game" data-screen="menu" aria-label="Office Nightmare">
 <section id="menuScreen" class="menu-screen">
-  <div class="menu-nav"><span>AFTER HOURS v0.8</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
+  <div class="menu-nav"><span>AFTER HOURS v0.9</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
   <div class="menu-art"></div>
   <div class="menu-bottom">
     <div class="title-lockup"><span class="title-mark">◈</span><h1>OFFICE<span>NIGHTMARE</span></h1><p>Kancelária ožíva po zotmení.</p></div>
     <div class="menu-progress"><span id="menuProgress">0 / 6 bossovia</span><div class="menu-track"><div id="menuProgressBar"></div></div></div>
     <button id="menuDifficulty" class="menu-difficulty">Vybrať obtiažnosť</button><button id="startGame" class="menu-play">HRAŤ <span>◈</span></button>
-    <div class="menu-links"><button id="menuShop" class="menu-secondary">Obchod · <span id="menuCoins">0</span> ◉</button><button id="menuGear" class="menu-secondary">Výbava</button><button id="menuStory" class="menu-secondary">Príbeh</button><button id="menuHelp" class="menu-secondary">Ako hrať</button></div>
+    <div class="menu-links"><button id="menuShop" class="menu-secondary">Obchod · <span id="menuCoins">0</span> ◉</button><button id="menuGear" class="menu-secondary">Výbava</button><button id="menuStory" class="menu-secondary">Príbeh</button><button id="menuHelp" class="menu-secondary">Ako hrať</button><button id="menuNewGame" class="menu-secondary new-game">Nová hra</button></div>
   </div>
 </section>
 <section id="mapScreen" class="map-screen hidden" aria-label="Mapa kancelárie">
@@ -90,7 +90,7 @@
   <div class="actions"><button id="play" class="btn use" disabled>POUŽIŤ KARTU</button><button id="end" class="btn end">UKONČIŤ ŤAH</button></div>
 </section>
 <div id="modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal"><div class="modal-sigil" id="modalSigil">◈</div><h2 id="modalTitle">Office Nightmare</h2><div id="modalContent"></div><button id="modalPrimary" class="btn primary">Pokračovať</button><button id="modalSecondary" class="btn secondary hidden">Nový súboj</button></div>
+  <div class="modal"><div class="modal-sigil" id="modalSigil">◈</div><h2 id="modalTitle">Office Nightmare</h2><div id="modalContent"></div><button id="modalPrimary" class="btn primary">Pokračovať</button><button id="modalSecondary" class="btn secondary hidden">Nový súboj</button><div id="resultActions" class="result-actions hidden"><button id="resultTeam" class="btn secondary">ZMENIŤ TÍM</button><button id="resultShop" class="btn secondary">OBCHOD A VÝBAVA</button></div></div>
 </div>
 </main>
 </body>
