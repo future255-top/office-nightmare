@@ -7,7 +7,7 @@ class El{
 }
 for(const match of html.matchAll(/id="([^"]+)"/g))elements.set(match[1],new El(match[1]));
 const difficultyButtons=Object.keys(E.DIFFICULTIES).map(id=>{const b=new El();b.dataset.difficulty=id;return b});
-const tabButtons=["overview","abilities","combos"].map(tab=>{const b=new El();b.dataset.heroTab=tab;return b});
+const tabButtons=["overview","abilities","combos","equipment"].map(tab=>{const b=new El();b.dataset.heroTab=tab;return b});
 const document={getElementById:id=>{assert(elements.has(id),"Missing HTML id "+id);return elements.get(id)},querySelectorAll:s=>s==="[data-difficulty]"?difficultyButtons:s==="[data-hero-tab]"?tabButtons:[],createElement:()=>new El(),addEventListener(){}};
 const mockAudio={scene(){},play(){},toggle(){},impact(){}},mockMotion={hide(){},show(){},reset(){},setState(){},act(){},enemy(){}};
 const rng=seeded(993),math=Object.create(Math);math.random=rng;
@@ -33,7 +33,7 @@ detailClick("heroRoster","detailHero","nexus",true);assert.equal(el("heroName").
 detailClick("heroRoster","detailHero","chronos");assert.equal(el("heroName").textContent,"Chronos");
 detailClick("heroTabs","heroTab","abilities");assert(el("heroDetail").innerHTML.includes("2 / 7"));assert(el("heroDetail").innerHTML.includes("Time Bolt"));assert.equal(tabButtons[1].attrs["aria-pressed"],"true");
 detailClick("heroTabs","heroTab","combos");assert(el("heroDetail").innerHTML.includes("Časová iskra"));assert(el("heroDetail").innerHTML.includes("Aktívne v zostave"));assert(el("heroDetail").innerHTML.includes("Partner ešte neodomknutý"));
-detailClick("heroTabs","heroTab","overview");detailClick("heroDetail","heroAction","gear");assert.equal(el("game").dataset.screen,"gear");click("gearBack");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroName").textContent,"Chronos");
+detailClick("heroTabs","heroTab","overview");detailClick("heroDetail","heroAction","equipment");assert(el("heroDetail").innerHTML.includes("Inventár je zatiaľ prázdny"));assert.equal(tabButtons[3].attrs["aria-pressed"],"true");detailClick("heroDetail","equipmentItem","coffee");assert.equal(run("detailGearChoice"),null);detailClick("heroDetail","heroAction","gear");assert.equal(el("game").dataset.screen,"gear");click("gearBack");assert.equal(el("game").dataset.screen,"heroes");assert.equal(el("heroName").textContent,"Chronos");
 detailClick("heroTabs","heroTab","abilities");detailClick("heroDetail","heroAction","shop");assert.equal(el("game").dataset.screen,"shop");assert.equal(run("shopHero"),"chronos");click("shopBack");assert.equal(el("game").dataset.screen,"heroes");assert.equal(run("detailTab"),"abilities");
 click("heroBack");assert.equal(el("game").dataset.screen,"map");assert.equal(run("chosenLevel"),1);
 click("enterLevel");const originalTeam=JSON.stringify(run("chosenTeam"));detailClick("teamGrid","team","chronos");const draft=JSON.stringify(run("chosenTeam"));assert.notEqual(draft,originalTeam);assert.equal(run("chosenTeam.length"),2);
@@ -71,10 +71,28 @@ for(const h of E.HEROES){
  detailClick("heroTabs","heroTab","combos");if(h.id==="nexus")assert(el("heroDetail").innerHTML.includes("zatiaľ nemá vlastné kombo"));
 }
 click("heroBack");assert.equal(run("chosenLevel"),2);assert.equal(JSON.stringify(run("profile")),finalProfile);assert.equal(store.get("office-nightmare-profile-v3"),finalSave);
+// Direct gear management: preview/cancel, equip, transfer with lost bonuses, failed save,
+// retry, remove and equip a reserve from an unsaved team. All other fields stay identical.
+const itemClick=id=>detailClick("heroDetail","equipmentItem",id);
+const gearAction=action=>detailClick("heroDetail","heroAction",action);
+click("mapHeroes");detailClick("heroRoster","detailHero","aegis");gearAction("equipment");
+assert(el("heroDetail").innerHTML.includes("Inventár · 6 predmetov"));assert(el("heroDetail").innerHTML.includes("Má ho: Ember"));
+itemClick("coffee");assert(el("heroDetail").innerHTML.includes("Porovnanie výbavy"));assert(el("heroDetail").innerHTML.includes('data-compare-stat="max"'));assert(el("heroDetail").innerHTML.includes("+5"));assert.equal(JSON.stringify(run("profile")),finalProfile);assert.equal(store.get("office-nightmare-profile-v3"),finalSave);
+gearAction("cancel-equipment");assert.equal(run("detailGearChoice"),null);assert.equal(store.get("office-nightmare-profile-v3"),finalSave);
+itemClick("coffee");gearAction("confirm-equipment");assert.equal(run("profile.equipment.aegis"),"coffee");assert.equal(run("E.heroStats(profile,'aegis').max"),67);assert.equal(JSON.parse(store.get("office-nightmare-profile-v3")).equipment.aegis,"coffee");
+assert(el("heroDetail").innerHTML.includes("Termoska odvahy · predmet nasadený."));
+const equippedSave=store.get("office-nightmare-profile-v3");
+itemClick("mouse");assert(el("heroDetail").innerHTML.includes("Presun od Ember"));assert(el("heroDetail").innerHTML.includes("Pôvodný predmet Termoska odvahy zostane voľný"));assert(el("heroDetail").innerHTML.includes("−5"));assert(el("heroDetail").innerHTML.includes("−1"));assert.equal(store.get("office-nightmare-profile-v3"),equippedSave);
+storageFail=true;gearAction("confirm-equipment");storageFail=false;assert(el("heroDetail").innerHTML.includes("nepodarilo uložiť"));assert.equal(run("profile.equipment.aegis"),"coffee");assert.equal(run("profile.equipment.ember"),"mouse");assert.equal(store.get("office-nightmare-profile-v3"),equippedSave);
+gearAction("confirm-equipment");assert.equal(run("profile.equipment.aegis"),"mouse");assert.equal(run("profile.equipment.ember"),undefined);assert.equal(run("E.heroStats(profile,'aegis').max"),62);assert.equal(run("E.heroStats(profile,'aegis').atk"),6);assert(el("heroDetail").innerHTML.includes("predmet presunutý"));
+const movedSave=store.get("office-nightmare-profile-v3");itemClick("");assert(el("heroDetail").innerHTML.includes("Bez predmetu"));detailClick("heroRoster","detailHero","nox");assert.equal(run("detailGearChoice"),null);assert.equal(store.get("office-nightmare-profile-v3"),movedSave);detailClick("heroRoster","detailHero","aegis");itemClick("");gearAction("confirm-equipment");assert.equal(run("profile.equipment.aegis"),undefined);assert.equal(run("E.heroStats(profile,'aegis').atk"),5);
+click("heroBack");click("enterLevel");const persistedTeam=JSON.stringify(run("profile.team"));const draftRemove=run("chosenTeam[1]");detailClick("teamGrid","team",draftRemove);const gearDraft=JSON.stringify(run("chosenTeam"));detailClick("teamGrid","teamDetail","nox");gearAction("equipment");itemClick("coffee");gearAction("confirm-equipment");assert.equal(run("profile.equipment.nox"),"coffee");assert.equal(run("E.heroStats(profile,'nox').max"),52);click("heroBack");assert.equal(JSON.stringify(run("chosenTeam")),gearDraft);assert.equal(JSON.stringify(run("profile.team")),persistedTeam);assert.equal(el("teamCount").textContent,"2/3");click("teamBack");
+const gearFinal=JSON.parse(store.get("office-nightmare-profile-v3"));assert.deepEqual(gearFinal.equipment,{nox:"coffee"});assert.deepEqual({...gearFinal,equipment:JSON.parse(finalProfile).equipment},JSON.parse(finalProfile));assert.equal(JSON.stringify(run("profile")),JSON.stringify(gearFinal));
+
 run("chosenLevel=2;drawMap()");click("rescueReplay");assertImage();assert.equal(el("storyTitle").textContent,"Proroctvo reportov");click("storyNext");assert.equal(run("chosenLevel"),2);
 // Reload the actual controller from localStorage and check the same effective HP in roster/shop/replay.
 const reload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync("dist/game.js","utf8"),reload);
-const after=code=>vm.runInContext(code,reload);assert.equal(after("E.permanentHp(profile)"),20);assert.equal(after("profile.completed.length"),6);
+const after=code=>vm.runInContext(code,reload);assert.equal(after("E.permanentHp(profile)"),20);assert.equal(after("profile.completed.length"),6);assert.equal(after("profile.equipment.nox"),"coffee");assert.equal(after("E.heroStats(profile,'nox').max"),52);
 click("menuShop");assert(el("shopHeroInfo").innerHTML.includes("+"+20+" trvalo"));assert(el("shopHeroInfo").innerHTML.includes("♥ "+after("E.heroStats(profile,shopHero).max")+" HP"));click("shopBack");
 click("startGame");after("chosenLevel=1;drawMap()");click("enterLevel");assert(el("teamGrid").innerHTML.includes("+20 trvalo"));click("teamFight");assert.equal(el("game").dataset.screen,"battle");for(const h of after("state.heroes"))assert.equal(h.max,E.heroStats(after("profile"),h.id).max);
 // Lose an actual battle by skipping all turns (without changing the real profile).
@@ -86,7 +104,7 @@ function lose(){
 }
 lose();const lostTeam=JSON.stringify(after("profile.team"));click("modalPrimary");assert.equal(after("state.level"),1);assert.equal(after("state.phase"),"player");assert.equal(JSON.stringify(after("profile.team")),lostTeam);for(const h of after("state.heroes"))assert.equal(h.hp,h.max);
 lose();click("resultTeam");assert.equal(el("game").dataset.screen,"team");assert.equal(after("chosenLevel"),1);
-for(const id of ["chronos","nox"])click("teamGrid",{closest:()=>({dataset:{team:id},disabled:false})});click("teamFight");assert(after("state.heroes.some(h=>h.id==='nox')"));
+for(const id of ["chronos","nox"])click("teamGrid",{closest:()=>({dataset:{team:id},disabled:false})});click("teamFight");assert(after("state.heroes.some(h=>h.id==='nox'&&h.max===52&&h.hp===52)"));
 lose();click("resultShop");assert.equal(el("game").dataset.screen,"shop");assert.equal(after("chosenLevel"),1);click("shopGear");assert.equal(el("game").dataset.screen,"gear");click("gearBack");assert.equal(el("game").dataset.screen,"shop");click("shopBack");assert.equal(el("game").dataset.screen,"map");assert.equal(after("chosenLevel"),1);
 // Another defeat returns to the selected level, not the last unlocked room.
 click("enterLevel");click("teamFight");lose();click("modalSecondary");assert.equal(el("game").dataset.screen,"map");assert.equal(after("chosenLevel"),1);
@@ -107,6 +125,7 @@ const resetReload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync
 const fresh=code=>vm.runInContext(code,resetReload);assert.equal(el("game").dataset.screen,"story");assert.equal(fresh("profile.completed.length"),0);assert.equal(fresh("E.permanentHp(profile)"),0);assert.equal(fresh("profile.coins"),0);assert.equal(fresh("profile.difficulty"),null);
 click("storySkip");assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[1]});click("startGame");assert.equal(el("game").dataset.screen,"map");assert.equal(fresh("chosenLevel"),1);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
 click("enterLevel");assert.equal(fresh("E.unlockedHeroes(profile).length"),3);click("teamFight");assert.equal(el("modalTitle").textContent,E.LESSONS[0].title);click("modalPrimary");assert.equal(fresh("state.level"),1);assert.equal(fresh("state.phase"),"player");for(const h of fresh("state.heroes"))assert.equal(h.max,E.HERO[h.id].max);
+console.log("PASS: direct equipment preview, cancel, equip, transfer, storage failure, remove, reserve, draft, reload and battle HP.");
 console.log("PASS: hero dossier: all 9 heroes, all tabs, locked/owned cards, gear, combos, unsaved squad, routes and read-only profile.");
 console.log("PASS: defeat, retry, team/shop/map routes, replay rewards, reset cancel/failure/confirm, reload, and fresh Level 1.");
 console.log("PASS: game controller completed all six battles, all six embedded rescue images, fog of war, visual event feedback, difficulty selection, persisted progression and rescue replay.");

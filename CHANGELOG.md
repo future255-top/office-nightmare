@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 – 02.2 / v1.2
+- Výbava priamo v detaile hrdinu: vlastnený inventár, aktuálny predmet, voľné predmety a aktuálni držitelia.
+- Porovnanie všetkých šiestich výsledných štatistík pred/po a rozdiely vrátane pôvodného držiteľa pri presune; potvrdenie, zrušenie, nasadenie, výmena, presun a odobratie. Starý predmet ostáva v inventári, žiadne duplikáty.
+- Bezpečný zápis vybavenia pred zmenou profilu v pamäti; pri zlyhaní chybu možno opraviť bez straty pôvodnej výbavy. Pôvodný inventár aj engine, schéma profilu, hráčsky postup a jeden predmet na hrdinu zachované.
+- 10/10 testov PASS, 81 porovnaní s reálnym engine, verifikácia 300 kampaní PASS (100/99/84); browser QA 320×568, 390×844 a 510×936, vrátane Nox 44/44 HP v skutočnom boji po presune výbavy. Fyzický mobil neoverený.
+- Publikované Sites v12, public, commit 1e34da27dad1515b7367c283034b5a1f48ae9b43. Ďalší podblok 02.3 – NEW/loot upozornenia a audit.
+
 ## 2026-12-27 – 02.1 / v1.1
 - Obrazovka Hrdinovia prístupná z menu, mapy aj tlačidla Detail pri výbere tímu; 9 hrdinov vrátane odomknutých rezerv a označených zamknutých. Ponechané pôvodné ovládanie zostavy.
 - Prehľad efektívnych HP, sily, obrany, inteligencie, rýchlosti, kritických zásahov, základov/bonusov, pasíva a aktuálnej výbavy; schopnosti s rankmi, cenou energie a odomknutím; existujúce kombá s partnerom a stavom v zostave.

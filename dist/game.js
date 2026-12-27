@@ -8,7 +8,7 @@ function writeStorage(key,value){try{localStorage.setItem(key,JSON.stringify(val
 const storedProfile=readStorage("office-nightmare-profile-v3",null);
 let profile=E.normalizeProfile(storedProfile,readStorage("office-nightmare-completed-v2",[]));let completed=profile.completed;
 soundOn=readStorage("office-nightmare-sound",true)!==false;
-let storyReplay=false,gearReturn="menu",detailHero="aegis",detailOrigin="menu",detailTab="overview";
+let storyReplay=false,gearReturn="menu",detailHero="aegis",detailOrigin="menu",detailTab="overview",detailGearChoice=null,detailGearMessage="",detailGearScroll=0;
 let chosenTeam=profile.team.slice(), shopHero="aegis", shopReturn="menu", storyPages=[], storyIndex=0, storyMode="intro", lastReward=null;
 const unlocked=()=>E.nextLevel(profile), owned=()=>E.unlockedHeroes(profile);
 function saveProfile(){writeStorage("office-nightmare-profile-v3",profile);writeStorage("office-nightmare-completed-v2",completed)}
@@ -27,7 +27,7 @@ function resetCampaign(){
  // The full profile is authoritative; clear the legacy fallback too.
  writeStorage("office-nightmare-completed-v2",fresh.completed);
  stopBattle();profile=fresh;completed=profile.completed;chosenLevel=1;chosenTeam=profile.team.slice();selected=null;target=profile.team[0];lastReward=null;
- shopHero="aegis";shopReturn="menu";gearReturn="menu";detailHero="aegis";detailOrigin="menu";detailTab="overview";state=E.createGame(Math.random,1,profile.team,profile);$("targetFx").replaceChildren();beginIntro();
+ shopHero="aegis";shopReturn="menu";gearReturn="menu";detailHero="aegis";detailOrigin="menu";detailTab="overview";clearEquipmentChoice();state=E.createGame(Math.random,1,profile.team,profile);$("targetFx").replaceChildren();beginIntro();
 }
 function map(reset=true){stopBattle();if(profile.pendingEvent){eventScreen();return}if(reset)chosenLevel=unlocked();switchScreen("map");drawMap()}
 function difficultyScreen(){stopBattle();switchScreen("difficulty");for(const b of document.querySelectorAll("[data-difficulty]"))b.setAttribute("aria-pressed",String(profile.difficulty===b.dataset.difficulty));}
@@ -59,10 +59,24 @@ function drawStory(){const p=storyPages[storyIndex],rescue=storyMode==="rescue";
 function finishStory(){if(storyMode==="intro"){profile.introSeen=true;saveProfile();if(!profile.difficulty)difficultyScreen();else menu()}else map(!storyReplay)}
 function team(){chosenTeam=profile.team.slice();switchScreen("team");drawTeam()}
 function detailTeam(){return detailOrigin==="team"?chosenTeam:profile.team}
+function clearEquipmentChoice(){detailGearChoice=null;detailGearMessage="";detailGearScroll=0}
+function changeHeroTab(tab){
+ if(detailTab!==tab)clearEquipmentChoice();
+ detailTab=tab;drawHeroTab();
+}
+// Persist the complete candidate profile before changing in-memory equipment.
+// A blocked write leaves both the stored and active equipment untouched.
+function commitEquipment(id,itemId){
+ const plan=Heroes.equipmentPlan(profile,id,itemId);
+ if(!plan)return {ok:false,error:"Predmet nie je dostupný alebo je už nasadený."};
+ if(!writeStorage("office-nightmare-profile-v3",plan.nextProfile))return {ok:false,error:"Výbavu sa nepodarilo uložiť. Pôvodná výbava zostala bez zmeny. Skús znova."};
+ profile.equipment=plan.nextProfile.equipment;
+ return {ok:true,message:plan.candidate?plan.candidate.name+(plan.from?" · predmet presunutý.":" · predmet nasadený."):"Predmet odobratý a vrátený do inventára."};
+}
 function openHeroDetail(id=null){
  if(!["menu","map","team"].includes(screen))return;
  if(id&&!owned().includes(id))return;
- detailOrigin=screen;detailHero=id||detailTeam()[0]||owned()[0];detailTab="overview";
+ detailOrigin=screen;detailHero=id||detailTeam()[0]||owned()[0];detailTab="overview";clearEquipmentChoice();
  switchScreen("heroes");drawHeroDetail();$("heroBack").focus();
 }
 function drawHeroDetail(){
@@ -78,10 +92,11 @@ function drawHeroDetail(){
 function drawHeroTab(){
  const d=Heroes.snapshot(profile,detailHero,detailTeam());if(!d)return;
  for(const b of document.querySelectorAll("[data-hero-tab]"))b.setAttribute("aria-pressed",String(b.dataset.heroTab===detailTab));
- $("heroDetail").innerHTML=Heroes.content(d,detailTab);$("heroDetail").scrollTop=0;
+ $("heroDetail").innerHTML=detailTab==="equipment"?Heroes.equipmentContent(d,profile,detailGearChoice,detailGearMessage):Heroes.content(d,detailTab);$("heroDetail").scrollTop=0;
 }
 function returnToHeroDetail(){switchScreen("heroes");drawHeroDetail()}
 function closeHeroDetail(){
+ clearEquipmentChoice();
  if(detailOrigin==="team"){switchScreen("team");drawTeam();$("teamGrid").querySelector?.('[data-team-detail="'+detailHero+'"]')?.focus()}
  else if(detailOrigin==="map"){map(false);$("mapHeroes").focus()}
  else{menu();$("menuHeroes").focus()}
@@ -234,21 +249,44 @@ $("shopHeroes").addEventListener("click",ev=>{const b=ev.target.closest("[data-s
 $("shopList").addEventListener("click",ev=>{const b=ev.target.closest("[data-buy]");if(b&&!b.disabled){const r=E.purchase(profile,b.dataset.buy);if(r.ok){saveProfile();drawShop(E.BY_ID[b.dataset.buy].name+" · úroveň "+r.rank+" zakúpená za "+r.cost+" coinov.")}else drawShop(r.error)}});
 $("menuGear").addEventListener("click",()=>gear("menu"));$("mapGear").addEventListener("click",()=>gear("map"));$("shopGear").addEventListener("click",()=>gear("shop"));
 $("gearBack").addEventListener("click",()=>{if(gearReturn==="heroes")returnToHeroDetail();else if(gearReturn==="map")map(false);else if(gearReturn==="shop"){switchScreen("shop");drawShop()}else menu()});
-$("gearList").addEventListener("change",ev=>{const b=ev.target;if(!b.dataset.gear)return;const id=b.dataset.gear,previous=Object.keys(profile.equipment).find(h=>profile.equipment[h]===id);if(b.value)E.equip(profile,b.value,id);else if(previous)E.equip(profile,previous,null);saveProfile();drawGear("Výbava uložená.")});
+$("gearList").addEventListener("change",ev=>{
+ const b=ev.target;if(screen!=="gear"||!b.dataset.gear)return;
+ const id=b.dataset.gear,previous=Object.keys(profile.equipment).find(h=>profile.equipment[h]===id);
+ if(!profile.inventory.includes(id)||(!b.value&&!previous)||previous===b.value){drawGear("Výbava bez zmeny.");return}
+ const r=b.value?commitEquipment(b.value,id):commitEquipment(previous,"");
+ drawGear(r.ok?r.message:r.error);
+});
 $("eventChoices").addEventListener("click",ev=>{const b=ev.target.closest("[data-choice]");if(!b)return;const msg=E.resolveEvent(profile,Number(b.dataset.choice));if(msg){saveProfile();modal("Rozhodnutie","✦","<p>"+escapeHTML(msg)+"</p>","POKRAČOVAŤ","",()=>map())}});
 $("menuHeroes").addEventListener("click",()=>openHeroDetail());
 $("mapHeroes").addEventListener("click",()=>openHeroDetail());
 $("heroBack").addEventListener("click",()=>{if(screen==="heroes")closeHeroDetail()});
 $("heroRoster").addEventListener("click",ev=>{
  const b=ev.target.closest("[data-detail-hero]");if(screen!=="heroes"||!b||b.disabled||!owned().includes(b.dataset.detailHero))return;
- detailHero=b.dataset.detailHero;drawHeroDetail();$("heroRoster").querySelector?.('[data-detail-hero="'+detailHero+'"]')?.focus({preventScroll:true});
+ detailHero=b.dataset.detailHero;clearEquipmentChoice();drawHeroDetail();$("heroRoster").querySelector?.('[data-detail-hero="'+detailHero+'"]')?.focus({preventScroll:true});
 });
 $("heroTabs").addEventListener("click",ev=>{
- const b=ev.target.closest("[data-hero-tab]");if(screen!=="heroes"||!b||!["overview","abilities","combos"].includes(b.dataset.heroTab))return;
- detailTab=b.dataset.heroTab;drawHeroTab();
+ const b=ev.target.closest("[data-hero-tab]");if(screen!=="heroes"||!b||!["overview","abilities","combos","equipment"].includes(b.dataset.heroTab))return;
+ changeHeroTab(b.dataset.heroTab);
 });
 $("heroDetail").addEventListener("click",ev=>{
- const b=ev.target.closest("[data-hero-action]");if(screen!=="heroes"||!b)return;
- if(b.dataset.heroAction==="gear")gear("heroes");else if(b.dataset.heroAction==="shop"){shopHero=detailHero;shop("heroes")}
+ if(screen!=="heroes")return;
+ const item=ev.target.closest("[data-equipment-item]");
+ if(detailTab==="equipment"&&item&&!item.disabled&&typeof item.dataset.equipmentItem==="string"){
+  if(!Heroes.equipmentPlan(profile,detailHero,item.dataset.equipmentItem))return;
+  detailGearChoice=item.dataset.equipmentItem;detailGearMessage="";detailGearScroll=$("heroDetail").scrollTop||0;
+  drawHeroTab();$("heroDetail").querySelector?.(".hero-compare-heading")?.focus({preventScroll:true});return;
+ }
+ const b=ev.target.closest("[data-hero-action]");if(!b)return;
+ const action=b.dataset.heroAction;
+ if(action==="equipment"){changeHeroTab("equipment")}
+ else if(action==="gear"){clearEquipmentChoice();gear("heroes")}
+ else if(action==="shop"){shopHero=detailHero;shop("heroes")}
+ else if(detailTab==="equipment"&&action==="cancel-equipment"){
+  const scroll=detailGearScroll;clearEquipmentChoice();drawHeroTab();$("heroDetail").scrollTop=scroll;
+ }else if(detailTab==="equipment"&&action==="confirm-equipment"&&detailGearChoice!==null){
+  const r=commitEquipment(detailHero,detailGearChoice);
+  if(r.ok){clearEquipmentChoice();detailGearMessage=r.message}else detailGearMessage=r.error;
+  drawHeroTab();if(!r.ok)$("heroDetail").querySelector?.(".hero-gear-message.error")?.scrollIntoView?.({block:"nearest"});
+ }
 });
 syncSound();if(!soundOn)SFX.toggle(false);if(!profile.introSeen)beginIntro();else if(!profile.difficulty)difficultyScreen();else if(profile.pendingEvent)eventScreen();else menu();

@@ -1,5 +1,17 @@
 # Stav k 27.12.2026
 
+## Checkpoint 02.2 – Hero Management: správa výbavy a porovnanie
+- Stav: 01 dokončený, 02.1–02.2 dokončené; 1/8 celých aktualizačných blokov.
+- Verzia hry v1.2, Sites verzia 12, zdrojový commit 1e34da27dad1515b7367c283034b5a1f48ae9b43; úspešne publikované na existujúcom playtest URL s verejným prístupom.
+- Záloha v1.1 pred zásahom: Sites commit 5141413d4b1b5d077b25598c58786bd1661617ce, GitHub commit c3fb8365ec2b3b2d401d0e0741fe6baa539544ff; lokálny ZIP archív overený.
+- Detail hrdinu má štvrtú kartu Výbava, prístup aj z prehľadu. Celý vlastnený inventár ukazuje názov, efekt, voľný/nasadený/iný držiteľ. Výber predmetu alebo odobratie zobrazí porovnanie všetkých 6 efektívnych štatistík pred/po/rozdiel, znamienko a farba, kritický zásah v percentuálnych bodoch, už započítaný permanentný HP bonus.
+- Pri výmene sa starý predmet vráti do inventára; pri presune od iného hrdinu náhľad ukáže jeho stratené štatistiky a že zostane bez predmetu. Pred potvrdením nič nemení profil; zrušenie/navigácia zahodí náhľad. Potvrdenie použije rovnakú validáciu a výpočet E.equip/E.heroStats ako boj. Prvotný zápis kompletného kandidáta do localStorage musí prejsť pred zmenou vybavenia v pamäti; pri neúspechu sa zobrazí chyba, pôvodná výbava zostane a možno skúsiť znovu. Aj existujúca globálna výbava používa bezpečný zápis; jej pôvodné dropdown ovládanie zachované.
+- Funguje pre rezervy, s rozpracovanou zostavou a vybranou miestnosťou bez zmeny; pridanie hrdinu do zostavy neodoberie jeho výbavu. Zostáva jeden predmet na hrdinu, každý exemplár iba u jedného hrdinu. Inventár, mince, engine, médiá, ceny, odmeny, formát profilu v6 a uložený postup nezmenené. Viac slotov je navrhovaná, nie implementovaná mechanika.
+- Zmenené: dist/game.js, dist/hero-detail.js, dist/heroes.css, dist/index.html, tests/controller.test.cjs, tests/equipment-detail.test.cjs (nový).
+- Test: `node --test tests/*.test.cjs` – 10/10 PASS; 81 platných porovnaní naprieč 9 hrdinami a 9 predmetmi vrátane odobratia, porovnanie s reálnym engine/bojovým HP, žiadna duplikácia či strata inventára, neplatné položky/locked, read-only náhľad, zrušenie, presun, zlyhanie zápisu a opakovanie, odobratie, rezerva, rozpracovaný výber, reload, ďalší boj. `node tests/difficulty.test.cjs --verify` – PASS (100/99/84 zo 100 simulovaných kampaní; 600/621/761 pokusov; nezmenené oproti v1.1). Syntax a diff whitespace PASS.
+- Browser QA troch viewportov: 320×568 prázdny inventár a samostatný test porovnania pri vybavenom hrdinovi bez horizontálneho pretečenia (tabuľka 272 px, detail 294 px, vertikálny posun k potvrdeniu), prevod Priepustky tieňov → Aegis 54 HP a 10 % krit; 390×844 zrušenie presunu Bleskovej myši, nasadenie/cielený presun Termosky odvahy rezervnému Noxovi (39→44 HP), návrat k výberu 2/3, doplnenie Noxa a jeho reálny boj 44/44 HP; 510×936 presun kľúča od Hex na Oracle, uvoľnená priepustka, Hex +5 p. b. krit po nasadení a −5 p. b. po odobratí. Fyzický mobil neoverený; testovacie fixture odstránené pred publikovaním.
+- Ďalší podblok 02.3: NEW indikátory a upozornenia na nový loot/odomknutia, ich perzistencia a dokončenie auditu správy hrdinov. Sloty zbraň/brnenie/amulet držať ako návrh do rozhodnutia o balanse/migrácii.
+
 ## Checkpoint 02.1 – Hero Management: detail hrdinu
 - Stav: 01 dokončený, 02.1 dokončený; 1/8 celých aktualizačných blokov.
 - Verzia hry v1.1, Sites verzia 11, zdrojový commit 5141413d4b1b5d077b25598c58786bd1661617ce; úspešne publikované na existujúcom playtest URL s verejným prístupom.

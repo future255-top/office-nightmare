@@ -34,6 +34,63 @@ function roster(p,id,team){
     return '<button class="hero-roster-tile'+(selected?' active':'')+(!open?' unowned':'')+'" data-detail-hero="'+h.id+'" aria-label="'+esc(h.name)+', '+esc(open?status:"zamknutý, "+status)+'" aria-pressed="'+selected+'" '+(!open?'disabled':'')+' style="--hero-accent:'+h.color+'"><span class="portrait '+h.id+'" aria-hidden="true"></span><strong>'+esc(h.name)+'</strong><small>'+(open?'':'🔒 ')+esc(status)+'</small></button>';
   }).join("");
 }
+// Compute a prospective assignment with the same engine as the real battle.
+// Only the equipment map is cloned. Nothing is saved or mutated by a preview.
+function equipmentPlan(profile,id,itemId){
+  if(!E.unlockedHeroes(profile).includes(id)||typeof itemId!=="string"||
+    (itemId!==""&&(!Object.hasOwn(E.GEAR_BY,itemId)||!profile.inventory.includes(itemId))))return null;
+  const previous=E.GEAR_BY[profile.equipment[id]]||null,candidate=itemId?E.GEAR_BY[itemId]:null;
+  if((previous?.id||"")===itemId)return null;
+  const from=itemId?Object.keys(profile.equipment).find(h=>h!==id&&profile.equipment[h]===itemId):null;
+  const nextProfile={...profile,equipment:{...profile.equipment}};
+  if(!E.equip(nextProfile,id,itemId||null))return null;
+  const differences=(heroId)=>{
+    const before=E.heroStats(profile,heroId),after=E.heroStats(nextProfile,heroId);
+    return statKeys.map(([key,label,icon])=>({key,label,icon,before:before[key],after:after[key],delta:after[key]-before[key]}));
+  };
+  return {id,itemId,previous,candidate,from:from||null,differences:differences(id),sourceDifferences:from?differences(from):[],nextProfile};
+}
+function itemSummary(item){
+  return item?'<div class="hero-equipped"><span aria-hidden="true">'+item.icon+'</span><div><strong>'+esc(item.name)+'</strong><p>'+esc(item.desc)+'</p></div></div>':'<p>Bez nasadeného predmetu.</p>';
+}
+function deltaText(change){
+  const n=change.delta;
+  return n===0?"0":(n>0?"+":"−")+Math.abs(n)+(change.key==="crit"?" p. b.":"");
+}
+function equipmentList(d,profile,message){
+  const inventory=profile.inventory.map(id=>E.GEAR_BY[id]).filter(Boolean);
+  return '<div class="hero-content-intro"><h3>Výbava hrdinu</h3><p>Jeden predmet na hrdinu. Zvoľ predmet a pred potvrdením porovnaj výsledné štatistiky.</p></div>'+
+    (message?'<p class="hero-gear-message" role="status">'+esc(message)+'</p>':'')+
+    '<section class="hero-info-box hero-current-gear"><h3>Nasadený predmet</h3>'+itemSummary(d.item)+
+    (d.item?'<button class="menu-secondary hero-action hero-remove-item" data-equipment-item="">Odobrať predmet</button>':'')+'</section>'+
+    '<h3>Inventár · '+inventory.length+' predmetov</h3>'+
+    (inventory.length?'<div class="hero-inventory">'+inventory.map(item=>{
+      const holder=Object.keys(profile.equipment).find(h=>profile.equipment[h]===item.id),current=holder===d.id;
+      const status=current?"Nasadený":holder?"Má ho: "+E.HERO[holder].name:"Voľný v inventári";
+      return '<button class="hero-inventory-item'+(current?' current':'')+'" data-equipment-item="'+item.id+'" '+(current?'disabled':'')+' aria-label="'+esc(item.name+', '+status)+'"><span class="hero-item-icon" aria-hidden="true">'+item.icon+'</span><span class="hero-item-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.desc)+'</small><span class="hero-item-status'+(current?' current':holder?' assigned':' free')+'">'+esc(status)+'</span></span><span class="hero-item-action">'+(current?'✓':'Porovnať')+'</span></button>';
+    }).join("")+'</div>':'<div class="hero-info-box"><p>Inventár je zatiaľ prázdny. Predmety získaš porážaním bossov a z udalostí.</p></div>')+
+    '<button data-hero-action="gear" class="menu-secondary hero-action">Inventár všetkých hrdinov</button>';
+}
+function equipmentComparison(d,plan,message){
+  const currentName=plan.previous?.name||"Bez predmetu",nextName=plan.candidate?.name||"Bez predmetu";
+  const row=change=>{
+    const unit=change.key==="crit"?" %":"",kind=change.delta>0?"gain":change.delta<0?"loss":"same";
+    return '<tr data-compare-stat="'+change.key+'"><th scope="row">'+change.icon+' '+esc(change.label)+'</th><td>'+change.before+unit+'</td><td>'+change.after+unit+'</td><td class="gear-delta '+kind+'">'+deltaText(change)+'</td></tr>';
+  };
+  const replaced=plan.previous?'Pôvodný predmet '+plan.previous.name+' zostane voľný v inventári.':"";
+  const transferred=plan.from?'<div class="hero-transfer-note"><strong>Presun od '+esc(E.HERO[plan.from].name)+'</strong><p>'+esc(E.HERO[plan.from].name)+' zostane bez predmetu. Zmena štatistík:</p><ul>'+plan.sourceDifferences.filter(s=>s.delta!==0).map(s=>'<li>'+esc(s.label)+': <span class="gear-delta loss">'+deltaText(s)+'</span> ('+s.before+(s.key==="crit"?" %":"")+' → '+s.after+(s.key==="crit"?" %":"")+')</li>').join("")+'</ul></div>':'';
+  return '<section class="hero-gear-compare"><h3 tabindex="-1" class="hero-compare-heading">Porovnanie výbavy · '+esc(d.hero.name)+'</h3>'+
+    '<div class="gear-compare-items"><div><small>Aktuálne</small><strong>'+esc(currentName)+'</strong></div><div><small>Po zmene</small><strong>'+esc(nextName)+'</strong></div></div>'+
+    '<table class="hero-compare-table" aria-label="Porovnanie výsledných štatistík"><thead><tr><th scope="col">Štatistika</th><th scope="col">Teraz</th><th scope="col">Potom</th><th scope="col">Rozdiel</th></tr></thead><tbody>'+plan.differences.map(row).join("")+'</tbody></table>'+
+    (d.hpBonus?'<p class="hero-compare-hp">Trvalý bonus +'+d.hpBonus+' HP je zahrnutý v oboch hodnotách.</p>':'')+
+    (replaced?'<p class="hero-replace-note">'+esc(replaced)+'</p>':'')+transferred+
+    (message?'<p role="alert" class="hero-gear-message error">'+esc(message)+'</p>':'')+
+    '<div class="hero-compare-actions"><button data-hero-action="cancel-equipment" class="menu-secondary">Zrušiť</button><button data-hero-action="confirm-equipment" class="menu-play">'+(plan.from?"Presunúť":plan.candidate?(plan.previous?"Vymeniť":"Nasadiť"):"Odobrať")+'</button></div></section>';
+}
+function equipmentContent(d,profile,choice=null,message=""){
+  const plan=choice===null?null:equipmentPlan(profile,d.id,choice);
+  return plan?equipmentComparison(d,plan,message):equipmentList(d,profile,message);
+}
 function overview(d){
   const statTiles=statKeys.map(([key,label,icon])=>{
     const bonus=d.stats[key]-d.hero[key],suffix=key==="crit"?" %":"";
@@ -43,7 +100,7 @@ function overview(d){
     (d.hpBonus?'<p class="hero-hp-reward">♥ +'+d.hpBonus+' trvalých HP z kampane (už započítané)</p>':'')+
     '<section class="hero-info-box hero-passive"><h3>Pasívna schopnosť</h3><p>'+esc(d.hero.passive)+'</p></section>'+
     '<section class="hero-info-box hero-equipment"><h3>Výbava</h3>'+(d.item?'<div class="hero-equipped"><span aria-hidden="true">'+d.item.icon+'</span><div><strong>'+esc(d.item.name)+'</strong><p>'+esc(d.item.desc)+'</p></div></div>':'<p>Bez nasadeného predmetu.</p>')+
-    '<button data-hero-action="gear" class="menu-secondary hero-action">Otvoriť výbavu</button></section>';
+    '<button data-hero-action="equipment" class="menu-secondary hero-action">Spravovať výbavu</button></section>';
 }
 function abilities(d){
   return '<div class="hero-content-intro"><h3>Schopnosti · '+d.availableCards+' / '+d.cards.length+'</h3><p>Odomknuté karty sa pridávajú do balíka pri výbere hrdinu. Hodnoty zahŕňajú aktuálne štatistiky a rank, bez dočasných bojových bonusov.</p></div>'+
@@ -60,5 +117,5 @@ function combos(d){
     }).join(""):'<div class="hero-info-box"><p>Tento hrdina zatiaľ nemá vlastné kombo.</p></div>');
 }
 function content(d,tab){return tab==="abilities"?abilities(d):tab==="combos"?combos(d):overview(d)}
-return {snapshot,roster,content,escape:esc};
+return {snapshot,roster,content,equipmentPlan,equipmentContent,escape:esc};
 });

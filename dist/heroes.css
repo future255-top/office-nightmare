@@ -71,3 +71,55 @@
  .hero-roster-tile {flex-basis:65px}
  .hero-tabs button {min-height:38px}
 }
+
+/* v1.2 — direct equipment management and confirmed stat comparison */
+.hero-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-tabs button {font-size:clamp(11px,3.2vw,14px)}
+.hero-inventory {display:flex;flex-direction:column;gap:7px;flex-shrink:0}
+.hero-inventory-item {display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;min-width:0;padding:10px;border:1px solid #80609a;border-radius:8px;color:#faecff;background:#211531}
+.hero-inventory-item:active {background:#3a254a}
+.hero-inventory-item.current {border-color:#72cea9;background:#19342f;cursor:default}
+.hero-item-icon {display:grid;place-items:center;min-height:40px;font-size:23px;background:#3a2850;color:#ffdd9e;border-radius:6px;border:1px solid #886ca2}
+.hero-item-copy {display:flex;flex-direction:column;gap:3px;min-width:0}
+.hero-item-copy strong {font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.hero-item-copy small {font-size:12px;line-height:1.3;color:#dfcde9;overflow-wrap:anywhere}
+.hero-item-status {font-size:12px;font-weight:650;color:#d4bbeb;line-height:1.3}
+.hero-item-status.free,.hero-item-status.current {color:#ade8bd}
+.hero-item-status.assigned {color:#faddaa}
+.hero-item-action {font-size:12px;font-weight:750;color:#cfc0ef}
+.hero-remove-item {border-color:#ab727b;color:#ffbac3}
+.hero-gear-message {padding:9px 10px;border-radius:7px;border:1px solid #4b9c7e;background:#153b32;color:#b9f4d0;font-size:13px;line-height:1.35}
+.hero-gear-message.error {border-color:#ba6570;background:#46202b;color:#ffd2d4}
+.hero-gear-compare {display:flex;flex-direction:column;gap:10px;flex-shrink:0;min-width:0;padding:10px;background:#1a102a;border:1px solid #8b6aa2;border-radius:9px}
+.gear-compare-items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.gear-compare-items>div {display:flex;flex-direction:column;gap:4px;padding:8px;min-width:0;border:1px solid #71568a;border-radius:7px;background:#261832}
+.gear-compare-items>div:last-child {border-color:var(--hero-accent);background:color-mix(in srgb,var(--hero-accent) 15%,#261832)}
+.gear-compare-items small {font-size:12px;color:#d2b7e5}
+.gear-compare-items strong {font-size:14px;line-height:1.25;color:#fae9ff;overflow-wrap:anywhere}
+.hero-compare-table {width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;color:#f0dff9;font-variant-numeric:tabular-nums}
+.hero-compare-table th,.hero-compare-table td {border-bottom:1px solid #68477b6b;padding:8px 3px;text-align:right;line-height:1.2}
+.hero-compare-table thead th {font-size:12px;color:#cdb3df;font-weight:700;background:#2c1b40}
+.hero-compare-table th:first-child {text-align:left;overflow-wrap:anywhere}
+.hero-compare-table tbody th {font-weight:600}
+.hero-compare-table td:not(:first-child) {white-space:nowrap}
+.hero-compare-table td:nth-child(3) {font-weight:800}
+.gear-delta {font-weight:750}
+.gear-delta.gain {color:#9df2b3}
+.gear-delta.loss {color:#ffacb4}
+.gear-delta.same {color:#b6a2cc}
+.hero-compare-hp,.hero-replace-note {font-size:13px;color:#ddc8ea;line-height:1.35}
+.hero-transfer-note {padding:9px;border:1px solid #ac8656;border-radius:7px;background:#3c2a22;color:#ffe1ad;font-size:13px;line-height:1.35}
+.hero-transfer-note p {margin:5px 0}
+.hero-transfer-note ul {margin:4px 0 0;padding-left:17px}
+.hero-compare-actions {display:grid;grid-template-columns:1fr 1.25fr;gap:7px}
+.hero-compare-actions button {width:100%;min-height:44px;font-size:14px;padding:8px 3px}
+@media(max-width:355px){
+ .hero-tabs {gap:3px}
+ .hero-tabs button {padding-inline:1px;font-size:11px}
+ .hero-inventory-item {grid-template-columns:32px minmax(0,1fr);gap:7px;padding:8px}
+ .hero-item-action {grid-column:2}
+ .hero-gear-compare {padding:7px}
+ .hero-compare-table {font-size:12px}
+ .hero-compare-table thead th {font-size:11px}
+ .hero-compare-table th,.hero-compare-table td {padding-inline:2px}
+}

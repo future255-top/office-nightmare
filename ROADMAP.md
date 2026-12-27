@@ -1,6 +1,6 @@
 # Aktualizačné bloky
 
-Stav 27.12.2026: **1/8 blokov dokončených** – blok 01 (01.1–01.6), blok 02 rozpracovaný (02.1 dokončený, v1.1). Nasleduje 02.2: priama správa existujúcej výbavy v detaile a porovnanie štatistík.
+Stav 27.12.2026: **1/8 blokov dokončených** – blok 01 (01.1–01.6), blok 02 rozpracovaný (02.1–02.2 dokončené, v1.2). Nasleduje 02.3: NEW/loot upozornenia, perzistencia a audit správy hrdinov.
 
 | Blok | Názov | Rozsah backlogu |
 |---|---|---|
