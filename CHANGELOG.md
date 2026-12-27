@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – Office Nightmares 2.0 / plánovanie (bez vydania)
+- Založená samostatná 3D roadmapa a checkpointy, 12 blokov s podblokmi, landscape 16:9, skutočné 3D modely/animácie, kancelárske oblečenie s malým fantasy akcentom. Staršie obrázky sú kompozičný koncept, nie predloha outfitov. Žiadne funkčné zmeny 1.x, publikovaný playtest v1.5 zachovaný.
+
 ## 2026-12-27 – 03.2 / v1.5
 - Aurora je desiata hrdinka; schválený originálny bielo-zlatý portrét, zadná idle a cast póza. Odomknutie po Leveli 4 spolu s Volt; kompatibilné staré uložené kampane, jednorazové NEW.
 - Dawnlight (+5 štítu každú tretiu kartu Aurory), sedem nových kariet vrátane Prism Burst a Rising Sun; integrácia zostavy, detailu, obchodu, animovaného boja a statického fallbacku. Existujúci bossovia, odmeny, staré scény a hudba ostávajú.

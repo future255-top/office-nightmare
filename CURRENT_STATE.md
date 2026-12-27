@@ -19,3 +19,5 @@
 - Od v1.5: Aurora, 7 kariet, Dawnlight a Rising Sun, odomknutie po Leveli 4 s Volt aj pre staré profily; NEW a permanentné HP, výbava a ranky fungujú. 3 WebP, idle/cast a fallback, 12/12 testov, 300 kampaní a browser QA PASS. Žiadne nové kombá zatiaľ.
 - Bloky 01–03 dokončené (3/8); nasleduje 04.1 Combat Synergy. Voliteľné sloty odložené na audit v bloku 06.
 - Ostatné otvorené požiadavky viď BACKLOG.md a ROADMAP.md.
+
+- Samostatný plán 2.0: [ROADMAP_2.0.md](ROADMAP_2.0.md), [PROGRESS_2.0.md](PROGRESS_2.0.md). Prípravná fáza (0/12 implementačných blokov), žiadna produkčná zmena.

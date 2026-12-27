@@ -14,3 +14,6 @@ Stav 27.12.2026: **3/8 blokov dokončených** – blok 01 (01.1–01.6), blok 02
 | 08 | Sound & Polish | 18,6; priebežné testy aj v predošlých blokoch |
 
 Každý blok: snapshot → audit → implementácia → test → opravy → checkpoint → publikovanie. Rozdeliť na podbloky podľa rozsahu a dostupných limitov. Najprv funkčnosť, potom assety. Pri každom checkpointe zaznamenať verziu, zmenené súbory, testy a známe chyby.
+
+## Samostatná 2.0 vetva
+Office Nightmares 2.0 je plánovaná 3D reforma, dokument [ROADMAP_2.0.md](ROADMAP_2.0.md) a [PROGRESS_2.0.md](PROGRESS_2.0.md), vetva `v2-3d`. Existujúci vyššie uvedený plán 1.x zostáva oddelený; neoznačovať 2.0 za hotovú a neprepísať živý playtest.

@@ -1,0 +1,143 @@
+# Office Nightmares 2.0 – samostatný 3D projekt
+
+Založené 27.12.2026. **Stav: plánovanie, nie implementovaná hra.** Centrálne úložisko je tento repozitár; predpokladaná vývojová vetva `v2-3d`. Produkčný playtest v1.5 zostáva nedotknutý a jeho samostatný plán je [ROADMAP.md](ROADMAP.md). Checkpointy 2.0: [PROGRESS_2.0.md](PROGRESS_2.0.md).
+
+## 1. Záväzný výtvarný a herný smer
+
+- **Landscape 16:9**, primárne na šírku aj na mobile. Na iných landscape pomeroch strán adaptívne, bez orezania kariet, hrdinov, bossa a ovládania; pri portréte slušná výzva otočiť mobil, nie skrytý či nefunkčný obsah. Fullscreen/orientation lock iba ak ho prehliadač podporuje a používateľ aktivuje; hra musí fungovať aj bez neho.
+- Originálne kartové RPG v prekliatej nočnej kancelárii. Veľká priestorová scéna (cieľ približne 65–75 % hernej plochy), pohľad spoza trojice hrdinov, boss v centre, kompaktné zdravie/intencie hore, karty a ovládanie dole, bez prekrývania bojiska. Spoločný tmavomodrý a decentne zlatý vizuál, čitateľnosť na mobile.
+- **Hrdinovia primárne nosia moderné kancelárske oblečenie, NIE fantasy kostýmy.** Bežné saká, košele, blúzky, kancelárske nohavice, sukne, šaty, kardigány, vesty, tenisky/poltopánky podľa individuality. Približne 85–90 % civilný vzhľad a 10–15 % jemný magický akcent je pracovná výtvarná pomôcka, nie presná metrika. Farby, typ vlasov, tvár, silueta, spôsob práce s mágiou a role zostávajú rozpoznateľné. Magický efekt sa prejavuje hlavne pri schopnosti (lúč, runa na doplnku, svetelný ochranný predmet, pracovnícka karta, tablet/pero/kompaktný fokus). Žiadne veľké plášte, koruny, rytierske brnenia, epické rúcha, prehnané zbrane alebo generické stredoveké výstroje. Bossovia môžu byť fantastické príšery z kancelárskych tém a majú výrazný vizuál.
+- Referenčné koncepty: pôvodný 16:9 obraz „Excel Hydra v nočnej kancelárii“, menu, „Prism Burst zasahuje Excel Hydru“, „Hydra útočí: trojitý výdych“, „Nový ťah: Karty proti Excel Hydre“. Určujú kompozíciu, svetlo, atmosféru, materiály, pozíciu hrdinov, karty, efekty a UI. **Ich fantasy kostýmy už nie sú schválenou predlohou**; pred modelovaním hrdinov vytvoriť nové kancelárske referencie. Obrázky sú koncepty, nie herné assety ani dôkaz implementácie.
+- Three.js je preferované 3D vykreslenie. Cieľom sú skutočné priestorové modely s funkčnou kostrou/animáciou (glTF/GLB, skeletal alebo vhodná artikulovaná animácia), nie len billboarding statických obrázkov a výmena PNG. UI zostáva HTML/CSS (alebo ekvivalent prístupnej vrstvy nad WebGL). Oddeliť pravidlá kartového enginu od grafiky, animácií a zvuku.
+- Cieľový rozsah: 10 identít hrdinov a minimálne ich 70 existujúcich kariet; 45 unikátnych kômb; dve použiteľné kombá z troch dvojíc zostavy (konkrétny predbojový výber ešte schváliť); 10 bossov podľa [BOSSES.md](BOSSES.md), vrátane Excel Hydry ako prvého a Power BI na úrovni 4. Zachovať všetky relevantné schválené požiadavky [BACKLOG.md](BACKLOG.md), zmeny balansu robiť až po testoch. Pokračovanie, Nová hra s potvrdením, retry, obchod, výbava, trvalé bonusy, NEW, progres a obtiažnosť fungujú aj v 2.0.
+- Skutočné mená kolegov, súkromné fotky a neverejné informácie nepatria do verejného repozitára. Originálne dizajny a povolené assety; viesť zoznam pôvodu a licencií. Nová hudba a SFX výhradne originálne/legálne použiteľné.
+
+### Predbežný kancelársky styling (na schválenie pred 3D modelovaním)
+
+| Hrdina | Civilný look | Jemný magický podpis |
+|---|---|---|
+| Aegis | tmavomodré sako, biela košeľa, elegantné nohavice | modrý holografický štít, malé kovové manžety |
+| Chronos | moderná vesta alebo sako, košeľa, hodinky | časové kruhy z hodiniek, tyrkysové svetlo |
+| Ember | bordová blúzka, tmavé nohavice, tenký opasok | žeravé prsty alebo kompaktný fokus |
+| Elixir | svetlozelený kardigán/blúzka, pohodlné kancelárske nohavice | zelená liečivá aura, drobný prívesok |
+| Oracle | dlhé svetlohnedé vlasy, fialové sako alebo blúzka | drobný kryštálový prívesok, priesvitné runy |
+| Nox | minimalistické antracitové sako a čierna košeľa | tieňová stopa a krátka magická čepeľ len pri útoku |
+| Volt | moderná svetlá košeľa, tmavá vesta, energetický doplnok | jemné zlaté blesky okolo ruky alebo pera |
+| Hex | rovné hnedé vlasy, tmavá elegantná blúzka/sako | magentová runa na náramku a glitch efekt |
+| Nexus | petrolejové sako alebo košeľa, jednoduchá silueta | tyrkysové spojovacie svetelné vlákna |
+| Aurora | blond vlasy, krémové/biele sako, zlatý jemný doplnok | tyrkysový svetelný fokus, zlaté slnečné motívy len pri kúzle |
+
+Ide o návrhy, nie nové schválené portréty; upraviť podľa existujúcej identity [HEROES.md](HEROES.md). Civilný dress code je záväzný.
+
+## 2. Vývojové bloky a podbloky
+
+**Pravidlo:** vždy iba jeden menší podblok v jednom rune. Pred zásahom záloha a audit, po podbloku testy, commit, záznam v PROGRESS_2.0 a v príslušnom backlo­gu/changelogu. Nepublikovať nefunkčné rozpracované súbory na existujúci verejný playtest.
+
+### 2.01 – Technical Foundation / technický základ
+- [ ] 2.01.1 Audit v1.5: záloha zdroja, model údajov, engine, controller, uloženia, assetov, testov, 70 kariet, 5 existujúcich kômb, 6 bossov. Zmerať baseline a reprodukovať existujúce testy.
+- [ ] 2.01.2 Izolované 3D pracovisko na vetve v2-3d; zvoliť stabilné verzie Three.js a build nástrojov, manifest, lokálny vývoj, vlastný testovací profil a prípadný separátny neverejný playtest. Žiadne prepisovanie v1.5.
+- [ ] 2.01.3 Rozhrania engine ↔ 3D renderer, HUD ↔ engine, events/animácie/zvuk; deterministic/replay testy, ochrana proti dvojkliku a zablokovaniu počas animácie. Verziované dáta a ID postáv/kariet/bossov.
+- [ ] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
+- [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
+**Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
+
+### 2.02 – Visual Bible / výtvarná identita
+- [ ] 2.02.1 Nové kancelárske koncepty Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus, Aurora (po skupinách); detaily outfitov a jednoduché magické doplnky. Používateľ schváli konzistentný dress code.
+- [ ] 2.02.2 Model sheets (front, side, rear), proporcie, výraz, farebná paleta, malé charakteristické doplnky, tváre fiktívnych postáv; zachovať identity z 1.x.
+- [ ] 2.02.3 Výtvarné návrhy 10 bossov a 10 tematických kancelárskych priestorov podľa BOSSES.md; model sheet Excel Hydry (všetky tri hlavy, spoločné telo). Podrobný návrh otvorenej kancelárie, svetlo a kompozícia.
+- [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.
+- [ ] 2.02.5 Výtvarný register: referencie, schválenie, asset ID, formát, pôvod/licencia, verzia, stav schválenia. Revidované koncepty majú prednosť pred starými fantasy kostýmami.
+**Checkpoint:** schválený dizajn, žiadne finálne assety bez schváleného vzhľadu.
+
+### 2.03 – 3D Asset Pipeline / výroba a animácia modelov
+- [ ] 2.03.1 Overiť dostupné nástroje (Blender alebo ekvivalent, export glTF/GLB, autorizované originálne modely). ImageGen slúži na 2D referencie, nevytvára z nich hotový rig; overiť realizovateľnosť modelovania, riggingu a animácie.
+- [ ] 2.03.2 Jedna základná humanoidná kostra, proporcie, orientácia, pivot, materiály PBR, textúry, skinning, retarget a varianty, optimalizácia geometrie a LOD. Návrh kostry Hydry (tri samostatne animované krky nad spoločným telom); žiadne tri nezávislé herné HP.
+- [ ] 2.03.3 Vyrobiť prvé tri hrdinské modely v nových kancelárskych outfitoch (navrhovaný prototyp Aurora/Aegis/Ember), rigy, pózy. Ak dostupný modelovací nástroj nedokáže potrebnú kvalitu, použiť testovací proxy a označiť ho; získať/autorovať plnohodnotné modely neskôr so schválením.
+- [ ] 2.03.4 Excel Hydra: skutočný 3D model, materiály/emitujúce prvky, kĺby, váhy, animácie všetkých troch hláv, hitbox a vizuálny anchor.
+- [ ] 2.03.5 Asset validator: GLB, textúry, názvy animácií, scale, rotácia, kostra, licencie, veľkosť, preload test, statický fallback a screenshot; kresliť len viditeľné objekty.
+**Checkpoint:** tri rozpoznateľné kancelárske postavy a Hydra fungujú v 3D, s validnými rigmi alebo dokumentovanou dočasnou náhradou; finálnu kvalitu nesimulovať statickým PNG.
+
+### 2.04 – Vertical Slice / jeden kompletný hrateľný 3D level
+- [ ] 2.04.1 Model 3D Open Space kancelárie (stoly, monitory, sklo, skyline, podlaha, svetlá, magické kruhy), optimalizované materiály, kamera, shadows a fallback. Vytvoriť štandard pre ďalšie arény.
+- [ ] 2.04.2 Zostava troch hrdinov a Excel Hydra, ukotvené pozície, hit feedback, výber kariet a cieľov. Pre vizuálny prototyp použiť Aurora/Aegis/Ember; bežný štart kampane musí zachovať starter tím a korektné odomknutia, prototyp ich neprepisuje.
+- [ ] 2.04.3 Pohyb postáv: idle, chôdza/beh alebo vhodný nábeh, melee, cast, guard, heal, hit, stagger, defeat, victory. Pohyb tela, zbraní/fokusov a jemne vlasov/oblečenia v rámci výkonu. Hydra: idle, breathing, telegraph, attack, hit, stagger, death. Skutočná 3D animácia, žiadne statické preklikávanie.
+- [ ] 2.04.4 Dynamické kamery (default spoza tímu, cast, boss attack, návrat, reduced motion), jednotná časová os a animácia ťahania kariet, bez blokovania pravidiel enginu.
+- [ ] 2.04.5 Dokončiť plnohodnotný súboj od začiatku po victory/defeat. Vizuálny efekt Prism Burst, Shield Wall, Fireburst, Hydra Triple Breath (spoločný útok). Základné zvuky, karty, jednoduchý výsledok a bezpečný retry.
+- [ ] 2.04.6 Playtest na fyzickom mobile landscape aj PC, zmerať výkon, čitateľnosť a stabilitu. Používateľ schváli vizuálnu kvalitu, animácie a plynulosť. Až POTOM rozširovať masovú výrobu assetov.
+**Checkpoint (alpha/vertical slice):** jedna skutočne hrateľná 3D aréna, unikátne animácie a reálna odozva pravidiel. Kvalitnejšie 3D modely než skúšobné low-poly sú cieľ, nie garancia bez overenia asset pipeline.
+
+### 2.05 – Game Shell & Battle UX
+- [ ] 2.05.1 Skutočné animované 3D hlavné menu (posledná zostava/bezpečné nové postavy pri novom profile), Pokračovať, Nová hra s potvrdením, Hrdinovia, Mapa, Nastavenia, dostupnosť shop/gear.
+- [ ] 2.05.2 Landscape HUD: HP/štít, boss intent, pasíva, efekty, energia, karty, ťah; bez zmeny veľkosti bojiska pri plnej/prázdnej ruke; tooltip/detail karty a dotykový výber.
+- [ ] 2.05.3 Karty: jednotné rámce, čitateľné ceny/efekty/ranky, ručné ilustrácie alebo originálne imagegen, balík/ťahanie/otáčanie/odklad/hraný efekt, rýchla animácia bez duplicitnej karty a taktické zvýraznenie.
+- [ ] 2.05.4 Shop/hero detail/inventory/modal/rescue/retry/loot NEW v jednotnom landscape UI; prístupnosť, klávesnica, dotyk, reduced motion, preskočenie animácie.
+**Checkpoint:** všetky obrazovky potrebné na celú hru fungujú v landscape a zodpovedajú enginu.
+
+### 2.06 – Heroes Reborn 3D / kompletný roster
+- [ ] 2.06.1 Tri starter modely Aegis, Chronos, Ember v kancelárskom štýle; doplniť chýbajúci Chronos po vertical slice.
+- [ ] 2.06.2 Elixir, Oracle, Nox; front/back, rig, idle/movement/cast, otestovať každú postavu.
+- [ ] 2.06.3 Volt, Hex, Nexus; rig a animácie; Aurora z vertical slice – finálny polish. Kontrola všetkých 10.
+- [ ] 2.06.4 Zosúladiť 70 kariet, pasíva, ranky, výbavu a cooldowny so zdrojom 1.x. Štandardizovať VFX (damage, shield, heal, stun, freeze, burn, poison, crit, debuff, tempo).
+- [ ] 2.06.5 Unikátne spelly a ultimátky každého hrdinu; pridávať po skupinách, nie 70 úplne nových komplexných efektov naraz. Výkon, dosiahnuteľnosť a jasný feedback.
+**Checkpoint:** všetkých 10 hrdinov je hrateľných a skutočne animovaných; každá karta má mechanicky správny efekt a vizuálnu odozvu.
+
+### 2.07 – Rise of Nightmares / 10 bossov a arén
+- [ ] 2.07.1 Audit existujúcich 6 bossov vs. cieľových 10; potvrdiť ich mapovanie, nové kapitoly a odomknutia. Zachovať Excel Hydru (level 1), Power BI (level 4) bez tlačiarne.
+- [ ] 2.07.2 Excel Hydra finálny polish, Deadline Keeper, Inbox Overlord: model, rig, typické kancelárske arény, jednoznačná predikcia útoku, unikátne mechaniky a animácie.
+- [ ] 2.07.3 Dashboard Colossus a Query Architect: Power BI/DAX/SQL mechaniky, fázy, zameranie a vhodné vizuálne efekty.
+- [ ] 2.07.4 SAS Necromancer, Meeting Puppeteer a Grand Auditor: odlišné taktiky, prisluhovači len ak otestované, správne odmeny a progres.
+- [ ] 2.07.5 Hallucination Engine a Corporate Nightmare: pokročilé karty/AI tematika, unikátne boss phases, finálny súboj a odomknutie epilógu.
+- [ ] 2.07.6 Dokončiť mapu a 10 priestorových arén, postupné odomknutia, tematické prostredie, podlažia/prechody, všetky rescue scény. Každý boss musí byť poraziteľný viacerými stratégiami, nie iba HP sponge.
+**Checkpoint:** 10 prepojených levelov, správny postup, 100 % boss mechaník má funkčnú vizuálnu a zvukovú odozvu.
+
+### 2.08 – Combat Synergy / 45 kômb
+- [ ] 2.08.1 Zoznam 45 dvojíc 10 hrdinov, audit ich interakcií a päť 1.x kômb; navrhnúť unikátne efekty a odomknutie. Schváliť výber dvoch aktívnych kômb z troch dvojíc zostavy.
+- [ ] 2.08.2 UI komba, highlight kariet, jasné podmienky, aktivácia, spotreba, zamedzenie opakovaní a nepravých triggerov, pravidlá pre vyradeného hrdinu.
+- [ ] 2.08.3 Implementovať kombá v dávkach 9–12 dvojíc, jednotka/test každého komba; pre každé načasovanie, VFX a SFX, vhodná kamera bez zdržovania. Overiť damage, heal, shield a taktické efekty.
+- [ ] 2.08.4 Balans a full-matrix test kombinácií, správanie HUD pre 1/2/3 dostupné dvojice, žiadne prepojenie nepoužiteľných kariet.
+**Checkpoint:** všetkých 45 kômb, zvolené aktívne kombá a jasný feedback, potvrdené testami.
+
+### 2.09 – Progression & Game Balance
+- [ ] 2.09.1 Simulačný harness 120 trojčlenných zostáv (10 choose 3), scenáre bossov, rôzne ranky a výbava; sledovať win rate, dĺžku boja, spotrebu energie, damage, heal, shield a odmeny.
+- [ ] 2.09.2 Obsahová kalibrácia HP, damage, cooldown, cien, coinov, rankov, progrese; permanentné HP a replay odmeny bez duplicít. Ukázať výsledky pred/po.
+- [ ] 2.09.3 Easy/Medium/Hard/Nightmare, boss telegraph, obtiažnosť pomocou taktiky a nie iba násobenia HP. Nightmare a presné číselné zmeny schváliť až po simulácii.
+- [ ] 2.09.4 Jeden predmet na hrdinu zachovať, kým audit nepotvrdí 3-slotový model; zbraň/brnenie/amulet voliteľný návrh, v kancelárskom vizuáli interpretovať ako tematické doplnky.
+- [ ] 2.09.5 Verzionovanie save: bezpečný import/export a migrácia v1.5→2.0, mapovanie stabilných ID a zmenených levelov (pri nejednoznačnosti explicitné rozhodnutie), zachovať odomknutých hrdinov, coiny, ranky, výbavu, trvalé bonusy a NEW. Nikdy nezmazať starý profil počas testovania; Nová hra iba po potvrdení, možnosť návratu na 1.x.
+**Checkpoint:** merateľný balans a bezpečná migrácia s testami starých aj nových profilov.
+
+### 2.10 – Cinematic Experience / príbeh
+- [ ] 2.10.1 Scenár a storyboard schválených príbehov, motion comic prologue 60–90 s / 5–8 scén, kancelársky humor, príčiny nočnej katastrofy.
+- [ ] 2.10.2 Priestorové/2.5D scény medzi levelmi, aktualizované kancelárske outfity hrdinov, krátke dialógy, kamera a prechody. Príbeh neblokuje retry.
+- [ ] 2.10.3 Epilóg 45–75 s / 5–8 scén podľa víťaznej zostavy, rozhovory, úspechy a finálne štatistiky kampane.
+- [ ] 2.10.4 Pauza, pokračovať, preskočiť, časovanie podľa textu, čitateľné bubliny/titulky, uloženie stavu, audio ducking. Vizuál aj zvuk musí byť zmysluplný bez titulkov.
+**Checkpoint:** hrateľný ucelený príbeh od prológu po epilóg, ovládanie otestované.
+
+### 2.11 – Sound & Polish
+- [ ] 2.11.1 Audit existujúceho audia a vytvorenie originálnej ambientnej hudby, battle hudby, kancelárskeho prostredia; odlíšenie boss tém.
+- [ ] 2.11.2 Unikátne/odlíšiteľné SFX hrdinov, bossov, kômb, kariet, heal/shield/crit/debuff, cinematic zvuky; Temporal Fracture hlboký magický časový zvuk bez pískania.
+- [ ] 2.11.3 Časovanie zvuk ↔ vizuálny efekt ↔ herný event, limity polyfónie, fade/duck, cache/retry, stíšenie pri prechode a pozadí.
+- [ ] 2.11.4 Nastavenia Master/Hudba/SFX, mute, lokálne uloženie preferencií, browser autoplay až po interakcii, reduced motion. Mix overiť na reálnom mobile.
+**Checkpoint:** kompletné audio s individuálnou reguláciou a bez prekrývania kritických signálov.
+
+### 2.12 – Performance, QA & Release
+- [ ] 2.12.1 Optimalizácia: asset streaming podľa bossov/zostavy, GLB kompresia (ak podporovaná), textúry, LOD, instancing, reuse materiálov, pool VFX, limit častíc/shadows a dynamické rozlíšenie, disposal/zotavenie kontextu.
+- [ ] 2.12.2 Device matrix: 16:9 desktop, landscape 19.5:9+ mobil, malý landscape viewport, touch, klávesnica, reduced-motion, neprerušovaný frame pri zmene kariet a animácií. **Navrhovaný merateľný cieľ:** stabilných ~30 FPS na strednej triede mobilu, ~60 FPS na vhodnom PC s nastaviteľnou kvalitou; reálne výsledky zapísať, nič nesľubovať bez testu.
+- [ ] 2.12.3 Funkčné a regresné testy: 10 hrdinov, 70+ kariet, 45 kômb, 10 bossov, 120 zostáv, všetky obtiažnosti, save/reload/reset/migrácia, replay, výbava, prehra/next level, UI a asset fallback. Simulovať chybné/schádzajúce assety, slabú sieť, WebGL context loss a neúspešný zápis.
+- [ ] 2.12.4 Vizuaľný QA: všetky postavy viditeľné, boss nesmie byť prekrytý HUD; animácie sa plynulo vracajú, nesekajú pravidlá; zladenie civilných outfitov, kariet a arén. Manuálny používateľský playtest a opravy najkritickejších problémov.
+- [ ] 2.12.5 Kandidát 2.0: oddelený staging, záloha kódu/assetov/testov, source commit, licence manifest, migračný plán a rollback; bez automatického zverejnenia nedokončenej verzie. Až po schválení plnohodnotného kandidáta nasadiť a overiť verejný funkčný build.
+**Checkpoint:** 2.0 release candidate úspešne otestovaný, potvrdené nasadenie a možnosť rollbacku.
+
+## 3. Míľniky, hranice a rozhodnutia
+
+| Míľnik | Bloky | Výsledok |
+|---|---|---|
+| Dizajn a technická alfa | 2.01–2.03 | Schválený office look, funkčná kostra enginu a prvé 3D modely |
+| Vertical slice | 2.04 | Jeden reálny 3D súboj: Hydra a tri animované postavy, schválenie kvality |
+| Hrateľná alpha | 2.05–2.07 | Menu, karty, hrdinovia a 10 levelov |
+| Gameplay beta | 2.08–2.09 | Kombá, balans, výbava a bezpečný progres |
+| Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
+| Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
+
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.1** (audit a baseline), potom 2.02.1 schválenie kancelárskych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+
+Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

@@ -13,3 +13,6 @@ Vyvíjaj existujúcu fantasy kartovú RPG hru z kancelárskeho prostredia. Zacho
 Pri nedostupnom zdroji nevydávaj náhradnú hru za originál. Pri vyčerpaní limitu ulož rozpracovaný stav, ďalší krok a výsledky testov. Oddeľ generovanie grafiky od programovania. Neoznačuj neoverené zmeny ako hotové.
 
 GitHub je centrálne úložisko. Po každom podbloku aktualizuj PROGRESS.md, BACKLOG.md a CHANGELOG.md a vytvor commit. Do verejného repozitára nevkladaj reálne mená ani súkromné fotografie.
+
+## Samostatný projekt Office Nightmares 2.0
+Pri úlohe k 2.0 načítaj ROADMAP_2.0.md a PROGRESS_2.0.md, pracuj izolovane na vetve `v2-3d`, nereštartuj existujúcu hru a nepublikuj rozpracované 3D zmeny na 1.x playtest. Landscape 16:9, Three.js skutočné 3D animácie, moderné civilné kancelárske oblečenie s malým fantasy akcentom. Staršie obrazové koncepty s fantasy odevmi sú len kompozičné/atmosférické referencie. Schváľ prvý plnohodnotný 3D vertical slice pred výrobou celého rosteru/kampane. Po každom podbloku aktualizuj PROGRESS_2.0.md a súvisiaci BACKLOG/CHANGELOG. Pre v1.x zostáva ROADMAP.md a PROGRESS.md.

@@ -1,4 +1,4 @@
-# Schválené požiadavky a návrhy (19 bodov)
+# Schválené požiadavky a návrhy (20 bodov)
 
 - [x] 01 Získaný originál Sites c224903; záloha ZIP s kódom, grafikou a audiom; 61 identických blobov v GitHube; baseline 6/6 testov. (2026-12-27)
 - [x] 02 / 03.1 Oracle a Hex: nové portréty, zadné idle a cast pózy v pôvodnom štýle podľa dostupných herných ilustrácií a textových požiadaviek HEROES.md; odlíšené vlasy a kúzla, pôvodné schopnosti zachované. Nedostupné súkromné fotografie nepoužité. Príbehové ilustrácie ponechané na bod 12. 11/11 testov PASS, browser QA 3 viewportov vrátane Levelu 6, v1.4. (2026-12-27)
@@ -24,3 +24,5 @@
 - [ ] 18 Audio: nahradiť Temporal Fracture hlbokým magickým zvukom narušenia času bez pískania; unikátne špeciálne spelly, ultimátky, kombá, bossovia, odlíšenie heal/shield/crit/debuff, synchronizácia, normalizácia hlasitosti, prevencia prekrývania, oddelená hlasitosť hudby a SFX.
 
 - [x] 19 Nová hra: z hlavného menu explicitne potvrdiť úplný reset kampane (progres, mince, hrdinovia, kúzla, výbava, trvalé bonusy, obtiažnosť a legacy fallback), zvuk zachovať. Zrušenie a neúspešný zápis nič nezmažú, po potvrdení a reloade čistý prológ a Level 1. Otestované automatizovane aj v lokálnom prehliadači; produkčný profil sa sám nezresetuje. v0.9. (2026-12-27)
+
+- [ ] 20 Office Nightmares 2.0: samostatný 3D projekt, Three.js, skutočné animované modely a bossovia, landscape 16:9 aj mobil, kancelárske civilné outfity s malým fantasy prvkom (záväzné), postupovať po 12 blokoch a ich podblokoch podľa [ROADMAP_2.0.md](ROADMAP_2.0.md). Pred plnou výrobou jeden plnohodnotný hrateľný vertical slice, izolácia od verejného 1.x playtestu, migrácia uloženého postupu, 10 hrdinov a bossov, 45 kômb, QA a rollback. Plán vytvorený 27.12.2026; implementácia sa zatiaľ nezačala.

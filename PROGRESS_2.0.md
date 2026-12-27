@@ -1,0 +1,9 @@
+# Office Nightmares 2.0 – checkpointy
+
+## 2026-12-27 – 2.0 projekt založený (plánovanie)
+- Stav: **0/12 implementačných blokov dokončených**. Oddelený plán [ROADMAP_2.0.md](ROADMAP_2.0.md).
+- Baseline: verejná 1.x hra v1.5 / Sites v15, zdrojový commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185; GitHub kód 6f009be6161f7c4295f65207b7d883f0195fac30. Existujúca hra, assety, save a 1.x roadmapa sa nemenia.
+- Používateľ schválil landscape (16:9 ako cieľ kompozície, aj mobil na šírku), smer 3D priestoru a reálnych animácií hrdinov/bossov, nie statické preklikávanie. Pripravených 5 obrazových konceptov (boj, menu, Prism Burst, Hydra attack, ťahanie kariet) a samostatný orientačný Three.js vizuálny náčrt s provizórnou geometriou. Pri náčrte prešla statická JS kontrola a bol vyrenderovaný statický fallback z geometrie; živé WebGL v náhľade nebolo overené. Nejde o implementáciu 2.0.
+- Najnovšie rozhodnutie: **hrdinovia v civilných moderných kancelárskych outfitoch s malým fantasy prvkom**, nie štylizovaní do rytierskych brnení, plášťov a epických magických kostýmov. Staršie koncepty sú referenciou prostredia, rozhrania a kompozície, nie odevov. Kancelárske koncepty pripraviť na nové schválenie.
+- Plán rozdelený na 12 blokov s podblokmi, checkpointmi, testami, stagingom a rollbackom. Rozpracovanú 2.0 nepublikovať na 1.x playtest.
+- Ďalší krok: 2.01.1 audit baseline; 2.02.1 kancelárske vzhľady pred modelovaním; 2.04 schválený vertical slice pred plnou produkciou.
