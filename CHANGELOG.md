@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: návrh animácií B1 (čaká na schválenie)
+- Dva storyboardy predložené: matematický útok Chronosa, ochrana Aegis, útok/reakcia Hydry a ťahanie kariet. Dokumentovaný event kontrakt, časové návrhy, plán animácií. 78/78 unit nezmeneného enginu PASS. Žiadne animácie zatiaľ neimplementované ani publikované.
+
 ## 2026-12-27 – 2.0: technická dvojlevelová kampaň cez UI (nepublikovaná)
 - Výber 3/4 a roly, zamknutý Keeper do výhry Hydry/claimu, retry, odomknutie a upgrade karty, reload a reset iba 2.0 s potvrdením. 78/78 unit, Vite multi-entry build, 2/2 celé kampane (1280×720 myš a 844×390 emulovaný dotyk), 5/5 battle UI + 5/5 kalibračná regresia PASS; simulovaná porucha zápisu výhry a retrySave. Žiadne nové finálne vizuály ani produkčné nasadenie.
 

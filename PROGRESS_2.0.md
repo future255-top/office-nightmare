@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3c3c3a: B1 storyboardy pohybu (ČAKÁ NA SCHVÁLENIE)
+- Dva 16:9 obrazové návrhy predložené v chate: B1.1 Chronosov matematický útok a Aegisina ochrana Ember; B1.2 Hydra útok a reakcia hrdinu, nový ťah/ťahanie kariet. Zachovanie civilných polygonálnych hrdinov, A2 pevnej arény/viditeľnosti aktérov a samostatného tray. Ilustračné hodnoty a názvy v mockupoch nemenia engine. [ANIMATION_STORYBOARD_2.0.md](ANIMATION_STORYBOARD_2.0.md) obsahuje sekvencie, orientačné trvanie, event mapu, plán QA a identifikáciu obrázkov. Vizuály zatiaľ NESCHVÁLENÉ; kód animácií neimplementovaný.
+- Záloha 45 súborov `Office_Nightmares_v2_before_2.01.3c3c3a.tar.gz`, SHA256 ad8039e2190865dc14896979720d14d05d092e2f5a605da4a3bef88d39ed7f08, parent 5b35c4a3f38909b2a8d66a40ce5ee847880a95ee. Nezmenený engine 78/78 unit PASS. Žiadne nasadenie; 1.x nedotknutá.
+- Po výslovnom schválení B1: 2.01.3c3c3b event adapter/proxy presentation; potom 2.01.3c3c3c testy animácií, skip, reduced motion, fallback a konzistentný stav. Finálne rigy, art a ďalší boss samostatne po schválení.
+
 ## 2026-12-27 – 2.01.3c3c2: funkčná dvojlevelová kampaň cez technické UI
 - Pred zásahom záloha 43 súborov `Office_Nightmares_v2_before_2.01.3c3c2.tar.gz`, SHA256 bceca275f8f6055bb081c1a43b40019bcd2e75fb2e7ee256912695307b3e5052, parent 61ad06dd9f2559b5c60028297b53e2f273a3c91d.
 - Neutrálny výber presne 3/4 hrdinov s rolami, bez zápisu do profilu pred štartom, boss lock, zachovanie tímu a retry pôvodného pokusu; potvrdený reset 2.0 aj pri čakajúcej odmene/prerušení. Seed 99 je dočasné QA nastavenie.

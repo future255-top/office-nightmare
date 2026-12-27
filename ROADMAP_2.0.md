@@ -63,6 +63,9 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
         - [x] 2.01.3c3c1 Funkčný technický bojový HUD podľa A2 v battle.html, raycast a HP tlačidlá, session, výber cieľa, energia/HP/ťah, pevná aréna a proxy art. 78/78 unit, multi-entry build, 5/5 battle UI browser + 5/5 kalibračná regresia PASS. [v2/BATTLE_UI_BASELINE.md](v2/BATTLE_UI_BASELINE.md).
         - [x] 2.01.3c3c2 Technický výber 3/4, celé dvojlevelové kampane cez UI, odmeny, retry/reset/reload a porucha zápisu. 78/78 unit, Vite multi-entry build, 2/2 celé kampane (1280×720 myš a 844×390 emulovaný dotyk), 5/5 battle UI + 5/5 kalibračná regresia PASS. [v2/CAMPAIGN_UI_BASELINE.md](v2/CAMPAIGN_UI_BASELINE.md).
         - [ ] 2.01.3c3c3 Prepojenie eventov na presentation/animácie po schválení konkrétnych vizuálov, overiť radenie a zrušenie animácií; skutočné rigy/GLB a karty následne vo výtvarných blokoch.
+          - [x] 2.01.3c3c3a B1: obrazový storyboard útoku Chronosa, podpory Aegis, útoku/zásahu Hydry a nového ťahu. Predložený 27.12.2026, **čaká na schválenie**, nie implementovaný. [ANIMATION_STORYBOARD_2.0.md](ANIMATION_STORYBOARD_2.0.md).
+          - [ ] 2.01.3c3c3b Až po schválení B1: adaptér presentation eventov a proxy pohybu, prechodný read model HUD, bez zásahu do pravidiel.
+          - [ ] 2.01.3c3c3c Testy sequencing, busy, skip/reduced motion, lifecycle/timeout, WebGL fallback a regresia.
 - [ ] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
 - [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
 **Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
