@@ -50,8 +50,8 @@
         - [x] 20h.3c1 / 2.01.3c3c1 battle.html technický HUD A2, Three.js raycast, ovládanie/HP a pevná aréna s proxy. 78/78 unit, build, 5/5 battle browser a 5/5 calibration regresia PASS.
         - [x] 20h.3c2 / 2.01.3c3c2 Výber presne 3/4, obaja bossovia, odomknutie/upgrade karty, retry/reload, potvrdený reset a obnova zápisu. 78/78 unit, Vite multi-entry build, 2/2 celé kampane (1280×720 myš a 844×390 emulovaný dotyk), 5/5 battle UI + 5/5 kalibračná regresia PASS.
         - [ ] 20h.3c3 / 2.01.3c3c3 Presentation eventy/animácie po schválení vizuálu, testy.
-          - [x] 20h.3c3a Pripravené a zobrazené B1 storyboardy vrátane B1.1-R1 (prirodzená reakcia Ember, bez neprirodzeného otáčania hlavy); návrh čaká na explicitné schválenie. Žiadna implementácia.
-          - [ ] 20h.3c3b Presentation adaptér a proxy pohyb po schválení B1.
+          - [x] 20h.3c3a Pripravené a zobrazené B1 storyboardy vrátane B1.1-R1 (prirodzená reakcia Ember, bez neprirodzeného otáčania hlavy); návrh výslovne schválený 27.12.2026. Žiadna implementácia.
+          - [x] 20h.3c3b Presentation adaptér a proxy pohyb po schválení B1. 84/84 unit, Vite multi-entry build, 2/2 nové presentation browser, 5/5 battle UI + 5/5 kalibračné smoke, 2/2 celé kampane s prezentáciou PASS.
           - [ ] 20h.3c3c Integračné testy animácií, skip/reduced motion/timeout/fallback.
 
   - [ ] 20i / všetky grafické podbloky 2.0: povinný vizuálny návrh v chate a výslovné schválenie pred finálnou tvorbou/implementáciou; scény, menu/HUD, karty, hrdinovia, bossovia, modely, animácie, efekty a ostatná grafika. Revízie znovu predložiť, zaznamenať schvaľovací stav. Trvalé akceptačné pravidlo podľa AGENTS.md (2026-12-27).

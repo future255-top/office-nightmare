@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: B1 schválené, technické proxy animácie (nepublikované)
+- Presentation adaptér, HUD synchronizovaný s eventmi, proxy pohyb zdroja a cieľa, štít/heal/hit, deal/discard, skip a reduced motion. 84/84 unit, Vite multi-entry build, 2/2 nové presentation browser, 5/5 battle UI + 5/5 kalibračné smoke, 2/2 celé kampane s prezentáciou PASS. Anatómia finálnych modelov/rigov ostáva na ďalšie výtvarné bloky. Verejná 1.x nezmenená.
+
 ## 2026-12-27 – 2.0: B1.1-R1, prirodzená reakcia Ember (návrh)
 - Revízia poslednej pózy pri prijatí podpory a zásada prirodzene koordinovaných pohybov pre všetky postavy. Bez zmien enginu, animácií alebo nasadenia.
 

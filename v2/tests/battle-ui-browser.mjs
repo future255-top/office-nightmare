@@ -37,14 +37,14 @@ try{
       if(touch)await p.touchscreen.tap(xy.x,xy.y);else await p.mouse.click(xy.x,xy.y);
     }
     await hit('ember');
-    await p.waitForFunction(()=>document.querySelector('#energy').textContent==='3/4');
+    await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='3/4');
     assert.match(await p.locator('[data-entity="ember"]').innerText(),/štít 8/);
     assert.equal(await p.locator('[data-selected="true"]').count(),0);
     await card('chrono-rez').click();
     assert.equal(await p.locator('.hero-target.targetable').count(),0);
     assert.equal(await p.locator('#boss-target.targetable').count(),1);
     await hit('excel-hydra');
-    await p.waitForFunction(()=>document.querySelector('#energy').textContent==='2/4');
+    await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='2/4');
     assert.equal(await p.locator('#boss-health').innerText(),'71 / 80');
     await card('chrono-prepocet').click();
     assert.equal(await p.locator('[data-selected="true"]').count(),1);
@@ -54,10 +54,10 @@ try{
     await card('chrono-prepocet').click();
     if(touch)await p.locator('#boss-target').tap();
     else {await p.locator('#boss-target').focus();await p.keyboard.press('Enter');}
-    await p.waitForFunction(()=>document.querySelector('#energy').textContent==='0/4');
+    await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='0/4');
     assert.equal(await p.locator('#boss-health').innerText(),'57 / 80');
     await p.locator('#end-turn').click();
-    await p.waitForFunction(()=>document.querySelector('#turn').textContent==='ŤAH 2');
+    await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#turn').textContent==='ŤAH 2');
     assert.equal(await p.locator('#energy').innerText(),'4/4');
     const after=await arena.boundingBox();
     assert.ok(Math.abs(after.height-before.height)<1&&Math.abs(after.width-before.width)<1,'arena may not shrink as cards change');
@@ -76,7 +76,7 @@ try{
   await p.getByRole('button',{name:'Excel Hydra',exact:true}).click();
   await p.locator('[data-card-id="aegis-validacia"]').click();
   await p.locator('[data-entity="ember"]').click();
-  await p.waitForFunction(()=>document.querySelector('#energy').textContent==='3/4');
+  await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='3/4');
   assert.match(await p.locator('[data-entity="ember"]').innerText(),/štít 8/);
   console.log('PASS no WebGL fallback remains playable via accessible targets');
   await c.close();
@@ -91,7 +91,7 @@ try{
   assert.equal(triggered,true);
   await page.waitForFunction(()=>document.querySelector('.arena').dataset.renderer==='fallback');
   await page.locator('#boss-target').click();
-  await page.waitForFunction(()=>document.querySelector('#boss-health').textContent==='71 / 80');
+  await page.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#boss-health').textContent==='71 / 80');
   assert.equal(await page.locator('#energy').innerText(),'3/4');
   console.log('PASS context loss mid-battle preserves selection and fallback controls');
   await lost.close();

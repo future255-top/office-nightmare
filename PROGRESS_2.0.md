@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3c3c3b: B1/B1.1-R1 schválené, funkčný presentation adaptér
+- Používateľ výslovne schválil B1 aj revíziu B1.1-R1 (prirodzená orientácia Ember). Pred zásahom overené 45/45 blobov lokálneho v2 voči parent 0d2dc1021ed0c2a6f40bb36dd4d802be3141ce72; záloha `Office_Nightmares_v2_before_2.01.3c3c3b.tar.gz`, SHA256 ad8039e2190865dc14896979720d14d05d092e2f5a605da4a3bef88d39ed7f08.
+- Napojený presentation adaptér na existujúce engine eventy, dočasný zamknutý read model HUD, proxy Three.js plynulé pohyby a farebné projektily, reakcie, štíty podľa stavu, DOM discard/draw vo fixnom tray. Skutočné targets z eventov, žiadny zásah do pravidiel, RNG, persistencie ani katalógu. Skip tlačidlo/Escape/reduced motion, abort a upratanie transientov. Neutralita proxy; finálne ľudské rigy a 3D Hydra/ Keeper neimplementované. Úvodná ruka zatiaľ bez deal animácie.
+- 84/84 unit, Vite multi-entry build, 2/2 nové presentation browser, 5/5 battle UI + 5/5 kalibračné smoke, 2/2 celé kampane s prezentáciou PASS. Dve celé kampane overené myšou aj emulovaným dotykom (Hydra 4. ťah, Keeper 5. ťah), zachovanie odmien, rank II, retry/reset/reload a sim. poruchy zápisu. [v2/PRESENTATION_BASELINE.md](v2/PRESENTATION_BASELINE.md).
+- Nasleduje 2.01.3c3c3c: rozšírený lifecycle/timeout/fallback počas aktívnej animácie, skip pri terminálnej výhre, cleanup a regressions. Fyzické zariadenia ani prirodzená anatómia finálnych rigov zatiaľ neoverené; bez produkčného nasadenia, 1.x nedotknutá.
+
 ## 2026-12-27 – B1.1-R1: prirodzená reakcia Ember na support (návrh)
 - Pripomienka k príliš otočenej hlave Ember v dolnom pravom zábere. Upravený konkrétny záber predložený v chate, Ember zostáva v prirodzenej bojovej orientácii na Hydru. Pravidlo anatomicky koordinovaných pohybov zapísané do AGENTS, roadmapy a [ANIMATION_STORYBOARD_2.0.md](ANIMATION_STORYBOARD_2.0.md). B1 čaká na výslovné schválenie; bez zmeny kódu či publikácie.
 

@@ -64,3 +64,7 @@ Po schválení obrazového návrhu A2 má Vite samostatný vstup `battle.html`: 
 ## Integrácia dvojlevelovej kampane (2.01.3c3c2)
 
 `battle.html` obsahuje technický výber presne 3 zo 4 hrdinov, odomknutie druhého bossa, claim odmeny/rank II a potvrdený reset 2.0 aj pri prerušení či čakajúcej odmene. Celá kampaň prešla skutočným UI na desktope a emulovanom dotykovom landscape; seed 99 je dočasné QA nastavenie. `node tests/campaign-ui-browser.mjs` po builde. [CAMPAIGN_UI_BASELINE.md](CAMPAIGN_UI_BASELINE.md). Žiadne finálne menu ani nové grafické assety; ďalší krok je schválenie návrhu animácií.
+
+## Presentation adaptér (2.01.3c3c3b)
+
+Schválené storyboardy B1/B1.1-R1 sú napojené na udalosti cez technický 3D proxy pohyb, štít a animáciu tray. Karty a HP sa prezentujú po jednotlivých udalostiach; engine už medzitým bezpečne commitol výsledok. Na preskočenie počas akcie slúži tlačidlo Preskočiť animáciu alebo Escape; systémové reduced motion je rešpektované. [PRESENTATION_BASELINE.md](PRESENTATION_BASELINE.md). Nie sú to finálne anatomické rigy/GLB ani finálne art assety.

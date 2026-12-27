@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import {createCalibrationScene,animateCalibrationScene,disposeCalibrationScene} from './scene.js';
+import {createProxyMotion} from './battle-motion.js';
 /** Existing calibration geometry only; never presents these as final models. */
 export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTargetToken=()=>null,onProjection=()=>{}}){
-  let renderer,calibration,observer,frame=0,dead=false;
+  let renderer,calibration,observer,motion,frame=0,dead=false;
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let down=null;
@@ -10,7 +11,7 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     if(dead)return;dead=true;cancelAnimationFrame(frame);observer?.disconnect();
     canvas.removeEventListener('pointerdown',onDown);canvas.removeEventListener('pointerup',onUp);
     canvas.removeEventListener('pointercancel',onCancel);
-    if(calibration)disposeCalibrationScene(calibration);renderer?.dispose();
+    motion?.dispose();if(calibration)disposeCalibrationScene(calibration);renderer?.dispose();
   }
   function fail(){dispose();canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';}
   function onDown(e){if(e.isPrimary&&e.button===0)down={id:e.pointerId,x:e.clientX,y:e.clientY,token:getTargetToken()};}
@@ -34,6 +35,7 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     onProjection(positions);
   }
   function draw(){
+    for(const m of calibration.markers)if(m.shield?.visible)m.shield.position.copy(m.mesh.position);
     renderer.render(calibration.scene,calibration.camera);project();
   }
   function resize(){
@@ -45,7 +47,7 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
       calibration.camera.aspect=width/height;
       const spread=Math.min(5.2,Math.max(1.7,calibration.camera.aspect*1.65));
       for(const [i,m] of calibration.markers.entries()){
-        if(i!==3){m.mesh.position.x=(i-1)*spread;m.ring.position.x=m.mesh.position.x;}
+        if(i!==3){m.baseX=(i-1)*spread;m.mesh.position.x=m.baseX;m.ring.position.x=m.baseX;}
       }
       // Widen vertical FOV on narrow portrait screens while keeping the same arena.
       calibration.camera.fov=calibration.camera.aspect<1.6?50:42;
@@ -56,7 +58,7 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
     if(dead)return;
     try{
       if(!reduced)animateCalibrationScene(calibration,ms/1e3);
-      draw();frame=requestAnimationFrame(tick);
+      motion?.tick(ms);draw();frame=requestAnimationFrame(tick);
     }catch{fail();}
   }
   try{
@@ -66,14 +68,17 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
       const scale=index===3?1.65:1.35;
       m.mesh.scale.setScalar(scale);
       m.baseY=(index===3?1.15:.48)*scale+.2;
-      m.mesh.position.y=m.baseY;
+      m.mesh.position.y=m.baseY;m.baseX=m.mesh.position.x;m.baseZ=m.mesh.position.z;
       const radius=index===3?2.05:.75;
       const ring=new THREE.Mesh(new THREE.RingGeometry(radius-.045,radius,48),new THREE.MeshBasicMaterial({color:0x61d7ff,side:THREE.DoubleSide}));
       ring.rotation.x=-Math.PI/2;ring.position.set(m.mesh.position.x,.035,m.mesh.position.z);ring.visible=false;
       calibration.scene.add(ring);m.ring=ring;
+      const shield=new THREE.Mesh(new THREE.IcosahedronGeometry(index===3?2.25:.9,1),new THREE.MeshBasicMaterial({color:0x62d9ff,wireframe:true,transparent:true,opacity:.32,depthWrite:false}));
+      shield.visible=false;calibration.scene.add(shield);m.shield=shield;
     }
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    motion=createProxyMotion({scene:calibration.scene,markers:calibration.markers,reduced});
     canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fail();},{once:true});
     canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onCancel);
     observer=new ResizeObserver(resize);observer.observe(viewport);
@@ -89,8 +94,9 @@ export function mountBattleRenderer({canvas,viewport,fallback,onTarget,getTarget
       if(unit?.color)m.mesh.material.color.set(unit.color);
       m.mesh.material.emissive.set(eligible?color:'#000000');m.mesh.material.emissiveIntensity=eligible ? .22 : 0;
       m.ring.visible=eligible&&m.mesh.visible;m.ring.material.color.set(color);
+      m.shield.visible=!!unit&&unit.hp>0&&unit.shield>0;
     }
     try{draw();}catch{fail();}
   }
-  return {sync,dispose};
+  return {sync,dispose,animate:(spec,signal)=>motion?.animate(spec,signal)??Promise.resolve()};
 }

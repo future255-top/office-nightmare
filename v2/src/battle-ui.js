@@ -3,10 +3,13 @@ import {createGameSession} from './game/game-session.js';
 import {createCardTargeting} from './game/card-targeting.js';
 import {mountBattleRenderer} from './battle-renderer.js';
 import {RULES} from './game/catalog.js';
+import {createBattlePresentation,lockPresentationView} from './game/battle-presentation.js';
+import {animateTray} from './battle-card-motion.js';
 
 const $=id=>document.getElementById(id);
 const arena=document.querySelector('.arena');
-let session,targeting,renderer,errorText='',disposed=false,queued=false,projection={};
+let session,targeting,renderer,presentation,lastSettledView,errorText='',disposed=false,queued=false,projection={};
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const button=(text,action,disabled=false)=>{
   const e=node('button',text);e.type='button';e.disabled=disabled;e.addEventListener('click',action);return e;
@@ -130,7 +133,11 @@ function renderQA(s){
 }
 function render(){
   if(disposed||!session||!targeting)return;
-  const s=session.snapshot(),sel=targeting.snapshot(),view=s.battle?.view;
+  const s=session.snapshot(),sel=targeting.snapshot();
+  if(!s.busy){presentation?.reset();lastSettledView=s.battle?.view;}
+  const view=s.busy?(presentation?.view()??lockPresentationView(lastSettledView??s.battle?.view)):s.battle?.view;
+  arena.dataset.busy=String(s.busy);
+  $('skip-motion').hidden=!s.busy;$('skip-motion').onclick=()=>session.skipPresentation();
   const selected=view?.hand.find(c=>c.id===sel.selectedCardId);
   const targetColor=selected?.color??'#62d9ff';
   // A2 uses blue for an ally target; attack and utility follow the card color.
@@ -161,11 +168,25 @@ function render(){
 }
 
 let storage;try{storage=window.localStorage;}catch{}
-session=createGameSession({storage,publish:queueRender});
+presentation=createBattlePresentation({
+  publish:()=>render(),
+  animate:async(spec,signal)=>{
+    // Let the session's initial queued busy render settle before DOM tweens.
+    await Promise.resolve();
+    if(signal.aborted||reducedMotion.matches)return;
+    arena.dataset.motion=spec.kind;arena.dataset.motionSource=spec.source??'';arena.dataset.motionTargets=(spec.targets??[]).join(',');
+    try{
+      if(spec.kind==='draw'||spec.kind==='discard')await animateTray(spec,signal,$('hand'),document.querySelector('.resources'),{reduced:reducedMotion.matches});
+      else await renderer?.animate(spec,signal);
+    }finally{delete arena.dataset.motion;delete arena.dataset.motionSource;delete arena.dataset.motionTargets;}
+  }
+});
+session=createGameSession({storage,publish:queueRender,present:presentation.present});
+
 targeting=createCardTargeting(session);
 renderer=mountBattleRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&targeting.snapshot().canCancel){e.preventDefault();finish(targeting.cancel(targeting.snapshot().token));}});
-function dispose(){if(disposed)return;disposed=true;renderer.dispose();session.dispose();}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();finish(targeting.cancel(targeting.snapshot().token));}});
+function dispose(){if(disposed)return;disposed=true;session.dispose();renderer.dispose();presentation.reset();}
 window.addEventListener('pagehide',event=>{if(!event.persisted)dispose();});
 if(import.meta.hot)import.meta.hot.dispose(dispose);
 render();

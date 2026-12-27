@@ -35,7 +35,7 @@ try{
     const waitBattle=()=>p.waitForFunction(()=>document.querySelector('#qa-controls').hidden&&document.querySelectorAll('[data-card-id]').length>0);
     async function compare(s){
       await p.waitForFunction(({turn,energy,hp,shield,maxHp,hand})=>
-        document.querySelector('#turn').textContent==='ŤAH '+turn&&
+        document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#turn').textContent==='ŤAH '+turn&&
         document.querySelector('#energy').textContent===energy+'/4'&&
         document.querySelector('#boss-health').textContent===hp+' / '+maxHp+(shield?' · štít '+shield:'')&&
         JSON.stringify([...document.querySelectorAll('[data-card-id]')].map(e=>e.dataset.cardId))===JSON.stringify(hand),
@@ -93,7 +93,7 @@ try{
     await press(btn('Excel Hydra'));await waitBattle();
     let active=await read();assert.deepEqual(active.team,team);
     await press(p.locator('#end-turn'));
-    await p.waitForFunction(()=>document.querySelector('#turn').textContent==='ŤAH 2');
+    await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#turn').textContent==='ŤAH 2');
     await p.reload();await btn('Zopakovať').waitFor();
     await press(btn('Zopakovať'));await waitBattle();
     const retry=await read();assert.equal(retry.activeBattle.id,active.activeBattle.id+1);
