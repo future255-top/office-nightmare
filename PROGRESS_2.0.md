@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1a: Chronos model sheet R1 – čaká na schválenie
+- Revízia workflow na žiadosť používateľa: jedna postava naraz, viac konzistentných pohľadov a póz pre aktuálnu postavu; pravidlo platí aj pre bossov. Pred zásahom dokumentačný checkpoint parent b7d6c3e1cff9e320c9e872862881704548dec1ea, lokálna záloha `Office_Nightmares_v2_before_2.02.1a_docs.json` SHA256 222c1d7eb0368c970dc7ea8b350df5471fc45f626bff9b76443b6ad9d72cfb39.
+- Chronos (jednoznačne muž v strednej bunke dodanej montáže): vytvorený a v chate predložený jediný 2D model sheet R1 so 6 pohľadmi/pózami: front/side/back A-pose, idle 3/4, matematický cast a obranný postoj. Károvaná civilná košeľa, tmavé nohavice, okuliare, upravená brada, omladenie, plnší účes, červený Σ prívesok, čísla/matice, bez časových efektov. Súkromný návrh SHA256 10cdc8df8ddf0870fe6bab18ef7d44894f4eb54cb909597960897de6e28a878e, zobrazený v chate (nepublikovaný v repozitári).
+- Stav **čaká na výslovné schválenie** (alebo revíziu) používateľa; nie hotový 3D model/rig, animácia ani implementácia. Pri návrhu preveriť vek/vlasovú líniu, proporcie odevu, konzistenciu pohľadov a anatomické pózy. Čisto dokumentačná a výtvarná fáza, bez kódových zmien a publikácie; nové engine testy sa nespúšťali. Nasleduje potvrdenie/revízia Chronos R1, až potom ďalšia postava.
+
 ## 2026-12-28 – 2.01.5: rozpočet výkonu, adaptívne rozlíšenie a render-on-demand
 - Overených 60/60 v2 blobov voči parentu 7caa3ea7c8746009cd3861ad5db870354b29f319, lokálna záloha `Office_Nightmares_v2_before_2.01.5.tar.gz` SHA256 7d1e17145f1389df05fda739e08c66a595728596ff2132f0bfd3d09118c8dccb.
 - Spoločný pixel budget 1,2 M desktop/0,6 M mobil, max DPR 1,75, štyri adaptívne úrovne a hysterézia, telemetria calls/triangles/pixels/frameMs, event-driven render pri nečinnosti/reduced motion, pauza pri skrytí a bezpečný skip prezentácie. Bez zmeny rozloženia, enginu a vizuálnych assetov.

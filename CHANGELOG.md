@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 – 2.0: vizuálny návrh Chronos R1 (nepublikované)
+- Nové pravidlo jednej postavy naraz; viac konzistentných pohľadov a póz pre aktuálnu postavu.
+- Predložený model sheet Chronos R1 (6 pohľadov), čaká na schválenie. Čisto návrhová fáza, bez zmien enginu, modelov a publikácie.
+
 ## 2026-12-28 – 2.0: render budget a základ výkonu (nepublikované)
 - Pixel cap, adaptívna kvalita a render-on-demand, pauza pri skrytí, telemetria a pracovné limity pre budúce low-poly assety. CSS a mechaniky nezmenené.
 - Meranie headless: desktop buffer o 36,6 % menší; nečinné vykresľovanie zastavené. 92/92 unit, build, 5/5 performance browser a 25/25 regresie PASS. 2.02.1 nasleduje.
