@@ -1,6 +1,6 @@
 # Office Nightmares 2.0 — izolované vývojové pracovisko
 
-Tento adresár je **technický základ, nie hrateľná verzia**. 3D testovacia scéna používa provizórne geometrické značky; nejde o schválené modely hrdinov/bossov. Dizajn ostáva záväzný podľa `../ROADMAP_2.0.md` a nové pravidlá podľa `../GAMEPLAY_2.0.md`.
+Tento adresár je **hrateľný technický prototyp, nie produkčná verzia**. 3D testovacia scéna používa provizórne geometrické značky; nejde o schválené modely hrdinov/bossov. Dizajn ostáva záväzný podľa `../ROADMAP_2.0.md` a nové pravidlá podľa `../GAMEPLAY_2.0.md`.
 
 ## Lokálny vývoj (Node >= 22.12)
 
@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.3c3c2 – integračné UI testy celej dvojlevelovej kampane, odmeny, výber 3/4, retry/reset, uloženie a prechody. A2 layout schválený a technický battle.html funkčný, nové grafické návrhy zvlášť. 2.01.3c1/c2 controller, replay, session a uloženia sú implementované. Žiadne nasadenie na verejný playtest 1.x.
+2.01.4b – bezpečné načítanie a offline/retry. 2.01.4a stabilizoval landscape, scroll pásu kariet, safe-area a klávesnicu. Boj s oboma bossmi a progres sú integrovane; žiadne finálne assety ani nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -72,3 +72,7 @@ Schválené storyboardy B1/B1.1-R1 sú napojené na udalosti cez technický 3D p
 ## Stabilita prezentácie (2.01.3c3c3c)
 
 Rozšírené testy in-flight context loss, controller timeout pri neukončenom WAAPI, prepnutie reduced motion, lifecycle, skip/reload pri už uloženej terminálnej výhre. [PRESENTATION_LIFECYCLE_QA.md](PRESENTATION_LIFECYCLE_QA.md). Technický proxy pipeline otestovaný, ďalší krok 2.01.4.
+
+## Landscape a ovládanie (2.01.4a)
+
+Pevná aréna s posúvateľným pásom kariet (min. 84 CSS px), safe-area a klávesnicový fokus pre dvojkrokové hranie. Štyri testované landscape viewporty, až 7 kariet, emulovaný dotykový swipe a otočenie. [LANDSCAPE_BASELINE.md](LANDSCAPE_BASELINE.md). Po builde spusti `node tests/landscape-browser.mjs`.

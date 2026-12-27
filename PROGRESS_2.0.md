@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.4a: landscape, safe-area, scroll kariet a klávesnica
+- Pred zásahom 54/54 zhodných lokálnych v2 blobov voči parent 052df675bdf287d08dff0acbd808cf9d76e5a23e, záloha `Office_Nightmares_v2_before_2.01.4a.tar.gz` SHA256 2d8bec72061e46db173425d6fae69a1dbb2fcd89038823a0a7baf9cba7fd4197.
+- Stabilný landscape/100dvh s fallbackom, safe-area, kompaktné HUD pri nízkom displeji, 84 CSS px min. karty a horizontálny scroll výhradne v tray. Fokus pri dvojkrokovom klávesnicovom ovládaní a návrate z výberu, scroll zachovaný pri rerenderi; engine, uloženia, A2 a B1 nezmenené.
+- 88/88 unit, Vite multi-entry build, 4/4 nové landscape browser, 5/5 battle UI, 5/5 calibration smoke, 5/5 presentation lifecycle PASS. Test 568×320 s injektovanou safe-area a 7 kartami, swipe bez neúmyselného výberu, 640×360 so 6, 844×390 a 1280×720 so 7; stála veľkosť arény, projekcia entity klikateľná, otočenie bez zmeny stavu a výber klávesnicou. [v2/LANDSCAPE_BASELINE.md](v2/LANDSCAPE_BASELINE.md).
+- Fyzické zariadenia ani notch OS neoverené; žiadne nové vizuály, modely ani publikácia. 2.01.4 zostáva otvorený: nasleduje 2.01.4b bezpečné načítanie/offline/retry, potom 2.01.5 a 2.02.1.
+
 ## 2026-12-27 – 2.01.3c3c3c: QA stability technických animácií, uzavretá integrácia 2.01.3c
 - Pred zásahom 51/51 zhodných lokálnych v2 blobov voči parent cd3423f92f0f8ddaba231021d73349532a04de57, záloha `Office_Nightmares_v2_before_2.01.3c3c3c.tar.gz` SHA256 573aee5c1c26bf01c448a72bd92b84b0e37b5496085e3b2902b046881d0a192b.
 - Spevnený WAAPI abort aj pri neukončenom finished/cancel, cleanup pri čiastočnom zlyhaní, token motion metadát, dráha kariet od/do deckového/odkladového anchoru. WebGL context loss počas motion čistí neplatné súradnice; fallback pokračuje. Dynamická zmena reduced motion, persisted pagehide/pageShow mechanizmus a odstránenie listenerov pri dispose. Žiadne nové produkčné vizuály, pravidlá, ukladanie ani katalóg.

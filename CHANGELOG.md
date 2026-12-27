@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 – 2.0: landscape shell a klávesnicové ovládanie (nepublikované)
+- Safe-area, kompaktné landscape HUD, pás kariet s horizontálnym scrollom a min. 84 CSS px šírkou. Aréna nemení veľkosť pri zmene počtu kariet.
+- Zachovanie scrollu a klávesnicového fokusu pri výbere, Enter/Tab/Escape, emulovaný dotyk/swipe a otočenie bez zmeny stavu. Mechaniky a finálny vizuálny smer nezmenené.
+- 88/88 unit, build, 4/4 landscape, 5/5 battle UI, 5/5 calibration smoke, 5/5 presentation lifecycle PASS. 2.01.4b bezpečné načítanie/offline/retry ešte čaká.
+
 ## 2026-12-27 – 2.0: stabilita presentation adaptéra (nepublikované)
 - WAAPI abort robustný aj pri neukončenej animácii, in-flight WebGL fallback, dynamické reduced motion, lifecycle a synchronizácia motion metadát. Testy skip/reload počas už uloženej výhry. 88/88 unit, Vite multi-entry build, 5/5 lifecycle browser, 2/2 presentation browser, 5/5 battle UI + 5/5 kalibračné smoke, 2/2 celé kampane PASS. Finálne rigy, zvuk, fyzické zariadenia a výkon ostávajú. Verejná 1.x nezmenená.
 

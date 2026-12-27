@@ -24,10 +24,25 @@ function queueRender(){
   queueMicrotask(()=>{queued=false;if(session&&targeting&&!disposed)render();});
 }
 function finish(result){errorText=result.ok?'':message(result.error);render();return result;}
-async function chooseTarget(id,token=targeting.snapshot().token){
-  const result=await targeting.clickTarget(id,token);if(!disposed)finish(result);
+const cardControl=id=>[...$('hand').querySelectorAll('[data-card-id]')].find(e=>e.dataset.cardId===id);
+const entityControl=id=>[...document.querySelectorAll('[data-entity]')].find(e=>e.dataset.entity===id);
+const focusEnabled=(el,preventScroll=false)=>{if(el&&!el.disabled&&!el.hidden){el.focus({preventScroll});return true;}return false;};
+function focusAfterAction(){
+  if(session.snapshot().stage!=='battle'){focusEnabled($('qa-controls').querySelector('button:not(:disabled)'));return;}
+  if(!focusEnabled($('hand').querySelector('button:not(:disabled)')))focusEnabled($('end-turn'));
 }
-function chooseCard(id,token){finish(targeting.selectCard(id,token));}
+async function chooseTarget(id,token=targeting.snapshot().token,keyboard=false){
+  const result=await targeting.clickTarget(id,token);
+  if(!disposed){finish(result);if(keyboard&&result.ok)focusAfterAction();}
+}
+function chooseCard(id,token,keyboard=false){
+  const result=finish(targeting.selectCard(id,token));
+  if(keyboard&&result.ok){
+    const sel=targeting.snapshot();
+    if(sel.selectedCardId===id&&sel.eligibleTargetIds.length)focusEnabled(entityControl(sel.eligibleTargetIds[0]),true);
+    else focusEnabled(cardControl(id));
+  }
+}
 function run(action){const result=action(session.snapshot().revision);finish(result);}
 function project(positions){
   projection=positions;
@@ -61,7 +76,7 @@ const effectText=e=>{
   }
 };
 function makeCard(card,selection){
-  const el=button(undefined,()=>chooseCard(card.id,selection.token),!card.enabled);
+  const el=button(undefined,e=>chooseCard(card.id,selection.token,e.detail===0),!card.enabled);
   el.className='card-btn';el.style.setProperty('--hero',card.color);
   el.dataset.cardId=card.id;el.dataset.selected=String(selection.selectedCardId===card.id);
   el.setAttribute('aria-pressed',el.dataset.selected);
@@ -134,6 +149,8 @@ function renderQA(s){
 }
 function render(){
   if(disposed||!session||!targeting)return;
+  const focusedCard=document.activeElement?.dataset.cardId,focusedEntity=document.activeElement?.dataset.entity;
+  const oldScroll=$('hand').scrollLeft;
   const s=session.snapshot(),sel=targeting.snapshot();
   if(!s.busy){presentation?.reset();lastSettledView=s.battle?.view;}
   const view=s.busy?(presentation?.view()??lockPresentationView(lastSettledView??s.battle?.view)):s.battle?.view;
@@ -149,12 +166,12 @@ function render(){
   $('boss-fill').style.width=percent(view?.boss.hp,view?.boss.maxHp);
   $('boss-health').textContent=view?view.boss.hp+' / '+view.boss.maxHp+(view.boss.shield?' · štít '+view.boss.shield:''):'—';
   const boss=$('boss-target');targetButton(boss,view?.boss.id,sel,color);
-  boss.onclick=()=>chooseTarget(view.boss.id,sel.token);
+  boss.onclick=e=>chooseTarget(view.boss.id,sel.token,e.detail===0);
   const intent=view?.intent;
   $('intent').textContent=intent?intent.name+' · '+intent.amount+(intent.targets.length?' → '+intent.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id).join(', '):''):'Technický prototyp';
   const heroes=$('heroes');heroes.replaceChildren();
   for(const h of view?.heroes??[]){
-    const el=button(undefined,()=>chooseTarget(h.id,sel.token));
+    const el=button(undefined,e=>chooseTarget(h.id,sel.token,e.detail===0));
     el.className='hero-target';el.dataset.fallen=String(h.hp===0);el.style.setProperty('--hero',h.color);
     const meter=node('span',undefined,'meter'),fill=node('span'),txt=node('span',h.hp+' / '+h.maxHp+(h.shield?' · štít '+h.shield:''));
     fill.style.width=percent(h.hp,h.maxHp);meter.append(fill,txt);el.append(node('strong',h.name),meter);targetButton(el,h.id,sel,color);heroes.append(el);
@@ -162,10 +179,12 @@ function render(){
   $('energy').textContent=(view?.energy??'—')+'/4';$('draw').textContent='Balík '+(view?.drawCount??'—');$('discard').textContent='Odklad '+(view?.discardCount??'—');
   const hand=$('hand');hand.replaceChildren();hand.style.setProperty('--count',Math.max(1,view?.hand.length??0));
   for(const card of view?.hand??[])hand.append(makeCard(card,sel));
+  hand.scrollLeft=oldScroll;
   const end=$('end-turn');end.disabled=!view?.endTurnEnabled||s.busy||s.stage!=='battle';
-  end.onclick=async()=>finish(await session.dispatch({type:'endTurn'},s.revision));
+  end.onclick=async e=>{const result=await session.dispatch({type:'endTurn'},s.revision);if(!disposed){finish(result);if(e.detail===0&&result.ok)focusAfterAction();}};
   $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':s.stage==='battle'?'Vyber kartu':'');
   renderQA(s);renderer?.sync(view,sel,color);project(projection);
+  if(focusedCard)focusEnabled(cardControl(focusedCard),true);else if(focusedEntity)focusEnabled(entityControl(focusedEntity),true);
 }
 
 let storage;try{storage=window.localStorage;}catch{}
@@ -189,7 +208,7 @@ session=createGameSession({storage,publish:queueRender,present:presentation.pres
 
 targeting=createCardTargeting(session);
 renderer=mountBattleRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
-function onKeydown(e){if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();finish(targeting.cancel(targeting.snapshot().token));}}
+function onKeydown(e){if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
 function onPageHide(event){if(event.persisted){session.skipPresentation();}else dispose();}
 function onPageShow(event){if(event.persisted)queueRender();}
