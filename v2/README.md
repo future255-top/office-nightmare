@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.3c – controller, front udalostí, replay, ochrana proti dvojkliku a rozhranie engine ↔ HUD/renderer. Bojový engine aj progres 2.01.3b sú implementované a izolovane otestované. Žiadne nasadenie na verejný playtest 1.x.
+2.01.3c2 – session controller, spojenie bojového controllera s kampaňou, profilom a odmenami; následne po schválení konkrétnych vizuálov HUD/renderer (2.01.3c3). 2.01.3c1 controller a replay sú implementované a izolovane otestované. Žiadne nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -44,3 +44,7 @@ Vizualizácia zostáva technická kalibrácia. Ďalší krok: napojenie pravidie
 npm test
 node tests/simulate-campaign.mjs
 ```
+
+## Controller (2.01.3c1)
+
+`src/game/battle-controller.js`: read model HUD, akcie s revíziou, blokovanie počas sekvenčnej prezentácie udalostí, skip/timeout/dispose a deterministický replay. Existujúca kalibračná stránka ostáva nezmenená; aktuálne ide o programový kontrakt a testy, nie o hotové ovládanie hry. Podrobnosti [CONTROLLER_BASELINE.md](CONTROLLER_BASELINE.md). Všetky nové vizuály vyžadujú predchádzajúce schválenie používateľom.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: 2.01.3c1 controller (nepublikovaný)
+- Izolovaný battle controller/read model HUD, akcie s revíziou a busy guard, sekvenčné eventy, skip/timeout/dispose a deterministický replay. 50/50 unit, build, 3/3 controller runtime v prehliadači, 3/3 kalibračné viewporty a 2/2 WebGL fallback PASS; regresné simulácie nezmenené. Controller ešte nepripojený k produkčnému UI/profilu, žiadna nová grafika ani zmena 1.x.
+
 ## 2026-12-27 – 2.0: schvaľovací workflow grafiky (dokumentácia)
 - Každý nový vizuál najprv konkrétnym náhľadom v chate a až po výslovnom schválení používateľom finálna produkcia. Platí pre všetky grafické podbloky. Žiadne nové assety ani zmeny herného kódu.
 

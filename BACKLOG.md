@@ -41,6 +41,9 @@
 
   - [x] 20g / 2.01.3b Progres 4 odomykateľných kariet a ranky, jedna odmena za prvú výhru nad každým bossom, nový izolovaný profil, retry a potvrdený reset, odomknutie Keepera. 37/37 testov, 32 Hydra + 512 Keeper vetvených simulácií, build PASS; zatiaľ bez UI (2026-12-27).
 
-  - [ ] 20h / 2.01.3c Controller, deterministický replay, event queue a ochrana pred dvojklikom; napojenie pravidiel a profilu na technický HUD/renderer, testy.
+  - [ ] 20h / 2.01.3c Controller, deterministický replay, event queue a ochrana pred dvojklikom; napojenie pravidiel a profilu na HUD/renderer, testy.
+    - [x] 20h.1 / 2.01.3c1 Controller/read model, revision guard, event queue, skip/timeout, replay. 50/50 unit, build, 3/3 controller browser runtime, 3/3 kalibračný smoke + 2/2 fallback PASS (27.12.2026).
+    - [ ] 20h.2 / 2.01.3c2 Session a campaign/profile-storage integrácia, retry, odmena, reset, testy.
+    - [ ] 20h.3 / 2.01.3c3 Vizuály HUD/ovládania a animácie na výslovné schválenie v chate; potom integrácia HUD/renderer a ovládania.
 
   - [ ] 20i / všetky grafické podbloky 2.0: povinný vizuálny návrh v chate a výslovné schválenie pred finálnou tvorbou/implementáciou; scény, menu/HUD, karty, hrdinovia, bossovia, modely, animácie, efekty a ostatná grafika. Revízie znovu predložiť, zaznamenať schvaľovací stav. Trvalé akceptačné pravidlo podľa AGENTS.md (2026-12-27).

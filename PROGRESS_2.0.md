@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3c1: controller, read model, front udalostí a replay
+- Podblok 2.01.3c1 dokončený; celý 2.01.3c ešte otvorený. Pred zásahom overené 24/24 lokálnych v2 blobov zhodných s GitHub checkpointom 0b4581af4703188e76c7bf9eae9a6e8e76aa4b62. Záloha Office_Nightmares_v2_before_2.01.3c1.tar.gz SHA256 c116ca1262b477598ff03cec1a37018669f2416a917ca9ef6cac4c3f9595fd07.
+- Nový `v2/src/game/battle-controller.js`: nemenný read model HUD/renderer, revízia príkazov, ochrana proti dvojkliku/reentrancii a prebiehajúcej prezentácii, sekvenčné udalosti so snapshotmi before/after, skip, timeout, abort/dispose, bezpečné zotavenie po chybe adaptéra, verziovaný deterministický replay. Pravidlá a balans nezmenené. Controller ešte nie je napojený na produkčné main.js ani na campaign/profile-storage.
+- 50/50 unit PASS (13 nových), vrátane ôsmich kompletných bojových replayov a replay prehry; Vite build PASS. Controller browser runtime PASS 3/3 simulovaných viewportov (1280×720, 844×390, 390×844) v existujúcej scéne cez dynamický import, kalibračný browser smoke 3/3 + 2/2 WebGL fallback PASS. Prvý pokus zlyhal kvôli chýbajúcej binárke systémového Chromium, náhradné Chromium 143 umožnilo úspešné testy. Nie test nového herného UI ani fyzického mobilu. Zopakované 512 základných a 544 kampaňových simulácií, identické výsledky s 2.01.3b. [v2/CONTROLLER_BASELINE.md](v2/CONTROLLER_BASELINE.md).
+- Vizuály: žiadne nové návrhy ani assety, existujúca kalibrácia nedotknutá. 2.01.3c rozdelený na c1 (hotovo), c2 (session + uloženie výsledku/odmeny/reset) a c3 (HUD/renderer integrácia po schválení vizuálov v chate). Nasleduje c2. Bez nasadenia na 1.x.
+
 ## 2026-12-27 – záväzný workflow schvaľovania vizuálov
 - Na žiadosť používateľa musí každý nový grafický návrh najprv prejsť schválením vizuálneho náhľadu priamo v chate; až potom finálna výroba/implementácia. Pravidlo pre všetky grafické bloky v AGENTS.md, ROADMAP_2.0.md a BACKLOG.md. Mechanický checkpoint 2.01.3b nezmenený, 2.01.3c nasleduje; iba dokumentačná zmena, bez zmeny hry, bez potreby opakovať herné testy.
 

@@ -50,6 +50,9 @@ Civilný dress code a konkrétne vzhľady sú schválené; potvrdiť iba prirade
   - [x] 2.01.3a Katalóg 4 hrdinov, 12 unikátnych štartovných kariet (3 na každého), 2 bossovia; deterministický boj, 4 energia/5 kariet, štít/heal/damage/draw/burn/weaken, avizované útoky a fázy, nemutujúce akcie a udalosti. 21/21 testov PASS, 512 simulácií, 508 výhier/4 prehry, predbežný balans (nie finálny); [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md).
   - [x] 2.01.3b Progres kampane: samostatný validovaný profil, 4 odomykateľné karty, rank II, jedna odmena za prvú výhru nad každým bossom, odomknutie bossa 2, retry a potvrdený reset, ochrana pred duplicitou odmeny/stale pokusom. Izolované 37/37 testov, 544 vetvených súbojov, build PASS; UI a reálny playtest otvorené. [v2/PROGRESSION_BASELINE.md](v2/PROGRESSION_BASELINE.md).
   - [ ] 2.01.3c Controller a rozhrania engine ↔ 3D renderer/HUD, deterministické replay, event queue, ochrana proti dvojkliku a prebiehajúcej animácii; testy.
+    - [x] 2.01.3c1 Controller, read model, revízie príkazov, sekvenčná prezentácia udalostí, skip/timeout/dispose, replay. 50/50 unit, build, 3/3 controller browser runtime, 3/3 kalibračný smoke + 2/2 fallback PASS. [v2/CONTROLLER_BASELINE.md](v2/CONTROLLER_BASELINE.md). Žiadna zmena grafiky.
+    - [ ] 2.01.3c2 Session controller: spustiť/obnoviť profil, pokus, výsledok, odmena, retry/reset, validácia úložiska a bezpečné prechody; integračné testy.
+    - [ ] 2.01.3c3 Najprv vizuál HUD/ovládania a animácií predložiť v chate a počkať na schválenie. Potom napojiť HUD a 3D renderer na controller, udalosti a session profil; testy reálneho ovládania.
 - [ ] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
 - [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
 **Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
@@ -154,6 +157,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3c** (controller, event queue, replay a napojenie enginu na HUD/renderer), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3c2** (session controller a bezpečné napojenie kampane a profilu; potom c3 po schválení vizuálov), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 
