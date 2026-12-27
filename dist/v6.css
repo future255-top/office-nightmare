@@ -149,3 +149,6 @@
   .game[data-screen="battle"] .card-top {padding-block:1px}
   .game[data-screen="battle"] .card-top .cost {height:14px;min-width:14px}
 }
+
+/* v0.8 — earned campaign HP in the roster. */
+.team-card-info .team-hp {color:#a7e9bc;font-weight:650;line-height:1.35;margin-top:3px}

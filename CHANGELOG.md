@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 – 01.4 / v0.8
+- +4 max. HP z medzilevelovej udalosti je trvalá kumulatívna odmena pre všetkých hrdinov (aj rezervných a budúcich), len po prvom víťazstve, max. +20. Aktuálne HP sa na začiatku boja rovná novému max HP; výbava sa pripočíta.
+- Schéma profilu 6: uložené kapitoly s HP odmenou, migrácia aktívneho starého boonu, ochrana pred duplicitou. Historické už spotrebované voľby nie je možné obnoviť.
+- Zostava a obchod zobrazujú efektívne HP a bonus, aktualizované eventy a potvrdenie. Ostatné odmeny, výbava, progres a assety zachované.
+- 7/7 testov PASS; verifikácia 300 kampaní PASS (100/99/84 výhier easy/normal/hard); reálny browser test Level 3→4, reload a výmena za Nox 31/31 HP; kontrola mobilných viewportov PASS, fyzické zariadenie zatiaľ neoverené.
+- Publikované Sites v8, public, commit 58f504c07ffd0a3f5bfbb834bc3f946148255ffd.
+
 ## 2026-12-27 – 01.3 / v0.7
 - Oddelený kompaktný HUD od bojovej scény; zväčšené vykreslenie bossa a upravené hranice spriteov, bez zmeny bojového enginu a assetov.
 - Stabilná výška bojiska pri výbere, hraní a minutí kariet; prázdna ruka zobrazuje výzvu ukončiť ťah. V hero selecte text pasív nie je orezaný, dlhé informačné texty a karty možno rolovať.

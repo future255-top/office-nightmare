@@ -26,7 +26,15 @@ assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{
 assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);
 for(let level=1;level<=6;level++){
  const profile=run("profile");buy(profile,profile.team,level);
- click("enterLevel");assert.equal(el("game").dataset.screen,"team");for(const h of E.HEROES.filter(h=>E.unlockedHeroes(profile).includes(h.id)))assert(el("teamGrid").innerHTML.includes(h.passive),"Full passive text: "+h.id);click("teamFight");assert.equal(el("modalTitle").textContent,E.LESSONS[level-1].title);click("modalPrimary");assert.equal(el("game").dataset.screen,"battle");
+ click("enterLevel");assert.equal(el("game").dataset.screen,"team");for(const h of E.HEROES.filter(h=>E.unlockedHeroes(profile).includes(h.id))){
+   assert(el("teamGrid").innerHTML.includes(h.passive),"Full passive text: "+h.id);
+   const card=el("teamGrid").innerHTML.split('data-team="'+h.id+'"')[1].split("</button>")[0];assert(card.includes("♥ "+E.heroStats(profile,h.id).max+" HP"),"Effective HP in roster: "+h.id);
+ }
+ if(level===2){for(const id of ["chronos","elixir"])click("teamGrid",{closest:()=>({dataset:{team:id},disabled:false})});}
+ if(level===3){for(const id of ["elixir","chronos"])click("teamGrid",{closest:()=>({dataset:{team:id},disabled:false})});}
+ click("teamFight");assert.equal(el("modalTitle").textContent,E.LESSONS[level-1].title);click("modalPrimary");assert.equal(el("game").dataset.screen,"battle");
+ for(const h of run("state.heroes")){assert.equal(h.max,E.heroStats(profile,h.id).max);assert.equal(h.hp,h.max);assert(el("party").innerHTML.includes("♥ "+h.hp+"/"+h.max));}
+ if(level===2)assert(run("state.heroes.some(h=>h.id==='elixir')"));
  let rounds=0;while(run("state.phase")==="player"&&rounds++<60){
   for(let n=0;n<16&&run("state.phase")==="player";n++){
    const current=run("state"),a=actions(current)[0];if(!a||a.score<=.4)break;
@@ -35,9 +43,14 @@ for(let level=1;level<=6;level++){
   if(run("state.phase")==="player"){click("end");flush()}
  }
  assert.equal(run("state.phase"),"victory","level "+level);assert.equal(el("game").dataset.screen,"story");assertImage();assert(el("storyReward").textContent.includes(E.LEVELS[level-1].rescue[0].toUpperCase()+E.LEVELS[level-1].rescue.slice(1)));click("storyNext");
- if(level<6){assert.equal(el("game").dataset.screen,"event");click("eventChoices",{closest:()=>({dataset:{choice:"0"}})});assert.equal(run("profile.boon.hp"),4);click("modalPrimary")}
+ if(level<6){assert.equal(el("game").dataset.screen,"event");click("eventChoices",{closest:()=>({dataset:{choice:"0"}})});assert.equal(run("E.permanentHp(profile)"),4*level);assert(el("modalContent").innerHTML.includes("+"+4*level+" HP"));assert.equal(E.permanentHp(JSON.parse(store.get("office-nightmare-profile-v3"))),4*level);click("modalPrimary")}
  assert.equal(el("game").dataset.screen,"map");assert.equal(run("profile.completed.length"),level);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,Math.max(0,5-level));
 }
 assert.equal(run("E.unlockedHeroes(profile).length"),9);assert.equal(run("profile.inventory.length"),6);assert.equal(run("profile.lessonsSeen.length"),6);click("mapGear");assert.equal(el("game").dataset.screen,"gear");assert(el("gearList").innerHTML.includes("Blesková myš"));el("gearList").handlers.change({target:{dataset:{gear:"mouse"},value:"ember"}});assert.equal(run("profile.equipment.ember"),"mouse");click("gearBack");
 run("chosenLevel=2;drawMap()");click("rescueReplay");assertImage();assert.equal(el("storyTitle").textContent,"Proroctvo reportov");click("storyNext");assert.equal(run("chosenLevel"),2);
+// Reload the actual controller from localStorage and check the same effective HP in roster/shop/replay.
+const reload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync("dist/game.js","utf8"),reload);
+const after=code=>vm.runInContext(code,reload);assert.equal(after("E.permanentHp(profile)"),20);assert.equal(after("profile.completed.length"),6);
+click("menuShop");assert(el("shopHeroInfo").innerHTML.includes("+"+20+" trvalo"));assert(el("shopHeroInfo").innerHTML.includes("♥ "+after("E.heroStats(profile,shopHero).max")+" HP"));click("shopBack");
+click("startGame");after("chosenLevel=1;drawMap()");click("enterLevel");assert(el("teamGrid").innerHTML.includes("+20 trvalo"));click("teamFight");assert.equal(el("game").dataset.screen,"battle");for(const h of after("state.heroes"))assert.equal(h.max,E.heroStats(after("profile"),h.id).max);
 console.log("PASS: game controller completed all six battles, all six embedded rescue images, fog of war, visual event feedback, difficulty selection, persisted progression and rescue replay.");

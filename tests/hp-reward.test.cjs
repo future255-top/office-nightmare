@@ -1,0 +1,30 @@
+const assert=require("node:assert/strict"),E=require("../dist/engine.js");
+const p=E.normalizeProfile(null);
+assert.equal(p.version,6);assert.deepEqual(p.hpRewards,[]);assert.equal(E.permanentHp(p),0);
+assert(!E.resolveEvent(p,0));
+assert(E.awardVictory(p,1,()=>0).first);assert(E.resolveEvent(p,0));assert.equal(E.permanentHp(p),4);
+assert(!E.resolveEvent(p,0));assert.equal(E.permanentHp(p),4);
+assert(!E.awardVictory(p,1).first);assert.equal(p.pendingEvent,null);assert.equal(E.permanentHp(p),4);
+for(const level of [1,2]){const battle=E.createGame(()=>.42,level,["aegis","ember","elixir"],p);
+for(const h of battle.heroes){assert.equal(h.max,E.HERO[h.id].max+4);assert.equal(h.hp,h.max)}}
+assert(E.awardVictory(p,2,()=>.5).first);assert(E.resolveEvent(p,0));assert.equal(E.permanentHp(p),8);
+assert(E.equip(p,"oracle","notebook"));assert.equal(E.heroStats(p,"oracle").max,E.HERO.oracle.max+8+3);
+const changed=E.createGame(()=>.42,3,["oracle","elixir","chronos"],p);assert.equal(changed.heroes[0].hp,E.HERO.oracle.max+11);
+assert(E.equip(p,"oracle",null));assert.equal(E.heroStats(p,"oracle").max,E.HERO.oracle.max+8);
+assert(E.awardVictory(p,3,()=>.9).first);assert(E.resolveEvent(p,1));assert.equal(E.permanentHp(p),8);
+assert(E.awardVictory(p,4,()=>.9).first);assert(E.resolveEvent(p,2));assert.equal(E.permanentHp(p),8);
+assert.equal(E.createGame(()=>.42,5,p.team,p).energy,4);assert.equal(E.createGame(()=>.42,1,p.team,p).energy,5);
+const before=JSON.stringify(p),loss=E.createGame(()=>.42,5,p.team,p);
+for(let i=0;i<100&&loss.phase==="player";i++)E.endTurn(loss);
+assert.equal(loss.phase,"defeat");assert.equal(JSON.stringify(p),before);assert.equal(E.createGame(()=>.42,5,p.team,p).heroes[0].hp,E.heroStats(p,p.team[0]).max);
+assert(E.awardVictory(p,5).first);assert.equal(p.boon,null);assert(E.resolveEvent(p,0));assert.equal(E.permanentHp(p),12);assert(E.awardVictory(p,6).first);
+assert.equal(E.heroStats(p,"nexus").max,E.HERO.nexus.max+12);assert.deepEqual(E.normalizeProfile(JSON.parse(JSON.stringify(p))),p);
+const old={version:5,completed:[1,2],coins:210,ranks:{"strike-e":2},team:["aegis","oracle","elixir"],boon:{level:3,hp:4}};
+const migrated=E.normalizeProfile(old);assert.deepEqual(migrated.hpRewards,[2]);assert.equal(migrated.boon,null);assert.equal(migrated.coins,210);assert.deepEqual(migrated.team,old.team);assert.equal(migrated.ranks["strike-e"],2);
+assert.deepEqual(E.normalizeProfile(migrated),migrated);
+assert.equal(E.permanentHp(E.normalizeProfile({...old,boon:null})),0,"Consumed legacy choices cannot be reconstructed");
+const energy=E.normalizeProfile({...old,boon:{level:3,energy:-1}});assert.deepEqual(energy.boon,{level:3,energy:-1});assert.equal(E.permanentHp(energy),0);
+const malformed=E.normalizeProfile({...old,version:6,hpRewards:[1,1,2,3,6,9,-1,null],boon:{level:3,hp:4}});assert.deepEqual(malformed.hpRewards,[1,2]);assert.equal(E.permanentHp(malformed),8);
+const max=E.normalizeProfile(null);for(let n=1;n<6;n++){E.awardVictory(max,n,()=>0);E.resolveEvent(max,0)}
+assert.equal(E.permanentHp(max),20);max.pendingEvent={after:1,type:0};assert(E.resolveEvent(max,0));assert.equal(E.permanentHp(max),20);
+console.log("PASS: Permanent HP reward, reserve/future heroes, gear stacking, replay, loss & retry, alternative choices, migration, reload and duplicate prevention.");

@@ -1,5 +1,17 @@
 # Stav k 27.12.2026
 
+## Checkpoint 01.4 – Foundation & Stability: permanentná odmena HP
+- Stav: 01.1–01.4 dokončené; 0/8 celých aktualizačných blokov.
+- Verzia hry v0.8, Sites verzia 8, zdrojový commit 58f504c07ffd0a3f5bfbb834bc3f946148255ffd; úspešne publikované na existujúcom playtest URL s verejným prístupom.
+- Záloha v0.7 pred zásahom: Sites commit 5e66dc7a80d3ca3932a7432fcacfb65f6cde2f9b, GitHub commit b9332318afab69898e08fef0c29be8775d14645a; lokálny ZIP archív overený.
+- Pôvodný dočasný +4 HP boon je nahradený kumulatívnou permanentnou odmenou. Zachovaný výber medzi HP, kúzlom a výbavou po prvom víťazstve v leveloch 1–5. Každý zvolený HP bonus +4 max. HP platí pre všetkých hrdinov vrátane rezervných a budúcich; pri začatí boja aktuálne HP = nové maximum. Najviac +20 HP, bez ďalšieho zisku opakovaním levelu. Ostatné odmeny a mínus energia pri riskovaní zachované. Výbava sa pripočítava samostatne.
+- Uložený profil schémy 6 (pôvodný localStorage kľúč nezmenený): perzistentný zoznam kapitol s HP odmenou. Dedup pri načítaní, odvodenie bonusu z platných dokončených levelov. Migrácia ešte aktívneho bonusu v starom profile na trvalý; historické spotrebované HP voľby sa nedajú spätne rekonštruovať a nepridávajú sa fiktívne. Zachované coiny, ranky, výbava, výber zostavy a progres.
+- UI: nová formulácia eventu a potvrdenie celkového bonusu, efektívne HP a trvalý bonus v zostave aj v obchode; bojový panel zobrazuje skutočné aktuálne/max HP.
+- Zmenené: dist/engine.js, dist/game.js, dist/index.html, dist/v6.css, tests/campaign.test.cjs, tests/controller.test.cjs, tests/hp-reward.test.cjs (nový).
+- Test: `node --test tests/*.test.cjs` – 7/7 PASS, vrátane celej kampane, výmeny zostavy, reloadu, výbavy, migrácie, duplicitných odmien, replay, prehry a retry na úrovni enginu. `node tests/difficulty.test.cjs --verify` – PASS (100/100 easy, 99/100 normal, 84/100 hard kompletných simulovaných kampaní; 600/621/761 pokusov; pred zmenou 100/99/79). Balans zatiaľ zámerne nemeníme; detailný balancing v bloku 06. Syntax/whitespace PASS.
+- Browser QA: porazený Deadline Titan na ľahkej obtiažnosti, po výbere HP odmeny +4 všetkým šiestim odomknutým; po obnovení stránky rovnaké hodnoty, výmena Chronosa za Nox → Nox 31/31 HP, Ember 34/34 a Elixir 36/36 v Leveli 4. Na desktop aj 320×568 a 390×844: HP bonus a úplné pasívy bez orezania v kartách hrdinov. Fyzický mobil neoverený.
+- Ďalší podblok 01.5: prehra/retry, návrat na mapu, zmena zostavy, farmenie mincí a obchod pri zachovaní progresu (backlog 09). Potom 01.6 regresný audit načítania assetov.
+
 ## Checkpoint 01.3 – Foundation & Stability: stabilné bojové UI
 - Stav: 01.1–01.3 dokončené; 0/8 celých aktualizačných blokov.
 - Verzia hry v0.7, Sites verzia 7, zdrojový commit 5e66dc7a80d3ca3932a7432fcacfb65f6cde2f9b; úspešne publikované na existujúcom playtest URL s verejným prístupom (public).
