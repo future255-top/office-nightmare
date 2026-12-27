@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – konkrétne polygonálne predlohy a koncepty bossov
+- Používateľ potvrdil, že už dodaná 3×3 montáž obsahuje konkrétne schválené predlohy postáv, nie iba štýlovú referenciu. Zachovať civilný vzhľad a len malý fantasy akcent. Pôvodné fotografie už nevyžadovať. Chronos muž uprostred, ďalšie identity MVP explicitne priradiť pred modelovaním. Montáž dostupná v projektových zdrojoch; nevkladať do verejného GitHubu.
+- Vytvorené 2 originálne PNG koncepty Excel Hydra a Deadline Keeper v jednotnom živom low-poly štýle, 1672×941, vizuálne skontrolované; podrobnosti a identifikátory v BOSSES.md. Oba čakajú na schválenie. 2.02.1/2.02.3 čiastočne spracované, nie dokončené modely, žiadna implementácia 3D, 1.x nezmenená. Stav 0/12 implementačných blokov.
+
+
 ## 2026-12-27 – zmena scope a návrh hrateľnosti MVP
 - Používateľ požaduje prepracovať mechaniku: iba 4 hrdinovia, 2 bossovia v prvej verzii, role Tank/Fighter/Support, tri štartovné karty na každého, nové karty a vylepšenia postupom, slovenské analytické názvy, farba hrdinu (Chronos červená), unikátne obrázky každej karty. Vytvorený [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md) s pracovným návrhom štyroch hrdinov/dvoch bossov, 12 základných a 4 odomykateľných kariet; presné hodnoty a zvyšné návrhy neschválené a neimplementované. Roadmapa prioritizuje MVP, veľký roster/kampaň/kombá odložené.
 - Audit 2.01.1 (prerušený pred konečným checkpointom): lokálny zdroj Sites 15238f0 má 79 tracked súborov; všetkých 79 Git blob SHA sa zhoduje s v2-3d na 1d315cd. 39 WebP, 14 MP3; engine 10 hrdinov, 70 kariet, 5 kômb, 6 bossov, profil schema 6. Node 24.24.0, 12/12 pôvodných test suite súborov PASS. ZIP záloha v1.5 overená unzip, SHA256 bad6d9195ed73894aa09bbb33577077aa59e3b1a1dd413171552cfae6e89097e; trvalý GitHub checkpoint vetva backup/v1.5-before-v2 na 6f009be6161f7c4295f65207b7d883f0195fac30. Browser smoke neprebehol (lokálny Chromium launcher bez binárky); fyzický mobile/desktop test zostáva otvorený. Pôvodná hra nezmenená. Audit dokončiť ako krátky checkpoint, potom 2.01.2/2.01.3 po schválení mechaniky. 0/12 implementačných blokov.

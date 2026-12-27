@@ -18,6 +18,12 @@ Poradie 1–10 je aktuálny návrh po pripomienkach. Excel Hydra musí byť prv�
 | 9 | The Hallucination Engine | Hallucination (falošné karty), Machine Learning (odolnosť proti opakovaniu), Token Exhaustion (vyššia cena), Model Upgrade (fáza pri 50 % HP) |
 | 10 | The Corporate Nightmare | Strategic Restructuring (narušenie zostavy), Infinite KPI (rast sily), Nightmare Protocol (vybrané mechaniky bossov), Final Deadline (záverečná fáza) |
 
+## Koncepty MVP 2.0 – 27.12.2026
+Vygenerované samostatné horizontálne 2D referencie (1672 × 941), určené na vizuálne schválenie, nie hotové modely alebo animácie. Jednotný štýl podľa dodanej polygonálnej montáže hrdinov; teplé štúdiové svetlo a zámerné facety.
+- Excel Hydra: jeden veľký štvornôžkový drak, presne tri expresívne hlavy, tri artikulovateľné krky, dva krídla, dlhý chvost, tmavé a smaragdové polygonálne šupiny s jemnými žiariacimi tabuľkovými mriežkami a symbolmi. Spoločná HP lišta, nie samostatné typy hláv. Koncept súbor lokálne `exec-d2d9f7e6-4c51-4965-ab8b-059ea946c59a.png`, SHA256 `b9515f16929bd57ef31d36f84413c493fe3acd5d9267847c6dcbae4d47a9cc49`.
+- Deadline Keeper: vysoký humanoidný hodinový strážca, geometrický tmavý kancelársky oblek/prehnané ramená ako brnenie, centrálny žiariaci ciferník a odkryté ozubené kolesá, bronzové doplnky, vreckové hodiny, jantárová mágia a kruh rozlomeného ciferníka. Koncept súbor lokálne `exec-5c300ca7-03c8-4f2c-bb1f-e5551d29399a.png`, SHA256 `40ce0e9624fd1f5d941e8e069326d06dfbc443c38ddfe9d00ef9b8336c38b36b`.
+Koncepty v chate, zatiaľ nezverejnené v repozitári. Pred 3D výrobou počkať na vizuálne schválenie a pripraviť model sheets/rig; nezamieňať 2D obrázok za GLB.
+
 ## Predbežný balans (nie výsledok simulácie)
 Level: 1,2,3,4,5,6,7,8,9,10
 Relatívne HP: 100,125,150,185,225,275,330,400,480,580 %

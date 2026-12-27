@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: schválené predlohy hrdinov a koncepty bossov
+- Použiť už dodané polygonálne postavičky ako konkrétny vzhľad hrdinov; zachovať oblečenie a doplniť len nenápadný fantasy prvok. Vytvorené 2 samostatné originálne obrazové koncepty bossov Excel Hydra a Deadline Keeper, čakajú na vizuálne schválenie. Nie sú to hotové 3D modely. Žiadna zmena 1.x.
+
 ## 2026-12-27 – 2.0: zúženie MVP a nový návrh hrateľnosti (dokumentácia)
 - Prvá verzia obmedzená na 4 hrdinov, 2 bossov, 3 štartovné karty na hrdinu. Vlastné role, nové karty/upgrady, slovenské analytické mená, jedinečné ilustrácie a farby. Návrh pravidiel v GAMEPLAY_2.0.md; rozšírenie odložené. Existujúci zdroj a verejný playtest 1.x nezmenený.
 
