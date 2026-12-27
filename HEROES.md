@@ -6,7 +6,7 @@ Iba štyria hrdinovia: Chronos (navrhovaný červený Fighter), Aegis (modrý Ta
 ## Vizuálny smer 2.0
 Pre 3D verziu platí živý expresívny low-poly štýl podľa používateľovej montáže (27.12.2026): viditeľné fazety na modeloch a vlasoch, výrazné tváre, prirodzené pózy, kancelárske oblečenie s malým magickým akcentom, skutočné plynulé 3D animácie. Montáž je potvrdená konkrétna predloha všetkých zobrazených postáv; zachovať ich oblečenie, účesy, tváre a siluety. Chronos je muž v strede; ďalšie tri identity MVP priradiť podľa potvrdených buniek. Podrobnosti a schvaľovanie: [ROADMAP_2.0.md](ROADMAP_2.0.md). Nižšie uvedené opisy fantasy odevov platia pre 1.x, nie pre 2.0.
 
-**Chronos 2.0:** červený matematický analytik; vek približne 30 rokov, civilná károvaná košeľa, okuliare, upravená brada, mladšia tvár a plné vlasy. Magické prvky: číslice, funkcie, matice, znak Σ, bez časového motívu; nový model sheet predložiť na schválenie. Jeho kúzla: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin.
+**Chronos 2.0:** červený matematický analytik; vek približne 30 rokov, civilná károvaná košeľa, okuliare, upravená brada, mladšia tvár a plné vlasy. Magické prvky: číslice, funkcie, matice, znak Σ, bez časového motívu; model sheet R1 (6 pohľadov) výslovne schválený 28.12.2026; podklad pre budúci GLB/rig, nie hotový model. Jeho kúzla: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin.
 
 Známe herné názvy v historickej verzii 1.x: Chronos (čas), Ember (oheň), Aegis (obrana), Elixir (liečenie), Nox (temnota), Oracle (proroctvo), Hex (kliatby). Ďalšie existujúce postavy zistiť zo zdroja, nevymýšľať. Aurora je od v1.5 desiata hrateľná postava. Volt a Nexus sú ďalšie existujúce postavy.
 

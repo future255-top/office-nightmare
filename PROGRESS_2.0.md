@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1a: Chronos R1 výslovne schválený
+- Používateľ odpovedal „schvalujem“ na predložený šesťpohľadový Chronos model sheet R1. Schválený presne návrh identifikovaný SHA256 10cdc8df8ddf0870fe6bab18ef7d44894f4eb54cb909597960897de6e28a878e. Vzhľad uzamknutý; pri zásadnej odchýlke znovu schváliť. Návrh nie je hotový 3D model/rig/animácia.
+- Dokumentačný checkpoint parent 6d6c4872642c506e23129eea6f277591bdff66cc, záloha `Office_Nightmares_v2_before_Chronos_approval_docs.json` SHA256 952d769be13bbcb24d3aeae6113333dd30813c041404f1b516e3021288736c04. Bez kódu, bez nových engine testov a publikácie. Nasleduje ďalší hrdina jednotlivo: navrhnutá Aegis, pred generovaním potvrdiť presnú bunku montáže (nebola jednoznačne určená).
+
 ## 2026-12-28 – 2.02.1a: Chronos model sheet R1 – čaká na schválenie
 - Revízia workflow na žiadosť používateľa: jedna postava naraz, viac konzistentných pohľadov a póz pre aktuálnu postavu; pravidlo platí aj pre bossov. Pred zásahom dokumentačný checkpoint parent b7d6c3e1cff9e320c9e872862881704548dec1ea, lokálna záloha `Office_Nightmares_v2_before_2.02.1a_docs.json` SHA256 222c1d7eb0368c970dc7ea8b350df5471fc45f626bff9b76443b6ad9d72cfb39.
 - Chronos (jednoznačne muž v strednej bunke dodanej montáže): vytvorený a v chate predložený jediný 2D model sheet R1 so 6 pohľadmi/pózami: front/side/back A-pose, idle 3/4, matematický cast a obranný postoj. Károvaná civilná košeľa, tmavé nohavice, okuliare, upravená brada, omladenie, plnší účes, červený Σ prívesok, čísla/matice, bez časových efektov. Súkromný návrh SHA256 10cdc8df8ddf0870fe6bab18ef7d44894f4eb54cb909597960897de6e28a878e, zobrazený v chate (nepublikovaný v repozitári).

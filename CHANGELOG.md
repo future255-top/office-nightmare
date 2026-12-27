@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: schválený Chronos model sheet R1 (nepublikované)
+- Používateľ výslovne schválil šesťpohľadový model sheet. Vzhľad uzamknutý pre budúce modelovanie; ďalšia postava jednotlivo po potvrdení bunky. Žiadna zmena enginu ani hotový rig.
+
 ## 2026-12-28 – 2.0: vizuálny návrh Chronos R1 (nepublikované)
 - Nové pravidlo jednej postavy naraz; viac konzistentných pohľadov a póz pre aktuálnu postavu.
 - Predložený model sheet Chronos R1 (6 pohľadov), čaká na schválenie. Čisto návrhová fáza, bez zmien enginu, modelov a publikácie.
