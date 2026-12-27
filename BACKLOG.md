@@ -4,7 +4,7 @@
 - [ ] 02 Oracle a Hex: upraviť vzhľad podľa referencií, odlíšiť postavy, zachovať schopnosti a štýl; portréty aj bojové modely.
 - [ ] 03 Aurora: desiata hrdinka, bielo-zlatý odev, tyrkysová svetelná mágia, Support/DPS. Dawnlight: každá tretia karta chráni najslabšieho spojenca; Solar Flare: damage; Radiant Shield: ochrana; Prism Burst: damage + team heal; Rising Sun: silný útok + dočasný buff. Vybalansovať.
 - [ ] 04 Bojové UI: väčší boss, menšie informačné panely, hrdinovia aj boss vždy viditeľní, stabilná veľkosť bojiska s kartami aj bez nich, celý text pasívnych schopností pri výbere.
-- [ ] 05 Bossovia: odstrániť samostatné mechaniky troch hláv Hydry; ponechať tri hlavy a spoločné útoky. Overiť prechody levelov.
+- [x] 05 Bossovia: odstránené samostatné mechaniky troch hláv Hydry; zachovaná trojhlavá grafika a spoločné útoky. Automatizovaný kontrolér prešiel všetkých 6 levelov, preverenie obtiažností PASS; desktop prehliadač overil Level 1. Nasadené v0.6. (2026-12-27)
 - [ ] 06 Testovať všetkých hrdinov, levely, mobil/desktop, zdieľanie, publikovanie a zálohu.
 - [ ] 07 Overiť +4 HP odmenu, aktualizáciu UI a perzistenciu pri zmene zostavy. Návrh: permanentné max HP a aktuálne HP +4 aj rezervám; potvrdiť podľa existujúcej mechaniky.
 - [ ] 08 Zobraziť všetky dostupné kombá pre zostavu, zvýrazniť vhodné karty, názov, efekt, animáciu.

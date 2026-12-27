@@ -70,7 +70,7 @@ const COMBOS=[
  {ids:["oracle","hex"],name:"Odhalená slabina",desc:"Oracle označí → Hex zasiahne: kritický zásah.",stage:6}
 ];
 const LESSONS=[
- {title:"Prvé kroky",body:"Máš 5 energie na ťah. Klikni na kartu a použi ju. Sledovaním ďalšieho útoku vyber spojenca na ochranu.",tip:"Zameraj jednu z troch hláv Hydry. Zelená lieči, fialová kradne energiu, červená zosilňuje útoky. Zahraj Time Bolt a potom Ember Strike v jednom ťahu: Časová iskra pridá 3 poškodenia."},
+ {title:"Prvé kroky",body:"Máš 5 energie na ťah. Klikni na kartu a použi ju. Sledovaním ďalšieho útoku vyber spojenca na ochranu.",tip:"Hydra má jeden spoločný ukazovateľ HP. Sleduj ohlásený útok a priprav obranu. Zahraj Time Bolt a potom Ember Strike v jednom ťahu: Časová iskra pridá 3 poškodenia."},
  {title:"Liečenie a oheň",body:"Elixir má liečenie a Green Bolt otrávi bossa. Ember získava Overload, Aegis Firewall. Horenie a jed ubližujú aj po ukončení ťahu.",tip:"Vyber Aegis a Elixir. Najprv Shield Wall, potom Recharge na rovnakého spojenca. Získa ďalšie 4 štítu."},
  {title:"Oslabenie a predvídanie",body:"Oracle pomocou Forecast označí bossa. Označený cieľ dostane pri ďalšom zásahu o 20 % viac poškodenia. Chronos si môže kúpiť Temporal Fracture s mrazom.",tip:"Najprv slabší podporný spell, potom silný útok. Mraz zastaví najbližšiu špeciálnu schopnosť alebo zníži útok."},
  {title:"Úder cez obranu",body:"Nox dokáže prerážať štíty a Night Blade spôsobí krvácanie. V obchode sú nové schopnosti a vyššie úrovne.",tip:"Chronos zasiahne a Nox pokračuje v tom istom ťahu. Dvojitý zásah udelí +4 poškodenia cez štít."},
@@ -135,12 +135,12 @@ function createGame(rng=Math.random,level=1,team=START_TEAM,profile=null){
  if(defaultTeam)hand=START.filter(x=>deck.includes(x));else{hand=team.map(h=>deck.find(id=>BY_ID[id].hero===h&&["attack","pierce","drawAttack","drain"].includes(BY_ID[id].kind))||deck.find(id=>BY_ID[id].hero===h));const support=shuffle(deck.filter(x=>!hand.includes(x)&&["guard","allGuard","heal","shift","allHeal","weaken","guardAttack"].includes(BY_ID[x].kind)),rng);hand.push(...support.slice(0,2))}
  if(pair){const opening=[pair[2],pair[3]];for(const h of team){const card=deck.find(id=>BY_ID[id].hero===h&&!opening.includes(id)&&["guard","heal","allGuard"].includes(BY_ID[id].kind));if(card&&opening.length<4)opening.push(card)}hand=[...new Set([...opening,...hand])].slice(0,5)}
  if(hand.length<5)hand.push(...deck.filter(x=>!hand.includes(x)).slice(0,5-hand.length));
- const boon=p.boon?.level===level?p.boon:null;const s={level:cfg.id,config:cfg,turn:1,energy:5+(boon?.energy||0),maxEnergy:5,heroes:team.map(id=>{const h={...HERO[id]},g=GEAR_BY[p.equipment?.[id]];if(g)for(const key of ["max","atk","def","int","speed","crit"])h[key]+=g[key]||0;h.max+=boon?.hp||0;return{...h,hp:h.max,block:0,item:g?.id}}),boss:{hp:cfg.max,max:cfg.max,block:cfg.block,burn:0,burnPower:3,rage:0,weak:0,stage:1,status:{},immunity:0},hand,draw:shuffle(deck.filter(c=>!hand.includes(c)),rng),discard:[],deck:deck.slice(),ranks:{...p.ranks},log:[cfg.boss+" napadol kanceláriu. Priprav svoj tím."],phase:"player",actions:0,shiftUsed:false,healPenalty:0,intent:null,rng,chapter:stageOf(p),combo:{},used:{},passiveUsed:false,bossTarget:"green"};if(cfg.id===1){const a=Math.round(cfg.max*.32),b=Math.round(cfg.max*.30);s.boss.heads=[{id:"green",name:"Zelená",role:"liečenie",hp:a,max:a,color:"#71e7a5"},{id:"purple",name:"Fialová",role:"energia",hp:b,max:b,color:"#c4a0fc"},{id:"red",name:"Červená",role:"útok",hp:cfg.max-a-b,max:cfg.max-a-b,color:"#ff8c9b"}]}s.intent=nextIntent(s);return s}
+ const boon=p.boon?.level===level?p.boon:null;const s={level:cfg.id,config:cfg,turn:1,energy:5+(boon?.energy||0),maxEnergy:5,heroes:team.map(id=>{const h={...HERO[id]},g=GEAR_BY[p.equipment?.[id]];if(g)for(const key of ["max","atk","def","int","speed","crit"])h[key]+=g[key]||0;h.max+=boon?.hp||0;return{...h,hp:h.max,block:0,item:g?.id}}),boss:{hp:cfg.max,max:cfg.max,block:cfg.block,burn:0,burnPower:3,rage:0,weak:0,stage:1,status:{},immunity:0},hand,draw:shuffle(deck.filter(c=>!hand.includes(c)),rng),discard:[],deck:deck.slice(),ranks:{...p.ranks},log:[cfg.boss+" napadol kanceláriu. Priprav svoj tím."],phase:"player",actions:0,shiftUsed:false,healPenalty:0,intent:null,rng,chapter:stageOf(p),combo:{},used:{},passiveUsed:false};s.intent=nextIntent(s);return s}
 function nextIntent(s){
  const list=alive(s);if(!list.length)return null;
  const turn=s.turn,cfg=s.config,slot=(turn-1)%6,d=difficulty(cfg.difficulty);
  const weakest=list.reduce((a,b)=>a.hp/a.max<=b.hp/b.max?a:b),focus=list[Math.floor((turn-1)/6)%list.length],secondary=list.filter(h=>h.id!==weakest.id).sort((a,b)=>a.hp-b.hp)[0];
- const head=id=>s.boss.heads?.some(h=>h.id===id&&h.hp>0);const boost=s.boss.rage+(cfg.id===1&&!head("red")?-2:0)+(s.boss.stage===2?d.phase:0),weak=s.boss.weak||0;
+ const boost=s.boss.rage+(s.boss.stage===2?d.phase:0),weak=s.boss.weak||0;
  const damage=(n)=>Math.max(0,Math.round(n+boost-weak));
  const single=(name,n,target=weakest,desc="")=>({kind:"bite",name,amount:damage(n),target:target.id,targets:[target.id],description:desc||"Zasiahne "+target.name+"."});
  const all=(name,n,desc="")=>({kind:"sweep",name,amount:damage(n),targets:list.map(h=>h.id),description:desc||"Zasiahne všetkých hrdinov."});
@@ -152,9 +152,7 @@ function nextIntent(s){
  const shatter=(name,n)=>({kind:"shatter",name,amount:damage(n),targets:list.map(h=>h.id),description:"Zničí polovicu štítu každého hrdinu a potom zasiahne celý tím."});
  const seal=(name,n)=>({kind:"seal",name,amount:damage(n),targets:[weakest.id],target:weakest.id,description:"Zasiahne "+weakest.name+" a zníži liečenie celého tímu v ďalšom ťahu o 50 %."});
  if(slot===0)return single(cfg.biteName,cfg.bite,focus);
- if(slot===1&&cfg.id===1&&head("green"))return heal("Obnovenie vzorcov",Math.round(cfg.max*.10));
  if(slot===1)return all(cfg.sweepName,cfg.sweep);
- if(slot===2&&cfg.id===1)return head("purple")?curse("Krádež energie",1):single("Zvyšná hlava",cfg.bite-2);
  if(slot===2)return cfg.id===2?curse("Corrupt",d.id==="hard"?2:1):cfg.id===5?curse("Scope Creep",1):fortify(cfg.special);
  if(slot===3){
   if(cfg.id===1)return pair("Dvojitá formula",cfg.bite-2);
@@ -165,16 +163,15 @@ function nextIntent(s){
   return seal("Auditná pečať",cfg.bite+2);
  }
  if(slot===4)return single(cfg.id===3?"Čas vypršal":"Zúrivý úder",cfg.bite+3);
- if(cfg.id===1)return head("green")?heal("Obnovenie vzorcov",Math.round(cfg.max*.08)):single("Zvyšná hlava",cfg.bite-2);
+ if(cfg.id===1)return all(cfg.sweepName,cfg.sweep);
  if(cfg.id===2)return curse("Data Lock",1);
  if(cfg.id===3)return fortify("Nový deadline");
  if(cfg.id===4)return heal("Prepočet účtov",Math.round(cfg.max*.065));
  if(cfg.id===5)return shatter("Rozpad projektu",cfg.sweep+2);
  return shatter("Konečný verdikt",cfg.sweep+3);
 }
-function setBossTarget(s,id){if(!s.boss.heads?.some(h=>h.id===id&&h.hp>0)||s.phase!=="player")return false;s.bossTarget=id;return true}
-function bossHurt(s,amount,ignore=false){amount=Math.max(0,Math.round(amount));let blocked=ignore?0:Math.min(s.boss.block,amount);s.boss.block-=blocked;let damage=Math.min(s.boss.hp,amount-blocked);s.boss.hp-=damage;if(s.boss.heads){let left=damage;const heads=[...s.boss.heads].sort((a,b)=>Number(b.id===s.bossTarget)-Number(a.id===s.bossTarget));for(const h of heads){if(!left||!h.hp)continue;const n=Math.min(left,h.hp);h.hp-=n;left-=n;if(!h.hp)note(s,h.name+" hlava Hydry bola zničená!")}if(!s.boss.heads.some(h=>h.id===s.bossTarget&&h.hp))s.bossTarget=s.boss.heads.find(h=>h.hp)?.id||null;if(s.boss.hp>0)s.intent=nextIntent(s)}return{damage,blocked}}
-function bossHeal(s,n){let v=Math.min(s.boss.max-s.boss.hp,n);if(s.boss.heads){let left=v;for(const h of s.boss.heads.filter(h=>h.hp>0)){let gain=Math.min(left,h.max-h.hp);h.hp+=gain;left-=gain}v-=left}s.boss.hp+=v;return v}
+function bossHurt(s,amount,ignore=false){amount=Math.max(0,Math.round(amount));const blocked=ignore?0:Math.min(s.boss.block,amount);s.boss.block-=blocked;const damage=Math.min(s.boss.hp,amount-blocked);s.boss.hp-=damage;return{damage,blocked}}
+function bossHeal(s,n){const v=Math.min(s.boss.max-s.boss.hp,n);s.boss.hp+=v;return v}
 function heroHurt(h,amount){const reduced=Math.max(0,amount-Math.floor(h.def/4));let shield=Math.min(h.block,reduced);h.block-=shield;const hit=Math.min(h.hp,reduced-shield);h.hp-=hit;return{hit,shield}}
 function giveCards(s,n){for(let i=0;i<n&&s.hand.length<7;i++){if(!s.draw.length){if(!s.discard.length)break;s.draw=shuffle(s.discard.splice(0),s.rng)}const id=s.draw.shift();s.hand.push(id)}}
 function settle(s){if(s.boss.hp<=0){s.phase="victory";note(s,s.config.boss+" — porazený!")}else if(!alive(s).length){s.phase="defeat";note(s,"Tím bol porazený.")}}
@@ -245,5 +242,5 @@ if(s.boss.stage===1&&s.boss.hp<=s.boss.max*.45&&difficulty(s.config.difficulty).
 s.discard.push(...s.hand);s.hand=[];s.heroes.forEach(h=>h.block=0);s.turn++;s.energy=s.maxEnergy-(intent.kind==="corrupt"?intent.amount:0);s.shiftUsed=false;s.combo={};s.used={};if(s.boss.immunity)s.boss.immunity--;if(s.turn%3===0&&alive(s).some(h=>h.id==="chronos")){s.energy++;note(s,"Chronos · +1 energia.")}if(s.turn%3===0&&alive(s).some(h=>h.id==="nexus")){alive(s).forEach(h=>h.hp=Math.min(h.max,h.hp+2));note(s,"Nexus · obnova tímu.")}giveCards(s,5+(s.turn%3===0&&alive(s).some(h=>h.speed>=9)?1:0));s.phase="player";
 if(!s.hand.some(id=>s.heroes.some(h=>h.id===BY_ID[id].hero&&h.hp>0))){const usable=id=>s.heroes.some(h=>h.id===BY_ID[id].hero&&h.hp>0);let candidate=s.draw.findIndex(usable);if(candidate>=0){s.discard.push(s.hand.pop());s.hand.push(s.draw.splice(candidate,1)[0])}else{candidate=s.discard.findIndex(usable);if(candidate>=0){s.discard.push(s.hand.pop());s.hand.push(s.discard.splice(candidate,1)[0])}}}
 s.intent=nextIntent(s);return{ok:true,events,intent}}
-return{GEAR,GEAR_BY,COMBOS,LESSONS,EVENTS,stageOf,unlockStage,rankCap,availability,equip,activeCombos,resolveEvent,setBossTarget,DIFFICULTIES,difficulty,levelConfig,LEVELS,HEROES,CARDS,BY_ID,HERO,START_TEAM,createGame,canPlay,play,endTurn,alive,normalizeProfile,unlockedHeroes,nextLevel,rankOf,upgradeCost,purchase,awardVictory,effectiveCard,describe,getCard,deckFor};
+return{GEAR,GEAR_BY,COMBOS,LESSONS,EVENTS,stageOf,unlockStage,rankCap,availability,equip,activeCombos,resolveEvent,DIFFICULTIES,difficulty,levelConfig,LEVELS,HEROES,CARDS,BY_ID,HERO,START_TEAM,createGame,canPlay,play,endTurn,alive,normalizeProfile,unlockedHeroes,nextLevel,rankOf,upgradeCost,purchase,awardVictory,effectiveCard,describe,getCard,deckFor};
 });

@@ -18,6 +18,7 @@ const el=id=>elements.get(id);
 const flush=()=>{let max=200;while(timers.size&&max--){const [id,t]=[...timers].sort((a,b)=>a[1].at-b[1].at)[0];timers.delete(id);time=t.at;t.fn()}assert(max>0)};
 const click=(id,target=null)=>el(id).handlers.click({target:target||el(id)});
 const assertImage=()=>{const src=el("storyArt").src;assert(src.startsWith("data:image/jpeg;base64,"));const b=Buffer.from(src.split(",")[1],"base64");assert(b.length>30000&&b[0]===255&&b[1]===216);return b.length};
+assert(!elements.has("bossHeads"),"Hydra must not have a separate head HUD");
 assert.equal(el("game").dataset.screen,"story");for(let i=0;i<4;i++){assertImage();click("storyNext")}
 assert.equal(el("game").dataset.screen,"difficulty");click("difficultyChoices",{closest:()=>difficultyButtons[0]});assert.equal(run("profile.difficulty"),"easy");click("startGame");assert.equal(el("game").dataset.screen,"map");
 assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,5);

@@ -34,7 +34,7 @@ function buy(p,team,next){
  for(const rank of [0,1,2])for(const id of preferred){const c=E.BY_ID[id];if(team.includes(c.hero)&&E.rankOf(p,c)===rank&&E.upgradeCost(c,rank)<=p.coins)E.purchase(p,id)}
 }
 function fight(p,l,team,rng){
- const s=E.createGame(rng,l,team,p);if(s.boss.heads)E.setBossTarget(s,"green");const deck=s.deck.slice().sort(),specials=new Set();let rounds=0;
+ const s=E.createGame(rng,l,team,p);const deck=s.deck.slice().sort(),specials=new Set();let rounds=0;
  while(s.phase==="player"&&rounds++<60){
   for(let n=0;n<16&&s.phase==="player";n++){let a=actions(s)[0];if(!a||a.score<=.4)break;const r=E.play(s,a.id,a.target);assert(r.ok);assert.deepEqual([...s.hand,...s.draw,...s.discard].sort(),deck);assert(s.energy>=0&&s.energy<=9);}
   if(s.phase==="player"){specials.add(s.intent.name);assert(E.endTurn(s).ok);assert.deepEqual([...s.hand,...s.draw,...s.discard].sort(),deck)}
