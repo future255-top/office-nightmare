@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1b: Aegis R1 výslovne schválený
+- Používateľ „ano“ potvrdil predložený šesťpohľadový Aegis model sheet R1 SHA256 787cc16ee986363601cac67f3424c9aeef9ef7fb9bede230fdbc8acb7e788ef2. Predloha ľavá horná bunka, civilný outfit a modrá ochranná mágia uzamknuté. Ide o 2D podklad, nie hotový 3D model/rig.
+- Dokumentačný checkpoint parent 2c71bfcb9969f7852321ef10520a51ad3fd9be51, lokálna záloha `Office_Nightmares_v2_before_Aegis_approval_docs.json` SHA256 aab6b98a169a62ae56d781992ca61937d581737727cc88b8762ecb385e321a51. Bez kódu, bez nových engine testov a publikácie. Nasleduje Ember, najprv potvrdiť presnú bunku montáže (navrhnutá horná stredná bunka).
+
 ## 2026-12-28 – 2.02.1b: Aegis model sheet R1 – čaká na schválenie
 - Používateľ výslovne potvrdil Aegis v ľavej hornej bunke montáže. Pred dokumentačnou úpravou parent 7e5189a13e62c403dd9e9b62d03139ecb38c614f, lokálna záloha `Office_Nightmares_v2_before_2.02.1b_docs.json` SHA256 66d152890f252d904b3a7d4f004779a233abbd92c6b266c7b9ae59de5fc48d49.
 - V chate predložený súkromný 2D model sheet R1 (SHA256 787cc16ee986363601cac67f3424c9aeef9ef7fb9bede230fdbc8acb7e788ef2), šesť pohľadov: front/side/back A-pose, idle, support cast s modrou holografickou ochrannou kupolou a obranný postoj s modrým štítom. Sivý rolák, krémové široké nohavice, svetlé tenisky, nízky tmavý cop, strieborné kruhové náušnice/polmesiac a hodinky podľa predlohy, prirodzená anatómia. Štýl a kompozícia zladené so schváleným Chronos R1. Čaká na schválenie/revíziu, nie hotový GLB/rig. Návrh nie je verejne uložený.
