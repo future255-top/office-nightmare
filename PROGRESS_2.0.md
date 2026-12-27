@@ -1,5 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3a: nový základ kartového boja
+- Dokončený podblok 2.01.3a, hlavný blok 2.01 ešte otvorený (2/5 hlavných podblokov + 2.01.3a). Pred zásahom 13/13 lokálnych v2 súborov zhodných s GitHubom 4b74c33845a9e89d91a22ff4e360f7acb454b470; zálohovaný v2 tar.gz (SHA256 0484a795682f2fb2f1afcd44aaf3a2cb1b379eef67420fb3173e65b6afe6a57d), nemenný predchádzajúci commit.
+- Nový katalóg `v2/src/game/catalog.js`: Chronos (červený fighter), Aegis (modrý tank), Ember (oranžový fighter), Elixir (zelený support), presne 12 štartovných slovenských analytických kariet s vlastnými art ID a popisom, dvaja bossovia. `battle.js`: výber 3/4, 9 kariet, energia 4, ruka 5/max 7, draw/discard/reshuffle, štít/heal/damage/burn/weaken, vyradenie kariet padlého hrdinu, telegraph, fázy, victory/defeat, seedovaný RNG, čisté nemutujúce eventové akcie. Art ešte nie je vytvorený, engine zatiaľ nie je napojený na UI/3D scénu.
+- Testy 21/21 PASS (16 boj + 5 foundation); produkčný build PASS; browser smoke kalibračnej scény 3/3 viewporty + 2/2 fallback scenáre PASS. Simulácia 512 bojov (64 seedov, 4 zostavy, 2 bossovia), bez chyby invariantov, 508 výhier, 4 prehry, 0 timeoutov. Hydra 80 HP; Keeper 112 HP, tlak a 2. fáza; hodnoty pracovné, príliš vysoké úspešnosti v niektorých zostavách vyžadujú neskorší playtest a komplet progres. Podrobnosti [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md). Žiadna zmena 1.x ani nasadenie, fyzický mobil ešte neoverený.
+- Ďalší podblok 2.01.3b: odomykateľné 4 ďalšie karty, upgrade/ranky, odmena, otvorenie druhého levelu, bezpečný izolovaný profil a reset. 2.01.3c integrácia s ovládaním. Celkový stav 0/12 implementačných blokov.
+
+
 ## 2026-12-27 – 2.01.1 uzavretý audit + 2.01.2 Three.js základ
 - **2.01.1 a 2.01.2 dokončené**, blok 2.01 ešte otvorený (2/5 podblokov), celkovo 0/12 blokov. Pôvodný audit 79/79 blobov a záloha, 12/12 testových súborov. Zopakovaný smoke pôvodného Levelu 1 na 1280×720, 844×390 a 390×844: 3/3 PASS, 2D renderer, bez JS/HTTP chýb. Zachované pôvodné 1.x zdroje, žiadna zmena verejného playtestu.
 - Nový izolovaný adresár [v2/](v2/) s pripnutými verziami Three.js 0.180.0, Vite 7.2.2 a Playwright 1.62.1, lockfile, samostatný lokálny dev/preview build. Kalibračná 3D scéna so skutočným WebGL, animované geometrické značky (nie herné modely), resize, disposal, základný fallback, samostatný vývojový storage kľúč bez prístupu k 1.x save.

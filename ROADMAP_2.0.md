@@ -44,7 +44,10 @@ Civilný dress code a konkrétne vzhľady sú schválené; potvrdiť iba prirade
 ### 2.01 – Technical Foundation / technický základ
 - [x] 2.01.1 Audit v1.5 hotový: záloha a 79/79 zhodných blobov, 12/12 pôvodných test suite súborov a smoke 3/3 simulovaných viewportov PASS, výsledky [v2/BASELINE.md](v2/BASELINE.md). Fyzické zariadenia a výkon ostávajú na 2.01.5/2.12.
 - [x] 2.01.2 Izolované 3D pracovisko `v2/` na vetve v2-3d: Three.js 0.180.0, Vite 7.2.2, Playwright 1.62.1, lockfile, samostatný vývojový storage kľúč, skutočný WebGL kalibračný renderer a explicitný fallback. Čistý npm ci, 5/5 unit testov, build, 3/3 simulované viewporty a 2/2 fallback scenáre PASS. Bez nasadenia a bez zásahu do v1.5.
-- [ ] 2.01.3 Najprv implementovať a testovať izolované pravidlá MVP podľa GAMEPLAY_2.0.md po schválení (4 hrdinovia, 3 štartovné karty na hrdinu, 2 bossovia, nové karty/upgrade); rozhrania engine ↔ 3D renderer, HUD ↔ engine, events/animácie/zvuk; deterministic/replay testy, ochrana proti dvojkliku a zablokovaniu počas animácie. Verziované dáta a ID postáv/kariet/bossov.
+- [ ] 2.01.3 Implementovať a testovať izolované pravidlá MVP podľa GAMEPLAY_2.0.md a rozhranie engine ↔ 3D renderer, HUD ↔ engine, events/animácie/zvuk; deterministic/replay testy, ochrana proti dvojkliku a zablokovaniu počas animácie. Verziované dáta a ID postáv/kariet/bossov. Rozdelené na malé podbloky:
+  - [x] 2.01.3a Katalóg 4 hrdinov, 12 unikátnych štartovných kariet (3 na každého), 2 bossovia; deterministický boj, 4 energia/5 kariet, štít/heal/damage/draw/burn/weaken, avizované útoky a fázy, nemutujúce akcie a udalosti. 21/21 testov PASS, 512 simulácií, 508 výhier/4 prehry, predbežný balans (nie finálny); [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md).
+  - [ ] 2.01.3b Progres kampane: samostatný profil, prvá odmena, 4 odomykateľné karty, rank vylepšenia, odomknutie bossa 2, retry a reset, ochrana pred duplicitou odmeny, testy.
+  - [ ] 2.01.3c Controller a rozhrania engine ↔ 3D renderer/HUD, deterministické replay, event queue, ochrana proti dvojkliku a prebiehajúcej animácii; testy.
 - [ ] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
 - [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
 **Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
@@ -149,6 +152,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3** (izolovaný nový kartový engine MVP, po menších podblokoch), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3b** (progres kariet, odmeny, level unlock a samostatný profil MVP), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

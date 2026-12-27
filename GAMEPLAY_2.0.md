@@ -1,6 +1,6 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
-Stav 27.12.2026: záväzné požiadavky používateľa a pracovný návrh na potvrdenie, nie implementované pravidlá.
+Stav 27.12.2026: základný izolovaný engine 2.01.3a implementovaný a otestovaný, ďalšie karty, upgrade, progres, UI a 3D modely zatiaľ nie. Balans ostáva pracovný; výsledky v [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md).
 
 ## Rozsah prvej hrateľnej verzie (MVP)
 - Používateľ výslovne obmedzil prvú verziu na **4 hrdinov, 2 bossov**, kartové kúzla a základný progres. Nevyrábať zvyšné modely, bossov, arény, karty ani veľký systém kômb pred schválením tejto verzie.
@@ -17,7 +17,7 @@ Stav 27.12.2026: záväzné požiadavky používateľa a pracovný návrh na pot
 | Ember | Fighter | 28 | 9 | oranžová | damage, spálenie a oslabenie |
 | Elixir | Support | 34 | 3 | zelená | liečenie, ochrana, udržateľnosť |
 
-Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každého vznikne 9-kartový balík. Na začiatku ťahu 5 kariet, spoločná energia 4, zahrané/nezahrané karty do odkladu, po vyčerpaní premiešať. Útoky bossa vopred avizované; štíty pohltia damage do konca nasledujúcej boss akcie. Boss vykoná akciu po ukončení hráčovho ťahu. ATK určuje útočné hodnoty (napr. ATK + modifikátor karty); tabuľka uvádza výsledok pri základnej štatistike, nie hodnotu pridanú k ATK druhýkrát. Heal/štít nezávisia priamo od ATK. Bez dodatočnej komplikácie s pasívami/kombami v prvej skúške; pridávať ich po overení základných rolí. Presné pravidlá dohodnúť a simulovať.
+Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každého vznikne 9-kartový balík. Na začiatku ťahu 5 kariet, spoločná energia 4, zahrané/nezahrané karty do odkladu, po vyčerpaní premiešať. Útoky bossa vopred avizované; štíty pohltia damage do konca nasledujúcej boss akcie. Boss vykoná akciu po ukončení hráčovho ťahu. ATK určuje útočné hodnoty (napr. ATK + modifikátor karty); tabuľka uvádza výsledok pri základnej štatistike, nie hodnotu pridanú k ATK druhýkrát. Heal/štít nezávisia priamo od ATK. Bez dodatočnej komplikácie s pasívami/kombami v prvej skúške; pridávať ich po overení základných rolí. Pilotné pravidlá v kóde: max. 7 kariet v ruke, padlý hrdina svoje karty vyradí z aktívnych kôp, bez vzkriesenia. Single intent cieli najnižšie % HP (zhoda podľa poradia tímu); burn raz pred boss akciou ignoruje štít, weaken sa spotrebuje pri najbližšom damaging útoku na každý cieľ. 16 engine testov a 512 orientačných simulácií; finálny balans až po progres mechanike.
 
 ## 12 základných kariet (pracovný návrh)
 | ID | Hrdina | Slovenský názov | Energia | Základný efekt | Návrh originálnej ilustrácie |
@@ -44,7 +44,7 @@ Po výhre nad Hydrou získaj odmenu: odomkni jednu novú kartu vybraného hrdinu
 
 ## 2 bossovia (návrh)
 1. Excel Hydra: tri hlavy, spoločná HP lišta, predvídateľný útok na jedného / plošný trojitý výdych / obnova štítu. Príklad názvov: Kruhový odkaz, Chyba vzorca, Trojitý výdych. Prvá aréna otvorená kancelária.
-2. Deadline Keeper: rast tlaku, avizovaná uzávierka, pri nízkom HP zmena fázy. Príklad názvov: Tlak termínu, Posledná uzávierka, Nadčas. Druhá aréna rokovacia miestnosť. Obaja živé polygonálne 3D modely, vlastné idle, attack, hit a defeat animácie. HP a poškodenie kalibrovať testovaním.
+2. Deadline Keeper: rast tlaku, avizovaná uzávierka, pri nízkom HP zmena fázy. Príklad názvov: Tlak termínu, Posledná uzávierka, Nadčas. Druhá aréna rokovacia miestnosť. Obaja živé polygonálne 3D modely, vlastné idle, attack, hit a defeat animácie. Predbežné implementované hodnoty po simulácii: Hydra 80 HP, single 13 / all 8 / fortify 11 (obnova štítu do tejto výšky); Keeper 112 HP, single 15 / all 9 / single 13, +1 damage za ukončený ťah, +4 damage pri druhej fáze (<=50 % HP) od nasledujúceho avizovaného útoku. Všetky hodnoty sú pracovné, po progres mechanike a reálnom playteste ich doladiť.
 Obaja musia byť poraziteľní vo viacerých zostavách (4 choose 3 = 4). Pred masovou tvorbou 3D assetov overiť pravidlá izolovaným testovacím prototypom. Rozšírenie na 10 postáv a 10 bossov až po výslovnom súhlase používateľa.
 
 ## Testy akceptácie MVP

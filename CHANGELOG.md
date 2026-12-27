@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: 2.01.3a izolovaný bojový engine (nepublikovaný)
+- Katalóg štyroch hrdinov, dvanástich unikátnych štartovných slovenských kariet a dvoch bossov, deterministické JSON pravidlá boja, role, energia, kopy kariet, shield/heal/damage/burn/weaken, boss intent a fázy. 21/21 unit testov, 512 simulácií (508 výhier / 4 prehry), build a regresný browser smoke PASS. Nové HP bossov čisto pracovné, nie finálny balans. Karty nemajú zatiaľ obrázky; progres, UI a 3D napojenie otvorené. Pôvodný playtest nezmenený.
+
 ## 2026-12-27 – 2.0: 2.01.1–2.01.2 technický štart (nepublikovaný)
 - Izolovaný `v2/` workspace: Three.js r180, Vite 7.2.2, Playwright 1.62.1, lockfile, WebGL kalibračná scéna, samostatný storage a fallback. Čistý build, 5/5 unit testov, 3/3 viewporty a 2/2 fallback scenáre PASS.
 - Uzavretý baseline audit: 79/79 pôvodných blobov zhodných, ZIP + backup ref, 12/12 legacy test suitov a 3/3 legacy browser smoke PASS. Fyzický mobil a balans ostávajú otvorené. V1.5 kód, assety, uloženia a produkčný playtest nezmenené.

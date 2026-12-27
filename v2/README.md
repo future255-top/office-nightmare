@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.3 – izolovaný kartový engine: štyria hrdinovia, presne tri štartovné karty, dvaja bossovia, energia, balík, HP, efekty, postup, upgrade a deterministické testy; implementovať bez čakania na 3D assety, rozhranie renderer/engine následne. Žiadne nasadenie na verejný playtest 1.x.
+2.01.3b – postup kampane, odomknutie ďalších kariet, upgrade a nový samostatný save. Základný engine z 2.01.3a je implementovaný; rozhranie renderer/engine následne. Žiadne nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -27,3 +27,11 @@ npm run test:browser
 ```
 
 Ak je k dispozícii vlastná Chromium binárka, nastav `CHROMIUM_EXECUTABLE=/absolutna/cesta/k/chromium`. Smoke test kontroluje 1280×720, 844×390 a 390×844, skutočný WebGL renderer, nezmenené pôvodné úložisko a fallback pri nedostupnom WebGL i strate kontextu. Ide o simulované viewporty v prehliadači; výkon na fyzickom mobile ešte nebol overený.
+
+## Základ nového boja (2.01.3a)
+`src/game/catalog.js` – presne 4 hrdinovia, 12 štartovných kariet (vlastné ID a návrh artu), 2 bossovia; číselné hodnoty provizórne. `src/game/battle.js` – čisté deterministické herné pravidlá bez grafiky a uloženia. API: `createBattle({team,bossId,seed})`, `canPlay(state,cardId,targetId)`, `playCard(...)`, `endTurn(state)`, `previewIntent(state)`, `cardView(state,cardId)`. Akcia vracia nový serializovateľný stav a udalosti; neúspešná akcia pôvodný stav nemení. Pri spojeneckej karte vybrať platný živý cieľ, pri útočnej je cieľ implicitne boss.
+```sh
+npm test
+node tests/simulate.mjs
+```
+Vizualizácia zostáva technická kalibrácia. Ďalšie kroky: odomykateľné karty, odmeny, ranky, bezpečný izolovaný profil (2.01.3b) a napojenie pravidiel na ovládanie/renderer (2.01.3c).
