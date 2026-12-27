@@ -1,0 +1,34 @@
+const assert=require("node:assert/strict"),E=require("../dist/engine.js"),H=require("../dist/hero-detail.js");
+const empty={heroes:[],items:[],cards:[]};
+const fresh=E.normalizeProfile(null);
+assert.deepEqual(fresh.unread,empty);
+const legacy=E.normalizeProfile({version:6,completed:[1,2,3,4,5,6],coins:432});
+assert.deepEqual(legacy.unread,empty);
+assert.equal(legacy.coins,432);
+assert.equal(legacy.inventory.length,6);
+const p=E.normalizeProfile(null);p.coins=10000;
+for(const level of E.LEVELS){
+ const before=E.CARDS.filter(c=>E.unlockedHeroes(p).includes(c.hero)&&!E.availability(p,c).locked).map(c=>c.id);
+ const result=E.awardVictory(p,level.id,()=>0);
+ assert(result.ok&&result.first);assert.deepEqual(p.unread.heroes,[level.rescue]);assert.deepEqual(p.unread.items,[E.GEAR[level.id-1].id]);
+ const newCards=E.CARDS.filter(c=>E.unlockedHeroes(p).includes(c.hero)&&!E.availability(p,c).locked&&!before.includes(c.id)).map(c=>c.id);
+ assert.deepEqual(p.unread.cards,newCards);
+ assert(H.roster(p,level.rescue,p.team).includes('NEW'));
+ const d=H.snapshot(p,level.rescue);
+ assert(d.unreadHero);assert(d.unreadCards.length);assert(H.content(d,"abilities").includes("NEW"));assert(H.equipmentContent(d,p).includes("NEW"));
+ const original=JSON.stringify(p),withoutHero=E.acknowledged(p,"heroes",[level.rescue]);assert.equal(JSON.stringify(p),original);assert.deepEqual(withoutHero.heroes,[]);assert.deepEqual(withoutHero.cards,p.unread.cards);
+ for(const kind of Object.keys(empty))p.unread=E.acknowledged(p,kind,p.unread[kind]);
+ assert.deepEqual(p.unread,empty);
+ E.awardVictory(p,level.id);assert.deepEqual(p.unread,empty);
+ if(p.pendingEvent)E.resolveEvent(p,0);
+}
+const c=E.CARDS.find(x=>x.price&&!E.rankOf(p,x)&&!E.availability(p,x).locked);
+assert(E.purchase(p,c.id).ok);assert.deepEqual(p.unread.cards,[c.id]);
+p.unread=E.acknowledged(p,"cards",[c.id]);assert(E.purchase(p,c.id).ok);assert.deepEqual(p.unread,empty);
+const ev=E.normalizeProfile(null);E.awardVictory(ev,1);ev.unread=structuredClone(empty);assert(E.resolveEvent(ev,1).startsWith("Naučil si sa"));assert.equal(ev.unread.cards.length,1);
+E.awardVictory(ev,2);ev.unread=structuredClone(empty);assert(E.resolveEvent(ev,2).includes("Získal si"));assert.equal(ev.unread.items.length,1);
+const persisted=E.normalizeProfile(JSON.parse(JSON.stringify(ev)));assert.deepEqual(persisted,ev);
+const corrupt=E.normalizeProfile({...ev,unread:{heroes:["elixir","elixir","nexus","invented"],items:[ev.unread.items[0],"missing",ev.unread.items[0]],cards:[null,"invented",{}]}});
+assert.deepEqual(corrupt.unread,{heroes:["elixir"],items:ev.unread.items,cards:[]});
+assert.deepEqual(E.normalizeProfile(null).unread,empty);
+console.log("PASS: additive legacy migration, every first rescue and newly accessible spell, replay, purchase versus upgrade, event spell/loot, targeted acknowledgement, malformed save, persistence and reset.");

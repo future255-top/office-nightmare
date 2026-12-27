@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 – 02.3 / v1.3
+- NEW pri prvom zachránení hrdinu, novom predmete, novo dostupnej alebo naučenej schopnosti; upozornenia na loot v príbehu a eventoch, počítadlá a explicitné potvrdenie prezretia v detaile, obchode a inventári.
+- Read status perzistentný, bezpečný zápis, migrácia starších profilov bez falošných noviniek, reset s kampaňou. Replay a rank upgrade nevytvárajú nové označenia. Pôvodný balans, ceny, odmeny, grafika, zvuk a jeden predmet na hrdinu zachované.
+- 11/11 testov PASS, verifikácia 300 kampaní PASS (100/99/84); browser QA troch viewportov a reload PASS. Fyzický mobil neoverený.
+- Publikované Sites v13, public, commit c609ddbd370d69b63696087abdb9a78f971ad4be. Blok 02 dokončený; viac slotov ostáva návrh na posúdenie v bloku 06. Ďalší 03.1 Oracle/Hex.
+
 ## 2026-12-27 – 02.2 / v1.2
 - Výbava priamo v detaile hrdinu: vlastnený inventár, aktuálny predmet, voľné predmety a aktuálni držitelia.
 - Porovnanie všetkých šiestich výsledných štatistík pred/po a rozdiely vrátane pôvodného držiteľa pri presune; potvrdenie, zrušenie, nasadenie, výmena, presun a odobratie. Starý predmet ostáva v inventári, žiadne duplikáty.

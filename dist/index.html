@@ -12,17 +12,17 @@
 <link rel="stylesheet" href="v4.css?v=5">
 <link rel="stylesheet" href="v5.css?v=6">
 <link rel="stylesheet" href="v6.css?v=10">
-<link rel="stylesheet" href="heroes.css?v=12">
-<script src="engine.js?v=9" defer></script>
+<link rel="stylesheet" href="heroes.css?v=13">
+<script src="engine.js?v=13" defer></script>
 <script src="motion.js?v=10" defer></script>
 <script src="audio.js?v=10" defer></script>
-<script src="hero-detail.js?v=12" defer></script>
-<script src="game.js?v=12" defer></script>
+<script src="hero-detail.js?v=13" defer></script>
+<script src="game.js?v=13" defer></script>
 </head>
 <body>
 <main id="game" class="game" data-screen="menu" aria-label="Office Nightmare">
 <section id="menuScreen" class="menu-screen">
-  <div class="menu-nav"><span>AFTER HOURS v1.2</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
+  <div class="menu-nav"><span>AFTER HOURS v1.3</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
   <div class="menu-art"></div>
   <div class="menu-bottom">
     <div class="title-lockup"><span class="title-mark">◈</span><h1>OFFICE<span>NIGHTMARE</span></h1><p>Kancelária ožíva po zotmení.</p></div>
@@ -61,7 +61,7 @@
   <div id="heroRoster" class="hero-roster" role="group" aria-label="Výber hrdinu"></div>
   <div id="heroIdentity" class="hero-identity">
     <span id="heroPortrait" class="portrait" aria-hidden="true"></span>
-    <div><h2 id="heroName"></h2><p id="heroRole"></p><p id="heroBio"></p><span id="heroTeamStatus" class="hero-team-status"></span></div>
+    <div><h2 id="heroName"></h2><p id="heroRole"></p><p id="heroBio"></p><span id="heroTeamStatus" class="hero-team-status"></span><button id="heroSeen" class="notice-action hidden"></button></div>
   </div>
   <div id="heroTabs" class="hero-tabs" role="group" aria-label="Zobrazenie detailu">
     <button data-hero-tab="overview" aria-pressed="true">Prehľad</button>
@@ -73,9 +73,9 @@
 </section>
 <section id="shopScreen" class="shop-screen sub-screen" aria-label="Obchod schopností">
 <div class="sub-top"><button id="shopBack" class="icon-btn">‹</button><div class="sub-heading"><h2>OBCHOD</h2><p>Schopnosti hrdinov</p></div><span class="wallet">◉ <b id="shopCoins">0</b></span></div>
-<button id="shopGear" class="menu-secondary">Výbava hrdinov</button><div id="shopHeroes" class="shop-heroes"></div><div id="shopHeroInfo" class="shop-hero-info"></div><div id="shopList" class="shop-list"></div><p id="shopStatus" class="screen-hint" aria-live="polite">Kúp nové kúzla alebo zvýš ich úroveň. Zakúpené karty sa pridajú do balíka.</p>
+<button id="shopGear" class="menu-secondary">Výbava hrdinov</button><div id="shopHeroes" class="shop-heroes"></div><div id="shopHeroInfo" class="shop-hero-info"></div><button id="shopNotice" class="notice-action hidden"></button><div id="shopList" class="shop-list"></div><p id="shopStatus" class="screen-hint" aria-live="polite">Kúp nové kúzla alebo zvýš ich úroveň. Zakúpené karty sa pridajú do balíka.</p>
 </section>
-<section id="gearScreen" class="gear-screen sub-screen"><div class="sub-top"><button id="gearBack" class="icon-btn">‹</button><div class="sub-heading"><h2>VÝBAVA</h2><p>Jeden predmet na hrdinu</p></div></div><div id="gearList" class="gear-list"></div><p id="gearStatus" class="screen-hint"></p></section>
+<section id="gearScreen" class="gear-screen sub-screen"><div class="sub-top"><button id="gearBack" class="icon-btn">‹</button><div class="sub-heading"><h2>VÝBAVA</h2><p>Jeden predmet na hrdinu</p></div></div><button id="gearNotice" class="notice-action hidden"></button><div id="gearList" class="gear-list"></div><p id="gearStatus" class="screen-hint"></p></section>
 <section id="eventScreen" class="event-screen sub-screen"><div class="sub-top"><h2>MEDZI SÚBOJMI</h2><span class="wallet">✦</span></div><div class="event-art"></div><h2 id="eventTitle"></h2><p id="eventText"></p><div id="eventChoices" class="event-choices"></div></section>
 <header class="topbar battle-ui">
   <div class="brand"><button id="battleBack" class="icon-btn back-btn" aria-label="Späť na mapu">‹</button><div><h1>OFFICE <span>NIGHTMARE</span></h1><p id="sceneSub">LEVEL 1 · OPEN SPACE</p></div></div>

@@ -123,3 +123,15 @@
  .hero-compare-table thead th {font-size:11px}
  .hero-compare-table th,.hero-compare-table td {padding-inline:2px}
 }
+
+/* v1.3 — persistent unread loot and unlocks */
+.new-badge{display:inline-block;vertical-align:middle;margin-left:.35em;padding:2px 4px;border:1px solid #e8b857;border-radius:4px;background:#573913;color:#ffe4a0;font-size:9px;font-weight:800;line-height:1.15;letter-spacing:.03em;white-space:nowrap}
+.hero-roster-tile>.new-badge,.shop-hero>.new-badge{position:absolute;top:3px;left:2px;margin:0;z-index:1}
+.hero-roster-tile,.shop-hero,button[data-new-count]:not([data-new-count=""]){position:relative}
+button[data-new-count]:not([data-new-count=""])::after{content:attr(data-new-count);position:absolute;right:2px;top:2px;min-width:15px;padding:1px 3px;border-radius:8px;background:#edc16c;color:#261607;font-size:10px;font-weight:800;line-height:13px;text-align:center;pointer-events:none}
+.notice-action{flex:none;align-self:stretch;border:1px solid #b98c46;background:#382b18;color:#ffe3a2;border-radius:6px;padding:6px 8px;font:inherit;font-size:11px;font-weight:700;line-height:1.3;cursor:pointer}
+.notice-action:focus-visible{outline:2px solid #f7d58b;outline-offset:2px}
+.notice-action.hidden{display:none!important}
+#heroSeen{display:block;margin-top:3px;padding:3px 6px;font-size:10px}
+#shopNotice,#gearNotice{margin:4px 0}
+.loot-alert{color:#ffe0a2;font-weight:700}

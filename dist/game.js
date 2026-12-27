@@ -11,11 +11,34 @@ soundOn=readStorage("office-nightmare-sound",true)!==false;
 let storyReplay=false,gearReturn="menu",detailHero="aegis",detailOrigin="menu",detailTab="overview",detailGearChoice=null,detailGearMessage="",detailGearScroll=0;
 let chosenTeam=profile.team.slice(), shopHero="aegis", shopReturn="menu", storyPages=[], storyIndex=0, storyMode="intro", lastReward=null;
 const unlocked=()=>E.nextLevel(profile), owned=()=>E.unlockedHeroes(profile);
-function saveProfile(){writeStorage("office-nightmare-profile-v3",profile);writeStorage("office-nightmare-completed-v2",completed)}
+function badge(on){return Heroes.badge(on)}
+function unreadForHero(id){return profile.unread.cards.filter(c=>E.BY_ID[c].hero===id)}
+function hasHeroNotice(id){return profile.unread.heroes.includes(id)||unreadForHero(id).length>0}
+function setNoticeCount(button,count,label){
+ button.dataset.newCount=count?String(count):"";
+ if(label)button.setAttribute("aria-label",label+(count?", nové: "+count:""));
+}
+function syncNoticeNavigation(){
+ const u=profile.unread,total=u.heroes.length+u.items.length+u.cards.length;
+ for(const id of ["menuHeroes","mapHeroes"])setNoticeCount($(id),total,"Hrdinovia");
+ for(const id of ["menuGear","mapGear","shopGear"])setNoticeCount($(id),u.items.length,"Výbava");
+ for(const id of ["menuShop","mapShop"])setNoticeCount($(id),u.cards.length,"Obchod");
+}
+function noticeAction(id,count,label){
+ const b=$(id);b.classList.toggle("hidden",!count);b.textContent=count?label+" ("+count+")":"";
+}
+function acknowledgeNotices(kind,ids){
+ const unread=E.acknowledged(profile,kind,ids);
+ if(!writeStorage("office-nightmare-profile-v3",{...profile,unread})){
+  modal("Uloženie sa nepodarilo","!", "<p>Označenia NEW zostali zachované. Skús znova.</p>","OK","",closeModal);return false;
+ }
+ profile.unread=unread;syncNoticeNavigation();return true;
+}
+function saveProfile(){writeStorage("office-nightmare-profile-v3",profile);writeStorage("office-nightmare-completed-v2",completed);syncNoticeNavigation()}
 if(storedProfile&&storedProfile.version!==profile.version)saveProfile(); // Persist the legacy HP migration once.
 function syncSound(){for(const id of ["sound","menuSound","mapSound"]){const b=$(id);b.dataset.on=String(soundOn);b.setAttribute("aria-label",soundOn?"Vypnúť zvuk":"Zapnúť zvuk");b.setAttribute("aria-pressed",String(soundOn));b.textContent=id==="menuSound"?(soundOn?"♫ Zvuk":"♪ Bez zvuku"):(soundOn?"♫":"♪")}}
 function toggleSound(){soundOn=!soundOn;SFX.toggle(soundOn);syncSound();writeStorage("office-nightmare-sound",soundOn)}
-function switchScreen(next){screen=next;$("game").dataset.screen=next;$("mapScreen").classList.toggle("hidden",next!=="map");closeModal();SFX.scene(next==="battle"?"battle":"menu");if(next==="battle")Motion.show(state);else Motion.hide()}
+function switchScreen(next){screen=next;syncNoticeNavigation();$("game").dataset.screen=next;$("mapScreen").classList.toggle("hidden",next!=="map");closeModal();SFX.scene(next==="battle"?"battle":"menu");if(next==="battle")Motion.show(state);else Motion.hide()}
 function stopBattle(){epoch++;clearTimeout(resultTimer);clearTimeout(fxTimer);locked=false}
 function menu(){stopBattle();switchScreen("menu");$("menuProgress").textContent=completed.length+" / "+E.LEVELS.length+" bossovia";$("menuProgressBar").style.width=(completed.length/E.LEVELS.length*100)+"%";$("menuCoins").textContent=profile.coins;$("menuDifficulty").textContent=E.DIFFICULTIES[profile.difficulty]?.label||"Vybrať obtiažnosť";$("startGame").innerHTML=(completed.length?"POKRAČOVAŤ":"HRAŤ")+' <span>◈</span>'}
 function confirmNewGame(){
@@ -54,7 +77,7 @@ function beginIntro(){storyReplay=false;storyMode="intro";storyPages=INTRO;story
 function rescueStory(level=state.level,replay=false){const l=E.LEVELS[level-1],r=RESCUES[l.id-1],reward=replay?{first:true,coins:0}:lastReward;storyReplay=replay;storyMode="rescue";storyIndex=0;storyPages=[{...r,img:"rescue-"+(l.id-1)+".webp",fallback:E.HERO[l.rescue].id,speaker:E.HERO[l.rescue].name,level:l.id,reward:replay?E.HERO[l.rescue].name+" je v tíme":reward.first?"+"+reward.coins+" coinov · "+E.HERO[l.rescue].name+" odomknutá · "+(reward.item?E.GEAR_BY[reward.item].name:""):"+"+reward.coins+" coinov · "+E.HERO[l.rescue].name+" už je v tíme",...(!reward.first?{title:"Miestnosť znovu oslobodená",narration:"Boss "+l.boss+" bol znova porazený. Tvoj tím získava odmenu.",dialogue:"Zvládli sme to znovu!"}:{})}];switchScreen("story");drawStory()}
 function drawStory(){const p=storyPages[storyIndex],rescue=storyMode==="rescue";$("storyEpisode").textContent=rescue?"LEVEL "+p.level+" · OSLOBODENIE":"PROLÓG · "+(storyIndex+1)+"/"+storyPages.length;
  const img=$("storyArt");img.classList.remove("hidden");$("storyArtFallback").classList.add("hidden");img.onerror=()=>{img.onerror=()=>{img.classList.add("hidden");$("storyArtFallback").classList.remove("hidden");$("storyArtFallback").textContent=p.title};img.src="assets/"+p.img+"?v=4"};img.src=STORY_ART[p.img]||"assets/"+p.img+"?v=4";img.alt=p.title;$("storyTitle").textContent=p.title;$("storyNarration").textContent=p.narration;$("storySpeaker").textContent=p.speaker;$("storyDialogue").textContent="„"+p.dialogue+"“";
- $("storyReward").classList.toggle("hidden",!p.reward);$("storyReward").textContent=p.reward||"";if(rescue&&!storyReplay&&lastReward?.first){const fresh=E.CARDS.filter(c=>!c.price&&E.unlockStage(c)===E.stageOf(profile)&&owned().includes(c.hero)).map(c=>c.name);if(fresh.length)$("storyReward").textContent+=" · Nové kúzla: "+fresh.join(", ");}$("storyPager").innerHTML=storyPages.map((_,i)=>'<span class="'+(i===storyIndex?'active':'')+'"></span>').join("");$("storyPrev").classList.toggle("hidden",rescue);$("storyPrev").disabled=storyIndex===0;$("storyShop").classList.toggle("hidden",!rescue);$("storyNext").textContent=rescue?"SPÄŤ NA MAPU":storyIndex===storyPages.length-1?"ZAČAŤ HRU":"ĎALEJ ›";
+ $("storyReward").classList.toggle("hidden",!p.reward);$("storyReward").textContent=p.reward||"";if(rescue&&!storyReplay&&lastReward?.first){$("storyReward").textContent="NEW · "+$("storyReward").textContent;const fresh=E.CARDS.filter(c=>!c.price&&E.unlockStage(c)===E.stageOf(profile)&&owned().includes(c.hero)).map(c=>c.name);if(fresh.length)$("storyReward").textContent+=" · Nové kúzla: "+fresh.join(", ");}$("storyPager").innerHTML=storyPages.map((_,i)=>'<span class="'+(i===storyIndex?'active':'')+'"></span>').join("");$("storyPrev").classList.toggle("hidden",rescue);$("storyPrev").disabled=storyIndex===0;$("storyShop").classList.toggle("hidden",!rescue);$("storyNext").textContent=rescue?"SPÄŤ NA MAPU":storyIndex===storyPages.length-1?"ZAČAŤ HRU":"ĎALEJ ›";
 }
 function finishStory(){if(storyMode==="intro"){profile.introSeen=true;saveProfile();if(!profile.difficulty)difficultyScreen();else menu()}else map(!storyReplay)}
 function team(){chosenTeam=profile.team.slice();switchScreen("team");drawTeam()}
@@ -86,12 +109,13 @@ function drawHeroDetail(){
  $("heroScreen").style.setProperty("--hero-accent",d.hero.color);
  $("heroPortrait").className="portrait "+d.id;$("heroName").textContent=d.hero.name;$("heroRole").textContent=d.hero.role;$("heroBio").textContent=d.hero.bio;
  const inTeam=d.team.includes(d.id);$("heroTeamStatus").textContent=inTeam?"V zostave":"Rezerva";$("heroTeamStatus").classList.toggle("in-team",inTeam);
+ noticeAction("heroSeen",d.unreadHero?1:0,"NEW · Označiť hrdinu prezretého");
  const active=roster.querySelector?.('[data-detail-hero="'+d.id+'"]');active?.scrollIntoView?.({block:"nearest",inline:"nearest"});
  drawHeroTab();
 }
 function drawHeroTab(){
  const d=Heroes.snapshot(profile,detailHero,detailTeam());if(!d)return;
- for(const b of document.querySelectorAll("[data-hero-tab]"))b.setAttribute("aria-pressed",String(b.dataset.heroTab===detailTab));
+ for(const b of document.querySelectorAll("[data-hero-tab]")){b.setAttribute("aria-pressed",String(b.dataset.heroTab===detailTab));setNoticeCount(b,b.dataset.heroTab==="abilities"?d.unreadCards.length:b.dataset.heroTab==="equipment"?d.unreadItems.length:0)}
  $("heroDetail").innerHTML=detailTab==="equipment"?Heroes.equipmentContent(d,profile,detailGearChoice,detailGearMessage):Heroes.content(d,detailTab);$("heroDetail").scrollTop=0;
 }
 function returnToHeroDetail(){switchScreen("heroes");drawHeroDetail()}
@@ -103,17 +127,17 @@ function closeHeroDetail(){
 }
 function beginFight(){const level=chosenLevel;if(!profile.lessonsSeen.includes(level)){const lesson=E.LESSONS[level-1];modal(lesson.title,"✦",'<p>'+escapeHTML(lesson.body)+'</p><div class="lesson-tip"><strong>Vyskúšaj v boji</strong><p>'+escapeHTML(lesson.tip)+'</p></div>',"DO BOJA","",()=>{profile.lessonsSeen.push(level);saveProfile();closeModal();startLevel(level)})}else startLevel(level)}
 function gear(from=screen){gearReturn=from;switchScreen("gear");drawGear()}
-function drawGear(msg=""){const ids=owned();$("gearList").innerHTML=profile.inventory.length?profile.inventory.map(id=>{const g=E.GEAR_BY[id],equipped=Object.keys(profile.equipment).find(h=>profile.equipment[h]===id);return '<article class="gear-item"><div class="gear-symbol">'+g.icon+'</div><div><strong>'+g.name+'</strong><p>'+g.desc+'</p><label>Vybaviť <select data-gear="'+id+'"><option value="">Bez hrdinu</option>'+ids.map(h=>'<option value="'+h+'" '+(equipped===h?'selected':'')+'>'+E.HERO[h].name+'</option>').join("")+'</select></label></div></article>'}).join(""):'<p>Predmety získavaš po porazení bossov a z udalostí.</p>';$("gearStatus").textContent=msg||"Predmet posilňuje hrdinu vo všetkých nasledujúcich súbojoch."}
+function drawGear(msg=""){const ids=owned();noticeAction("gearNotice",profile.unread.items.length,"Označiť predmety prezreté");$("gearList").innerHTML=profile.inventory.length?profile.inventory.map(id=>{const g=E.GEAR_BY[id],equipped=Object.keys(profile.equipment).find(h=>profile.equipment[h]===id);return '<article class="gear-item"><div class="gear-symbol">'+g.icon+'</div><div><strong>'+g.name+badge(profile.unread.items.includes(id))+'</strong><p>'+g.desc+'</p><label>Vybaviť <select data-gear="'+id+'"><option value="">Bez hrdinu</option>'+ids.map(h=>'<option value="'+h+'" '+(equipped===h?'selected':'')+'>'+E.HERO[h].name+'</option>').join("")+'</select></label></div></article>'}).join(""):'<p>Predmety získavaš po porazení bossov a z udalostí.</p>';$("gearStatus").textContent=msg||"Predmet posilňuje hrdinu vo všetkých nasledujúcich súbojoch."}
 function eventScreen(){const ev=profile.pendingEvent;if(!ev){map();return}const data=E.EVENTS[ev.type]||E.EVENTS[0];switchScreen("event");$("eventTitle").textContent=data.title;$("eventText").textContent=data.text;$("eventChoices").innerHTML=data.choices.map((x,i)=>'<button class="event-choice" data-choice="'+i+'"><span>'+["☕","▤","☾"][i]+'</span>'+escapeHTML(x)+'</button>').join("")}
 function comboText(){const combos=E.activeCombos(chosenTeam,E.stageOf(profile));return combos.length?combos.map(c=>'<div><strong>'+c.name+'</strong><small>'+c.desc+'</small></div>').join(""):"<small>Každý nový hrdina prináša ďalšie možné kombinácie.</small>"}
 
 function drawTeam(msg=""){const ids=owned(),l=E.LEVELS[chosenLevel-1];$("teamLevel").textContent="LEVEL "+l.id+" · "+l.boss+" · "+E.difficulty(profile.difficulty).label;$("teamCount").textContent=chosenTeam.length+"/3";$("teamFight").disabled=chosenTeam.length!==3;$("teamStatus").textContent=msg|| (chosenTeam.length===3?"Tím pripravený. Pasívne schopnosti sa aktivujú automaticky.":"Vyber ešte "+(3-chosenTeam.length)+" hrdinov.");
- $("teamGrid").innerHTML=E.HEROES.map(h=>{const open=ids.includes(h.id),on=chosenTeam.includes(h.id),unlock=E.LEVELS.find(l=>l.rescue===h.id),stats=E.heroStats(profile,h.id),hpBonus=E.permanentHp(profile);return '<div class="team-entry"><button class="team-card '+(on?'chosen ':'')+(!open?'unowned':'')+'" style="--hero-color:'+h.color+'" data-team="'+h.id+'" aria-pressed="'+on+'" '+(!open?'disabled':'')+'><span class="hero-art portrait '+h.id+'"></span><span class="team-state">'+(on?'✓':!open?'🔒':'＋')+'</span><span class="team-card-info"><strong>'+h.name+'</strong><small>'+ (open?h.role:'Level '+unlock.id)+'</small>'+(open?'<small class="team-hp">♥ '+stats.max+' HP'+(hpBonus?' · +'+hpBonus+' trvalo':'')+'</small><small class="team-passive">'+escapeHTML(h.passive)+'</small>':'')+'</span></button>'+(open?'<button class="team-detail-btn" data-team-detail="'+h.id+'" aria-label="Detail hrdinu '+h.name+'">Detail</button>':'')+'</div>'}).join("");$("teamCombo").innerHTML=comboText();
+ $("teamGrid").innerHTML=E.HEROES.map(h=>{const open=ids.includes(h.id),on=chosenTeam.includes(h.id),unlock=E.LEVELS.find(l=>l.rescue===h.id),stats=E.heroStats(profile,h.id),hpBonus=E.permanentHp(profile);return '<div class="team-entry"><button class="team-card '+(on?'chosen ':'')+(!open?'unowned':'')+'" style="--hero-color:'+h.color+'" data-team="'+h.id+'" aria-pressed="'+on+'" '+(!open?'disabled':'')+'><span class="hero-art portrait '+h.id+'"></span><span class="team-state">'+(on?'✓':!open?'🔒':'＋')+'</span><span class="team-card-info"><strong>'+h.name+badge(hasHeroNotice(h.id))+'</strong><small>'+ (open?h.role:'Level '+unlock.id)+'</small>'+(open?'<small class="team-hp">♥ '+stats.max+' HP'+(hpBonus?' · +'+hpBonus+' trvalo':'')+'</small><small class="team-passive">'+escapeHTML(h.passive)+'</small>':'')+'</span></button>'+(open?'<button class="team-detail-btn" data-team-detail="'+h.id+'" aria-label="Detail hrdinu '+h.name+'">Detail</button>':'')+'</div>'}).join("");$("teamCombo").innerHTML=comboText();
 }
 function shop(from=screen){shopReturn=from;switchScreen("shop");drawShop()}
-function drawShop(msg=""){const ids=owned(),h=E.heroStats(profile,shopHero),hpBonus=E.permanentHp(profile);$("shopCoins").textContent=profile.coins;$("shopHeroes").innerHTML=E.HEROES.map(x=>'<button class="shop-hero '+(x.id===shopHero?'active ':'')+(!ids.includes(x.id)?'unowned':'')+'" data-shop-hero="'+x.id+'" '+(!ids.includes(x.id)?'disabled':'')+' aria-label="'+x.name+(!ids.includes(x.id)?', zamknutá':'')+'"><span class="portrait '+x.id+'"></span><small>'+x.name+(!ids.includes(x.id)?' 🔒':'')+'</small></button>').join("");
+function drawShop(msg=""){const ids=owned(),h=E.heroStats(profile,shopHero),hpBonus=E.permanentHp(profile);noticeAction("shopNotice",unreadForHero(shopHero).length,"Označiť kúzla prezreté");$("shopCoins").textContent=profile.coins;$("shopHeroes").innerHTML=E.HEROES.map(x=>'<button class="shop-hero '+(x.id===shopHero?'active ':'')+(!ids.includes(x.id)?'unowned':'')+'" data-shop-hero="'+x.id+'" '+(!ids.includes(x.id)?'disabled':'')+' aria-label="'+x.name+(!ids.includes(x.id)?', zamknutá':'')+'"><span class="portrait '+x.id+'"></span><small>'+x.name+(!ids.includes(x.id)?' 🔒':'')+'</small>'+badge(unreadForHero(x.id).length>0)+'</button>').join("");
  $("shopHeroInfo").innerHTML='<strong style="color:'+h.color+'">'+h.name+' · '+h.role+'</strong><p>'+escapeHTML(h.bio)+'</p><p class="passive-copy">'+escapeHTML(h.passive)+'</p><small>♥ '+h.max+' HP'+(hpBonus?' (+'+hpBonus+' trvalo)':'')+' · ⚔ '+h.atk+' · ⬡ '+h.def+' · ✦ INT '+h.int+' · ↯ '+h.speed+' · CRIT '+h.crit+'%</small>';
- $("shopList").innerHTML=E.CARDS.filter(c=>c.hero===shopHero).map(c=>{const a=E.availability(profile,c),rank=a.rank,cost=E.upgradeCost(c,rank),next=E.effectiveCard(c,Math.min(rank+1,3)),current=E.effectiveCard(c,Math.max(rank,1));const label=a.locked?(a.stage===7?"Po kampani":"Kapitola "+a.stage):rank===3?"MAX":a.upgradeLocked?"Vyššia kapitola":(rank?"Vylepšiť":"Kúpiť")+'<span>◉ '+cost+'</span>';return '<article class="spell-row '+(a.locked?'spell-locked':'')+'"><div class="spell-symbol" style="color:'+h.color+'">'+c.icon+'</div><div class="spell-info"><div><strong>'+c.name+'</strong><span class="rank">'+(rank?'I'.repeat(rank):'🔒')+'</span><span class="spell-energy">'+c.cost+' ◆</span></div><p>'+(a.locked?'Odomkne sa ďalším postupom.':escapeHTML(E.describe(current)))+'</p>'+(rank>0&&rank<3&&!a.upgradeLocked?'<small>Ďalšia úroveň: '+escapeHTML(E.describe(next))+'</small>':'')+'</div><button data-buy="'+c.id+'" class="buy-btn" '+(a.locked||rank>=3||a.upgradeLocked||cost>profile.coins?'disabled':'')+'>'+label+'</button></article>'}).join("");
+ $("shopList").innerHTML=E.CARDS.filter(c=>c.hero===shopHero).map(c=>{const a=E.availability(profile,c),rank=a.rank,cost=E.upgradeCost(c,rank),next=E.effectiveCard(c,Math.min(rank+1,3)),current=E.effectiveCard(c,Math.max(rank,1));const label=a.locked?(a.stage===7?"Po kampani":"Kapitola "+a.stage):rank===3?"MAX":a.upgradeLocked?"Vyššia kapitola":(rank?"Vylepšiť":"Kúpiť")+'<span>◉ '+cost+'</span>';return '<article class="spell-row '+(a.locked?'spell-locked':'')+'"><div class="spell-symbol" style="color:'+h.color+'">'+c.icon+'</div><div class="spell-info"><div><strong>'+c.name+badge(profile.unread.cards.includes(c.id))+'</strong><span class="rank">'+(rank?'I'.repeat(rank):'🔒')+'</span><span class="spell-energy">'+c.cost+' ◆</span></div><p>'+(a.locked?'Odomkne sa ďalším postupom.':escapeHTML(E.describe(current)))+'</p>'+(rank>0&&rank<3&&!a.upgradeLocked?'<small>Ďalšia úroveň: '+escapeHTML(E.describe(next))+'</small>':'')+'</div><button data-buy="'+c.id+'" class="buy-btn" '+(a.locked||rank>=3||a.upgradeLocked||cost>profile.coins?'disabled':'')+'>'+label+'</button></article>'}).join("");
  $("shopStatus").textContent=msg||"Kapitola "+E.stageOf(profile)+" · Nové kúzla a vyššie úrovne sa odomykajú postupne.";
 
 }
@@ -256,7 +280,10 @@ $("gearList").addEventListener("change",ev=>{
  const r=b.value?commitEquipment(b.value,id):commitEquipment(previous,"");
  drawGear(r.ok?r.message:r.error);
 });
-$("eventChoices").addEventListener("click",ev=>{const b=ev.target.closest("[data-choice]");if(!b)return;const msg=E.resolveEvent(profile,Number(b.dataset.choice));if(msg){saveProfile();modal("Rozhodnutie","✦","<p>"+escapeHTML(msg)+"</p>","POKRAČOVAŤ","",()=>map())}});
+$("eventChoices").addEventListener("click",ev=>{const b=ev.target.closest("[data-choice]");if(!b)return;const oldItems=profile.inventory.length,choice=Number(b.dataset.choice);const msg=E.resolveEvent(profile,choice);if(msg){saveProfile();const loot=profile.inventory.length>oldItems?"NOVÁ VÝBAVA":choice===1&&msg.startsWith("Naučil si sa ")?"NOVÉ KÚZLO":"";modal("Rozhodnutie","✦",(loot?'<p class="loot-alert">'+badge(true)+' '+loot+'</p>':'')+"<p>"+escapeHTML(msg)+"</p>","POKRAČOVAŤ","",()=>map())}});
+$("heroSeen").addEventListener("click",()=>{if(screen==="heroes"&&acknowledgeNotices("heroes",[detailHero])){$("heroBack").focus();drawHeroDetail()}});
+$("shopNotice").addEventListener("click",()=>{if(screen==="shop"&&acknowledgeNotices("cards",unreadForHero(shopHero))){const y=$("shopList").scrollTop;drawShop();$("shopList").scrollTop=y;$("shopBack").focus()}});
+$("gearNotice").addEventListener("click",()=>{if(screen==="gear"&&acknowledgeNotices("items",profile.unread.items)){const y=$("gearList").scrollTop;drawGear();$("gearList").scrollTop=y;$("gearBack").focus()}});
 $("menuHeroes").addEventListener("click",()=>openHeroDetail());
 $("mapHeroes").addEventListener("click",()=>openHeroDetail());
 $("heroBack").addEventListener("click",()=>{if(screen==="heroes")closeHeroDetail()});
@@ -278,7 +305,11 @@ $("heroDetail").addEventListener("click",ev=>{
  }
  const b=ev.target.closest("[data-hero-action]");if(!b)return;
  const action=b.dataset.heroAction;
- if(action==="equipment"){changeHeroTab("equipment")}
+ if(action==="ack-items"||action==="ack-cards"){
+  const kind=action==="ack-items"?"items":"cards";
+  if(acknowledgeNotices(kind,kind==="items"?profile.unread.items:unreadForHero(detailHero))){const y=$("heroDetail").scrollTop;drawHeroDetail();$("heroDetail").scrollTop=y;$("heroDetail").focus()}
+ }
+ else if(action==="equipment"){changeHeroTab("equipment")}
  else if(action==="gear"){clearEquipmentChoice();gear("heroes")}
  else if(action==="shop"){shopHero=detailHero;shop("heroes")}
  else if(detailTab==="equipment"&&action==="cancel-equipment"){

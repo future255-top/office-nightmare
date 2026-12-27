@@ -5,6 +5,7 @@
 "use strict";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const statKeys=[["max","Max. HP","♥"],["atk","Sila","⚔"],["def","Obrana","⬡"],["int","Inteligencia","✦"],["speed","Rýchlosť","↯"],["crit","Kritický zásah","◈"]];
+const badge=on=>on?'<span class="new-badge">NEW</span>':"";
 const chapter=stage=>stage===7?"Po kampani":"Kapitola "+stage;
 
 // Read-only projection of the current profile; no save or combat mutations.
@@ -24,14 +25,16 @@ function snapshot(profile,id,team=profile.team){
     return {...c,partner,partnerName:E.HERO[partner].name,partnerOwned:owned.includes(partner),
       available:owned.includes(partner)&&stage>=c.stage,active:active.includes(c)};
   });
-  return {id,hero,stats,item,stage,owned,team:team.slice(),hpBonus:E.permanentHp(profile),cards,combos,availableCards:cards.filter(c=>c.rank>0).length};
+  const unread=E.normalizeUnread(profile);
+  return {id,hero,stats,item,stage,unreadHero:unread.heroes.includes(id),unreadCards:unread.cards.filter(c=>E.BY_ID[c].hero===id),unreadItems:unread.items,owned,team:team.slice(),hpBonus:E.permanentHp(profile),cards,combos,availableCards:cards.filter(c=>c.rank>0).length};
 }
 function roster(p,id,team){
-  const owned=E.unlockedHeroes(p);
+  const owned=E.unlockedHeroes(p),unread=E.normalizeUnread(p);
   return E.HEROES.map(h=>{
     const open=owned.includes(h.id),selected=id===h.id,inTeam=team.includes(h.id),level=E.LEVELS.find(l=>l.rescue===h.id);
+    const isNew=unread.heroes.includes(h.id)||unread.cards.some(c=>E.BY_ID[c].hero===h.id);
     const status=open?(inTeam?"V tíme":"Rezerva"):"Level "+level.id;
-    return '<button class="hero-roster-tile'+(selected?' active':'')+(!open?' unowned':'')+'" data-detail-hero="'+h.id+'" aria-label="'+esc(h.name)+', '+esc(open?status:"zamknutý, "+status)+'" aria-pressed="'+selected+'" '+(!open?'disabled':'')+' style="--hero-accent:'+h.color+'"><span class="portrait '+h.id+'" aria-hidden="true"></span><strong>'+esc(h.name)+'</strong><small>'+(open?'':'🔒 ')+esc(status)+'</small></button>';
+    return '<button class="hero-roster-tile'+(selected?' active':'')+(!open?' unowned':'')+'" data-detail-hero="'+h.id+'" aria-label="'+esc(h.name)+', '+esc(open?status:"zamknutý, "+status)+(isNew?", nové":"")+'" aria-pressed="'+selected+'" '+(!open?'disabled':'')+' style="--hero-accent:'+h.color+'"><span class="portrait '+h.id+'" aria-hidden="true"></span><strong>'+esc(h.name)+'</strong>'+badge(isNew)+'<small>'+(open?'':'🔒 ')+esc(status)+'</small></button>';
   }).join("");
 }
 // Compute a prospective assignment with the same engine as the real battle.
@@ -64,10 +67,11 @@ function equipmentList(d,profile,message){
     '<section class="hero-info-box hero-current-gear"><h3>Nasadený predmet</h3>'+itemSummary(d.item)+
     (d.item?'<button class="menu-secondary hero-action hero-remove-item" data-equipment-item="">Odobrať predmet</button>':'')+'</section>'+
     '<h3>Inventár · '+inventory.length+' predmetov</h3>'+
+    (d.unreadItems.length?'<button class="notice-action" data-hero-action="ack-items">Označiť predmety prezreté ('+d.unreadItems.length+')</button>':'')+
     (inventory.length?'<div class="hero-inventory">'+inventory.map(item=>{
       const holder=Object.keys(profile.equipment).find(h=>profile.equipment[h]===item.id),current=holder===d.id;
       const status=current?"Nasadený":holder?"Má ho: "+E.HERO[holder].name:"Voľný v inventári";
-      return '<button class="hero-inventory-item'+(current?' current':'')+'" data-equipment-item="'+item.id+'" '+(current?'disabled':'')+' aria-label="'+esc(item.name+', '+status)+'"><span class="hero-item-icon" aria-hidden="true">'+item.icon+'</span><span class="hero-item-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.desc)+'</small><span class="hero-item-status'+(current?' current':holder?' assigned':' free')+'">'+esc(status)+'</span></span><span class="hero-item-action">'+(current?'✓':'Porovnať')+'</span></button>';
+      return '<button class="hero-inventory-item'+(current?' current':'')+'" data-equipment-item="'+item.id+'" '+(current?'disabled':'')+' aria-label="'+esc(item.name+', '+status)+'"><span class="hero-item-icon" aria-hidden="true">'+item.icon+'</span><span class="hero-item-copy"><strong>'+esc(item.name)+badge(d.unreadItems.includes(item.id))+'</strong><small>'+esc(item.desc)+'</small><span class="hero-item-status'+(current?' current':holder?' assigned':' free')+'">'+esc(status)+'</span></span><span class="hero-item-action">'+(current?'✓':'Porovnať')+'</span></button>';
     }).join("")+'</div>':'<div class="hero-info-box"><p>Inventár je zatiaľ prázdny. Predmety získaš porážaním bossov a z udalostí.</p></div>')+
     '<button data-hero-action="gear" class="menu-secondary hero-action">Inventár všetkých hrdinov</button>';
 }
@@ -99,14 +103,15 @@ function overview(d){
   return '<h3>Štatistiky</h3><div class="hero-stats">'+statTiles+'</div>'+
     (d.hpBonus?'<p class="hero-hp-reward">♥ +'+d.hpBonus+' trvalých HP z kampane (už započítané)</p>':'')+
     '<section class="hero-info-box hero-passive"><h3>Pasívna schopnosť</h3><p>'+esc(d.hero.passive)+'</p></section>'+
-    '<section class="hero-info-box hero-equipment"><h3>Výbava</h3>'+(d.item?'<div class="hero-equipped"><span aria-hidden="true">'+d.item.icon+'</span><div><strong>'+esc(d.item.name)+'</strong><p>'+esc(d.item.desc)+'</p></div></div>':'<p>Bez nasadeného predmetu.</p>')+
+    '<section class="hero-info-box hero-equipment"><h3>Výbava</h3>'+(d.item?'<div class="hero-equipped"><span aria-hidden="true">'+d.item.icon+'</span><div><strong>'+esc(d.item.name)+badge(d.unreadItems.includes(d.item.id))+'</strong><p>'+esc(d.item.desc)+'</p></div></div>':'<p>Bez nasadeného predmetu.</p>')+
     '<button data-hero-action="equipment" class="menu-secondary hero-action">Spravovať výbavu</button></section>';
 }
 function abilities(d){
   return '<div class="hero-content-intro"><h3>Schopnosti · '+d.availableCards+' / '+d.cards.length+'</h3><p>Odomknuté karty sa pridávajú do balíka pri výbere hrdinu. Hodnoty zahŕňajú aktuálne štatistiky a rank, bez dočasných bojových bonusov.</p></div>'+
+    (d.unreadCards.length?'<button class="notice-action" data-hero-action="ack-cards">Označiť kúzla prezreté ('+d.unreadCards.length+')</button>':'')+
     '<div class="hero-abilities">'+d.cards.map(c=>{
       const status=c.rank?"Rank "+"I".repeat(c.rank)+(c.rank===3?" · MAX":""):c.locked?chapter(c.stage):c.price?"Kúpiť za "+c.price+" ◉":"Neodomknuté";
-      return '<article class="hero-ability'+(c.rank?'':' unavailable')+'" data-ability="'+c.id+'"><span class="hero-ability-icon" aria-hidden="true">'+c.icon+'</span><div><div class="hero-ability-head"><strong>'+esc(c.name)+'</strong><span>◆ '+c.cost+'</span></div><small class="hero-ability-status">'+esc(status)+(c.rank?' · Odomknuté':c.locked?' · Zamknuté':' · Dostupné v obchode')+'</small><p>'+(!c.rank?'<span class="hero-preview">Náhľad rank I: </span>':'')+esc(c.description)+'</p></div></article>';
+      return '<article class="hero-ability'+(c.rank?'':' unavailable')+'" data-ability="'+c.id+'"><span class="hero-ability-icon" aria-hidden="true">'+c.icon+'</span><div><div class="hero-ability-head"><strong>'+esc(c.name)+badge(d.unreadCards.includes(c.id))+'</strong><span>◆ '+c.cost+'</span></div><small class="hero-ability-status">'+esc(status)+(c.rank?' · Odomknuté':c.locked?' · Zamknuté':' · Dostupné v obchode')+'</small><p>'+(!c.rank?'<span class="hero-preview">Náhľad rank I: </span>':'')+esc(c.description)+'</p></div></article>';
     }).join("")+'</div><button data-hero-action="shop" class="menu-secondary hero-action">Otvoriť obchod schopností</button>';
 }
 function combos(d){
@@ -117,5 +122,5 @@ function combos(d){
     }).join(""):'<div class="hero-info-box"><p>Tento hrdina zatiaľ nemá vlastné kombo.</p></div>');
 }
 function content(d,tab){return tab==="abilities"?abilities(d):tab==="combos"?combos(d):overview(d)}
-return {snapshot,roster,content,equipmentPlan,equipmentContent,escape:esc};
+return {snapshot,roster,content,equipmentPlan,equipmentContent,badge,escape:esc};
 });

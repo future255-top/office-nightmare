@@ -60,7 +60,14 @@ for(let level=1;level<=6;level++){
  }
  assert.equal(run("state.phase"),"victory","level "+level);assert.equal(el("game").dataset.screen,"story");assertImage();assert(el("storyReward").textContent.includes(E.LEVELS[level-1].rescue[0].toUpperCase()+E.LEVELS[level-1].rescue.slice(1)));click("storyNext");
  if(level<6){assert.equal(el("game").dataset.screen,"event");click("eventChoices",{closest:()=>({dataset:{choice:"0"}})});assert.equal(run("E.permanentHp(profile)"),4*level);assert(el("modalContent").innerHTML.includes("+"+4*level+" HP"));assert.equal(E.permanentHp(JSON.parse(store.get("office-nightmare-profile-v3"))),4*level);click("modalPrimary")}
- assert.equal(el("game").dataset.screen,"map");assert.equal(run("profile.completed.length"),level);assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,Math.max(0,5-level));
+ assert.equal(el("game").dataset.screen,"map");assert.equal(run("profile.completed.length"),level);
+ if(level===1){
+  assert(el("storyReward").textContent.startsWith("NEW ·"));assert(Number(el("mapHeroes").dataset.newCount)>0);
+  click("mapHeroes");detailClick("heroRoster","detailHero","elixir");assert(!el("heroSeen").classList.contains("hidden"));click("heroSeen");assert(el("heroSeen").classList.contains("hidden"));assert(!run("profile.unread.heroes.includes('elixir')"));
+  detailClick("heroTabs","heroTab","abilities");assert(el("heroDetail").innerHTML.includes("NEW"));const other=run("profile.unread.cards.filter(c=>E.BY_ID[c].hero!=='elixir').length");detailClick("heroDetail","heroAction","ack-cards");assert(!el("heroDetail").innerHTML.includes("NEW"));assert.equal(run("profile.unread.cards.length"),other);
+  detailClick("heroTabs","heroTab","equipment");assert(el("heroDetail").innerHTML.includes("NEW"));const saved=store.get("office-nightmare-profile-v3");storageFail=true;detailClick("heroDetail","heroAction","ack-items");storageFail=false;assert.equal(el("modalTitle").textContent,"Uloženie sa nepodarilo");assert.equal(store.get("office-nightmare-profile-v3"),saved);assert(run("profile.unread.items.includes('mouse')"));click("modalPrimary");detailClick("heroDetail","heroAction","ack-items");assert(!run("profile.unread.items.length"));assert.equal(el("mapGear").dataset.newCount,"");click("heroBack");
+ }
+assert.equal((el("mapRooms").innerHTML.match(/room-mystery/g)||[]).length,Math.max(0,5-level));
 }
 assert.equal(run("E.unlockedHeroes(profile).length"),9);assert.equal(run("profile.inventory.length"),6);assert.equal(run("profile.lessonsSeen.length"),6);click("mapGear");assert.equal(el("game").dataset.screen,"gear");assert(el("gearList").innerHTML.includes("Blesková myš"));el("gearList").handlers.change({target:{dataset:{gear:"mouse"},value:"ember"}});assert.equal(run("profile.equipment.ember"),"mouse");click("gearBack");
 run("chosenLevel=2;drawMap()");click("mapHeroes");assert.equal(el("heroCount").textContent,"9 / 9 odomknutých");
@@ -92,7 +99,7 @@ const gearFinal=JSON.parse(store.get("office-nightmare-profile-v3"));assert.deep
 run("chosenLevel=2;drawMap()");click("rescueReplay");assertImage();assert.equal(el("storyTitle").textContent,"Proroctvo reportov");click("storyNext");assert.equal(run("chosenLevel"),2);
 // Reload the actual controller from localStorage and check the same effective HP in roster/shop/replay.
 const reload=vm.createContext({...sandbox});vm.runInContext(fs.readFileSync("dist/game.js","utf8"),reload);
-const after=code=>vm.runInContext(code,reload);assert.equal(after("E.permanentHp(profile)"),20);assert.equal(after("profile.completed.length"),6);assert.equal(after("profile.equipment.nox"),"coffee");assert.equal(after("E.heroStats(profile,'nox').max"),52);
+const after=code=>vm.runInContext(code,reload);assert.equal(after("E.permanentHp(profile)"),20);assert.equal(after("profile.completed.length"),6);assert.equal(after("profile.equipment.nox"),"coffee");assert.deepEqual(JSON.parse(JSON.stringify(after("profile.unread"))),gearFinal.unread);assert.equal(after("E.heroStats(profile,'nox').max"),52);
 click("menuShop");assert(el("shopHeroInfo").innerHTML.includes("+"+20+" trvalo"));assert(el("shopHeroInfo").innerHTML.includes("♥ "+after("E.heroStats(profile,shopHero).max")+" HP"));click("shopBack");
 click("startGame");after("chosenLevel=1;drawMap()");click("enterLevel");assert(el("teamGrid").innerHTML.includes("+20 trvalo"));click("teamFight");assert.equal(el("game").dataset.screen,"battle");for(const h of after("state.heroes"))assert.equal(h.max,E.heroStats(after("profile"),h.id).max);
 // Lose an actual battle by skipping all turns (without changing the real profile).

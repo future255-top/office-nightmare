@@ -1,5 +1,16 @@
 # Stav k 27.12.2026
 
+## Checkpoint 02.3 – Hero Management: NEW a loot upozornenia
+- Stav: bloky 01 a 02 dokončené (02.1–02.3); 2/8 celých aktualizačných blokov.
+- Verzia hry v1.3, Sites verzia 13, zdrojový commit c609ddbd370d69b63696087abdb9a78f971ad4be; úspešne publikované na existujúcom playtest URL s verejným prístupom.
+- Záloha v1.2 pred zásahom: Sites commit 1e34da27dad1515b7367c283034b5a1f48ae9b43, GitHub commit 4e2c29801147d7bd8e9590fa03c3bd054a3391c9; ZIP archív vytvorený a overený.
+- Profil v6 rozšírený o validované deduplikované unread skupiny heroes/items/cards. Staršie save bez unread začínajú bez retroaktívnych noviniek; existujúci progres zostáva. Prvé víťazstvo označí zachráneného hrdinu, skutočne pridaný predmet a novo dostupné karty; nové naučené/kúpené kúzlo a event loot tiež. Replay či upgrade ranku nevytvorí nové označenie, coin fallback tiež nie. Príbeh záchrany a potvrdenie udalosti zobrazujú NEW na skutočných odmenách.
+- Počítadlá na menu/mape, NEW na portrétoch, kartách schopností a predmetoch v detaile, zostave, obchode a inventári. Explicitné potvrdenie hrdinu, kúziel vybraného hrdinu alebo všetkých predmetov; samotné prezeranie, porovnávanie, vybavenie ani navigácia neodstránia upozornenia. Prečítanie uložené pred zmenou v pamäti; pri neúspešnom zápise zostáva NEW a zobrazí sa chyba. Nová hra resetuje aj unread. Jeden predmet na hrdinu zachovaný; návrh viacerých slotov odložený do bloku 06 na rozhodnutie o balanse/migrácii.
+- Zmenené: dist/engine.js, dist/game.js, dist/hero-detail.js, dist/heroes.css, dist/index.html, tests/controller.test.cjs, tests/notifications.test.cjs (nový).
+- Test: `node --test tests/*.test.cjs` – 11/11 PASS, vrátane všetkých 6 prvých výhier, duplikátov/replay, kúpy a upgradu, event loot/kúzla, starého aj poškodeného save, selektívneho prečítania, chyby zápisu, reload/reset. `node tests/difficulty.test.cjs --verify` – PASS (100/99/84 zo 100 simulovaných kampaní; 600/621/761 pokusov; nezmenené). Syntax a diff whitespace PASS.
+- Browser QA 320×568 starý dokončený profil a detail bez falošných NEW; 390×844 označenie Elixir, jej Green Bolt a dvoch predmetov, Oracle zostáva nový; 510×936 Oracle Forecast v detaile a obchode, potvrdenie kúzla a inventár. Po reloade počítadlá 0/2/3 podľa samostatných testovacích profilov. Fyzický mobil neoverený; testovacie fixture odstránené pred publikovaním.
+- Ďalší blok 03 Heroes Reborn: 03.1 audit pôvodných referencií Oracle a Hex a úprava vzhľadu/atlasov bez mechanických zmien, rozdeliť tvorbu grafiky a integráciu podľa rozsahu. Aurora následne samostatný podblok.
+
 ## Checkpoint 02.2 – Hero Management: správa výbavy a porovnanie
 - Stav: 01 dokončený, 02.1–02.2 dokončené; 1/8 celých aktualizačných blokov.
 - Verzia hry v1.2, Sites verzia 12, zdrojový commit 1e34da27dad1515b7367c283034b5a1f48ae9b43; úspešne publikované na existujúcom playtest URL s verejným prístupom.
