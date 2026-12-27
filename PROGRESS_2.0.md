@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3c3a revízia A2: bojové rozhranie a výber cieľa (čaká na schválenie)
+- V chate predložený upravený 16:9 obrazový mockup A2, zachováva layout, veľkosť Excel Hydry a otvorenú kanceláriu z návrhu A. Chronos pôsobí mladšie s plnými vlasmi, červené čísla a matice, prívesok Σ namiesto hodiniek; dve jeho viditeľné karty Absolútna hodnota a Súčet hodnôt majú nové matematické námety. Tri živé postavy sú po prvom kliku na Validáciu dát označené modrým obrysom a tenkým kruhom na podlahe, výzva Vyber hrdinu, boss nie je platný cieľ. Energia 4/4 a pôvodné HP: karta sa ešte nepoužila. Pri útočnej karte zobraziť analogicky iba platného bossa farbou vybranej karty; samostatný efektový/animovaný náhľad pred výrobou. Návrh A2 je revízia A, nie finálne art assety ani 3D modely.
+- Stav: **A2 čaká na výslovné schválenie** (alebo ďalšiu revíziu). Do schválenia neimplementovať nové vizuály. Herný kód aj 1.x nezmenený; dokumentačný checkpoint, obrázok ostáva v chate/Library, nie verejný GitHub.
+
 ## 2026-12-27 – Chronos: matematické kúzla a vizuálne zadanie
 - Používateľ výslovne žiada čísla a funkcie namiesto časových kúziel. Chronos zostáva červený fighter s rovnakými štatistikami a herným menom. Katalóg aktualizovaný: Absolútna hodnota (1, 9 útok), Náhodná vzorka (1, 2 karty), Súčet hodnôt (2, 14 útok), Maticový súčin (3, 21 útok, odomykateľná). Matematické originálne art námety bez hodín/kalendára. Interné ID, art ID, náklady, efekty, ranky, ciele a schémy ostali identické; netreba migráciu profilu.
 - Pred zásahom 36/36 v2 blobov zhodných s GitHub checkpointom 6cf9935259bb59fb4451f889cf89e182dcffb396. Záloha Office_Nightmares_v2_before_chronos_math.tar.gz SHA256 e5457a5ca8a3a9a49fe2ef183a139cbca4deaa62a212eb7ebecfdc0790f2e787.

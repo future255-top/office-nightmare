@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: revízia vizuálu HUD A2 (návrh, bez implementácie)
+- Predložený v chate upravený mockup bojového rozhrania s matematickým Chronosom, mladšou siluetou a výberom platného spojenca pri podpornej karte. Čaká na schválenie; kód a verejný playtest 1.x nezmenené.
+
 ## 2026-12-27 – 2.0: Chronos matematický fighter (nepublikovaný)
 - Štyri kúzla premenované a art námety zmenené z času na matematiku: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin. ID, herné hodnoty a profily nezmenené; 78/78 testov, build, 3/3 runtime, 1 056 regresných simulácií s identickými výsledkami. Vizuálny návrh postavy a art zostávajú na schválenie, bez zásahu do v1.x.
 
