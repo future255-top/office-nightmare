@@ -1,13 +1,11 @@
-# Existujúca hra – stav podľa playtestu a konverzácie
+# Existujúca hra – overený stav zdroja 27.12.2026
 
-- Názov: Office Nightmares (pôvodne Office Hunt).
-- Playtest: https://office-nightmare-playtest.dewybiscuit2.chatgpt.site
-- Fantasy kartová RPG: hráč vyberá troch hrdinov, bojuje proti bossom, získava mince, odmeny a výbavu. Existuje obtiažnosť Medium, prológ, výbava a kombinované útoky.
-- Excel Hydra je prvý boss a je súčasťou prológu. Má tri hlavy. Samostatné mechaniky hláv majú byť odstránené.
-- Používateľ dohral Medium a hodnotí ho ako príliš ľahké. Záložku Výbava si počas hry nevšimol.
-- Viditeľná kombinácia Time Bolt + Ember Strike; úplnosť ďalších kombinácií neoverená.
-- Odmena +4 HP po bossovi: podozrenie, že sa nepripisuje správne. Neoverené.
-- Boss 2 sa predtým občas nenačítal, následne používateľ potvrdil funkčné obrázky. Regresný test.
-- Temporal Fracture má nepríjemný zvuk podľa používateľa.
-- Známe názvy hrdinov: Chronos, Ember, Aegis, Elixir, Nox, Oracle, Hex. Predpokladaný aktuálny počet 9, úplný roster neoverený. Aurora bude desiata.
-- Originálny zdroj, presné štatistiky, technológia, assety, uložené dáta a aktuálne nasadenie neboli získané ani nezávisle overené. Tento balík NIE JE záloha samotnej hry.
+- Názov: Office Nightmares. Playtest: https://office-nightmare-playtest.dewybiscuit2.chatgpt.site
+- Originálny zdroj: c224903db07cfd14e4254adf5fde3178b68e63ef, statický HTML/CSS/JS v dist/. Assets v dist/assets/ (grafika a audio), testy v tests/.
+- 9 hrdinov: Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus. 63 kariet, 5 existujúcich kômb.
+- 6 bossov: Excel Hydra, Report Wraith, Deadline Titan, Closing Colossus, Project Chimera, Audit Archon.
+- Obtiažnosti easy/normal/hard (Ľahká/Stredná/Ťažká). Existujú perzistentný progres, odmeny, obchod s kúzlami, výbava, voľby udalostí, prológ a záchranné scény.
+- Hydra má tri individuálne ciele, samostatné HP a mechaniky; plán: jediný spoločný cieľ pri zachovaní troch hláv vo vizuáli.
+- +4 HP je v súčasnom kóde dočasná odmena viazaná na konkrétny nasledujúci level; permanentná odmena je zatiaľ otvorená požiadavka.
+- V baseline zdroji boli spustené všetky šesť testovacích súborov úspešne. Manuálny browser test a vizuálny audit rozloženia ešte nie sú vykonané.
+- Ostatné otvorené požiadavky viď BACKLOG.md a ROADMAP.md.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b21">
+<title>Office Nightmare | After Hours</title>
+<meta name="description" content="Originálne mobilné kartové RPG. Zostav taktiku a poraz príšery nočnej kancelárie.">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="v2.css?v=5">
+<link rel="stylesheet" href="v3.css?v=5">
+<link rel="stylesheet" href="v4.css?v=5">
+<link rel="stylesheet" href="v5.css?v=5">
+<script src="engine.js?v=5" defer></script>
+<script src="motion.js?v=5" defer></script>
+<script src="audio.js?v=5" defer></script>
+<script src="game.js?v=5" defer></script>
+</head>
+<body>
+<main id="game" class="game" data-screen="menu" aria-label="Office Nightmare">
+<section id="menuScreen" class="menu-screen">
+  <div class="menu-nav"><span>AFTER HOURS v0.5</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
+  <div class="menu-art"></div>
+  <div class="menu-bottom">
+    <div class="title-lockup"><span class="title-mark">◈</span><h1>OFFICE<span>NIGHTMARE</span></h1><p>Kancelária ožíva po zotmení.</p></div>
+    <div class="menu-progress"><span id="menuProgress">0 / 6 bossovia</span><div class="menu-track"><div id="menuProgressBar"></div></div></div>
+    <button id="menuDifficulty" class="menu-difficulty">Vybrať obtiažnosť</button><button id="startGame" class="menu-play">HRAŤ <span>◈</span></button>
+    <div class="menu-links"><button id="menuShop" class="menu-secondary">Obchod · <span id="menuCoins">0</span> ◉</button><button id="menuGear" class="menu-secondary">Výbava</button><button id="menuStory" class="menu-secondary">Príbeh</button><button id="menuHelp" class="menu-secondary">Ako hrať</button></div>
+  </div>
+</section>
+<section id="mapScreen" class="map-screen hidden" aria-label="Mapa kancelárie">
+  <div class="map-top"><button id="mapBack" class="icon-btn map-back" aria-label="Späť do menu">‹</button><div><h2>NOČNÁ KANCELÁRIA</h2><p id="mapProgress">0 / 6 bossovia porazení</p></div><button id="mapSound" class="icon-btn" aria-label="Zvuk">♫</button></div>
+  <div class="map-tools"><span class="wallet">◉ <b id="mapCoins">0</b> coinov</span><button id="mapGear" class="menu-secondary">Výbava</button><button id="mapShop" class="menu-secondary">Obchod schopností</button></div><div class="map-floor"><div class="map-wall"></div><div class="floor-path"></div><div id="mapRooms" class="map-rooms"></div><div class="floor-entry">VSTUP</div></div>
+  <div class="level-detail"><div id="mapSelection"><strong>Vyber miestnosť</strong><p>Poraz bossa a odomkni ďalší level.</p></div><button id="rescueReplay" class="menu-secondary rescue-replay hidden">Pozrieť oslobodenie hrdinu</button><button id="enterLevel" class="menu-play">VSTÚPIŤ DO SÚBOJA <span>⚔</span></button></div>
+</section>
+<section id="difficultyScreen" class="difficulty-screen sub-screen" aria-label="Obtiažnosť">
+<div class="sub-top"><button id="difficultyBack" class="icon-btn">‹</button><div class="sub-heading"><h2>VYBER OBTIAŽNOSŤ</h2><p>Môžeš ju zmeniť v hlavnom menu.</p></div></div>
+<div class="difficulty-art"></div>
+<div id="difficultyChoices" class="difficulty-choices">
+<button data-difficulty="easy" class="diff-card easy"><span class="diff-icon">⬡</span><span><strong>Ľahká</strong><small>Slabšie útoky a menej životov bossov. Ideálna na príbeh.</small></span><i>›</i></button>
+<button data-difficulty="normal" class="diff-card normal"><span class="diff-icon">⚔</span><span><strong>Stredná</strong><small>Silnejší bossovia a druhá fáza. Obrana a vylepšovanie sú dôležité.</small></span><i>›</i></button>
+<button data-difficulty="hard" class="diff-card hard"><span class="diff-icon">✴</span><span><strong>Ťažká</strong><small>Odolní bossovia, silné kúzla. Vyžaduje premyslený tím.</small></span><i>›</i></button>
+</div><p class="screen-hint">Odomknutí hrdinovia, schopnosti a coiny zostávajú zachované.</p>
+</section>
+<section id="storyScreen" class="story-screen sub-screen" aria-label="Príbeh">
+<div class="sub-top"><span id="storyEpisode">PROLÓG</span><button id="storySkip" class="menu-secondary">Preskočiť</button></div>
+<div class="story-picture"><img id="storyArt" alt=""><div id="storyPager" class="story-pager"></div></div>
+<div class="story-copy"><h2 id="storyTitle"></h2><p id="storyNarration"></p><div class="dialogue"><strong id="storySpeaker"></strong><p id="storyDialogue"></p></div><div id="storyReward" class="story-reward hidden"></div></div>
+<div class="story-nav"><button id="storyPrev" class="menu-secondary">‹</button><button id="storyShop" class="menu-secondary hidden">Obchod</button><button id="storyNext" class="menu-play">ĎALEJ ›</button></div>
+</section>
+<section id="teamScreen" class="team-screen sub-screen" aria-label="Výber tímu">
+<div class="sub-top"><button id="teamBack" class="icon-btn">‹</button><div class="sub-heading"><h2>ZOSTAV TÍM</h2><p id="teamLevel"></p></div><span class="wallet" id="teamCount">3/3</span></div>
+<p class="screen-hint">Vyber presne troch hrdinov. Každý prináša vlastné karty.</p>
+<div id="teamGrid" class="team-grid"></div><div id="teamCombo" class="combo-list"></div><p id="teamStatus" class="screen-hint"></p><button id="teamFight" class="menu-play">DO BOJA ⚔</button>
+</section>
+<section id="shopScreen" class="shop-screen sub-screen" aria-label="Obchod schopností">
+<div class="sub-top"><button id="shopBack" class="icon-btn">‹</button><div class="sub-heading"><h2>OBCHOD</h2><p>Schopnosti hrdinov</p></div><span class="wallet">◉ <b id="shopCoins">0</b></span></div>
+<button id="shopGear" class="menu-secondary">Výbava hrdinov</button><div id="shopHeroes" class="shop-heroes"></div><div id="shopHeroInfo" class="shop-hero-info"></div><div id="shopList" class="shop-list"></div><p id="shopStatus" class="screen-hint" aria-live="polite">Kúp nové kúzla alebo zvýš ich úroveň. Zakúpené karty sa pridajú do balíka.</p>
+</section>
+<section id="gearScreen" class="gear-screen sub-screen"><div class="sub-top"><button id="gearBack" class="icon-btn">‹</button><div class="sub-heading"><h2>VÝBAVA</h2><p>Jeden predmet na hrdinu</p></div></div><div id="gearList" class="gear-list"></div><p id="gearStatus" class="screen-hint"></p></section>
+<section id="eventScreen" class="event-screen sub-screen"><div class="sub-top"><h2>MEDZI SÚBOJMI</h2><span class="wallet">✦</span></div><div class="event-art"></div><h2 id="eventTitle"></h2><p id="eventText"></p><div id="eventChoices" class="event-choices"></div></section>
+<header class="topbar battle-ui">
+  <div class="brand"><button id="battleBack" class="icon-btn back-btn" aria-label="Späť na mapu">‹</button><div><h1>OFFICE <span>NIGHTMARE</span></h1><p id="sceneSub">LEVEL 1 · OPEN SPACE</p></div></div>
+  <div class="top-actions"><span id="round" class="turn-badge" aria-live="polite">ŤAH 1</span><button id="sound" class="icon-btn" title="Zvuk" aria-label="Vypnúť zvuk">♫</button><button id="help" class="icon-btn" title="Pravidlá" aria-label="Pravidlá">?</button></div>
+</header>
+<section class="battle battle-ui" id="battle" aria-label="Bojisko" data-level="1">
+  <div class="arena-art"></div><div class="arena-glow"></div>
+  <canvas id="actors" class="actors" aria-hidden="true"></canvas>
+  <div class="arena-vignette"></div>
+  <div id="combatFx" class="combat-fx" aria-hidden="true"></div><div id="targetFx" class="target-fx" aria-hidden="true"></div>
+  <div class="boss-hud" id="bossHud">
+    <div id="bossPortrait" class="boss-portrait"></div>
+    <div class="boss-infos"><div class="boss-head"><strong id="bossName">EXCEL HYDRA</strong><span id="bossHp">58 / 58</span></div><div class="hp-rail boss-rail"><div id="bossBar"></div></div><div id="bossStatus" class="boss-status"></div><div id="bossHeads" class="boss-heads"></div></div>
+  </div>
+  <div class="intent" id="intent"><span class="intent-symbol">⚔</span><div><small>ĎALŠÍ ÚTOK</small><strong>Uhryznutie</strong></div><span class="intent-num">8</span></div>
+  <div class="combat-text" id="combatText" aria-live="polite"></div>
+  <div class="scene-foot"><span class="scene-label" id="sceneLabel"><span></span> SÚBOJ 01 · OPEN SPACE</span><button id="history" class="history-btn">Priebeh</button></div>
+</section>
+<section class="party battle-ui" id="party" aria-label="Tvoj tím"></section>
+<section class="command battle-ui" aria-label="Karty a akcie">
+  <div class="command-head"><div class="energy"><span class="gem">◆</span><strong id="energy">5 / 5</strong><span id="energyPips" class="pips" aria-hidden="true"></span></div><div class="deck-meta"><span id="drawCount">Ťahací 7</span><span id="discardCount">Odkladací 0</span></div></div>
+  <div id="comboHint" class="combo-hint"></div><div class="hand-hint"><strong>KARTY V RUKE</strong><span>Potiahni do strán</span></div>
+  <div id="hand" class="hand" aria-label="Karty v ruke"></div>
+  <div id="detail" class="detail" aria-live="polite"><div class="detail-icon">◈</div><div><strong>Vyber kartu</strong><p>Na kartách vidíš cenu energie. Potom použi jej schopnosť.</p></div></div>
+  <div class="actions"><button id="play" class="btn use" disabled>POUŽIŤ KARTU</button><button id="end" class="btn end">UKONČIŤ ŤAH</button></div>
+</section>
+<div id="modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><div class="modal-sigil" id="modalSigil">◈</div><h2 id="modalTitle">Office Nightmare</h2><div id="modalContent"></div><button id="modalPrimary" class="btn primary">Pokračovať</button><button id="modalSecondary" class="btn secondary hidden">Nový súboj</button></div>
+</div>
+</main>
+</body>
+</html>

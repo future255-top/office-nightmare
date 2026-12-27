@@ -1,6 +1,6 @@
 # Schválené požiadavky a návrhy (18 bodov)
 
-- [ ] 01 Získať kompletný originál, zálohovať kód, assety, audio a mechaniky; repozitár future255-top/office-nightmare.
+- [x] 01 Získaný originál Sites c224903; záloha ZIP s kódom, grafikou a audiom; 61 identických blobov v GitHube; baseline 6/6 testov. (2026-12-27)
 - [ ] 02 Oracle a Hex: upraviť vzhľad podľa referencií, odlíšiť postavy, zachovať schopnosti a štýl; portréty aj bojové modely.
 - [ ] 03 Aurora: desiata hrdinka, bielo-zlatý odev, tyrkysová svetelná mágia, Support/DPS. Dawnlight: každá tretia karta chráni najslabšieho spojenca; Solar Flare: damage; Radiant Shield: ochrana; Prism Burst: damage + team heal; Rising Sun: silný útok + dočasný buff. Vybalansovať.
 - [ ] 04 Bojové UI: väčší boss, menšie informačné panely, hrdinovia aj boss vždy viditeľní, stabilná veľkosť bojiska s kartami aj bez nich, celý text pasívnych schopností pri výbere.
