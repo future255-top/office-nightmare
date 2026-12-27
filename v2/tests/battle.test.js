@@ -45,14 +45,14 @@ function conserve(s) {
   assert.ok(s.hand.concat(s.draw,s.discard).every(id=>hero(s,CARD_BY_ID[id].heroId).hp>0));
 }
 
-test('catalog has exactly four heroes, distinct roles/colors, twelve starter cards, two bosses, unique art IDs',()=>{
-  assert.equal(HEROES.length,4);assert.equal(CARDS.length,12);assert.equal(BOSSES.length,2);
+test('catalog has exactly four heroes, distinct roles/colors, twelve starter and four unlockable cards, two bosses, unique art IDs',()=>{
+  assert.equal(HEROES.length,4);assert.equal(CARDS.length,16);assert.equal(CARDS.filter(c=>c.starter).length,12);assert.equal(BOSSES.length,2);
   assert.deepEqual(new Set(HEROES.map(h=>h.role)),new Set(['tank','fighter','support']));
   assert.equal(new Set(HEROES.map(h=>h.color)).size,4);
   assert.equal(HERO_BY_ID.chronos.colorName,'červená');
-  assert.equal(new Set(CARDS.map(c=>c.id)).size,12);
-  assert.equal(new Set(CARDS.map(c=>c.artId)).size,12);
-  assert.equal(new Set(CARDS.map(c=>c.artConcept)).size,12);
+  assert.equal(new Set(CARDS.map(c=>c.id)).size,16);
+  assert.equal(new Set(CARDS.map(c=>c.artId)).size,16);
+  assert.equal(new Set(CARDS.map(c=>c.artConcept)).size,16);
   HEROES.forEach(h=>assert.equal(starterCards(h.id).length,3));
   assert.equal(HERO_BY_ID.aegis.maxHp,48);
   assert.equal(HERO_BY_ID.ember.atk,9);

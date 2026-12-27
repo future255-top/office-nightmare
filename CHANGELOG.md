@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27 – 2.0: 2.01.3b progres (nepublikovaný)
+- Štyri odomykateľné slovenské analytické kúzla, rank II, odmeny za prvé víťazstvá, otvorenie druhého levelu, retry a izolovaný profil s potvrdeným resetom; validácia, ochrana stale pokusu a duplicitnej odmeny. 37/37 testov, základ 508/512 výhier; vetvená kampaň 32/32 Hydra a 506/512 Keeper, 0 timeoutov, build PASS. UI/finálny art a fyzický mobil ešte otvorené; balans pracovný.
+- Obnovený celý backlog z predchádzajúceho checkpointu po dokumentačnej regresii; žiadny zásah do pôvodného playtestu.
+
 ## 2026-12-27 – 2.0: 2.01.3a izolovaný bojový engine (nepublikovaný)
 - Katalóg štyroch hrdinov, dvanástich unikátnych štartovných slovenských kariet a dvoch bossov, deterministické JSON pravidlá boja, role, energia, kopy kariet, shield/heal/damage/burn/weaken, boss intent a fázy. 21/21 unit testov, 512 simulácií (508 výhier / 4 prehry), build a regresný browser smoke PASS. Nové HP bossov čisto pracovné, nie finálny balans. Karty nemajú zatiaľ obrázky; progres, UI a 3D napojenie otvorené. Pôvodný playtest nezmenený.
 

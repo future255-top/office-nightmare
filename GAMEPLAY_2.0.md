@@ -1,6 +1,6 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
-Stav 27.12.2026: základný izolovaný engine 2.01.3a implementovaný a otestovaný, ďalšie karty, upgrade, progres, UI a 3D modely zatiaľ nie. Balans ostáva pracovný; výsledky v [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md).
+Stav 27.12.2026: izolovaný engine 2.01.3a a progres 2.01.3b implementované a otestované. UI, finálny art a 3D modely zatiaľ nie; balans pracovný. Výsledky [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md) a [v2/PROGRESSION_BASELINE.md](v2/PROGRESSION_BASELINE.md).
 
 ## Rozsah prvej hrateľnej verzie (MVP)
 - Používateľ výslovne obmedzil prvú verziu na **4 hrdinov, 2 bossov**, kartové kúzla a základný progres. Nevyrábať zvyšné modely, bossov, arény, karty ani veľký systém kômb pred schválením tejto verzie.
@@ -35,12 +35,13 @@ Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každ�
 | elixir-hodnoty | Elixir | Doplnenie hodnôt | 2 | liečenie 5 HP každému živému | zelené svetlo vypĺňa prázdne bunky |
 | elixir-korekcia | Elixir | Korekcia výstupu | 1 | 5 damage a 3 štít zvolenému spojencovi | zelený lúč opravuje poškodený výstup |
 
-## Progres – ďalšie 4 karty, návrh pre prvé 2 levely
-Po výhre nad Hydrou získaj odmenu: odomkni jednu novú kartu vybraného hrdinu alebo vylepši jednu existujúcu. Zároveň odomkni druhého bossa. Pri ďalšom postupe/odmene sprístupni ďalšie schopnosti, nikdy bezhranične nafukovať balík. Návrh: 4 odomykateľné karty celkovo v prototype (16 unikátnych ilustrácií spolu), jedna per hrdina, rank II mení efekt karty v predvídateľnej miere, bez ďalšej ilustrácie tej istej schopnosti; upgrade je vizuálne viditeľný rámcom/rankom. Vylepšenia zachovať pri prehre a reštarte; nová hra po potvrdení resetuje výhradne 2.0 profil. Rozhodnúť, ako hráč vybavuje odomknuté karty a získava ďalšie odmeny bez exploitu.
-- Chronos: **Uzávierka obdobia** – silný časový zásah.
-- Aegis: **Ochrana dátového skladu** – presmeruje najbližší jednotarget útok na tank (neovplyvní plošný útok).
-- Ember: **Zlyhanie makra** – silné spálenie v nasledujúcich ťahoch.
-- Elixir: **Automatická obnova** – postupné liečenie.
+## Progres – ďalšie 4 karty (implementovaný pracovný model)
+Za prvú výhru nad Hydrou aj Keeperom hráč dostane jednu voľbu: odomknutie novej karty ktoréhokoľvek zo štyroch hrdinov alebo rank II už získanej karty. Hydra odomkne Keepera; pred ďalším súbojom vybrať čakajúcu odmenu. Opakované výhry nedávajú ďalšie odmeny. Celkom 2 voľby za kampaň. Získaná karta sa automaticky pridáva do balíka, keď jej vlastník patrí do vybranej trojice. Rank II nemení energiu ani trvanie, zvyšuje damage/individuálny heal a štít o 2, plošný heal a štít/draw/stavové efekty o 1 podľa efektu. Vylepšenia zachovať po prehre a reštarte; potvrdený reset iba 2.0 profilu. Prebiehajúci boj zatiaľ neukladá jednotlivé akcie. UI odmien/resetu ešte nie je implementované; hodnoty pracovné.
+- Chronos: **Uzávierka obdobia** – 3 energie, 21 damage.
+- Aegis: **Ochrana dátového skladu** – 1 energia, 5 vlastného štítu a presmerovanie najbližšieho jednotarget útoku na živého Aegis; plošný útok neovplyvní.
+- Ember: **Zlyhanie makra** – 2 energie, 9 damage + 4 spálenia pred každou z dvoch nasledujúcich boss akcií.
+- Elixir: **Automatická obnova** – 2 energie, 4 HP okamžite a 4 HP počas každého z dvoch nasledujúcich ťahov; bez vzkriesenia. Periodické efekty sa obnovia, nie sčítajú.
+Všetkých 16 kúziel má vlastné art ID a námet; 16 originálnych ilustrácií ešte nevytvorených. Rank II zachová ilustráciu so zmeneným rámcom/rankom v budúcom UI. Presné pravidlá a testy v [v2/PROGRESSION_BASELINE.md](v2/PROGRESSION_BASELINE.md).
 
 ## 2 bossovia (návrh)
 1. Excel Hydra: tri hlavy, spoločná HP lišta, predvídateľný útok na jedného / plošný trojitý výdych / obnova štítu. Príklad názvov: Kruhový odkaz, Chyba vzorca, Trojitý výdych. Prvá aréna otvorená kancelária.

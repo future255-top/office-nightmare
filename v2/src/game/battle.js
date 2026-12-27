@@ -1,10 +1,10 @@
-import {RULES,HERO_BY_ID,CARD_BY_ID,BOSS_BY_ID,starterCards} from './catalog.js';
+import {RULES,HERO_BY_ID,CARD_BY_ID,BOSS_BY_ID,CARDS,initialRanks,validRanks,rankedEffects} from './catalog.js';
 
 // Pure, deterministic state transitions. All state values are serializable.
 // Rendering receives events; animation cannot change rules or consume RNG.
 export function isValidTeam(team) {
   return Array.isArray(team) && team.length===RULES.teamSize &&
-    new Set(team).size===RULES.teamSize && team.every(id=>typeof id==='string' && Object.hasOwn(HERO_BY_ID,id));
+    new Set(team).size===RULES.teamSize && Array.from(team).every(id=>typeof id==='string' && Object.hasOwn(HERO_BY_ID,id));
 }
 
 function nextRandom(state) {
@@ -61,25 +61,26 @@ export function previewIntent(state) {
   if(state.phase!=='player' || !state.intent) return null;
   const intent=state.intent;
   return {
-    ...intent,targets:[...intent.targets],
+    ...intent,targets:intent.kind==='single'&&heroOf(state,state.redirect)?.hp?[state.redirect]:[...intent.targets],
     amount:intent.kind==='fortify'?intent.amount:Math.max(0,intent.amount-state.boss.weaken)
   };
 }
 
-export function createBattle({team,bossId,seed=1}={}) {
+export function createBattle({team,bossId,seed=1,ranks=initialRanks()}={}) {
   if(!isValidTeam(team)) throw new TypeError('INVALID_TEAM');
   if(typeof bossId!=='string' || !Object.hasOwn(BOSS_BY_ID,bossId)) throw new TypeError('INVALID_BOSS');
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff) throw new RangeError('INVALID_SEED');
+  if(!validRanks(ranks)) throw new TypeError('INVALID_RANKS');
   const cfg=BOSS_BY_ID[bossId];
   const heroes=team.map(id=>{
     const h=HERO_BY_ID[id];
-    return {id:h.id,hp:h.maxHp,maxHp:h.maxHp,atk:h.atk,shield:0};
+    return {id:h.id,hp:h.maxHp,maxHp:h.maxHp,atk:h.atk,shield:0,regen:null};
   });
-  const deck=team.flatMap(id=>starterCards(id).map(c=>c.id));
+  const deck=team.flatMap(id=>CARDS.filter(c=>c.heroId===id&&Object.hasOwn(ranks,c.id)).map(c=>c.id));
   const state={
     schema:RULES.schema,phase:'player',turn:1,energy:RULES.energyPerTurn,rng:seed,
-    heroes,boss:{id:cfg.id,hp:cfg.maxHp,maxHp:cfg.maxHp,shield:cfg.initialShield,burn:0,weaken:0,phase:1},
-    deck,hand:[],draw:[],discard:[],exhausted:[],intent:null
+    heroes,boss:{id:cfg.id,hp:cfg.maxHp,maxHp:cfg.maxHp,shield:cfg.initialShield,burn:0,burnOverTime:null,weaken:0,phase:1},
+    deck,ranks:Object.fromEntries(deck.map(id=>[id,ranks[id]])),redirect:null,hand:[],draw:[],discard:[],exhausted:[],intent:null
   };
   state.draw=shuffled(deck,state);
   drawCards(state,RULES.openingHand,[]);
@@ -126,6 +127,8 @@ function removeFallenHeroCards(state,hero,events) {
     state[key]=kept;
   }
   state.exhausted.push(...removed);
+  hero.regen=null;
+  if(state.redirect===hero.id) state.redirect=null;
   add(events,'heroFallen',{heroId:hero.id,cardIds:removed});
 }
 
@@ -133,7 +136,7 @@ function removeFallenHeroCards(state,hero,events) {
 export function canPlay(state,cardId,targetId=null) {
   if(state.phase!=='player') return 'BATTLE_OVER';
   const card=cardOf(cardId);
-  if(!card || !state.hand.includes(cardId)) return 'CARD_NOT_IN_HAND';
+  if(!card || !state.hand.includes(cardId) || !Object.hasOwn(state.ranks,cardId)) return 'CARD_NOT_IN_HAND';
   if(!heroOf(state,card.heroId)?.hp) return 'HERO_FALLEN';
   if(state.energy<card.cost) return 'NOT_ENOUGH_ENERGY';
   if(card.target==='ally' && !heroOf(state,targetId)?.hp) return 'INVALID_TARGET';
@@ -152,11 +155,12 @@ export function playCard(state,cardId,targetId=null) {
   // Do not put this card in discard until its effects have resolved: a draw
   // effect may recycle older cards, but cannot draw itself immediately.
   next.hand.splice(next.hand.indexOf(cardId),1);
-  add(events,'cardPlayed',{cardId,heroId:owner.id,targetId:card.target==='boss'?next.boss.id:targetId??null,cost:card.cost});
-  for(const effect of card.effects) {
+  add(events,'cardPlayed',{cardId,heroId:owner.id,targetId:card.target==='boss'?next.boss.id:targetId??null,cost:card.cost,rank:next.ranks[cardId]});
+  for(const effect of rankedEffects(cardId,next.ranks[cardId])) {
     switch(effect.type) {
       case 'damage': hurt(next.boss,Math.max(0,owner.atk+effect.bonus),events,owner.id); break;
       case 'shield': shield(target,effect.amount,events,owner.id); break;
+      case 'shieldSelf': shield(owner,effect.amount,events,owner.id); break;
       case 'shieldAll': living(next).forEach(h=>shield(h,effect.amount,events,owner.id)); break;
       case 'heal': heal(target,effect.amount,events,owner.id); break;
       case 'healAll': living(next).forEach(h=>heal(h,effect.amount,events,owner.id)); break;
@@ -164,6 +168,22 @@ export function playCard(state,cardId,targetId=null) {
       case 'burn':
         next.boss.burn+=effect.amount;
         add(events,'status',{source:owner.id,target:next.boss.id,status:'burn',amount:effect.amount}); break;
+      case 'redirect':
+        next.redirect=owner.id;
+        add(events,'status',{source:owner.id,target:owner.id,status:'redirect',amount:1});
+        break;
+      case 'burnOverTime':
+        next.boss.burnOverTime={
+          amount:Math.max(next.boss.burnOverTime?.amount??0,effect.amount),
+          turns:Math.max(next.boss.burnOverTime?.turns??0,effect.turns)
+        };
+        add(events,'status',{source:owner.id,target:next.boss.id,status:'burnOverTime',...next.boss.burnOverTime});
+        break;
+      case 'regen':
+        target.regen={amount:Math.max(target.regen?.amount??0,effect.amount),
+          turns:Math.max(target.regen?.turns??0,effect.turns),source:owner.id};
+        add(events,'status',{source:owner.id,target:target.id,status:'regen',amount:target.regen.amount,turns:target.regen.turns});
+        break;
       case 'weaken':
         next.boss.weaken+=effect.amount;
         add(events,'status',{source:owner.id,target:next.boss.id,status:'weaken',amount:effect.amount}); break;
@@ -187,8 +207,13 @@ export function endTurn(state) {
     next.boss.burn=0;
     if(settle(next,events)) return {ok:true,state:next,events};
   }
-  const intent=next.intent;
-  const amount=intent.kind==='fortify'?intent.amount:Math.max(0,intent.amount-next.boss.weaken);
+  if(next.boss.burnOverTime){
+    hurt(next.boss,next.boss.burnOverTime.amount,events,'burnOverTime',true);
+    if(--next.boss.burnOverTime.turns===0) next.boss.burnOverTime=null;
+    if(settle(next,events)) return {ok:true,state:next,events};
+  }
+  const intent=previewIntent(next);
+  const amount=intent.amount;
   add(events,'bossAction',{bossId:next.boss.id,intentId:intent.id,kind:intent.kind,amount,targets:[...intent.targets]});
   if(intent.kind==='fortify') {
     const gained=Math.max(0,amount-next.boss.shield);
@@ -196,6 +221,10 @@ export function endTurn(state) {
     add(events,'shield',{source:next.boss.id,target:next.boss.id,amount:gained});
   } else {
     next.boss.weaken=0;
+    if(intent.kind==='single' && next.redirect){
+      add(events,'redirectConsumed',{target:next.redirect});
+      next.redirect=null;
+    }
     for(const id of intent.targets) {
       const hero=heroOf(next,id);
       if(!hero?.hp) continue;
@@ -210,6 +239,10 @@ export function endTurn(state) {
   if(settle(next,events)) return {ok:true,state:next,events};
   next.turn++;
   next.energy=RULES.energyPerTurn;
+  for(const hero of living(next)) if(hero.regen){
+    heal(hero,hero.regen.amount,events,hero.regen.source);
+    if(--hero.regen.turns===0) hero.regen=null;
+  }
   drawCards(next,RULES.openingHand,events);
   const previousPhase=next.boss.phase;
   next.intent=announceIntent(next);
@@ -222,6 +255,7 @@ export function cardView(state,cardId) {
   const c=cardOf(cardId);
   if(!c) return null;
   const atk=heroOf(state,c.heroId)?.atk??HERO_BY_ID[c.heroId].atk;
-  return {...c,color:HERO_BY_ID[c.heroId].color,effects:c.effects.map(e=>
+  const rank=state.ranks?.[cardId]??0;
+  return {...c,rank,color:HERO_BY_ID[c.heroId].color,effects:rankedEffects(cardId,rank||1).map(e=>
     e.type==='damage'?{type:'damage',amount:Math.max(0,atk+e.bonus)}:{...e})};
 }

@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.01.3b – postup kampane, odomknutie ďalších kariet, upgrade a nový samostatný save. Základný engine z 2.01.3a je implementovaný; rozhranie renderer/engine následne. Žiadne nasadenie na verejný playtest 1.x.
+2.01.3c – controller, front udalostí, replay, ochrana proti dvojkliku a rozhranie engine ↔ HUD/renderer. Bojový engine aj progres 2.01.3b sú implementované a izolovane otestované. Žiadne nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 
@@ -34,4 +34,13 @@ Ak je k dispozícii vlastná Chromium binárka, nastav `CHROMIUM_EXECUTABLE=/abs
 npm test
 node tests/simulate.mjs
 ```
-Vizualizácia zostáva technická kalibrácia. Ďalšie kroky: odomykateľné karty, odmeny, ranky, bezpečný izolovaný profil (2.01.3b) a napojenie pravidiel na ovládanie/renderer (2.01.3c).
+Vizualizácia zostáva technická kalibrácia. Ďalší krok: napojenie pravidiel na ovládanie/renderer (2.01.3c).
+
+## Progres kampane (2.01.3b)
+
+`src/game/campaign.js`: založenie kampane, odomknutie Keepera, prvé odmeny, odomknutie štyroch ďalších kariet a rank II, retry a ochrana pred duplicitou výsledku. `src/game/profile-storage.js`: samostatný profil `office-nightmares:v2:campaign:v1`, potvrdený reset bez zásahu do 1.x, validácia a kontrola revízie. Živý súboj zatiaľ nie je ukladaný akciu po akcii. Pravidlá a výsledky testovania: [PROGRESSION_BASELINE.md](PROGRESSION_BASELINE.md).
+
+```sh
+npm test
+node tests/simulate-campaign.mjs
+```

@@ -21,8 +21,8 @@ export const HEROES = deepFreeze([
   {id:'elixir', name:'Elixir', role:'support', maxHp:34, atk:3, color:'#4dbb75', colorName:'zelená'}
 ]);
 
-const card = (id, heroId, name, cost, target, effects, artConcept) =>
-  ({id, heroId, name, cost, target, effects, artId:'card-'+id, artConcept, starter:true});
+const card = (id, heroId, name, cost, target, effects, artConcept, starter=true) =>
+  ({id, heroId, name, cost, target, effects, artId:'card-'+id, artConcept, starter});
 
 export const CARDS = deepFreeze([
   card('chrono-rez','chronos','Časový rez',1,'boss',[{type:'damage',bonus:2}],'Červená trhlina v časovej osi záznamov'),
@@ -36,7 +36,11 @@ export const CARDS = deepFreeze([
   card('ember-formula','ember','Chybná formula',1,'boss',[{type:'weaken',amount:3}],'Prasknutý vzorec viažuci bossa'),
   card('elixir-obnova','elixir','Obnova dát',1,'ally',[{type:'heal',amount:7}],'Regenerujúce fragmenty dát'),
   card('elixir-hodnoty','elixir','Doplnenie hodnôt',2,'team',[{type:'healAll',amount:5}],'Zelené svetlo vypĺňa prázdne bunky'),
-  card('elixir-korekcia','elixir','Korekcia výstupu',1,'ally',[{type:'damage',bonus:2},{type:'shield',amount:3}],'Zelený lúč opravuje poškodený výstup')
+  card('elixir-korekcia','elixir','Korekcia výstupu',1,'ally',[{type:'damage',bonus:2},{type:'shield',amount:3}],'Zelený lúč opravuje poškodený výstup'),
+  card('chrono-uzavierka','chronos','Uzávierka obdobia',3,'boss',[{type:'damage',bonus:14}],'Červená časová pečať uzatvára veľký dátový cyklus',false),
+  card('aegis-sklad','aegis','Ochrana dátového skladu',1,'none',[{type:'redirect'},{type:'shieldSelf',amount:5}],'Modrý trezor s dátovými blokmi a ochrannými ramenami',false),
+  card('ember-makro','ember','Zlyhanie makra',2,'boss',[{type:'damage',bonus:0},{type:'burnOverTime',amount:4,turns:2}],'Reťaz horiacich makier a rozpadajúcich sa inštrukcií',false),
+  card('elixir-autoobnova','elixir','Automatická obnova',2,'ally',[{type:'heal',amount:4},{type:'regen',amount:4,turns:2}],'Zelená automatická opravná slučka s obnovovanými dátami',false)
 ]);
 
 // Initial numeric values and intent rotation will be calibrated after progression.
@@ -64,3 +68,31 @@ export const HERO_BY_ID = deepFreeze(Object.fromEntries(HEROES.map(h=>[h.id,h]))
 export const CARD_BY_ID = deepFreeze(Object.fromEntries(CARDS.map(c=>[c.id,c])));
 export const BOSS_BY_ID = deepFreeze(Object.fromEntries(BOSSES.map(b=>[b.id,b])));
 export function starterCards(heroId) { return CARDS.filter(c=>c.heroId===heroId && c.starter); }
+
+export function unlockableCards(heroId) { return CARDS.filter(c=>c.heroId===heroId && !c.starter); }
+export function initialRanks() { return Object.fromEntries(CARDS.filter(c=>c.starter).map(c=>[c.id,1])); }
+
+// Rank II is deliberately bounded. Durations, redirect and energy costs do
+// not change; every numerical effect has an explicit per-type increment.
+const rankBoost=deepFreeze({
+  damage:2, shield:2, shieldSelf:2, shieldAll:1, heal:2, healAll:1,
+  draw:1, burn:1, burnOverTime:1, weaken:1, regen:1, redirect:0
+});
+export function rankedEffects(cardId,rank=1) {
+  if(typeof cardId!=='string' || !Object.hasOwn(CARD_BY_ID,cardId)) throw new TypeError('INVALID_CARD');
+  if(rank!==1&&rank!==2) throw new RangeError('INVALID_RANK');
+  return CARD_BY_ID[cardId].effects.map(effect=>{
+    const boosted={...effect};
+    if(rank===2){
+      const amount=rankBoost[effect.type];
+      if(effect.type==='damage') boosted.bonus+=amount;
+      else if(Object.hasOwn(effect,'amount')) boosted.amount+=amount;
+    }
+    return boosted;
+  });
+}
+export function validRanks(ranks) {
+  if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)) return false;
+  return Object.entries(ranks).every(([id,rank])=>Object.hasOwn(CARD_BY_ID,id)&&(rank===1||rank===2)) &&
+    CARDS.filter(c=>c.starter).every(c=>Object.hasOwn(ranks,c.id));
+}
