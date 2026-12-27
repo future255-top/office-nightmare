@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.1 uzavretý audit + 2.01.2 Three.js základ
+- **2.01.1 a 2.01.2 dokončené**, blok 2.01 ešte otvorený (2/5 podblokov), celkovo 0/12 blokov. Pôvodný audit 79/79 blobov a záloha, 12/12 testových súborov. Zopakovaný smoke pôvodného Levelu 1 na 1280×720, 844×390 a 390×844: 3/3 PASS, 2D renderer, bez JS/HTTP chýb. Zachované pôvodné 1.x zdroje, žiadna zmena verejného playtestu.
+- Nový izolovaný adresár [v2/](v2/) s pripnutými verziami Three.js 0.180.0, Vite 7.2.2 a Playwright 1.62.1, lockfile, samostatný lokálny dev/preview build. Kalibračná 3D scéna so skutočným WebGL, animované geometrické značky (nie herné modely), resize, disposal, základný fallback, samostatný vývojový storage kľúč bez prístupu k 1.x save.
+- Čisté `npm ci`, 5/5 unit testov, produkčný build PASS, Chromium 143 smoke: 3/3 viewporty + 2/2 scenáre nedostupného WebGL/straty kontextu PASS, vizuálna kontrola. Softvérový WebGL emulovaný, fyzický mobil a výkon ešte netestované. Podrobnosti, reprodukcia a zdroje v [v2/BASELINE.md](v2/BASELINE.md). Žiadne nasadenie, karty ani mechanika zatiaľ neimplementované. Ďalší krok: 2.01.3a model dát a deterministický kartový engine po malých podblokoch.
+
+
 ## 2026-12-27 – schválenie vizuálu oboch bossov MVP
 - Používateľ výslovne schválil zobrazené koncepty Excel Hydra a Deadline Keeper (identifikátory v BOSSES.md). Zachovať ich dizajn a živý low-poly štýl pri model sheets, 3D modeloch, kostrách a animáciách. Nezamieňať schválený obrázok za hotový 3D asset. 2.02.3 zostáva otvorený pre model sheets a arény. Ďalší technický krok: dokončiť 2.01.1, následne 2.01.2/2.01.3 izolovaný prototyp. 1.x nezmenená, 0/12 implementačných blokov.
 

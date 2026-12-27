@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161820">
+  <title>Office Nightmares 2.0 – technický prototyp</title>
+</head>
+<body>
+  <main class="workspace">
+    <header class="topbar"><h1>Office Nightmares <strong>2.0</strong></h1><p>Technický prototyp</p></header>
+    <section class="viewport" aria-label="Testovacia 3D scéna">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div id="fallback" class="fallback" hidden>
+        <p>3D vykreslenie nie je dostupné.</p>
+        <p>Skontroluj podporu WebGL a obnov stránku.</p>
+      </div>
+      <p class="status" id="status" role="status">Načítavam renderer…</p>
+    </section>
+    <footer><p>Testovacia geometria, nie finálne postavy ani herný súboj.</p></footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

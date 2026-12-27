@@ -42,8 +42,8 @@ Civilný dress code a konkrétne vzhľady sú schválené; potvrdiť iba prirade
 **Pravidlo:** vždy iba jeden menší podblok v jednom rune. Pred zásahom záloha a audit, po podbloku testy, commit, záznam v PROGRESS_2.0 a v príslušnom backlo­gu/changelogu. Nepublikovať nefunkčné rozpracované súbory na existujúci verejný playtest.
 
 ### 2.01 – Technical Foundation / technický základ
-- [ ] 2.01.1 Audit v1.5: záloha zdroja, model údajov, engine, controller, uloženia, assetov, testov, 70 kariet, 5 existujúcich kômb, 6 bossov. Zmerať baseline a reprodukovať existujúce testy.
-- [ ] 2.01.2 Izolované 3D pracovisko na vetve v2-3d; zvoliť stabilné verzie Three.js a build nástrojov, manifest, lokálny vývoj, vlastný testovací profil a prípadný separátny neverejný playtest. Žiadne prepisovanie v1.5.
+- [x] 2.01.1 Audit v1.5 hotový: záloha a 79/79 zhodných blobov, 12/12 pôvodných test suite súborov a smoke 3/3 simulovaných viewportov PASS, výsledky [v2/BASELINE.md](v2/BASELINE.md). Fyzické zariadenia a výkon ostávajú na 2.01.5/2.12.
+- [x] 2.01.2 Izolované 3D pracovisko `v2/` na vetve v2-3d: Three.js 0.180.0, Vite 7.2.2, Playwright 1.62.1, lockfile, samostatný vývojový storage kľúč, skutočný WebGL kalibračný renderer a explicitný fallback. Čistý npm ci, 5/5 unit testov, build, 3/3 simulované viewporty a 2/2 fallback scenáre PASS. Bez nasadenia a bez zásahu do v1.5.
 - [ ] 2.01.3 Najprv implementovať a testovať izolované pravidlá MVP podľa GAMEPLAY_2.0.md po schválení (4 hrdinovia, 3 štartovné karty na hrdinu, 2 bossovia, nové karty/upgrade); rozhrania engine ↔ 3D renderer, HUD ↔ engine, events/animácie/zvuk; deterministic/replay testy, ochrana proti dvojkliku a zablokovaniu počas animácie. Verziované dáta a ID postáv/kariet/bossov.
 - [ ] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
 - [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
@@ -149,6 +149,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.1** (audit a baseline), potom 2.02.1 schválenie kancelárskych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3** (izolovaný nový kartový engine MVP, po menších podblokoch), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

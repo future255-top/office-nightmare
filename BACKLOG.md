@@ -25,7 +25,7 @@
 
 - [x] 19 Nová hra: z hlavného menu explicitne potvrdiť úplný reset kampane (progres, mince, hrdinovia, kúzla, výbava, trvalé bonusy, obtiažnosť a legacy fallback), zvuk zachovať. Zrušenie a neúspešný zápis nič nezmažú, po potvrdení a reloade čistý prológ a Level 1. Otestované automatizovane aj v lokálnom prehliadači; produkčný profil sa sám nezresetuje. v0.9. (2026-12-27)
 
-- [ ] 20 Office Nightmares 2.0: samostatný 3D projekt, Three.js, skutočné animované modely a bossovia, landscape 16:9 aj mobil, kancelárske civilné outfity s malým fantasy prvkom (záväzné), postupovať po 12 blokoch a ich podblokoch podľa [ROADMAP_2.0.md](ROADMAP_2.0.md). Pred plnou výrobou jeden plnohodnotný hrateľný vertical slice, izolácia od verejného 1.x playtestu, migrácia uloženého postupu, 10 hrdinov a bossov, 45 kômb, QA a rollback. Plán vytvorený 27.12.2026; implementácia sa zatiaľ nezačala.
+- [ ] 20 Office Nightmares 2.0: samostatný 3D projekt, Three.js, skutočné animované modely a bossovia, landscape 16:9 aj mobil, kancelárske civilné outfity s malým fantasy prvkom (záväzné), postupovať po 12 blokoch a ich podblokoch podľa [ROADMAP_2.0.md](ROADMAP_2.0.md). Pred plnou výrobou jeden plnohodnotný hrateľný vertical slice, izolácia od verejného 1.x playtestu, migrácia uloženého postupu, 10 hrdinov a bossov, 45 kômb, QA a rollback. Plán vytvorený 27.12.2026; izolovaný technický základ začatý, samotné nové pravidlá a 3D herné modely zatiaľ nie.
 
   - [ ] 20a / 2.02.1 Použiť konkrétne polygonálne postavičky z dodanej montáže; vzhľad, oblečenie aj proporcie zachovať, doplniť len malý fantasy prvok. Nežiadať znovu fotografie. Priradiť 4 identity MVP k bunkám montáže; Chronos v strede, ostatné pri nejasnosti potvrdiť. Súkromnú predlohu nezverejniť.
 
@@ -34,3 +34,5 @@
   - [ ] 20c / MVP 2.0 – iba 4 hrdinovia a 2 bossovia do prvého playtestu; zvyšok 10/10 a 45 kômb odložiť. Nové role a 3 štartovné karty/hero, nové karty a level-up, slovenské analytické názvy, jedinečné ilustrácie a individuálne farebné podpisy (Chronos červená). Pracovný návrh [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md), hodnoty ešte schváliť a testovať. Samostatný profil bez zásahu do 1.x.
 
   - [ ] 20d / 2.02.3 Dva pôvodné low-poly boss koncepty (Excel Hydra a Deadline Keeper) vytvorené 27.12.2026. Oba vizuálne koncepty schválené 27.12.2026; zostávajú model sheets, GLB rig a animácie; podrobnosti v BOSSES.md.
+
+  - [x] 20e / 2.01.1–2.01.2 Audit, baseline záloha a izolovaný Three.js/Vite workspace `v2/` hotové. 12/12 legacy testovacích súborov, 3 legacy viewporty; 5/5 nových unit testov, build, 3 nové viewporty + 2 WebGL fallback scenáre PASS. Fyzické zariadenia, engine a final art ostávajú otvorené. (2026-12-27)
