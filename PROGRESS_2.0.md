@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.1c: Ember R1 výslovne schválený
+- Používateľ „ano“ potvrdil predložený šesťpohľadový Ember model sheet R1 SHA256 0a1e4a915ea3fe39954965d2686e9d5ad555926cc4722402a9c0d308da0b81a6. Predloha horná stredná bunka, civilný outfit, ohnivá oranžová mágia, jemne žiariaci/pohyblivý šál uzamknuté. Vizuálny 2D podklad, nie hotový 3D model/rig.
+- Dokumentačný checkpoint parent 4d746758a26c386a7d549e1312a7a88074703967, lokálna záloha `Office_Nightmares_v2_before_Ember_approval_docs.json` SHA256 51cf2daa80f5164f3962f5b9179d2f2bbcf3885f7143349508894ec241550cc5. Bez kódu, bez nových engine testov a publikácie. Nasleduje Elixir, najprv potvrdiť presnú bunku montáže (navrhnutá ľavá stredná).
+
 ## 2026-12-28 – 2.02.1c: Ember model sheet R1 – čaká na schválenie
 - Používateľ výslovne potvrdil Ember v hornej strednej bunke montáže. Pred dokumentačnou úpravou parent 899fe8330d13d6b1dedd68b7e79c65ad16062fae, lokálna záloha `Office_Nightmares_v2_before_2.02.1c_docs.json` SHA256 589da92a34f746c3ae3384b0599791406ecbd162ad1e40b119c98c2885457c90.
 - V chate predložený súkromný 2D model sheet R1 (SHA256 0a1e4a915ea3fe39954965d2686e9d5ad555926cc4722402a9c0d308da0b81a6), šesť pohľadov: front/side/back A-pose, idle, ohnivý cast s oranžovými grafovými fragmentmi, bojový postoj po kúzle. Blond bob, bordový sveter, červený šál, tmavé nohavice s manžetami a hnedé členkové topánky; jemný magický pohyb a žiara šálu. Pózy prirodzené, bez zbroje. Štýl zladený s Chronosom a Aegis. Čaká na schválenie/revíziu, nie hotový GLB/rig. Návrh nie je verejne uložený.
