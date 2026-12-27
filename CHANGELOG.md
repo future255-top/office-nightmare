@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 – 2.0: živý polygonálny štýl (dokumentácia)
+- Záväzná vizuálna referencia: expresívne štylizované low-poly modely v civilnom oblečení s jemnou mágiou, viditeľnými fazetami a skutočnými plynulými animáciami. Upravené výtvarné bloky, pravidlá pre hrdinov, akceptácia vertical slice a backlog; staršie koncepty určujú iba kompozíciu a atmosféru. Referenčný obrázok sa nezverejňuje. Herný kód, assety a nasadenie nezmenené.
+
 ## 2026-12-27 – 2.0: predlohy odevov (dokumentácia)
 - Civilný kancelársky outfit každého hrdinu sa bude odvodzovať z referenčných fotografií používateľa, nie z predbežných generických návrhov. Fotografie vyžiadať znova a nepoužiť ako verejné assety. Kód a nasadenie nezmenené.
 

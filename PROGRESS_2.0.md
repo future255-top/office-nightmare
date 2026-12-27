@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – schválený výtvarný smer: živý low-poly
+- Používateľ poskytol referenčnú montáž deviatich štylizovaných polygonálnych civilných postáv a výslovne požaduje tento živý polygonálny štýl. Má prednosť pred realistickým stvárnením starších konceptov. Záväzné: zámerné fazety, expresívne tváre, prirodzené pózy a oblečenie, jemná mágia, plynulá skutočná 3D animácia, koherentní bossovia a prostredia. Konkrétne outfity a identity ešte potvrdiť; montáž necommitovaná. Dokumentačný checkpoint, 0/12 implementačných blokov dokončených, 1.x kód a nasadenie nezmenené. Ďalší krok: 2.01.1, výtvarne 2.02.1–2.02.2.
+
 ## 2026-12-27 – doplnenie výtvarnej požiadavky
 - Používateľ spresnil: oblečenie 2.0 vychádza primárne zo skutočných outfitov na referenčných fotografiách; fotografie nie sú v dostupných projektových podkladoch, požiadame o ich opätovné zaslanie podľa herných mien. Necommitovať fotografie, nemeniť 1.x assety. Predbežné outfit návrhy nahradia schválené koncepty z fotografií. Blok 2.02.1 čaká na predlohy, technický blok 2.01 je naďalej možný. Stav implementácie 0/12.
 
