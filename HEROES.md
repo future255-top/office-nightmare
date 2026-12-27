@@ -10,7 +10,7 @@ Pre 3D verziu platí živý expresívny low-poly štýl podľa používateľovej
 
 **Ember 2.0:** oranžový fighter, potvrdená horná stredná bunka: blond bob, bordový sveter, červený šál, tmavé nohavice s manžetami, hnedé šnurovacie členkové topánky. Oranžové ohnivé dátové kúzla, subtílny žiariaci koniec šálu. Model sheet R1 (6 pohľadov) výslovne schválený 28.12.2026, 2D podklad pre budúci model a rig.
 
-**Elixir 2.0:** zelený support, potvrdená ľavá stredná bunka: dlhé hnedé kučeravé vlasy, krémový top, zelené široké nohavice, hnedé topánky, hnedá taška s bylinkami a malou zelenou fľaštičkou. Zelená regenerujúca dátová mágia, drobné listové fragmenty. Model sheet R1 (6 pohľadov) predložený 28.12.2026, čaká na výslovné schválenie.
+**Elixir 2.0:** zelený support, potvrdená ľavá stredná bunka: dlhé hnedé kučeravé vlasy, krémový top, zelené široké nohavice, hnedé topánky, hnedá taška s bylinkami a malou zelenou fľaštičkou. Zelená regenerujúca dátová mágia, drobné listové fragmenty. Model sheet R1 (6 pohľadov) výslovne schválený používateľom 28.12.2026, 2D podklad pre budúci model a rig.
 
 **Chronos 2.0:** červený matematický analytik; vek približne 30 rokov, civilná károvaná košeľa, okuliare, upravená brada, mladšia tvár a plné vlasy. Magické prvky: číslice, funkcie, matice, znak Σ, bez časového motívu; model sheet R1 (6 pohľadov) výslovne schválený 28.12.2026; podklad pre budúci GLB/rig, nie hotový model. Jeho kúzla: Absolútna hodnota, Náhodná vzorka, Súčet hodnôt, Maticový súčin.
 

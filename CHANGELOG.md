@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Elixir schválená, Excel Hydra R1 predložený (nepublikované)
+- Všetky štyri hero model sheets výslovne schválené. Excel Hydra: šesť pohľadov/póz podľa schváleného konceptu; čaká na schválenie/revíziu. Bez zmeny mechaník, kódu či publikácie; iba 2D podklady.
+
 ## 2026-12-28 – 2.0: Elixir model sheet R1 (nepublikované)
 - Používateľ potvrdil predlohu Elixir v ľavej strednej bunke; predložený 6-pohľadový návrh so zelenou liečivou mágiou, čaká na schválenie. Bez kódových zmien a publikácie.
 

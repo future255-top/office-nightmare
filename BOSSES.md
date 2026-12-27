@@ -24,6 +24,9 @@ Vygenerované samostatné horizontálne 2D referencie (1672 × 941), vizuálne s
 - Deadline Keeper: vysoký humanoidný hodinový strážca, geometrický tmavý kancelársky oblek/prehnané ramená ako brnenie, centrálny žiariaci ciferník a odkryté ozubené kolesá, bronzové doplnky, vreckové hodiny, jantárová mágia a kruh rozlomeného ciferníka. Koncept súbor lokálne `exec-5c300ca7-03c8-4f2c-bb1f-e5551d29399a.png`, SHA256 `40ce0e9624fd1f5d941e8e069326d06dfbc443c38ddfe9d00ef9b8336c38b36b`.
 Koncepty v chate, zatiaľ nezverejnené v repozitári. Po vizuálnom schválení pripraviť model sheets/rig; nezamieňať 2D obrázok za GLB.
 
+## Excel Hydra – model sheet R1 (28.12.2026, čaká na schválenie)
+Šesť pohľadov/póz podľa schváleného konceptu: predný a bočný trojštvrťový pohľad, zadný pohľad, alert idle, spoločný trojitý zelený dátový výdych a obranný postoj s priesvitným polygonálnym štítom. Rovnaký jeden drak, tri krky a hlavy, štyri končatiny, dve krídla, chvost, tmavé a smaragdové fazety a svetelné tabuľkové motívy. Obranný efekt je výtvarný návrh, bez pridania hernej mechaniky. Lokálny súkromný 2D podklad `exec-c0763c16-69f0-468e-8333-08a91fef3b78.png`, SHA256 `7a45aed437f5bd604cb6b939d5bd9fcedc699c4fd5d708e99f35ede64e8676ba`. Predložený používateľovi, ešte nie schválený ani vyrobený ako GLB/rig. Po schválení alebo potrebnej revízii pokračovať samostatne Deadline Keeperom.
+
 ## Predbežný balans (nie výsledok simulácie)
 Level: 1,2,3,4,5,6,7,8,9,10
 Relatívne HP: 100,125,150,185,225,275,330,400,480,580 %
