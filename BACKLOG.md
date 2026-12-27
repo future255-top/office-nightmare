@@ -48,7 +48,7 @@
       - [x] 20h.3b / 2.01.3c3b Prvý klik vyberie kartu, druhý klik na hrdinu (support) či bossa (útok) ju aktivuje. Programová targeting vrstva a testy 77/77 unit, build, 3/3 browser runtime (27.12.2026).
       - [ ] 20h.3c / 2.01.3c3c Zviazať výber kariet a klik/dotyk na skutočné 3D entity, zvýrazniť oprávnené ciele po schválení vizuálu, overiť skutočné ovládanie.
         - [x] 20h.3c1 / 2.01.3c3c1 battle.html technický HUD A2, Three.js raycast, ovládanie/HP a pevná aréna s proxy. 78/78 unit, build, 5/5 battle browser a 5/5 calibration regresia PASS.
-        - [ ] 20h.3c2 / 2.01.3c3c2 Integračné UI testy oboch bossov, odmien, výberu tímu, uloženia/resetu a prechodov.
+        - [x] 20h.3c2 / 2.01.3c3c2 Výber presne 3/4, obaja bossovia, odomknutie/upgrade karty, retry/reload, potvrdený reset a obnova zápisu. 78/78 unit, Vite multi-entry build, 2/2 celé kampane (1280×720 myš a 844×390 emulovaný dotyk), 5/5 battle UI + 5/5 kalibračná regresia PASS.
         - [ ] 20h.3c3 / 2.01.3c3c3 Presentation eventy/animácie po schválení vizuálu, testy.
 
   - [ ] 20i / všetky grafické podbloky 2.0: povinný vizuálny návrh v chate a výslovné schválenie pred finálnou tvorbou/implementáciou; scény, menu/HUD, karty, hrdinovia, bossovia, modely, animácie, efekty a ostatná grafika. Revízie znovu predložiť, zaznamenať schvaľovací stav. Trvalé akceptačné pravidlo podľa AGENTS.md (2026-12-27).

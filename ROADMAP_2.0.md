@@ -1,6 +1,6 @@
 # Office Nightmares 2.0 – samostatný 3D projekt
 
-Založené 27.12.2026. **Stav: izolovaný technický základ a pravidlá boja/progresu, zatiaľ nie hrateľná 3D verzia.** Centrálne úložisko je tento repozitár; predpokladaná vývojová vetva `v2-3d`. Produkčný playtest v1.5 zostáva nedotknutý a jeho samostatný plán je [ROADMAP.md](ROADMAP.md). Checkpointy 2.0: [PROGRESS_2.0.md](PROGRESS_2.0.md).
+Založené 27.12.2026. **Stav: izolovaný hrateľný technický 3D proxy prototyp dvojlevelovej kampane, nie finálna 3D verzia.** Centrálne úložisko je tento repozitár; predpokladaná vývojová vetva `v2-3d`. Produkčný playtest v1.5 zostáva nedotknutý a jeho samostatný plán je [ROADMAP.md](ROADMAP.md). Checkpointy 2.0: [PROGRESS_2.0.md](PROGRESS_2.0.md).
 
 ## 0. Zmena rozsahu a hrateľnosti (priorita 27.12.2026)
 
@@ -61,7 +61,7 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
       - [x] 2.01.3c3b Dvojkrokový výber cieľa: karta → hrdina (support) alebo aktuálny boss (útok), validácia, zmena/zrušenie výberu a revízie proti dvojkliku. 77/77 unit, build a 3/3 browser runtime PASS. Zatiaľ iba programový adaptér; [v2/TARGETING_BASELINE.md](v2/TARGETING_BASELINE.md).
       - [ ] 2.01.3c3c Po schválení vzhľadu napojiť kartu a raycast/klik na entity na targeting, zreteľne zvýrazniť iba platné ciele. Overiť myš/dotyk, klávesnicu, zrušenie, stálosť bojiska a animácie.
         - [x] 2.01.3c3c1 Funkčný technický bojový HUD podľa A2 v battle.html, raycast a HP tlačidlá, session, výber cieľa, energia/HP/ťah, pevná aréna a proxy art. 78/78 unit, multi-entry build, 5/5 battle UI browser + 5/5 kalibračná regresia PASS. [v2/BATTLE_UI_BASELINE.md](v2/BATTLE_UI_BASELINE.md).
-        - [ ] 2.01.3c3c2 Integračné UI testy kompletnej dvojlevelovej kampane, odmeny, výber 3/4, retry/reset, ukladanie a prechody, ošetrenie porúch. Finálne menu a ďalšie vizuály najprv schváliť.
+        - [x] 2.01.3c3c2 Technický výber 3/4, celé dvojlevelové kampane cez UI, odmeny, retry/reset/reload a porucha zápisu. 78/78 unit, Vite multi-entry build, 2/2 celé kampane (1280×720 myš a 844×390 emulovaný dotyk), 5/5 battle UI + 5/5 kalibračná regresia PASS. [v2/CAMPAIGN_UI_BASELINE.md](v2/CAMPAIGN_UI_BASELINE.md).
         - [ ] 2.01.3c3c3 Prepojenie eventov na presentation/animácie po schválení konkrétnych vizuálov, overiť radenie a zrušenie animácií; skutočné rigy/GLB a karty následne vo výtvarných blokoch.
 - [ ] 2.01.4 Funkčný landscape shell, viewport, škálovanie UI, dotyk, klávesnica, safe-area, poruchy WebGL/context loss a graceful statický fallback. Offline/načítavanie assetov, chyby a retry.
 - [ ] 2.01.5 Základy výkonu: test mobilného a desktop renderera, rozlíšenie, dynamická kvalita, render budget, instrumentation, asset budget. Zdokumentovať konkrétne limity z merania.
@@ -167,6 +167,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3c3c2** (integračné UI testy celej kampane, odmeny, výber tímu, retry/reset; ďalšie grafické návrhy zvlášť), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.01.3c3c3** (predložiť konkrétne vizuálne návrhy pohybov/animácií na schválenie; potom presentation eventy a testy), potom 2.01.4 a 2.02.1 potvrdenie priradenia dodaných polygonálnych vzhľadov pred finálnym modelovaním. Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

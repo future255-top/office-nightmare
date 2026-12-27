@@ -60,3 +60,7 @@ node tests/simulate-campaign.mjs
 ## Technický bojový prototyp A2 (2.01.3c3c1)
 
 Po schválení obrazového návrhu A2 má Vite samostatný vstup `battle.html`: otvor `/battle.html` na lokálnej adrese vypísanej `npm run dev` alebo `npm run preview`. Hrateľný boj cez raycast/HP tlačidlá, skutočné karty a session profil, pevný HUD; viditeľne označené testovacie modely a art proxy. Kalibračná `index.html` ostáva dostupná. Žiadna publikácia. Podrobnosti [BATTLE_UI_BASELINE.md](BATTLE_UI_BASELINE.md).
+
+## Integrácia dvojlevelovej kampane (2.01.3c3c2)
+
+`battle.html` obsahuje technický výber presne 3 zo 4 hrdinov, odomknutie druhého bossa, claim odmeny/rank II a potvrdený reset 2.0 aj pri prerušení či čakajúcej odmene. Celá kampaň prešla skutočným UI na desktope a emulovanom dotykovom landscape; seed 99 je dočasné QA nastavenie. `node tests/campaign-ui-browser.mjs` po builde. [CAMPAIGN_UI_BASELINE.md](CAMPAIGN_UI_BASELINE.md). Žiadne finálne menu ani nové grafické assety; ďalší krok je schválenie návrhu animácií.

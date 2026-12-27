@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-27 – 2.01.3c3c2: funkčná dvojlevelová kampaň cez technické UI
+- Pred zásahom záloha 43 súborov `Office_Nightmares_v2_before_2.01.3c3c2.tar.gz`, SHA256 bceca275f8f6055bb081c1a43b40019bcd2e75fb2e7ee256912695307b3e5052, parent 61ad06dd9f2559b5c60028297b53e2f273a3c91d.
+- Neutrálny výber presne 3/4 hrdinov s rolami, bez zápisu do profilu pred štartom, boss lock, zachovanie tímu a retry pôvodného pokusu; potvrdený reset 2.0 aj pri čakajúcej odmene/prerušení. Seed 99 je dočasné QA nastavenie.
+- 78/78 unit, Vite multi-entry build, 2/2 celé kampane (1280×720 myš a 844×390 emulovaný dotyk), 5/5 battle UI + 5/5 kalibračná regresia PASS. Reálne kliky za Chronos/Ember/Elixir: Hydra výhra 4. ťah, Keeper 5. ťah; reload/retry, odomknutie a upgrade Zlyhania makra, prežitie odmien po reloade, zrušený aj potvrdený reset bez zásahu do 1.x. Simulovaný neúspešný zápis výhry na desktope a obnova retrySave. [v2/CAMPAIGN_UI_BASELINE.md](v2/CAMPAIGN_UI_BASELINE.md).
+- Nasleduje 2.01.3c3c3: predložiť konkrétne návrhy pohybov/animácií na schválenie pred produkciou a následne napojiť presentation eventy. Finálne menu, art, modely a arény zatiaľ neschválené/neimplementované. Fyzické zariadenia neoverené; bez publikácie, verejná 1.x nedotknutá.
+
 ## 2026-12-27 – 2.01.3c3a/c1: A2 schválené, funkčný technický bojový HUD
 - Používateľ výslovne schválil návrh A2. Schválený layout bojového HUD a príklad výberu cieľa; nie finálne 3D modely, jednotlivé card art, animácie, menu či ďalšie arény. Pred zásahom 36/36 lokálnych v2 blobov zhodných s GitHub checkpointom 1237695c7f1ab95fa1169d4e3c50740131f5ef6f. Záloha Office_Nightmares_v2_before_2.01.3c3c1.tar.gz SHA256 19af86efda75dd825262608bef6ceae32b29df4d697ef3a5e68ee643188d5b7c.
 - `v2/battle.html` a Vite multi-entry, `src/battle-ui.js`, `battle-ui.css`, `battle-renderer.js`: skutočné karty, údaje, pevná aréna a tray, dvojkrokový DOM výber a Three.js raycast na existujúce kalibračné entity. Platné ciele kruhy/označenie; HP tlačidlá ako prístupná alternatíva, Escape zrušenie, energia/HP/štíty/ťah. Pri WebGL nedostupnom alebo stratenom hra pokračuje cez HP tlačidlá. Dočasné textové QA ovládanie kampane s predvolenou trojicou/seed 99, nie finálne menu ani výber tímu. Scéna a card art viditeľne označené proxy, žiadne nové finálne vizuály. `index.html` kalibrácia nedotknutá.

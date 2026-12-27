@@ -2,6 +2,7 @@ import './battle-ui.css';
 import {createGameSession} from './game/game-session.js';
 import {createCardTargeting} from './game/card-targeting.js';
 import {mountBattleRenderer} from './battle-renderer.js';
+import {RULES} from './game/catalog.js';
 
 const $=id=>document.getElementById(id);
 const arena=document.querySelector('.arena');
@@ -10,6 +11,7 @@ const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==
 const button=(text,action,disabled=false)=>{
   const e=node('button',text);e.type='button';e.disabled=disabled;e.addEventListener('click',action);return e;
 };
+let draftKey=null,draftTeam=[];
 const percent=(hp,max)=>max?Math.max(0,Math.min(100,hp/max*100))+'%':'0%';
 const errors={INVALID_TARGET:'Neplatný cieľ.',NO_CARD_SELECTED:'Najprv vyber kartu.',NOT_ENOUGH_ENERGY:'Nedostatok energie.',BUSY:'Počkaj na dokončenie akcie.',STALE_SESSION:'Stav sa zmenil.',STALE_SELECTION:'Výber sa zmenil.',STORAGE_WRITE_FAILED:'Uloženie zlyhalo.',STORAGE_UNAVAILABLE:'Úložisko nie je dostupné.',CORRUPT_PROFILE:'Poškodené uloženie.',RESET_CANCELLED:'Nová hra bola zrušená.',STALE_PROFILE:'Profil sa zmenil v inom okne. Vráť sa k uloženému profilu.'};
 function message(code){return errors[code]??String(code??'');}
@@ -68,28 +70,50 @@ function makeCard(card,selection){
   el.append(name,art,node('span',card.effects.map(effectText).join(' + '),'card-effect'));
   return el;
 }
+function rosterControls(s){
+  const key=s.profile.campaignId+':'+s.revision;
+  if(draftKey!==key){draftKey=key;draftTeam=[...s.profile.team];}
+  const group=node('fieldset',undefined,'qa-roster');
+  group.append(node('legend','Vybraní hrdinovia '+draftTeam.length+'/'+RULES.teamSize));
+  const roles={tank:'tank',fighter:'bojovník',support:'podpora'};
+  for(const hero of s.roster){
+    const label=node('label'),input=node('input');input.type='checkbox';input.value=hero.id;
+    input.checked=draftTeam.includes(hero.id);
+    input.addEventListener('change',()=>{
+      draftTeam=input.checked?[...draftTeam,hero.id]:draftTeam.filter(id=>id!==hero.id);
+      errorText='';render();
+      // Retain keyboard focus after replacing the technical form.
+      document.querySelector('.qa-roster input[value="'+hero.id+'"]')?.focus();
+    });
+    label.append(input,node('span',hero.name+' · '+roles[hero.role]));group.append(label);
+  }
+  return group;
+}
 function renderQA(s){
   const box=$('qa-controls'),show=s.stage!=='battle';box.hidden=!show;box.replaceChildren();
-  if(!show)return;
+  if(!show){draftKey=null;return;}
   const title=node('p','Technické ovládanie kampane · nie finálne menu');
   const status=node('p'),actions=node('div',undefined,'qa-actions');
   const add=(text,fn,disabled=false)=>actions.append(button(text,()=>run(fn),disabled));
+  const reset=()=>add('Nová hra',rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev));
+  let roster=null;
   switch(s.stage){
     case 'new':
       status.textContent='Začni nový izolovaný 2.0 profil.';
       add('Nový profil',rev=>session.newGame({},rev));break;
     case 'ready':case 'result':case 'completed':
       status.textContent=s.stage==='completed'?'Kampaň dokončená':s.lastResult?.result==='defeat'?'Prehra – zopakuj pokus':'Vyber bossa';
-      for(const b of s.bosses)add(b.name,rev=>session.startBattle({bossId:b.id,team:s.profile.team,seed:99},rev),!b.unlocked);
-      if(s.lastResult?.result==='defeat')add('Zopakovať',rev=>session.retryBattle({},rev));
-      add('Nová hra',rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev));break;
+      roster=rosterControls(s);
+      for(const b of s.bosses)add(b.name,rev=>session.startBattle({bossId:b.id,team:[...draftTeam],seed:99},rev),!b.unlocked||draftTeam.length!==RULES.teamSize);
+      if(s.lastResult?.result==='defeat')add('Zopakovať pôvodný tím',rev=>session.retryBattle({},rev));
+      reset();break;
     case 'interrupted':
       status.textContent='Prerušený súboj – zopakuj od prvého ťahu.';
       add('Zopakovať',rev=>session.retryBattle({},rev));
-      add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));break;
+      add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));reset();break;
     case 'reward':
       status.textContent='Vyber jednu odmenu';
-      for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>session.claim({kind:reward.kind,cardId:reward.cardId},rev));break;
+      for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>session.claim({kind:reward.kind,cardId:reward.cardId},rev));reset();break;
     case 'save-error':
       status.textContent=message(s.saveError);
       add('Zopakovať uloženie',rev=>session.retrySave(rev));
@@ -101,7 +125,8 @@ function renderQA(s){
     default:status.textContent=s.stage;
   }
   if(errorText)status.textContent+=' · '+errorText;
-  box.append(title,status,actions);
+  if(errorText===message('STALE_PROFILE')&&s.stage!=='save-error')add('Načítať profil',rev=>session.reload({},rev));
+  box.append(title,status);if(roster)box.append(roster);box.append(actions);
 }
 function render(){
   if(disposed||!session||!targeting)return;

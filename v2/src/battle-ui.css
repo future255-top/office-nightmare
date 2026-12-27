@@ -42,5 +42,9 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .qa-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .qa-actions button{background:#26364b;border:1px solid #7d8ba0;padding:5px 8px;border-radius:4px}
 .qa-controls p{margin:0;text-align:center}
+.qa-roster{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;border:1px solid #7d8ba0;padding:4px 8px;margin:0;min-width:0}
+.qa-roster legend{margin:auto;padding:0 4px}
+.qa-roster label{display:flex;align-items:center;gap:5px;min-height:28px;cursor:pointer}
+.qa-roster input{margin:0;accent-color:#62d9ff}
 @media (orientation:portrait){.battle-shell{min-height:0;height:auto;grid-template-rows:54px minmax(190px,42vh) minmax(160px,auto);overflow:visible}.card-tray{grid-template-columns:60px minmax(0,1fr) 60px;gap:4px;min-height:180px}.hand{overflow-x:auto;grid-template-columns:repeat(var(--count,5),minmax(77px,1fr));height:155px}.card-art{font-size:24px}.card-name,.card-effect{font-size:10px}.hero-strip{padding:0 4%;gap:3%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
