@@ -11,15 +11,16 @@
 <link rel="stylesheet" href="v3.css?v=5">
 <link rel="stylesheet" href="v4.css?v=5">
 <link rel="stylesheet" href="v5.css?v=6">
+<link rel="stylesheet" href="v6.css?v=7">
 <script src="engine.js?v=6" defer></script>
-<script src="motion.js?v=5" defer></script>
+<script src="motion.js?v=7" defer></script>
 <script src="audio.js?v=5" defer></script>
-<script src="game.js?v=6" defer></script>
+<script src="game.js?v=7" defer></script>
 </head>
 <body>
 <main id="game" class="game" data-screen="menu" aria-label="Office Nightmare">
 <section id="menuScreen" class="menu-screen">
-  <div class="menu-nav"><span>AFTER HOURS v0.6</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
+  <div class="menu-nav"><span>AFTER HOURS v0.7</span><button id="menuSound" class="sound-toggle" aria-pressed="true" aria-label="Vypnúť zvuk">♫ Zvuk</button></div>
   <div class="menu-art"></div>
   <div class="menu-bottom">
     <div class="title-lockup"><span class="title-mark">◈</span><h1>OFFICE<span>NIGHTMARE</span></h1><p>Kancelária ožíva po zotmení.</p></div>
@@ -64,24 +65,28 @@
   <div class="top-actions"><span id="round" class="turn-badge" aria-live="polite">ŤAH 1</span><button id="sound" class="icon-btn" title="Zvuk" aria-label="Vypnúť zvuk">♫</button><button id="help" class="icon-btn" title="Pravidlá" aria-label="Pravidlá">?</button></div>
 </header>
 <section class="battle battle-ui" id="battle" aria-label="Bojisko" data-level="1">
-  <div class="arena-art"></div><div class="arena-glow"></div>
-  <canvas id="actors" class="actors" aria-hidden="true"></canvas>
-  <div class="arena-vignette"></div>
-  <div id="combatFx" class="combat-fx" aria-hidden="true"></div><div id="targetFx" class="target-fx" aria-hidden="true"></div>
-  <div class="boss-hud" id="bossHud">
-    <div id="bossPortrait" class="boss-portrait"></div>
-    <div class="boss-infos"><div class="boss-head"><strong id="bossName">EXCEL HYDRA</strong><span id="bossHp">58 / 58</span></div><div class="hp-rail boss-rail"><div id="bossBar"></div></div><div id="bossStatus" class="boss-status"></div></div>
+  <div class="battle-hud" id="battleHud">
+    <div class="boss-hud" id="bossHud">
+      <div id="bossPortrait" class="boss-portrait" aria-hidden="true"></div>
+      <div class="boss-infos"><div class="boss-head"><strong id="bossName">EXCEL HYDRA</strong><span id="bossHp">58 / 58</span></div><div class="hp-rail boss-rail"><div id="bossBar"></div></div><div id="bossStatus" class="boss-status" tabindex="0" aria-label="Stav bossa"></div></div>
+    </div>
+    <div class="intent" id="intent" tabindex="0" aria-label="Nasledujúci útok"><span class="intent-symbol">⚔</span><div><small>ĎALŠÍ ÚTOK</small><strong>Uhryznutie</strong></div><span class="intent-num">8</span></div>
   </div>
-  <div class="intent" id="intent"><span class="intent-symbol">⚔</span><div><small>ĎALŠÍ ÚTOK</small><strong>Uhryznutie</strong></div><span class="intent-num">8</span></div>
-  <div class="combat-text" id="combatText" aria-live="polite"></div>
+  <div class="arena-stage" id="arenaStage">
+    <div class="arena-art"></div><div class="arena-glow"></div>
+    <canvas id="actors" class="actors" aria-hidden="true"></canvas>
+    <div class="arena-vignette"></div>
+    <div id="combatFx" class="combat-fx" aria-hidden="true"></div><div id="targetFx" class="target-fx" aria-hidden="true"></div>
+    <div class="combat-text" id="combatText" aria-live="polite"></div>
+  </div>
   <div class="scene-foot"><span class="scene-label" id="sceneLabel"><span></span> SÚBOJ 01 · OPEN SPACE</span><button id="history" class="history-btn">Priebeh</button></div>
 </section>
 <section class="party battle-ui" id="party" aria-label="Tvoj tím"></section>
 <section class="command battle-ui" aria-label="Karty a akcie">
   <div class="command-head"><div class="energy"><span class="gem">◆</span><strong id="energy">5 / 5</strong><span id="energyPips" class="pips" aria-hidden="true"></span></div><div class="deck-meta"><span id="drawCount">Ťahací 7</span><span id="discardCount">Odkladací 0</span></div></div>
-  <div id="comboHint" class="combo-hint"></div><div class="hand-hint"><strong>KARTY V RUKE</strong><span>Potiahni do strán</span></div>
+  <div id="comboHint" class="combo-hint" tabindex="0" aria-label="Dostupné kombo"></div>
   <div id="hand" class="hand" aria-label="Karty v ruke"></div>
-  <div id="detail" class="detail" aria-live="polite"><div class="detail-icon">◈</div><div><strong>Vyber kartu</strong><p>Na kartách vidíš cenu energie. Potom použi jej schopnosť.</p></div></div>
+  <div id="detail" class="detail" aria-live="polite" tabindex="0"><div class="detail-icon">◈</div><div><strong>Vyber kartu</strong><p>Na kartách vidíš cenu energie. Potom použi jej schopnosť.</p></div></div>
   <div class="actions"><button id="play" class="btn use" disabled>POUŽIŤ KARTU</button><button id="end" class="btn end">UKONČIŤ ŤAH</button></div>
 </section>
 <div id="modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

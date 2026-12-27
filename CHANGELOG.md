@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 – 01.3 / v0.7
+- Oddelený kompaktný HUD od bojovej scény; zväčšené vykreslenie bossa a upravené hranice spriteov, bez zmeny bojového enginu a assetov.
+- Stabilná výška bojiska pri výbere, hraní a minutí kariet; prázdna ruka zobrazuje výzvu ukončiť ťah. V hero selecte text pasív nie je orezaný, dlhé informačné texty a karty možno rolovať.
+- Testy 6/6 PASS, verifikácia obtiažností PASS, browser QA na 320×568, 390×844, 510×936 s plnou/prázdnou/obnovenou rukou PASS. Fyzický mobil zatiaľ neoverený.
+- Publikované Site v7, verejný prístup, commit 5e66dc7a80d3ca3932a7432fcacfb65f6cde2f9b.
+
 ## 2026-12-27 – 01.2 / v0.6
 - Zjednotená Excel Hydra: jedno HP, spoločný štít, spoločný cyklus útokov a obrany; odstránené cielenie na hlavy a ich individuálne roly.
 - Zachovaná pôvodná trojhlavá grafika, HP a formát uloženého progresu. Upravený tutoriál; odstránený panel hláv. Označenie v0.6.

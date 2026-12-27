@@ -1,0 +1,151 @@
+/* v0.7 / 01.3 — the scene has a fixed viewport independent of cards and status text. */
+.game[data-screen="battle"] {
+  --battle-top: 40px;
+  --battle-party: 57px;
+  --card-slot: clamp(74px, 12.5dvh, 118px);
+  --detail-slot: clamp(46px, 6.7dvh, 62px);
+  --hud-slot: 76px;
+  display: grid;
+  grid-template-rows: var(--battle-top) minmax(0, 1fr) var(--battle-party) auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.game[data-screen="battle"] .topbar {padding-block:3px}
+.battle {
+  display:grid;
+  grid-template-rows:var(--hud-slot) minmax(0,1fr) 25px;
+  overflow:hidden;
+}
+.battle-hud {
+  min-height:0;min-width:0;
+  display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+  gap:4px;padding:4px 5px;
+  background:linear-gradient(180deg,#1c102a,#130b20);
+  border-bottom:1px solid #9160b766;
+  z-index:4;
+}
+.battle-hud .boss-hud,.battle-hud .intent {
+  position:relative;inset:auto;min-width:0;min-height:0;
+  width:100%;max-width:none;height:100%;
+  margin:0;padding:5px 6px;box-shadow:none;
+}
+.battle-hud .boss-hud {align-items:stretch}
+.battle-hud .boss-portrait {display:none}
+.battle-hud .boss-infos {display:grid;grid-template-rows:minmax(24px,1fr) 6px 19px;gap:3px}
+.battle-hud .boss-head {align-items:center;gap:2px;flex-wrap:wrap;line-height:1.13}
+.battle-hud .boss-head strong {font-size:clamp(10px,2.7vw,12px);white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.battle-hud .boss-head span {font-size:11px;white-space:nowrap;margin-left:auto}
+.battle-hud .boss-rail {height:6px;margin:0}
+.battle-hud .boss-status {display:flex;flex-wrap:nowrap;align-items:center;gap:3px;margin:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;white-space:nowrap}
+.battle-hud .boss-status span {flex:none;font-size:10px;line-height:1.3}
+.battle-hud .intent {display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:4px;overflow:hidden}
+.battle-hud .intent>div {min-width:0;max-height:100%;overflow:auto;scrollbar-width:thin}
+.battle-hud .intent small {font-size:9px;white-space:normal;line-height:1.15;letter-spacing:0}
+.battle-hud .intent strong {font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.battle-hud .intent .intent-detail {font-size:10px;line-height:1.2;max-width:none;margin-top:3px;color:#e5d6ef}
+.battle-hud .intent-symbol {font-size:15px}
+.battle-hud .intent-num {font-size:15px}
+.arena-stage {
+  position:relative;isolation:isolate;min-width:0;min-height:0;
+  overflow:hidden;background:#190f25;
+}
+.arena-stage .actors {inset:0;width:100%;height:100%}
+.arena-stage .arena-art {inset:0}
+.battle>.scene-foot {
+  position:static;min-width:0;align-items:center;
+  padding:0 6px;background:#100b20;border-top:1px solid #8453b040;
+}
+.scene-foot .history-btn {flex:none;padding:3px 8px;line-height:1.2}
+.game[data-screen="battle"] .party {min-height:0;padding:3px 5px}
+.game[data-screen="battle"] .hero-panel {min-height:0;grid-template-columns:32px minmax(0,1fr);padding:3px;gap:3px}
+.game[data-screen="battle"] .hero-panel .portrait {width:32px;height:36px}
+.game[data-screen="battle"] .hero-data {gap:2px}
+.game[data-screen="battle"] .command {
+  display:grid;grid-template-rows:27px 19px var(--card-slot) var(--detail-slot) 41px;
+  min-height:0;gap:3px;padding:4px 6px max(5px,env(safe-area-inset-bottom));
+}
+.game[data-screen="battle"] .command>* {min-height:0}
+.game[data-screen="battle"] .command-head {align-self:stretch}
+.game[data-screen="battle"] .combo-hint,.game[data-screen="battle"] .combo-hint:empty {
+  display:block;min-height:0;max-height:none;overflow:auto;white-space:nowrap;
+  font-size:11px;line-height:15px;padding:1px 3px;scrollbar-width:thin;
+}
+.game[data-screen="battle"] .combo-hint:empty {visibility:hidden}
+.game[data-screen="battle"] .hand {
+  height:100%;min-height:0;align-items:stretch;padding:3px 2px;
+}
+.game[data-screen="battle"] .action-card {
+  height:100%;min-height:0;grid-template-rows:19px minmax(0,1fr) 24px;
+}
+.game[data-screen="battle"] .card-name {line-height:1.1;font-size:11px}
+.game[data-screen="battle"] .card-icon {font-size:clamp(19px,4.7vw,31px)}
+.hand-empty {width:100%;display:grid;place-items:center;min-height:0;padding:6px;color:#bbabd5;text-align:center;border:1px dashed #7b599f66;border-radius:8px;font-size:12px}
+.game[data-screen="battle"] .detail {
+  min-height:0;max-height:none;height:100%;align-items:flex-start;
+  padding:5px 6px;gap:7px;overflow:auto;scrollbar-width:thin;
+}
+.game[data-screen="battle"] .detail strong {font-size:12px}
+.game[data-screen="battle"] .detail p {font-size:11px;line-height:1.23}
+.game[data-screen="battle"] .detail-icon {width:26px;height:26px;font-size:17px}
+.game[data-screen="battle"] .actions {min-height:0;padding-top:0}
+.game[data-screen="battle"] .actions .btn {min-height:0;height:100%;font-size:12px}
+/* Full, readable passive copy. Let the roster scroll instead of clipping the abilities. */
+.team-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:none;grid-auto-rows:max-content;align-content:start;
+  align-items:stretch;overflow-y:auto;scrollbar-width:thin;
+}
+.team-card {justify-content:flex-start;min-height:0}
+.team-card .hero-art {
+  position:relative;inset:auto;display:block;width:100%;height:90px;
+  flex:none;z-index:0;background-size:322% auto;
+}
+.team-card .team-state {z-index:1}
+.team-card-info {
+  flex:1;padding:7px 8px 9px;
+  background:linear-gradient(160deg,#2c1b42,#130d20);
+}
+.team-card-info strong {font-size:14px;white-space:normal;overflow:visible}
+.team-card-info small {white-space:normal;overflow:visible;text-overflow:clip;font-size:11px}
+.team-card .team-passive {
+  display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;
+  white-space:normal!important;text-overflow:clip!important;font-size:12px!important;
+  line-height:1.35;margin-top:6px;overflow-wrap:anywhere;
+}
+@media(min-width:450px){
+  .team-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team-card .hero-art {height:100px}
+  .battle-hud .boss-head {flex-wrap:nowrap}
+  .battle-hud .boss-head strong {font-size:13px}
+}
+@media(max-width:355px){
+  .game[data-screen="battle"] {--battle-party:54px;--hud-slot:78px}
+  .game[data-screen="battle"] .hero-panel {grid-template-columns:25px minmax(0,1fr)}
+  .game[data-screen="battle"] .hero-panel .portrait {width:25px;height:32px}
+  .game[data-screen="battle"] .command {padding-inline:4px;gap:2px}
+  .team-card .hero-art {height:80px}
+}
+@media(max-height:540px){
+  .game[data-screen="battle"] {min-height:540px;overflow:auto}
+}
+/* Tighten the chrome while keeping hero health/defense fully inside the party tiles. */
+.game[data-screen="battle"] {--battle-party:60px;--hud-slot:70px}
+.game[data-screen="battle"] .hero-data {grid-template-rows:min-content min-content 5px min-content;gap:2px;align-content:center}
+.game[data-screen="battle"] .hero-data strong,.game[data-screen="battle"] .hero-hp {line-height:1.05}
+.game[data-screen="battle"] .hero-status {line-height:1.15}
+.battle-hud {padding:3px 5px}
+.battle-hud .boss-hud,.battle-hud .intent {padding:4px 6px}
+.battle-hud .boss-infos {grid-template-rows:minmax(24px,1fr) 6px 15px;gap:2px}
+.battle-hud .boss-head strong {letter-spacing:0}
+.battle-hud .intent>div {align-self:stretch;min-height:0;max-height:none;align-content:center}
+.team-card .hero-art {background-position-y:20%}
+@media(max-height:650px){
+  .game[data-screen="battle"] {--battle-top:36px;--battle-party:59px;--hud-slot:66px;--card-slot:68px;--detail-slot:44px}
+  .battle {grid-template-rows:var(--hud-slot) minmax(0,1fr) 22px}
+  .game[data-screen="battle"] .command {grid-template-rows:24px 17px var(--card-slot) var(--detail-slot) 40px;gap:2px}
+  .game[data-screen="battle"] .combo-hint {font-size:10px;line-height:13px}
+  .game[data-screen="battle"] .action-card {grid-template-rows:17px minmax(0,1fr) 21px}
+  .game[data-screen="battle"] .card-name {font-size:10px}
+  .game[data-screen="battle"] .card-top {padding-block:1px}
+  .game[data-screen="battle"] .card-top .cost {height:14px;min-width:14px}
+}

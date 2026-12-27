@@ -67,20 +67,20 @@ function loop(ms){frame=0;if(!active||!ready||!state)return;frame=requestAnimati
  if(gl)gl.clear(gl.COLOR_BUFFER_BIT);else ctx.clearRect(0,0,w,h);
  const t=ms/1000,b=state.boss,boss=bosses[state.config.sprite],bAtk=bossAnim?.type==='attack'?sample(bossAnim,ms):0,bHit=bossAnim?.type==='hurt'?sample(bossAnim,ms):0;
  const bossKind=state.config.sprite===0?1:2;
- const bh=Math.min(H*.79,W*.91/boss.ratio),bw=bh*boss.ratio,bx=(W-bw)/2,by=H*.02;
+ const bh=Math.min(H*.86,W*.96/boss.ratio),bw=bh*boss.ratio,bx=(W-bw)/2,by=H*.018;
  const bossAlpha=b.hp>0?1:Math.max(.09,.65-bHit*.4);
  const bp=attackBosses[state.config.sprite],mix=bp?poseBlend(bossAnim,ms):0,cast=bAtk||(bossAnim?.type==="cast"?sample(bossAnim,ms):0);
  draw(boss,[bx/W,by/H,bw/W,bh/H],t,bossKind,3,cast,bHit,cast,bossAlpha*(1-mix),[1,.38,.44]);
- if(mix){const ph=Math.min(H*.79,W*.92/bp.ratio),pw=ph*bp.ratio;draw(bp,[(W-pw)/2/W,(by+bh-ph)/H,pw/W,ph/H],t,bossKind,3,cast,0,cast,bossAlpha*mix,[1,.38,.44])}
+ if(mix){const ph=Math.min(H*.86,W*.96/bp.ratio),pw=ph*bp.ratio;draw(bp,[(W-pw)/2/W,Math.max(0,Math.min(H-ph,by+bh-ph))/H,pw/W,ph/H],t,bossKind,3,cast,0,cast,bossAlpha*mix,[1,.38,.44])}
  for(let i=0;i<3;i++){const hero=state.heroes[i],o=actors[hero.id];if(!o)continue;const a=anims[hero.id],power=sample(a,ms),isHit=a?.type==='hurt',isCast=a?.type==='cast',isAtk=a?.type==='attack',isBlock=a?.type==='block';
  const originalFacing=hero.id==="ember"?-1:1,desiredFacing=i===0?1:i===2?-1:originalFacing,flip=originalFacing!==desiredFacing;
- const hh=Math.min(H*.59,W*.37/o.ratio),hw=hh*o.ratio,center=W*(.18+i*.32),base=H*.98;
+ const hh=Math.min(H*.56,W*.34/o.ratio),hw=hh*o.ratio,center=W*(.18+i*.32),base=H*.97;
  const color=[1,3,5].map(k=>parseInt(hero.color.slice(k,k+2),16)/255);
  const alpha=hero.hp?1:isHit&&power>0?.6:.11,castPower=isCast||isAtk||isBlock?power:0;
  const action=attackActors[hero.id],blend=action&&hero.hp?poseBlend(a,ms):0;
  // The actor's foot baseline and horizontal center never move during casting.
  draw(o,[(center-hw/2)/W,(base-hh)/H,hw/W,hh/H],t,0,i,isAtk?power:0,isHit?power:0,castPower,alpha*(1-blend),color,flip);
- if(blend){const ph=hh,pw=Math.min(W*.48,ph*action.ratio);const actionFlip=desiredFacing<0;const anchor=actionFlip?.60:.40;draw(action,[(center-pw*anchor)/W,(base-ph)/H,pw/W,ph/H],t,0,i,power,0,castPower,alpha*blend,color,actionFlip)}
+ if(blend){const ph=hh,pw=Math.min(W*.43,ph*action.ratio);const actionFlip=desiredFacing<0;const anchor=actionFlip?.60:.40;draw(action,[Math.max(0,Math.min(W-pw,center-pw*anchor))/W,(base-ph)/H,pw/W,ph/H],t,0,i,power,0,castPower,alpha*blend,color,actionFlip)}
 
  }
 

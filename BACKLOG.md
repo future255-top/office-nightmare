@@ -3,7 +3,7 @@
 - [x] 01 Získaný originál Sites c224903; záloha ZIP s kódom, grafikou a audiom; 61 identických blobov v GitHube; baseline 6/6 testov. (2026-12-27)
 - [ ] 02 Oracle a Hex: upraviť vzhľad podľa referencií, odlíšiť postavy, zachovať schopnosti a štýl; portréty aj bojové modely.
 - [ ] 03 Aurora: desiata hrdinka, bielo-zlatý odev, tyrkysová svetelná mágia, Support/DPS. Dawnlight: každá tretia karta chráni najslabšieho spojenca; Solar Flare: damage; Radiant Shield: ochrana; Prism Burst: damage + team heal; Rising Sun: silný útok + dočasný buff. Vybalansovať.
-- [ ] 04 Bojové UI: väčší boss, menšie informačné panely, hrdinovia aj boss vždy viditeľní, stabilná veľkosť bojiska s kartami aj bez nich, celý text pasívnych schopností pri výbere.
+- [x] 04 Bojové UI: väčší boss a kompaktný HUD oddelený od bojiska, stabilná veľkosť bojiska s kartami aj bez nich, neorezané pasíva pri výbere. Browser QA Levelu 1 na 320×568, 390×844, 510×936: 5 → 0 → 5 kariet bez zmeny rozmerov bojiska; 6/6 testov PASS. Publikované v0.7. Širší audit ostatných hrdinov/bossov a fyzických zariadení v bodoch 06/11. (2026-12-27)
 - [x] 05 Bossovia: odstránené samostatné mechaniky troch hláv Hydry; zachovaná trojhlavá grafika a spoločné útoky. Automatizovaný kontrolér prešiel všetkých 6 levelov, preverenie obtiažností PASS; desktop prehliadač overil Level 1. Nasadené v0.6. (2026-12-27)
 - [ ] 06 Testovať všetkých hrdinov, levely, mobil/desktop, zdieľanie, publikovanie a zálohu.
 - [ ] 07 Overiť +4 HP odmenu, aktualizáciu UI a perzistenciu pri zmene zostavy. Návrh: permanentné max HP a aktuálne HP +4 aj rezervám; potvrdiť podľa existujúcej mechaniky.
