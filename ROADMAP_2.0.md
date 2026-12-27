@@ -45,7 +45,7 @@ Civilný dress code je záväzný; konkrétne outfity až po schválení nových
 **Checkpoint:** engine beží v izolovanom 3D shelli; stará hra nezmenená, pôvodné testy prechádzajú a existuje náhradná scéna.
 
 ### 2.02 – Visual Bible / výtvarná identita
-- [ ] 2.02.1 Nové kancelárske koncepty Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus, Aurora (po skupinách); najprv získať a priradiť súkromné fotografie k herným ID, potom detaily outfitov podľa ich strihov/farieb/materiálov a jednoduché magické doplnky. Nepoužívať nevymyslené alebo nepotvrdené predlohy. Používateľ schváli konkrétne outfity a konzistentný dress code pred výrobou.
+- [ ] 2.02.1 Nové kancelárske koncepty Aegis, Chronos, Ember, Elixir, Oracle, Nox, Volt, Hex, Nexus, Aurora (po skupinách); najprv získať a priradiť súkromné fotografie k herným ID, potom detaily outfitov podľa ich strihov/farieb/materiálov a jednoduché magické doplnky. Nepoužívať vymyslené alebo nepotvrdené predlohy. Používateľ schváli konkrétne outfity a konzistentný dress code pred výrobou.
 - [ ] 2.02.2 Model sheets (front, side, rear), proporcie, výraz, farebná paleta, malé charakteristické doplnky, tváre fiktívnych postáv; zachovať identity z 1.x.
 - [ ] 2.02.3 Výtvarné návrhy 10 bossov a 10 tematických kancelárskych priestorov podľa BOSSES.md; model sheet Excel Hydry (všetky tri hlavy, spoločné telo). Podrobný návrh otvorenej kancelárie, svetlo a kompozícia.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.
