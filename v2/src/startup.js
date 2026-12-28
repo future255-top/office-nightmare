@@ -18,7 +18,7 @@
   }
   function offline(){
     // Only built releases are cached. Registration never blocks gameplay.
-    if(!__ON_BUILD__||!('serviceWorker' in navigator)){
+    if(root.dataset.standalone==='true'||!__ON_BUILD__||!('serviceWorker' in navigator)){
       root.dataset.offline='unavailable';return;
     }
     const scope=new URL('./',location.href).href;

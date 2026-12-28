@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+const root=resolve(import.meta.dirname,'../dist-standalone');
+const path=resolve(root,'index.html');
+let html=readFileSync(path,'utf8');
+html=html.replace(/<script type="module"[^>]+src="([^"]+)"[^>]*><\/script>/g,(_,src)=>'<script type="module">'+readFileSync(resolve(dirname(path),src),'utf8').replace(/<\/script/gi,'<\\/script')+'</script>');
+html=html.replace(/<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/g,(_,src)=>'<style>'+readFileSync(resolve(dirname(path),src),'utf8')+'</style>');
+html=html.replace('<html lang="sk">','<html lang="sk" data-standalone="true">').replace('if(!true||!(\'serviceWorker\' in navigator))','if(true)');
+if(/<script[^>]+src=|<link[^>]+href=/i.test(html))throw new Error('Standalone still has external script or stylesheet');
+writeFileSync(resolve(root,'Office_Nightmares_Illustrated.html'),html);

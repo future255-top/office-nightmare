@@ -1,407 +1,282 @@
 {
-  "schema": 1,
+  "schema": 2,
   "date": "2026-12-28",
-  "scope": "MVP concept art only; 4 heroes, 2 bosses, 2 arenas, 16 cards; landscape; no production models, textures, rig or clips",
-  "archive": "Office_Nightmares_2.0_Approved_Visual_References.zip (private companion archive; no source photos, names or image binaries in public repository)",
-  "references": [
+  "scope": "Illustrated I1 active test assets; user reference retained privately; derived project art; candidate visual approval; historical register preserved on backup/v2-before-illustrated-20261228",
+  "assets": [
     {
-      "id": "hero.chronos",
-      "title": "Chronos – model sheet",
-      "version": "R1",
-      "sha256": "10cdc8df8ddf0870fe6bab18ef7d44894f4eb54cb909597960897de6e28a878e",
-      "archiveFile": "references/hero.chronos-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "hero.aegis",
-      "title": "Aegis – model sheet",
-      "version": "R1",
-      "sha256": "787cc16ee986363601cac67f3424c9aeef9ef7fb9bede230fdbc8acb7e788ef2",
-      "archiveFile": "references/hero.aegis-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "hero.ember",
-      "title": "Ember – model sheet",
-      "version": "R1",
-      "sha256": "0a1e4a915ea3fe39954965d2686e9d5ad555926cc4722402a9c0d308da0b81a6",
-      "archiveFile": "references/hero.ember-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "hero.elixir",
-      "title": "Elixir – model sheet",
-      "version": "R1",
-      "sha256": "c1762f4f4f73aa80777e8982b9efed763f61110dcbd4075fa5f83e841011f694",
-      "archiveFile": "references/hero.elixir-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "boss.excel-hydra",
-      "title": "Excel Hydra – model sheet",
-      "version": "R1",
-      "sha256": "7a45aed437f5bd604cb6b939d5bd9fcedc699c4fd5d708e99f35ede64e8676ba",
-      "archiveFile": "references/boss.excel-hydra-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "boss.deadline-keeper",
-      "title": "Deadline Keeper – model sheet",
-      "version": "R1",
-      "sha256": "2a94078e744dc3f1ca2a9fe6037b43f93d66d837ffe900cc5d308f2196122fb0",
-      "archiveFile": "references/boss.deadline-keeper-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "arena.hydra",
-      "title": "Open Space",
-      "version": "R1",
-      "sha256": "3dd4fd4808d5ab3894bb0477c9b0e49391415d27ce53b30d2470309de998df6b",
-      "archiveFile": "references/arena.hydra-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "arena.keeper",
-      "title": "Rokovacia miestnosť",
-      "version": "R1",
-      "sha256": "2bbd7bcfb7188c651e55de03a8674cfed3681916c032faae81938c8d147515a1",
-      "archiveFile": "references/arena.keeper-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "ui.menu",
-      "title": "Cinematic hlavné menu",
-      "version": "R5",
-      "sha256": "4ddb9e41d7316c00e42cf462f0c6e26f734118b451bad4662b61913d9db9f283",
-      "archiveFile": "references/ui.menu-R5.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "ui.roster",
-      "title": "Výber hrdinov",
-      "version": "R3",
-      "sha256": "3c10c12f8eed322dcb557fe3dc7cc1b7f4f1a11a72db61349d9c9be1cc16a51b",
-      "archiveFile": "references/ui.roster-R3.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "ui.hero-detail",
-      "title": "Detail hrdinu",
-      "version": "R1",
-      "sha256": "0baccb0c0744e047a066058e6e7fdae81793093b2e784e79914febc2b053a3a5",
-      "archiveFile": "references/ui.hero-detail-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "ui.map",
-      "title": "Rozšíriteľná šachovnicová mapa",
-      "version": "R2",
-      "sha256": "ef8e0e22989700af359395b8203d7e1f606b363c55ecd91481536cc90f061a0f",
-      "archiveFile": "references/ui.map-R2.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "ui.reward",
-      "title": "Odmena",
-      "version": "R1",
-      "sha256": "59e41df46a51805759f99bf94bb88320f542c6601fc5f1d0a63fdf2e4def6f18",
-      "archiveFile": "references/ui.reward-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "ui.states",
-      "title": "Reset, settings, prehra a kampaň",
-      "version": "R3",
-      "sha256": "89a4d5c8c12be01ca94795087cbe7bc8f082b3458b0a5eb7a997de123a8d45e3",
-      "archiveFile": "references/ui.states-R3.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "cards.chronos",
-      "title": "4 Chronos karty",
-      "version": "R1",
-      "sha256": "b68ac541bfa5748ccfd184d3c0ecd30813fa7a8b82099e11b7496c152fba92da",
-      "archiveFile": "references/cards.chronos-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "cards.aegis",
-      "title": "4 Aegis karty",
-      "version": "R1",
-      "sha256": "3c56b2e303a3d2b08892629eda4bce009c68cb02b7d7ebb0d847801aa3adc268",
-      "archiveFile": "references/cards.aegis-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "cards.ember",
-      "title": "4 Ember karty",
-      "version": "R1",
-      "sha256": "d13ecaba2234cec8bd7078c680b91986e9280f0dc504dd557dc7a4e14b35cfb2",
-      "archiveFile": "references/cards.ember-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    },
-    {
-      "id": "cards.elixir",
-      "title": "4 Elixir karty",
-      "version": "R1",
-      "sha256": "62c186798ce22e7c9bcd3138342a42cd1abb7f9854e2c735e8f61a95f3940eed",
-      "archiveFile": "references/cards.elixir-R1.png",
-      "kind": "image/png",
-      "approval": "approved-concept",
-      "approved": "2026-12-28",
-      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
-    }
-  ],
-  "cardArt": [
-    {
-      "id": "chrono-rez",
-      "artId": "card-chrono-rez",
-      "name": "Absolútna hodnota",
-      "heroId": "chronos",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.chronos",
-      "position": 1
-    },
-    {
-      "id": "chrono-posun",
-      "artId": "card-chrono-posun",
-      "name": "Náhodná vzorka",
-      "heroId": "chronos",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.chronos",
-      "position": 2
-    },
-    {
-      "id": "chrono-prepocet",
-      "artId": "card-chrono-prepocet",
-      "name": "Súčet hodnôt",
-      "heroId": "chronos",
-      "cost": 2,
-      "starter": true,
-      "reference": "cards.chronos",
-      "position": 3
-    },
-    {
-      "id": "aegis-validacia",
-      "artId": "card-aegis-validacia",
-      "name": "Validácia dát",
-      "heroId": "aegis",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.aegis",
-      "position": 1
-    },
-    {
-      "id": "aegis-duplicity",
-      "artId": "card-aegis-duplicity",
-      "name": "Kontrola duplicít",
-      "heroId": "aegis",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.aegis",
-      "position": 2
-    },
-    {
-      "id": "aegis-zaloha",
-      "artId": "card-aegis-zaloha",
-      "name": "Záložná kópia",
-      "heroId": "aegis",
-      "cost": 2,
-      "starter": true,
-      "reference": "cards.aegis",
-      "position": 3
-    },
-    {
-      "id": "ember-odchylka",
-      "artId": "card-ember-odchylka",
-      "name": "Kritická odchýlka",
-      "heroId": "ember",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.ember",
-      "position": 1
-    },
-    {
-      "id": "ember-pretazenie",
-      "artId": "card-ember-pretazenie",
-      "name": "Preťaženie výpočtu",
-      "heroId": "ember",
-      "cost": 2,
-      "starter": true,
-      "reference": "cards.ember",
-      "position": 2
-    },
-    {
-      "id": "ember-formula",
-      "artId": "card-ember-formula",
-      "name": "Chybná formula",
-      "heroId": "ember",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.ember",
-      "position": 3
-    },
-    {
-      "id": "elixir-obnova",
-      "artId": "card-elixir-obnova",
-      "name": "Obnova dát",
-      "heroId": "elixir",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.elixir",
-      "position": 1
-    },
-    {
-      "id": "elixir-hodnoty",
-      "artId": "card-elixir-hodnoty",
-      "name": "Doplnenie hodnôt",
-      "heroId": "elixir",
-      "cost": 2,
-      "starter": true,
-      "reference": "cards.elixir",
-      "position": 2
-    },
-    {
-      "id": "elixir-korekcia",
-      "artId": "card-elixir-korekcia",
-      "name": "Korekcia výstupu",
-      "heroId": "elixir",
-      "cost": 1,
-      "starter": true,
-      "reference": "cards.elixir",
-      "position": 3
-    },
-    {
-      "id": "chrono-uzavierka",
-      "artId": "card-chrono-uzavierka",
-      "name": "Maticový súčin",
-      "heroId": "chronos",
-      "cost": 3,
-      "starter": false,
-      "reference": "cards.chronos",
-      "position": 4
-    },
-    {
-      "id": "aegis-sklad",
-      "artId": "card-aegis-sklad",
-      "name": "Ochrana dátového skladu",
-      "heroId": "aegis",
-      "cost": 1,
-      "starter": false,
-      "reference": "cards.aegis",
-      "position": 4
-    },
-    {
-      "id": "ember-makro",
-      "artId": "card-ember-makro",
-      "name": "Zlyhanie makra",
-      "heroId": "ember",
-      "cost": 2,
-      "starter": false,
-      "reference": "cards.ember",
-      "position": 4
-    },
-    {
-      "id": "elixir-autoobnova",
-      "artId": "card-elixir-autoobnova",
-      "name": "Automatická obnova",
-      "heroId": "elixir",
-      "cost": 2,
-      "starter": false,
-      "reference": "cards.elixir",
-      "position": 4
-    }
-  ],
-  "previouslyApprovedDirections": [
-    {
-      "id": "ui.battle",
-      "version": "A2",
-      "approved": "2026-12-27",
-      "documentation": "PROGRESS_2.0.md / 2.01.3c3a",
-      "binary": "not present in this verified archive; recover original reference before production if needed"
-    },
-    {
-      "id": "motion.attack-support",
-      "version": "B1.1 + B1.1-R1",
-      "approved": "2026-12-27",
-      "sha256": [
-        "46361cf3dbd39c4b7783278f3534d920a766c8c15afdb936af96e58be1b46cd7",
-        "8c129bf1b5e5d3e3e190274fcefede33a9c02d33b9ab9d9da7c4151b919f4596"
+      "path": "src/art/arena-hydra.webp",
+      "sha256": "67bb8ffbb133281a3bd617279e23bb6deda20ae95aa462e7ae3b433fa8fc7d88",
+      "bytes": 280406,
+      "dimensions": [
+        1672,
+        941
       ],
-      "documentation": "ANIMATION_STORYBOARD_2.0.md",
-      "binary": "not present in this verified archive"
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
     },
     {
-      "id": "motion.boss-and-draw",
-      "version": "B1.2",
-      "approved": "2026-12-27",
-      "sha256": [
-        "3d3baefa44944d0dc209ab0a674ec69859f82cd1b5ba1fd0f70942b2519b69b7"
+      "path": "src/art/cards/aegis-duplicity.webp",
+      "sha256": "fa613204843d1c2daa9f438fc8c10352f78959f32fbf79fdada09ecf746ff2da",
+      "bytes": 20292,
+      "dimensions": [
+        310,
+        310
       ],
-      "documentation": "ANIMATION_STORYBOARD_2.0.md",
-      "binary": "not present in this verified archive"
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/aegis-sklad.webp",
+      "sha256": "ed481d841ad5103ef71824148ff1a3c89df0d77c5d118031dcbc06995b52b3b6",
+      "bytes": 24136,
+      "dimensions": [
+        310,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/aegis-validacia.webp",
+      "sha256": "6376f36ed48432d287de55b84c5302fbc2b025d486e3202260fdc025896f3f3f",
+      "bytes": 22540,
+      "dimensions": [
+        309,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/aegis-zaloha.webp",
+      "sha256": "595a031d44eb53955f3d1cca89b32edf7811def3287bfe3bb3c48a7969fc7a39",
+      "bytes": 20806,
+      "dimensions": [
+        309,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/chrono-posun.webp",
+      "sha256": "704dd4e4ebbc723bbf3672cfa37c7c5ab97fa2209ec642a4e28a1bf8e4bb64c9",
+      "bytes": 17006,
+      "dimensions": [
+        310,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/chrono-prepocet.webp",
+      "sha256": "2b6f49f23d2fb890108d6f5dd2681b42dcd6127e0c0323730626edd1c8c038d0",
+      "bytes": 17356,
+      "dimensions": [
+        309,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/chrono-rez.webp",
+      "sha256": "305c668620c1bb5b60b1d2765e323112b3c25699ebdddf9a453756d876bc0bca",
+      "bytes": 16094,
+      "dimensions": [
+        309,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/chrono-uzavierka.webp",
+      "sha256": "c56dc802f8348fe60b1c694c1b309095fcd4337a0086af01620a2e3e9251d417",
+      "bytes": 17266,
+      "dimensions": [
+        310,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/elixir-autoobnova.webp",
+      "sha256": "b6088feb4b5fefd476b2c8466a504573adce60f80c1303ff7c70dcd4903357e5",
+      "bytes": 21882,
+      "dimensions": [
+        310,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/elixir-hodnoty.webp",
+      "sha256": "902e66587c901c2662964ed313ea5faaf99d0bd1c04a14ded1490d42d3b8c7f9",
+      "bytes": 17290,
+      "dimensions": [
+        310,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/elixir-korekcia.webp",
+      "sha256": "7c864a7d78b115c70ee207f462d413b333e301f9b39e409f35646e8dd2096596",
+      "bytes": 18328,
+      "dimensions": [
+        309,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/elixir-obnova.webp",
+      "sha256": "c6ee80af0884c0df18e587813974ee0c2433da40e1fe22a1ea944003f27e1e2d",
+      "bytes": 17624,
+      "dimensions": [
+        309,
+        310
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/ember-formula.webp",
+      "sha256": "66ab1e5505a7bc99562f6aa9282a455804602a6c208eeff2494769f2855caff9",
+      "bytes": 24224,
+      "dimensions": [
+        309,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/ember-makro.webp",
+      "sha256": "831fce43ffd19bd5305438b117f15b5576a17ecf019681f296f48083ce48f92b",
+      "bytes": 21918,
+      "dimensions": [
+        310,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/ember-odchylka.webp",
+      "sha256": "01420fef7408085ce803ca7dbfab9ba8c419491e8e10c50a26fc5b486c219a4c",
+      "bytes": 15608,
+      "dimensions": [
+        309,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/cards/ember-pretazenie.webp",
+      "sha256": "5ba0f32147b381c00b3e9def12a7d281e76063835187c2419aeda5d725c883ff",
+      "bytes": 25554,
+      "dimensions": [
+        310,
+        309
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/aegis-cast.webp",
+      "sha256": "0fc8d15a8664b874fae6dfc0457b82f4213f98e250f5c74dc4424ff16a9c8d7a",
+      "bytes": 78384,
+      "dimensions": [
+        523,
+        606
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/aegis-idle.webp",
+      "sha256": "861d22fa3f7b5b943922ba44e89695b43bfc10530284d3ae9805660b68534617",
+      "bytes": 78222,
+      "dimensions": [
+        454,
+        608
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/chronos-cast.webp",
+      "sha256": "ef00a186ea6e50944dbd3894fec343c920db6bccc69195a2c8feaac43acbb1fb",
+      "bytes": 81672,
+      "dimensions": [
+        549,
+        615
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/chronos-idle.webp",
+      "sha256": "61e89e38396d56834d2b2a3692d1878ddfe0cfcad338e05277f01d65e2c99857",
+      "bytes": 78652,
+      "dimensions": [
+        475,
+        613
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/elixir-cast.webp",
+      "sha256": "34d05f310554966383c2f95a63263b8ea0ca1018a36204cdabf3376f482825e4",
+      "bytes": 81380,
+      "dimensions": [
+        513,
+        601
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/elixir-idle.webp",
+      "sha256": "aebcdada1f8d6151b4e498ad6314d0fa3a14a82c83e518f275d210db2aa14436",
+      "bytes": 77734,
+      "dimensions": [
+        489,
+        607
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/ember-cast.webp",
+      "sha256": "0c4eb4eb904686d38821cdbbd5070e34ede30960d13409c0311db9c713558f63",
+      "bytes": 82164,
+      "dimensions": [
+        508,
+        601
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/ember-idle.webp",
+      "sha256": "14798c5ae1a2b3872bd8aadd65ac9b879bb392038e6bd090a816da4298ca0a54",
+      "bytes": 84614,
+      "dimensions": [
+        480,
+        599
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
     }
-  ],
-  "productionRules": [
-    "Only approved current versions are reference; earlier versions superseded.",
-    "No real names or private photos in public repo. Generated reference images stay in private archive.",
-    "Per-card production illustrations without baked rules text; stable artId from catalog. Rank, cost, effects and progress dynamic.",
-    "Defeat or campaign-complete scene contains no identifiable hero or boss or character silhouettes. Count dynamic; reward only eligible once.",
-    "Mobile landscape: large tap targets, readable Slovak labels, safe-area, no battle actor occlusion, fixed arena and independent hand tray. Verify final functional UI separately.",
-    "Approve meaningful deviations and each final 3D character/attack animation individually before integration.",
-    "Record creator/source, licenses and approval for each final asset; no claim that reference PNG is a licensed external model."
   ]
 }

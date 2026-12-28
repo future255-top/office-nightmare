@@ -1,7 +1,8 @@
 import './battle-ui.css';
 import {createGameSession} from './game/game-session.js';
 import {createCardTargeting} from './game/card-targeting.js';
-import {mountBattleRenderer} from './battle-renderer.js';
+import {mountIllustratedRenderer} from './illustrated-renderer.js';
+import {cardArt} from './illustrated-art.js';
 import {RULES} from './game/catalog.js';
 import {createBattlePresentation,lockPresentationView} from './game/battle-presentation.js';
 import {animateTray} from './battle-card-motion.js';
@@ -83,9 +84,9 @@ function makeCard(card,selection){
   el.setAttribute('aria-label',card.name+', energia '+card.cost+', '+card.effects.map(effectText).join(', '));
   const name=node('span',undefined,'card-name');
   name.append(node('span',String(card.cost),'cost'),node('span',card.name+(card.rank===2?' II':'')));
-  // Placeholder for each distinct illustration. No unapproved card artwork.
+  // Each catalog card has its own illustration; text/values remain live.
   const art=node('span',undefined,'card-art');
-  art.append(node('span',card.effects.some(e=>e.type==='damage')?'◆':card.target==='ally'||card.target==='team'?'◇':'▤'),node('small','ART PROXY'));
+  if(cardArt[card.id]){const image=node('img');image.src=cardArt[card.id];image.alt='';image.draggable=false;art.append(image);}else art.append(node('span','Ilustrácia sa pripravuje'));
   el.append(name,art,node('span',card.effects.map(effectText).join(' + '),'card-effect'));
   return el;
 }
@@ -111,14 +112,14 @@ function rosterControls(s){
 function renderQA(s){
   const box=$('qa-controls'),show=s.stage!=='battle';box.hidden=!show;box.replaceChildren();
   if(!show){draftKey=null;return;}
-  const title=node('p','Technické ovládanie kampane · nie finálne menu');
+  const title=node('p','Office Nightmares');
   const status=node('p'),actions=node('div',undefined,'qa-actions');
   const add=(text,fn,disabled=false)=>actions.append(button(text,()=>run(fn),disabled));
   const reset=()=>add('Nová hra',rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev));
   let roster=null;
   switch(s.stage){
     case 'new':
-      status.textContent='Začni nový izolovaný 2.0 profil.';
+      status.textContent='Vyber svoju cestu kancelárskou nočnou morou.';
       add('Nový profil',rev=>session.newGame({},rev));break;
     case 'ready':case 'result':case 'completed':
       status.textContent=s.stage==='completed'?'Kampaň dokončená':s.lastResult?.result==='defeat'?'Prehra – zopakuj pokus':'Vyber bossa';
@@ -145,7 +146,7 @@ function renderQA(s){
   }
   if(errorText)status.textContent+=' · '+errorText;
   if(errorText===message('STALE_PROFILE')&&s.stage!=='save-error')add('Načítať profil',rev=>session.reload({},rev));
-  box.append(title,status);if(roster)box.append(roster);box.append(actions);
+  box.append(title,status);if(document.documentElement.dataset.previewStorage==='temporary')box.append(node('p','Dočasný režim – postup sa po zatvorení neuloží.'));if(roster)box.append(roster);box.append(actions);
 }
 function render(){
   if(disposed||!session||!targeting)return;
@@ -168,7 +169,7 @@ function render(){
   const boss=$('boss-target');targetButton(boss,view?.boss.id,sel,color);
   boss.onclick=e=>chooseTarget(view.boss.id,sel.token,e.detail===0);
   const intent=view?.intent;
-  $('intent').textContent=intent?intent.name+' · '+intent.amount+(intent.targets.length?' → '+intent.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id).join(', '):''):'Technický prototyp';
+  $('intent').textContent=intent?intent.name+' · '+intent.amount+(intent.targets.length?' → '+intent.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id).join(', '):''):'Úmysel bossa';
   const heroes=$('heroes');heroes.replaceChildren();
   for(const h of view?.heroes??[]){
     const el=button(undefined,e=>chooseTarget(h.id,sel.token,e.detail===0));
@@ -182,12 +183,17 @@ function render(){
   hand.scrollLeft=oldScroll;
   const end=$('end-turn');end.disabled=!view?.endTurnEnabled||s.busy||s.stage!=='battle';
   end.onclick=async e=>{const result=await session.dispatch({type:'endTurn'},s.revision);if(!disposed){finish(result);if(e.detail===0&&result.ok)focusAfterAction();}};
-  $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':s.stage==='battle'?'Vyber kartu':'');
+  $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':'');
+  $('pause-button').disabled=s.stage!=='battle'; 
   renderQA(s);renderer?.sync(view,sel,color,s.stage==='battle'||s.busy);project(projection);
   if(focusedCard)focusEnabled(cardControl(focusedCard),true);else if(focusedEntity)focusEnabled(entityControl(focusedEntity),true);
 }
 
 let storage;try{storage=window.localStorage;}catch{}
+if(document.documentElement.dataset.standalone==='true'){
+  try{const probe='office-nightmares:v2:preview-storage-test';storage.setItem(probe,'1');storage.removeItem(probe);}
+  catch{const memory=new Map();storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v))};document.documentElement.dataset.previewStorage='temporary';}
+}
 presentation=createBattlePresentation({
   publish:()=>render(),
   animate:async(spec,signal)=>{
@@ -207,8 +213,11 @@ presentation=createBattlePresentation({
 session=createGameSession({storage,publish:queueRender,present:presentation.present});
 
 targeting=createCardTargeting(session);
-renderer=mountBattleRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
-function onKeydown(e){if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
+renderer=mountIllustratedRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
+const pauseDialog=$('pause-dialog');
+$('pause-button').onclick=()=>{if(session.snapshot().stage==='battle'&&!pauseDialog.open)pauseDialog.showModal();};
+$('resume-button').onclick=()=>pauseDialog.close();
+function onKeydown(e){if(pauseDialog.open)return;if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
 function onVisibilityChange(){if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
 function onPageHide(event){if(event.persisted){session.skipPresentation();}else dispose();}

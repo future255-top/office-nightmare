@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 – 2.0 Illustrated I1 (vývojová ukážka)
+- Zmena stratégie na záväznú používateľovu obrazovú predlohu; 3D vývoj ukončený a zálohovaný, bez zásahu do 1.x.
+- Skutočná hrateľná ilustrovaná scéna Excel Hydra, 4 × idle/cast, 16 kartových ilustrácií; vrstvený Canvas 2D, dynamické karty a zdravie, výber cieľov, štít a magic VFX, landscape 16:9, single-file offline export. Herné mechaniky ostali identické.
+- Testy: 92/92 unit, Vite build, desktop a 2 dotykové viewporty, no-canvas fallback, offline HTML vrátane neprístupného localStorage. Druhý boss a ďalšie pose/menu ilustrácie otvorené; nejde o release. Predošlé 3D záznamy historické.
+
+
 ## 2026-12-28 – 2.0 Model-first: Chronos R4 privátny kandidát (nepublikované)
 - Skutočný rigovaný CC0-based hybrid, pôvodná schválená projektová R12 tvár/krk, nový hnedý károvaný outfit a hodinky; 62 kostí, 11 014 tris, 26 animácií. Blender reimport, Three.js r180 CPU + WebGL, cross-character clip transfer; 92 unit/Vite build PASS. Izolovaný test pôvodnej hry: Absolútna hodnota 9 damage, 1 energia, bez page errors. Zdroj, GLB, video, reálne rendery a offline viewer uložené súkromne. Ženský clipping a licenčný rozpor ostávajú otvorené. Bez definitívnej výmeny alebo release; čaká na schválenie. QA/licencie/hashes v PROGRESS_2.0.md.
 

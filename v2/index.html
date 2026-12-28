@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#161820">
-  <title>Office Nightmares 2.0 – technický prototyp</title>
+  <meta name="theme-color" content="#111b2d">
+  <title>Office Nightmares 2.0</title>
 </head>
 <body>
   <section id="startup" role="status" aria-live="polite">
@@ -12,18 +12,27 @@
     <button id="startup-retry" type="button" hidden>Skúsiť znova</button>
     <noscript>Na spustenie hry potrebuješ JavaScript.</noscript>
   </section>
-  <main inert class="workspace">
-    <header class="topbar"><h1>Office Nightmares <strong>2.0</strong></h1><p>Technický prototyp</p></header>
-    <section class="viewport" aria-label="Testovacia 3D scéna">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div id="fallback" class="fallback" hidden>
-        <p>3D vykreslenie nie je dostupné.</p>
-        <p>Skontroluj podporu WebGL a obnov stránku.</p>
-      </div>
-      <p class="status" id="status" role="status">Načítavam renderer…</p>
+  <main inert class="battle-shell" aria-label="Office Nightmares 2.0">
+    <header class="fight-top">
+      <div class="turn-panel"><strong id="level">LEVEL —</strong><span id="turn">ŤAH —</span><button type="button" id="skip-motion" hidden>Preskočiť animáciu</button></div>
+      <button type="button" class="boss-hp" id="boss-target" disabled><strong id="boss-name">Office Nightmares 2.0</strong><span class="meter"><span id="boss-fill"></span><span id="boss-health">—</span></span></button>
+      <div class="intent-panel"><div class="intent" id="intent">Úmysel bossa</div><button id="pause-button" type="button" aria-label="Pauza">❚❚</button></div>
+    </header>
+    <section class="arena viewport" aria-label="Ilustrované bojisko">
+      <canvas id="battle-scene" aria-label="Klikateľná ilustrovaná scéna"></canvas>
+      <div id="fallback" hidden>Grafická scéna nie je dostupná. Použi tlačidlá hrdinov a bossa.</div>
+      <div class="hero-strip" id="heroes" aria-label="Hrdinovia"></div>
+      
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
     </section>
-    <footer><p>Testovacia geometria, nie finálne postavy ani herný súboj.</p></footer>
+    <section class="card-tray" aria-label="Karty a ovládanie">
+      <div class="resources"><strong id="energy">—/4</strong><span id="draw">Balík —</span><span id="discard">Odklad —</span></div>
+      <div id="hand" class="hand" role="group" aria-label="Karty v ruke"></div>
+      <button type="button" id="end-turn" class="end-turn" disabled>UKONČIŤ ŤAH</button>
+      <section id="qa-controls" class="qa-controls" hidden aria-label="Dočasné testovacie ovládanie kampane"></section>
+    </section>
   </main>
-  <script type="module" src="/src/main.js"></script>
+  <dialog id="pause-dialog"><h2>Pauza</h2><button id="resume-button">Pokračovať</button></dialog>
+  <script type="module" src="/src/battle-ui.js"></script>
 </body>
 </html>

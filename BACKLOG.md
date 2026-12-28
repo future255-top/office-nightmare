@@ -1,5 +1,16 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## Aktívny 2.0 backlog – ilustrovaný smer (28.12.2026)
+- [x] I1: záloha + pravidlá nového štýlu, Hydra office plate, 8 hero idle/cast spritov, 16 unikátnych kartových ilustrácií, skutočné herné UI/2D canvas, 92/92 unit + 3 viewporty + fallback + offline HTML.
+- [ ] I1 gate: posúdiť vizuálnu podobnosť funkčnej ukážky s poslednou predlohou používateľa a upraviť detaily.
+- [ ] I2: samostatná aréna a ilustrácia Deadline Keeper; dôležité hero/boss hit, attack a defeat pózy.
+- [ ] I3: konzistentné kľúčové postavy, detailné efekty kúziel, boss reakcie a prípadne krátka snímková animácia.
+- [ ] I4: vizuál výberu hrdinov/menu/kampane/odmien a portréty podľa rovnakých ilustrácií.
+- [ ] I5: celý dvojlevelový playtest vrátane fyzického Androidu; schválenie MVP.
+- [ ] I6: ďalší hrdinovia a bossovia v jednotnom štýle až po schválení MVP.
+**Staré úlohy model-first/3D nižšie sú zrušené a uchované len ako záznam. 1.x backlog nezmenený a oddelený.**
+
+
 ## Model-first – výsledok C/D (28.12.2026)
 - [x] C: získať reálne bezplatné mužské a ženské modely, technicky načítať GLB v Blender a Three.js/WebGL, preveriť kompatibilitu 62 joints a priamy prenos klipu.
 - [x] D: pripraviť R4 kandidáta (CC0 Casual_2 + pôvodná projektová R12 tvár/krk), skutočný model a animácie, rendery/video/HTML, dočasný test pôvodnej hry bez produkčných zmien.
