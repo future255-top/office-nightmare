@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R10 – živšia tvár (nepublikované)
+- Ďalšia revízia očí/viečok, obočia, nosa a modelovaného úsmevu s kontinuálnym pigmentom, vlasových faziet a fúzov/brady bez projekcie tváre. Identických 9 telových mesh, UV/transformácií aj atlasových dlaždíc; 14 912 tris, 10 primitives, 1 atlas, reimport/manifold/body/atlas QA a 92/92 unit + build PASS. Vizuálny gate otvorený, model má stále rezervu oproti predlohe, rig/animácie a WebGL QA otvorené. Privátny checkpoint, bez release.
+
 ## 2026-12-28 – 2.0: Chronos R9 – úprava tváre (nepublikované)
 - Používateľ schválil telo, nie tvár. Prepracované proporcie/črty, nos, brada/fúzy, vlasy a úsmev, bez projekcie tváre. Identických 9 telových mesh a UV/transformácií; červený Σ zachovaný. 15 272 tris, 10 primitives, 1 atlas, reimport/manifold/body QA a 92/92 unit + build PASS. Vizuál čaká na schválenie, podobnosť nie je dokonalá. Rig, animácie, runtime QA a integrácia otvorené. Súkromný checkpoint, žiadny release.
 
