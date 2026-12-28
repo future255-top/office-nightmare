@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 – 2.0 Illustrated I1.1 (card/HUD polish)
+- Fixná veľkosť kariet pre všetky počty v ruke, nedeformované obrázky, samostatná energetická cena, viacriadkové názvy a účinky, scroll/šípky. Širší HUD pri krátkom landscape; cieľová hláška mimo zdravia, fullscreen toggle s fallbackom. Existujúci art a mechaniky nezmenené.
+- 92/92 unit, Vite/standalone, 5 viewportov a 32 kartových rank variantov na každý viewport, 0–7 kariet, reálny boj 5→4→3, fullscreen v Chromium, offline aj pri neprístupnom localStorage. Fyzický mobil otvorený.
+
+
 ## 2026-12-28 – 2.0 Illustrated I1 (vývojová ukážka)
 - Zmena stratégie na záväznú používateľovu obrazovú predlohu; 3D vývoj ukončený a zálohovaný, bez zásahu do 1.x.
 - Skutočná hrateľná ilustrovaná scéna Excel Hydra, 4 × idle/cast, 16 kartových ilustrácií; vrstvený Canvas 2D, dynamické karty a zdravie, výber cieľov, štít a magic VFX, landscape 16:9, single-file offline export. Herné mechaniky ostali identické.

@@ -10,7 +10,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   if(!ctx){canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';return {sync(){onProjection({})},dispose(){},animate(){return Promise.resolve()}}}
   const assets=new Map();let view=null,selection=null,targetColor='#62d9ff',dead=false,active=null,frame=0,down=null,boxes=[],W=0,H=0,dpr=1;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let loaded=0,failed=0;
+  let loaded=0,failed=0,bossFloor=.58;
   const urls=[...new Set([...Object.values(arenaArt),...Object.values(heroArt).flatMap(Object.values)])];
   for(const url of urls){
     const im=new Image();im.decoding='async';assets.set(url,im);
@@ -22,7 +22,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   const get=(url)=>{const a=assets.get(url);return a?.complete&&a.naturalWidth?a:null};
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   const heroX=i=>W*[.231,.485,.744][i];
-  const baseY=()=>H*.884;
+  const baseY=()=>Math.max(H*.65,Math.min(H*.884,H-31));
   const heroHeight=()=>Math.min(H*.455,W*.177);
   const glow=(color,blur)=>{ctx.shadowColor=color;ctx.shadowBlur=blur};
   function resize(){
@@ -33,12 +33,16 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   function background(){
     const image=get(arenaArt[view?.boss?.id??'excel-hydra']);
     if(image){
-      // Frame composition matches the approved battle screenshot: crop redundant
-      // foreground rather than squash the painted dragon/office dramatically.
-      const sourceHeight=image.naturalHeight*.765, y=image.naturalHeight*.019;
+      // Preserve the approved framing at its intended aspect. On very short
+      // mobile landscapes, crop surplus foreground first instead of flattening
+      // the Hydra when the readable card rail requires more height.
+      const ratio=W/H,base=.765;
+      const fraction=ratio>2.75?Math.max(.56,base*2.75/ratio):base;
+      const sourceHeight=image.naturalHeight*fraction,y=image.naturalHeight*(fraction<base?.008:.019);
+      bossFloor=clamp(.58*base/fraction,.58,.80);
       ctx.drawImage(image,0,y,image.naturalWidth,sourceHeight,0,0,W,H);
     }else{
-      const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101d35');g.addColorStop(1,'#243553');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      bossFloor=.58;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101d35');g.addColorStop(1,'#243553');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
       // Do not accidentally show the Hydra for the second boss. Its own illustration is pending.
       if(view?.boss?.id&&!arenaArt[view.boss.id]){
         ctx.fillStyle='#ded1b1';ctx.textAlign='center';ctx.font='700 '+Math.max(14,H*.055)+'px system-ui';ctx.fillText(view.boss.name,W*.5,H*.33);
@@ -103,8 +107,8 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
       const boss=view.boss;
-      const bossBox={id:boss.id,x:W*.24,y:H*.025,w:W*.53,h:H*.60,cx:W*.5,cy:H*.28,alive:boss.hp>0};boxes.push(bossBox);
-      if(selection?.eligibleTargetIds?.includes(boss.id)){ctx.save();ctx.strokeStyle=targetColor;ctx.lineWidth=H*.005;ctx.globalAlpha=.64;glow(targetColor,H*.025);ctx.beginPath();ctx.ellipse(W*.5,H*.58,W*.19,H*.035,0,0,2*Math.PI);ctx.stroke();ctx.restore();}
+      const bossBox={id:boss.id,x:W*.24,y:H*.025,w:W*.53,h:H*Math.min(.82,bossFloor+.02),cx:W*.5,cy:H*.28,alive:boss.hp>0};boxes.push(bossBox);
+      if(selection?.eligibleTargetIds?.includes(boss.id)){ctx.save();ctx.strokeStyle=targetColor;ctx.lineWidth=H*.005;ctx.globalAlpha=.64;glow(targetColor,H*.025);ctx.beginPath();ctx.ellipse(W*.5,H*bossFloor,W*.19,H*.035,0,0,2*Math.PI);ctx.stroke();ctx.restore();}
       (view.heroes??[]).forEach((unit,index)=>actor(unit,index,p));
       if(active?.spec.kind==='cast' || active?.spec.kind==='boss'){
         const source=boxes.find(b=>b.id===active.spec.source);

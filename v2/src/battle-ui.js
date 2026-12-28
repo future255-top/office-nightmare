@@ -2,7 +2,7 @@ import './battle-ui.css';
 import {createGameSession} from './game/game-session.js';
 import {createCardTargeting} from './game/card-targeting.js';
 import {mountIllustratedRenderer} from './illustrated-renderer.js';
-import {cardArt} from './illustrated-art.js';
+import {makeCard} from './battle-card-ui.js';
 import {RULES} from './game/catalog.js';
 import {createBattlePresentation,lockPresentationView} from './game/battle-presentation.js';
 import {animateTray} from './battle-card-motion.js';
@@ -59,36 +59,6 @@ function targetButton(el,id,selection,color){
   el.disabled=!valid;el.classList.toggle('targetable',valid);
   el.style.setProperty('--target-color',color);
   el.setAttribute('aria-disabled',String(!valid));
-}
-const effectText=e=>{
-  switch(e.type){
-    case 'damage':return e.amount+' útok';
-    case 'shield':case 'shieldSelf':return e.amount+' štít';
-    case 'shieldAll':return e.amount+' štít všetkým';
-    case 'heal':return e.amount+' liečenie';
-    case 'healAll':return e.amount+' HP všetkým';
-    case 'draw':return '+'+e.amount+' karty';
-    case 'burn':return e.amount+' spálenie';
-    case 'burnOverTime':return e.amount+' spálenie × '+e.turns;
-    case 'regen':return e.amount+' obnova × '+e.turns;
-    case 'redirect':return 'Presmeruj útok';
-    case 'weaken':return '−'+e.amount+' útok bossa';
-    default:return e.type;
-  }
-};
-function makeCard(card,selection){
-  const el=button(undefined,e=>chooseCard(card.id,selection.token,e.detail===0),!card.enabled);
-  el.className='card-btn';el.style.setProperty('--hero',card.color);
-  el.dataset.cardId=card.id;el.dataset.selected=String(selection.selectedCardId===card.id);
-  el.setAttribute('aria-pressed',el.dataset.selected);
-  el.setAttribute('aria-label',card.name+', energia '+card.cost+', '+card.effects.map(effectText).join(', '));
-  const name=node('span',undefined,'card-name');
-  name.append(node('span',String(card.cost),'cost'),node('span',card.name+(card.rank===2?' II':'')));
-  // Each catalog card has its own illustration; text/values remain live.
-  const art=node('span',undefined,'card-art');
-  if(cardArt[card.id]){const image=node('img');image.src=cardArt[card.id];image.alt='';image.draggable=false;art.append(image);}else art.append(node('span','Ilustrácia sa pripravuje'));
-  el.append(name,art,node('span',card.effects.map(effectText).join(' + '),'card-effect'));
-  return el;
 }
 function rosterControls(s){
   const key=s.profile.campaignId+':'+s.revision;
@@ -148,6 +118,18 @@ function renderQA(s){
   if(errorText===message('STALE_PROFILE')&&s.stage!=='save-error')add('Načítať profil',rev=>session.reload({},rev));
   box.append(title,status);if(document.documentElement.dataset.previewStorage==='temporary')box.append(node('p','Dočasný režim – postup sa po zatvorení neuloží.'));if(roster)box.append(roster);box.append(actions);
 }
+// Keep all 0–7 cards the same size, with a touch/keyboard/arrow scroll rail.
+function updateHandNav(){
+  const hand=$('hand'),nav=$('hand-nav'),remaining=hand.scrollWidth-hand.clientWidth;
+  nav.hidden=remaining<=2;
+  $('hand-prev').disabled=hand.scrollLeft<=2;
+  $('hand-next').disabled=hand.scrollLeft>=remaining-2;
+}
+function scrollHand(direction){
+  const hand=$('hand'),card=hand.querySelector('.card-btn');
+  if(!card)return;
+  hand.scrollBy({left:direction*(card.getBoundingClientRect().width+parseFloat(getComputedStyle(hand).columnGap||0)),behavior:reducedMotion.matches?'instant':'smooth'});
+}
 function render(){
   if(disposed||!session||!targeting)return;
   const focusedCard=document.activeElement?.dataset.cardId,focusedEntity=document.activeElement?.dataset.entity;
@@ -156,6 +138,7 @@ function render(){
   if(!s.busy){presentation?.reset();lastSettledView=s.battle?.view;}
   const view=s.busy?(presentation?.view()??lockPresentationView(lastSettledView??s.battle?.view)):s.battle?.view;
   arena.dataset.busy=String(s.busy);
+  document.querySelector('.battle-shell').dataset.boss=view?.boss.id??'';
   $('skip-motion').hidden=!s.busy;$('skip-motion').onclick=()=>session.skipPresentation();
   const selected=view?.hand.find(c=>c.id===sel.selectedCardId);
   const targetColor=selected?.color??'#62d9ff';
@@ -169,7 +152,12 @@ function render(){
   const boss=$('boss-target');targetButton(boss,view?.boss.id,sel,color);
   boss.onclick=e=>chooseTarget(view.boss.id,sel.token,e.detail===0);
   const intent=view?.intent;
-  $('intent').textContent=intent?intent.name+' · '+intent.amount+(intent.targets.length?' → '+intent.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id).join(', '):''):'Úmysel bossa';
+  $('intent-name').textContent=intent?.name??'Úmysel bossa';
+  const intentTargets=intent?.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id)??[];
+  const intentDetails=intent?intent.amount+(intentTargets.length?' → '+intentTargets.join(', '):''):'';
+  $('intent-detail').textContent=intent&&intentTargets.length>1?intent.amount+' → všetci':intentDetails;
+  $('intent').title=intent?intent.name+' · '+intentDetails:'Úmysel bossa';
+  $('intent').setAttribute('aria-label',$('intent').title);
   const heroes=$('heroes');heroes.replaceChildren();
   for(const h of view?.heroes??[]){
     const el=button(undefined,e=>chooseTarget(h.id,sel.token,e.detail===0));
@@ -178,9 +166,9 @@ function render(){
     fill.style.width=percent(h.hp,h.maxHp);meter.append(fill,txt);el.append(node('strong',h.name),meter);targetButton(el,h.id,sel,color);heroes.append(el);
   }
   $('energy').textContent=(view?.energy??'—')+'/4';$('draw').textContent='Balík '+(view?.drawCount??'—');$('discard').textContent='Odklad '+(view?.discardCount??'—');
-  const hand=$('hand');hand.replaceChildren();hand.style.setProperty('--count',Math.max(1,view?.hand.length??0));
-  for(const card of view?.hand??[])hand.append(makeCard(card,sel));
-  hand.scrollLeft=oldScroll;
+  const hand=$('hand');hand.replaceChildren();
+  for(const card of view?.hand??[])hand.append(makeCard(card,sel,chooseCard));
+  hand.scrollLeft=oldScroll; updateHandNav();
   const end=$('end-turn');end.disabled=!view?.endTurnEnabled||s.busy||s.stage!=='battle';
   end.onclick=async e=>{const result=await session.dispatch({type:'endTurn'},s.revision);if(!disposed){finish(result);if(e.detail===0&&result.ok)focusAfterAction();}};
   $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':'');
@@ -214,6 +202,35 @@ session=createGameSession({storage,publish:queueRender,present:presentation.pres
 
 targeting=createCardTargeting(session);
 renderer=mountIllustratedRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
+const handObserver=new ResizeObserver(updateHandNav);
+handObserver.observe($('hand'));
+$('hand').addEventListener('scroll',updateHandNav,{passive:true});
+$('hand-prev').onclick=()=>scrollHand(-1);
+$('hand-next').onclick=()=>scrollHand(1);
+const fullscreenButton=$('fullscreen-button');
+const fullscreenElement=()=>document.fullscreenElement??document.webkitFullscreenElement;
+function syncFullscreen(){
+  const active=!!fullscreenElement();
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+  fullscreenButton.setAttribute('aria-label',active?'Opustiť celú obrazovku':'Celá obrazovka');
+  fullscreenButton.title=fullscreenButton.getAttribute('aria-label');
+}
+fullscreenButton.onclick=async()=>{
+  try{
+    if(fullscreenElement()){
+      const exit=document.exitFullscreen??document.webkitExitFullscreen;if(!exit)throw new Error('Unsupported');
+      await exit.call(document);
+    }else{
+      const root=document.documentElement,request=root.requestFullscreen??root.webkitRequestFullscreen;if(!request)throw new Error('Unsupported');
+      await request.call(root);
+    }
+    errorText='';render();
+  }catch{errorText='Celá obrazovka nie je dostupná.';render();}
+  syncFullscreen();
+};
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('webkitfullscreenchange',syncFullscreen);
+syncFullscreen();
 const pauseDialog=$('pause-dialog');
 $('pause-button').onclick=()=>{if(session.snapshot().stage==='battle'&&!pauseDialog.open)pauseDialog.showModal();};
 $('resume-button').onclick=()=>pauseDialog.close();
@@ -228,6 +245,8 @@ window.addEventListener('pageshow',onPageShow);
 reducedMotion.addEventListener('change',onPreferenceChange);
 function dispose(){
   if(disposed)return;disposed=true;session.dispose();renderer.dispose();presentation.reset();
+  handObserver.disconnect();$('hand').removeEventListener('scroll',updateHandNav);
+  document.removeEventListener('fullscreenchange',syncFullscreen);document.removeEventListener('webkitfullscreenchange',syncFullscreen);
   document.removeEventListener('keydown',onKeydown);document.removeEventListener('visibilitychange',onVisibilityChange);
   window.removeEventListener('pagehide',onPageHide);window.removeEventListener('pageshow',onPageShow);
   reducedMotion.removeEventListener('change',onPreferenceChange);

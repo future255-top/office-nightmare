@@ -16,19 +16,25 @@
     <header class="fight-top">
       <div class="turn-panel"><strong id="level">LEVEL —</strong><span id="turn">ŤAH —</span><button type="button" id="skip-motion" hidden>Preskočiť animáciu</button></div>
       <button type="button" class="boss-hp" id="boss-target" disabled><strong id="boss-name">Office Nightmares 2.0</strong><span class="meter"><span id="boss-fill"></span><span id="boss-health">—</span></span></button>
-      <div class="intent-panel"><div class="intent" id="intent">Úmysel bossa</div><button id="pause-button" type="button" aria-label="Pauza">❚❚</button></div>
+      <div class="intent-panel"><div class="intent" id="intent"><span id="intent-name">Úmysel bossa</span><span id="intent-detail"></span></div><button id="fullscreen-button" class="hud-button" type="button" aria-label="Celá obrazovka" title="Celá obrazovka" aria-pressed="false"></button><button id="pause-button" class="hud-button" type="button" aria-label="Pauza">❚❚</button></div>
     </header>
     <section class="arena viewport" aria-label="Ilustrované bojisko">
       <canvas id="battle-scene" aria-label="Klikateľná ilustrovaná scéna"></canvas>
       <div id="fallback" hidden>Grafická scéna nie je dostupná. Použi tlačidlá hrdinov a bossa.</div>
       <div class="hero-strip" id="heroes" aria-label="Hrdinovia"></div>
-      
-      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+
     </section>
     <section class="card-tray" aria-label="Karty a ovládanie">
       <div class="resources"><strong id="energy">—/4</strong><span id="draw">Balík —</span><span id="discard">Odklad —</span></div>
       <div id="hand" class="hand" role="group" aria-label="Karty v ruke"></div>
-      <button type="button" id="end-turn" class="end-turn" disabled>UKONČIŤ ŤAH</button>
+      <div class="turn-actions">
+        <p class="hint" id="hint" role="status" aria-live="polite"></p>
+        <button type="button" id="end-turn" class="end-turn" disabled>UKONČIŤ ŤAH</button>
+        <div class="hand-nav" id="hand-nav" hidden aria-label="Listovanie kartami">
+          <button type="button" id="hand-prev" aria-label="Predchádzajúce karty">‹</button>
+          <button type="button" id="hand-next" aria-label="Ďalšie karty">›</button>
+        </div>
+      </div>
       <section id="qa-controls" class="qa-controls" hidden aria-label="Dočasné testovacie ovládanie kampane"></section>
     </section>
   </main>

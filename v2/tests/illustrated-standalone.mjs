@@ -21,6 +21,13 @@ try{
   assert.equal(await p.locator('html').getAttribute('data-preview-storage'),blocked?'temporary':null);
   await p.getByRole('button',{name:'Pauza',exact:true}).tap();assert.equal(await p.locator('#pause-dialog').isVisible(),true);await p.getByRole('button',{name:'Pokračovať',exact:true}).tap();
   assert.equal(await p.locator('#pause-dialog').isVisible(),false);
+  // File/content viewers can reject fullscreen; the offline battle must stay playable.
+  await p.evaluate(()=>{Object.defineProperty(document.documentElement,'requestFullscreen',{value:()=>Promise.reject(new Error('unsupported'))});});
+  await p.getByRole('button',{name:'Celá obrazovka',exact:true}).tap();
+  assert.equal(await p.locator('#hint').innerText(),'Celá obrazovka nie je dostupná.');
+  assert.equal(await p.locator('#energy').innerText(),'3/4');
+  assert.deepEqual(errors,[]);
+
   console.log('PASS offline self-contained HTML',blocked?'blocked persistent storage (temporary fallback)':'normal local storage');
   await c.close();
  }

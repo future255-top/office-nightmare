@@ -1,6 +1,6 @@
 # Stav k 27.12.2026
 
-> 2.0: od 28.12.2026 záväzný **ilustrovaný 2D smer podľa posledného obrazu Excel Hydra**, model-first zrušený a zálohovaný. I1 – skutočná ilustrovaná bojová ukážka, 4 hrdinovia idle/cast a 16 kariet, 92/92 unit + browser/offline QA. Detail [PROGRESS_2.0.md](PROGRESS_2.0.md), plán [ROADMAP_2.0.md](ROADMAP_2.0.md), vetva v2-3d (historický názov). 1.x nedotknutá.
+> 2.0: od 28.12.2026 záväzný **ilustrovaný 2D smer podľa posledného obrazu Excel Hydra**, model-first zrušený a zálohovaný. I1 – skutočná ilustrovaná bojová ukážka, 4 hrdinovia idle/cast a 16 kariet, 92/92 unit + browser/offline QA. I1.1 – opravený card rail a texty, 5 viewportov, 32 rank variantov v každom, 0–7 kariet, fullscreen a offline export R2. Detail [PROGRESS_2.0.md](PROGRESS_2.0.md), plán [ROADMAP_2.0.md](ROADMAP_2.0.md), vetva v2-3d (historický názov). 1.x nedotknutá.
 
 ## Checkpoint 03.2 – Heroes Reborn: Aurora
 - Blok 03 dokončený (03.1–03.2), spolu 3/8 blokov. v1.5 / Sites verzia 15, public, commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185; úspešne publikované na existujúcom playtest URL.

@@ -2,9 +2,11 @@
 
 ## Aktívny 2.0 backlog – ilustrovaný smer (28.12.2026)
 - [x] I1: záloha + pravidlá nového štýlu, Hydra office plate, 8 hero idle/cast spritov, 16 unikátnych kartových ilustrácií, skutočné herné UI/2D canvas, 92/92 unit + 3 viewporty + fallback + offline HTML.
-- [ ] I1 gate: posúdiť vizuálnu podobnosť funkčnej ukážky s poslednou predlohou používateľa a upraviť detaily.
-- [ ] I2: samostatná aréna a ilustrácia Deadline Keeper; dôležité hero/boss hit, attack a defeat pózy.
-- [ ] I3: konzistentné kľúčové postavy, detailné efekty kúziel, boss reakcie a prípadne krátka snímková animácia.
+- [x] I1: používateľ potvrdil zlepšenie vizuálneho smeru.
+- [x] I1.1 / Blok 1: fixná veľkosť/rozloženie kariet, 0–7 scroll, názvy/efekty/ceny, oddelený status, fullscreen, frame/HP/HUD polish, QA 5 viewportov.
+- [ ] I1.1 gate: reálny mobil a používateľove ďalšie vizuálne pripomienky; overiť fullscreen v Samsung content:// prehliadači.
+- [ ] I2 / Bloky 2–3: konzistentné kľúčové pózy hrdinov (postoj, cast/útok, obrana, hit, defeat, victory podľa potreby, portréty), samostatné efekty kariet, animácie, pohyb HUD.
+- [ ] I3 / Blok 4: oddelenie Hydry od pozadia a jej kľúčové pózy, samostatná aréna a ilustrácia Deadline Keeper, útok/reakcia/porážka.
 - [ ] I4: vizuál výberu hrdinov/menu/kampane/odmien a portréty podľa rovnakých ilustrácií.
 - [ ] I5: celý dvojlevelový playtest vrátane fyzického Androidu; schválenie MVP.
 - [ ] I6: ďalší hrdinovia a bossovia v jednotnom štýle až po schválení MVP.
