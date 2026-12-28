@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos 3D WIP R1 predložený (nepublikované)
+- Prvý skutočný pôvodný polygonálny model v Blenderi, packed plaid textúra, civilný outfit a Σ prívesok. Self-contained statický GLB export/reimport PASS, reálne rendery z troch uhlov a detail. Privátne uložené zdroje. WIP ešte nie je schválený ani rigged, finálna kvalita a draw-call rozpočet otvorené. 92/92 game unit a Vite build PASS; žiadna zmena hry či publikácie.
+
 ## 2026-12-28 – 2.0: spoločná humanoidná kostra (nepublikované)
 - 2.03.2a 26 kostí, dva neutrálne proporčné profily, Blender export/reimport GLB, Three.js r180 skinned deformation, nezávislé klony a prenos lokálnych rotácií s rest recovery PASS. 92/92 game unit + produkčný build + dvojkostrový probe PASS. Browser 2.03.1b zostáva otvorený. Ďalej skutočný Chronos WIP na vizuálne schválenie; bez finálnej grafiky alebo publikácie.
 
