@@ -17,7 +17,7 @@ Otvoriť výhradne lokálnu adresu vypísanú Vite. Príkazy nemenia `../dist` a
 
 ## Ďalší podblok
 
-2.02.1 – priradenie dodaných polygonálnych vzhľadov k MVP hrdinom a vizuálna príprava na schválenie. 2.01.5 zaviedol adaptívny render budget a meranie, 2.01.4 bezpečné načítanie/offline. Žiadne finálne assety ani nasadenie na verejný playtest 1.x.
+2.03.2b – prvý skutočný Chronos 3D WIP podľa schválenej súkromnej referencie na vizuálne schválenie. Spoločná 26-kostrová technická kostra, dve QA proporcie a retarget sú overené v [HUMANOID_RIG_BASELINE.md](HUMANOID_RIG_BASELINE.md). 2.03.1b WebGL test zostáva otvorený pred integráciou. Žiadne finálne assety ani nasadenie na verejný playtest 1.x.
 
 ## Test prehliadača
 

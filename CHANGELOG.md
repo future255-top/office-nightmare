@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: spoločná humanoidná kostra (nepublikované)
+- 2.03.2a 26 kostí, dva neutrálne proporčné profily, Blender export/reimport GLB, Three.js r180 skinned deformation, nezávislé klony a prenos lokálnych rotácií s rest recovery PASS. 92/92 game unit + produkčný build + dvojkostrový probe PASS. Browser 2.03.1b zostáva otvorený. Ďalej skutočný Chronos WIP na vizuálne schválenie; bez finálnej grafiky alebo publikácie.
+
 ## 2026-12-28 – 2.0: 3D pipeline probe (nepublikované)
 - Blender/GLB export a reimport, autentické kostrové klipy, Three.js r180 loader/mixer a skinned vertex test PASS. Browser fixture build PASS, WebGL vykonanie blokované prostredím a zostáva otvorené. 92/92 unit a build PASS, žiadna zmena hry či publikácie.
 
