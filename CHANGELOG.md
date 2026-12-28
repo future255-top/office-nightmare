@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R5 – experiment ilustratívneho sculpt-and-paint 3D (nepublikované)
+- Nový výtvarný smer bližšie polygonálne kreslenému battle konceptu: sculpt fusion vlasov/rúk, upravená tvár a proporcie, kombinované normály, procedurálne maľovaná UV textúra a vertex farby. Static GLB 109/109 farebných primitives, reimport PASS; 92/92 unit + build PASS. Reálne render náhľady vrátane predbežných póz a soft-toon shaderu na schválenie; nie finálne animácie ani runtime shader. Private checkpoint, žiadna publikácia.
+
 ## 2026-12-28 – 2.0: Chronos R4 – trojuholníkové vlasové pramene (nepublikované)
 - Nový účes: 13 uzavretých stredne dlhých geometrických prameňov, jednotný hnedý polygonálny štýl, asymetrické prečesanie. 107 ne-vlasových mesh identických s R3; GLB reimport, 92/92 unit a Vite build PASS. Zdroj a 4-uhlový Blender náhľad privátne uložené, čaká na schválenie. Statický WIP, optimalizácia/rig/animácie/WebGL QA otvorené, žiadna publikácia.
 
