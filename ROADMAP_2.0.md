@@ -81,8 +81,8 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
   - [x] 2.02.1d Elixir – potvrdená ľavá stredná bunka, model sheet R1 (6 pohľadov: front/side/back, idle, heal, support cast) výslovne schválený 28.12.2026; bez modelovania.
 - [x] 2.02.2 Schválené 2D model sheets štyroch hrdinov (front, side, rear; GLB a rig až neskôr), viditeľná fazetovaná geometria, proporcie, výraz, farebná paleta, malé charakteristické doplnky, tváre fiktívnych postáv; zachovať identity z 1.x. Jedna postava naraz, viac pohľadov/póz pre aktuálnu postavu, výslovné schválenie pred ďalšou.
 - [ ] 2.02.3 Výtvarné návrhy iba 2 bossov (dva samostatné originálne 2D koncepty používateľom schválené 27.12.2026; ďalší krok model sheets prostredia a bossov; BOSSES.md) (Excel Hydra a Deadline Keeper) v koherentnom štylizovanom polygonálnom jazyku a 2 tematických kancelárskych priestorov podľa BOSSES.md; model sheet Excel Hydry (všetky tri hlavy, spoločné telo). Podrobný návrh otvorenej kancelárie, svetlo a kompozícia.
-  - [ ] 2.02.3a Excel Hydra – model sheet R1 predložený 28.12.2026 (predný/bočný/zadný trojštvrťový pohľad, idle, trojitý výdych, guard); čaká na výslovné schválenie/revíziu.
-  - [ ] 2.02.3b Deadline Keeper – model sheet po schválení Hydry.
+  - [x] 2.02.3a Excel Hydra – model sheet R1 výslovne schválený používateľom 28.12.2026 (predný/bočný/zadný trojštvrťový pohľad, idle, trojitý výdych, guard); iba vzhľad, smer a animácie schváliť samostatne.
+  - [ ] 2.02.3b Deadline Keeper – model sheet R1 predložený 28.12.2026 (front/side/back, idle, cast, druhá fáza); čaká na výslovné schválenie/revíziu.
   - [ ] 2.02.3c Podrobné koncepty dvoch tematických prostredí (už schválené nezmenené kompozície zachovať); pred produkciou schváliť nové návrhy.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.
 - [ ] 2.02.5 Výtvarný register: referencie, schválenie, asset ID, formát, pôvod/licencia, verzia, stav schválenia. Revidované koncepty majú prednosť pred starými fantasy kostýmami.
@@ -180,6 +180,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.3a** (Excel Hydra R1 predložený, čaká na výslovné schválenie/revíziu; potom Deadline Keeper). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.3b** (Deadline Keeper R1 predložený, čaká na výslovné schválenie/revíziu; potom samostatné návrhy prostredí). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

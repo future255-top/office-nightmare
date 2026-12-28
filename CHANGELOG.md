@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Excel Hydra schválená, Deadline Keeper R1 predložený (nepublikované)
+- Hydra R1 vzhľad výslovne schválený, smer útokov a animácie sa schvália neskôr. Deadline Keeper R1 šesť pohľadov/póz podľa schváleného konceptu čaká na schválenie. Iba 2D podklady, bez zmeny mechaník, kódu alebo publikácie.
+
 ## 2026-12-28 – 2.0: Elixir schválená, Excel Hydra R1 predložený (nepublikované)
 - Všetky štyri hero model sheets výslovne schválené. Excel Hydra: šesť pohľadov/póz podľa schváleného konceptu; čaká na schválenie/revíziu. Bez zmeny mechaník, kódu či publikácie; iba 2D podklady.
 
