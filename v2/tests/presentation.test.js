@@ -1,3 +1,4 @@
+import {ULTIMATE_DURATION_MS,ultimatePose} from '../src/game/ultimate-timing.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createBattleController,battleView,replayBattle} from '../src/game/battle-controller.js';
@@ -89,12 +90,21 @@ test('engine target list is used for fortify and other boss motions, and reduced
   await m.animate({kind:'boss',source:before.boss.id,targets:['aegis'],duration:650},new AbortController().signal);assert.equal(scene.children.length,0);m.dispose();
 });
 
-test('signature art is selected only for designated high-impact cards; sources and targets stay authoritative',()=>{
+test('three-phase ultimate is selected only for designated high-impact cards; sources and targets stay authoritative',()=>{
  const before=createBattle({...config,team:['aegis','chronos','ember']});
  const examples=[['chrono-prepocet','chronos'],['chrono-uzavierka','chronos'],['aegis-zaloha','aegis'],['aegis-sklad','aegis'],['ember-pretazenie','ember'],['ember-makro','ember'],['elixir-hodnoty','elixir'],['elixir-autoobnova','elixir']];
  for(const [cardId,heroId] of examples){
-  const spec=motionFor({type:'cardPlayed',cardId,heroId,targetId:'aegis'},{before});assert.equal(spec.kind,'cast');assert.equal(spec.pose,'signature');assert.equal(spec.cardId,cardId);assert.equal(spec.source,heroId);assert.equal(spec.duration,560);
+  const spec=motionFor({type:'cardPlayed',cardId,heroId,targetId:'aegis'},{before});assert.equal(spec.kind,'cast');assert.equal(spec.pose,'ultimate');assert.equal(spec.cardId,cardId);assert.equal(spec.source,heroId);assert.equal(spec.duration,ULTIMATE_DURATION_MS);
  }
  assert.equal(motionFor({type:'cardPlayed',cardId:'chrono-rez',heroId:'chronos',targetId:null},{before}).pose,'cast');
+ assert.deepEqual(motionFor({type:'cardPlayed',cardId:'chrono-prepocet',heroId:'chronos',targetId:null},{before}).targets,['excel-hydra']);
+ assert.deepEqual(motionFor({type:'cardPlayed',cardId:'aegis-zaloha',heroId:'aegis'},{before}).targets,['aegis','chronos','ember']);
+ assert.deepEqual(motionFor({type:'cardPlayed',cardId:'aegis-sklad',heroId:'aegis'},{before}).targets,['aegis']);
+ assert.deepEqual(motionFor({type:'cardPlayed',cardId:'elixir-autoobnova',heroId:'elixir',targetId:'ember'},{before}).targets,['ember']);
  assert.equal(motionFor({type:'cardPlayed',cardId:'aegis-validacia',heroId:'aegis',targetId:'ember'},{before}).pose,'cast');
+});
+
+test('ultimate timing holds three distinct poses for a 3.2 second cast',()=>{
+ assert.equal(ULTIMATE_DURATION_MS,3200);
+ assert.deepEqual([0,.349,.35,.679,.68,1].map(ultimatePose),['charge','charge','signature','signature','release','release']);
 });

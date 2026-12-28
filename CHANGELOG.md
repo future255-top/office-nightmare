@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I2.3
+- Trojfázové ulti (3.2 s): 8 nových charge/release WebP póz, priebežný zber energie, individuálne VFX, reálne ciele, skrátenie/preskočenie podľa nastavení; engine a 1.x nedotknuté. 94/94 unit, reálne testy všetkých štyroch hrdinov, browser/offline QA.
+
 ## 2026-12-29 – 2.0 Illustrated I2.2
 - 12 nových ilustrácií defeat/victory/signature, reálny výsledok, animácie špeciálnych kariet, zachované pravidlá a 1.x. 93/93 unit, kompletná browser regresia a offline QA.
 

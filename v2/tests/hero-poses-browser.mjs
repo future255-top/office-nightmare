@@ -37,16 +37,18 @@ try{
      v.phase='victory';renderer.sync(v,null);const poseFallenVictory=read()[id];
      unit.hp=1;unit.shield=8;renderer.sync(v,null);const poseVictory=read()[id];
      v.phase='player';unit.shield=0;unit.hp=20;renderer.sync(v,null);const poseRestart=read()[id];
-     const ctl3=new AbortController(),signature=renderer.animate({kind:'cast',pose:'signature',source:id,targets:['excel-hydra'],color:'#4ce',duration:560},ctl3.signal);
-     for(let i=0;i<60&&read()[id]!=='signature';i++)await new Promise(r=>requestAnimationFrame(r));
-     const poseSignature=read()[id];ctl3.abort();await signature;const poseAfterSignature=read()[id];
-     test.push({id,declared,poseIdle,poseShield,poseHit,poseBlocked,poseReset,poseFallen,poseFallenVictory,poseVictory,poseRestart,poseSignature,poseAfterSignature});
+     const ctl3=new AbortController(),signature=renderer.animate({kind:'cast',pose:'ultimate',source:id,targets:[id==='elixir'||id==='aegis'?id:'excel-hydra'],color:'#4ce',duration:1200},ctl3.signal);
+     const phases=[read()[id]];
+     for(let i=0;i<240&&viewport.dataset.ultimatePhase;i++){await new Promise(r=>requestAnimationFrame(r));const phase=viewport.dataset.ultimatePhase;if(phase&&phase!==phases.at(-1))phases.push(phase);}
+     if(viewport.dataset.ultimatePhase){ctl3.abort();throw Error('ultimate did not finish');}
+     await signature;const poseAfterSignature=read()[id];
+     test.push({id,declared,poseIdle,poseShield,poseHit,poseBlocked,poseReset,poseFallen,poseFallenVictory,poseVictory,poseRestart,phases,poseAfterSignature});
     }
    }
    return test;
   }finally{renderer.dispose();viewport.remove();}
  });
  assert.equal(results.length,4);
- for(const r of results){assert.deepEqual(r.declared,['idle','cast','guard','hit','fallen','victory','signature']);assert.deepEqual([r.poseIdle,r.poseShield,r.poseHit,r.poseBlocked,r.poseReset,r.poseFallen,r.poseFallenVictory,r.poseVictory,r.poseRestart,r.poseSignature,r.poseAfterSignature],['idle','guard','hit','guard','idle','fallen','fallen','victory','idle','signature','idle']);}
- console.log('PASS four hero renderer fixtures: decoded assets, idle, shield guard, hit, blocked hit, fallen, dead during victory, victory, signature cast and reset',results.map(r=>r.id).join(', '));
+ for(const r of results){assert.deepEqual(r.declared,['idle','cast','guard','hit','fallen','victory','signature','charge','release']);assert.deepEqual([r.poseIdle,r.poseShield,r.poseHit,r.poseBlocked,r.poseReset,r.poseFallen,r.poseFallenVictory,r.poseVictory,r.poseRestart,r.phases,r.poseAfterSignature],['idle','guard','hit','guard','idle','fallen','fallen','victory','idle',['charge','signature','release'],'idle']);}
+ console.log('PASS four hero renderer fixtures: decoded assets, idle, shield guard, hit, blocked hit, fallen, dead during victory, victory, three-phase ultimate and reset',results.map(r=>r.id).join(', '));
 }finally{await browser.close();await server.close();}

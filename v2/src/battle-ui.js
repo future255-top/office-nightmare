@@ -204,7 +204,7 @@ presentation=createBattlePresentation({
     }finally{signal.removeEventListener('abort',cleanup);cleanup();}
   }
 });
-session=createGameSession({storage,publish:queueRender,present:presentation.present});
+session=createGameSession({storage,publish:queueRender,present:presentation.present,eventTimeoutMs:5200});
 
 targeting=createCardTargeting(session);
 renderer=mountIllustratedRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});

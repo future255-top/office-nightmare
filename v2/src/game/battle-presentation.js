@@ -1,5 +1,6 @@
 import {battleView} from './battle-controller.js';
 import {CARD_BY_ID,HERO_BY_ID} from './catalog.js';
+import {ULTIMATE_DURATION_MS} from './ultimate-timing.js';
 
 const clone=value=>structuredClone(value);
 const unit=(view,id)=>id===view.boss.id?view.boss:view.heroes.find(h=>h.id===id);
@@ -15,8 +16,8 @@ export function motionFor(event,ctx){
   switch(e.type){
     case 'cardPlayed':{
       const card=CARD_BY_ID[e.cardId];
-      const targets=card.target==='team'?living(ctx.before):[e.targetId??e.heroId];
-      return {kind:'cast',cardId:e.cardId,pose:signatureCards.has(e.cardId)?'signature':'cast',source:e.heroId,targets,color:color(e.heroId),duration:signatureCards.has(e.cardId)?560:card.target==='boss'?480:360};
+      const targets=card.target==='team'?living(ctx.before):card.target==='boss'?[boss]:card.target==='none'?[e.heroId]:[e.targetId??e.heroId];
+      return {kind:'cast',cardId:e.cardId,pose:signatureCards.has(e.cardId)?'ultimate':'cast',source:e.heroId,targets,color:color(e.heroId),duration:signatureCards.has(e.cardId)?ULTIMATE_DURATION_MS:card.target==='boss'?480:360};
     }
     case 'damage':return {kind:'hit',source:e.source,targets:[e.target],color:e.absorbed>0?'#62d9ff':color(e.source),blocked:e.amount===0&&e.absorbed>0,duration:e.amount||e.absorbed?320:0};
     case 'shield':return {kind:'shield',source:e.source,targets:[e.target],color:'#62d9ff',duration:e.amount?240:0};

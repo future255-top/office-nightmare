@@ -13,13 +13,18 @@ try{
   await p.getByRole('button',{name:'Excel Hydra',exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('.arena').dataset.artReady==='true');
   async function cast(id,hero,target,energy){
-   await p.locator('[data-card-id="'+id+'"]').click();await p.locator('[data-entity="'+target+'"]').click();
-   await p.waitForFunction(hero=>JSON.parse(document.querySelector('.arena').dataset.heroPoses)[hero]==='signature',hero);
-   if(process.env.SIGNATURE_SCREENSHOTS)await p.screenshot({path:process.env.SIGNATURE_SCREENSHOTS+'/signature-'+hero+'.png'});
+   await p.locator('[data-card-id="'+id+'"]').click();const start=Date.now();await p.locator('[data-entity="'+target+'"]').click();
+   for(const phase of ['charge','signature','release']){
+    await p.waitForFunction(({hero,phase})=>{const a=document.querySelector('.arena');return a.dataset.ultimatePhase===phase&&JSON.parse(a.dataset.heroPoses)[hero]===phase;},{hero,phase});
+    if(process.env.SIGNATURE_SCREENSHOTS){await p.waitForTimeout(330);await p.screenshot({path:process.env.SIGNATURE_SCREENSHOTS+'/ultimate-'+hero+'-'+phase+'.png'});}
+   }
+   assert.ok(Date.now()-start>=2100,'release should follow prolonged charge and signature');
    await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false');
    assert.equal(await p.locator('#energy').innerText(),energy+'/4');
    assert.ok(await p.locator('[data-card-id="'+id+'"]').count()===0);
-   assert.notEqual(await p.locator('.arena').evaluate((el,hero)=>JSON.parse(el.dataset.heroPoses)[hero],hero),'signature');
+   assert.ok(!['charge','signature','release'].includes(await p.locator('.arena').evaluate((el,hero)=>JSON.parse(el.dataset.heroPoses)[hero],hero)));
+   assert.equal(await p.locator('.arena').getAttribute('data-ultimate-phase'),null);
+   assert.ok(Date.now()-start>=3000,'cast should not complete early');
   }
   if(alternate){
    await cast('elixir-hodnoty','elixir','elixir',2);
@@ -30,8 +35,20 @@ try{
    await cast('aegis-zaloha','aegis','aegis',2);
    for(const id of ['aegis','chronos','ember'])assert.match(await p.locator('[data-entity="'+id+'"]').innerText(),/štít 5/);
   }
+  // Skip while an actual ultimate is charging, and reconcile exactly once.
+  await p.evaluate(()=>localStorage.clear());await p.reload();await p.getByRole('button',{name:'Nový profil',exact:true}).click();
+  await p.getByRole('button',{name:'Excel Hydra',exact:true}).click();
+  await p.waitForFunction(()=>document.querySelector('.arena').dataset.artReady==='true');
+  await p.locator('[data-card-id="ember-pretazenie"]').click();await p.locator('[data-entity="excel-hydra"]').click();
+  await p.waitForFunction(()=>document.querySelector('.arena').dataset.ultimatePhase==='charge');
+  await p.locator('#skip-motion').click();
+  await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false');
+  assert.equal(await p.locator('#energy').innerText(),'2/4');
+  assert.equal(await p.locator('#boss-health').innerText(),'65 / 80');
+  assert.equal(await p.locator('.arena').getAttribute('data-ultimate-phase'),null);
+  assert.equal(await p.locator('[data-card-id="ember-pretazenie"]').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS actual signature card cast',alternate?'Elixir':'Ember, Chronos and Aegis',alternate?'touch':'desktop');
+  console.log('PASS actual three-phase ultimate cast and skip',alternate?'Elixir':'Ember, Chronos and Aegis',alternate?'touch':'desktop');
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.httpServer.close(r));}

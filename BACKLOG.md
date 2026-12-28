@@ -8,8 +8,8 @@
 - [ ] I1.1 gate: reálny mobil a používateľove ďalšie vizuálne pripomienky; overiť fullscreen v Samsung content:// prehliadači.
 - [x] I2.1 / Blok 2: 8 nových WebP kľúčových póz (4× guard + 4× hit), napojených na skutočné shield/damage eventy.
 - [x] I2.2 / Blok 2: 12 nových fallen/victory/signature ilustrácií, skutočný výsledok, charakteristické karty.
-- [ ] I2.3: ulti má tri odlišné kľúčové ilustrácie (príprava, náboj, vypustenie), dlhšie trvanie, zber energie z okolia a jedinečný efekt podľa hrdinu; bez zmeny pravidiel. Portréty v I4.
-- [ ] I2 / Bloky 2–3: konzistentné kľúčové pózy hrdinov (postoj, cast/útok, obrana, hit, defeat, victory podľa potreby, portréty), samostatné efekty kariet, animácie, pohyb HUD.
+- [x] I2.3: ulti má tri odlišné kľúčové ilustrácie (príprava, náboj, vypustenie), dlhšie trvanie, zber energie z okolia a jedinečný efekt podľa hrdinu; 3200 ms, 8 nových charge/release ilustrácií, 94/94 unit a reálny browser test všetkých 4; bez zmeny pravidiel. Portréty v I4.
+- [x] I2 / Blok 2: 9 kľúčových póz pre každého zo 4 MVP hrdinov, charakteristické efekty, trojfázové ulti; ďalšie individuálne efekty bežných kariet a HUD polish podľa spätnej väzby. Portréty v I4.
 - [ ] I3 / Blok 4: oddelenie Hydry od pozadia a jej kľúčové pózy, samostatná aréna a ilustrácia Deadline Keeper, útok/reakcia/porážka.
 - [ ] I4: vizuál výberu hrdinov/menu/kampane/odmien a portréty podľa rovnakých ilustrácií.
 - [ ] I5: celý dvojlevelový playtest vrátane fyzického Androidu; schválenie MVP.

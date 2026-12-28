@@ -1,4 +1,6 @@
 import {arenaArt,heroArt} from './illustrated-art.js';
+import {ultimatePose} from './game/ultimate-timing.js';
+import {drawUltimateBackdrop,drawUltimateEffects} from './ultimate-effects.js';
 
 /**
  * Layered 2D illustrations, not a 3D proxy. All state, targeting and effect
@@ -82,17 +84,18 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   function actor(unit,index,p){
     const x=heroX(index),y=baseY(),standing=heroHeight();
     const cast=active?.spec.kind==='cast'&&active.spec.source===unit.id;
+    const ultimate=cast&&active.spec.pose==='ultimate';
     const hit=active?.spec.kind==='hit'&&active.spec.targets.includes(unit.id);
     const guard=unit.shield>0||(active?.spec.kind==='shield'&&active.spec.targets?.includes(unit.id))||(hit&&active.spec.blocked);
-    const requested=unit.hp<=0?'fallen':view?.phase==='victory'?'victory':hit?(active.spec.blocked?'guard':'hit'):cast&&p>.12&&p<.95?(active.spec.pose==='signature'?'signature':'cast'):guard?'guard':'idle';
-    const pose=get(heroArt[unit.id]?.[requested])?requested:requested==='signature'&&get(heroArt[unit.id]?.cast)?'cast':'idle';
+    const requested=unit.hp<=0?'fallen':view?.phase==='victory'?'victory':hit?(active.spec.blocked?'guard':'hit'):ultimate?ultimatePose(p):cast&&p>.12&&p<.95?(active.spec.pose==='signature'?'signature':'cast'):guard?'guard':'idle';
+    const pose=get(heroArt[unit.id]?.[requested])?requested:['signature','charge','release'].includes(requested)&&get(heroArt[unit.id]?.cast)?'cast':'idle';
     heroPoses[unit.id]=pose;
     const img=get(heroArt[unit.id]?.[pose])||get(heroArt[unit.id]?.idle);
     const idle=get(heroArt[unit.id]?.idle);
     // Keep feet at the existing baseline and preserve relative scale. A
     // kneeling hero must not be stretched back to standing height.
     const ratio=img&&idle?img.naturalHeight/idle.naturalHeight:1;
-    const h=standing*(pose==='fallen'?clamp(ratio,.54,.79):pose==='victory'||pose==='signature'?clamp(ratio,.94,1.19):1);
+    const h=standing*(pose==='fallen'?clamp(ratio,.54,.79):['victory','signature','charge','release'].includes(pose)?clamp(ratio,.94,1.19):1);
     const eligible=selection?.eligibleTargetIds?.includes(unit.id)&&unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat';
     const w=img?h*img.naturalWidth/img.naturalHeight:h*.72;
     const ringW=idle?standing*idle.naturalWidth/idle.naturalHeight:w;
@@ -105,7 +108,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     if(unit.hp>0&&unit.shield>0&&pose!=='victory')shield(x,y,h,.76);
     if(unit.hp>0&&active?.spec.kind==='shield'&&inMotion(unit.id))shield(x,y,h,.3+.5*Math.sin(p*Math.PI));
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
-    if(cast){
+    if(cast&&!ultimate){
       if(pose==='signature'){
         // Match the hand positions of these four actual illustrations.
         const anchors={aegis:[[.11,.22],[.95,.15]],chronos:[[.8,.29]],ember:[[.86,.05]],elixir:[[.87,.08],[.07,.38]]};
@@ -115,17 +118,32 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     // Subtle always-on identity accents, matching the reference composition.
     else if(pose==='idle'&&unit.hp>0&&(unit.id==='chronos'||unit.id==='ember'))magic(x+w*.40,y-h*.53,unit.id==='chronos'?'#ff7371':'#ffb34e',unit.id,0,.8);
     ctx.restore();
-    boxes.push({id:unit.id,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
+    const anchors={
+      charge:{aegis:[.81,.30],chronos:[.81,.30],ember:[.50,.47],elixir:[.20,.31]},
+      signature:{aegis:[.5,.20],chronos:[.8,.29],ember:[.86,.08],elixir:[.87,.08]},
+      release:{aegis:[.90,.20],chronos:[.91,.13],ember:[.92,.17],elixir:[.89,.12]}
+    };
+    const [u,v]=anchors[pose]?.[unit.id]??[.75,.45];
+    boxes.push({id:unit.id,footX:x,footY:y,spriteH:h,anchorX:x-w/2+w*u,anchorY:y-h+h*v,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
   }
   function draw(){
     if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];heroPoses={};
+    delete viewport.dataset.ultimatePhase;
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
       const boss=view.boss;
       const bossBox={id:boss.id,x:W*.24,y:H*.025,w:W*.53,h:H*Math.min(.82,bossFloor+.02),cx:W*.5,cy:H*.28,alive:boss.hp>0};boxes.push(bossBox);
       if(selection?.eligibleTargetIds?.includes(boss.id)){ctx.save();ctx.strokeStyle=targetColor;ctx.lineWidth=H*.005;ctx.globalAlpha=.64;glow(targetColor,H*.025);ctx.beginPath();ctx.ellipse(W*.5,H*bossFloor,W*.19,H*.035,0,0,2*Math.PI);ctx.stroke();ctx.restore();}
+      const ultimate=active?.spec.kind==='cast'&&active.spec.pose==='ultimate';
+      if(ultimate){
+        const index=view.heroes.findIndex(unit=>unit.id===active.spec.source);
+        if(index>=0){viewport.dataset.ultimatePhase=ultimatePose(p);drawUltimateBackdrop(ctx,{W,H,x:heroX(index),y:baseY(),h:heroHeight(),id:active.spec.source,p});}
+      }
       (view.heroes??[]).forEach((unit,index)=>actor(unit,index,p));
-      if(active?.spec.kind==='cast' || active?.spec.kind==='boss'){
+      if(ultimate){
+        const source=boxes.find(b=>b.id===active.spec.source),targets=(active.spec.targets??[]).map(id=>boxes.find(b=>b.id===id)).filter(Boolean);
+        drawUltimateEffects(ctx,{W,H,source,targets,p,id:active.spec.source});
+      }else if(active?.spec.kind==='cast' || active?.spec.kind==='boss'){
         const source=boxes.find(b=>b.id===active.spec.source);
         if(source)for(const id of active.spec.targets??[]){
           const target=boxes.find(b=>b.id===id);if(!target||target===source)continue;
