@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R6 – rekonštrukcia z referenčných pohľadov (nepublikované)
+- R5 používateľ odmietol. Nová skutočná 3D mesh zo siluet vlastnej predlohy, projekcia pôvodných kreslených farieb do jedného UV atlasu, opravy oklúzií. 10 manifold objemov, 5 016 tris, 10 primitives, GLB reimport + 92/92 unit + build PASS. Reálne rendery privátne na posúdenie; model je statický a detaily prevažne textúrované. Retopológia, rig/skin/animácie/WebGL QA otvorené, žiadna publikácia.
+
 ## 2026-12-28 – 2.0: Chronos R5 – experiment ilustratívneho sculpt-and-paint 3D (nepublikované)
 - Nový výtvarný smer bližšie polygonálne kreslenému battle konceptu: sculpt fusion vlasov/rúk, upravená tvár a proporcie, kombinované normály, procedurálne maľovaná UV textúra a vertex farby. Static GLB 109/109 farebných primitives, reimport PASS; 92/92 unit + build PASS. Reálne render náhľady vrátane predbežných póz a soft-toon shaderu na schválenie; nie finálne animácie ani runtime shader. Private checkpoint, žiadna publikácia.
 
