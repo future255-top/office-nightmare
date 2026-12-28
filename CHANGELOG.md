@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Deadline Keeper schválený, Open Space R1 predložený (nepublikované)
+- Všetkých 6 model sheets MVP výslovne schválených. Detailný koncept arény Excel Hydra bez postáv/HUD čaká na schválenie/revíziu, potvrdzuje tematické low-poly prostredie. Bez produkčných 3D assetov, zmeny kódu či publikácie.
+
 ## 2026-12-28 – 2.0: Excel Hydra schválená, Deadline Keeper R1 predložený (nepublikované)
 - Hydra R1 vzhľad výslovne schválený, smer útokov a animácie sa schvália neskôr. Deadline Keeper R1 šesť pohľadov/póz podľa schváleného konceptu čaká na schválenie. Iba 2D podklady, bez zmeny mechaník, kódu alebo publikácie.
 
