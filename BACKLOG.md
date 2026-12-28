@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## Model-first – výsledok C/D (28.12.2026)
+- [x] C: získať reálne bezplatné mužské a ženské modely, technicky načítať GLB v Blender a Three.js/WebGL, preveriť kompatibilitu 62 joints a priamy prenos klipu.
+- [x] D: pripraviť R4 kandidáta (CC0 Casual_2 + pôvodná projektová R12 tvár/krk), skutočný model a animácie, rendery/video/HTML, dočasný test pôvodnej hry bez produkčných zmien.
+- [ ] D gate: výslovné schválenie R4 vzhľadu a animačných klipov; opraviť podľa pripomienok, porovnať proporcie, kvalitné pohybové deformácie a mimiku. Pôvodný R12 neprepisovať.
+- [ ] C/E: female clipping pri bojovom postoji; preveriť rozpor názvu v dodanom licenčnom súbore, modulárne ženské oblečenie a tváre, boss ekosystém. Reálny mobil/fps, produkčný rig a lifecycle adapter, matematické efekty, potom E/F/G.
+
+
 ## 2026-12-28 – Model-first (nová nadradená stratégia)
 Najprv reálne funkčné 3D modely, rigy a animácie, až po ich schválení portréty, karty a ilustrácie. Staršie obrázky sú orientačné referencie; schvaľovať skutočné rendery a funkčné animačné náhľady. Toto pravidlo nahrádza rozporné image-first pokyny nižšie. Zachovať engine, mechaniky, 1.x a MVP 4 hrdinovia/2 bossovia; ekosystém navrhnúť pre 10 hrdinov a rôznorodých bossov. Výhradne bezplatné CC0 externé assety s overením konkrétnych súborov a evidenciou pôvodu, verzie, licencie, hashov a úprav. A: audit a záloha; B: výber ekosystému; C: mužský/ženský technický prototyp, retarget, deformácie, WebGL a výkon; D: nový kandidát Chronos (okuliare, brada, hnedé vlasy, károvaná košeľa, tmavé nohavice, vreckové hodinky ako civilný doplnok podľa najnovšieho zadania, matematické kúzla zachovať); E: modulárna knižnica; F: ďalší hrdinovia a bossovia po jednom; G: grafika zo schválených modelov. R12/Rig R1 nenahrádzať bez schválenia. Záložná vetva backup/v2-before-model-first-20261228 vytvorená; privátne archívy R12/Rig R1 sú evidované v starších checkpointoch, v tomto rune neboli znovu overené. B predbežný kandidát Quaternius Universal Base Characters + Universal Animation Library; staršie Ultimate Modular Men/Women ako zdroj komponentov. Bezplatný rozsah, licencie konkrétnych archívov a kompatibilita zatiaľ neoverené; žiadne nové assety ani runtime testy. Ďalší krok: overiť archívy, alternatívy a predložiť reálne ukážky pred technickým prototypom.
 
