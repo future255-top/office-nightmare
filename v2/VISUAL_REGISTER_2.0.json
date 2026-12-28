@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "scope": "MVP concept art only; 4 heroes, 2 bosses, 2 arenas, 16 cards; landscape; no production models, textures, rig or clips",
+  "archive": "Office_Nightmares_2.0_Approved_Visual_References.zip (private companion archive; no source photos, names or image binaries in public repository)",
+  "references": [
+    {
+      "id": "hero.chronos",
+      "title": "Chronos – model sheet",
+      "version": "R1",
+      "sha256": "10cdc8df8ddf0870fe6bab18ef7d44894f4eb54cb909597960897de6e28a878e",
+      "archiveFile": "references/hero.chronos-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "hero.aegis",
+      "title": "Aegis – model sheet",
+      "version": "R1",
+      "sha256": "787cc16ee986363601cac67f3424c9aeef9ef7fb9bede230fdbc8acb7e788ef2",
+      "archiveFile": "references/hero.aegis-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "hero.ember",
+      "title": "Ember – model sheet",
+      "version": "R1",
+      "sha256": "0a1e4a915ea3fe39954965d2686e9d5ad555926cc4722402a9c0d308da0b81a6",
+      "archiveFile": "references/hero.ember-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "hero.elixir",
+      "title": "Elixir – model sheet",
+      "version": "R1",
+      "sha256": "c1762f4f4f73aa80777e8982b9efed763f61110dcbd4075fa5f83e841011f694",
+      "archiveFile": "references/hero.elixir-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "boss.excel-hydra",
+      "title": "Excel Hydra – model sheet",
+      "version": "R1",
+      "sha256": "7a45aed437f5bd604cb6b939d5bd9fcedc699c4fd5d708e99f35ede64e8676ba",
+      "archiveFile": "references/boss.excel-hydra-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "boss.deadline-keeper",
+      "title": "Deadline Keeper – model sheet",
+      "version": "R1",
+      "sha256": "2a94078e744dc3f1ca2a9fe6037b43f93d66d837ffe900cc5d308f2196122fb0",
+      "archiveFile": "references/boss.deadline-keeper-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "arena.hydra",
+      "title": "Open Space",
+      "version": "R1",
+      "sha256": "3dd4fd4808d5ab3894bb0477c9b0e49391415d27ce53b30d2470309de998df6b",
+      "archiveFile": "references/arena.hydra-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "arena.keeper",
+      "title": "Rokovacia miestnosť",
+      "version": "R1",
+      "sha256": "2bbd7bcfb7188c651e55de03a8674cfed3681916c032faae81938c8d147515a1",
+      "archiveFile": "references/arena.keeper-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "ui.menu",
+      "title": "Cinematic hlavné menu",
+      "version": "R5",
+      "sha256": "4ddb9e41d7316c00e42cf462f0c6e26f734118b451bad4662b61913d9db9f283",
+      "archiveFile": "references/ui.menu-R5.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "ui.roster",
+      "title": "Výber hrdinov",
+      "version": "R3",
+      "sha256": "3c10c12f8eed322dcb557fe3dc7cc1b7f4f1a11a72db61349d9c9be1cc16a51b",
+      "archiveFile": "references/ui.roster-R3.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "ui.hero-detail",
+      "title": "Detail hrdinu",
+      "version": "R1",
+      "sha256": "0baccb0c0744e047a066058e6e7fdae81793093b2e784e79914febc2b053a3a5",
+      "archiveFile": "references/ui.hero-detail-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "ui.map",
+      "title": "Rozšíriteľná šachovnicová mapa",
+      "version": "R2",
+      "sha256": "ef8e0e22989700af359395b8203d7e1f606b363c55ecd91481536cc90f061a0f",
+      "archiveFile": "references/ui.map-R2.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "ui.reward",
+      "title": "Odmena",
+      "version": "R1",
+      "sha256": "59e41df46a51805759f99bf94bb88320f542c6601fc5f1d0a63fdf2e4def6f18",
+      "archiveFile": "references/ui.reward-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "ui.states",
+      "title": "Reset, settings, prehra a kampaň",
+      "version": "R3",
+      "sha256": "89a4d5c8c12be01ca94795087cbe7bc8f082b3458b0a5eb7a997de123a8d45e3",
+      "archiveFile": "references/ui.states-R3.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "cards.chronos",
+      "title": "4 Chronos karty",
+      "version": "R1",
+      "sha256": "b68ac541bfa5748ccfd184d3c0ecd30813fa7a8b82099e11b7496c152fba92da",
+      "archiveFile": "references/cards.chronos-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "cards.aegis",
+      "title": "4 Aegis karty",
+      "version": "R1",
+      "sha256": "3c56b2e303a3d2b08892629eda4bce009c68cb02b7d7ebb0d847801aa3adc268",
+      "archiveFile": "references/cards.aegis-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "cards.ember",
+      "title": "4 Ember karty",
+      "version": "R1",
+      "sha256": "d13ecaba2234cec8bd7078c680b91986e9280f0dc504dd557dc7a4e14b35cfb2",
+      "archiveFile": "references/cards.ember-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    },
+    {
+      "id": "cards.elixir",
+      "title": "4 Elixir karty",
+      "version": "R1",
+      "sha256": "62c186798ce22e7c9bcd3138342a42cd1abb7f9854e2c735e8f61a95f3940eed",
+      "archiveFile": "references/cards.elixir-R1.png",
+      "kind": "image/png",
+      "approval": "approved-concept",
+      "approved": "2026-12-28",
+      "origin": "original ImageGen concept based on project art direction; private reference; not production license clearance"
+    }
+  ],
+  "cardArt": [
+    {
+      "id": "chrono-rez",
+      "artId": "card-chrono-rez",
+      "name": "Absolútna hodnota",
+      "heroId": "chronos",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.chronos",
+      "position": 1
+    },
+    {
+      "id": "chrono-posun",
+      "artId": "card-chrono-posun",
+      "name": "Náhodná vzorka",
+      "heroId": "chronos",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.chronos",
+      "position": 2
+    },
+    {
+      "id": "chrono-prepocet",
+      "artId": "card-chrono-prepocet",
+      "name": "Súčet hodnôt",
+      "heroId": "chronos",
+      "cost": 2,
+      "starter": true,
+      "reference": "cards.chronos",
+      "position": 3
+    },
+    {
+      "id": "aegis-validacia",
+      "artId": "card-aegis-validacia",
+      "name": "Validácia dát",
+      "heroId": "aegis",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.aegis",
+      "position": 1
+    },
+    {
+      "id": "aegis-duplicity",
+      "artId": "card-aegis-duplicity",
+      "name": "Kontrola duplicít",
+      "heroId": "aegis",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.aegis",
+      "position": 2
+    },
+    {
+      "id": "aegis-zaloha",
+      "artId": "card-aegis-zaloha",
+      "name": "Záložná kópia",
+      "heroId": "aegis",
+      "cost": 2,
+      "starter": true,
+      "reference": "cards.aegis",
+      "position": 3
+    },
+    {
+      "id": "ember-odchylka",
+      "artId": "card-ember-odchylka",
+      "name": "Kritická odchýlka",
+      "heroId": "ember",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.ember",
+      "position": 1
+    },
+    {
+      "id": "ember-pretazenie",
+      "artId": "card-ember-pretazenie",
+      "name": "Preťaženie výpočtu",
+      "heroId": "ember",
+      "cost": 2,
+      "starter": true,
+      "reference": "cards.ember",
+      "position": 2
+    },
+    {
+      "id": "ember-formula",
+      "artId": "card-ember-formula",
+      "name": "Chybná formula",
+      "heroId": "ember",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.ember",
+      "position": 3
+    },
+    {
+      "id": "elixir-obnova",
+      "artId": "card-elixir-obnova",
+      "name": "Obnova dát",
+      "heroId": "elixir",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.elixir",
+      "position": 1
+    },
+    {
+      "id": "elixir-hodnoty",
+      "artId": "card-elixir-hodnoty",
+      "name": "Doplnenie hodnôt",
+      "heroId": "elixir",
+      "cost": 2,
+      "starter": true,
+      "reference": "cards.elixir",
+      "position": 2
+    },
+    {
+      "id": "elixir-korekcia",
+      "artId": "card-elixir-korekcia",
+      "name": "Korekcia výstupu",
+      "heroId": "elixir",
+      "cost": 1,
+      "starter": true,
+      "reference": "cards.elixir",
+      "position": 3
+    },
+    {
+      "id": "chrono-uzavierka",
+      "artId": "card-chrono-uzavierka",
+      "name": "Maticový súčin",
+      "heroId": "chronos",
+      "cost": 3,
+      "starter": false,
+      "reference": "cards.chronos",
+      "position": 4
+    },
+    {
+      "id": "aegis-sklad",
+      "artId": "card-aegis-sklad",
+      "name": "Ochrana dátového skladu",
+      "heroId": "aegis",
+      "cost": 1,
+      "starter": false,
+      "reference": "cards.aegis",
+      "position": 4
+    },
+    {
+      "id": "ember-makro",
+      "artId": "card-ember-makro",
+      "name": "Zlyhanie makra",
+      "heroId": "ember",
+      "cost": 2,
+      "starter": false,
+      "reference": "cards.ember",
+      "position": 4
+    },
+    {
+      "id": "elixir-autoobnova",
+      "artId": "card-elixir-autoobnova",
+      "name": "Automatická obnova",
+      "heroId": "elixir",
+      "cost": 2,
+      "starter": false,
+      "reference": "cards.elixir",
+      "position": 4
+    }
+  ],
+  "previouslyApprovedDirections": [
+    {
+      "id": "ui.battle",
+      "version": "A2",
+      "approved": "2026-12-27",
+      "documentation": "PROGRESS_2.0.md / 2.01.3c3a",
+      "binary": "not present in this verified archive; recover original reference before production if needed"
+    },
+    {
+      "id": "motion.attack-support",
+      "version": "B1.1 + B1.1-R1",
+      "approved": "2026-12-27",
+      "sha256": [
+        "46361cf3dbd39c4b7783278f3534d920a766c8c15afdb936af96e58be1b46cd7",
+        "8c129bf1b5e5d3e3e190274fcefede33a9c02d33b9ab9d9da7c4151b919f4596"
+      ],
+      "documentation": "ANIMATION_STORYBOARD_2.0.md",
+      "binary": "not present in this verified archive"
+    },
+    {
+      "id": "motion.boss-and-draw",
+      "version": "B1.2",
+      "approved": "2026-12-27",
+      "sha256": [
+        "3d3baefa44944d0dc209ab0a674ec69859f82cd1b5ba1fd0f70942b2519b69b7"
+      ],
+      "documentation": "ANIMATION_STORYBOARD_2.0.md",
+      "binary": "not present in this verified archive"
+    }
+  ],
+  "productionRules": [
+    "Only approved current versions are reference; earlier versions superseded.",
+    "No real names or private photos in public repo. Generated reference images stay in private archive.",
+    "Per-card production illustrations without baked rules text; stable artId from catalog. Rank, cost, effects and progress dynamic.",
+    "Defeat or campaign-complete scene contains no identifiable hero or boss or character silhouettes. Count dynamic; reward only eligible once.",
+    "Mobile landscape: large tap targets, readable Slovak labels, safe-area, no battle actor occlusion, fixed arena and independent hand tray. Verify final functional UI separately.",
+    "Approve meaningful deviations and each final 3D character/attack animation individually before integration.",
+    "Record creator/source, licenses and approval for each final asset; no claim that reference PNG is a licensed external model."
+  ]
+}

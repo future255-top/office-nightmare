@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: schválený dizajn, výtvarný register (nepublikované)
+- Schválené univerzálne stavové obrazovky R3 a 18 referencií v súkromnom archíve; 16 kariet identifikovaných podľa katalógu. Register 2.02.5. 92/92 unit testov a build PASS, bez mechanických zmien alebo publikácie. Ďalej 3D pipeline.
+
 ## 2026-12-28 – 2.0: Elixir schválená, stavové obrazovky R3 predložené (nepublikované)
 - Schválené všetky 16 card art koncepty. Predložený reset, nastavenia, prehra a kampaň dokončená; podľa požiadavky generické výsledkové scény bez hrdinov/bossov, dynamický progres. R3 čaká na schválenie. Bez zmeny kódu či publikácie.
 
