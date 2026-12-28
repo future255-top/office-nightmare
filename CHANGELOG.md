@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 – 2.0: cinematic menu R3 (nepublikované)
+- Používateľ žiada mierne natočenie všetkých hrdinov k Hydre s viditeľnými tvárami; predložená revízia R3, čaká na schválenie. R2 nahradený, bez implementácie alebo publikácie.
+
+## 2026-12-28 – 2.0: revízia R2 hlavného menu – cinematic akcia (nepublikované)
+- Podľa požiadavky používateľa Chronos v popredí bojuje s Hydrou, Ember a Aegis aktívne v pozadí; schválený low-poly dizajn zachovaný. R2 vizuálny návrh čaká na schválenie/revíziu. Bez kódovej zmeny či publikácie.
+
 ## 2026-12-28 – 2.0: obe arény schválené, hlavné menu R1 predložené (nepublikované)
 - Deadline Keeper aréna R1 výslovne schválená. Nový menu mockup v schválenom polygon štýle s poslednou trojicou a piatimi akciami čaká na schválenie/revíziu. Bez implementácie scény, kódu či publikácie.
 

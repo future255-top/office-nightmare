@@ -87,7 +87,7 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
     - [x] 2.02.3c1 Excel Hydra / Open Space R1 – detailný landscape pohľad z hernej kamery bez postáv a HUD výslovne schválený 28.12.2026; iba koncept.
     - [x] 2.02.3c2 Deadline Keeper / rokovacia miestnosť R1 – samostatný landscape 16:9 pohľad z hernej kamery bez postáv a HUD výslovne schválený 28.12.2026; iba koncept.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl 16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu. Pre MVP navrhovať iba funkcie potrebné pre schválené pravidlá; shop/výbavu nezavádzať len na základe staršej roadmapy.
-  - [ ] 2.02.4a Hlavné menu R1 – nový landscape návrh podľa schválených model sheets s poslednou zvolenou trojicou, Pokračovať, Nová hra s potvrdením resetu, Hrdinovia, Mapa, Nastavenia, reálny progres 0–2 bossov; predložený 28.12.2026, čaká na schválenie/revíziu. Príklad 1/2 nie je hráčov skutočný stav.
+  - [ ] 2.02.4a Hlavné menu R3 – podľa požiadavky používateľa 28.12.2026 akčná cinematic 3D scéna namiesto statickej pózy poslednej trojice R1: Chronos v popredí útočí červenou matematickou mágiou na Excel Hydru, Ember a Aegis aktívne bojujú v pozadí s oranžovou a modrou mágiou. Všetky postavy a prostredie polygonálne podľa schválených model sheets. Vľavo zachovať Pokračovať, Nová hra s potvrdením resetu, Hrdinovia, Mapa, Nastavenia, reálny progres 0–2 bossov; príklad 1/2 nie je skutočný stav. R2 revidovaný podľa požiadavky používateľa: prirodzene viac natočiť celé telá, chodidlá a gestá k Hydre, pritom zachovať viditeľné tváre z profilu/trojštvrťového uhla. R3 predložený 28.12.2026, čaká na schválenie/revíziu. Pri produkcii oddelená opakujúca sa cinematic scéna bez zásahu do hry/profilu, bezpečná čitateľnosť UI aj pri animácii a reduced motion.
   - [ ] 2.02.4b Výber 3 zo 4 hrdinov a detail hrdinu; samostatný návrh po schválení menu.
   - [ ] 2.02.4c Mapa 2 bossov a prechody, odomknutie a odmena.
   - [ ] 2.02.4d Karty a unikátne card art po hrdinoch, schvaľovať po menších skupinách; A2 battle HUD ponechať, nové prvky predložiť.
@@ -113,7 +113,7 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
 **Checkpoint (alpha/vertical slice):** jedna skutočne hrateľná 3D aréna, unikátne animácie a reálna odozva pravidiel. Cieľom sú kvalitné, expresívne low-poly modely zodpovedajúce schválenej montáži, nie primitívne testovacie proxy; realizovateľnosť kvality overiť v asset pipeline.
 
 ### 2.05 – Game Shell & Battle UX
-- [ ] 2.05.1 Skutočné animované 3D hlavné menu (posledná zostava/bezpečné nové postavy pri novom profile), Pokračovať, Nová hra s potvrdením, Hrdinovia, Mapa, Nastavenia, dostupnosť shop/gear.
+- [ ] 2.05.1 Skutočné animované 3D hlavné menu: akčná opakujúca sa cinematic scéna Chronos vs Excel Hydra, Ember a Aegis bojujú v pozadí (2.02.4a R3); prirodzená koordinácia očí, hlavy, trupu, chodidiel a kúziel k cieľu, zachovať čitateľnosť tvárí kamerou, nie násilnou rotáciou krku; nie pózovanie poslednej zostavy; nezávislé od výberu skutočného tímu a bez zápisu do profilu. Pokračovať, Nová hra s potvrdením, Hrdinovia, Mapa, Nastavenia, dostupnosť shop/gear podľa rozsahu. Čitateľnosť, bezpečný výkon, pauza mimo menu a reduced motion.
 - [ ] 2.05.2 Landscape HUD: HP/štít, boss intent, pasíva, efekty, energia, karty, ťah; bez zmeny veľkosti bojiska pri plnej/prázdnej ruke; tooltip/detail karty a dotykový výber.
 - [ ] 2.05.3 Karty: jednotný farebný rámec pre každého hrdinu (Chronos červený), unikátna originálna ilustrácia každého kúzla, slovenské analytické názvy, čitateľné ceny/efekty/ranky, balík/ťahanie/otáčanie/odklad/hraný efekt, rýchla animácia bez duplicitnej karty a taktické zvýraznenie.
 - [ ] 2.05.4 Shop/hero detail/inventory/modal/rescue/retry/loot NEW v jednotnom landscape UI; prístupnosť, klávesnica, dotyk, reduced motion, preskočenie animácie.
@@ -187,6 +187,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.4a** (hlavné menu R1 predložené, čaká na výslovné schválenie/revíziu; potom výber hrdinov). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.4a** (akčné hlavné menu R3 predložené, čaká na výslovné schválenie/revíziu; potom výber hrdinov). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 
