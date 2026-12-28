@@ -102,7 +102,7 @@ function renderQA(s){
       add('Zopakovať',rev=>session.retryBattle({},rev));
       add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));reset();break;
     case 'reward':
-      status.textContent='Vyber jednu odmenu';
+      status.textContent=s.lastResult?.result==='victory'?'Víťazstvo – vyber jednu odmenu':'Vyber jednu odmenu';
       for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>session.claim({kind:reward.kind,cardId:reward.cardId},rev));reset();break;
     case 'save-error':
       status.textContent=message(s.saveError);
@@ -138,6 +138,11 @@ function render(){
   if(!s.busy){presentation?.reset();lastSettledView=s.battle?.view;}
   const view=s.busy?(presentation?.view()??lockPresentationView(lastSettledView??s.battle?.view)):s.battle?.view;
   arena.dataset.busy=String(s.busy);
+  const terminal=view?.phase==='victory'||view?.phase==='defeat'?view.phase:'';
+  arena.dataset.result=terminal;
+  const banner=$('battle-result'),resultText=terminal==='victory'?'VÍŤAZSTVO':terminal==='defeat'?'PORÁŽKA':'';
+  if(banner.textContent!==resultText)banner.textContent=resultText;
+  banner.hidden=!terminal;
   document.querySelector('.battle-shell').dataset.boss=view?.boss.id??'';
   $('skip-motion').hidden=!s.busy;$('skip-motion').onclick=()=>session.skipPresentation();
   const selected=view?.hand.find(c=>c.id===sel.selectedCardId);
@@ -152,7 +157,8 @@ function render(){
   const boss=$('boss-target');targetButton(boss,view?.boss.id,sel,color);
   boss.onclick=e=>chooseTarget(view.boss.id,sel.token,e.detail===0);
   const intent=view?.intent;
-  $('intent-name').textContent=intent?.name??'Úmysel bossa';
+  $('intent-name').textContent=terminal?'Súboj skončil':intent?.name??'Úmysel bossa';
+  $('intent').dataset.result=terminal;
   const intentTargets=intent?.targets.map(id=>view.heroes.find(h=>h.id===id)?.name??id)??[];
   const intentDetails=intent?intent.amount+(intentTargets.length?' → '+intentTargets.join(', '):''):'';
   $('intent-detail').textContent=intent&&intentTargets.length>1?intent.amount+' → všetci':intentDetails;

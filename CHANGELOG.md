@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I2.2
+- 12 nových ilustrácií defeat/victory/signature, reálny výsledok, animácie špeciálnych kariet, zachované pravidlá a 1.x. 93/93 unit, kompletná browser regresia a offline QA.
+
 ## 2026-12-28 – 2.0 Illustrated I1.2 + I2.1
 - Výhradne landscape, pri portrait výzva na otočenie, voliteľný fullscreen/lock, zachovanie boja pri otočení. 8 nových guard/hit spritov 4 hrdinov, skutočné shield/damage reakcie; engine/1.x bez zmeny.
 - 92/92 unit, 2 viewporty reálneho boja, 2 entrypointy rotácie, no-canvas fallback, 4 landscape HUD viewporty, 4 pose fixture identity, 2 offline storage scenáre. Fyzický mobil otvorený. Oddelený privátny playtest.

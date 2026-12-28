@@ -32,13 +32,21 @@ try{
      const poseHit=read()[id];ctl.abort();await hit;
      const ctl2=new AbortController(),blocked=renderer.animate({kind:'hit',source:'excel-hydra',targets:[id],duration:320,color:'#6df',blocked:true},ctl2.signal);
      const poseBlocked=read()[id];ctl2.abort();await blocked;
-     const poseReset=read()[id];test.push({id,declared,poseIdle,poseShield,poseHit,poseBlocked,poseReset});
+     const poseReset=read()[id];
+     unit.hp=0;renderer.sync(v,null);const poseFallen=read()[id];
+     v.phase='victory';renderer.sync(v,null);const poseFallenVictory=read()[id];
+     unit.hp=1;unit.shield=8;renderer.sync(v,null);const poseVictory=read()[id];
+     v.phase='player';unit.shield=0;unit.hp=20;renderer.sync(v,null);const poseRestart=read()[id];
+     const ctl3=new AbortController(),signature=renderer.animate({kind:'cast',pose:'signature',source:id,targets:['excel-hydra'],color:'#4ce',duration:560},ctl3.signal);
+     for(let i=0;i<60&&read()[id]!=='signature';i++)await new Promise(r=>requestAnimationFrame(r));
+     const poseSignature=read()[id];ctl3.abort();await signature;const poseAfterSignature=read()[id];
+     test.push({id,declared,poseIdle,poseShield,poseHit,poseBlocked,poseReset,poseFallen,poseFallenVictory,poseVictory,poseRestart,poseSignature,poseAfterSignature});
     }
    }
    return test;
   }finally{renderer.dispose();viewport.remove();}
  });
  assert.equal(results.length,4);
- for(const r of results){assert.deepEqual(r.declared,['idle','cast','guard','hit']);assert.deepEqual([r.poseIdle,r.poseShield,r.poseHit,r.poseBlocked,r.poseReset],['idle','guard','hit','guard','idle']);}
- console.log('PASS four hero renderer fixtures: decoded assets, idle, shield guard, hit, blocked hit, abort/reset',results.map(r=>r.id).join(', '));
+ for(const r of results){assert.deepEqual(r.declared,['idle','cast','guard','hit','fallen','victory','signature']);assert.deepEqual([r.poseIdle,r.poseShield,r.poseHit,r.poseBlocked,r.poseReset,r.poseFallen,r.poseFallenVictory,r.poseVictory,r.poseRestart,r.poseSignature,r.poseAfterSignature],['idle','guard','hit','guard','idle','fallen','fallen','victory','idle','signature','idle']);}
+ console.log('PASS four hero renderer fixtures: decoded assets, idle, shield guard, hit, blocked hit, fallen, dead during victory, victory, signature cast and reset',results.map(r=>r.id).join(', '));
 }finally{await browser.close();await server.close();}

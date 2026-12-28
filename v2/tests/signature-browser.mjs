@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {preview} from 'vite';
+import {chromium} from 'playwright';
+const server=await preview({root:new URL('..',import.meta.url).pathname,preview:{host:'127.0.0.1',port:0}});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,headless:true});
+const url='http://127.0.0.1:'+server.httpServer.address().port+'/battle.html';
+try{
+ for(const alternate of [false,true]){
+  const context=await browser.newContext({viewport:{width:alternate?844:1280,height:alternate?390:720},hasTouch:alternate,isMobile:alternate});
+  const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(url);await p.getByRole('button',{name:'Nový profil',exact:true}).click();
+  if(alternate){await p.locator('.qa-roster input[value="chronos"]').uncheck();await p.locator('.qa-roster input[value="elixir"]').check();}
+  await p.getByRole('button',{name:'Excel Hydra',exact:true}).click();
+  await p.waitForFunction(()=>document.querySelector('.arena').dataset.artReady==='true');
+  async function cast(id,hero,target,energy){
+   await p.locator('[data-card-id="'+id+'"]').click();await p.locator('[data-entity="'+target+'"]').click();
+   await p.waitForFunction(hero=>JSON.parse(document.querySelector('.arena').dataset.heroPoses)[hero]==='signature',hero);
+   if(process.env.SIGNATURE_SCREENSHOTS)await p.screenshot({path:process.env.SIGNATURE_SCREENSHOTS+'/signature-'+hero+'.png'});
+   await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false');
+   assert.equal(await p.locator('#energy').innerText(),energy+'/4');
+   assert.ok(await p.locator('[data-card-id="'+id+'"]').count()===0);
+   assert.notEqual(await p.locator('.arena').evaluate((el,hero)=>JSON.parse(el.dataset.heroPoses)[hero],hero),'signature');
+  }
+  if(alternate){
+   await cast('elixir-hodnoty','elixir','elixir',2);
+  }else{
+   await cast('ember-pretazenie','ember','excel-hydra',2);
+   await cast('chrono-prepocet','chronos','excel-hydra',0);
+   await p.locator('#end-turn').click();await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#turn').textContent==='ŤAH 2');
+   await cast('aegis-zaloha','aegis','aegis',2);
+   for(const id of ['aegis','chronos','ember'])assert.match(await p.locator('[data-entity="'+id+'"]').innerText(),/štít 5/);
+  }
+  assert.deepEqual(errors,[]);
+  console.log('PASS actual signature card cast',alternate?'Elixir':'Ember, Chronos and Aegis',alternate?'touch':'desktop');
+  await context.close();
+ }
+}finally{await browser.close();await new Promise(r=>server.httpServer.close(r));}

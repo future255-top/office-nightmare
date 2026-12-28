@@ -7,7 +7,7 @@
 |---|---|---|
 | I1 | Záloha, zmena smeru, Excel Hydra arena, 4 idle + 4 cast ilustrácie, 16 jedinečných kariet, 2D renderer a HUD podľa predlohy, hrateľná offline ukážka | implementované/testované; smer používateľom potvrdený |
 | I1.1 / Blok 1 | Karty/HUD: konštantné veľkosti, 0–7, texty, samostatná cena a status, fullscreen, mobilný rail, iba landscape, samostatný privátny playtest | implementované/testované; fyzický Android a spätná väzba otvorené |
-| I2 / Bloky 2–3 | Konzistentné kľúčové pózy hrdinov, jednotlivé kúzla, reakcie, HP stav, VFX (čísla/štít/oheň/heal), animácie | I2.1: idle/cast/guard/hit pre 4 hrdinov; defeat/victory, portréty a individuálne schopnosti otvorené |
+| I2 / Bloky 2–3 | Konzistentné kľúčové pózy hrdinov, jednotlivé kúzla, reakcie, HP stav, VFX (čísla/štít/oheň/heal), animácie | I2.2: 7 póz pre každého zo 4 hrdinov vrátane defeat/victory/signature; I2.3 tri fázy ulti a tematické VFX otvorené |
 | I3 / Blok 4 | Oddelenie Hydry od pozadia, pózy reakcie/útoku/porážky Hydry, detailný art druhého bossa Deadline Keeper + rokovacia aréna | otvorené |
 | I4 | Výber hrdinov, portréty z rovnakej identity, výber bossov, odmeny, výsledky, vizuál kampane a menu | technické ovládanie zachované, finálny art otvorený |
 | I5 | Kompletný playtest 4 hrdinov/2 bossov, dotyk, reálne Android zariadenie, offline, balans iba po súhlase | otvorené |

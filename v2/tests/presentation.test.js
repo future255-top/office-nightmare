@@ -88,3 +88,13 @@ test('engine target list is used for fortify and other boss motions, and reduced
   const scene=new THREE.Scene(),m=createProxyMotion({scene,markers:[],reduced:true});
   await m.animate({kind:'boss',source:before.boss.id,targets:['aegis'],duration:650},new AbortController().signal);assert.equal(scene.children.length,0);m.dispose();
 });
+
+test('signature art is selected only for designated high-impact cards; sources and targets stay authoritative',()=>{
+ const before=createBattle({...config,team:['aegis','chronos','ember']});
+ const examples=[['chrono-prepocet','chronos'],['chrono-uzavierka','chronos'],['aegis-zaloha','aegis'],['aegis-sklad','aegis'],['ember-pretazenie','ember'],['ember-makro','ember'],['elixir-hodnoty','elixir'],['elixir-autoobnova','elixir']];
+ for(const [cardId,heroId] of examples){
+  const spec=motionFor({type:'cardPlayed',cardId,heroId,targetId:'aegis'},{before});assert.equal(spec.kind,'cast');assert.equal(spec.pose,'signature');assert.equal(spec.cardId,cardId);assert.equal(spec.source,heroId);assert.equal(spec.duration,560);
+ }
+ assert.equal(motionFor({type:'cardPlayed',cardId:'chrono-rez',heroId:'chronos',targetId:null},{before}).pose,'cast');
+ assert.equal(motionFor({type:'cardPlayed',cardId:'aegis-validacia',heroId:'aegis',targetId:'ember'},{before}).pose,'cast');
+});

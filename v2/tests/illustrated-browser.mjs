@@ -58,6 +58,8 @@ try{
     await card('chrono-prepocet').click();
     if(touch)await p.locator('#boss-target').tap();
     else {await p.locator('#boss-target').focus();await p.keyboard.press('Enter');}
+    await p.waitForFunction(()=>JSON.parse(document.querySelector('.arena').dataset.heroPoses).chronos==='signature');
+    if(width===1280&&process.env.SIGNATURE_SCREENSHOT_PATH)await p.screenshot({path:process.env.SIGNATURE_SCREENSHOT_PATH});
     await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='0/4');
     assert.equal(await p.locator('#boss-health').innerText(),'57 / 80');
     await p.locator('#end-turn').click();

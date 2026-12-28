@@ -80,30 +80,42 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   }
   const inMotion=(id)=>active?.spec.targets?.includes(id)||active?.spec.source===id;
   function actor(unit,index,p){
-    const x=heroX(index),y=baseY(),h=heroHeight();
+    const x=heroX(index),y=baseY(),standing=heroHeight();
     const cast=active?.spec.kind==='cast'&&active.spec.source===unit.id;
     const hit=active?.spec.kind==='hit'&&active.spec.targets.includes(unit.id);
     const guard=unit.shield>0||(active?.spec.kind==='shield'&&active.spec.targets?.includes(unit.id))||(hit&&active.spec.blocked);
-    const requested=unit.hp<=0?'fallen':hit?(active.spec.blocked?'guard':'hit'):cast&&p>.12&&p<.95?'cast':guard?'guard':'idle';
-    const pose=get(heroArt[unit.id]?.[requested])?requested:'idle';
+    const requested=unit.hp<=0?'fallen':view?.phase==='victory'?'victory':hit?(active.spec.blocked?'guard':'hit'):cast&&p>.12&&p<.95?(active.spec.pose==='signature'?'signature':'cast'):guard?'guard':'idle';
+    const pose=get(heroArt[unit.id]?.[requested])?requested:requested==='signature'&&get(heroArt[unit.id]?.cast)?'cast':'idle';
     heroPoses[unit.id]=pose;
     const img=get(heroArt[unit.id]?.[pose])||get(heroArt[unit.id]?.idle);
-    const eligible=selection?.eligibleTargetIds?.includes(unit.id);
+    const idle=get(heroArt[unit.id]?.idle);
+    // Keep feet at the existing baseline and preserve relative scale. A
+    // kneeling hero must not be stretched back to standing height.
+    const ratio=img&&idle?img.naturalHeight/idle.naturalHeight:1;
+    const h=standing*(pose==='fallen'?clamp(ratio,.54,.79):pose==='victory'||pose==='signature'?clamp(ratio,.94,1.19):1);
+    const eligible=selection?.eligibleTargetIds?.includes(unit.id)&&unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat';
     const w=img?h*img.naturalWidth/img.naturalHeight:h*.72;
+    const ringW=idle?standing*idle.naturalWidth/idle.naturalHeight:w;
     const offset=hit&&pose!=='guard'?Math.sin(p*Math.PI*3)*W*.003:0;
-    ctx.save();ctx.globalAlpha=unit.hp>0?1:.32;
-    if(unit.hp>0){ring(x,y,w*.63,eligible?targetColor:'#47cfff',eligible?1:.82);}
+    ctx.save();ctx.globalAlpha=unit.hp>0?1:pose==='fallen'?.9:.32;
+    if(unit.hp>0){ring(x,y,ringW*.63,pose==='victory'?'#ffcd6d':eligible?targetColor:'#47cfff',eligible||pose==='victory'?1:.82);}
     // The alpha PNG/WebP itself provides the exact character silhouette.
     if(img){ctx.save();if(eligible){glow(targetColor,H*.014);}ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
     else{ctx.fillStyle='#d2c8a9';ctx.font='700 '+Math.max(10,H*.031)+'px system-ui';ctx.textAlign='center';ctx.fillText(unit.name,x,y-h*.5);}
-    if(unit.shield>0)shield(x,y,h,.76);
-    if(active?.spec.kind==='shield'&&inMotion(unit.id))shield(x,y,h,.3+.5*Math.sin(p*Math.PI));
+    if(unit.hp>0&&unit.shield>0&&pose!=='victory')shield(x,y,h,.76);
+    if(unit.hp>0&&active?.spec.kind==='shield'&&inMotion(unit.id))shield(x,y,h,.3+.5*Math.sin(p*Math.PI));
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
-    if(cast)magic(x+w*.39,y-h*.55,active.spec.color,unit.id,p,1.5);
+    if(cast){
+      if(pose==='signature'){
+        // Match the hand positions of these four actual illustrations.
+        const anchors={aegis:[[.11,.22],[.95,.15]],chronos:[[.8,.29]],ember:[[.86,.05]],elixir:[[.87,.08],[.07,.38]]};
+        for(const [u,v] of anchors[unit.id]??[[.9,.45]])magic(x-w/2+w*u,y-h+h*v,active.spec.color,unit.id,p,unit.id==='aegis'?1.0:1.55);
+      }else magic(x+w*.39,y-h*.55,active.spec.color,unit.id,p,1.5);
+    }
     // Subtle always-on identity accents, matching the reference composition.
     else if(pose==='idle'&&unit.hp>0&&(unit.id==='chronos'||unit.id==='ember'))magic(x+w*.40,y-h*.53,unit.id==='chronos'?'#ff7371':'#ffb34e',unit.id,0,.8);
     ctx.restore();
-    boxes.push({id:unit.id,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0});
+    boxes.push({id:unit.id,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
   }
   function draw(){
     if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];heroPoses={};

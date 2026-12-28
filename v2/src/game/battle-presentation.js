@@ -5,6 +5,8 @@ const clone=value=>structuredClone(value);
 const unit=(view,id)=>id===view.boss.id?view.boss:view.heroes.find(h=>h.id===id);
 const color=id=>HERO_BY_ID[id]?.color??'#6ee7a0';
 const living=state=>state.heroes.filter(h=>h.hp>0).map(h=>h.id);
+// Only illustration/presentation selection: no card rules or costs change.
+const signatureCards=new Set(['chrono-prepocet','chrono-uzavierka','aegis-zaloha','aegis-sklad','ember-pretazenie','ember-makro','elixir-hodnoty','elixir-autoobnova']);
 
 /** Presentation commands are derived exclusively from authoritative events.
  * Durations are provisional. No rules, RNG or persistence are invoked here. */
@@ -14,7 +16,7 @@ export function motionFor(event,ctx){
     case 'cardPlayed':{
       const card=CARD_BY_ID[e.cardId];
       const targets=card.target==='team'?living(ctx.before):[e.targetId??e.heroId];
-      return {kind:'cast',source:e.heroId,targets,color:color(e.heroId),duration:card.target==='boss'?480:360};
+      return {kind:'cast',cardId:e.cardId,pose:signatureCards.has(e.cardId)?'signature':'cast',source:e.heroId,targets,color:color(e.heroId),duration:signatureCards.has(e.cardId)?560:card.target==='boss'?480:360};
     }
     case 'damage':return {kind:'hit',source:e.source,targets:[e.target],color:e.absorbed>0?'#62d9ff':color(e.source),blocked:e.amount===0&&e.absorbed>0,duration:e.amount||e.absorbed?320:0};
     case 'shield':return {kind:'shield',source:e.source,targets:[e.target],color:'#62d9ff',duration:e.amount?240:0};

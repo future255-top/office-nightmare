@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – I2.2: porážka, víťazstvo a charakteristické kúzlenie
+- Nadviazanie na posledný GitHub HEAD 52fd838d1f1dcb7ef7e8a5326115c102e769fe40; záloha backup/v2-before-terminal-poses-20261228 a lokálny tar.gz SHA256 941e4465ef45c44a6a116aabb4727e289904363fb75c6e13c9ecedc48670e0e8. 
+- 12 nových originálnych ImageGen alpha WebP: 4× fallen (kľak, znížená výška a pôvodná základňa), 4× victory (iba živí hrdinovia, zlaté kruhy) a 4× signature (silnejšie karty, odlišné pózy, efekt pri rukách). Výsledkový panel a zmena intencie po skutočnom engine victory/defeat, bez zmeny balansu, cien, efektov kariet, uloženia alebo 1.x. Hydra ostáva súčasťou statickej maľby, animácia bossa patrí do I3.
+- Výsledky predchádzajúceho runu: 93/93 unit; Vite a standalone build, dva viewporty reálneho boja, no-canvas fallback, rotácia oboch entrypointov, štyri landscape HUD viewporty, všetky 4 identity v renderer fixture, reálna výhra 12 a prehra 11 akcií s kontrolou HP, odmena/retry bez zvyškov; reálne zahrané charakteristické karty všetkých 4 hrdinov, 2 offline storage scenáre PASS. Vizuálna kontrola atlasov a reálnej arény. Fyzický mobil netestovaný.
+- Nová požiadavka: ulti má tri odlišné ilustrácie, dlhšiu prípravu, zber energie z okolia, vypustenie a tematický efekt. Zapracovať v podbloku I2.3; individuálne portréty ponechať v I4.
+
 ## 2026-12-28 – I1.2 + I2.1: výhradne landscape a obranné/ zásahové kľúčové pózy
 - Pred zásahom záloha HEAD fe9cd61b026dc18b820bf6977627b87926c60c35 na backup/v2-before-hero-poses-20261228 a lokálny tar.gz (SHA256 3add11d83589be1cbca3041fe2d1309ff573d117573239b290546e7600ab260b). 1.x a herný engine/balans nedotknuté.
 - Obidva entrypointy sprístupňujú hru výhradne na šírku: portrait gate s výzvou na otočenie, fullscreen a pokus o landscape orientation lock na používateľov klik; pri odmietnutí browserom sa hra stále nezobrazí na výšku. Otočením sa zachová rozohraný boj, pauza sa zavrie, bežiace prezentačné efekty sa bezpečne preskočia.

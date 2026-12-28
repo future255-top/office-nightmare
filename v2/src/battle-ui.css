@@ -153,3 +153,9 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
   .orientation-gate button{margin-top:12px;padding:12px 20px;min-height:48px;border:2px solid #f1c77d;border-radius:8px;background:linear-gradient(#c18b3b,#81511d);box-shadow:inset 0 0 0 1px #ffe4a155,0 3px 12px #0007;font-size:15px;font-weight:800}
   .orientation-gate .orientation-note{font-size:13px;line-height:1.45;max-width:290px;min-height:2.9em;color:#a6bad1}
 }
+
+/* Terminal illustration state; normal combat composition is untouched. */
+.battle-result{position:absolute;z-index:4;top:7%;left:50%;transform:translateX(-50%);min-width:min(36%,290px);text-align:center;pointer-events:none;padding:clamp(5px,.8cqw,12px) clamp(14px,2.1cqw,34px);border:2px solid #e8ba6e;border-radius:8px;box-shadow:0 2px 12px #000b,0 0 16px #f4c86450,inset 0 0 0 1px #ffdf9a54;color:#fff0c8;background:linear-gradient(180deg,#614221f2,#1c2438f5);font-size:clamp(16px,2.45cqw,36px);font-weight:900;letter-spacing:.1em;line-height:1;text-shadow:0 2px 3px #000}
+.arena[data-result="defeat"] .battle-result{color:#ffd4ca;border-color:#db7a70;background:linear-gradient(#582d36f2,#202033f5);box-shadow:0 2px 12px #000b,0 0 16px #dc737040}
+.intent[data-result]:not([data-result=""]){padding:3px;color:#e8d9b8;background:linear-gradient(#273748,#141e2c);border-color:#6a819b;box-shadow:none}
+.intent[data-result]:not([data-result=""])::before{display:none}
