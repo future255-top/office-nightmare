@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – samostatný 3D projekt
 
+## 2026-12-28 – Model-first (nová nadradená stratégia)
+Najprv reálne funkčné 3D modely, rigy a animácie, až po ich schválení portréty, karty a ilustrácie. Staršie obrázky sú orientačné referencie; schvaľovať skutočné rendery a funkčné animačné náhľady. Toto pravidlo nahrádza rozporné image-first pokyny nižšie. Zachovať engine, mechaniky, 1.x a MVP 4 hrdinovia/2 bossovia; ekosystém navrhnúť pre 10 hrdinov a rôznorodých bossov. Výhradne bezplatné CC0 externé assety s overením konkrétnych súborov a evidenciou pôvodu, verzie, licencie, hashov a úprav. A: audit a záloha; B: výber ekosystému; C: mužský/ženský technický prototyp, retarget, deformácie, WebGL a výkon; D: nový kandidát Chronos (okuliare, brada, hnedé vlasy, károvaná košeľa, tmavé nohavice, vreckové hodinky ako civilný doplnok podľa najnovšieho zadania, matematické kúzla zachovať); E: modulárna knižnica; F: ďalší hrdinovia a bossovia po jednom; G: grafika zo schválených modelov. R12/Rig R1 nenahrádzať bez schválenia. Záložná vetva backup/v2-before-model-first-20261228 vytvorená; privátne archívy R12/Rig R1 sú evidované v starších checkpointoch, v tomto rune neboli znovu overené. B predbežný kandidát Quaternius Universal Base Characters + Universal Animation Library; staršie Ultimate Modular Men/Women ako zdroj komponentov. Bezplatný rozsah, licencie konkrétnych archívov a kompatibilita zatiaľ neoverené; žiadne nové assety ani runtime testy. Ďalší krok: overiť archívy, alternatívy a predložiť reálne ukážky pred technickým prototypom.
+
+
 Založené 27.12.2026. **Stav: izolovaný hrateľný technický 3D proxy prototyp dvojlevelovej kampane, nie finálna 3D verzia.** Centrálne úložisko je tento repozitár; predpokladaná vývojová vetva `v2-3d`. Produkčný playtest v1.5 zostáva nedotknutý a jeho samostatný plán je [ROADMAP.md](ROADMAP.md). Checkpointy 2.0: [PROGRESS_2.0.md](PROGRESS_2.0.md).
 
 ## 0. Zmena rozsahu a hrateľnosti (priorita 27.12.2026)
