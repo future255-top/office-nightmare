@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: detail schválený, šachovnicová mapa R2 predložená (nepublikované)
+- Detail hrdinu R1 výslovne schválený. Podľa pripomienky používateľa mapu R1 nahrádza vzdialená rozšíriteľná šachovnicová R2 bez odhalenia uzamknutých bossov. Čaká na schválenie, MVP stále 2 bossovia; bez kódových zmien či publikácie.
+
 ## 2026-12-28 – 2.0: výber zostavy R3 schválený, detail Chronos R1 predložený (nepublikované)
 - Schválený výber hrdinov R3. Návrh detailu so štyrmi kartami (3 základné, 1 uzamknutá) čaká na schválenie rozloženia; finálne card art samostatne. Bez implementácie alebo publikácie.
 
