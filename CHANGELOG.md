@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: cinematic menu R4/R5 (nepublikované)
+- Logo bez verzie 2.0; Emberina ruka a plameň prirodzene k Hydre, Aegisin štít otočený k zdroju útoku. R5 aktuálny vizuálny návrh, čaká na schválenie. Bez implementácie alebo publikácie.
+
 ## 2026-12-28 – 2.0: cinematic menu R3 (nepublikované)
 - Používateľ žiada mierne natočenie všetkých hrdinov k Hydre s viditeľnými tvárami; predložená revízia R3, čaká na schválenie. R2 nahradený, bez implementácie alebo publikácie.
 
