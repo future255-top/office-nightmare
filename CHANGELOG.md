@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – A1 Audio
+- Prepojené originálne ID všetkých 16 kariet, zvukové udalosti enginu, hudobné scény, náhodné varianty Hydry, 5 samostatných uložených hlasitostí. Zvuk nikdy nezastavuje engine. Štyri odomykateľné ulti majú upravenú dĺžku prezentácie podľa schválených nábehov; balans nezmenený.
+- Verejný zdroj bez zvukových nahrávok. Súkromný testovací balík 58 OGG (54 schválených + 4 dodané hlasy). 98/98 unit; build a browser smoke PASS.
+
 ## 2026-12-29 – 2.0 Illustrated I2.3
 - Trojfázové ulti (3.2 s): 8 nových charge/release WebP póz, priebežný zber energie, individuálne VFX, reálne ciele, skrátenie/preskočenie podľa nastavení; engine a 1.x nedotknuté. 94/94 unit, reálne testy všetkých štyroch hrdinov, browser/offline QA.
 

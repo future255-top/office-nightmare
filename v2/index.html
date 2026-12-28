@@ -23,7 +23,7 @@
     <header class="fight-top">
       <div class="turn-panel"><strong id="level">LEVEL —</strong><span id="turn">ŤAH —</span><button type="button" id="skip-motion" hidden>Preskočiť animáciu</button></div>
       <button type="button" class="boss-hp" id="boss-target" disabled><strong id="boss-name">Office Nightmares 2.0</strong><span class="meter"><span id="boss-fill"></span><span id="boss-health">—</span></span></button>
-      <div class="intent-panel"><div class="intent" id="intent"><span id="intent-name">Úmysel bossa</span><span id="intent-detail"></span></div><button id="fullscreen-button" class="hud-button" type="button" aria-label="Celá obrazovka" title="Celá obrazovka" aria-pressed="false"></button><button id="pause-button" class="hud-button" type="button" aria-label="Pauza">❚❚</button></div>
+      <div class="intent-panel"><div class="intent" id="intent"><span id="intent-name">Úmysel bossa</span><span id="intent-detail"></span></div><button id="fullscreen-button" class="hud-button" type="button" aria-label="Celá obrazovka" title="Celá obrazovka" aria-pressed="false"></button><button id="audio-button" class="hud-button" type="button" aria-label="Nastavenia zvuku" title="Nastavenia zvuku">♪</button><button id="pause-button" class="hud-button" type="button" aria-label="Pauza">❚❚</button></div>
     </header>
     <section class="arena viewport" aria-label="Ilustrované bojisko">
       <div id="battle-result" class="battle-result" role="status" aria-live="polite" hidden></div>
@@ -47,6 +47,10 @@
     </section>
   </main>
   <dialog id="pause-dialog"><h2>Pauza</h2><button id="resume-button">Pokračovať</button></dialog>
+  <dialog id="audio-dialog"><h2>Zvuk</h2>
+    <div class="audio-sliders"><label>Celková hlasitosť<input type="range" min="0" max="100" step="1" data-audio="master"><output></output></label><label>Hudba<input type="range" min="0" max="100" step="1" data-audio="music"><output></output></label><label>Bojové efekty<input type="range" min="0" max="100" step="1" data-audio="sfx"><output></output></label><label>Rozhranie<input type="range" min="0" max="100" step="1" data-audio="ui"><output></output></label><label>Hlasy<input type="range" min="0" max="100" step="1" data-audio="voice"><output></output></label></div>
+    <button id="audio-close" type="button">Hotovo</button>
+  </dialog>
   <script type="module" src="/src/battle-ui.js"></script>
 </body>
 </html>

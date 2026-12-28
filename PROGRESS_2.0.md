@@ -1,5 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – A1: integrácia schváleného audio balíka
+- Záloha f7421c58e8a1a88c2f6db054e6b9c9de64200157 na backup/v2-before-audio-20261229; lokálny tar SHA256 120efa96c7e528ee90ab7f35d478d9b6352a067dc0d802a897cc3d1a49dffba1.
+- 16 kariet, 4 používateľom dodané hlasové ukážky (3 Chronos, 1 Ember), 4 varianty Hydry bez bezprostredného opakovania, kartové a bojové udalosti, odmeny, dve menu stopy s prechodom, bojová slučka; 5 uložených ovládačov hlasitosti. Všetky zvuky sú asynchrónne, skip zastaví zvuky preskočenej akcie. Uniknuté ulti majú prezentačný čas 4.4–7.2 s podľa nábehu zvuku; pravidlá a ceny bez zmien.
+- 54 schválených pôvodných súborov overených proti SHA256SUMS, efekty prekonvertované do OGG, hlasy upravené hlasitosťou. Binárne audio iba pre súkromnú skúšku, nevkladať do verejného repozitára; pred distribúciou overiť licencie. 58 OGG ~8.3 MB. PBI, prologue, equip/inventory, kritický zásah a ďalšie budúce udalosti pripravené, nie aktívne v súčasnom MVP; Keeper nie je Power BI.
+- QA: 98/98 unit, Vite build PASS; browser: vstup do Hydry, Chronos Absolútna hodnota 80→71 HP, energia 4→3 a 5 ovládačov hlasitosti. Skutočná sluchová kontrola a fyzický mobil ešte otvorené; zdrojová commit neobsahuje binárne audio.
+
+
 ## 2026-12-29 – I2.3: trojfázové ulti so zberom energie
 - Pred zásahom záloha HEAD 6e9ddf91a6df7f1cc8ea694a3410834153e2d9ab na backup/v2-before-ultimate-20261229 a lokálny tar.gz (SHA256 b04b0a719b386f8fac457b8666a91b2cf237525a9d5c5ff568a616a310ee6ac5).
 - 8 nových originálnych ImageGen ilustrácií charge/release, 4 už existujúce signature pózy ako stredná fáza. Každý hrdina 9 unikátnych póz, 53 aktívnych art súborov; hash, rozmery a pôvod v manifestoch. Jedno ulti 3200 ms (1120 ms zber energie, 1056 ms plný náboj, 1024 ms vypustenie). Zber častíc z okolia, kruhy, tlmenie okolia, orby, zreteľná silueta, skutočný cieľ na konci. Chronos červené čísla/matice, Ember oranžové žeravé projektily, Aegis geometrické modré štíty na živých spojencoch, Elixir zelené obnovujúce lúče a pulzy. Silnejšie/odomykateľné karty: 8 existujúcich signature ID, nie nová herná mechanika; damage, heal, shield, cena a balans nezmenené. Bežné karty si ponechávajú pôvodné krátke animácie. Skip a reduced motion bez zmeny výsledku; event timeout UI zvýšený na 5200 ms.

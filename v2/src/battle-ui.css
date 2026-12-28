@@ -159,3 +159,12 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
 .arena[data-result="defeat"] .battle-result{color:#ffd4ca;border-color:#db7a70;background:linear-gradient(#582d36f2,#202033f5);box-shadow:0 2px 12px #000b,0 0 16px #dc737040}
 .intent[data-result]:not([data-result=""]){padding:3px;color:#e8d9b8;background:linear-gradient(#273748,#141e2c);border-color:#6a819b;box-shadow:none}
 .intent[data-result]:not([data-result=""])::before{display:none}
+
+#audio-button{font-size:clamp(16px,1.8cqw,24px);color:#f4dfad;line-height:1}
+#audio-dialog{width:min(360px,92vw);max-height:90vh;overflow:auto;background:#15243b;color:#fff2d6;border:2px solid #cfab66;border-radius:10px;padding:14px 20px;box-shadow:0 12px 40px #0008}
+#audio-dialog::backdrop{background:#08101bcc;backdrop-filter:blur(3px)}
+#audio-dialog h2{margin:0 0 8px;font-size:1.15rem}
+.audio-sliders{display:grid;gap:8px;margin-bottom:12px}
+.audio-sliders label{display:grid;grid-template-columns:115px 1fr 38px;align-items:center;gap:6px;font-size:13px}
+.audio-sliders input{width:100%;accent-color:#cba56a}
+.audio-sliders output{text-align:right;font-variant-numeric:tabular-nums}

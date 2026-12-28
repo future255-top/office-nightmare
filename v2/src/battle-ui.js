@@ -6,12 +6,14 @@ import {makeCard} from './battle-card-ui.js';
 import {RULES} from './game/catalog.js';
 import {createBattlePresentation,lockPresentationView} from './game/battle-presentation.js';
 import {animateTray} from './battle-card-motion.js';
+import {createGameAudio} from './game/game-audio.js';
+import {ULTIMATE_LENGTH} from './game/audio-cues.js';
 
 const $=id=>document.getElementById(id);
 const arena=document.querySelector('.arena');
 let session,targeting,renderer,presentation,lastSettledView,errorText='',disposed=false,queued=false,projection={};
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionToken=null;
+let motionToken=null,audio,previousStage=null,previousTerminal='';
 const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const button=(text,action,disabled=false)=>{
   const e=node('button',text);e.type='button';e.disabled=disabled;e.addEventListener('click',action);return e;
@@ -24,7 +26,7 @@ function queueRender(){
   if(queued||disposed)return;queued=true;
   queueMicrotask(()=>{queued=false;if(session&&targeting&&!disposed)render();});
 }
-function finish(result){errorText=result.ok?'':message(result.error);render();return result;}
+function finish(result){errorText=result.ok?'':message(result.error);if(!result.ok)audio?.play('ui_error','ui');render();return result;}
 const cardControl=id=>[...$('hand').querySelectorAll('[data-card-id]')].find(e=>e.dataset.cardId===id);
 const entityControl=id=>[...document.querySelectorAll('[data-entity]')].find(e=>e.dataset.entity===id);
 const focusEnabled=(el,preventScroll=false)=>{if(el&&!el.disabled&&!el.hidden){el.focus({preventScroll});return true;}return false;};
@@ -38,13 +40,14 @@ async function chooseTarget(id,token=targeting.snapshot().token,keyboard=false){
 }
 function chooseCard(id,token,keyboard=false){
   const result=finish(targeting.selectCard(id,token));
+  if(result.ok)audio?.play('cards_select','ui');
   if(keyboard&&result.ok){
     const sel=targeting.snapshot();
     if(sel.selectedCardId===id&&sel.eligibleTargetIds.length)focusEnabled(entityControl(sel.eligibleTargetIds[0]),true);
     else focusEnabled(cardControl(id));
   }
 }
-function run(action){const result=action(session.snapshot().revision);finish(result);}
+function run(action){const result=action(session.snapshot().revision);if(result.ok)audio?.play('ui_confirm','ui',.7);finish(result);}
 function project(positions){
   projection=positions;
   for(const el of document.querySelectorAll('[data-entity]')){
@@ -103,7 +106,7 @@ function renderQA(s){
       add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));reset();break;
     case 'reward':
       status.textContent=s.lastResult?.result==='victory'?'Víťazstvo – vyber jednu odmenu':'Vyber jednu odmenu';
-      for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>session.claim({kind:reward.kind,cardId:reward.cardId},rev));reset();break;
+      for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>{const r=session.claim({kind:reward.kind,cardId:reward.cardId},rev);if(r.ok)audio?.play(reward.kind==='unlock'?'reward_card':'reward_upgrade','sfx');return r;});reset();break;
     case 'save-error':
       status.textContent=message(s.saveError);
       add('Zopakovať uloženie',rev=>session.retrySave(rev));
@@ -139,6 +142,10 @@ function render(){
   const view=s.busy?(presentation?.view()??lockPresentationView(lastSettledView??s.battle?.view)):s.battle?.view;
   arena.dataset.busy=String(s.busy);
   const terminal=view?.phase==='victory'||view?.phase==='defeat'?view.phase:'';
+  if(s.stage==='battle' && previousStage!=='battle' && !terminal){audio?.setScene('battle');audio?.play('battle_start','sfx',.8);audio?.play('cards_shuffle','ui',.65);audio?.play('cards_draw','ui',.65);}
+  if(terminal && terminal!==previousTerminal)audio?.result(terminal);
+  else if(previousStage==='battle'&&s.stage!=='battle'&&!terminal&&!previousTerminal)audio?.setScene('menu');
+  previousStage=s.stage;previousTerminal=terminal;
   arena.dataset.result=terminal;
   const banner=$('battle-result'),resultText=terminal==='victory'?'VÍŤAZSTVO':terminal==='defeat'?'PORÁŽKA':'';
   if(banner.textContent!==resultText)banner.textContent=resultText;
@@ -188,7 +195,20 @@ if(document.documentElement.dataset.standalone==='true'){
   try{const probe='office-nightmares:v2:preview-storage-test';storage.setItem(probe,'1');storage.removeItem(probe);}
   catch{const memory=new Map();storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v))};document.documentElement.dataset.previewStorage='temporary';}
 }
+audio=createGameAudio({storage});
+const unlockAudio=()=>audio.unlock();
+document.addEventListener('pointerdown',unlockAudio,{capture:true});
+document.addEventListener('keydown',unlockAudio,{capture:true});
+const audioDialog=$('audio-dialog');
+$('audio-button').onclick=()=>{audioDialog.showModal();audio.play('ui_click','ui');};
+$('audio-close').onclick=()=>audioDialog.close();
+for(const el of audioDialog.querySelectorAll('input[type=range]')){
+ el.value=String(Math.round(audio.settings()[el.dataset.audio]*100));
+ el.addEventListener('input',()=>{audio.set(el.dataset.audio,Number(el.value)/100);el.nextElementSibling.textContent=el.value+'%';});
+ el.nextElementSibling.textContent=el.value+'%';
+}
 presentation=createBattlePresentation({
+  onEvent:(event,ctx,spec)=>{audio.event(event,ctx);if(spec.pose==='ultimate')audio.duck(ULTIMATE_LENGTH[spec.cardId]??spec.duration,ctx.signal);},
   publish:()=>render(),
   animate:async(spec,signal)=>{
     // Let the session's initial queued busy render settle before DOM tweens.
@@ -200,11 +220,11 @@ presentation=createBattlePresentation({
     arena.dataset.motion=spec.kind;arena.dataset.motionSource=spec.source??'';arena.dataset.motionTargets=(spec.targets??[]).join(',');
     try{
       if(spec.kind==='draw'||spec.kind==='discard')await animateTray(spec,signal,$('hand'),$(spec.kind==='draw'?'draw':'discard'),{reduced:reducedMotion.matches});
-      else await renderer?.animate(spec,signal);
+      else await renderer?.animate(ULTIMATE_LENGTH[spec.cardId]?{...spec,duration:ULTIMATE_LENGTH[spec.cardId]}:spec,signal);
     }finally{signal.removeEventListener('abort',cleanup);cleanup();}
   }
 });
-session=createGameSession({storage,publish:queueRender,present:presentation.present,eventTimeoutMs:5200});
+session=createGameSession({storage,publish:queueRender,present:presentation.present,eventTimeoutMs:8500});
 
 targeting=createCardTargeting(session);
 renderer=mountIllustratedRenderer({canvas:$('battle-scene'),viewport:arena,fallback:$('fallback'),onTarget:chooseTarget,getTargetToken:()=>targeting.snapshot().token,onProjection:project});
@@ -258,7 +278,7 @@ function onOrientationChange(){
   if(portrait.matches){
     // Leave the authoritative battle untouched. Settle in-flight visual events
     // and dismiss overlay so that only the gate is accessible.
-    if(pauseDialog.open)pauseDialog.close();
+    if(pauseDialog.open)pauseDialog.close();if(audioDialog.open)audioDialog.close();
     if(session.snapshot().busy)session.skipPresentation();
   }else{orientationNote.textContent='';queueRender();}
 }
@@ -268,15 +288,15 @@ $('pause-button').onclick=()=>{if(session.snapshot().stage==='battle'&&!pauseDia
 $('resume-button').onclick=()=>pauseDialog.close();
 function onKeydown(e){if(portrait.matches||pauseDialog.open)return;if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
-function onVisibilityChange(){if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
-function onPageHide(event){if(event.persisted){session.skipPresentation();}else dispose();}
-function onPageShow(event){if(event.persisted)queueRender();}
+function onVisibilityChange(){audio.visibility(document.hidden);if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
+function onPageHide(event){if(event.persisted){audio.visibility(true);session.skipPresentation();}else dispose();}
+function onPageShow(event){if(event.persisted){audio.visibility(document.hidden);queueRender();}}
 document.addEventListener('keydown',onKeydown);document.addEventListener('visibilitychange',onVisibilityChange);
 window.addEventListener('pagehide',onPageHide);
 window.addEventListener('pageshow',onPageShow);
 reducedMotion.addEventListener('change',onPreferenceChange);
 function dispose(){
-  if(disposed)return;disposed=true;session.dispose();renderer.dispose();presentation.reset();
+  if(disposed)return;disposed=true;audio.dispose();document.removeEventListener('pointerdown',unlockAudio,true);document.removeEventListener('keydown',unlockAudio,true);session.dispose();renderer.dispose();presentation.reset();
   handObserver.disconnect();$('hand').removeEventListener('scroll',updateHandNav);
   document.removeEventListener('fullscreenchange',syncFullscreen);document.removeEventListener('webkitfullscreenchange',syncFullscreen);
   document.removeEventListener('keydown',onKeydown);document.removeEventListener('visibilitychange',onVisibilityChange);

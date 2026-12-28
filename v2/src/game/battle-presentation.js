@@ -57,7 +57,7 @@ export function lockPresentationView(view){
   if(!view)return view;
   return {...view,busy:true,endTurnEnabled:false,disabledReason:'BUSY',hand:view.hand.map(c=>({...c,enabled:false,targets:c.targets.map(t=>({...t,error:'BUSY'}))}))};
 }
-export function createBattlePresentation({publish=()=>{},animate=async()=>{}}={}){
+export function createBattlePresentation({publish=()=>{},animate=async()=>{},onEvent=()=>{}}={}){
   let active=null,view=null;
   function show(next){view=lockPresentationView(next);publish(view);}
   function reset(){active=null;view=null;}
@@ -69,6 +69,7 @@ export function createBattlePresentation({publish=()=>{},animate=async()=>{}}={}
     }
     const after=battleView(ctx.after,{revision:ctx.revision,busy:true});
     const spec=motionFor(event,ctx);
+    try{onEvent(event,ctx,spec);}catch{}
     // Drawn cards must exist in the tray before its deal animation.
     if(event.type==='draw')show(applyVisible(clone(view),event,after));
     if(spec.duration)await animate(spec,ctx.signal);

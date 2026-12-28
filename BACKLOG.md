@@ -1,5 +1,9 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] A1: zvukový engine, 16 kariet, hlasové mapovanie, Hydra varianty, menu/boj, výsledky a nastavenia hlasitosti; 98 unit a browser smoke.
+- [ ] A1 gate: posluch v súkromnom playteste (fyzický mobil, mix, súbeh a synchronizácia ulti), vyhodnotiť spätnú väzbu. Pred akoukoľvek distribúciou audio audit licencií.
+- [ ] A2: prologue, inventár, výbava a budúci Power BI boss – priradiť pripravené zvuky pri implementácii týchto obrazoviek/mechaník. Deadline Keeper má dočasne všeobecné bojové zvuky.
+
 ## Aktívny 2.0 backlog – ilustrovaný smer (28.12.2026)
 - [x] I1: záloha + pravidlá nového štýlu, Hydra office plate, 8 hero idle/cast spritov, 16 unikátnych kartových ilustrácií, skutočné herné UI/2D canvas, 92/92 unit + 3 viewporty + fallback + offline HTML.
 - [x] I1: používateľ potvrdil zlepšenie vizuálneho smeru.

@@ -5,3 +5,5 @@ dist/
 *.local
 
 dist-standalone/
+
+/public/audio/
