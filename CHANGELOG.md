@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R8 – úplne nová hlava bez projekcie (nepublikované)
+- R7 používateľ odmietol pre maskovitý prechod tváre. Odstránená celá pôvodná hlava aj jej projekčné farby; nový kontinuálny handmade sculpt, skutočné 3D očné plochy/črty, uši, geometrické okuliare, polygonálna masa vlasov a vlastný kontinuálny pigment. Krk/golier upravené, 7 telových objemov identické. 15 240 tris, 10 primitives, GLB reimport + zdrojové manifold hrany + 92/92 unit + build PASS. Privátne reálne rendery čakajú na posúdenie; final likeness, rig/skin/animácie a WebGL QA otvorené. Žiadna integrácia/publikácia.
+
 ## 2026-12-28 – 2.0: Chronos R7 – korekcia maskovitej tváre (nepublikované)
 - R6 používateľ hodnotí lepšie, ale žiada úpravu tváre. Kontinuálny priestorový reliéf tváre, uši, skutočné 3D okuliare, korekcia UV blendu, jemný reliéf vlasov a krku; rovnaký referenčný outfit. 11 608 tris, 10 primitives, GLB reimport + zdrojové manifold hrany + 92/92 unit + build PASS. Privátne reálne rendery čakajú na posúdenie; kreslené detaily stále čiastočne textúrované, final rig/skin/animácie a WebGL QA otvorené. Žiadna integrácia/publikácia.
 
