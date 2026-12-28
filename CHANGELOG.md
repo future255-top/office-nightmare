@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R12 schválený, Rig R1 (nepublikované)
+- Výslovné schválenie R12. 26 kostí podľa spoločného kontraktu, 4 225 váhovaných vertexov, 1 059 blendovaných; pôvodný R12 rest mesh/UV/materiály/atlas identické. 2 skutočné testovacie klipy, rigidná hlava, skin/GLB/Blender reimport/Three.js CPU a 92/92 unit + build PASS. Lokálne stlačenie hrán pri veľkom ohybe a palce bez samostatnej geometrie; ďalší animačný QA. Herné animácie čakajú na návrh/schválenie, materiálová optimalizácia/LOD/WebGL QA/integrácia otvorené. Privátny checkpoint, bez release.
+
 ## 2026-12-28 – 2.0: Chronos R12 – hybrid R4/R11 (nepublikované)
 - Presná pôvodná hlava R4 zo 54 komponentov, zmenená len mierka/umiestnenie; 9 telových mesh R11, UV/transformácie a celý atlas identické. 7 736 tris, 32 primitives, 24 materiálov, 1 atlas. Exact head/body/atlas QA, GLB reimport, 92/92 unit + build PASS. Privátny static checkpoint; vizuálne schválenie, rig, animácie, optimalizácia materiálov, LOD, WebGL QA a integrácia otvorené.
 
