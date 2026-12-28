@@ -41,6 +41,8 @@ try{
   }
   assert.equal(s.phase,goal);
   assert.equal(await arena.getAttribute('data-result'),goal);
+  assert.equal(await arena.getAttribute('data-boss-layer'),'layered');
+  assert.equal(await arena.getAttribute('data-boss-pose'),goal==='victory'?'defeat':'idle');
   assert.equal(await p.locator('#battle-result').innerText(),goal==='victory'?'VÍŤAZSTVO':'PORÁŽKA');
   assert.equal(await p.locator('#end-turn').isDisabled(),true);
   assert.equal(await p.locator('.hero-target.targetable').count(),0);
@@ -55,11 +57,16 @@ try{
    await p.waitForFunction(()=>document.querySelector('.arena').dataset.result==='');
    assert.equal(await p.locator('#battle-result').isVisible(),false);assert.equal(await p.locator('#energy').innerText(),'4/4');
    assert.deepEqual(Object.values(await readPoses()),['idle','idle','idle']);
+   assert.equal(await arena.getAttribute('data-boss-pose'),'idle');
   }else{
    const reward=p.locator('#qa-controls button').filter({hasText:/^(\+ |II )/}).first();
    await reward.click();
    assert.equal(await p.locator('#battle-result').isVisible(),false);
    assert.equal(await p.getByRole('button',{name:'Deadline Keeper',exact:true}).isEnabled(),true);
+   await p.getByRole('button',{name:'Deadline Keeper',exact:true}).click();
+   await p.waitForFunction(()=>document.querySelector('.battle-shell').dataset.boss==='deadline-keeper');
+   assert.equal(await arena.getAttribute('data-boss-layer'),'unavailable');
+   assert.equal(await arena.getAttribute('data-boss-pose'),'unavailable');
   }
   assert.deepEqual(errors,[]);
   console.log('PASS real',goal,'via',steps,'accepted actions, exact HP, all correct terminal poses, reward/retry and no stale banner');

@@ -12,7 +12,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
-    "test:browser": "npm run build && node tests/illustrated-browser.mjs && node tests/illustrated-landscape-browser.mjs && npm run test:card-hud && node tests/hero-poses-browser.mjs && node tests/terminal-browser.mjs && node tests/signature-browser.mjs",
+    "test:browser": "npm run build && node tests/illustrated-browser.mjs && node tests/illustrated-landscape-browser.mjs && npm run test:card-hud && node tests/hero-poses-browser.mjs && node tests/hydra-poses-browser.mjs && node tests/terminal-browser.mjs && node tests/signature-browser.mjs",
     "build:standalone": "vite build --config standalone.config.mjs && node scripts/inline-standalone.mjs",
     "test:card-hud": "node tests/card-hud-browser.mjs"
   },

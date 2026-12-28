@@ -1,4 +1,6 @@
-import {arenaArt,heroArt} from './illustrated-art.js';
+import {arenaArt,arenaPlates,bossArt,heroArt} from './illustrated-art.js';
+import {bossPose} from './game/boss-pose.js';
+import {hydraContactShadow,hydraGuard,hydraImpact,drawHydraAttack} from './hydra-effects.js';
 import {ultimatePose} from './game/ultimate-timing.js';
 import {drawUltimateBackdrop,drawUltimateEffects} from './ultimate-effects.js';
 
@@ -12,8 +14,8 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   if(!ctx){canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';return {sync(){onProjection({})},dispose(){},animate(){return Promise.resolve()}}}
   const assets=new Map();let view=null,selection=null,targetColor='#62d9ff',dead=false,active=null,frame=0,down=null,boxes=[],heroPoses={},W=0,H=0,dpr=1;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let loaded=0,failed=0,bossFloor=.58;
-  const urls=[...new Set([...Object.values(arenaArt),...Object.values(heroArt).flatMap(Object.values)])];
+  let loaded=0,failed=0,bossFloor=.58,plateFraction=.765,layered=false;
+  const urls=[...new Set([...Object.values(arenaArt),...Object.values(arenaPlates),...Object.values(bossArt).flatMap(Object.values),...Object.values(heroArt).flatMap(Object.values)])];
   for(const url of urls){
     const im=new Image();im.decoding='async';assets.set(url,im);
     im.onload=()=>{if(dead)return;loaded++;viewport.dataset.artLoaded=String(loaded);if(loaded+failed===urls.length)viewport.dataset.artReady=failed?'partial':'true';draw();};
@@ -33,7 +35,10 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);draw();
   }
   function background(){
-    const image=get(arenaArt[view?.boss?.id??'excel-hydra']);
+    const id=view?.boss?.id??'excel-hydra',plate=get(arenaPlates[id]),idle=get(bossArt[id]?.idle);
+    layered=!!(view?.boss&&plate&&idle);
+    const image=layered?plate:get(arenaArt[id]);
+    viewport.dataset.bossLayer=layered?'layered':image?'baked':'unavailable';
     if(image){
       // Preserve the approved framing at its intended aspect. On very short
       // mobile landscapes, crop surplus foreground first instead of flattening
@@ -41,10 +46,10 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       const ratio=W/H,base=.765;
       const fraction=ratio>2.75?Math.max(.56,base*2.75/ratio):base;
       const sourceHeight=image.naturalHeight*fraction,y=image.naturalHeight*(fraction<base?.008:.019);
-      bossFloor=clamp(.58*base/fraction,.58,.80);
+      plateFraction=fraction;bossFloor=clamp((.475-y/image.naturalHeight)/fraction,.58,.83);
       ctx.drawImage(image,0,y,image.naturalWidth,sourceHeight,0,0,W,H);
     }else{
-      bossFloor=.58;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101d35');g.addColorStop(1,'#243553');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      bossFloor=.58;plateFraction=.765;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101d35');g.addColorStop(1,'#243553');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
       // Do not accidentally show the Hydra for the second boss. Its own illustration is pending.
       if(view?.boss?.id&&!arenaArt[view.boss.id]){
         ctx.fillStyle='#ded1b1';ctx.textAlign='center';ctx.font='700 '+Math.max(14,H*.055)+'px system-ui';ctx.fillText(view.boss.name,W*.5,H*.33);
@@ -126,14 +131,45 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const [u,v]=anchors[pose]?.[unit.id]??[.75,.45];
     boxes.push({id:unit.id,footX:x,footY:y,spriteH:h,anchorX:x-w/2+w*u,anchorY:y-h+h*v,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
   }
+  function drawBoss(boss,p){
+    const floor=H*bossFloor,baseWidth=W*.505,baseHeight=H*.415/plateFraction;
+    const box={id:boss.id,x:W*.24,y:Math.max(0,floor-baseHeight),w:W*.53,h:Math.min(H*.86,baseHeight+H*.027),cx:W*.5,cy:Math.min(H*.28,floor-baseHeight*.52),alive:boss.hp>0};
+    boxes.push(box);
+    const selected=selection?.eligibleTargetIds?.includes(boss.id)&&boss.hp>0;
+    if(selected){
+      ring(W*.5,floor,W*.196,targetColor,.91);
+    }
+    const requested=bossPose(boss,active?.spec,p);
+    if(!layered){
+      viewport.dataset.bossPose=arenaArt[boss.id]?'baked':'unavailable';
+      return null;
+    }
+    const art=bossArt[boss.id],idle=get(art.idle),img=get(art[requested==='guard'?'idle':requested])||idle;
+    const pose=img===idle?(requested==='guard'?'guard':'idle'):requested;
+    viewport.dataset.bossPose=pose;
+    const attack=pose==='attack',hit=pose==='hit';
+    const pulse=attack?Math.sin(p*Math.PI)*.035:0,dx=hit?Math.sin(p*Math.PI*5)*W*.004:0;
+    const w=baseWidth*img.naturalWidth/idle.naturalWidth*(1+pulse),h=baseHeight*img.naturalHeight/idle.naturalHeight*(1+pulse);
+    const footY=floor+(attack?Math.sin(p*Math.PI)*H*.026:0);
+    const frame={x:W*.5-w*.5+dx,y:footY-h,w,h};
+    hydraContactShadow(ctx,frame,H);
+    ctx.save();
+    if(hit){glow(active.spec.color||'#ff8059',H*.012*Math.sin(p*Math.PI));}
+    else if(selected){glow(targetColor,H*.014);}
+    ctx.drawImage(img,frame.x,frame.y,w,h);
+    ctx.restore();
+    if(pose==='guard')hydraGuard(ctx,frame,H,.47+.35*Math.sin(p*Math.PI));
+    else if(boss.shield>0&&boss.hp>0)hydraGuard(ctx,frame,H,.43);
+    if(active?.spec.kind==='hit'&&active.spec.targets?.includes(boss.id))hydraImpact(ctx,{frame,H,p,color:active.spec.color,blocked:active.spec.blocked});
+    return frame;
+  }
   function draw(){
     if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];heroPoses={};
-    delete viewport.dataset.ultimatePhase;
+    delete viewport.dataset.ultimatePhase;delete viewport.dataset.bossPose;
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
       const boss=view.boss;
-      const bossBox={id:boss.id,x:W*.24,y:H*.025,w:W*.53,h:H*Math.min(.82,bossFloor+.02),cx:W*.5,cy:H*.28,alive:boss.hp>0};boxes.push(bossBox);
-      if(selection?.eligibleTargetIds?.includes(boss.id)){ctx.save();ctx.strokeStyle=targetColor;ctx.lineWidth=H*.005;ctx.globalAlpha=.64;glow(targetColor,H*.025);ctx.beginPath();ctx.ellipse(W*.5,H*bossFloor,W*.19,H*.035,0,0,2*Math.PI);ctx.stroke();ctx.restore();}
+      const bossFrame=drawBoss(boss,p);
       const ultimate=active?.spec.kind==='cast'&&active.spec.pose==='ultimate';
       if(ultimate){
         const index=view.heroes.findIndex(unit=>unit.id===active.spec.source);
@@ -143,6 +179,9 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       if(ultimate){
         const source=boxes.find(b=>b.id===active.spec.source),targets=(active.spec.targets??[]).map(id=>boxes.find(b=>b.id===id)).filter(Boolean);
         drawUltimateEffects(ctx,{W,H,source,targets,p,id:active.spec.source});
+      }else if(bossFrame&&boss.id==='excel-hydra'&&active?.spec.kind==='boss'&&active.spec.source===boss.id){
+        const targets=(active.spec.targets??[]).map(id=>boxes.find(b=>b.id===id)).filter(Boolean);
+        drawHydraAttack(ctx,{frame:bossFrame,H,targets,p});
       }else if(active?.spec.kind==='cast' || active?.spec.kind==='boss'){
         const source=boxes.find(b=>b.id===active.spec.source);
         if(source)for(const id of active.spec.targets??[]){
@@ -154,7 +193,10 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
           }
         }
       }
-      if(active?.spec.kind==='hit'&&active.spec.targets.includes(boss.id)){ctx.save();ctx.globalAlpha=.16*Math.sin(p*Math.PI);ctx.fillStyle=active.spec.color;ctx.fillRect(bossBox.x,bossBox.y,bossBox.w,bossBox.h);ctx.restore();}
+      if(!bossFrame&&arenaArt[boss.id]&&active?.spec.kind==='hit'&&active.spec.targets?.includes(boss.id)){
+        // Keep a subtle impact even when the network only delivered the baked fallback.
+        hydraImpact(ctx,{frame:{x:W*.25,y:H*.08,w:W*.50,h:H*.50},H,p,color:active.spec.color,blocked:active.spec.blocked});
+      }
     }
     viewport.dataset.heroPoses=JSON.stringify(heroPoses);
     const rect=canvas.getBoundingClientRect(),projected={};for(const b of boxes)if(b.alive)projected[b.id]={x:rect.left+b.cx,y:rect.top+b.cy};onProjection(projected);

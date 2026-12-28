@@ -1,8 +1,19 @@
 {
   "schema": 2,
   "date": "2026-12-29",
-  "scope": "Illustrated I1 + I2.1 + I2.2 + I2.3 active assets; user reference retained privately; original derived project art; historical register preserved on backup/v2-before-illustrated-20261228",
+  "scope": "Illustrated I1 + I2.1 + I2.2 + I2.3 + I3.1 active assets; user reference retained privately; original derived project art; historical register preserved on backup/v2-before-illustrated-20261228",
   "assets": [
+    {
+      "path": "src/art/arena-hydra-clean.webp",
+      "sha256": "fc689dd5f3461172cb831c096ca799425f198a1fa8fa8ceb9a2d9d1da4fd979f",
+      "bytes": 287854,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen clean plate from approved illustrated Hydra arena, creature removed, WebP conversion; baked reference kept for loading fallback."
+    },
     {
       "path": "src/art/arena-hydra.webp",
       "sha256": "67bb8ffbb133281a3bd617279e23bb6deda20ae95aa462e7ae3b433fa8fc7d88",
@@ -13,6 +24,50 @@
       ],
       "alpha": false,
       "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/bosses/hydra-attack.webp",
+      "sha256": "c59ed2700b0437e07dc3575cc727b018b3e7427f433393b35b6d1ea3ab7c4f34",
+      "bytes": 122066,
+      "dimensions": [
+        828,
+        427
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen Hydra pose atlas from approved illustrated boss reference; second ImageGen alpha cleanup, individual crop and alpha normalization, WebP conversion. No third-party model or asset."
+    },
+    {
+      "path": "src/art/bosses/hydra-defeat.webp",
+      "sha256": "e79cf3f7c8f154363b75631dd4f206a090834ed5f4ee9c3848354a14a9f9dac0",
+      "bytes": 69768,
+      "dimensions": [
+        814,
+        272
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen Hydra pose atlas from approved illustrated boss reference; second ImageGen alpha cleanup, individual crop and alpha normalization, WebP conversion. No third-party model or asset."
+    },
+    {
+      "path": "src/art/bosses/hydra-hit.webp",
+      "sha256": "ef37db60258de1c1fec7d19e33c259d024b4e16d6be9187913cb185e09fb3f9f",
+      "bytes": 103054,
+      "dimensions": [
+        712,
+        443
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen Hydra pose atlas from approved illustrated boss reference; second ImageGen alpha cleanup, individual crop and alpha normalization, WebP conversion. No third-party model or asset."
+    },
+    {
+      "path": "src/art/bosses/hydra-idle.webp",
+      "sha256": "dea32edd40098ba775dd0cb3be8e42e84794f2385fcb925c8e0f841f233b8e4e",
+      "bytes": 123848,
+      "dimensions": [
+        816,
+        434
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen Hydra pose atlas from approved illustrated boss reference; second ImageGen alpha cleanup, individual crop and alpha normalization, WebP conversion. No third-party model or asset."
     },
     {
       "path": "src/art/cards/aegis-duplicity.webp",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I3.1
+- Excel Hydra: čisté pozadie a 4 samostatné WebP pózy (idle/attack/hit/defeat), tematický zelený výdych na skutočné ciele, štít, bezpečný fallback, mobilná hit-projekcia. Útok 1150 ms, obrana 850 ms; pravidlá a 1.x nezmenené. Zachovaných 58 privátnych OGG A1 bez zmien. 99/99 unit, reálne desktop/touch a offline QA.
+
 ## 2026-12-29 – A1 Audio
 - Prepojené originálne ID všetkých 16 kariet, zvukové udalosti enginu, hudobné scény, náhodné varianty Hydry, 5 samostatných uložených hlasitostí. Zvuk nikdy nezastavuje engine. Štyri odomykateľné ulti majú upravenú dĺžku prezentácie podľa schválených nábehov; balans nezmenený.
 - Verejný zdroj bez zvukových nahrávok. Súkromný testovací balík 58 OGG (54 schválených + 4 dodané hlasy). 98/98 unit; build a browser smoke PASS.

@@ -14,7 +14,8 @@
 - [x] I2.2 / Blok 2: 12 nových fallen/victory/signature ilustrácií, skutočný výsledok, charakteristické karty.
 - [x] I2.3: ulti má tri odlišné kľúčové ilustrácie (príprava, náboj, vypustenie), dlhšie trvanie, zber energie z okolia a jedinečný efekt podľa hrdinu; 3200 ms, 8 nových charge/release ilustrácií, 94/94 unit a reálny browser test všetkých 4; bez zmeny pravidiel. Portréty v I4.
 - [x] I2 / Blok 2: 9 kľúčových póz pre každého zo 4 MVP hrdinov, charakteristické efekty, trojfázové ulti; ďalšie individuálne efekty bežných kariet a HUD polish podľa spätnej väzby. Portréty v I4.
-- [ ] I3 / Blok 4: oddelenie Hydry od pozadia a jej kľúčové pózy, samostatná aréna a ilustrácia Deadline Keeper, útok/reakcia/porážka.
+- [x] I3.1 / Blok 4: Excel Hydra oddelená od pozadia, 4 kľúčové pózy, výdych na pravé ciele, štít, reálny hit/defeat, pôvodná zapečená aréna ako bezpečný fallback, 99/99 unit + browser QA.
+- [ ] I3.2 / Blok 4: samostatná aréna a ilustrácia Deadline Keeper, útok/reakcia/porážka; kompletný I3 až po overení druhého bossa.
 - [ ] I4: vizuál výberu hrdinov/menu/kampane/odmien a portréty podľa rovnakých ilustrácií.
 - [ ] I5: celý dvojlevelový playtest vrátane fyzického Androidu; schválenie MVP.
 - [ ] I6: ďalší hrdinovia a bossovia v jednotnom štýle až po schválení MVP.

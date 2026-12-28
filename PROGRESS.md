@@ -1,8 +1,10 @@
 # Stav k 27.12.2026
 
+> 2.0 I3.1: samostatná Excel Hydra, 4 pózy, čistá aréna, reálne intencie/účinky, safe fallback. 99/99 unit, reálne browser a offline QA, zachovaný súkromný audio balík A1. Ďalší I3.2 Deadline Keeper.
+
 > 2.0 A1: zvukové mapovanie, hudba a päť nastavení hlasitosti implementované, 98/98 unit + browser smoke. Binárny pack súkromný. Podrobnosti PROGRESS_2.0.md.
 
-> 2.0: od 28.12.2026 záväzný **ilustrovaný 2D smer podľa posledného obrazu Excel Hydra**, model-first zrušený a zálohovaný. I1 – skutočná ilustrovaná bojová ukážka, 4 hrdinovia idle/cast a 16 kariet, 92/92 unit + browser/offline QA. I1.1 – opravený card rail a texty, 5 viewportov, 32 rank variantov v každom, 0–7 kariet, fullscreen a offline export R2. I1.2 – iba landscape a bezpečný gate; I2.1 – všetci 4 hrdinovia majú aj guard/hit pózy napojené na udalosti. I2.2 – 4 hrdinovia × 7 póz, skutočný výsledok a signature cast; I2.3 – 3.2 s trojfázové ulti 4 hrdinov, 8 nových póz, individuálne efekty a skip; 94/94 unit a browser/offline QA. Ďalší I3 – Hydra. Oddelený owner-only playtest 2.0. Detail [PROGRESS_2.0.md](PROGRESS_2.0.md), plán [ROADMAP_2.0.md](ROADMAP_2.0.md), vetva v2-3d (historický názov). 1.x nedotknutá.
+> 2.0: od 28.12.2026 záväzný **ilustrovaný 2D smer podľa posledného obrazu Excel Hydra**, model-first zrušený a zálohovaný. I1 – skutočná ilustrovaná bojová ukážka, 4 hrdinovia idle/cast a 16 kariet, 92/92 unit + browser/offline QA. I1.1 – opravený card rail a texty, 5 viewportov, 32 rank variantov v každom, 0–7 kariet, fullscreen a offline export R2. I1.2 – iba landscape a bezpečný gate; I2.1 – všetci 4 hrdinovia majú aj guard/hit pózy napojené na udalosti. I2.2 – 4 hrdinovia × 7 póz, skutočný výsledok a signature cast; I2.3 – 3.2 s trojfázové ulti 4 hrdinov, 8 nových póz, individuálne efekty a skip; 94/94 unit a browser/offline QA. Hydra I3.1 dokončená; nasleduje Deadline Keeper I3.2. Oddelený owner-only playtest 2.0. Detail [PROGRESS_2.0.md](PROGRESS_2.0.md), plán [ROADMAP_2.0.md](ROADMAP_2.0.md), vetva v2-3d (historický názov). 1.x nedotknutá.
 
 ## Checkpoint 03.2 – Heroes Reborn: Aurora
 - Blok 03 dokončený (03.1–03.2), spolu 3/8 blokov. v1.5 / Sites verzia 15, public, commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185; úspešne publikované na existujúcom playtest URL.

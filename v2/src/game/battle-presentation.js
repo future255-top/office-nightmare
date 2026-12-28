@@ -22,7 +22,7 @@ export function motionFor(event,ctx){
     case 'damage':return {kind:'hit',source:e.source,targets:[e.target],color:e.absorbed>0?'#62d9ff':color(e.source),blocked:e.amount===0&&e.absorbed>0,duration:e.amount||e.absorbed?320:0};
     case 'shield':return {kind:'shield',source:e.source,targets:[e.target],color:'#62d9ff',duration:e.amount?240:0};
     case 'heal':return {kind:'heal',source:e.source,targets:[e.target],color:color(e.source),duration:e.amount?240:0};
-    case 'bossAction':return {kind:e.kind==='fortify'?'guard':'boss',source:e.bossId,targets:e.kind==='fortify'?[e.bossId]:e.targets,color:boss==='excel-hydra'?'#65d987':'#c3c8d3',duration:650};
+    case 'bossAction':return {kind:e.kind==='fortify'?'guard':'boss',source:e.bossId,targets:e.kind==='fortify'?[e.bossId]:e.targets,color:boss==='excel-hydra'?'#65d987':'#c3c8d3',duration:boss==='excel-hydra'?(e.kind==='fortify'?850:1150):650};
     case 'turnEnded':return {kind:'discard',cardIds:[...ctx.before.hand],duration:ctx.before.hand.length?180:0};
     case 'draw':return {kind:'draw',cardIds:[...e.cardIds],duration:e.cardIds.length?250+Math.max(0,e.cardIds.length-1)*35:0};
     default:return {kind:'none',duration:0};
