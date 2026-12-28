@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: odmena schválená, Chronos card art R1 predložený (nepublikované)
+- Schválený návrh odmeny. Štyri odlišné červené analytické ilustrácie Chronos kariet s pôvodnými efektmi, R1 čaká na schválenie/revíziu. Bez mechanických alebo kódových zmien a publikácie.
+
 ## 2026-12-28 – 2.0: mapa R2 schválená, odmena R1 predložená (nepublikované)
 - Schválený šachovnicový vizuál mapy. Odmena po výhre R1 zobrazuje jednu voľbu medzi novou kartou alebo vylepšením pre 4 hrdinov podľa existujúcich pravidiel; čaká na schválenie. Bez implementácie alebo publikácie.
 
