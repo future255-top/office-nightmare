@@ -16,7 +16,7 @@ export function motionFor(event,ctx){
       const targets=card.target==='team'?living(ctx.before):[e.targetId??e.heroId];
       return {kind:'cast',source:e.heroId,targets,color:color(e.heroId),duration:card.target==='boss'?480:360};
     }
-    case 'damage':return {kind:'hit',source:e.source,targets:[e.target],color:e.absorbed>0?'#62d9ff':color(e.source),duration:e.amount||e.absorbed?230:0};
+    case 'damage':return {kind:'hit',source:e.source,targets:[e.target],color:e.absorbed>0?'#62d9ff':color(e.source),blocked:e.amount===0&&e.absorbed>0,duration:e.amount||e.absorbed?320:0};
     case 'shield':return {kind:'shield',source:e.source,targets:[e.target],color:'#62d9ff',duration:e.amount?240:0};
     case 'heal':return {kind:'heal',source:e.source,targets:[e.target],color:color(e.source),duration:e.amount?240:0};
     case 'bossAction':return {kind:e.kind==='fortify'?'guard':'boss',source:e.bossId,targets:e.kind==='fortify'?[e.bossId]:e.targets,color:boss==='excel-hydra'?'#65d987':'#c3c8d3',duration:650};

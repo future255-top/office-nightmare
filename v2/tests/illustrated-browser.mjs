@@ -7,7 +7,7 @@ let browser;
 try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,headless:true,
     args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
-  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[390,844,true]]){
+  for(const [width,height,touch] of [[1280,720,false],[844,390,true]]){
     const c=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
     const p=await c.newPage(),errors=[];
     p.on('pageerror',e=>errors.push(e.message));
@@ -41,6 +41,7 @@ try{
     await hit('ember');
     await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='3/4');
     assert.match(await p.locator('[data-entity="ember"]').innerText(),/štít 8/);
+    assert.equal(await arena.evaluate(el=>JSON.parse(el.dataset.heroPoses).ember),'guard');
     if(width===1280&&process.env.SHIELD_SCREENSHOT_PATH)await p.screenshot({path:process.env.SHIELD_SCREENSHOT_PATH});
     assert.equal(await p.locator('[data-selected="true"]').count(),0);
     await card('chrono-rez').click();
@@ -60,6 +61,8 @@ try{
     await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#energy').textContent==='0/4');
     assert.equal(await p.locator('#boss-health').innerText(),'57 / 80');
     await p.locator('#end-turn').click();
+    await p.waitForFunction(()=>JSON.parse(document.querySelector('.arena').dataset.heroPoses).aegis==='hit');
+    if(width===1280&&process.env.HIT_SCREENSHOT_PATH)await p.screenshot({path:process.env.HIT_SCREENSHOT_PATH});
     await p.waitForFunction(()=>document.querySelector('.arena').dataset.busy==='false'&&document.querySelector('#turn').textContent==='ŤAH 2');
     assert.equal(await p.locator('#energy').innerText(),'4/4');
     const after=await arena.boundingBox();

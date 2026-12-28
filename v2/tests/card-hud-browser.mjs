@@ -12,7 +12,7 @@ const dimensions=(p)=>p.locator('.card-btn').first().evaluate(el=>{
 const near=(a,b)=>a.every((n,i)=>Math.abs(n-b[i])<.6);
 try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,headless:true});
-  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[760,313,true],[667,300,true],[390,844,true]]){
+  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[760,313,true],[667,300,true]]){
     const c=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:touch?2:1,reducedMotion:'reduce'});
     const p=await c.newPage(),errors=[];
     p.on('pageerror',e=>errors.push(e.message));

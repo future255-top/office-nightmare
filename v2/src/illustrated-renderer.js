@@ -8,7 +8,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   let ctx;
   try{ctx=canvas.getContext('2d',{alpha:false});}catch{}
   if(!ctx){canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';return {sync(){onProjection({})},dispose(){},animate(){return Promise.resolve()}}}
-  const assets=new Map();let view=null,selection=null,targetColor='#62d9ff',dead=false,active=null,frame=0,down=null,boxes=[],W=0,H=0,dpr=1;
+  const assets=new Map();let view=null,selection=null,targetColor='#62d9ff',dead=false,active=null,frame=0,down=null,boxes=[],heroPoses={},W=0,H=0,dpr=1;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let loaded=0,failed=0,bossFloor=.58;
   const urls=[...new Set([...Object.values(arenaArt),...Object.values(heroArt).flatMap(Object.values)])];
@@ -83,11 +83,14 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const x=heroX(index),y=baseY(),h=heroHeight();
     const cast=active?.spec.kind==='cast'&&active.spec.source===unit.id;
     const hit=active?.spec.kind==='hit'&&active.spec.targets.includes(unit.id);
-    const pose=cast&&p>.12&&p<.95?'cast':'idle';
+    const guard=unit.shield>0||(active?.spec.kind==='shield'&&active.spec.targets?.includes(unit.id))||(hit&&active.spec.blocked);
+    const requested=unit.hp<=0?'fallen':hit?(active.spec.blocked?'guard':'hit'):cast&&p>.12&&p<.95?'cast':guard?'guard':'idle';
+    const pose=get(heroArt[unit.id]?.[requested])?requested:'idle';
+    heroPoses[unit.id]=pose;
     const img=get(heroArt[unit.id]?.[pose])||get(heroArt[unit.id]?.idle);
     const eligible=selection?.eligibleTargetIds?.includes(unit.id);
     const w=img?h*img.naturalWidth/img.naturalHeight:h*.72;
-    const offset=hit?Math.sin(p*Math.PI*4)*W*.004:0;
+    const offset=hit&&pose!=='guard'?Math.sin(p*Math.PI*3)*W*.003:0;
     ctx.save();ctx.globalAlpha=unit.hp>0?1:.32;
     if(unit.hp>0){ring(x,y,w*.63,eligible?targetColor:'#47cfff',eligible?1:.82);}
     // The alpha PNG/WebP itself provides the exact character silhouette.
@@ -98,12 +101,12 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
     if(cast)magic(x+w*.39,y-h*.55,active.spec.color,unit.id,p,1.5);
     // Subtle always-on identity accents, matching the reference composition.
-    else if(unit.hp>0&&(unit.id==='chronos'||unit.id==='ember'))magic(x+w*.40,y-h*.53,unit.id==='chronos'?'#ff7371':'#ffb34e',unit.id,0,.8);
+    else if(pose==='idle'&&unit.hp>0&&(unit.id==='chronos'||unit.id==='ember'))magic(x+w*.40,y-h*.53,unit.id==='chronos'?'#ff7371':'#ffb34e',unit.id,0,.8);
     ctx.restore();
     boxes.push({id:unit.id,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0});
   }
   function draw(){
-    if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];
+    if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];heroPoses={};
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
       const boss=view.boss;
@@ -123,6 +126,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       }
       if(active?.spec.kind==='hit'&&active.spec.targets.includes(boss.id)){ctx.save();ctx.globalAlpha=.16*Math.sin(p*Math.PI);ctx.fillStyle=active.spec.color;ctx.fillRect(bossBox.x,bossBox.y,bossBox.w,bossBox.h);ctx.restore();}
     }
+    viewport.dataset.heroPoses=JSON.stringify(heroPoses);
     const rect=canvas.getBoundingClientRect(),projected={};for(const b of boxes)if(b.alive)projected[b.id]={x:rect.left+b.cx,y:rect.top+b.cy};onProjection(projected);
   }
   function finish(){if(!active)return;const a=active;active=null;a.signal.removeEventListener('abort',a.abort);if(frame)cancelAnimationFrame(frame);frame=0;draw();a.resolve();}

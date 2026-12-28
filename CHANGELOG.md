@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 – 2.0 Illustrated I1.2 + I2.1
+- Výhradne landscape, pri portrait výzva na otočenie, voliteľný fullscreen/lock, zachovanie boja pri otočení. 8 nových guard/hit spritov 4 hrdinov, skutočné shield/damage reakcie; engine/1.x bez zmeny.
+- 92/92 unit, 2 viewporty reálneho boja, 2 entrypointy rotácie, no-canvas fallback, 4 landscape HUD viewporty, 4 pose fixture identity, 2 offline storage scenáre. Fyzický mobil otvorený. Oddelený privátny playtest.
+
 ## 2026-12-28 – 2.0 Illustrated I1.1 (card/HUD polish)
 - Fixná veľkosť kariet pre všetky počty v ruke, nedeformované obrázky, samostatná energetická cena, viacriadkové názvy a účinky, scroll/šípky. Širší HUD pri krátkom landscape; cieľová hláška mimo zdravia, fullscreen toggle s fallbackom. Existujúci art a mechaniky nezmenené.
 - 92/92 unit, Vite/standalone, 5 viewportov a 32 kartových rank variantov na každý viewport, 0–7 kariet, reálny boj 5→4→3, fullscreen v Chromium, offline aj pri neprístupnom localStorage. Fyzický mobil otvorený.

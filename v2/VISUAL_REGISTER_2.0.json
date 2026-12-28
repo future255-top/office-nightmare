@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-28",
-  "scope": "Illustrated I1 active test assets; user reference retained privately; derived project art; candidate visual approval; historical register preserved on backup/v2-before-illustrated-20261228",
+  "scope": "Illustrated I1 + I2.1 active assets; user reference retained privately; derived project art; candidate visual approval; historical register preserved on backup/v2-before-illustrated-20261228",
   "assets": [
     {
       "path": "src/art/arena-hydra.webp",
@@ -202,6 +202,28 @@
       "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
     },
     {
+      "path": "src/art/heroes/aegis-guard.webp",
+      "sha256": "729ee24c62520b2bf8f609d362db8bd4b7c45cd91e9c7e491c560145677924ae",
+      "bytes": 69862,
+      "dimensions": [
+        469,
+        580
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
+    },
+    {
+      "path": "src/art/heroes/aegis-hit.webp",
+      "sha256": "fbdb82f6789d7a9261a3a95267e902882a25d2b3f9ee2ef178ed06048e5e88c4",
+      "bytes": 94924,
+      "dimensions": [
+        463,
+        593
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
+    },
+    {
       "path": "src/art/heroes/aegis-idle.webp",
       "sha256": "861d22fa3f7b5b943922ba44e89695b43bfc10530284d3ae9805660b68534617",
       "bytes": 78222,
@@ -222,6 +244,28 @@
       ],
       "alpha": true,
       "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/chronos-guard.webp",
+      "sha256": "f5632fa2819dedc984bde3986b1664a14999c658be1a584586c342d2e2b988e2",
+      "bytes": 68156,
+      "dimensions": [
+        490,
+        587
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
+    },
+    {
+      "path": "src/art/heroes/chronos-hit.webp",
+      "sha256": "6528d7eb5eaf490a656a7628a8c1ec56bffac8990b683fd1ed67c503f239c0f5",
+      "bytes": 89868,
+      "dimensions": [
+        530,
+        613
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
     },
     {
       "path": "src/art/heroes/chronos-idle.webp",
@@ -246,6 +290,28 @@
       "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
     },
     {
+      "path": "src/art/heroes/elixir-guard.webp",
+      "sha256": "65bf9d3a14c5e88f9540b97a2ac082e2160019e8e0bba2a45c792692e2c36dc4",
+      "bytes": 73796,
+      "dimensions": [
+        522,
+        585
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
+    },
+    {
+      "path": "src/art/heroes/elixir-hit.webp",
+      "sha256": "a5d821d378023f135666695413076edb01e42f9f6a3ca60b90a3ff9927662611",
+      "bytes": 94568,
+      "dimensions": [
+        511,
+        613
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
+    },
+    {
       "path": "src/art/heroes/elixir-idle.webp",
       "sha256": "aebcdada1f8d6151b4e498ad6314d0fa3a14a82c83e518f275d210db2aa14436",
       "bytes": 77734,
@@ -266,6 +332,28 @@
       ],
       "alpha": true,
       "origin": "Original project ImageGen illustration; user-supplied illustrated Excel Hydra battle reference; cropped/converted to WebP; no external licensed 3D assets or source photographs."
+    },
+    {
+      "path": "src/art/heroes/ember-guard.webp",
+      "sha256": "a8c1c5f64df0b93b6206a788a7a6c8d0112c1aaff052fb10bc2cac79d3df3141",
+      "bytes": 67362,
+      "dimensions": [
+        484,
+        579
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
+    },
+    {
+      "path": "src/art/heroes/ember-hit.webp",
+      "sha256": "5e0fe2c5e9232f91bcaa3e5f8a11fccb203d8c78f81cd5a1ab25658194e76249",
+      "bytes": 92666,
+      "dimensions": [
+        493,
+        604
+      ],
+      "alpha": true,
+      "origin": "Original project ImageGen key pose from existing I1 idle/cast character atlases; cropped per character, converted to alpha WebP; retained approved identities/outfits; no external asset or private photo."
     },
     {
       "path": "src/art/heroes/ember-idle.webp",

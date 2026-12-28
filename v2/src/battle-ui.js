@@ -215,26 +215,52 @@ function syncFullscreen(){
   fullscreenButton.setAttribute('aria-label',active?'Opustiť celú obrazovku':'Celá obrazovka');
   fullscreenButton.title=fullscreenButton.getAttribute('aria-label');
 }
+const portrait=window.matchMedia('(orientation: portrait)');
+const orientationNote=$('orientation-note');
+async function enterLandscapeFullscreen(){
+  if(!fullscreenElement()){
+    const root=document.documentElement,request=root.requestFullscreen??root.webkitRequestFullscreen;
+    if(!request)throw new Error('Unsupported fullscreen');
+    await request.call(root);
+  }
+  // Browser-dependent; the portrait gate still works when this is unavailable.
+  try{await screen.orientation?.lock?.('landscape');}catch{}
+}
 fullscreenButton.onclick=async()=>{
   try{
     if(fullscreenElement()){
+      try{screen.orientation?.unlock?.();}catch{}
       const exit=document.exitFullscreen??document.webkitExitFullscreen;if(!exit)throw new Error('Unsupported');
       await exit.call(document);
-    }else{
-      const root=document.documentElement,request=root.requestFullscreen??root.webkitRequestFullscreen;if(!request)throw new Error('Unsupported');
-      await request.call(root);
-    }
+    }else await enterLandscapeFullscreen();
     errorText='';render();
   }catch{errorText='Celá obrazovka nie je dostupná.';render();}
+  syncFullscreen();
+};
+$('orientation-fullscreen').onclick=async()=>{
+  orientationNote.textContent='';
+  try{await enterLandscapeFullscreen();}
+  catch{}
+  if(portrait.matches)orientationNote.textContent='Ak sa obrazovka neotočí automaticky, otoč telefón ručne.';
   syncFullscreen();
 };
 document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('webkitfullscreenchange',syncFullscreen);
 syncFullscreen();
 const pauseDialog=$('pause-dialog');
+function onOrientationChange(){
+  if(portrait.matches){
+    // Leave the authoritative battle untouched. Settle in-flight visual events
+    // and dismiss overlay so that only the gate is accessible.
+    if(pauseDialog.open)pauseDialog.close();
+    if(session.snapshot().busy)session.skipPresentation();
+  }else{orientationNote.textContent='';queueRender();}
+}
+portrait.addEventListener('change',onOrientationChange);
+onOrientationChange();
 $('pause-button').onclick=()=>{if(session.snapshot().stage==='battle'&&!pauseDialog.open)pauseDialog.showModal();};
 $('resume-button').onclick=()=>pauseDialog.close();
-function onKeydown(e){if(pauseDialog.open)return;if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
+function onKeydown(e){if(portrait.matches||pauseDialog.open)return;if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
 function onVisibilityChange(){if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
 function onPageHide(event){if(event.persisted){session.skipPresentation();}else dispose();}
@@ -249,7 +275,7 @@ function dispose(){
   document.removeEventListener('fullscreenchange',syncFullscreen);document.removeEventListener('webkitfullscreenchange',syncFullscreen);
   document.removeEventListener('keydown',onKeydown);document.removeEventListener('visibilitychange',onVisibilityChange);
   window.removeEventListener('pagehide',onPageHide);window.removeEventListener('pageshow',onPageShow);
-  reducedMotion.removeEventListener('change',onPreferenceChange);
+  reducedMotion.removeEventListener('change',onPreferenceChange);portrait.removeEventListener('change',onOrientationChange);
 }
 if(import.meta.hot)import.meta.hot.dispose(dispose);
 render();
