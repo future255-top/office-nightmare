@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R3 – detailná polygonálna geometria (nepublikované)
+- Nová tvárová geometria s očnými otvormi, vypuklými očami a viečkami, úsmevom, bradou a prečesanými vlasmi; spojitá manifold geometria nohavíc. GLB reimport, 92/92 unit a Vite build PASS. R3 rendery a zdroj privátne uložené, čaká na vizuálne schválenie. Statický WIP, optimalizácia, skinning, animácie a WebGL QA otvorené. Žiadna publikácia.
+
 ## 2026-12-28 – 2.0: Chronos R2 – tvár a plnší bočný profil (nepublikované)
 - Upravený reálny statický 3D model na základe používateľových pripomienok: kompaktnejšia postava, hrudník +46,5 % hĺbky, plnšie boky, nový tvar tváre/očí/brady/vlasov, spojité nohavice a fit košele. GLB reimport, 92/92 unit a Vite build PASS. R2 render predložený, čaká na schválenie; bez finálnej animácie, skinningu alebo integrácie. Žiadna publikácia.
 
