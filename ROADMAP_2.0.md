@@ -84,8 +84,8 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
   - [x] 2.02.3a Excel Hydra – model sheet R1 výslovne schválený používateľom 28.12.2026 (predný/bočný/zadný trojštvrťový pohľad, idle, trojitý výdych, guard); iba vzhľad, smer a animácie schváliť samostatne.
   - [x] 2.02.3b Deadline Keeper – model sheet R1 výslovne schválený používateľom 28.12.2026 (front/side/back, idle, cast, druhá fáza); iba vzhľad.
   - [ ] 2.02.3c Podrobné koncepty dvoch tematických prostredí (už schválené nezmenené kompozície zachovať); pred produkciou schváliť nové návrhy.
-    - [ ] 2.02.3c1 Excel Hydra / Open Space R1 – detailný landscape pohľad z hernej kamery bez postáv a HUD predložený 28.12.2026; čaká na schválenie/revíziu.
-    - [ ] 2.02.3c2 Deadline Keeper / rokovacia miestnosť – samostatný návrh po schválení prvej arény.
+    - [x] 2.02.3c1 Excel Hydra / Open Space R1 – detailný landscape pohľad z hernej kamery bez postáv a HUD výslovne schválený 28.12.2026; iba koncept.
+    - [ ] 2.02.3c2 Deadline Keeper / rokovacia miestnosť R1 – samostatný landscape 16:9 pohľad z hernej kamery bez postáv a HUD predložený 28.12.2026; čaká na schválenie/revíziu.
 - [ ] 2.02.4 Menu, mapa, roster, hero detail, obchod, výbava, nastavenia, karty a battle HUD – zjednotiť štýl16:9, fonty, čitateľnosť, UI stavy, kontrola malého landscape viewportu.
 - [ ] 2.02.5 Výtvarný register: referencie, schválenie, asset ID, formát, pôvod/licencia, verzia, stav schválenia. Revidované koncepty majú prednosť pred starými fantasy kostýmami.
 **Checkpoint:** schválený dizajn, žiadne finálne assety bez schváleného vzhľadu.
@@ -182,6 +182,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.3c1** (Excel Hydra / Open Space R1 predložený, čaká na výslovné schválenie/revíziu; potom samostatný návrh rokovacej miestnosti). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.3c2** (Deadline Keeper / rokovacia miestnosť R1 predložený, čaká na výslovné schválenie/revíziu; potom 2.02.4 vizuály rozhraní po menších podblokoch). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 
