@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: výber zostavy R3 schválený, detail Chronos R1 predložený (nepublikované)
+- Schválený výber hrdinov R3. Návrh detailu so štyrmi kartami (3 základné, 1 uzamknutá) čaká na schválenie rozloženia; finálne card art samostatne. Bez implementácie alebo publikácie.
+
 ## 2026-12-28 – 2.0: výber zostavy R2/R3 (nepublikované)
 - Podľa používateľovej pripomienky výrazne odlíšené ilustračné pózy štyroch hrdinov; R3 čaká na schválenie. Nejde o schválenie animačných klipov, bez kódových zmien či publikácie.
 
