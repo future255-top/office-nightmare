@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: obe arény schválené, hlavné menu R1 predložené (nepublikované)
+- Deadline Keeper aréna R1 výslovne schválená. Nový menu mockup v schválenom polygon štýle s poslednou trojicou a piatimi akciami čaká na schválenie/revíziu. Bez implementácie scény, kódu či publikácie.
+
 ## 2026-12-28 – 2.0: Open Space schválený, rokovacia miestnosť R1 predložená (nepublikované)
 - Aréna Excel Hydra R1 výslovne schválená; detailný landscape koncept druhej arény Deadline Keepera čaká na schválenie/revíziu. Iba environment podklady; bez produkčných 3D assetov, kódovej zmeny či publikácie.
 
