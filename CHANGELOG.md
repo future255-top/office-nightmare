@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R4 – trojuholníkové vlasové pramene (nepublikované)
+- Nový účes: 13 uzavretých stredne dlhých geometrických prameňov, jednotný hnedý polygonálny štýl, asymetrické prečesanie. 107 ne-vlasových mesh identických s R3; GLB reimport, 92/92 unit a Vite build PASS. Zdroj a 4-uhlový Blender náhľad privátne uložené, čaká na schválenie. Statický WIP, optimalizácia/rig/animácie/WebGL QA otvorené, žiadna publikácia.
+
 ## 2026-12-28 – 2.0: Chronos R3 – detailná polygonálna geometria (nepublikované)
 - Nová tvárová geometria s očnými otvormi, vypuklými očami a viečkami, úsmevom, bradou a prečesanými vlasmi; spojitá manifold geometria nohavíc. GLB reimport, 92/92 unit a Vite build PASS. R3 rendery a zdroj privátne uložené, čaká na vizuálne schválenie. Statický WIP, optimalizácia, skinning, animácie a WebGL QA otvorené. Žiadna publikácia.
 

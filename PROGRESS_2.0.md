@@ -1,5 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.03.2b R4: Chronos – stredne dlhé trojuholníkové pramene, predložené
+- Používateľ požaduje vlasy podľa predlohy: trojuholníkové stredne dlhé pramene ako v anime. Iba účes, ostatné bez zmeny; R3 zachovaný. Parent 5cd00de599a4f0c8482cef70229665802dd7789c; nezmenený kód v2 záloha SHA256 96cb90ff4a093f3cd83242009a8e25ade466a148e569eeafdc6a06790ff88f9e; docs SHA256 b545835ef2512de533a44ac3afb7d7a711865a15e14a07bb97f32a9604783091.
+- Skutočná úprava mesh v Blenderi: hrubšie polygonálne členená vlasová báza a 13 uzavretých trojuholníkových vrstvených prameňov s tvarovanou siluetou, asymetricky prečesané, zachovaná hnedá farebnosť. Všetkých 107 ne-vlasových mesh vrátane súradníc/topológie/materiálových slotov/transformácií R3 == R4 PASS. Štyri skutočné Blender pohľady zamerané na vlasy.
+- Private Library Chronos_WIP_R4_source.zip SHA256 d650a907787dbdcfb16fcb111084e94da04b3c035cd783185e96777957aedfa4; Chronos_WIP_R4_hair_review.png SHA256 374f3ae54d1b323c095aaca2a1440ed5247143f9eb7660d643f2d3414018db0e. R1–R3 nedotknuté; bez verejného assetu, generátora či referencie.
+- 13 samostatných uzavretých prameňov manifold PASS; Blender 4.3.2 GLB reimport PASS, 121 meshes, 8 186 tris, 165 primitives, 40 materiálov, 1 packed texture, 736 092 B, bez externých zdrojov. 92/92 unit + Vite build PASS, ZIP CRC PASS. Pramene sú zatiaľ samostatné pretínajúce sa mesh, nie finálna optimalizovaná geometria; 165 primitives nad cieľom ≤10 draw calls. WebGL 2.03.1b stále otvorený.
+- R4 čaká na výslovné vizuálne schválenie/revíziu. Statický WIP bez finálneho skinningu/animácií. Po schválení pokračovať optimalizáciou a riggingom, nepokračovať na ďalšiu postavu bez gate. Žiadne nasadenie ani zmena live hry.
+
 ## 2026-12-28 – 2.03.2b R3: Chronos – detailná geometria, predložené
 - Používateľ odsúhlasil ďalšiu revíziu R2, nie finálny model. R1/R2 nezmenené. 75/75 v2 blobov zhodných s parentom 949a6028b22546dab5b23349e2289141ac7bc24d; záloha SHA256 96cb90ff4a093f3cd83242009a8e25ade466a148e569eeafdc6a06790ff88f9e; docs SHA256 f12aaa7112611dd5320d21804cf783883dd57042d7c2409b9f20f69117067d7c.
 - Skutočný Blender polygon model: 2 očné otvory v novej triangulovanej tvárovej sieti, reliéf líc/nosa, vypuklé očné plochy, anatomické viečka, obočie, úsmev, upravená brada, fúzy, prečesané 3D vlasové pramene. Jedna spojitá manifold geometria nohavíc (252 vrcholov/500 tris), zachovaný kompaktnejší R2 objem a outfit Σ. Výška 1,651 m. Základná A-póza nie je akčná póza.
