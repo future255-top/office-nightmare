@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R12 – hybrid R4/R11 (nepublikované)
+- Presná pôvodná hlava R4 zo 54 komponentov, zmenená len mierka/umiestnenie; 9 telových mesh R11, UV/transformácie a celý atlas identické. 7 736 tris, 32 primitives, 24 materiálov, 1 atlas. Exact head/body/atlas QA, GLB reimport, 92/92 unit + build PASS. Privátny static checkpoint; vizuálne schválenie, rig, animácie, optimalizácia materiálov, LOD, WebGL QA a integrácia otvorené.
+
 ## 2026-12-28 – 2.0: Chronos R11 – kandidát na schválenie (nepublikované)
 - Ďalšia revízia hlavy: užšie proporcie, kratší oblejší nos, uvoľnené oči, asymetrický úsmev a fúzy, geometrické okuliare a plné polygonálne vlasy. Identických 9 telových mesh, UV/transformácií aj atlasových dlaždíc; 14 912 tris, 10 primitives, 1 atlas. Reimport/manifold/body/atlas QA a 92/92 unit + build PASS. Čaká na výslovné schválenie; rig/animácie, WebGL QA a integrácia otvorené. Privátny checkpoint, bez release.
 
