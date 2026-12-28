@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-28 – 2.02.4c2: šachovnicová mapa R2 schválená, odmena R1 predložená
+- Používateľ výslovne schválil mapu R2 (SHA256 ef8e0e22989700af359395b8203d7e1f606b363c55ecd91481536cc90f061a0f); vzdialený šachovnicový pohľad, neodhalený vzhľad uzamknutých bossov a rozšíriteľnosť uzamknuté ako koncept; MVP stále 2 bossovia.
+- Súkromný 16:9 vizuálny návrh odmeny R1 `exec-57bb498d-5e68-4b7c-9221-4723fb997dfb.png` SHA256 59e41df46a51805759f99bf94bb88320f542c6601fc5f1d0a63fdf2e4def6f18: po prvej výhre vybrať presne jednu odmenu naprieč záložkami 4 hrdinov. Ukážka Chronos: Maticový súčin 3/21 damage alebo rank I→II Absolútna hodnota 9→11, Náhodná vzorka 2→3 draw, Súčet hodnôt 14→16, podľa existujúcich pravidiel. Potvrdenie jedinej možnosti a zobrazenie odomknutia Keepera po Hydre. Pri reálnom UI ponúknuť len spôsobilé možnosti, aktuálne hodnoty/stav čítať z engine a profilu, bez obnovenej trvalej odmeny za replay. Karty iba ilustračné, nie finálny art. R1 čaká na schválenie/revíziu rozloženia, potom 2.02.4d.
+- Pred dokumentačnou úpravou parent a78b9523400254331bc618528c8f44d5a3d5224a a lokálna záloha `Office_Nightmares_v2_before_2.02.4c2_docs.json` SHA256 3553e5a1e720bf75326b80968f0d658a84ad66a2ab4ea89fa92659a04d037c86. Bez zmeny enginu/publikácie; vizuálna a dokumentačná kontrola, nové engine testy sa nespúšťali.
+
 ## 2026-12-28 – 2.02.4c1: detail hrdinu schválený, šachovnicová mapa R2 predložená
 - Používateľ výslovne schválil detail Chronos R1 (SHA256 0baccb0c0744e047a066058e6e7fdae81793093b2e784e79914febc2b053a3a5) ako rozloženie, nie finálne art kariet. 2.02.4b dizajnová príprava uzavretá.
 - R1 mapa dvoch samostatných priestorových miniatúr `exec-ef286a24-d6f0-46c2-8a8b-3ba76dd3b7f9.png`, SHA256 ec6500cb5543b16d9f154474d68e68f49f78172517315583a29732b99cca4ce4, nahradená podľa používateľovej požiadavky: veľká rozšíriteľná mapa, dostatočne vzdialený pohľad zhora, šachovnicový nádych, vzhľad neodomknutých bossov neodhalený.

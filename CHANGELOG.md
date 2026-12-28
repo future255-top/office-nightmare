@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: mapa R2 schválená, odmena R1 predložená (nepublikované)
+- Schválený šachovnicový vizuál mapy. Odmena po výhre R1 zobrazuje jednu voľbu medzi novou kartou alebo vylepšením pre 4 hrdinov podľa existujúcich pravidiel; čaká na schválenie. Bez implementácie alebo publikácie.
+
 ## 2026-12-28 – 2.0: detail schválený, šachovnicová mapa R2 predložená (nepublikované)
 - Detail hrdinu R1 výslovne schválený. Podľa pripomienky používateľa mapu R1 nahrádza vzdialená rozšíriteľná šachovnicová R2 bez odhalenia uzamknutých bossov. Čaká na schválenie, MVP stále 2 bossovia; bez kódových zmien či publikácie.
 
