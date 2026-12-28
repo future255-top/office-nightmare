@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R2 – tvár a plnší bočný profil (nepublikované)
+- Upravený reálny statický 3D model na základe používateľových pripomienok: kompaktnejšia postava, hrudník +46,5 % hĺbky, plnšie boky, nový tvar tváre/očí/brady/vlasov, spojité nohavice a fit košele. GLB reimport, 92/92 unit a Vite build PASS. R2 render predložený, čaká na schválenie; bez finálnej animácie, skinningu alebo integrácie. Žiadna publikácia.
+
 ## 2026-12-28 – 2.0: Chronos 3D WIP R1 predložený (nepublikované)
 - Prvý skutočný pôvodný polygonálny model v Blenderi, packed plaid textúra, civilný outfit a Σ prívesok. Self-contained statický GLB export/reimport PASS, reálne rendery z troch uhlov a detail. Privátne uložené zdroje. WIP ešte nie je schválený ani rigged, finálna kvalita a draw-call rozpočet otvorené. 92/92 game unit a Vite build PASS; žiadna zmena hry či publikácie.
 
