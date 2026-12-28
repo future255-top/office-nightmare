@@ -105,6 +105,8 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
 
 ### 2.03 – 3D Asset Pipeline / výroba a animácia modelov
 - [ ] 2.03.1 Overiť dostupné nástroje (Blender alebo ekvivalent, export glTF/GLB, autorizované originálne modely). ImageGen slúži na 2D referencie, nevytvára z nich hotový rig; overiť realizovateľnosť modelovania, riggingu a animácie.
+  - [x] 2.03.1a Blender 4.3.2 → originálny neutrálny rig s 2 kosťami / 2 klipmi → GLB 2.0 → Blender reimport a skutočný Three.js r180 GLTFLoader/AnimationMixer (Node): PASS vrátane váh, skinned vertex displacement, rest recovery, nezávislý klon. Žiadny finálny art; [PIPELINE_BASELINE.md](v2/PIPELINE_BASELINE.md).
+  - [ ] 2.03.1b WebGL test desktop/mobil (emulované viewporty) pripravený, fixture build PASS, browser runtime blokovaný chýbajúcou Chromium binárkou a nedostupným localhost z cloud browsera. Opakovať v dostupnom prostredí pred integráciou GLB do hry; nezdržovať prípravu rig/modelov v Blenderi.
 - [ ] 2.03.2 Jedna základná humanoidná kostra, proporcie, orientácia, pivot, materiály PBR s kontrolovaným fazetovaným tieňovaním, textúry, skinning, retarget a varianty, optimalizácia geometrie a LOD. Návrh kostry Hydry (tri samostatne animované krky nad spoločným telom); žiadne tri nezávislé herné HP.
 - [ ] 2.03.3 Vyrobiť prvé tri hrdinské modely podľa existujúcej schválenej polygonálnej predlohy a jemných fantasy detailov (navrhovaný prototyp Chronos/Aegis/Ember; Elixir doplniť pred dvojlevelovým playtestom), rigy, pózy. Ak dostupný modelovací nástroj nedokáže potrebnú kvalitu, použiť testovací proxy a označiť ho; získať/autorovať plnohodnotné modely neskôr so schválením.
 - [ ] 2.03.4 Excel Hydra: skutočný 3D model, materiály/emitujúce prvky, kĺby, váhy, animácie všetkých troch hláv, hitbox a vizuálny anchor.
@@ -195,6 +197,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.03.1** (overiť skutočný bezplatný 3D workflow Blender/glTF/GLB, export a načítanie s animáciou; 2.02 výtvarná príprava schválená). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.03.2** (základná humanoidná kostra, proporcie a orientácia; potom Chronos WIP po jednej postave; 2.03.1a technicky PASS, 2.03.1b browser WebGL odblokovať pred integráciou). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

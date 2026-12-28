@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: 3D pipeline probe (nepublikované)
+- Blender/GLB export a reimport, autentické kostrové klipy, Three.js r180 loader/mixer a skinned vertex test PASS. Browser fixture build PASS, WebGL vykonanie blokované prostredím a zostáva otvorené. 92/92 unit a build PASS, žiadna zmena hry či publikácie.
+
 ## 2026-12-28 – 2.0: schválený dizajn, výtvarný register (nepublikované)
 - Schválené univerzálne stavové obrazovky R3 a 18 referencií v súkromnom archíve; 16 kariet identifikovaných podľa katalógu. Register 2.02.5. 92/92 unit testov a build PASS, bez mechanických zmien alebo publikácie. Ďalej 3D pipeline.
 
