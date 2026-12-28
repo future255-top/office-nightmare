@@ -96,8 +96,8 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
     - [x] 2.02.4c2 Odmena po prvej výhre R1 – vybrať presne jednu novú kartu alebo jedno vylepšenie rank II naprieč všetkými 4 hrdinami, záložky hrdinov, aktuálna cena/efekt a porovnanie, potvrdenie, odomknutie ďalšieho bossa. Výslovne schválený používateľom 28.12.2026; variant Chronos po Hydre, údaje z katalógu a profilu, art pracovný.
   - [ ] 2.02.4d Karty a unikátne card art po hrdinoch, schvaľovať po menších skupinách; A2 battle HUD ponechať, nové prvky predložiť.
     - [x] 2.02.4d1 Chronos – 4 červené karty, unikátne originálne ilustrácie v analytickom polygonálnom štýle, approval sheet R1 výslovne schválený používateľom 28.12.2026. Hodnoty z GAMEPLAY_2.0.md, dynamické UI a samostatné produkčné art assety neskôr.
-    - [ ] 2.02.4d2 Aegis – 4 modré karty s odlišnými polygonálnymi analytickými ilustráciami; R1 predložený 28.12.2026, čaká na schválenie/revíziu.
-    - [ ] 2.02.4d3 Ember – 4 oranžové karty, po schválení Aegis.
+    - [x] 2.02.4d2 Aegis – 4 modré karty s odlišnými polygonálnymi analytickými ilustráciami; R1 výslovne schválený používateľom 28.12.2026.
+    - [ ] 2.02.4d3 Ember – 4 oranžové karty s odlišnými analytickými ohnivými polygonálnymi ilustráciami; R1 predložený 28.12.2026, čaká na schválenie/revíziu.
     - [ ] 2.02.4d4 Elixir – 4 zelené karty, po schválení Ember.
   - [ ] 2.02.4e Potrebné stavové obrazovky (reset, nastavenia, retry, odmeny, výhra) a audit čitateľnosti; ďalšie len podľa rozsahu MVP.
 - [ ] 2.02.5 Výtvarný register: referencie, schválenie, asset ID, formát, pôvod/licencia, verzia, stav schválenia. Revidované koncepty majú prednosť pred starými fantasy kostýmami.
@@ -195,6 +195,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.4d2** (Aegis card art R1 predložený, čaká na výslovné schválenie/revíziu; potom Ember). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.4d3** (Ember card art R1 predložený, čaká na výslovné schválenie/revíziu; potom Elixir). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 

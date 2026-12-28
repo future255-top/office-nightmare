@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Aegis card art R1 schválený, Ember card art R1 predložený (nepublikované)
+- Schválené štyri modré ilustrácie Aegis. Predložené štyri odlíšené oranžové ilustrácie Ember s existujúcimi analytickými kúzlami a hodnotami; čakajú na schválenie. Bez zmeny kódu, mechaník a publikácie.
+
 ## 2026-12-28 – 2.0: Chronos card art R1 schválený, Aegis card art R1 predložený (nepublikované)
 - Schválené štyri červené ilustrácie Chronos. Predložené štyri odlíšené modré ilustrácie Aegis s existujúcimi analytickými kúzlami a hodnotami; čakajú na schválenie. Bez zmeny kódu, mechaník a publikácie.
 
