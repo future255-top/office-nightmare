@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R7 – korekcia maskovitej tváre (nepublikované)
+- R6 používateľ hodnotí lepšie, ale žiada úpravu tváre. Kontinuálny priestorový reliéf tváre, uši, skutočné 3D okuliare, korekcia UV blendu, jemný reliéf vlasov a krku; rovnaký referenčný outfit. 11 608 tris, 10 primitives, GLB reimport + zdrojové manifold hrany + 92/92 unit + build PASS. Privátne reálne rendery čakajú na posúdenie; kreslené detaily stále čiastočne textúrované, final rig/skin/animácie a WebGL QA otvorené. Žiadna integrácia/publikácia.
+
 ## 2026-12-28 – 2.0: Chronos R6 – rekonštrukcia z referenčných pohľadov (nepublikované)
 - R5 používateľ odmietol. Nová skutočná 3D mesh zo siluet vlastnej predlohy, projekcia pôvodných kreslených farieb do jedného UV atlasu, opravy oklúzií. 10 manifold objemov, 5 016 tris, 10 primitives, GLB reimport + 92/92 unit + build PASS. Reálne rendery privátne na posúdenie; model je statický a detaily prevažne textúrované. Retopológia, rig/skin/animácie/WebGL QA otvorené, žiadna publikácia.
 
