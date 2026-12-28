@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Chronos R12 Battle Idle Proposal R1 (nepublikované)
+- Privátny skutočný náhľad 3,2 s prirodzeného bojového postoja a dýchania na schválenie, 26 pôvodných kostí a nezmenený R12 model/skin. Fixné chodidlá, 81 kontrolovaných póz, bezskoková slučka; Blender reload, render a GIF, 92/92 unit + build PASS. Lokálne deformácie pri ohyboch doladiť. Gate otvorený; žiadny produkčný GLB, integrácia, WebGL/mobile QA ani release.
+
 ## 2026-12-28 – 2.0: Chronos R12 schválený, Rig R1 (nepublikované)
 - Výslovné schválenie R12. 26 kostí podľa spoločného kontraktu, 4 225 váhovaných vertexov, 1 059 blendovaných; pôvodný R12 rest mesh/UV/materiály/atlas identické. 2 skutočné testovacie klipy, rigidná hlava, skin/GLB/Blender reimport/Three.js CPU a 92/92 unit + build PASS. Lokálne stlačenie hrán pri veľkom ohybe a palce bez samostatnej geometrie; ďalší animačný QA. Herné animácie čakajú na návrh/schválenie, materiálová optimalizácia/LOD/WebGL QA/integrácia otvorené. Privátny checkpoint, bez release.
 

@@ -1,6 +1,7 @@
 # Stav k 27.12.2026
 
 > Oddelene založený plán **Office Nightmares 2.0**: [ROADMAP_2.0.md](ROADMAP_2.0.md), [PROGRESS_2.0.md](PROGRESS_2.0.md), vetva `v2-3d`. Landscape 16:9 a Three.js s reálnymi animáciami, hrdinovia kancelársky civilný odev s malým fantasy akcentom. Dokumentačné rozhodnutie, žiadne zmeny kódu ani publikovanie 2.0. Stav 1.x nižšie zostáva platný.
+> Najnovší 2.0 checkpoint (28.12.2026): Chronos R12 Rig R1 overený, Battle Idle Proposal R1 predložený na schválenie; produkcia a integrácia otvorené. Detaily v [PROGRESS_2.0.md](PROGRESS_2.0.md).
 
 ## Checkpoint 03.2 – Heroes Reborn: Aurora
 - Blok 03 dokončený (03.1–03.2), spolu 3/8 blokov. v1.5 / Sites verzia 15, public, commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185; úspešne publikované na existujúcom playtest URL.
