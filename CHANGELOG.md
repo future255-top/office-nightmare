@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: Elixir schválená, stavové obrazovky R3 predložené (nepublikované)
+- Schválené všetky 16 card art koncepty. Predložený reset, nastavenia, prehra a kampaň dokončená; podľa požiadavky generické výsledkové scény bez hrdinov/bossov, dynamický progres. R3 čaká na schválenie. Bez zmeny kódu či publikácie.
+
 ## 2026-12-28 – 2.0: Ember card art R1 schválený, Elixir card art R1 predložený (nepublikované)
 - Schválené štyri oranžové ilustrácie Ember. Predložené štyri odlíšené zelené ilustrácie Elixir s existujúcimi analytickými kúzlami a hodnotami; čakajú na schválenie. Bez zmeny kódu, mechaník a publikácie.
 

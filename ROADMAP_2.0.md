@@ -94,12 +94,12 @@ Civilný dress code a konkrétne predlohy sú schválené; potvrdiť priradenie 
   - [x] 2.02.4c Mapa a prechody, odomknutie a odmena (schválené koncepty, nie implementácia); MVP iba 2 funkční bossovia, vizuál mapy pripravený aj na neskoršie rozšírenie.
     - [x] 2.02.4c1 Mapa R2 – používateľ chce veľkú rozšíriteľnú šachovnicovú 3D mapu z vysokého vzdialeného pohľadu s dlaždicami kancelárie, trasou, malou figúrkou odomknutého bossa. Neodomknuté bossy neodhaľovať vzhľadom ani siluetou; neutrálna hmla/zámok/otáznik, názov možno skryť. Budúce lokácie iba neverejné/neinteraktívne placeholdery, nie nový herný obsah. R2 výslovne schválený používateľom 28.12.2026; R1 priblížených dvoch arén nahradený. Iba dizajn, nie implementácia.
     - [x] 2.02.4c2 Odmena po prvej výhre R1 – vybrať presne jednu novú kartu alebo jedno vylepšenie rank II naprieč všetkými 4 hrdinami, záložky hrdinov, aktuálna cena/efekt a porovnanie, potvrdenie, odomknutie ďalšieho bossa. Výslovne schválený používateľom 28.12.2026; variant Chronos po Hydre, údaje z katalógu a profilu, art pracovný.
-  - [ ] 2.02.4d Karty a unikátne card art po hrdinoch, schvaľovať po menších skupinách; A2 battle HUD ponechať, nové prvky predložiť.
+  - [x] 2.02.4d Návrhy všetkých 16 unikátnych card art po hrdinoch výslovne schválené; A2 battle HUD ponechať, nové prvky predložiť. Produkčné assety a dynamické UI neskôr.
     - [x] 2.02.4d1 Chronos – 4 červené karty, unikátne originálne ilustrácie v analytickom polygonálnom štýle, approval sheet R1 výslovne schválený používateľom 28.12.2026. Hodnoty z GAMEPLAY_2.0.md, dynamické UI a samostatné produkčné art assety neskôr.
     - [x] 2.02.4d2 Aegis – 4 modré karty s odlišnými polygonálnymi analytickými ilustráciami; R1 výslovne schválený používateľom 28.12.2026.
     - [x] 2.02.4d3 Ember – 4 oranžové karty s odlišnými analytickými ohnivými polygonálnymi ilustráciami; R1 výslovne schválený používateľom 28.12.2026.
-    - [ ] 2.02.4d4 Elixir – 4 zelené karty s odlišnými analytickými podpornými polygonálnymi ilustráciami; R1 predložený 28.12.2026, čaká na schválenie/revíziu.
-  - [ ] 2.02.4e Potrebné stavové obrazovky (reset, nastavenia, retry, odmeny, výhra) a audit čitateľnosti; ďalšie len podľa rozsahu MVP.
+    - [x] 2.02.4d4 Elixir – 4 zelené karty s odlišnými analytickými podpornými polygonálnymi ilustráciami; R1 výslovne schválený používateľom 28.12.2026.
+  - [ ] 2.02.4e Stavové obrazovky R3 predložené 28.12.2026: potvrdenie resetu, nastavenia (navrhované samostatné hudba/SFX, kvalita grafiky automatická, redukované animácie), prehra/retry, dokončenie kampane po poslednej odmene. Používateľ výslovne požaduje všeobecné, rozšíriteľné výsledkové obrazovky bez konkrétnych hrdinov, bossov, portrétov či siluet; v R3 prehra má zlomenú polygonálnu šachovú figúru a karty, kampaň zlatú trofej a karty v rannej kancelárii. Počet porazených bossov dynamický, 2/2 len príklad MVP. Odmena už schválená v 2.02.4c2. Čaká na schválenie/revíziu R3 a audit čitateľnosti; ďalšie len podľa rozsahu MVP.
 - [ ] 2.02.5 Výtvarný register: referencie, schválenie, asset ID, formát, pôvod/licencia, verzia, stav schválenia. Revidované koncepty majú prednosť pred starými fantasy kostýmami.
 **Checkpoint:** schválený dizajn, žiadne finálne assety bez schváleného vzhľadu.
 
@@ -195,6 +195,6 @@ Nevyrábať 45 kômb v MVP; najprv schváliť základné role a kartové pravidl
 | Obsah beta | 2.10–2.11 | Príbeh, audio a efekty |
 | Release 2.0 | 2.12 | Finálna regresia, fyzické zariadenia, schválenie a publikovanie |
 
-Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.4d4** (Elixir card art R1 predložený, čaká na výslovné schválenie/revíziu; potom 2.02.4e). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
+Nie je stanovený termín ani rozpočet. Realizovateľnosť vysokej kvality 3D artu musí potvrdiť 2.03–2.04. Prioritný najbližší krok: **2.02.4e** (stavové obrazovky R3 predložené, čakajú na výslovné schválenie/revíziu a audit čitateľnosti; potom výtvarný register 2.02.5). Produkcia môže bežať iteratívne; všetky bloky ostávajú otvorené, kým nie sú implementované a otestované.
 
 Pri pokračovaní podľa 1.x plánu sa riadiť ROADMAP.md; pri práci na 2.0 riadiť sa týmto dokumentom a PROGRESS_2.0.md. Zmeny pravidiel synchronizovať len po audite/kompatibilite; nie slepým kopírovaním. 2.0 je ďalšia verzia pôvodnej hry, nie nesúvisiaci remake. 
