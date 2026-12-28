@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 – 2.0: výber zostavy R2/R3 (nepublikované)
+- Podľa používateľovej pripomienky výrazne odlíšené ilustračné pózy štyroch hrdinov; R3 čaká na schválenie. Nejde o schválenie animačných klipov, bez kódových zmien či publikácie.
+
 ## 2026-12-28 – 2.0: cinematic menu schválené, výber zostavy R1 predložený (nepublikované)
 - Hlavné menu R5 výslovne schválené. Koncept výberu troch zo štyroch hrdinov so zobrazením rolí, HP/ATK a detailu čaká na schválenie/revíziu. Bez implementácie alebo publikácie.
 
