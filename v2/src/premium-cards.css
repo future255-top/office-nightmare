@@ -1,0 +1,78 @@
+/* I4.V2 – the approved R2 gold/hero-color card family, not flattened mockups.
+   Each illustration, name, energy, rank and effect remain separate/live. */
+.premium-card{
+  --family:var(--hero,#a7a5a0);
+  --emblem:'Σ';
+  --gold-edge:linear-gradient(115deg,#fff4ae 0%,#b87827 12%,#fce19a 22%,#70431b 38%,#ffce72 52%,#fff3b1 66%,#8d501c 81%,#ffd986 94%);
+  --inner-edge:color-mix(in srgb,var(--family) 77%,#ffdf95);
+  --frame-size:clamp(3px,.41cqw,7px);
+  --crest-height:clamp(8px,1.02cqw,15px);
+  position:relative;isolation:isolate;
+}
+.premium-card[data-hero-family=chronos]{--emblem:'Σ';--family:#c9343d}
+.premium-card[data-hero-family=aegis]{--emblem:'◆';--family:#167acb}
+.premium-card[data-hero-family=ember]{--emblem:'♨';--family:#e68b0d}
+.premium-card[data-hero-family=elixir]{--emblem:'✚';--family:#1d9e58}
+.card-btn.premium-card,.menu-catalog-card.premium-card{
+  border:var(--frame-size) solid transparent;
+  border-radius:clamp(5px,.72cqw,11px);
+  background:
+    linear-gradient(155deg,color-mix(in srgb,var(--family) 43%,#201518),#111726 55%,#21160f) padding-box,
+    var(--gold-edge) border-box;
+  box-shadow:inset 0 0 0 1px #49240f,inset 0 0 0 2px var(--inner-edge),0 2px 6px #000b;
+  padding:calc(var(--crest-height) - 5px) 2px calc(var(--crest-height) - 5px);
+  overflow:hidden;
+}
+.premium-card::before,.premium-card::after{
+  position:absolute;z-index:3;left:50%;transform:translateX(-50%);
+  display:grid;place-items:center;pointer-events:none;content:var(--emblem);
+  width:clamp(18px,2.4cqw,35px);height:var(--crest-height);
+  clip-path:polygon(0 25%,20% 5%,39% 5%,50% 0,61% 5%,80% 5%,100% 25%,91% 68%,50% 100%,9% 68%);
+  border:1px solid #fff1aa;
+  background:
+    radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--family) 88%,#ffdc72),color-mix(in srgb,var(--family) 64%,#130b16) 80%) padding-box,
+    var(--gold-edge) border-box;
+  color:#fff4af;font:bold clamp(8px,1.02cqw,15px)/1 Georgia,serif;text-shadow:0 1px 2px #421400,0 0 3px #ffd26b;
+}
+.premium-card::before{top:-1px}
+.premium-card::after{bottom:-1px;transform:translateX(-50%) rotate(0deg)}
+.premium-card[data-rank="2"]::before{content:'II';background:linear-gradient(#ffec9b,#a26017);color:#542408;text-shadow:0 1px #ffe5a7}
+.premium-card[data-rank="2"]{--gold-edge:linear-gradient(110deg,#fff9bd,#edac3e 17%,#fff0a0 33%,#9e5916 48%,#ffe8a0 64%,#d69727 84%,#fff3b6)}
+.card-btn.premium-card{grid-template-rows:minmax(38px,25%) minmax(0,1fr) minmax(30px,23%)}
+.card-btn.premium-card .card-name,.premium-card .catalog-card-head{
+  border:1px solid #aa742e;border-bottom-color:#ffd486;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--family) 47%,#190e15),#17131e 86%);
+  box-shadow:inset 0 1px #fff3c13b,inset 0 -1px #2b110d;
+  border-radius:3px 3px 0 0;
+}
+.card-btn.premium-card .cost,.premium-card .catalog-cost{
+  border:1.6px solid #ffe4a0;box-shadow:0 0 0 1px #5a310d,inset 0 0 0 1px #ffca7b42;
+  background:radial-gradient(ellipse at 40% 24%,color-mix(in srgb,var(--family) 70%,#ffe6b1),color-mix(in srgb,var(--family) 76%,#351818) 72%);
+}
+.card-btn.premium-card .card-art,.premium-card>img{
+  border-inline:1px solid #c99649;
+  box-shadow:inset 0 0 0 1px #ffdf9440;
+}
+.card-btn.premium-card .card-effect,.premium-card .catalog-effects{
+  border:1px solid #b67a31;border-top-color:#fff1b1;
+  background:linear-gradient(180deg,#fff0c8 0%,#ecc37a 93%);
+  color:#24150c;box-shadow:inset 0 0 0 1px #fff1b466;
+  border-radius:0 0 3px 3px;
+}
+.card-btn.premium-card[data-selected=true]{
+  box-shadow:0 0 0 2px #6ce8ff,0 0 11px #1bcaff,inset 0 0 0 1px #f4ffff;
+  border-color:#8aefff;
+}
+.card-btn.premium-card:focus-visible{outline:2px solid #fff3a7;outline-offset:1px}
+.menu-catalog-card.premium-card .catalog-card-head{min-height:42px}
+.menu-catalog-card.premium-card .catalog-rank{padding-bottom:clamp(8px,.85cqw,13px)}
+/* Give the premium crest/bevel space at large screens. Keep the prior compact
+   120px floor on the smallest landscape devices and never resize by hand count. */
+@media(min-height:451px){
+  .battle-shell{--card-height:max(120px,calc(var(--card-width)*1.13))}
+}
+@media(max-height:450px){
+  .card-btn.premium-card{--crest-height:9px;--frame-size:3px;padding:4px 1px;grid-template-rows:minmax(37px,25%) minmax(0,1fr) minmax(30px,23%)}
+  .card-btn.premium-card .card-name{padding:1px 1px;gap:2px;border-inline:0}
+  .card-btn.premium-card .card-effect{padding:1px 0;border-inline:0}
+}

@@ -3,7 +3,7 @@ import {CARDS, HEROES, RULES, rankedEffects} from './game/catalog.js';
 import {DEFAULT_TEAM} from './game/campaign.js';
 import {menuCanEdit as canEdit,menuContinueDestination,menuDraft,menuToggleTeam,menuBossVisible,menuCanStart} from './game/menu-state.js';
 import {cardArt, bossArt} from './illustrated-art.js';
-import {effectText} from './battle-card-ui.js';
+import {effectText,applyCardFrame} from './battle-card-ui.js';
 import menuArt from './art/menu/menu-r6.png';
 import rosterArt from './art/menu/roster-r3.png';
 
@@ -135,7 +135,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
     const grid=el('div',null,'menu-card-grid'),hero=HEROES.find(h=>h.id===tab);
     for(const c of CARDS.filter(c=>c.heroId===tab)){
       const rank=s.ranks?.[c.id]??(c.starter?1:0);
-      const tile=el('article',null,'menu-catalog-card');tile.style.setProperty('--hero',hero.color);
+      const tile=applyCardFrame(el('article',null,'menu-catalog-card'),hero.id,rank);tile.style.setProperty('--hero',hero.color);
       const name=el('div',null,'catalog-card-head');name.append(el('span',c.cost,'catalog-cost'),el('strong',c.name+(rank===2?' II':'')));tile.append(name,image(cardArt[c.id],''));
       const effects=rankedEffects(c.id,rank||1).map(e=>effectText(e.type==='damage'?{...e,amount:Math.max(0,hero.atk+e.bonus)}:e));
       tile.append(el('div',effects.join(' + '),'catalog-effects'),el('small',rank?'Rank '+(rank===2?'II':'I'):'Zamknutá špeciálna karta','catalog-rank'));grid.append(tile);

@@ -1,4 +1,5 @@
 import {cardArt} from './illustrated-art.js';
+import './premium-cards.css';
 
 const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 export const effectText=e=>{
@@ -17,9 +18,16 @@ export const effectText=e=>{
     default:return e.type;
   }
 };
+/** One reusable family frame: game data (including cost/rank) stays live. */
+export function applyCardFrame(el,heroId,rank){
+  el.classList.add('premium-card');
+  el.dataset.heroFamily=heroId;
+  el.dataset.rank=String(rank??0);
+  return el;
+}
 export function makeCard(card,selection,onSelect){
   const el=node('button');el.type='button';el.disabled=!card.enabled;el.addEventListener('click',e=>onSelect(card.id,selection.token,e.detail===0));
-  el.className='card-btn';el.style.setProperty('--hero',card.color);
+  el.className='card-btn';applyCardFrame(el,card.heroId,card.rank);el.style.setProperty('--hero',card.color);
   el.dataset.cardId=card.id;el.dataset.selected=String(selection.selectedCardId===card.id);
   el.setAttribute('aria-pressed',el.dataset.selected);
   el.setAttribute('aria-label',card.name+', energia '+card.cost+', '+card.effects.map(effectText).join(', '));
