@@ -1,6 +1,6 @@
 # K2.5 · Karty na bojisku R2.1
 
-29. 12. 2026 · Používateľ schválil sady [Ember](K2_3_EMBER.md) a [Elixir](K2_4_ELIXIR.md). Spolu so sadami [Chronosa](K2_1_CHRONOS.md) a [Aegis](K2_2_AEGIS.md) je schválených 16 kariet prvých štyroch hrdinov. Rozloženie a pohyb v K2.5 sú nový návrh na posúdenie. Bez nasadenia.
+29. 12. 2026 · Používateľ schválil sady [Ember](K2_3_EMBER.md) a [Elixir](K2_4_ELIXIR.md). Spolu so sadami [Chronosa](K2_1_CHRONOS.md) a [Aegis](K2_2_AEGIS.md) je schválených 16 kariet prvých štyroch hrdinov. Používateľ schválil aj rozloženie a pohyb v K2.5 pri prechode na [K2.6](K2_6_ULTI.md). Bez nasadenia.
 
 ![Päť štartovných kariet na bojisku R2.1](visuals/k25-battle.webp)
 
@@ -58,4 +58,4 @@ node k25-stills.mjs "$out"
 bash k25-film.sh "$out/Karty_v_pohybe_K2_5.mp4"
 ```
 
-Nasleduje samostatný návrh K2.6 pre pasívky, nabíjanie a aktiváciu ulti. Zatiaľ nepridávať do klienta.
+Nasleduje samostatný návrh [K2.6](K2_6_ULTI.md) pre pasívky, nabíjanie a aktiváciu ulti. Zatiaľ nepridávať do klienta.

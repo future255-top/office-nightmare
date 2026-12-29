@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.6 · Pasívky a ulti
+
+K2.5 je schválený. [K2.6](docs/K2_6_ULTI.md) čaká na posúdenie. Ďalší je K2.7 podľa víťazstva R2.2 s presným rozdielom hodnôt pri vylepšení a označením NEW pri novej karte. Potom K2.8 pre kontrolu kombinácií. Samostatné animácie kúziel zostávajú v A3.
+
 ## 2026-12-29 – K2.5 · Karty na bojisku
 
 [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) obsahuje spoločné vizuály prvých štyroch schválených sád. Nasleduje K2.6 – pasívky a ulti, K2.7 – odmeny a výmeny, K2.8 – interná kontrola kombinácií. A3 začne samostatnými ukážkami pohybu jednotlivých kúziel. Bez nasadenia.

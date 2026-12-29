@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.6 · Pasívky a ulti
+
+Používateľ schválil K2.5. [K2.6](docs/K2_6_ULTI.md) je pripravený na posúdenie. [Výber ulti](docs/visuals/k26-picker.webp) sa zobrazí v priestore kariet, každá schopnosť pod svojím hrdinom. [Prehľad](docs/visuals/k26-heroes.webp) zahŕňa aj Elixir po záchrane. Ukážka zobrazuje nabíjanie, tri možnosti proti Hydre a aktiváciu Pamäti kryštálu. Bez nasadenia. Po schválení nasleduje K2.7 pre odmeny, výmeny a vylepšovanie kariet.
+
+Overené pravidlá K1.5 až K2.6 a 120 testov klienta. Vizuálna kontrola v siedmich rozmeroch, 570 snímok rozloženia, osem porovnaní s A2. Čitateľnosť, dotyk a FPS na zariadení ešte vyžadujú skúšku po integrácii. Záloha pred blokom je dostupná na v2-3d v revízii b3ae8115fc158ab60dfc2a08340f8b793887f5c9.
+
 ## 2026-12-29 – K2.5 · Karty na bojisku
 
 Ember aj Elixir schválené. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) pripravuje na posúdenie spoločný katalóg [16 kariet](docs/visuals/k25-cards.webp), [bojisko R2.1](docs/visuals/k25-battle.webp), [rozdania](docs/visuals/k25-hands.webp) s 3, 5 a 7 kartami a 12-sekundovú ukážku pohybu kariet. Aktívny klient aj súkromná verzia zostali bez zmeny. Nasleduje K2.6 pre pasívky a ulti.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.6 · Pasívky a ulti
+
+[K2.6](docs/K2_6_ULTI.md) používa pravidlá K1.5 v simulátore. Po naplnení 6/6 si hráč vyberá jednu ulti živého hrdinu za dve energie na celý súboj. Prezeranie aj zrušenie sú bezplatné. Náhľad predpokladá ukončenie ťahu po použití ulti, samotné potvrdenie ťah neukončí. Pasívky sa spúšťajú samy. Plné nabitie s nedostatkom energie sa prenáša do ďalšieho ťahu. Klient ostáva bez zmeny.
+
 ## 2026-12-29 – K2.5 · Karty na bojisku
 
 Všetky štyri sady K2.1 až K2.4 sú schválené. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) ukazuje štartovnú ruku s piatimi kartami a doberanie do limitu sedem. Počet kariet na ruke mení polohu, veľkosť kariet zostáva stála. Elixir sa v návrhu objaví iba v samostatných situáciách po záchrane. Herné pravidlá a klient ostávajú bez zmeny.

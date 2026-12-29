@@ -1,10 +1,16 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.6 · Pasívky a ulti
+
+- [x] Zaznamenať schválenie K2.5. Vytvoriť [návrh K2.6](docs/K2_6_ULTI.md) pre štyri pasívky, spoločné nabitie a výber jednej ulti.
+- [ ] Schváliť výber pod hrdinami a náhľad výsledku ťahu. Pred integráciou overiť čitateľnosť na telefóne a dotykovú plochu potvrdenia.
+- [ ] Pri napojení overiť zmeny zámeru Keepera pred potvrdením a zabrániť dvojitému minutiu energie. Nasadenie zostáva pozastavené.
+
 ## 2026-12-29 – K2.5 · Karty na bojisku
 
 - [x] [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) – spoločná šablóna, [16 kariet](docs/visuals/k25-cards.webp), [bojisko R2.1](docs/visuals/k25-battle.webp) a [rozdania](docs/visuals/k25-hands.webp). Overiť stabilnú veľkosť pri doberaní a hraní kariet.
-- [ ] Posúdiť vizuál K2.5 vrátane zväčšenia karty pri podržaní a označenia spojenca kruhom.
-- [ ] K2.6 – vizuál pasívok, nabíjania a aktivácie ulti bez zmenšenia bojiska.
+- [x] Posúdiť vizuál K2.5 vrátane zväčšenia karty pri podržaní a označenia spojenca kruhom.
+- [x] K2.6 – vizuál pasívok, nabíjania a aktivácie ulti bez zmenšenia bojiska.
 - [ ] K2.7 – získavanie, výmeny a vylepšovanie kariet. K2.8 – spoločná kontrola kombinácií.
 - [ ] Pri integrácii overiť podržanie bez nechceného zahrania, čitateľnosť a výkon na fyzickom mobile.
 

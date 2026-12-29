@@ -1,6 +1,6 @@
 # Animácie súbojov 2.0 – pracovný plán
 
-Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) má schválenú sadu kariet. [K2.2 · Aegis](K2_2_AEGIS.md) je schválená. [K2.3 · Ember](K2_3_EMBER.md) aj [K2.4 · Elixir](K2_4_ELIXIR.md) sú schválené. [K2.5 · spoločný vizuál](K2_5_KARTY_NA_BOJISKU.md) čaká na posúdenie. Pohyby kariet sú námety pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
+Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) má schválenú sadu kariet. [K2.2 · Aegis](K2_2_AEGIS.md) je schválená. [K2.3 · Ember](K2_3_EMBER.md) aj [K2.4 · Elixir](K2_4_ELIXIR.md) sú schválené. [K2.5 · spoločný vizuál](K2_5_KARTY_NA_BOJISKU.md) je schválený. [K2.6 · pasívky a výber ulti](K2_6_ULTI.md) čaká na posúdenie. Zobrazenie výsledku a aktivácie pasívky v K2.6 je ukážkou rozhrania. Animácie konkrétnych kúziel vrátane trojfázovej ulti patria do A3. Pohyby kariet sú námety pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
 
 ## Technický základ
 

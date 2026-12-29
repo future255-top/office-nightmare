@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.6 · Pasívky a ulti
+
+Schválený K2.5. [K2.6](docs/K2_6_ULTI.md) pridáva do dokumentácie štyri ilustrácie ulti, stavy nabitia, výber s predpoveďou, oznámenie pasívky a reprodukovateľný 19-sekundový náhľad. Svetlo znaku pri mene už nepresahuje do HP. Úpravy sú iba v samostatných ukážkach a dokumentácii.
+
 ## 2026-12-29 – K2.5 · Karty na bojisku
 
 Schválené Ember a Elixir. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) pridáva katalóg, statické zábery a reprodukovateľný export ukážky kariet na scéne A2. Ruka má pevnú mierku pre každú kartu. Vyriešený prekryv pri doberaní, výber spojenca je označený pod chodidlami. Zmeny iba v dokumentácii a samostatných ukážkach.

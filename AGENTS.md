@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.6 · Pasívky a ulti
+
+[K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) je schválený. [K2.6](docs/K2_6_ULTI.md) je návrh rozhrania na schválenie. Simulátor počíta náhľad bez zmeny ťahu a bez doberania kariet. Zachovať oddelenie od klienta, existujúce uloženia aj pozastavené nasadenie.
+
 ## 2026-12-29 – K2.5 · Karty na bojisku
 
 Používateľ schválil sady Ember a Elixir. Schválených je prvých [16 kariet](docs/visuals/k25-cards.webp) pre štyroch hrdinov. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) je samostatný návrh ich zobrazenia na bojisku. Schválenie kariet a schválenie animácií A3 sledovať samostatne. Zachovať pozastavené nasadenie.
