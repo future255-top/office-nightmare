@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.
+
 - [x] P3.3: S03-A/B/C výslovne schválené; hodinová vrstva a bliknutie svetla patria do P4.
 - [x] P3.4: S04-A/B/C R2/D výslovne schválené; perspektívny log, 2.5D a testy otvorené v P4.
 - [x] P3.5: S05-A/B/C/D výslovne schválené; približné vrstvy testu 06 pripravené.
