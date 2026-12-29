@@ -1,0 +1,55 @@
+{
+  "assets": [
+    {
+      "sha256": "0949a5a89959ec2668289e2de73ee6d81f2827623f6e96500c49d052ba79913b",
+      "webp": "shot_0.webp",
+      "role": "S12-A"
+    },
+    {
+      "sha256": "e97f51a6e22a66b3cfd03ed56c7973e12b2ac2de86d332527ebbd00f7db1b026",
+      "webp": "shot_1.webp",
+      "role": "S12-B"
+    },
+    {
+      "sha256": "23f57f4ffc501e8b6dc60bf72e74e9a1d78552d7ae18ed61839ed051deb46b15",
+      "webp": "shot_2.webp",
+      "role": "S12-C"
+    },
+    {
+      "sha256": "09872287bd5bd2d3713e5fc7296da6e1a35b4443183250e4fc5abb41b363ba52",
+      "webp": "shot_3.webp",
+      "role": "S12-D"
+    },
+    {
+      "sha256": "26b26dbd237040a88aef2890ad506dcfe8a9edb53e08be301736797f1f3c117b",
+      "webp": "shot_4.webp",
+      "role": "S12-E"
+    },
+    {
+      "sha256": "adf69cca96914f0dccc31b947dcde3c3bacb1c0c348644cc5fe512ae1fed69b8",
+      "webp": "shot_5.webp",
+      "role": "S12-D clean"
+    }
+  ],
+  "runtime": 18,
+  "cut_start": 197,
+  "cuts": [
+    0,
+    2.7,
+    5.4,
+    8.1,
+    12.4,
+    18
+  ],
+  "bytes": 2125342,
+  "output": {
+    "html": {
+      "bytes": 2125342,
+      "sha256": "d767e1fc6b47423c78c4232e805f3a80d9845e36603a822253250bc674720f13"
+    },
+    "mp4": {
+      "bytes": 3078488,
+      "sha256": "5e56164782082e9fcab146998c3a83afbdd3ec59c8534ad68629727bd7539fbe"
+    }
+  }
+}

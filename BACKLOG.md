@@ -9,8 +9,10 @@
 - [x] P3.9/P3.10/P4: návrhy S09 Chronos + S10 Ember, 28 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
 - [x] P3.9/P3.10: používateľské schválenie S09/10.
 - [x] P3.11/P4: S11 Nádej, 19 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
-- [ ] P3.11: používateľské schválenie S11 a presný cue retest; ďalší checkpoint S12 Kancelársky komplex.
-- [ ] P4: reálny browser/Android a výkon; integrácia S06–S11 do celej časovej osi. Produkčné animácie otvorené.
+- [x] P3.11: S11 akceptovaná na pokračovanie storyboardu (bez výslovného schválenia animácie); presný cue retest otvorený.
+- [x] P3.12/P4: S12 Kancelársky komplex, 18 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
+- [ ] P3.12: používateľské schválenie S12 a presný cue retest; ďalší checkpoint S13 Prísaha.
+- [ ] P4: reálny browser/Android a výkon; integrácia S06–S12 do celej časovej osi. Produkčné animácie otvorené.
 
 - [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.
 
