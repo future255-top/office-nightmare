@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
+
+- [x] Pripraviť návrh [K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) vrátane pasívok, jednej ultimátky pre každého hrdinu a príkladov vylepšenia kariet.
+- [x] Zaznamenať požiadavku hráča na logické poradie kariet. Rovnaká ruka má ponúkať rozličné riešenia pri zmene zámeru bossa.
+- [ ] K1 – rozhodnúť o konkrétnych pasívkach, cene a spôsobe nabíjania ulti, vetvení II a odmenách NEW. Potom porovnať 4/5/6 kariet v identických situáciách.
+- [ ] K2 – pri každej karte uviesť samostatný efekt, možné zdroje komba, poradie, načasovanie, náhľad účinku a jedinečnú animáciu. Overiť predvídateľnosť, slučky a rovnováhu. Nasadenie zostáva pozastavené.
+
 ## 2026-12-29 – A2 · pokojový pohyb tímu a Hydry
 
 - [x] A2 – pripraviť [samostatnú ukážku](v2/lab/a2) so všetkými tromi hrdinami a Hydrou.

@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
+
+[K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) rozoberá 17 príkladov bežných kúziel, šesť taktických porovnaní a jednu skúšku poradia. Používateľ potvrdil, že na poradí zahrania kariet má záležať a každý hrdina má mať vlastnú ultimátku. Návrhy pasívok pre 10 hrdinov, konkrétne účinky, cena ulti a vetvy vylepšení čakajú na rozhodnutie. Ruka 4/5/6 je otvorená a žiadna zo 16 testovacích kariet nie je finálne schválená. Bez zmien enginu, zvuku a nasadenia.
+
+Pri testovaní porovnať rovnaké karty na dva odlišné zámery. V návrhu je pri výdychu výhodné najprv dať Aurore štít, potom ho rozdeliť. Pri samostatnom zásahu na Auroru sa oplatí opačné poradie. Kombá majú byť čitateľné bez znalosti skrytých dvojíc.
+
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
 [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) pokrýva všetkých desať hrdinov. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. A0 a A1 zostávajú vizuálnym a animačným štandardom. Aj karta Súčet hodnôt použitá v A1 môže byť zmenená alebo vyradená. Ani tri štartovné karty na hrdinu nie sú pevne dané. O finálnom počte, skladbe, vlastníkoch, účinkoch a postupe získavania kariet rozhodnú K1 a K2. Každá hrateľná karta vrátane podpory a odmien dostane vlastnú animáciu pri zahraní. Dovtedy zostávajú v platnosti súčasné herné hodnoty.

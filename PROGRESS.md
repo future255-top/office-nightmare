@@ -1,5 +1,11 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
+
+[K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) rozoberá 17 príkladov bežných kúziel, šesť taktických porovnaní a jednu skúšku poradia. Používateľ potvrdil, že na poradí zahrania kariet má záležať a každý hrdina má mať vlastnú ultimátku. Návrhy pasívok pre 10 hrdinov, konkrétne účinky, cena ulti a vetvy vylepšení čakajú na rozhodnutie. Ruka 4/5/6 je otvorená a žiadna zo 16 testovacích kariet nie je finálne schválená. Bez zmien enginu, zvuku a nasadenia.
+
+Samostatná HTML ukážka mimo hry overená v Node. Obe avíza × všetkých 6 poradí troch kariet. Na každý zámer pripadajú tri poradia bez straty HP a jediné s úplnou ochranou aj protiúderom. Prešlo 12 výsledkov A/B, 18 004 kontrol prechodov počítadla ulti a 158 simulovaných akcií rozhrania. Lokálny Chromium sa nespustil, vzhľad na mobile a vyváženie návrhu v hre zostávajú neoverené. Regresia existujúcej hry 120/120, lokálny dist sa zhoduje so zálohou súkromnej verzie 13.
+
 ## 2026-12-29 – Schválené A2 a prieskum K1
 
 Používateľ schválil A2. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) obsahuje návrhy podporných kúziel, reakcií, kombinácií a porovnanie rúk so 4, 5 a 6 kartami. K1 zostáva otvorené. Najprv vybrať mechaniky, potom stanoviť počty kariet. Všetkých 16 testovacích kariet zostáva bez finálneho schválenia. Bez zmeny hry, zvuku či nasadenia.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
+
+[K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) je návrh v rámci K1. Záväzné je taktické poradie a vlastná ultimátka každého hrdinu. Poradie musí byť odvoditeľné z textu kariet a zámeru bossa. Pred K2 vybrať efekty a voľby postupu kampaňou, potom v rovnakých situáciách porovnať rôzne veľkosti ruky. Všetky konkrétne hodnoty čakajú na schválenie.
+
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
 Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. V K1 možno nahradiť aj celý testovací katalóg. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
