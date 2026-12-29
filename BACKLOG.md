@@ -1,5 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Android aplikácia · R5/1
+
+- [x] Schváliť a archivovať [ikonu R5 č. 1](docs/visuals/office-nightmares-icon-r5-1.png).
+- [ ] AND1: pripraviť samostatný Capacitor wrapper bez zmeny enginu.
+- [ ] AND2: ikona aplikácie, intro, landscape/fullscreen, offline a mobilné funkcie.
+- [ ] AND3: vyrobiť APK, otestovať fyzický Android a aktualizáciu so zachovaním progresu.
+- [ ] AND4: opakovateľný APK build, neskôr AAB a príprava Google Play, iba po schválení.
+
+Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podbloky ani nasadenie bez pokynu.
+
 ## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
 
 - [x] [Porovnať stropy Ozveny a alternatívy ohňa](docs/K2_12D_LADENIE.md) na I a II, otestovať tímy s Aegis aj bez nej a priechod Hydra → obnova polovice stratených HP → Keeper.

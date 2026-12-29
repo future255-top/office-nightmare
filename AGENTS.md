@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – Android aplikácia · schválená ikona R5/1
+
+Používateľ výslovne schválil [ikonu Architekta R5 č. 1](docs/visuals/office-nightmares-icon-r5-1.png) a požiadal uložiť ju do GitHubu spolu s požiadavkou na Android aplikáciu. [Samostatný plán Android](docs/ANDROID_APP_2.0.md) počíta s Capacitorom, inštalovateľným APK na priame testovanie a neskôr AAB pre Google Play. Nejde o schválenie nasadenia ani zmenu herného klienta; zachovať aktuálne herné checkpointy a pauzu nasadenia.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 Používateľ schválil Požičaný čas I a II namiesto Náhodnej vzorky. [K2.12](docs/K2_12_KONTROLA_KARIET.md) platí pre všetkých hrdinov pred animáciami ich kariet a opakovane pri rozšírení sád. Vyhľadať nepotrebné a príliš podobné karty. Čím menší vlastný prínos karty, tým vyššia priorita výmeny. Náhrady musia obohatiť rozhodovanie hráča.

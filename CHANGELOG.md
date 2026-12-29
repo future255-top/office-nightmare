@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Android aplikácia · schválená ikona R5/1
+
+Používateľ výslovne schválil [ikonu Architekta R5 č. 1](docs/visuals/office-nightmares-icon-r5-1.png) a požiadal uložiť ju do GitHubu spolu s požiadavkou na Android aplikáciu. [Samostatný plán Android](docs/ANDROID_APP_2.0.md) počíta s Capacitorom, inštalovateľným APK na priame testovanie a neskôr AAB pre Google Play. Nejde o schválenie nasadenia ani zmenu herného klienta; zachovať aktuálne herné checkpointy a pauzu nasadenia.
+
 ## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
 
 [Simulátor K2.12d](docs/K2_12D_LADENIE.md) a výsledky porovnania 4 / 5 / 6 pre Ozvenu, cieleného štítu Ember a úprav Aegis a Elixir. Prešlo 1 460 testovacích zahraní, 432 kontrolných súbojov, dva príklady proti Poslednému podpisu, kontroly K2.1–K2.7, K2.11, K2.12b/c a 120 testov klienta. Zo šiestich sérií sa opakovali vybrané behy s identickým výstupom. Bez zmeny klienta a nasadenia.
