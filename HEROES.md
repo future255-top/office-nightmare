@@ -1,5 +1,10 @@
 # Hrdinovia
 
+## Oracle a Hex: schválená vizuálna identita 2.0 (R2, 29.12.2026)
+- **Oracle:** dlhé svetlohnedé vlasy s teplými medovými prameňmi, čierne tričko s krátkym rukávom, tmavé široké nohavice, hnedý opasok a tmavé topánky. Sebavedomá silueta, fialový kryštálový prívesok, fazetovaný magický náramenok na predlaktí, levitujúci fialový kryštál a veštecké geometrické symboly.
+- **Hex:** dlhé rovné tmavšie hnedé vlasy, čierny sveter s drobnou kvetinovou výšivkou, priliehavá rovná ružová károvaná sukňa po kolená, čierne nepriehľadné nadkolienky siahajúce pod lem sukne (kolená úplne zakryté, bez pásu odhalenej kože), tmavé členkové topánky. Menší vzrast a pokojnejšia silueta. Na opasku miniatúrna zamknutá magická knižka; ružovo-magentové runy, šesťuholníková pečať a svetelná niť okolo zápästia.
+- Schválený návrh má 1536 × 1024 px; privátna predloha R2, SHA-256 `1ec660530cb59990eba20e1ab015bd0c6fcf6eecae7bba60ac2ca3ef13ee2fb4`. Nezverejňovať súkromné zdrojové fotografie. Vzhľad R2 má prednosť pred staršími fantasy odevmi 1.x a starou montážou pre tieto dve postavy. Nejde o nový 3D model, hotové herné sprity ani odomknutie postáv v MVP.
+
 ## MVP 2.0 – návrh hrateľnosti
 Iba štyria hrdinovia: Chronos (navrhovaný červený Fighter), Aegis (modrý Tank), Ember (oranžový Fighter), Elixir (zelený Support); roly, štatistiky, tri štartovné karty a návrh ďalších kariet v [GAMEPLAY_2.0.md](GAMEPLAY_2.0.md). Roster a hodnoty čakajú na potvrdenie/testy. Anglické názvy a hodnoty 1.x nižšie sú historický základ, nie predpis 2.0. Zvyšných šesť postáv odložených.
 
