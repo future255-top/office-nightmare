@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I4.1a
+- Obnova schváleného R3 výberu postáv, tváre spredu/3⁄4, živý výber, detaily kariet a návrat bez straty draftu.
+- Jednotná ľavá/stredná/pravá formácia pre všetky kombinácie nezávisle od selekcie. Natívna hudba, explicitné spustenie po dotyku a stav prehrávania.
+- 103/103 unit + oba buildy PASS; reálny posluch/mobilný retest a grafické odmeny otvorené.
+
 ## 2026-12-29 – 2.0 Illustrated I4.1
 - Pôvodné schválené menu R5, šesť funkčných vstupov, dynamický progres, výber zostavy, funkčná mapa, príručka kariet, nastavenia a fullscreen. Návrat z boja bez straty aktuálneho pokusu, reset s potvrdením.
 - 101/101 unit + build a standalone build. Browser QA otvorené; finálny art podpanelov v I4.2.

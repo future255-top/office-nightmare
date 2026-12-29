@@ -2,9 +2,10 @@ import './main-menu.css';
 import {CARDS, HEROES, RULES, rankedEffects} from './game/catalog.js';
 import {DEFAULT_TEAM} from './game/campaign.js';
 import {menuCanEdit as canEdit,menuContinueDestination,menuDraft,menuToggleTeam,menuBossVisible,menuCanStart} from './game/menu-state.js';
-import {cardArt, heroArt, bossArt} from './illustrated-art.js';
+import {cardArt, bossArt} from './illustrated-art.js';
 import {effectText} from './battle-card-ui.js';
 import menuArt from './art/menu/menu-r5.png';
+import rosterArt from './art/menu/roster-r3.png';
 
 /** The approved R5 image remains unmodified; buttons occupy the exact artwork
  * positions. Panels read the authoritative session and never invent progress. */
@@ -13,7 +14,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   if(!root)return null;
   const artwork=root.querySelector('.menu-art'),home=root.querySelector('.menu-home'),panel=root.querySelector('.menu-panel');
   const progress=root.querySelector('.menu-progress'),cont=root.querySelector('[data-menu=continue]');
-  let screen='menu', tab='chronos',draft=[...DEFAULT_TEAM],draftKey='',lastState='',localError='';
+  let screen='menu', tab='chronos',guideReturn='menu',draft=[...DEFAULT_TEAM],draftKey='',lastState='',localError='';
   const el=(tag,text,className)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;if(className)a.className=className;return a;};
   const action=(text,fn,disabled=false,cls='menu-action')=>{const b=el('button',text,cls);b.type='button';b.disabled=disabled;b.addEventListener('click',()=>{sound();fn();});return b;};
   const image=(src,alt,cls)=>{const i=el('img',null,cls);i.src=src;i.alt=alt;i.draggable=false;return i;};
@@ -58,7 +59,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   }
   function header(title){
     const h=el('header',null,'menu-panel-head');
-    h.append(action('Späť',()=>show('menu')),el('h2',title));
+    h.append(action('Späť',()=>show(screen==='guide'?guideReturn:'menu')),el('h2',title));
     panel.append(h);
   }
   function notice(s){
@@ -70,25 +71,41 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
     }
   }
   function heroes(s){
-    header('Hrdinovia');
-    const info=el('div',null,'menu-info');info.append(el('span','Vyber presne '+RULES.teamSize+' hrdinov do boja.'),el('strong',draft.length+' / '+RULES.teamSize,'team-count'));panel.append(info);
-    notice(s);
-    const grid=el('div',null,'menu-hero-grid');
+    // Use the entire approved R3 illustration, not rear-facing battle art.
+    // The old baked checks, count, role and numbers are fully covered by live data.
+    const board=el('section',null,'roster-r3');board.setAttribute('aria-label','Výber hrdinov');
+    board.dataset.art='loading';
+    const portrait=el('img',null,'roster-art');portrait.alt='';portrait.draggable=false;
+    portrait.addEventListener('load',()=>board.dataset.art='ready',{once:true});
+    portrait.addEventListener('error',()=>board.dataset.art='fallback',{once:true});
+    portrait.src=rosterArt;board.append(portrait);
+    if(portrait.complete&&portrait.naturalWidth)board.dataset.art='ready';
+    board.append(action('Späť',()=>show('menu'),false,'roster-hit roster-back'));
+    const count=el('strong','VYBRANÍ '+draft.length+' / '+RULES.teamSize,'team-count roster-count');
+    count.setAttribute('aria-live','polite');board.append(count);
+    const editable=canEdit(s);
     for(const h of HEROES){
-      const selected=draft.includes(h.id);
-      const b=action(null,()=>{
+      const selected=draft.includes(h.id),tile=el('div',null,'roster-tile');
+      tile.dataset.heroPanel=h.id;tile.style.setProperty('--hero',h.color);
+      const b=action(h.name,()=>{
         draft=menuToggleTeam(draft,h.id);
         refresh(session.snapshot(),true);
         panel.querySelector('[data-hero="'+h.id+'"]')?.focus({preventScroll:true});
-      },!canEdit(s)||(!selected&&draft.length>=RULES.teamSize),'menu-hero');
-      b.dataset.hero=h.id;b.setAttribute('aria-pressed',String(selected));b.style.setProperty('--hero',h.color);
-      b.append(image(heroArt[h.id].idle,''),el('span',selected?'V zostave':'Rezerva','hero-selected'),el('strong',h.name),el('span',roles[h.role]),el('span',h.maxHp+' HP  ·  '+h.atk+' ATK','hero-stats'));
-      grid.append(b);
+      },!editable||(!selected&&draft.length>=RULES.teamSize),'roster-hit roster-select');
+      b.dataset.hero=h.id;b.setAttribute('aria-pressed',String(selected));b.setAttribute('aria-label',h.name+' · '+roles[h.role]+' · '+h.maxHp+' HP · '+h.atk+' ATK');
+      tile.append(b);
+      const check=el('span',selected?'✓':'','roster-check');check.setAttribute('aria-hidden','true');check.dataset.selected=String(selected);tile.append(check);
+      tile.append(el('span',roles[h.role].toUpperCase(),'roster-role'),el('span','HP '+h.maxHp+'　 ATK '+h.atk,'roster-stats'));
+      const detail=action('Detail '+h.name,()=>{tab=h.id;guideReturn='heroes';show('guide');},false,'roster-hit roster-detail');tile.append(detail);board.append(tile);
     }
-    panel.append(grid);
-    const footer=el('div',null,'menu-panel-footer');
-    footer.append(action('Karty a schopnosti',()=>show('guide')),action('Prejsť na mapu',()=>show('map'),!canEdit(s)||draft.length!==RULES.teamSize,'menu-action primary'));
-    panel.append(footer);
+    board.append(action('Potvrdiť zostavu',()=>show('map'),!editable||draft.length!==RULES.teamSize,'roster-hit roster-confirm'));
+    if(!editable||localError){
+      const noticeBox=el('div',null,'roster-notice');
+      noticeBox.append(el('span',localError||'Najprv dokonči rozpracovaný súboj alebo odmenu.'));
+      if(!editable)noticeBox.append(action('Pokračovať',continueGame));
+      board.append(noticeBox);
+    }
+    panel.append(board);
   }
   function map(s){
     header('Mapa kampane');
@@ -135,7 +152,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
     const status=root.querySelector('.menu-status');
     status.textContent=localError||(s.stage==='interrupted'?'Prerušený súboj':s.stage==='reward'?'Čaká ťa odmena':s.stage==='storage-error'?'Problém s uložením':'');
     if(screen==='menu'||screen==='battle'||!force&&state===lastState)return;
-    lastState=state;panel.replaceChildren();
+    lastState=state;panel.dataset.screen=screen;panel.replaceChildren();
     ({heroes,map,guide})[screen]?.(s);
   }
   artwork.addEventListener('load',()=>home.dataset.art='ready');
@@ -143,7 +160,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   root.style.setProperty('--menu-art','url("'+menuArt+'")');
   artwork.src=menuArt;
   if(artwork.complete&&artwork.naturalWidth)home.dataset.art='ready';
-  const actions={continue:continueGame,new:newGame,heroes:()=>show('heroes'),map:()=>show('map'),settings:onSettings,guide:()=>show('guide'),fullscreen:async()=>{const result=await onFullscreen();if(result){localError=result;refresh(session.snapshot(),true);}}};
+  const actions={continue:continueGame,new:newGame,heroes:()=>show('heroes'),map:()=>show('map'),settings:onSettings,guide:()=>{guideReturn='menu';show('guide')},fullscreen:async()=>{const result=await onFullscreen();if(result){localError=result;refresh(session.snapshot(),true);}}};
   for(const b of root.querySelectorAll('[data-menu]'))b.addEventListener('click',()=>{sound();actions[b.dataset.menu]?.();});
   show('menu',false);
   return {refresh,show,isOpen:()=>screen!=='battle'};

@@ -40,3 +40,23 @@ test('audio exception and missing files cannot reject game events',async()=>{
  const a=createGameAudio({AudioClass:Broken,Context:null});a.unlock();
  assert.doesNotThrow(()=>a.event({type:'cardPlayed',cardId:'chrono-rez'},ctx));a.dispose();
 });
+
+test('mobile playback rejection is visible and a subsequent user gesture restarts native music',async()=>{
+ const attempted=[],states=[];let allow=false,instances=[];
+ class NativeAudio{
+   constructor(src){this.src=src;instances.push(this);}
+   play(){attempted.push(this.src);return allow?Promise.resolve():Promise.reject(new Error('autoplay'));}
+   pause(){}
+ }
+ class SuspendedContext{
+   state='suspended';
+   resume(){return Promise.reject(new Error('blocked'));}
+   createMediaElementSource(){throw Error('Music must not depend on WebAudio');}
+   close(){return Promise.resolve();}
+ }
+ const a=createGameAudio({AudioClass:NativeAudio,Context:SuspendedContext,fetcher:()=>Promise.reject(Error('offline')),onMusicState:s=>states.push(s)});
+ assert.equal(a.musicState(),'locked');a.unlock();await new Promise(r=>setImmediate(r));assert.equal(a.musicState(),'blocked');
+ allow=true;a.unlock();await new Promise(r=>setImmediate(r));assert.equal(a.musicState(),'playing');assert.equal(attempted.filter(x=>x.includes('office_menu_loop')).length,2);
+ a.set('music',0);assert.equal(a.musicState(),'muted');a.set('music',.38);assert.equal(a.musicState(),'playing');assert.ok(instances.at(-1).volume>.4);
+ assert.ok(states.includes('blocked')&&states.includes('playing'));a.dispose();
+});

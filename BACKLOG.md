@@ -18,7 +18,12 @@
 - [ ] I3.2 / Blok 4: samostatná aréna a ilustrácia Deadline Keeper, útok/reakcia/porážka; kompletný I3 až po overení druhého bossa.
 - [x] I4.1: implementácia schváleného menu R5, profil, výber 3/4, mapa a skutočný katalóg kariet, nastavenia, návrat z pauzy, reset; unit/build PASS.
 - [ ] I4.1 gate: reálny browser/mobilný test menu (runtime blokovaný chýbajúcou Chromium binárkou/stará cache); posúdenie používateľom.
-- [ ] I4.2: finálne schválené vizuály výberu hrdinov, mapy, odmien a portréty podľa rovnakých ilustrácií.
+- [x] I4.1a: používateľský feedback – schválený R3 výber hrdinov spredu/3⁄4, dynamický výber a karty detailu; stabilná vizuálna formácia, menu hudba/indikátor a retry. 103 unit + build.
+- [ ] I4.1a gate: používateľ znova overí menu hudbu, všetky zostavy, viditeľnosť labelov, reálny dotyk.
+- [ ] I4.2a (najbližšie): výhra a skutočné ilustrované odmenové karty podľa schváleného R1, filtrovanie podľa hrdinu, odomknutie vs. rank II, porovnanie starého a nového efektu, presne jedna voľba s potvrdením.
+- [ ] I4.2b: schválená mapa R2, odomknuté/porazené/zamknuté levely, detail každého hrdinu (živé štatistiky, karty, ranky), výhra/prehra/retry a dokončenie kampane podľa schválených návrhov.
+- [ ] I4.3: krátky úvod, prechod medzi súbojmi a dokončenie MVP; zladiť obrazovky/menu/hudbu, bez zmeny balansu.
+- [ ] I7 (po schválení rozšírenia): návrh pasív a komb (pre každú dvojicu), progres/výbava a obtiažnosť, príbeh a epilóg, záverečné štatistiky; rozsah a mechaniky samostatne schváliť. Neimportovať automaticky 1.x.
 - [ ] I5: celý dvojlevelový playtest vrátane fyzického Androidu; schválenie MVP.
 - [ ] I6: ďalší hrdinovia a bossovia v jednotnom štýle až po schválení MVP.
 **Staré úlohy model-first/3D nižšie sú zrušené a uchované len ako záznam. 1.x backlog nezmenený a oddelený.**

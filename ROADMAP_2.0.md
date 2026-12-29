@@ -9,9 +9,19 @@
 | I1.1 / Blok 1 | Karty/HUD: konštantné veľkosti, 0–7, texty, samostatná cena a status, fullscreen, mobilný rail, iba landscape, samostatný privátny playtest | implementované/testované; fyzický Android a spätná väzba otvorené |
 | I2 / Bloky 2–3 | Konzistentné kľúčové pózy hrdinov, jednotlivé kúzla, reakcie, HP stav, VFX (čísla/štít/oheň/heal), animácie | I2.3: 9 póz pre každého zo 4 hrdinov, 3.2 s ulti a tematické VFX; implementované/testované, ďalší I3 |
 | I3 / Blok 4 | I3.1 Excel Hydra: oddelenie, 4 pózy, výdych a ochrana; I3.2 Deadline Keeper + rokovacia aréna | I3.1 implementované/testované, I3.2 otvorené |
-| I4 | I4.1 hlavné menu R5 a funkčné navigačné panely; I4.2 finálne portréty, mapa, odmeny/výsledky a vizuálny polish | I4.1 implementované, unit/build PASS, runtime QA otvorené; I4.2 otvorené |
+| I4 | I4.1 menu R5; I4.1a R3 výber postáv, formácia a menu audio; I4.2 odmeny, mapa/detail/výsledky; I4.3 prechody | I4.1/I4.1a implementované, unit/build PASS, používateľský retest otvorený; I4.2/I4.3 otvorené |
 | I5 | Kompletný playtest 4 hrdinov/2 bossov, dotyk, reálne Android zariadenie, offline, balans iba po súhlase | otvorené |
 | I6 | Po schválení MVP postupne ďalších 6 hrdinov, 8 bossov a karty | odložené |
+
+## Poradie najbližších podblokov po mobilnom playteste 29.12.2026
+1. I4.1a – používateľský retest R3, formácie a hudby. Kódovo implementované.
+2. I4.2a – samostatný víťazný panel s reálne ilustrovanými odmenovými kartami (schválený R1): odomknutie alebo rank II, porovnanie numerického účinku, potvrdiť presne jednu voľbu.
+3. I3.2 – Deadline Keeper: schválený vizuál, rokovacia aréna, 4 pózy, fázy/útoky a špeciálne efekty; reálny druhý súboj.
+4. I4.2b – schválená mapa kampane R2, detaily hrdinov a ich karty, výhra/prehra/retry a dokončenie kampane. Zamknutí bossovia anonymní.
+5. I4.3 – príbehový úvod a prechody; ucelený vizuálny a zvukový flow. Bez nových rozsiahlych mechaník.
+6. I5 – komplet MVP 4 hrdinovia, 2 bossovia, 16 kariet, všetky 4 zostavy, odomknutie/upgrade a zachovanie progresu, fyzický Android, výkon, čitateľnosť, balans po spätnej väzbe a schválenie.
+7. I6 – až po schválení MVP postupne ďalších 6 hrdinov a 8 bossov s vlastnými arénami, kartami a trojfázovými ulti. Najprv jedna postava/boss na podblok, ďalšie po testoch.
+8. I7 – samostatný návrh rozšírených mechaník (kombá/pasíva, výbava a progres, obtiažnosti, príbeh/epilóg a štatistiky), po odsúhlasení. 1.x zostáva oddelená.
 
 ## Nemenné pravidlá
 - Výhradne landscape (portrait gate, manuálne otočenie ak browser odmietne lock), 16:9, pohľad zozadu, boss veľký v centre, nočná kancelária, 3 hrdinovia, 5 kariet na prvý ťah, dramatické svetlo, polygonálna ilustrovaná 3D estetika. Vizuálnu podobnosť posudzovať proti používateľovej predlohe, nie proti starým modelom.

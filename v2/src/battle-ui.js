@@ -9,6 +9,7 @@ import {animateTray} from './battle-card-motion.js';
 import {createGameAudio} from './game/game-audio.js';
 import {ULTIMATE_LENGTH} from './game/audio-cues.js';
 import {mountMainMenu} from './main-menu.js';
+import {visualFormation} from './game/visual-formation.js';
 
 const $=id=>document.getElementById(id);
 const arena=document.querySelector('.arena');
@@ -173,7 +174,7 @@ function render(){
   $('intent').title=intent?intent.name+' · '+intentDetails:'Úmysel bossa';
   $('intent').setAttribute('aria-label',$('intent').title);
   const heroes=$('heroes');heroes.replaceChildren();
-  for(const h of view?.heroes??[]){
+  for(const h of visualFormation(view?.heroes)){
     const el=button(undefined,e=>chooseTarget(h.id,sel.token,e.detail===0));
     el.className='hero-target';el.dataset.fallen=String(h.hp===0);el.style.setProperty('--hero',h.color);
     const meter=node('span',undefined,'meter'),fill=node('span'),txt=node('span',h.hp+' / '+h.maxHp+(h.shield?' · štít '+h.shield:''));
@@ -196,12 +197,29 @@ if(document.documentElement.dataset.standalone==='true'){
   try{const probe='office-nightmares:v2:preview-storage-test';storage.setItem(probe,'1');storage.removeItem(probe);}
   catch{const memory=new Map();storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v))};document.documentElement.dataset.previewStorage='temporary';}
 }
-audio=createGameAudio({storage});
-const unlockAudio=()=>audio.unlock();
-document.addEventListener('pointerdown',unlockAudio,{capture:true});
+const musicButton=document.getElementById('menu-music');
+function syncMusicButton(status){
+  if(!musicButton)return;
+  musicButton.dataset.musicState=status;
+  musicButton.textContent={playing:'♫ Hudba hrá',loading:'♫ Načítavam…',muted:'♫ Hudba vypnutá',unavailable:'♫ Hudba nedostupná',locked:'♫ Zapnúť hudbu',blocked:'♫ Zapnúť hudbu',paused:'♫ Zapnúť hudbu'}[status]??'♫ Zapnúť hudbu';
+  musicButton.setAttribute('aria-pressed',String(status==='playing'));
+}
+audio=createGameAudio({storage,onMusicState:syncMusicButton});
+syncMusicButton(audio.musicState());
+// Touch browsers grant user activation on a completed tap, not necessarily
+// pointerdown. A click works for touch, mouse and keyboard activation.
+const unlockAudio=e=>{if(e.target!==musicButton)audio.unlock();};
+document.addEventListener('click',unlockAudio,{capture:true});
 document.addEventListener('keydown',unlockAudio,{capture:true});
+let lastMusicVolume=audio.settings().music||.38;
+musicButton?.addEventListener('click',()=>{
+  const status=audio.musicState();
+  if(status==='playing'){lastMusicVolume=audio.settings().music||.38;audio.set('music',0);}
+  else {if(!audio.settings().master)audio.set('master',.8);if(!audio.settings().music)audio.set('music',lastMusicVolume);audio.unlock();}
+  syncMusicButton(audio.musicState());
+});
 const audioDialog=$('audio-dialog');
-$('audio-button').onclick=()=>{audioDialog.showModal();audio.play('ui_click','ui');};
+$('audio-button').onclick=()=>{for(const el of audioDialog.querySelectorAll('input[type=range]')){el.value=String(Math.round(audio.settings()[el.dataset.audio]*100));el.nextElementSibling.textContent=el.value+'%';}audioDialog.showModal();audio.play('ui_click','ui');};
 $('audio-close').onclick=()=>audioDialog.close();
 for(const el of audioDialog.querySelectorAll('input[type=range]')){
  el.value=String(Math.round(audio.settings()[el.dataset.audio]*100));
@@ -297,7 +315,7 @@ window.addEventListener('pagehide',onPageHide);
 window.addEventListener('pageshow',onPageShow);
 reducedMotion.addEventListener('change',onPreferenceChange);
 function dispose(){
-  if(disposed)return;disposed=true;audio.dispose();document.removeEventListener('pointerdown',unlockAudio,true);document.removeEventListener('keydown',unlockAudio,true);session.dispose();renderer.dispose();presentation.reset();
+  if(disposed)return;disposed=true;audio.dispose();document.removeEventListener('click',unlockAudio,true);document.removeEventListener('keydown',unlockAudio,true);session.dispose();renderer.dispose();presentation.reset();
   handObserver.disconnect();$('hand').removeEventListener('scroll',updateHandNav);
   document.removeEventListener('fullscreenchange',syncFullscreen);document.removeEventListener('webkitfullscreenchange',syncFullscreen);
   document.removeEventListener('keydown',onKeydown);document.removeEventListener('visibilitychange',onVisibilityChange);

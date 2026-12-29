@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-29",
-  "scope": "Illustrated I1 + I2.1 + I2.2 + I2.3 + I3.1 + I4.1 active assets; user reference retained privately; original derived project art; historical register preserved on backup/v2-before-illustrated-20261228",
+  "scope": "Illustrated I1 + I2.1 + I2.2 + I2.3 + I3.1 + I4.1 + I4.1a active assets; user reference retained privately; original derived project art; historical register preserved on backup/v2-before-illustrated-20261228",
   "assets": [
     {
       "path": "src/art/arena-hydra-clean.webp",
@@ -651,6 +651,17 @@
       ],
       "alpha": false,
       "origin": "Original project ImageGen; menu R5 explicitly approved 2026-12-28 and recovered from project Library. Original PNG byte-identical; interactive HTML overlays only, no external asset."
+    },
+    {
+      "path": "src/art/menu/roster-r3.png",
+      "sha256": "3c10c12f8eed322dcb557fe3dc7cc1b7f4f1a11a72db61349d9c9be1cc16a51b",
+      "bytes": 1980724,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen, roster R3 explicitly approved 2026-12-28 and recovered from project Library. Original unchanged, live overlay reads engine; no external asset."
     }
   ]
 }

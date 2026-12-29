@@ -1,3 +1,4 @@
+import {visualFormation} from './game/visual-formation.js';
 import {arenaArt,arenaPlates,bossArt,heroArt} from './illustrated-art.js';
 import {bossPose} from './game/boss-pose.js';
 import {hydraContactShadow,hydraGuard,hydraImpact,drawHydraAttack} from './hydra-effects.js';
@@ -168,14 +169,14 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     delete viewport.dataset.ultimatePhase;delete viewport.dataset.bossPose;
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
-      const boss=view.boss;
+      const boss=view.boss,orderedHeroes=visualFormation(view.heroes);
       const bossFrame=drawBoss(boss,p);
       const ultimate=active?.spec.kind==='cast'&&active.spec.pose==='ultimate';
       if(ultimate){
-        const index=view.heroes.findIndex(unit=>unit.id===active.spec.source);
+        const index=orderedHeroes.findIndex(unit=>unit.id===active.spec.source);
         if(index>=0){viewport.dataset.ultimatePhase=ultimatePose(p);drawUltimateBackdrop(ctx,{W,H,x:heroX(index),y:baseY(),h:heroHeight(),id:active.spec.source,p});}
       }
-      (view.heroes??[]).forEach((unit,index)=>actor(unit,index,p));
+      orderedHeroes.forEach((unit,index)=>actor(unit,index,p));
       if(ultimate){
         const source=boxes.find(b=>b.id===active.spec.source),targets=(active.spec.targets??[]).map(id=>boxes.find(b=>b.id===id)).filter(Boolean);
         drawUltimateEffects(ctx,{W,H,source,targets,p,id:active.spec.source});

@@ -1,5 +1,7 @@
 # Stav k 27.12.2026
 
+> 2.0 I4.1a: reálny používateľský mobilný feedback. Pôvodný schválený výber R3 (tváre postáv), stabilná prezentačná formácia všetkých 24 poradí, mobilný audio unlock a zobrazenie stavu hudby. 103/103 unit + oba buildy PASS; mobilný posluch a vizuálny retest otvorené. Ďalší I4.2a karty odmien.
+
 > 2.0 I4.1: obnovené R5 menu, skutočný progres a šestica vstupov vrátane príručky, výber 3/4, mapa s odomknutím, nastavenia a návrat z pauzy. 101/101 unit + oba buildy PASS; runtime browser QA otvorené (chýbajúca binárka/stará cache). I3.2 a I4.2 ostávajú.
 
 > 2.0 I3.1: samostatná Excel Hydra, 4 pózy, čistá aréna, reálne intencie/účinky, safe fallback. 99/99 unit, reálne browser a offline QA, zachovaný súkromný audio balík A1. Ďalší I3.2 Deadline Keeper.

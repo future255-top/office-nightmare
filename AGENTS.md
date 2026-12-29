@@ -11,6 +11,10 @@
 - Prvé MVP ostáva 4 hrdinovia, 2 bossovia, 12 štartovných + 4 odomykateľné karty, tri postavy v súboji. Po schválení prvého ilustrovaného výrezu pokračovať ďalšími vizuálmi v tom istom štýle. Nevyžadovať schválenie samostatných 3D modelov; nepredkladať zbytočné koncepty; predkladať funkčné vizuálne podbloky.
 - Externé assety len bezplatné s jasnou licenciou umožňujúcou úpravy, komerčné použitie a redistribúciu; preferovať originálne projektové ilustrácie. Evidencia pôvodu a hashov, bez skutočných mien kolegov a súkromných fotografií v public repozitári.
 
+## Poznatky z playtestu 29.12.2026
+- V menu/výbere/detailoch použiť schválené tvárou viditeľné ilustračné pózy, nie zadné bojové sprity. V boji všetky postavy smerujú dovnútra k bossovi; vizuálna formácia nezávisí od poradia klikania, engine a výpočet cieľa ostávajú podľa ID.
+- Menu hudba po povolenom dotyku/kliknutí; viditeľný stav prehrávania, neprepisovať uložené hlasitosti. Reálny posluch na mobile overiť. Odmeny musia byť skutočné ilustrované karty s aktuálnymi hodnotami, nie zoznam obyčajných tlačidiel.
+ 
 ## Vývojový workflow
 1. GitHub `future255-top/office-nightmare` je zdroj pravdy. Načítaj AGENTS, ROADMAP_2.0, PROGRESS_2.0, BACKLOG, CHANGELOG, GAMEPLAY_2.0, HEROES a BOSSES; pre 1.x ROADMAP/PROGRESS.
 2. Pokračuj v existujúcom engine na vetve `v2-3d` (historický názov vetvy, vizuál je už 2D). Zachovaj fungujúce mechaniky, príbeh, uloženia a separáciu 1.x. Nemeň balans bez zadania.
