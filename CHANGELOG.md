@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 – I4.R7: nový Chronos návrh s kontrolou celej anatómie
+- R6 odmietnutý: pomocná zadná ruka pôsobila oddelene od ramena a predlaktia. R7 vytvorený odznova podľa pôvodného `chronos-idle.webp` a arény `arena-hydra-clean.webp`, nie editáciou R6.
+- Všetkých 16 snímok (312 × 312, 200 ms, 3,2 s) úspešne dekódovaných a skontrolovaných na kontaktnom hárku **pred predložením GIF**. Nezosielajúca ruka kopíruje pôvodný postoj, lakťom a predlaktím je súvisle vedená k zadnému boku; nevzniká osamotená dlaň pred pásom. Časť zápästia/dlane je prirodzene za trupom, preto sa skrytá anatómia nedá priamo overiť. Zosielajúca ruka má mierny pohyb lakťa, zdroj útoku je v rovnakej dlani, chodidlá ukotvené; účes, okuliare, brada, oblečenie, Σ prívesok vizuálne zodpovedajú originálu, nie pixelovo identická kópia.
+- R7 je iba GIF návrh na schválenie, nič nenasadené. Aegis/Ember a produkčná implementácia zostávajú otvorené.
+
 ## 2026-12-29 – I4.R6: nový Chronos motion návrh, anatomická kontinuita
 - R4 (veľké neprirodzené pohyby) a R5 (neprirodzené zmeny rúk) používateľ odmietol; upozornil aj na zmenu účesu. R6 vytvorený odznova z originálneho `chronos-release.webp` a čistej arény, nie editáciou R5.
 - Nový 312 × 312 GIF, 16 × 200 ms (3,2 s); všetkých 16 snímok dekódovaných a vizuálne kontrolovaných. Prsty, zápästia a smer dlane sú výrazne stabilnejšie, chodidlá ukotvené; červený Σ prívesok viditeľný, mikroreakcia tela. Pri výboji žiara prekrýva časť prstov, preto nemožno tvrdiť pixelovo identickú anatómiu/účes vo všetkých snímkach. Návrh nie je produkčný asset.

@@ -1,5 +1,8 @@
 # Office Nightmares – pravidlá projektu
 
+## Anatomická kontrola I4.R7 (29.12.2026)
+- Kontrolovať celé končatiny, nielen prsty: rameno → lakeť → predlaktie → zápästie → dlaň, aj pomocnú ruku pri boku. Žiadne osamotené ruky alebo premeny anatomického napojenia počas GIF. Každú snímku vizuálne overiť pred predložením, uviesť neviditeľné časti. R7 vychádza z originálneho idle postoja, nie odmietnutých výstupov.
+
 ## Pohybové pravidlo I4.R6 (29.12.2026)
 - Chronosov pôvodný účes podľa aktívneho schváleného sprite, okuliare, brada, oblečenie a červený Σ prívesok sú identitné konštanty. Pri animácii sa nesmie meniť anatómia prstov, počet prstov, silueta dlane či zápästia medzi snímkami. Prirodzený minimálny pohyb: stabilné chodidlá, mierne pokrčenie kolien a reakcia trupu/ramien proti konkrétnemu výboju alebo nárazu; žiadne posúvanie, prehnané gestá ani náhodná zmena ruky, z ktorej vychádza kúzlo. Ak sekvencia zlyhá, vytvoriť nový návrh podľa originálu, nie opravovať odmietnutý GIF. Pred produkciou schváliť ukážku; po schválení kontrolovať každú snímku.
 

@@ -1,0 +1,16 @@
+{
+  "revision": "I4.R7",
+  "status": "draft_pending_approval",
+  "source": "original chronos-idle.webp + arena-hydra-clean.webp; no R6 edit",
+  "generatedFile": "exec-4f09d1ca-f8ef-456f-a574-2b99e2f0d987.gif",
+  "resolution": [
+    312,
+    312
+  ],
+  "frames": 16,
+  "frameMs": 200,
+  "sha256": "54c37a6982e94de47622ce246ec3fc65f61c95954f34efc436a1bef1ea71c28e",
+  "qa": "all 16 decoded, inspected before display; rear noncasting arm continuous visible elbow/forearm to hip, no floating palm; wrist partly obscured by torso, not directly verifiable; pose and original hair/pendant consistent in visual review; no pixel-perfect claim",
+  "assetLocation": "generated preview saved separately; binary not committed",
+  "deployment": "none"
+}
