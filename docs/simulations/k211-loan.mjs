@@ -15,14 +15,17 @@ export const cases={
  StressII:[1,2,'+r',[22,16,14]]
 }
 export const living=s=>s.life.filter(Boolean).length
-export function arena(name,penalty=1){
- const [boss,level,prize,hp]=cases[name]
- const a=training({team:0,handSize:5,keeper:profile(),prize,matrixPower:matrix.value,rememberRedirect:true})
+export function arena(name,penalty=1,config=null){
+ const [boss,level,prize,hp]=config?[config.boss,config.prize==='+r'?2:1,config.prize,config.hp]:cases[name]
+ const a=training({team:config?.team??0,handSize:5,keeper:profile(),prize,matrixPower:matrix.value,
+  ...config?.rewardPowers,rememberRedirect:true})
+ // When Maticový súčin replaces slot r, the slot must no longer issue a loan.
+ const hasLoan=a.deck.includes('r')&&a.active('r')==='r'
  if(name.startsWith('Stress')){a.life[1]=24;a.life[2]=21}
  assert.equal(a.up('r'),level===2)
  const begin=seed=>({...a.begin(boss,boss?keeperSeed(seed):seed,hp),loan:0})
  function cast(s,k,aim=0){
-  if(k!=='r')return a.cast(s,k,aim)
+  if(k!=='r'||!hasLoan)return a.cast(s,k,aim)
   const i=s.hand.indexOf(k)
   assert(i>=0&&s.e>=1&&s.life[1]>0&&!s.loan&&!over(s))
   s.hand.splice(i,1)
@@ -61,7 +64,7 @@ export function arena(name,penalty=1){
   const move=(x,k,i,used)=>{
    const z=branch(x)
    cast(z,k,i)
-   steps.push([k,i]);visit(z,used||k==='r');steps.pop()
+   steps.push([k,i]);visit(z,used||(hasLoan&&k==='r'));steps.pop()
   }
   function visit(x,used){
    const y=branch(x)
@@ -74,7 +77,7 @@ export function arena(name,penalty=1){
     if(!best[k]||score>best[k].score)best[k]={seq:steps.slice(),score,fallen,win:!y.boss}
    }
    save(used?'yes':'no')
-   if(steps[0]?.[0]==='r')save('first')
+   if(hasLoan&&steps[0]?.[0]==='r')save('first')
    if(!x.e||!x.boss)return
    for(const k of x.hand){
     if(a.cost(k)>x.e)continue
@@ -84,7 +87,7 @@ export function arena(name,penalty=1){
    for(const i of alive)if(a.available(x,i))move(x,'!'+i,0,used)
   }
   visit(s,false)
-  assert(!!best.yes===s.hand.includes('r')&&!!best.first===!!best.yes)
+  assert(!!best.yes===(hasLoan&&s.hand.includes('r'))&&!!best.first===!!best.yes)
   memo.set(id,best);return best
  }
  function pick(p,mode){

@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – K2.12b · Prvé porovnanie kariet
+
+[K2.12b](docs/K2_12B_VYSLEDKY.md) preveril 16 kariet na I aj II, všetkých 120 dvojíc a zostavy s Elixir. Na prepracovanie odporúčame ako prvú Kontrolu duplicít pri zachovaní jediného priameho útoku Aegis. K2.12c má otestovať náhrady pred zmenou ilustrácií. Požičaný čas ostáva schválený pre A3.2. Bez nasadenia.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 Používateľ schválil Požičaný čas I a II. [K2.12a](docs/K2_12_KONTROLA_KARIET.md) určuje kontrolu užitočnosti a podobnosti pre všetky sady. Overené pravidlá na kontrolných prípadoch K2.11. Ďalej preveriť zostavy s Elixir a prvých 16 kariet. Bez nasadenia.

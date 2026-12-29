@@ -8,6 +8,8 @@
 
 ## K2.12b · Čo hráč získa
 
+[Prvých 16 kariet a 120 dvojíc](K2_12B_VYSLEDKY.md) je preverených v simulátore. Ďalšie sady pridať pri návrhu každého nového hrdinu.
+
 1. Pre každú kartu evidovať ID, hrdinu, cenu, cieľ, účinok, dôvod na jej zahranie aj dôvod počkať. Testovať samostatne a s ďalšími hrdinami, pri normálnych aj nízkych HP. Pri Požičanom čase doplniť zostavy s Elixir.
 2. V rovnakých rozdaniach porovnať hru s kartou a bez možnosti ju použiť. Zachovať pozíciu v balíku. Sledovať príležitosti, použitie, víťazstvá, prežitie celej zostavy, záchranu pred pádom, dĺžku boja a zmenu výsledku ďalšieho ťahu. Samotná frekvencia nestačí. Vzácna záchrana družiny má hodnotu. Zachytiť aj karty hrané bez rozmýšľania.
 3. Dvojice porovnávať vnútri sady aj naprieč hrdinami podľa rozhodnutia hráča, načasovania, cieľa, ceny, podmienky a následku. Odlišná kresba, názov či sila samy osebe nezabezpečia odlišnú hrateľnosť. Zohľadniť úlohu jediného dostupného útoku, liečenia a obrany v konkrétnej zostave.

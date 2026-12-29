@@ -1,9 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.12b · Prvé porovnanie kariet
+
+- [x] [Skontrolovať 16 kariet a 120 dvojíc](docs/K2_12B_VYSLEDKY.md), vrátane oboch úrovní a zostáv s Elixir.
+- [ ] K2.12c – porovnať nový útok Aegis so súčasným, preveriť Maticový súčin ako odmenu, Katalyzátor bez Ember a načasovanie Doplnenia hodnôt. Žiadnu zmenu nebrať ako schválenú len podľa frekvencie hrania.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 - [x] Zaradiť [K2.12](docs/K2_12_KONTROLA_KARIET.md) do pracovného postupu pred A3.
-- [ ] K2.12b – zmerať užitočnosť prvých 16 kariet, porovnať dvojice aj medzi hrdinami a otestovať Požičaný čas s Elixir.
+- [x] K2.12b – zmerať užitočnosť prvých 16 kariet, porovnať dvojice aj medzi hrdinami a otestovať Požičaný čas s Elixir.
 - [ ] K2.12c – zoradiť kandidátov od najmenej prínosných, navrhnúť zaujímavejšie náhrady a preveriť obe úrovne proti pôvodným kartám.
 - [ ] Pri každom novom hrdinovi a po dokončení všetkých desiatich zopakovať kontrolu všetkých kariet aj s novými bossmi.
 

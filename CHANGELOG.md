@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.12b · Prvé porovnanie kariet
+
+Pridané [porovnanie 16 kariet](docs/K2_12B_VYSLEDKY.md), všetkých dvojíc a zameniteľných slotov odmien. Simulátor K2.11 podporuje v oddelenej skúške aj zostavy s Elixir a Maticový súčin v slote pôžičky. Pôvodné výsledky reprodukované, hra ostáva bez zmeny.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 Schválená náhrada Náhodnej vzorky Požičaným časom v návrhu. [K2.12](docs/K2_12_KONTROLA_KARIET.md) dopĺňa opakovanú kontrolu užitočnosti a podobnosti kariet pred tvorbou ich animácií.
