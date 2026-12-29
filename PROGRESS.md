@@ -1,5 +1,7 @@
 # Stav k 27.12.2026
 
+> Volt, Nexus a Nox – spoločný R2 výslovne schválený používateľom 29.12.2026. Doplnene dve nové súkromné prehľadové ilustrácie všetkých 10 hrdinov (civilná a magická), obe v poradí Chronos/Aegis/Ember/Elixir/Oracle a Hex/Aurora/Volt/Nexus/Nox. Prehľady sú návrhy, individuálne schválené predlohy majú prednosť; nejde o produkčné sprity či rozšírenie MVP. Bez zmeny enginu, buildu či nasadenia.
+
 > Používateľ výslovne upresnil: **Nox má dvojicu magických dýk, Hex má knižku, nie dýky**. Nox – tieňové dýky, konkrétny dizajn ešte schváliť. Hex R2 zostáva nezmenená. Bez zmeny herného buildu alebo pravidiel.
 
 > Vizuálny roster 2.0: Nexus má podľa novej požiadavky kúzelnú palicu, jej konkrétny vzhľad a farebný podpis ešte predložiť na schválenie. Volt zostáva blesková mágka (overené v 1.x engine), nový vzhľad a VFX ešte navrhnúť. Žiadny zásah do mechaník, assetov ani nasadenia.
