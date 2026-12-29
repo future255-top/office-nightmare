@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
+
+- [x] Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.
+- [x] [K1.5 · Pasívky, ulti a odmeny](docs/K1_5_ULTI_A_ODMENY.md) – návrh a skúška prvých štyroch hrdinov vrátane kontroly posledného útoku a porovnania II s NEW.
+- [ ] Vyhodnotiť spätnú väzbu na spoločné nabitie, limit jednej ulti na súboj, hodnoty pasívok a výmenu kariet. Potvrdiť efekty pred produkciou animácií.
+- [ ] K1.6 – porovnať 4, 5 a 6 kariet, tempo s odmenou aj bez nej, prenos zdravia a rôzne štýly hrania. Udržať Hydru ľahkú a Nadčas B. Pri Keeperovi preveriť najmä rozdiel medzi zostavami s Aegis a bez nej a cenu doberania kariet. Pridať skúšku s hráčmi.
+
 ## 2026-12-29 – K1.4.1 · prvá výmena
 
 - [x] Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.

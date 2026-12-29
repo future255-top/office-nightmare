@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
+
+Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá. Tento smer má prednosť pred starším porovnaním A/B. V [tréningu K1.5](docs/K1_5_ULTI_A_ODMENY.md) aj použitie ulti môže minúť poslednú energiu a zmeniť avízo skôr, než hráč potvrdí výber. Produkčná hra ostáva nezmenená.
+
 ## 2026-12-29 – K1.4.1 · prvá výmena
 
 Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.

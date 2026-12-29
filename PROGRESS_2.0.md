@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
+
+Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.
+
+[K1.5 · Pasívky, ulti a odmeny](docs/K1_5_ULTI_A_ODMENY.md) skúša v samostatnom tréningu štyri pasívky, štyri ultimátky, 12 vylepšení II a 4 karty NEW. Návrh používa 6 bodov spoločného nabitia, cenu 2 energie a jednu ulti za tím na súboj. K1.5 čaká na pripomienky. Nasadená verzia 13 bez zmien.
+
+Overená záloha pred prácou a zhoda dist s v13. Testy hry 120/120, 72 000 simulácií, 792 kontrolných súbojov cez tréning, 582 simulovaných stlačení v HTML. Fyzický mobil a skúšky s hráčmi ostávajú otvorené. Predchádzajúci checkpoint `d7cacdc4a832bd9841fa80f84247da4d93450a4d`.
+
 ## 2026-12-29 – K1.4.1 · prvá výmena
 
 Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.

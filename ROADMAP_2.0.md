@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
+
+[K1.5 · Pasívky, ulti a odmeny](docs/K1_5_ULTI_A_ODMENY.md) je pripravený na vyskúšanie. Schválený variant Nadčasu B ostáva základom testov druhého bossa. Nasleduje K1.6 s rôznymi veľkosťami ruky, zostavami a vplyvom odmeny. Obťažnosť merať aj podľa ceny chýb a strát hrdinov. K2 až po výbere mechaník. Bez nasadenia.
+
 ## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
 
 [K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) je návrh v rámci K1. Záväzné je taktické poradie a vlastná ultimátka každého hrdinu. Poradie musí byť odvoditeľné z textu kariet a zámeru bossa. Pred K2 vybrať efekty a voľby postupu kampaňou, potom v rovnakých situáciách porovnať rôzne veľkosti ruky. Všetky konkrétne hodnoty čakajú na schválenie.

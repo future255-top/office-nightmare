@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
+
+Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.
+
+[K1.5 · Pasívky, ulti a odmeny](docs/K1_5_ULTI_A_ODMENY.md) pridáva [izolované pravidlá](docs/simulations/k15-rules.mjs), kontroly a merania. Tréning obsahuje prechod Hydra → odmena → Keeper. V skúšobnej ponuke NEW nemožno vymeniť posledný útok hrdinu za čisto podpornú kartu. Bez úprav aktívnej hry, audia alebo nasadenia.
+
 ## 2026-12-29 – K1.4.1 · prvá výmena
 
 [K1.4.1 · Prvá výmena a Nadčas](docs/K1_4_1_PRVA_VYMENA.md) pridáva skúšobné účinky Elixir a porovnanie Nadčasu A/B v izolovanom tréningu. [Simulácia](docs/simulations/k141-rescue.mjs) používa spoločné pravidlá s K1.4. Pôvodný výstup K1.4 pre 5 000 miešaní sa zhoduje. Bez zmeny Hydry, herného kódu či nasadenia.
