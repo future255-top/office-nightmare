@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
+
+Súkromný Android build `2.0-test.13.2` (13002) zachováva identifikátor aplikácie, podpis, uloženia aj bojovú logiku. V `v2/src/battle-ui.css` sa priestor pre výrez vyhradzuje okolo celej hry. Dlhý názov karty Ochrana dátového skladu II sa pri 1280 × 720 zmestí do hlavičky. Nový test `safe-area-browser.mjs` overuje aj dotyky na krajoch tlačidiel. Test orientácie používa aktuálny prológ a mobilný test schopnosti Elixir začína s profilom po jej záchrane. Bez webového nasadenia.
+
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 Schválená [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). Samostatná animácia [A3.3](docs/A3_3_SUCET_HODNOT.md) obsahuje obojručné zoslanie znaku Σ, samostatné odpálenie dávok ohňa, zásah Presného súčtu, reakcie Hydry a priehľadný štít so zobrazením jeho zostatku. Náhľad vynechá ďalší projektil po porážke. Zdroj aj testy sú v `docs/simulations/a33-*`. Klient, nasadenie, hudba a uložené kampane ostali bez zmeny.

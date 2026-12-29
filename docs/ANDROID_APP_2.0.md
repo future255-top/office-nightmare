@@ -1,6 +1,14 @@
 # Office Nightmares 2.0 – Android aplikácia
 
-Stav 30.12.2026: schválený vizuál ikony, požiadavka na vytvorenie aplikácie zapísaná. Android projekt, APK a AAB ešte neexistujú v rámci tohto bloku. Žiadne nasadenie.
+## AND3.1 · Súkromný Android test 30.12.2026
+
+Prvá testovacia aplikácia použila lokálny Android WebView. Aktualizácia `2.0-test.13.2` zvyšuje `versionCode` z 13001 na 13002. Identifikátor `sk.futuregaming.officenightmares.test`, podpisový certifikát, pôvod lokálneho obsahu, natívny kód a herný JavaScript zostali rovnaké. APK ani podpisové údaje nepatria do verejného repozitára. Capacitor a AAB ostávajú v pláne.
+
+- Základom je `npm run build` v `v2/`. V súkromnej kópii pre APK má `playtest.html` na prvku `html` príznak `data-standalone="true"`.
+- Bezpečné odstupy sa uplatnia na vonkajšie okraje. Ak je v bočných pásoch dosť miesta, stred aj veľkosť bojiska sa zachovajú. Pri menšej dostupnej ploche sa podľa nej nastavia rozhranie a aréna spoločne.
+- Regresiu po zostavení spustí `node tests/safe-area-browser.mjs` v `v2/`. Test využíva emuláciu výrezu v Chromium. Kontrola zabalených súborov samostatne prešla v ôsmich rozloženiach.
+- Overený podpis v2/v3 a zarovnanie. SHA-256 APK je `cc5913bf2858a4e8a908632f2c906dc6cbf50b4f87248c0deb7e50157ce71a51`.
+- Na zariadení ešte overiť aktualizáciu pôvodnej aplikácie, stav kampane a dostupnosť tlačidiel s výrezom na oboch stranách. Prerušený súboj sa podľa existujúcich pravidiel opakuje od prvého ťahu. Žiadne nasadenie na web ani do obchodu.
 
 ## Oficiálna ikona
 ![Schválená ikona R5 č. 1](visuals/office-nightmares-icon-r5-1.png)

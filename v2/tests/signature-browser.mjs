@@ -1,14 +1,23 @@
 import assert from 'node:assert/strict';
 import {preview} from 'vite';
 import {chromium} from 'playwright';
+import {createProfile} from '../src/game/campaign.js';
+import {PROFILE_KEY} from '../src/game/profile-storage.js';
 const server=await preview({root:new URL('..',import.meta.url).pathname,preview:{host:'127.0.0.1',port:0}});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,headless:true});
 const url='http://127.0.0.1:'+server.httpServer.address().port+'/battle.html';
 try{
  for(const alternate of [false,true]){
-  const context=await browser.newContext({viewport:{width:alternate?844:1280,height:alternate?390:720},hasTouch:alternate,isMobile:alternate});
+  // Elixir joins only after her rescue and the first victory. Seed the mobile
+  // context once so the later reset still exercises a genuine fresh profile.
+  const rescued={...createProfile('mobile-rescue'),rescue:'Elixir',completed:[1],
+    nextBattleId:2,revision:4,rewards:[{level:1,kind:'upgrade',cardId:'chrono-rez'}]};
+  const storageState=alternate?{cookies:[],origins:[{origin:new URL(url).origin,
+    localStorage:[{name:PROFILE_KEY,value:JSON.stringify(rescued)}]}]}:undefined;
+  const context=await browser.newContext({viewport:{width:alternate?844:1280,height:alternate?390:720},hasTouch:alternate,isMobile:alternate,storageState});
   const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(url);await p.getByRole('button',{name:'Nový profil',exact:true}).click();
+  await p.goto(url);
+  if(!alternate)await p.getByRole('button',{name:'Nový profil',exact:true}).click();
   if(alternate){await p.locator('.qa-roster input[value="chronos"]').uncheck();await p.locator('.qa-roster input[value="elixir"]').check();}
   await p.getByRole('button',{name:'Excel Hydra',exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('.arena').dataset.artReady==='true');

@@ -5,7 +5,28 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
 [hidden]{display:none!important}
-.battle-shell{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);display:grid;grid-template-rows:6.25% minmax(0,1fr) 25.5%;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);overflow:hidden;background:#101b2e;position:relative;container-type:inline-size}
+/* Keep the cutout in the outer gutters. Equal flexible tracks center the game
+   until one edge needs more space. Never add insets inside the combat grid. */
+body{
+  --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  --usable-width:calc(100vw - var(--safe-left) - var(--safe-right));
+  --usable-height:calc(100dvh - var(--safe-top) - var(--safe-bottom));
+}
+@media (orientation:landscape){
+  body{
+    height:100dvh;
+    grid-template-columns:minmax(var(--safe-left),1fr) auto minmax(var(--safe-right),1fr);
+    grid-template-rows:minmax(var(--safe-top),1fr) auto minmax(var(--safe-bottom),1fr);
+  }
+  .battle-shell{grid-area:2/2}
+}
+.battle-shell{
+  --scene-width:min(var(--usable-width),calc(var(--usable-height) * 16 / 9));
+  --stage-width:var(--scene-width);
+  width:var(--stage-width);height:min(var(--usable-height),calc(var(--usable-width) * 9 / 16));
+  display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;background:#101b2e;position:relative;container-type:inline-size
+}
 .fight-top{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;gap:1%;padding:0 2.7%;background:linear-gradient(180deg,#17263b 0%,#101b2c 80%,#202c3c);border-bottom:2px solid #526079;box-shadow:0 2px 6px #000b;z-index:2;min-height:0}
 .turn-panel{min-width:0;display:flex;align-items:center;gap:1.75cqw;text-shadow:0 2px 2px #000;font-size:clamp(10px,1.28cqw,20px);font-weight:800;white-space:nowrap;position:relative}
 .turn-panel span{border-left:1px solid #66717f;padding-left:1.8cqw}
@@ -89,10 +110,9 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
 /* I1.1 – stable illustrated card rail. Dimensions depend on the viewport, never
    on hand length. The small-screen floor protects readable names and effects. */
 .battle-shell{
-  --stage-width:min(100vw,177.7778dvh);
   --card-width:clamp(98px,calc(var(--stage-width)*.1225),180px);
   --card-height:max(120px,calc(var(--card-width)*1.06));
-  width:var(--stage-width);grid-template-rows:max(32px,6.25%) minmax(0,1fr) max(27%,calc(var(--card-height) + 14px));
+  grid-template-rows:max(32px,6.25%) minmax(0,1fr) max(27%,calc(var(--card-height) + 14px));
 }
 .fight-top{grid-template-columns:29% minmax(0,1fr) 29%;gap:1%;padding:0 2%}
 .intent-panel{gap:clamp(3px,.55cqw,9px)}
@@ -113,6 +133,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
 .card-btn[data-selected=true]{border-color:#9aeaff;box-shadow:0 0 0 1px #36d8ff,0 0 9px #00bfff,inset 0 0 0 1px #e2fbff}
 .card-name{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px;padding:2px 3px 2px 1px;line-height:1.12;font-size:clamp(10px,1.05cqw,15px);letter-spacing:-.02em;overflow:visible;min-height:0}
 .card-title,.card-name>span:last-child{margin:0;min-width:0;text-wrap:balance;overflow-wrap:normal;word-break:normal}
+/* Keep the longest rank-II title inside its header without shrinking mobile text. */
+.card-btn[data-card-id="aegis-sklad"][data-rank="2"] .card-title{font-size:clamp(10px,.92cqw,14px);line-height:1.04}
 .cost{position:static;align-self:start;margin:0;width:clamp(18px,2.15cqw,30px);height:clamp(18px,2.15cqw,30px);border-width:1.5px;font-size:clamp(12px,1.5cqw,22px);line-height:1}
 .card-art img{object-fit:cover;object-position:center center}
 .card-effect{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;padding:2px 1px;font-size:clamp(10px,1.12cqw,16px);line-height:1.1;letter-spacing:-.025em}
@@ -128,7 +150,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
 /* Widen only the HUD/rail on short phones using the previous side gutters.
    The painted combat field keeps its original centered landscape width. */
 @media (orientation:landscape) and (max-height:450px){
-  .battle-shell{--scene-width:min(100vw,177.7778dvh);--stage-width:min(100vw,max(var(--scene-width),730px));background:linear-gradient(90deg,#0b1422,#15253b 50%,#0b1422)}
+  .battle-shell{--stage-width:min(var(--usable-width),max(var(--scene-width),730px));background:linear-gradient(90deg,#0b1422,#15253b 50%,#0b1422)}
   .arena{width:var(--scene-width);justify-self:center}
 }
 @media (orientation:landscape) and (max-height:450px){

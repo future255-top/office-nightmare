@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
+
+Záloha pred úpravou je vo vetve `backup/v2-before-android-insets-20261230` na `ae355c32`. Obnovený produkčný build sa zhodoval s pôvodným APK po zapnutí jeho príznaku `data-standalone`. V simulácii 891 × 411 s ľavým výrezom 36 CSS px presahovali pravé okraje tlačidiel pre koniec ťahu a pauzu o 27 a 21 px. Po úprave ostáva rezerva 9 a 15 px. Bojisko, horný panel aj karty používajú rovnakú dostupnú šírku.
+
+Prešli produkčný build, 120/120 testov, `npm run test:browser` vrátane 12 rozložení s rôznymi okrajmi, kontroly podpisu a zarovnania APK. V Chromium sa pri výmene obsahu starého APK za nový na rovnakom pôvode načítal nezmenený profil. Prešiel opakovaný súboj, pauza, zvukové menu, tri útoky a druhý ťah proti Hydre so 43/80 HP. [Podrobnosti](docs/ANDROID_APP_2.0.md). Zostáva inštalácia cez starú verziu a kontrola na fyzickom Androide. Nasadenie na web aj návrhy A3 ostali bez zmeny.
+
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 Používateľ schválil [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). [A3.3](docs/A3_3_SUCET_HODNOT.md) čaká na posúdenie. Chronos spojí čísla z oboch dlaní do Σ. Priamy zásah, odpálenie horenia a Presný súčet majú samostatné reakcie. Štyri ukážky v poradí videa odoberú Hydre 10, 20, 9 a 22 HP. Tretia odstráni aj jej štít 11. Úroveň II pri Hydre je iba porovnanie.

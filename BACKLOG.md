@@ -1,5 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
+
+- [x] Reprodukovať orezanie, opraviť rozloženie a pripraviť podpísanú [aktualizáciu APK 13.2](docs/ANDROID_APP_2.0.md). Overiť ľavý aj pravý výrez, dotykové ovládanie a načítanie profilu v simulácii.
+- [ ] Na fyzickom Samsungu Galaxy A36 overiť inštaláciu cez 13.1 bez odinštalovania, postup kampane, pauzu a koniec ťahu pri otočení mobilu na obe strany.
+
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 - [x] Zaznamenať schválenie A3.2. V [A3.3](docs/A3_3_SUCET_HODNOT.md) porovnať Súčet hodnôt samostatne, po Prehriatí, proti štítu a na úrovni II. Preveriť aj porážku bossa pred posledným efektom.
@@ -17,7 +22,7 @@
 - [x] Schváliť a archivovať [ikonu R5 č. 1](docs/visuals/office-nightmares-icon-r5-1.png).
 - [ ] AND1: pripraviť samostatný Capacitor wrapper bez zmeny enginu.
 - [ ] AND2: ikona aplikácie, intro, landscape/fullscreen, offline a mobilné funkcie.
-- [ ] AND3: vyrobiť APK, otestovať fyzický Android a aktualizáciu so zachovaním progresu.
+- [ ] AND3: dokončiť fyzický test aktualizácie APK a zachovania progresu podľa AND3.1.
 - [ ] AND4: opakovateľný APK build, neskôr AAB a príprava Google Play, iba po schválení.
 
 Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podbloky ani nasadenie bez pokynu.

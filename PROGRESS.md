@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
+
+Pripravená je súkromná [aktualizácia 2.0-test.13.2](docs/ANDROID_APP_2.0.md). Pri výreze displeja sa hra zmestí do bezpečnej plochy vrátane pauzy a tlačidla „Ukončiť ťah“. Prešlo 120 testov klienta a 12 rozložení v Chromium. Fyzickú aktualizáciu a uložený postup na telefóne treba ešte overiť. Webové verzie ani vetva 1.x sa nemenili.
+
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 Používateľ schválil [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). [A3.3](docs/A3_3_SUCET_HODNOT.md) čaká na posúdenie. Chronos spojí čísla z oboch dlaní do Σ. Priamy zásah, odpálenie horenia a Presný súčet majú samostatné reakcie. Štyri ukážky v poradí videa odoberú Hydre 10, 20, 9 a 22 HP. Tretia odstráni aj jej štít 11. Úroveň II pri Hydre je iba porovnanie.

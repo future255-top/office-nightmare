@@ -16,7 +16,18 @@ try{
   await p.locator('#orientation-fullscreen').tap();
   assert.match(await p.locator('#orientation-note').innerText(),/otoč telefón ručne/);
   await p.setViewportSize({width:844,height:390});await p.waitForFunction(()=>getComputedStyle(document.querySelector('.orientation-gate')).display==='none');
-  await p.getByRole('button',{name:'Nový profil',exact:true}).tap();await p.getByRole('button',{name:'Excel Hydra',exact:true}).tap();
+  if(path==='/'){
+    await p.locator('[data-menu=new]').tap();
+    const story=p.frameLocator('.story-frame');
+    await story.locator('#skip').tap();
+    await story.getByRole('button',{name:'Elixir'}).tap();
+    await story.locator('#confirm').tap();
+    await story.locator('#skip').tap();
+    await story.locator('#replay').tap();
+  }else{
+    await p.getByRole('button',{name:'Nový profil',exact:true}).tap();
+    await p.getByRole('button',{name:'Excel Hydra',exact:true}).tap();
+  }
   await p.waitForFunction(()=>document.querySelector('.arena').dataset.artReady==='true');
   await p.locator('[data-card-id="chrono-rez"]').tap();await p.locator('#boss-target').tap();
   await p.waitForFunction(()=>document.querySelector('#boss-health').textContent==='71 / 80'&&document.querySelector('.arena').dataset.busy==='false');
