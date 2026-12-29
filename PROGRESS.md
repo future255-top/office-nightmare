@@ -1,5 +1,9 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – S02-A R2 a kompaktnejšie ovládanie
+- S02-A (17–23 s) R1 odmietnutý používateľom pre príliš podobnú kameru a spoločný stôl. R2: otočená diagonálna kamera do inej časti open office, okná vpravo, Ember v popredí, Elixir vzadu vľavo, Aegis vzadu vpravo pri troch samostatných pracoviskách. 1672×941, SHA-256 `620137eb7b6318089470b76be26b9f853e71d8d36d3f1d7e2fc3874b57fab3f8`. Návrh R2 čaká na schválenie. Ďalšie zábery S02-B (23–29 s) a S02-C (29–34 s) ukazovať z rozličných uhlov, nie opakovať rovnaký stôl.
+- Používateľ na fyzickom mobile nahlásil príliš veľké Fullscreen/Preskočiť. Súkromný test 04b: ikonka fullscreen, drobný text Preskočiť, transparentné pozadie bez rámu, nižšia vizuálna výška. Zachované obrázky, audio a font byte-identické, JS syntax PASS; fyzický retest otvorený. Súbor Office_Nightmares_2.5D_Test_04b.html SHA-256 `4b7b339ea4fb76c4855c26d5843bed96bc921520de7cd4ac3adcb1a12a47ce88`; hra bez zmeny.
+
 ## 2026-12-29 – S01 obrazovo schválená / 2.5D-04
 - S01-C výslovne schválený používateľom; všetky tri obrazové zábery S01-A/B/C 00:00–00:17 sú schválené. S01 obrazová fáza dokončená, ďalší storyboard checkpoint S02 – Ember, Aegis, Elixir (17–34 s). Produkčné 2.5D vrstvy a retest stále otvorené.
 - Súkromný 17 s HTML test 04: tri obrázky, všetky štyri repliky ako kinetická typografia Obsidian Facets, plynulé strihy, parallax, prvých 17 s pôvodného V1, malé Fullscreen a Preskočiť hore vpravo. Testovacie preskočenie zastaví audio a ukáže koniec ukážky; v produkcii ide do existujúceho menu (nie implementované). JS syntax, simulácia časovania štyroch replík, pauzy/replay/skip, kontrola audio metadát a pôvodných obrázkov/fontu PASS. Skutočný browser a fyzický mobil ešte neoverené; fullscreen závisí od API. Bez zmeny hry či menu hudby. Súbor Office_Nightmares_2.5D_Test_04.html SHA-256 `97689b24c6fe6e836d383986d71dc848ee80e0866e9233bfb8685f5168eb5d48`.
