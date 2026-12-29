@@ -5,8 +5,26 @@
     "arena-hydra-clean.webp"
   ],
   "preview": "exec-b0783d88-ba51-473b-818c-81881efd1e80.gif",
-  "binary": "separate chat preview",
+  "binary": "chronos-motion-r8.gif",
   "sha256": "8937d22061a77699f5af3e9a3bb48d2fa579c01398e3c5400ec348ad577fa71d",
   "frames": 16,
-  "durationMs": 2880
+  "durationMs": 2880,
+  "additionalPreviews": [
+    {
+      "file": "aegis-motion-r8.gif",
+      "source": "aegis-charge.webp + arena-hydra-clean.webp",
+      "sha256": "6b62665be99742c0d93f4476e56bbf3a039e7c2c88fcfab602b63d1392d98865",
+      "durationMs": 3200,
+      "frames": 16,
+      "status": "pending approval"
+    },
+    {
+      "file": "ember-motion-r8.gif",
+      "source": "ember-charge.webp + arena-hydra-clean.webp",
+      "sha256": "15c0eb20a64f604ed1321f752cf89960caf638b8b2dc649382889b50eadbc8df",
+      "durationMs": 3200,
+      "frames": 16,
+      "status": "pending approval"
+    }
+  ]
 }

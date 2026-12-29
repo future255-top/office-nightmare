@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – I4.R8 návrhy Aegis a Ember
+Aegis oboma rukami vytvorí kryštálový štít pred telom. V snímkach 10–12 zachytí zelený zásah. Ember vpravo spojí dva plamene a vyšle vír doľava. Pôvodné charge pózy a arena-hydra-clean slúžili ako predlohy. Oba GIFy 312 × 312, 3,2 s. Všetkých 32 snímok dekódovaných a vizuálne skontrolovaných pred ukážkou. Bez viditeľného odpojenia rúk. Časť vzdialenejšieho ramena zakrytá, Ember rýchlo otočí dolnú dlaň pri výstrele. Návrhy s pozadím čakajú na schválenie spolu s Chronosom R8. Herný kód aj nasadenie bez zmeny.
+
 ## 2026-12-29 – I4.R8 Chronos obojručne
 Používateľ žiada zapojiť obe ruky a obnoviť silu a zložitosť efektu. Nový návrh z chronos-charge.webp a arena-hydra-clean.webp. Obe dlane obklopujú číselnú špirálu, vrstvené jadro Σ a široký výboj. GIF 312 × 312, 2,88 s. Vizuálne skontrolovaných všetkých 16 snímok pred ukážkou. Prívesok viditeľný, bez oddelenej dlane, vzdialenejšie rameno čiastočne za trupom. Čaká na schválenie. Hra aj nasadenie nezmenené.
 

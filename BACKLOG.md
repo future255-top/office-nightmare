@@ -4,7 +4,7 @@
 - [ ] P4 – vizuálne hodnotenie V2 a kontrola na zariadení.
 
 - [x] I4.R6 – predložený, odmietnutý kvôli opticky odpojenej pomocnej ruke.
-- [ ] I4.R8 nahrádza R7. Schváliť obojručný Chronosov návrh s plnou silou výboja, následne Aegis/Ember a produkčné sekvencie.
+- [ ] I4.R8 – schválenie ukážok Chronos, Aegis a Ember. Pri Ember overiť plynulosť otočenia dlane. Následne produkčné sekvencie, kotvenie na dlane a test v boji.
 
 - [x] I4.R3.0: 5 grafických návrhov + 3 pohybové GIF štúdie (48 odlišných snímok), QA a vizuálny review. Čaká na schválenie, nič nenasadené.
 - [ ] I4.R3.1–3: po schválení samostatné produkčné transparentné sekvencie Chronos, Aegis, Ember (ručne merané palm anchors pre každý frame, správny cieľ, osvetlenie, fade/impact, prívesok); neprehrávať kompozitné GIFy.

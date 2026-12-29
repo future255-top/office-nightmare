@@ -1,6 +1,6 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
-**I4.R8** – obojručná verzia Chronosovho kúzla čaká na schválenie. Zachovať matematické symboly, vrstvené jadro a silný lúč.
+**I4.R8** – obojručný výboj Chronosa, kryštálový štít Aegis a ohnivý vír Ember sú predložené na schválenie. Potom samostatná integrácia a testy.
 
 **Prioritná vizuálna revízia I4.R3 (29.12.2026):** používateľ neschválil efekty, víťazný panel a Hydra intent vo v10. I4.R3.0 – návrhy + tri pohybové štúdie predložené; po schválení I4.R3.1 Chronos, .2 Aegis, .3 Ember, .4 Hydra HUD, .5 odmeny, .6 vizuálne a funkčné testy/deploy. Ďalšie rozširovanie vizuálov až po tejto revízii. Samostatná vetva príbehu pokračuje nezávisle.
 
