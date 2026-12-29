@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – P3.1: úvodný záber prológu
+- [STORYBOARD_2.0.md](STORYBOARD_2.0.md): S01-A výslovne schválený, jednotný detailný polygonálny svet postáv aj kancelárie. S01-B návrh čaká na schválenie, S01-C otvorený. Oracle a Hex obsadené do úvodného dialógu, Chronos v pozadí. Zdrojové obrázky súkromné, rozmery a SHA-256 overené; žiadne zmeny enginu, žiadne nové runtime testy. P3 otvorené, menu audio nezmenené.
+
 ## 2026-12-29 – P1/P2: schválený prológ a soundtrack V1
 - Príbehová špecifikácia [PROLOGUE_2.0.md](PROLOGUE_2.0.md): 4-minútový temný 2.5D prológ, 10 postáv, sedem zajatých, trojica Chronos/Aegis/Ember, Architect ako finálny antagonista, všetko v interiéri kancelárie. Po titule existujúce menu (hudbu zachovať); až Nová hra spustí príbehovku 02 s výberom prvej záchrany, Hydra vždy prvá a ďalšie záchrany v pevnom poradí bez duplicít. Aktuálne 4/2 MVP nemení tento dokumentačný podblok.
 - Schválené scenár a súkromný MP3 mix V1; storyboard, presné cue, assety, implementácia a testovanie ešte otvorené. Verejný GitHub bez nových súkromných obrázkov a audia. Ďalší príbehový checkpoint P3 – storyboard; bojový checkpoint nezmenený. Dokumentačná kontrola bez behov herných testov (kód nezmenený).

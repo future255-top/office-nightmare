@@ -1,6 +1,8 @@
 # Office Nightmares 2.0 – Prológ a príbehovka 02
 **Schválené používateľom 29.12.2026.** Produkčný príbehový a vizuálny brief. Nie implementácia ani zmena aktuálneho MVP. Časové rozsahy sú pracovné strihové okná schváleného 4-minútového soundtracku; presné frame/cue body potvrdíme pri storyboarde.
 
+Priebežné obrazové checkpointy: [STORYBOARD_2.0.md](STORYBOARD_2.0.md). Celý svet dôsledne polygonálny, vrátane kancelárie a rekvizít.
+
 ## Záväzný koncept
 Bežný pracovný deň → nevysvetliteľný skript na Chronosovom počítači → kancelária sa začne prepisovať → sedem kolegov je zajatých v kryštálových väzeniach, roztrúsených po miestnostiach → prežijú Chronos, Aegis a Ember a získajú schopnosti → prejav hlavného antagonistu → odhodlanie zachrániť všetkých. Temná, vážna, epická fantasy; prirodzený kancelársky humor iba na začiatku. Celé dianie vrátane konca, bojov a presunov zostáva vo vnútri kancelárskeho komplexu (open office, chodby, zasadačky, serverovňa), nie v exteriéri ani inom fantasy svete.
 Desať hrdinov: Chronos, Aegis, Ember, Elixir, Oracle, Hex, Aurora, Volt, Nexus, Nox. Civilné a magické vizuály podľa schválených referencií v HEROES.md. Nie je potrebné vtesnať desať ľudí do jedného záberu; úvod pokryje všetkých v menších skupinách. H5–H10 sú zatiaľ pracovné replikové sloty pre Oracle, Hex, Aurora, Volt, Nexus a Nox; konkrétne priradenie pred generáciou. Žiadne skutočné mená ani súkromné zdrojové fotky v repozitári. Architect je pracovná príbehová prezývka posledného bossa The Corporate Nightmare (level 10); nejde o Query Architect (level 5) ani zmenu poradia.

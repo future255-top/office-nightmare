@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] P3.1: S01-A schválený; S01-B návrh na schválenie; S01-C a ďalšie scény otvorené. [STORYBOARD_2.0.md](STORYBOARD_2.0.md).
+
 ## Prológ / príbehovka 02 – P bloky
 - [x] P1: schválený scenár a pravidlá prvej záchrany – [PROLOGUE_2.0.md](PROLOGUE_2.0.md).
 - [x] P2: soundtrack prologu V1 schválený; pôvodné menu audio zachovať.
