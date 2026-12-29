@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+Súboje, náročnosť a kombinácie testovať interne. Používateľovi neposielať skúšobné HTML na testovanie súbojov, pokiaľ o to výslovne nepožiada. Predkladať najmä grafické návrhy, viditeľné zmeny a stručné závery. Pravidlá pre K2 vychádzajú z piatich kariet na začiatku ťahu, obnovy polovice stratených HP po výhre a Keepera so 136 HP a Posledným podpisom. Prednosť má [aktuálny záznam K2](docs/K2_1_CHRONOS.md) pred staršími alternatívami. Karty spracovať po jednom hrdinovi. Bez nasadenia.
+
 ## Voľba modelu pred vývojovým blokom
 Pred každým blokom a podblokom povedz používateľovi, ktorý model a akú úroveň rozmýšľania odporúčaš na danú prácu. Výber robí používateľ. Pre A0 a A1 odporúčanie Astra 6.3 s veľmi vysokým rozmýšľaním.
 

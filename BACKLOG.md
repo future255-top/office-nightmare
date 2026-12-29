@@ -1,12 +1,20 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+- [x] Používateľ potvrdil obnovu polovice stratených HP medzi súbojmi.
+- [x] [K2.1](docs/K2_1_CHRONOS.md) – štyri Chronosove ilustrácie, návrhy účinkov, poradia, vylepšení a pohybu, interné skúšky v troch zostavách.
+- [ ] Vizuálne posúdenie [Chronosovej sady](docs/visuals/chronos-k21-board.webp). Zaznamenať schválenie odmeny 2 × 8 a neskoršieho vylepšenia 2 × 9.
+- [ ] K2.2 – Aegis, potom Ember a Elixir po jednej sade. Ďalších šesť hrdinov podľa ich úloh. Pre každú kartu zachovať odlíšiteľný motív a preveriť náhľad účinku v tíme.
+- [ ] Počas budúcej integrácie zabezpečiť jednorazovú obnovu HP vrátane návratu z uloženia. Produkčné animácie patria do A3.
+
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
 - [x] Rozhodnutie používateľa pre 5 kariet na začiatku ťahu. Ďalšie ladenie smerovať na HP, silu a mechaniky bossov.
 - [x] [K1.6.1](docs/K1_6_1_KEEPER.md) – v samostatnom tréningu porovnať vyššie HP, silnejšie zásahy, Povinnú poradu a Posledný podpis. Pridaná skúška poradia dvoch kariet.
 - [x] Používateľ schválil Keepera so 136 HP a Posledným podpisom ako treťou akciou.
 - [ ] Na mobile posúdiť, či je zmena držiteľa Podpisu zrozumiteľná. Sledovať Maticový súčin, útok po dobre zvládnutej Hydre a prežitie trojice bez Aegis.
-- [ ] Rozhodnúť o obnove HP medzi súbojmi. Povinnú poradu ponechať ako návrh pre ďalšieho bossa.
+- [x] Obnova polovice straty je schválená. Povinná porada ostáva iba návrhom pre ďalšieho bossa.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

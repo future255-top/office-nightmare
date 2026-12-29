@@ -1,8 +1,12 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+Rozhodnutia o piatich kartách, Keeperovi a obnove polovice straty HP sú uzatvorené. [K2.1 · Chronos](docs/K2_1_CHRONOS.md) má návrh kariet a interné testy. Nasleduje K2.2 Aegis a ďalšie sady po jednom hrdinovi. Na vizuálne posúdenie posielať najmä obrázky a ukážky pohybu. Výroba bojových animácií A3 a nasadenie sú osobitné kroky.
+
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
-Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie náročnosti na jednotlivých bossov. Používateľ schválil 136 HP a Posledný podpis pre Keepera. Otvorená ostáva obnova HP po Hydre. V ďalších súbojoch používať zrozumiteľné špeciálne akcie a avízo následkov. K2 a príprava finálnych animácií ostávajú samostatné kroky. Bez nasadenia.
+Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie náročnosti na jednotlivých bossov. Používateľ schválil 136 HP a Posledný podpis pre Keepera. Obnova HP je potvrdená v K2.1. V ďalších súbojoch používať zrozumiteľné špeciálne akcie a avízo následkov. K2 a príprava finálnych animácií ostávajú samostatné kroky. Bez nasadenia.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

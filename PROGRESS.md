@@ -1,5 +1,11 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+Používateľ schválil obnovu polovice chýbajúcich HP po výhre. Každému hrdinovi sa doplní polovica jeho vlastnej straty, zaokrúhlená nahor, vrátane padlých podľa K1.6. Naďalej platí päť kariet a Keeper so 136 HP a Posledným podpisom.
+
+[K2.1 · Chronos](docs/K2_1_CHRONOS.md) má [vizuálny návrh štyroch kariet](docs/visuals/chronos-k21-board.webp) a overené pravidlá v samostatnej simulácii. Vizuál čaká na schválenie. Ďalšia sada v K2 je Aegis. Aktívna verzia 13, uloženia aj zvuky sú bez zmeny.
+
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
 Používateľ schválil pre Deadline Keepera **136 HP a Posledný podpis**. Pri 68 HP alebo menej začne druhá fáza od najbližšieho avíza. Cyklus tvorí Tlak termínu → Nadčas B → Posledný podpis. Platí 5 kariet na začiatku ťahu. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) má tento variant už predvolený. Obnova HP po Hydre ostáva otvorená. Bez nasadenia, verzia 13 ostáva nezmenená.

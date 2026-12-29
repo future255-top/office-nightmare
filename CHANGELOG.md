@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+Potvrdená obnova polovice stratených HP po víťazstve. [K2.1](docs/K2_1_CHRONOS.md) pridáva Chronosove ilustrácie a kartu odmeny s porovnaním hodnoty každého zásahu v internom simulátore. Pôvodné ID, predvolené hodnoty starších simulácií a klient zostali zachované. Bez nasadenia.
+
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
 Používateľ schválil 136 HP a Posledný podpis pre Deadline Keepera. Overené predvolené nastavenie tréningu aj hranica fáz pri 68 HP. Všetkých 120 testov pôvodnej hry prešlo. Zmena sa týka dokumentácie, bez nasadenia.

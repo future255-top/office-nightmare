@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+[Chronosova sada K2.1](docs/K2_1_CHRONOS.md) používa tri štartovné matematické kúzla a jednu výmenu. Vizuál zachováva rubínové kryštály, symbol Σ a matematické motívy. [Obrázok sady](docs/visuals/chronos-k21-board.webp) čaká na schválenie. Podoba hrdinu sa nemení.
+
 ## Schválenie kompletného rosteru 2.0 – 29.12.2026
 - Používateľ 29.12.2026 výslovne schválil obe nové súhrnné predlohy všetkých 10 hrdinov (civilnú aj magickú). Sú záväznými vizuálnymi referenciami, individuálne schválené predlohy naďalej určujú presné detaily. Produkčné pózy, VFX a integrácia šiestich postáv mimo MVP čakajú na budúce podbloky. Žiadna zmena enginu, buildu či nasadenia. Presné SHA-256 oboch prehľadov sú uvedené v sekcii Súhrnné predlohy desiatich hrdinov 2.0.
 

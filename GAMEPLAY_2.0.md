@@ -1,8 +1,14 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.1 · Chronos a obnova zdravia
+
+Po výhre sa raz doplní každému hrdinovi vrátane padlého polovica chýbajúcich HP zaokrúhlená nahor. Príklad pre Aegis je 27 → 38 zo 48 HP. Výmena karty ani opätovné otvorenie odmien nemajú poskytovať ďalšiu obnovu. Nová Elixir nastupuje s 34 HP.
+
+[K2.1](docs/K2_1_CHRONOS.md) ponecháva tri štartovné karty Chronosa a jednu odmenu. Súčet hodnôt preberá okamžité odpálenie horenia z pracovnej Predčasnej uzávierky. Maticový súčin je v návrhu K2 za 3 energie s dvomi zásahmi po 8 a po vylepšení po 9. Pôvodné testy K1 sa nemenia.
+
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
-Po rozhodnutí používateľa je základom **5 kariet na začiatku ťahu**. Zostáva doberanie do siedmich a obmedzenie počtom dostupných kariet živých hrdinov. Návrh štyroch z K1.6 už neplatí. Náročnosť riešiť úpravami bossov. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) používa ako predvolený schválený variant Keepera so 136 HP a Posledným podpisom. Každý tretí ťah preberie zvýšený zásah hrdina, ktorý ako posledný použil kartu alebo ulti. Náhľad ukáže držiteľa pred potvrdením. Obnova polovice straty po Hydre sa tu používa ako skúšobný predpoklad.
+Po rozhodnutí používateľa je základom **5 kariet na začiatku ťahu**. Zostáva doberanie do siedmich a obmedzenie počtom dostupných kariet živých hrdinov. Návrh štyroch z K1.6 už neplatí. Náročnosť riešiť úpravami bossov. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) používa ako predvolený schválený variant Keepera so 136 HP a Posledným podpisom. Každý tretí ťah preberie zvýšený zásah hrdina, ktorý ako posledný použil kartu alebo ulti. Náhľad ukáže držiteľa pred potvrdením. Obnova polovice straty zo skúšky je potvrdená v K2.1.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
