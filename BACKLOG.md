@@ -1,5 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.11 · Požičaný čas I a II
+
+- [x] [K2.11](docs/K2_11_POZICANY_CAS.md) – overiť obe úrovne, automatické zahranie pri dobraní, voľné poradie a následky dlhu.
+- [ ] Potvrdiť finálny účinok a opis druhej karty, následne preveriť zostavy s Elixir a pripraviť A3.2. V náhľade rozlíšiť cenu, čistý zisk a energiu na začiatku ďalšieho ťahu.
+
 ## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
 
 - [x] Overiť, či niekto zo štvorice obnovuje energiu, a porovnať [možnosti druhej karty](docs/K2_10_ENERGIA.md).

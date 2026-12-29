@@ -1,0 +1,628 @@
+[
+  {
+    "name": "KeeperI",
+    "save": {
+      "seed": 30019,
+      "start": {
+        "turn": 7,
+        "energy": 4,
+        "hand": [
+          "r",
+          "h",
+          "u",
+          "d",
+          "a"
+        ],
+        "life": [
+          11,
+          4,
+          9
+        ],
+        "boss": 27,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          1,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          18,
+          0,
+          0
+        ]
+      },
+      "play": [
+        [
+          "r",
+          0
+        ],
+        [
+          "h",
+          0
+        ],
+        [
+          "u",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "skip": [
+        [
+          "u",
+          0
+        ],
+        [
+          "d",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "left": {
+        "win": true,
+        "all": true,
+        "hp": 24,
+        "turn": 7,
+        "life": [
+          11,
+          4,
+          9
+        ]
+      },
+      "right": {
+        "win": true,
+        "all": false,
+        "hp": 13,
+        "turn": 8,
+        "life": [
+          0,
+          4,
+          9
+        ]
+      }
+    },
+    "cost": {
+      "seed": 30136,
+      "start": {
+        "turn": 6,
+        "energy": 4,
+        "hand": [
+          "r",
+          "h",
+          "w",
+          "v",
+          "u"
+        ],
+        "life": [
+          11,
+          20,
+          17
+        ],
+        "boss": 40,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          0,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          11,
+          19,
+          11
+        ]
+      },
+      "play": [
+        [
+          "r",
+          0
+        ],
+        [
+          "h",
+          0
+        ],
+        [
+          "w",
+          0
+        ],
+        [
+          "u",
+          0
+        ]
+      ],
+      "skip": [
+        [
+          "w",
+          0
+        ],
+        [
+          "v",
+          0
+        ],
+        [
+          "u",
+          0
+        ]
+      ],
+      "bill": {
+        "turn": 7,
+        "energy": 3,
+        "hand": [
+          "p",
+          "a",
+          "d",
+          "g",
+          "h"
+        ],
+        "life": [
+          3,
+          4,
+          9
+        ],
+        "boss": 20,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          0,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          0,
+          0,
+          18
+        ]
+      },
+      "clean": {
+        "turn": 7,
+        "energy": 4,
+        "hand": [
+          "p",
+          "a",
+          "d",
+          "g",
+          "v"
+        ],
+        "life": [
+          11,
+          4,
+          9
+        ],
+        "boss": 29,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          1,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          18,
+          0,
+          0
+        ]
+      },
+      "paidLine": [
+        [
+          "p",
+          0
+        ],
+        [
+          "d",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "freeLine": [
+        [
+          "d",
+          0
+        ],
+        [
+          "h",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "skipLine": [
+        [
+          "p",
+          0
+        ],
+        [
+          "d",
+          0
+        ],
+        [
+          "v",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "skipLife": [
+        2,
+        4,
+        9
+      ],
+      "paidLife": [
+        3,
+        4,
+        0
+      ],
+      "freeLife": [
+        3,
+        4,
+        9
+      ],
+      "left": {
+        "win": true,
+        "all": false,
+        "hp": 7,
+        "turn": 8,
+        "life": [
+          3,
+          4,
+          0
+        ]
+      },
+      "right": {
+        "win": true,
+        "all": true,
+        "hp": 15,
+        "turn": 8,
+        "life": [
+          2,
+          4,
+          9
+        ]
+      },
+      "freeResult": {
+        "win": true,
+        "all": true,
+        "hp": 16,
+        "turn": 7,
+        "life": [
+          3,
+          4,
+          9
+        ]
+      }
+    }
+  },
+  {
+    "name": "KeeperII",
+    "save": {
+      "seed": 30068,
+      "start": {
+        "turn": 7,
+        "energy": 4,
+        "hand": [
+          "r",
+          "h",
+          "a",
+          "d",
+          "p"
+        ],
+        "life": [
+          3,
+          15,
+          7
+        ],
+        "boss": 22,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          0,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          0,
+          18,
+          0
+        ]
+      },
+      "play": [
+        [
+          "r",
+          0
+        ],
+        [
+          "h",
+          0
+        ],
+        [
+          "a",
+          0
+        ],
+        [
+          "d",
+          0
+        ],
+        [
+          "p",
+          0
+        ]
+      ],
+      "skip": [
+        [
+          "h",
+          0
+        ],
+        [
+          "d",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "left": {
+        "win": true,
+        "all": true,
+        "hp": 25,
+        "turn": 7,
+        "life": [
+          3,
+          15,
+          7
+        ]
+      },
+      "right": {
+        "win": true,
+        "all": false,
+        "hp": 10,
+        "turn": 8,
+        "life": [
+          3,
+          0,
+          7
+        ]
+      }
+    },
+    "cost": {
+      "seed": 30161,
+      "start": {
+        "turn": 6,
+        "energy": 4,
+        "hand": [
+          "r",
+          "g",
+          "v",
+          "p",
+          "a"
+        ],
+        "life": [
+          6,
+          15,
+          12
+        ],
+        "boss": 34,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          0,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          11,
+          19,
+          11
+        ]
+      },
+      "play": [
+        [
+          "r",
+          0
+        ],
+        [
+          "g",
+          0
+        ],
+        [
+          "v",
+          0
+        ],
+        [
+          "p",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "skip": [
+        [
+          "g",
+          0
+        ],
+        [
+          "v",
+          0
+        ],
+        [
+          "a",
+          0
+        ]
+      ],
+      "bill": {
+        "turn": 7,
+        "energy": 3,
+        "hand": [
+          "u",
+          "h",
+          "w",
+          "d",
+          "p"
+        ],
+        "life": [
+          6,
+          1,
+          6
+        ],
+        "boss": 19,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          1,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          18,
+          0,
+          0
+        ]
+      },
+      "clean": {
+        "turn": 7,
+        "energy": 4,
+        "hand": [
+          "u",
+          "h",
+          "w",
+          "d",
+          "r"
+        ],
+        "life": [
+          6,
+          1,
+          6
+        ],
+        "boss": 25,
+        "charge": 0,
+        "usedUlt": true,
+        "shield": [
+          1,
+          0,
+          0
+        ],
+        "fire": [],
+        "intent": [
+          18,
+          0,
+          0
+        ]
+      },
+      "paidLine": [
+        [
+          "d",
+          0
+        ],
+        [
+          "u",
+          0
+        ]
+      ],
+      "freeLine": [
+        [
+          "u",
+          0
+        ],
+        [
+          "d",
+          0
+        ],
+        [
+          "p",
+          0
+        ]
+      ],
+      "skipLine": [
+        [
+          "h",
+          0
+        ],
+        [
+          "w",
+          0
+        ],
+        [
+          "r",
+          0
+        ],
+        [
+          "u",
+          0
+        ],
+        [
+          "d",
+          0
+        ]
+      ],
+      "skipLife": [
+        6,
+        1,
+        6
+      ],
+      "paidLife": [
+        0,
+        1,
+        6
+      ],
+      "freeLife": [
+        6,
+        1,
+        6
+      ],
+      "left": {
+        "win": true,
+        "all": false,
+        "hp": 7,
+        "turn": 8,
+        "life": [
+          0,
+          1,
+          6
+        ]
+      },
+      "right": {
+        "win": true,
+        "all": true,
+        "hp": 13,
+        "turn": 7,
+        "life": [
+          6,
+          1,
+          6
+        ]
+      },
+      "freeResult": {
+        "win": true,
+        "all": true,
+        "hp": 13,
+        "turn": 7,
+        "life": [
+          6,
+          1,
+          6
+        ]
+      }
+    }
+  }
+]

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.11 · Požičaný čas I a II
+
+[K2.11](docs/K2_11_POZICANY_CAS.md) porovnal obe úrovne Požičaného času na 36 000 simulovaných súbojoch. Pri rovnakom štarte proti Keeperovi vyhrali všetci traja živí 777-krát na I a 858-krát na II pri selektívnej stratégii s prahom 6. Povinné hranie vo voliteľnom poradí dosiahlo 610 a 801 z 1 000. Overené aj účinky samotnej splátky. Bez integrácie a nasadenia.
+
 ## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
 
 [A3.1 R2](docs/A3_1_R2.md) je vizuálne schválená. [K2.10](docs/K2_10_ENERGIA.md) porovnáva doberanie s obnovou energie. Pri poslednej energii návrh zmení 1 na 2. Ďalší krok je rozhodnúť o druhej karte pred prípravou jej animácie. Bez nasadenia.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.11 · Požičaný čas I a II
+
+V [skúške K2.11](docs/K2_11_POZICANY_CAS.md) platí hráč 1, získava späť 2 na I alebo 3 na II a nasledujúci ťah začína s 3 energiami. Pôžička vyžaduje aspoň 1 energiu. Výsledok podporuje selektívne hranie oboch úrovní. Skúška nemení pravidlá nasadenej hry.
+
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
 Kuchynka patrí iba za 3., 6. a 9. bossa. Schválené pravidlá [K2.9](docs/K2_9_KUCHYNKA.md) určujú na každej zastávke jedinú voľbu medzi úplným uzdravením odomknutej družiny a vylepšením jednej karty na II. Inde zostáva počas postupu bežná odmena. Zachovať obnovu polovice chýbajúcich HP z pôvodného maxima.

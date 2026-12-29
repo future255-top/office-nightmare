@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.11 · Požičaný čas I a II
+
+Pridané oddelené [skúšky Požičaného času](docs/K2_11_POZICANY_CAS.md), dve série rozdaní, kontrola splátky pri totožnej ruke a opakovateľné prípady pre obe úrovne. Klient, grafika, uloženia aj nasadená verzia bez zmeny.
+
 ## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
 
 Vizuálne schválená Absolútna hodnota R2. Pribudla samostatná [analýza energie](docs/K2_10_ENERGIA.md) s 10 500 simulovanými súbojmi a skúškou poradia kariet. Bez zmien v klientovi, pravidlách či uloženiach.

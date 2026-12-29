@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.11 · Požičaný čas I a II
+
+Používateľ odsúhlasil skúšku [Požičaného času](docs/K2_11_POZICANY_CAS.md) namiesto Náhodnej vzorky. Obe úrovne otestované mimo klienta. Pred A3.2 potvrdiť definitívnu podobu druhej karty. Bez nasadenia.
+
 ## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
 
 Používateľ schválil [animáciu A3.1 R2](docs/A3_1_R2.md). Pred A3.2 počkať na rozhodnutie o druhej karte Chronosa. [Skúška obnovy energie](docs/K2_10_ENERGIA.md) zatiaľ nemení schválené pravidlá K2.1. Bez nasadenia.

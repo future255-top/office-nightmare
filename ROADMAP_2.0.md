@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.11 · Požičaný čas I a II
+
+[A3.1 R2](docs/A3_1_R2.md) schválená. Pre A3.2 uprednostniť po potvrdení pravidiel druhej karty [Požičaný čas](docs/K2_11_POZICANY_CAS.md). Zatiaľ overené iba v simulátore.
+
 ## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
 
 [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) čaká na schválenie. Ďalšou navrhnutou kartou je Náhodná vzorka. Zapojenie do živého boja a nasadenie sú samostatné kroky.
