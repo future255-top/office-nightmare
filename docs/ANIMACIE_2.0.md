@@ -1,6 +1,6 @@
 # Animácie súbojov 2.0 – pracovný plán
 
-Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. Nasleduje A2, potom K1 a K2 pred A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
+Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je pripravená na posúdenie. Po schválení nasledujú K1 a K2 pred A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
 
 ## Technický základ
 

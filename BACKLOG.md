@@ -1,15 +1,20 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – A2 · pokojový pohyb tímu a Hydry
+
+- [x] A2 – pripraviť [samostatnú ukážku](v2/lab/a2) so všetkými tromi hrdinami a Hydrou.
+- [ ] A2 – posúdenie pohybu používateľom. Následne K1 podľa plánu. Integrácia až po schválení, nasadenie len na samostatný pokyn.
+
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
 [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) platí pre všetkých 10 hrdinov.
 
 - [x] A0 a A1 – používateľ schválil vizuálny štandard aj skúšobnú animáciu karty Súčet hodnôt.
-- [ ] A2 – mierne pohyby tímu a Hydry v pokoji.
+- [x] A2 – ukážka miernych pohybov tímu a Hydry v pokoji pripravená na posúdenie.
 - [ ] K1 – navrhnúť počet, typy a rozdelenie kariet podľa úloh hrdinov. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. Zvážiť aj úplnú náhradu všetkých 16 vrátane karty Súčet hodnôt.
 - [ ] K2 – spracovať a schváliť každú kartu vrátane nákladov, cieľa, účinku, vylepšení, ilustrácie a vlastnej animácie.
 - [ ] A3 – po kartách pripraviť pohybové ukážky, schváliť a integrovať ich. Overiť, že žiadna hrateľná karta nepoužíva náhradnú všeobecnú animáciu.
-- [ ] A6 – overiť prehrávač A1 v skutočnom prehliadači a na telefóne.
+- [ ] A6 – overiť prehrávače A1 a A2 v skutočnom prehliadači a na telefóne.
 
 ## 2026-12-29 – A1 – Chronos a Excel Hydra, skúšobná animácia
 [Ukážka A1](v2/lab/a01) nadväzuje na zálohu A0 a31359e1. Chronos oboma rukami vyčaruje Súčet hodnôt. Zásah znaku Hydry v čase 4,20 s zníži HP z 80 na 66. Šesť sekúnd, 180 snímok pri 30 fps. Vizuálne skontrolované hárky rúk bez kúzla. Vzdialenú ruku čiastočne zakrýva telo. Prešli skúšky opory, spojitosti siluety, prívesku, projekcie dlaní, kontrola polôh v Blenderi, ovládače HTML v Node, 120 testov a zostavenie. Výstup hry zhodný s lokálnou kópiou v13. Priamy test prehrávača v prehliadači a na telefóne zostáva otvorený. Bez nasadenia a zvuku.

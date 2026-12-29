@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – A2 · pokojový pohyb tímu a Hydry
+
+[A2 – pokoj na bojisku](v2/lab/a2) je samostatná 12-sekundová ukážka na schválenie. Aegis, Chronos a Ember majú odlišný rytmus pohybu, kúzla sledujú dlane. Hydra dýcha, hýbe hlavami, krídlami a chvostom a každá hlava žmurká samostatne. Prehrávač má priblíženie, spomalenie, krokovanie, vypnutie efektov a porovnanie s predlohou R2.1.
+
+Záloha pred zmenou e0e06e44. Prešli kontroly 360 snímok A2, kontrola A0 a A1, test ovládania v Node so simulovanými prvkami, 120 testov hry a zostavenie. Skontrolované hárky celého pohybu vrátane horných končatín bez efektov. Zadnú dlaň Chronosa čiastočne zakrýva telo. Zostava hry zhodná s lokálnou kópiou súkromnej v13. Priamy test v prehliadači a na telefóne zostáva otvorený. Nasadenie pozastavené.
+
 ## 2026-12-29 – Testovacie karty v K1 a K2
 
 Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. A0 a A1 zostávajú vizuálnym a animačným štandardom. Aj karta Súčet hodnôt použitá v A1 môže byť zmenená alebo vyradená. [Výber kariet pre všetkých hrdinov](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) zostáva otvorený. Súčasný prototyp ostáva hrateľný so všetkými 16 kartami. Iba dokumentácia, bez nasadenia. Mená všetkých 16 kariet overené oproti katalógu, prešlo 120 testov.

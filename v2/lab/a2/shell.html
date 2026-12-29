@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="sk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Office Nightmares · Pokoj na bojisku · A2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;color:#ffdfa4;background:#03070f;display:grid;grid-template-rows:minmax(0,1fr) auto;font:15px Georgia,serif}
+main{position:relative;display:grid;place-items:center;min-height:0}canvas{width:100%;height:100%;object-fit:contain;position:absolute;cursor:pointer}#loading{z-index:2;background:#071527;padding:12px}
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px max(5px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:linear-gradient(#10233b,#050e1d);gap:6px;border-top:1px solid #c29a52}
+button,select{color:#ffe8b8;border:1px solid #af884d;border-radius:4px;box-shadow:inset 0 0 0 2px #071323,inset 0 0 0 3px #7f633959;padding:6px 10px;cursor:pointer;min-height:38px;font:inherit;background:#0a1c30}
+#play,button[aria-pressed=true]:not(#fx){background:linear-gradient(#b26b0a,#633106);color:white;border-color:#ffe49e}
+#play{min-width:78px}#fx{min-width:100px}#compare{min-width:108px}button:hover,select:hover{color:white;border-color:white}button:disabled,select:disabled{opacity:.52}
+#time{font:14px system-ui;font-variant-numeric:tabular-nums;width:58px;text-align:center}
+input{accent-color:#ffc45a;min-width:85px;max-width:510px;flex:1;height:24px;cursor:pointer}
+@media(max-width:1010px){nav{padding:4px 5px;gap:4px;font-size:13px}button,select{padding:4px 6px;min-height:34px}#play{min-width:63px}#fx{min-width:79px}#compare{min-width:83px}#time{font-size:12px;width:47px}}
+@media(orientation:portrait){body{align-content:center;grid-template-rows:56.3vw auto}main:after{content:"Na väčší náhľad otoč telefón na šírku.";position:absolute;bottom:115%;color:#e2c481}nav{padding:10px}input{flex-basis:60%}}
+</style>
+<main><canvas id="scene" width="1672" height="941" aria-label="Pokojový pohyb tímu a Hydry. Ťuknutím pozastavíš alebo spustíš ukážku."></canvas><div id="loading">Načítavam bojisko…</div></main>
+<nav aria-label="Ovládanie ukážky">
+<select id="view" aria-label="Priblíženie"><option value="field">Bojisko</option><option value="aegis">Aegis</option><option value="chronos">Chronos</option><option value="ember">Ember</option><option value="hydra">Hydra</option></select>
+<button id="play">Pauza</button><button id="prev" aria-label="Predošlá snímka">◀</button><button id="next" aria-label="Ďalšia snímka">▶</button>
+<input id="seek" aria-label="Čas" type="range" min="0" max="360" value="0"><output id="time">0,00 s</output>
+<select id="rate" aria-label="Rýchlosť"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select>
+<button id="fx">Kúzla zap.</button><button id="compare">Predloha</button>
+<button id="full" aria-label="Celá obrazovka">⛶</button>
+</nav><script>/*BUNDLE*/</script></html>
