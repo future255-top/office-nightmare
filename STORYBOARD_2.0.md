@@ -37,8 +37,8 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 | Záber | Čas | Akcia / dialóg | Stav |
 |---|---|---|---|
 | S02-A R2 | 00:17–00:23 | Ember pri vlastnom stole: „Mám päť urgentných úloh.“ Aegis a Elixir pri svojich pracoviskách. | Schválený |
-| S02-B | 00:23–00:29 | Aegis: „Tak sa spýtaj, ktorá má najvyššiu prioritu.“ Ember: „Už som sa pýtala. Všetky.“ | Používateľ požiadal pokračovať |
-| S02-C | 00:29–00:34 | Elixir: „Aspoň v tom majú jasno.“ | Návrh čaká na schválenie |
+| S02-B | 00:23–00:29 | Aegis: „Tak sa spýtaj, ktorá má najvyššiu prioritu.“ Ember: „Už som sa pýtala. Všetky.“ | Akceptovaný pre 34 s ukážku |
+| S02-C | 00:29–00:34 | Elixir: „Aspoň v tom majú jasno.“ | Schválený |
 
 ## 2026-12-29 – S02-A R2 a kompaktnejšie ovládanie
 - S02-A (17–23 s) R1 odmietnutý používateľom pre príliš podobnú kameru a spoločný stôl. R2: otočená diagonálna kamera do inej časti open office, okná vpravo, Ember v popredí, Elixir vzadu vľavo, Aegis vzadu vpravo pri troch samostatných pracoviskách. 1672×941, SHA-256 `620137eb7b6318089470b76be26b9f853e71d8d36d3f1d7e2fc3874b57fab3f8`. Návrh R2 čaká na schválenie. Ďalšie zábery S02-B (23–29 s) a S02-C (29–34 s) ukazovať z rozličných uhlov, nie opakovať rovnaký stôl.
@@ -47,4 +47,10 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 
 ## 2026-12-29 – P3.2 obrazové zábery S02-A/B/C
 - S02-A R2 (17–23 s) výslovne schválený používateľom; B (23–29 s) nový uhol cez Ember na Aegis pri jej vlastnom stole, používateľ požiadal pokračovať (pracovne akceptovaný), 1672×941 SHA-256 `5d633dab882ede3f466f8e1f93eb8cacbdde25daa1126077704f11bfddcd2259`. C (29–34 s) samostatný bližší pohľad na Elixir pri jej pracovisku s kávou, Ember rozostrená v pozadí, 1672×941 SHA-256 `14e35172c31cb1f439734d43cd41c5d436e9d7d021911bf952a7e2f07927e07a`. S02-C čaká na schválenie. Ďalšie zábery S03 – porada; 34 s test až po schválení S02-C. Žiadne nové runtime testy ani zmeny hry, obrázky súkromné.
+
+
+## 2026-12-29 – S01/S02 schválené / 2.5D-05 (00:00–00:34)
+- Používateľ výslovne schválil S02-C a požiadal o celú schválenú časť. S01-A/B/C a S02-A R2/B/C, spolu 6 obrazov, sú akceptované na toto súkromné demo. S02: 3 samostatné pracoviská, rôzne uhly kamery, Ember/Aegis/Elixir. Ďalší obrazový checkpoint S03 – porada 34–49 s.
+- Samostatný HTML test 05: šesť schválených obrazov, prvých 34 s používateľom schváleného soundtracku V1 (výrez z pôvodného súboru), plynulé prechody, jemná kamera/parallax/para, všetkých 8 replík (25 kinetických slov/fráz) v Obsidian Facets, drobné transparentné Fullscreen/Preskočiť podľa 04b. Časy S02: Ember 17.42–22.72, Aegis 23.12–26.24, Ember 26.33–28.87, Elixir 29.14–33.65. Testovacie preskočenie zastaví audio a ukáže koniec ukážky; produkčný prechod do menu ešte neimplementovaný.
+- Kontrolné súčty troch dočerpaných ilustračných súborov zhodné s evidenciou; pôvodné 3 obrázky a font byte-identické s 04b, JS syntax, simulácia 8 replík/6 záberov/25 kinetických častí, pauza, replay, seek, skip a koniec PASS. Skutočný vizuálny browser a Android retest otvorené. Súbor Office_Nightmares_Prolog_00-34_Test_05.html (17 897 306 B), SHA-256 `5171ce2c3ed65ddc469660bd952201ba83daa6cf2853d41834f7c25cc2faf8c6`. Hra ani menu hudba nezmenené, žiadne súkromné médiá v GitHube.
 

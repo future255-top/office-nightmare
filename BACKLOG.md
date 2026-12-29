@@ -1,5 +1,8 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] P3.2 S02-A/B/C akceptované pre súkromnú 34 s ukážku; S02-C výslovne schválený.
+- [ ] P3/P4: test 05 00–34 s pripravený a simulácia PASS, reálny browser/mobilný retest otvorený; ďalší storyboard S03 (34–49 s), produkčný engine a vrstvy ešte otvorené.
+
 - [ ] P3.2: A R2 schválený, B používateľ požiadal pokračovať, C návrh na schválenie; potom synchronizácia S02 a ďalšia scéna S03.
 
 - [ ] P3.2 S02-A R2: rozličné pracoviská a nová kamera, návrh čaká na schválenie. Test 04b s redukovanými ovládacími prvkami pripravený, mobilný retest otvorený.
