@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – A3.1 R2 · Absolútna hodnota a skúška Náhodnej vzorky
+
+Schválená je gradácia intenzity útokov. [A3.1 R2](docs/A3_1_R2.md) je silnejší vizuál základného kúzla na posúdenie. Udržať priestor pre silnejšie karty a trojfázovú ulti. Vzorka má naďalej cenu 1 a doberá 2 alebo 3 karty podľa úrovne a miesta v ruke. Rozbor jej využitia nemení pravidlá. Bez nasadenia.
+
 ## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
 
 [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) čaká na vizuálne posúdenie. Základom zostávajú A1, A2 a K2.1. Spomalený detail a popis vo videu slúžia len na kontrolu. Zachovať oddelenie od klienta, ukladania a zvuku. Bez nasadenia.

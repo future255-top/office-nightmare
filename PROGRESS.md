@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – A3.1 R2 · Absolútna hodnota a skúška Náhodnej vzorky
+
+[A3.1 R2](docs/A3_1_R2.md) čaká na vizuálne schválenie. [Chronos](docs/visuals/a31r-absolute.webp) drží znak dlhšie. Zásah je v 525 ms, návrat v 940 ms. Poškodenie 8/10 a pasívka +1 ostávajú. Testy animácie aj dve série po 18 000 simulovaných súbojov prešli. Pri Keeperovi s Validáciou II sa pri núdzovom doberaní skončilo 465 z 500 súbojov výhrou so všetkými tromi nažive, oproti 431 bez zahrania Vzorky. Odporúčanie ponechať cenu 1. Bez zásahu do hry a nasadenia.
+
 ## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
 
 [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) je pripravený na posúdenie. Obe dlane ovládajú fazety znaku |−x|. Úroveň I spôsobí 8 bodov poškodenia, II spôsobí 10. Pri poslednej energii sa samostatne zobrazí Presný súčet. [Detail II](docs/visuals/a31-absolute.webp). Bez nasadenia.

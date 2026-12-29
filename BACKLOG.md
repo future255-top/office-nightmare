@@ -1,9 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – A3.1 R2 · Absolútna hodnota a skúška Náhodnej vzorky
+
+- [x] Pripraviť [výraznejší útok A3.1 R2](docs/A3_1_R2.md) a preveriť využitie Náhodnej vzorky pri rovnakých počiatočných rozdaniach.
+- [ ] Vizuálne posúdiť A3.1 R2. Neskôr samostatne overiť reakciu štítu, integráciu a výkon na fyzickom telefóne.
+- [ ] Pri návrhu A3.2 zvážiť náhľad energie po dobraní a obsahu balíka bez prezradenia poradia. Návrh nebol nasadený.
+
 ## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
 
 - [x] [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) – ukážka jedného zásahu za 8 alebo 10, s prípadným ďalším 1 za poslednú energiu.
-- [ ] Posúdiť pohyb A3.1 v bežnej rýchlosti aj detaile. Po schválení samostatne riešiť integráciu, zásah do štítu a výkon na fyzickom telefóne.
+- [x] Po spätnej väzbe na A3.1 pripraviť R2 s výraznejším zásahom.
 - [ ] A3.2 – odporúčaný ďalší námet je Náhodná vzorka. Ukázať presun z balíka do ruky podľa počtu skutočne dobraných kariet vrátane limitu ruky.
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých

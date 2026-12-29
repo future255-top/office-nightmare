@@ -64,7 +64,7 @@ function numerals(g,p,a,t,reduced){
   g.restore()
  }
 }
-export async function make(){
+export async function make(revision=null){
  const set=await collection()
  const art=await loadImage('../visuals/bojisko-R2.1.png')
  const office=await loadImage('../../v2/lab/a01/office.webp')
@@ -72,7 +72,9 @@ export async function make(){
  const {guard,man,mage,dragon}=cast(l)
  const layer=createCanvas(256,210),f=layer.getContext('2d')
  function draw(g,a,t,{time=t+1.4,reduced=false,ui=true,body=false}={}){
-  const p=motion(reduced?1.4:time,t,a.rank,a.passive,reduced)
+  const actual=t
+  const p=(revision?.force??motion)(reduced?1.4:time,t,a.rank,a.passive,reduced)
+  if(revision)t=revision.phase(t)
   g.save()
   if(body){man(g,p.chronos);g.restore();return p}
   l.ground(g)
@@ -88,6 +90,8 @@ export async function make(){
    aura(g,[0,0],201,'255,28,5',.33*power)
    g.restore()
   }
+  if(revision&&!reduced)revision.light(g,p,actual,a.rank)
+  if(revision&&!reduced)revision.rupture(g,p,actual,a.rank)
   guard(g,p.aegis);man(g,p.chronos);mage(g,p.ember)
   // Keep the other two heroes' A2 effects at full strength during the cast.
   const vanish=reduced?0:S(t,.003,.1)*(1-S(t,.46,.70))
@@ -100,6 +104,7 @@ export async function make(){
     g.drawImage(layer,730,268);g.restore()
    }
   }else lights(g,p)
+  if(revision&&!reduced)revision.charge(g,p,actual,a.rank)
   spell(g,p,t,a,reduced)
   numerals(g,p,a,t,reduced)
   g.restore()

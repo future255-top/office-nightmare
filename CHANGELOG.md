@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – A3.1 R2 · Absolútna hodnota a skúška Náhodnej vzorky
+
+[A3.1 R2](docs/A3_1_R2.md) pridáva do ukážky dva svetelné prúdy, načasovanie pohybu, reakciu Hydry a pohyb úlomkov za postavami. Pôvodný export A3.1 zostáva reprodukovateľný. Doplnené kontroly aj [porovnanie stratégií hrania Náhodnej vzorky](docs/simulations/k210-sample.csv). Hra, zvuky a uloženia ostávajú nedotknuté.
+
 ## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
 
 [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) pridáva do simulácií dvojručný pohyb, dve úrovne kryštálov, odozvu Hydry, oddelený zásah Presného súčtu, obmedzený pohyb, kontrolné snímky a reprodukovateľný export videa. Klient, profily a pravidlá kampane ostávajú bez zmeny.

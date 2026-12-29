@@ -9,7 +9,8 @@ const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas')
 const out=process.argv[2],stills=process.argv.includes('--preview')
 mkdirSync(out,{recursive:true})
 const canvas=createCanvas(1672,942),g=canvas.getContext('2d')
-const {draw}=await make()
+const r2=process.argv.includes('--r2')
+const {draw}=await make(r2?await import('./a31r-force.mjs'):null)
 const tests=[action(1),action(2),action(2,true)]
 function caption(g,a,t){
  const {text,diamond,line,horiz,vert,oct}=painter(g,'ruby')
@@ -51,13 +52,13 @@ function drawFrame(index,detail,time,length){
  }
 }
 if(stills){
- for(const [i,t] of [[0,.234],[1,.234],[1,.345],[1,.431],[2,.62]]){
-  drawFrame(i,true,(t+.072)*4,4);save('frame'+i+'-'+Math.round(t*1000))
+ for(const [i,t] of (r2?[[0,.326],[1,.335],[1,.485],[1,.58],[2,.79]]:[[0,.234],[1,.234],[1,.345],[1,.431],[2,.62]])){
+  drawFrame(i,true,(t+.072)*4,r2?4.6:4);save('frame'+i+'-'+Math.round(t*1000))
  }
  drawFrame(2,false,1.886,2.8);save('passive')
 }else{
  for(const index of [0,1,2])for(const detail of [false,true]){
-  const length=detail?(index===2?4.1:3.6):2.7
+  const length=detail?(r2?4.6:(index===2?4.1:3.6)):2.7
   for(let i=0;i<Math.round(60*length);i++){
    drawFrame(index,detail,i/60,length)
    const raw=Buffer.from(g.getImageData(0,0,1672,942).data.buffer)

@@ -7,7 +7,12 @@ import {action,read} from './a31-action.mjs'
 import {make} from './a31-scene.mjs'
 const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas')
 const out=process.argv[2];if(out)mkdirSync(out,{recursive:true})
-const {draw}=await make()
+const revision=process.argv.includes('--r2')?await import('./a31r-force.mjs'):null
+const {draw}=await make(revision)
+const track=revision?.force??motion,frames=revision?63:49
+if(revision){
+ for(let i=1;i<=360;i++)assert(revision.phase(i/240)>revision.phase((i-1)/240))
+}
 const can=createCanvas(1672,941),g=can.getContext('2d')
 let checked=0,probes=0,maxMove=0
 for(const rank of [1,2])for(const bonus of [false,true]){
@@ -22,13 +27,19 @@ for(const rank of [1,2])for(const bonus of [false,true]){
   assert.equal(read(a,contact-.001),hp)
   assert.equal(read(a,contact),a.hits[0].life)
   assert.equal(read(a,echo),a.life)
+  if(revision){
+   assert.equal(read(a,revision.phase(revision.hit-.001)),hp)
+   assert.equal(read(a,revision.phase(revision.hit)),a.hits[0].life)
+   assert.equal(read(a,revision.phase(revision.echo-.001)),a.hits[0].life)
+   assert.equal(read(a,revision.phase(revision.echo)),a.life)
+  }
   checked++
  }
  const a=action(rank,bonus),copy=structuredClone(a)
  for(const hz of [30,60,120,240]){
   let last
   for(let i=0;i<=hz;i++){
-   const t=i/hz,m=motion(t+1.4,t,rank,bonus).chronos
+   const t=i/hz,m=track(t+1.4,t,rank,bonus).chronos
    const dist=([x,y],[u,v],z=0)=>Math.hypot(u-x,v-y,z)
    const check=(length,ref)=>assert(Math.abs(length-ref)<.00001)
    check(dist(m.elbow,m.hand),Math.hypot(42,2))
@@ -36,7 +47,7 @@ for(const rank of [1,2])for(const bonus of [false,true]){
    check(dist(m.farElbow,m.farHand,m.depth),42)
    check(dist(m.other,m.farElbow),Math.hypot(28,28))
    assert(m.depth>0)
-   if(t>=settle||t===0)assert.deepEqual(m,sample(t+1.4).chronos)
+   if(t>=(revision?.recover??settle)||t===0)assert.deepEqual(m,sample(t+1.4).chronos)
    if(last&&hz===60)maxMove=Math.max(maxMove,dist(last.hand,m.hand),dist(last.farHand,m.farHand))
    last=m;probes++
   }
@@ -49,9 +60,9 @@ for(const rank of [1,2])for(const bonus of [false,true]){
   }
  }
  if(!bonus)continue
- const sheet=createCanvas(7*232,7*178),r=sheet.getContext('2d')
+ const sheet=createCanvas(7*232,(frames/7)*178),r=sheet.getContext('2d')
  let feet
- for(let i=0;i<49;i++){
+ for(let i=0;i<frames;i++){
   const t=i/60
   g.clearRect(0,0,1672,941)
   draw(g,a,t,{body:true})
@@ -69,13 +80,13 @@ for(const rank of [1,2])for(const bonus of [false,true]){
  if(out)writeFileSync(out+'/poses'+rank+'.png',sheet.toBuffer('image/png'))
 }
 assert(maxMove<15)
-console.log({checked,probes,maxMove,bootsAndPendant:98})
+console.log({checked,probes,maxMove,bootsAndPendant:frames*2})
 // Flood-fill the opaque figure alone. A glow or a cape must not bridge a missing wrist.
 const tile=createCanvas(268,196),u=tile.getContext('2d')
 let connected=0
 for(const rank of [1,2]){
  const a=action(rank)
- for(let i=0;i<196;i++){
+ for(let i=0;i<frames*4;i++){
   const t=i/240
   u.clearRect(0,0,268,196);u.save();u.translate(-682,-300)
   const m=draw(u,a,t,{body:true}).chronos
