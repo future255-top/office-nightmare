@@ -20,6 +20,8 @@
 - [ ] I4.1 gate: reálny browser/mobilný test menu (runtime blokovaný chýbajúcou Chromium binárkou/stará cache); posúdenie používateľom.
 - [x] I4.1a: používateľský feedback – schválený R3 výber hrdinov spredu/3⁄4, dynamický výber a karty detailu; stabilná vizuálna formácia, menu hudba/indikátor a retry. 103 unit + build.
 - [ ] I4.1a gate: používateľ znova overí menu hudbu, všetky zostavy, viditeľnosť labelov, reálny dotyk.
+- [x] I4.1b: zladenie šiesteho R5 tlačidla, rovnomerne škálovaná aréna a prirodzené/deeper Hydra proporcie, fazetované ochranné plochy namiesto kupoly; 105 unit + reálne browser a offline QA.
+- [ ] I4.1b gate: fyzický mobilný retest vizuálu menu, perspektívy a štítov podľa používateľa.
 - [ ] I4.2a (najbližšie): výhra a skutočné ilustrované odmenové karty podľa schváleného R1, filtrovanie podľa hrdinu, odomknutie vs. rank II, porovnanie starého a nového efektu, presne jedna voľba s potvrdením.
 - [ ] I4.2b: schválená mapa R2, odomknuté/porazené/zamknuté levely, detail každého hrdinu (živé štatistiky, karty, ranky), výhra/prehra/retry a dokončenie kampane podľa schválených návrhov.
 - [ ] I4.3: krátky úvod, prechod medzi súbojmi a dokončenie MVP; zladiť obrazovky/menu/hudbu, bez zmeny balansu.

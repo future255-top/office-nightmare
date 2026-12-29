@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – I4.1b: druhá vizuálna korekcia z používateľovho playtestu
+- I4.1b: pôvodný R5 obraz zachovaný; príručka je zladená s vyrezávanými dvojitými zlatými rámami. Aréna používa jednotnú mierku X/Y a crop, Hydra všetky pózy v natívnom pomere, vzdialenejšie ukotvenie na podlahe a hitbox/efekty odvodené z reálneho frame. Štíty hrdinov ako fazetované magické štítové plochy smerujúce k bossovi (referencia `main:dist/assets/arena.webp` + R5), za siluetou hrdinu; rovnaký motív pri ulti. Žiadne nové obrázky, audio ani pravidlá.
+- Referencie z GitHubu skontrolované: main `dist/assets/arena.webp` blob 1e1709f88b07a68e0e84f6206a04b556d87b7b3a (samostatný modrý štít Aegis, starý dizajn, nie znovu použitý asset); v2-3d `v2/src/art/arena-hydra.webp`, čistá aréna, `hydra-idle.webp` (816×434), `menu-r5.png`. Pôvodný art byte-identický. Hrdinovia, HUD, herné pravidlá a 58 súkromných OGG zachované.
+- 105/105 unit PASS; Vite + standalone build PASS; reálny Chromium (1280×720, 844×390, 667×375) menu, výber, guide, shield/damage, boss target a tri intencie, fallback, 4 hero fixtures, všetky ulti, skip a offline HTML (2 storage scenáre) PASS. Vizuálne screenshoty menu, idle, útok, štít a Aegis release skontrolované; fyzický Samsung retest a reálny posluch otvorené.
+- Záloha `work/backup-before-I4.1b.tar.gz` SHA256 65e06378f91357b72a1934b319b7d93206bd494917d2147a4384b9c863a76c30; GitHub parent 534811c098c645eb8876fabcbe9ba021c43a0546.
+- Ďalší podblok prioritne I4.2a grafické odmenové karty; ďalšie vizuálne pripomienky používateľa zapracovať po malých podblokoch.
+- Súkromný playtest I4.1b: nasadenie úspešné, Sites commit 10ac6220f9087d51315c2beb72aef1f249fd1863, deployment appgdep_6b330184fbe0819191e5a5cb42b1129c, https://office-nightmares-v2-private-playtest.dewybiscuit2.chatgpt.site. Owner-only politika zachovaná, reálny fyzický mobil ostáva na používateľov retest.
+
 ## 2026-12-29 – I4.1a: opravy z reálneho mobilného playtestu používateľa
 - Používateľ otestoval menu, výber zostavy, súboj a víťazstvo. Hlási tiché/neprehraté menu audio, zadné pózy v menu, Chronos na pravej strane po jeho výbere ako posledného a príliš jednoduchú obrazovku odmien.
 - Obnovená **presná schválená ilustrácia výberu zostavy R3** zo súkromného archívu projektu, SHA256 3c10c12f8eed322dcb557fe3dc7cc1b7f4f1a11a72db61349d9c9be1cc16a51b (1672 × 941). Tvár každého viditeľná v jeho pôvodnej ilustračnej póze. Žiadne nové generovanie ani zmena obrázka. Funkčné overlay tlačidlá/výber 3/4, živé počítadlo, checky, slovenské role, štatistiky, detail otvorí karty konkrétneho hrdinu; návrat zachová draft. Pri výpadku artu ostanú dostupné textové tlačidlá.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I4.1b
+- I4.1b: pôvodný R5 obraz zachovaný; príručka je zladená s vyrezávanými dvojitými zlatými rámami. Aréna používa jednotnú mierku X/Y a crop, Hydra všetky pózy v natívnom pomere, vzdialenejšie ukotvenie na podlahe a hitbox/efekty odvodené z reálneho frame. Štíty hrdinov ako fazetované magické štítové plochy smerujúce k bossovi (referencia `main:dist/assets/arena.webp` + R5), za siluetou hrdinu; rovnaký motív pri ulti. Žiadne nové obrázky, audio ani pravidlá.
+- 105/105 unit PASS; Vite + standalone build PASS; reálny Chromium (1280×720, 844×390, 667×375) menu, výber, guide, shield/damage, boss target a tri intencie, fallback, 4 hero fixtures, všetky ulti, skip a offline HTML (2 storage scenáre) PASS. Vizuálne screenshoty menu, idle, útok, štít a Aegis release skontrolované; fyzický Samsung retest a reálny posluch otvorené.
+
 ## 2026-12-29 – 2.0 Illustrated I4.1a
 - Obnova schváleného R3 výberu postáv, tváre spredu/3⁄4, živý výber, detaily kariet a návrat bez straty draftu.
 - Jednotná ľavá/stredná/pravá formácia pre všetky kombinácie nezávisle od selekcie. Natívna hudba, explicitné spustenie po dotyku a stav prehrávania.

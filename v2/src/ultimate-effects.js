@@ -1,3 +1,4 @@
+import {drawHeroWard} from './hero-ward.js';
 import {ULTIMATE_CHARGE_END,ULTIMATE_RELEASE_START} from './game/ultimate-timing.js';
 
 const TAU=Math.PI*2;
@@ -90,17 +91,11 @@ function wave(ctx,x,y,r,t,alpha){
   ellipse(ctx,x,y,r,r*.75,Math.max(1,r*.025),t,alpha);
   orb(ctx,x,y,r*.9,t,alpha*.3);
 }
-function barrier(ctx,target,t,s,H){
-  const x=target.cx,y=target.footY,h=target.spriteH,r=h*.6*ease(s*2.2);
-  if(r<1)return;
+function barrier(ctx,target,t,s,H,W){
+  const x=target.cx,y=target.footY,h=target.spriteH;
   const opacity=clamp(s*5)*(1-clamp((s-.85)/.15)*.7);
-  ctx.save();ctx.globalAlpha=opacity;ctx.shadowColor=t.outer;ctx.shadowBlur=H*.025;ctx.strokeStyle=t.hot;ctx.lineWidth=H*.004;
-  ctx.beginPath();ctx.moveTo(x-r,y);ctx.bezierCurveTo(x-r*1.06,y-h*.92,x-r*.48,y-h*1.15,x,y-h*1.15);
-  ctx.bezierCurveTo(x+r*.48,y-h*1.15,x+r*1.06,y-h*.92,x+r,y);ctx.closePath();
-  const g=ctx.createRadialGradient(x,y-h*.65,0,x,y-h*.65,h*.83);
-  g.addColorStop(0,'#179fff05');g.addColorStop(.7,'#25baff25');g.addColorStop(1,'#5deaff85');ctx.fillStyle=g;ctx.fill();ctx.stroke();ctx.clip();ctx.shadowBlur=0;ctx.lineWidth=H*.0017;
-  for(let i=-3;i<=3;i++)for(let j=0;j<4;j++){polygon(ctx,x+i*r*.45+(j%2)*r*.225,y-j*h*.29,r*.30,6,Math.PI/6);ctx.stroke();}
-  ctx.restore();ellipse(ctx,x,y,r,h*.11,H*.003,t,opacity);
+  drawHeroWard(ctx,{W,H,x,y,h,strength:opacity*.86,scale:.72+.28*ease(s*2.2),impact:Math.sin(Math.PI*s)});
+  ellipse(ctx,x,y,h*.52,h*.085,H*.002,t,opacity*.65);
 }
 function heal(ctx,target,t,s,H){
   const x=target.cx,y=target.footY,h=target.spriteH,alpha=Math.sin(Math.PI*clamp(s))*.9;
@@ -108,7 +103,7 @@ function heal(ctx,target,t,s,H){
   for(let i=0;i<6;i++){const a=i*TAU/6+s*2;symbol(ctx,x+Math.cos(a)*h*.43,y-h*(.25+((s+i*.16)%1)*.75),h*.13,i,t,'elixir',alpha);}
   orb(ctx,x,y-h*.55,h*.53,t,alpha*.35);
 }
-function release(ctx,{H,source,targets,p,id,t}){
+function release(ctx,{W,H,source,targets,p,id,t}){
   const s=clamp((p-ULTIMATE_RELEASE_START)/(1-ULTIMATE_RELEASE_START)),x=source.anchorX,y=source.anchorY,h=source.spriteH;
   orb(ctx,x,y,h*.36,t,(1-s)*.95);
   for(const target of targets){
@@ -128,7 +123,7 @@ function release(ctx,{H,source,targets,p,id,t}){
     }
     const impact=clamp((s-.30)/.70);
     if(impact>0){
-      if(id==='aegis')barrier(ctx,target,t,impact,H);
+      if(id==='aegis')barrier(ctx,target,t,impact,H,W);
       else if(id==='elixir')heal(ctx,target,t,impact,H);
       else{
         const a=Math.sin(Math.PI*impact);
@@ -144,5 +139,5 @@ export function drawUltimateEffects(ctx,{W,H,source,targets,p,id}){
   if(!source)return;
   const t=theme(id);
   if(p<ULTIMATE_RELEASE_START)collect(ctx,{W,H,source,p,id,t});
-  else release(ctx,{H,source,targets,p,id,t});
+  else release(ctx,{W,H,source,targets,p,id,t});
 }

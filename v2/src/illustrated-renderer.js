@@ -1,3 +1,5 @@
+import {arenaCrop,bossFormation,hydraFrame,bakedHydraFrame,bossHitBox} from './game/battle-composition.js';
+import {drawHeroWard} from './hero-ward.js';
 import {visualFormation} from './game/visual-formation.js';
 import {arenaArt,arenaPlates,bossArt,heroArt} from './illustrated-art.js';
 import {bossPose} from './game/boss-pose.js';
@@ -15,7 +17,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   if(!ctx){canvas.hidden=true;fallback.hidden=false;viewport.dataset.renderer='fallback';return {sync(){onProjection({})},dispose(){},animate(){return Promise.resolve()}}}
   const assets=new Map();let view=null,selection=null,targetColor='#62d9ff',dead=false,active=null,frame=0,down=null,boxes=[],heroPoses={},W=0,H=0,dpr=1;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let loaded=0,failed=0,bossFloor=.58,plateFraction=.765,layered=false;
+  let loaded=0,failed=0,bossFloor=.59,backgroundCrop=null,backgroundImage=null,layered=false;
   const urls=[...new Set([...Object.values(arenaArt),...Object.values(arenaPlates),...Object.values(bossArt).flatMap(Object.values),...Object.values(heroArt).flatMap(Object.values)])];
   for(const url of urls){
     const im=new Image();im.decoding='async';assets.set(url,im);
@@ -41,16 +43,14 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const image=layered?plate:get(arenaArt[id]);
     viewport.dataset.bossLayer=layered?'layered':image?'baked':'unavailable';
     if(image){
-      // Preserve the approved framing at its intended aspect. On very short
-      // mobile landscapes, crop surplus foreground first instead of flattening
-      // the Hydra when the readable card rail requires more height.
-      const ratio=W/H,base=.765;
-      const fraction=ratio>2.75?Math.max(.56,base*2.75/ratio):base;
-      const sourceHeight=image.naturalHeight*fraction,y=image.naturalHeight*(fraction<base?.008:.019);
-      plateFraction=fraction;bossFloor=clamp((.475-y/image.naturalHeight)/fraction,.58,.83);
-      ctx.drawImage(image,0,y,image.naturalWidth,sourceHeight,0,0,W,H);
+      // Uniform cover, cropped towards the room's ceiling. The old independent
+      // X/Y scaling distorted both the floor and the creature on short phones.
+      backgroundImage=image;backgroundCrop=arenaCrop(W,H,image.naturalWidth,image.naturalHeight);
+      const {sx,sy,sw,sh}=backgroundCrop;
+      bossFloor=bossFormation(W,H,image.naturalWidth,image.naturalHeight,backgroundCrop).floor/H;
+      ctx.drawImage(image,sx,sy,sw,sh,0,0,W,H);
     }else{
-      bossFloor=.58;plateFraction=.765;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101d35');g.addColorStop(1,'#243553');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      bossFloor=.59;backgroundCrop=null;backgroundImage=null;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101d35');g.addColorStop(1,'#243553');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
       // Do not accidentally show the Hydra for the second boss. Its own illustration is pending.
       if(view?.boss?.id&&!arenaArt[view.boss.id]){
         ctx.fillStyle='#ded1b1';ctx.textAlign='center';ctx.font='700 '+Math.max(14,H*.055)+'px system-ui';ctx.fillText(view.boss.name,W*.5,H*.33);
@@ -61,15 +61,6 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   function ring(x,y,r,color,intensity=1){
     ctx.save();ctx.globalAlpha=intensity;ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.3,H*.005);
     glow(color,H*.015);ctx.beginPath();ctx.ellipse(x,y,r,r*.18,0,0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#d5faff';ctx.lineWidth=Math.max(.65,H*.0015);ctx.stroke();ctx.restore();
-  }
-  function shield(x,y,h,alpha=.7){
-    const rx=h*.49,ry=h*1.14,top=y-ry;
-    ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#5de1ff';ctx.fillStyle='#29a4ff35';ctx.lineWidth=Math.max(1.4,H*.0045);glow('#39cfff',H*.025);
-    ctx.beginPath();ctx.moveTo(x-rx,y);ctx.quadraticCurveTo(x-rx*.94,top,x,top);ctx.quadraticCurveTo(x+rx*.94,top,x+rx,y);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.clip();
-    ctx.strokeStyle='#7adaff99';ctx.lineWidth=Math.max(.6,H*.0016);
-    for(let i=-5;i<=5;i++){ctx.beginPath();ctx.moveTo(x+i*rx/2,y);ctx.lineTo(x+i*rx/2+ry*.75,top);ctx.stroke();ctx.beginPath();ctx.moveTo(x+i*rx/2,y);ctx.lineTo(x+i*rx/2-ry*.75,top);ctx.stroke();}
-    for(let i=1;i<=5;i++){ctx.beginPath();ctx.moveTo(x-rx,y-ry*i/5);ctx.lineTo(x+rx,y-ry*i/5);ctx.stroke();}
-    ctx.restore();ring(x,y,rx,'#54dfff',alpha);
   }
   function magic(x,y,color,kind,progress=0,scale=1){
     const h=H*.055*scale;ctx.save();ctx.translate(x,y);ctx.globalAlpha=.95;glow(color,h*.65);ctx.strokeStyle=color;ctx.fillStyle=color;
@@ -108,11 +99,15 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const offset=hit&&pose!=='guard'?Math.sin(p*Math.PI*3)*W*.003:0;
     ctx.save();ctx.globalAlpha=unit.hp>0?1:pose==='fallen'?.9:.32;
     if(unit.hp>0){ring(x,y,ringW*.63,pose==='victory'?'#ffcd6d':eligible?targetColor:'#47cfff',eligible||pose==='victory'?1:.82);}
+    // Place the protection toward the boss, behind the character silhouette.
+    const wardCast=unit.hp>0&&active?.spec.kind==='shield'&&inMotion(unit.id);
+    const wardImpact=hit&&active.spec.blocked?Math.sin(p*Math.PI):0;
+    if(unit.hp>0&&pose!=='victory'&&(unit.shield>0||wardCast||wardImpact>0)){
+      drawHeroWard(ctx,{W,H,x,y,h,strength:unit.shield>0?.92:wardCast?.25+.7*Math.sin(p*Math.PI):wardImpact,impact:wardCast?Math.sin(p*Math.PI):wardImpact});
+    }
     // The alpha PNG/WebP itself provides the exact character silhouette.
     if(img){ctx.save();if(eligible){glow(targetColor,H*.014);}ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
     else{ctx.fillStyle='#d2c8a9';ctx.font='700 '+Math.max(10,H*.031)+'px system-ui';ctx.textAlign='center';ctx.fillText(unit.name,x,y-h*.5);}
-    if(unit.hp>0&&unit.shield>0&&pose!=='victory')shield(x,y,h,.76);
-    if(unit.hp>0&&active?.spec.kind==='shield'&&inMotion(unit.id))shield(x,y,h,.3+.5*Math.sin(p*Math.PI));
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
     if(cast&&!ultimate){
       if(pose==='signature'){
@@ -133,31 +128,28 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     boxes.push({id:unit.id,footX:x,footY:y,spriteH:h,anchorX:x-w/2+w*u,anchorY:y-h+h*v,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
   }
   function drawBoss(boss,p){
-    const floor=H*bossFloor,baseWidth=W*.505,baseHeight=H*.415/plateFraction;
-    const box={id:boss.id,x:W*.24,y:Math.max(0,floor-baseHeight),w:W*.53,h:Math.min(H*.86,baseHeight+H*.027),cx:W*.5,cy:Math.min(H*.28,floor-baseHeight*.52),alive:boss.hp>0};
-    boxes.push(box);
-    const selected=selection?.eligibleTargetIds?.includes(boss.id)&&boss.hp>0;
-    if(selected){
-      ring(W*.5,floor,W*.196,targetColor,.91);
-    }
+    const floor=H*bossFloor,selected=selection?.eligibleTargetIds?.includes(boss.id)&&boss.hp>0;
     const requested=bossPose(boss,active?.spec,p);
     if(!layered){
       viewport.dataset.bossPose=arenaArt[boss.id]?'baked':'unavailable';
+      const frame=bakedHydraFrame(W,H,backgroundImage?.naturalWidth,backgroundImage?.naturalHeight,backgroundCrop);
+      boxes.push(bossHitBox(frame,boss.id,boss.hp>0));
+      if(selected)ring(frame.x+frame.w*.5,frame.y+frame.h,frame.w*.38,targetColor,.91);
       return null;
     }
     const art=bossArt[boss.id],idle=get(art.idle),img=get(art[requested==='guard'?'idle':requested])||idle;
     const pose=img===idle?(requested==='guard'?'guard':'idle'):requested;
     viewport.dataset.bossPose=pose;
-    const attack=pose==='attack',hit=pose==='hit';
-    const pulse=attack?Math.sin(p*Math.PI)*.035:0,dx=hit?Math.sin(p*Math.PI*5)*W*.004:0;
-    const w=baseWidth*img.naturalWidth/idle.naturalWidth*(1+pulse),h=baseHeight*img.naturalHeight/idle.naturalHeight*(1+pulse);
-    const footY=floor+(attack?Math.sin(p*Math.PI)*H*.026:0);
-    const frame={x:W*.5-w*.5+dx,y:footY-h,w,h};
+    const hit=pose==='hit';
+    const frame=hydraFrame({W,H,floor,cx:W*.5,idleWidth:idle.naturalWidth,idleHeight:idle.naturalHeight,width:img.naturalWidth,height:img.naturalHeight,p,pose});
+    boxes.push(bossHitBox(frame,boss.id,boss.hp>0));
+    if(selected)ring(W*.5,frame.y+frame.h,frame.w*.38,targetColor,.91);
+    viewport.dataset.bossFrame=JSON.stringify(frame);
     hydraContactShadow(ctx,frame,H);
     ctx.save();
     if(hit){glow(active.spec.color||'#ff8059',H*.012*Math.sin(p*Math.PI));}
     else if(selected){glow(targetColor,H*.014);}
-    ctx.drawImage(img,frame.x,frame.y,w,h);
+    ctx.drawImage(img,frame.x,frame.y,frame.w,frame.h);
     ctx.restore();
     if(pose==='guard')hydraGuard(ctx,frame,H,.47+.35*Math.sin(p*Math.PI));
     else if(boss.shield>0&&boss.hp>0)hydraGuard(ctx,frame,H,.43);
@@ -166,7 +158,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   }
   function draw(){
     if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];heroPoses={};
-    delete viewport.dataset.ultimatePhase;delete viewport.dataset.bossPose;
+    delete viewport.dataset.ultimatePhase;delete viewport.dataset.bossPose;delete viewport.dataset.bossFrame;
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
       const boss=view.boss,orderedHeroes=visualFormation(view.heroes);
@@ -196,7 +188,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       }
       if(!bossFrame&&arenaArt[boss.id]&&active?.spec.kind==='hit'&&active.spec.targets?.includes(boss.id)){
         // Keep a subtle impact even when the network only delivered the baked fallback.
-        hydraImpact(ctx,{frame:{x:W*.25,y:H*.08,w:W*.50,h:H*.50},H,p,color:active.spec.color,blocked:active.spec.blocked});
+        hydraImpact(ctx,{frame:bakedHydraFrame(W,H,backgroundImage?.naturalWidth,backgroundImage?.naturalHeight,backgroundCrop),H,p,color:active.spec.color,blocked:active.spec.blocked});
       }
     }
     viewport.dataset.heroPoses=JSON.stringify(heroPoses);
