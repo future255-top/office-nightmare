@@ -13,6 +13,7 @@
 
 ## Poznatky z playtestu 29.12.2026
 - **Nové pravidlo vizuálnych zmien:** najprv predložiť obrazový návrh celého menu, hrdinských VFX, zvýraznenia oprávnených cieľov, boss štítov a rámy kariet; po používateľovom výslovnom schválení až implementovať. Náčrty archivovať oddelene od aktívnych assetov. Technické/audio opravy môžu ísť priamo do privátneho playtestu.
+- Pri spojeneckej cieľovej karte zvýrazniť iba oprávnených spojencov intenzívnym modrým kruhom pod nohami, bez štvorca, rohov, obrysu tela alebo ďalšej bubliny. Chronosov červený Σ prívesok na krátkej zlatej retiazke musí byť konzistentný a viditeľný v každej póze a snímke útoku vrátane vypustenia. Nové vizuálne návrhy dokončiť a predložiť na výslovné schválenie pred implementáciou; R2 boj a Chronos R2 supersedujú staré chyby.
 - Zachovať natívne proporcie všetkých arén a boss póz, používať rovnomerné škálovanie/crop a jasnú perspektívu: boss vzadu na podlahe, hrdinovia v popredí. Ochrana vizuálne smeruje k bossovi, nesmie zakrývať hrdinu veľkou modrou mriežkou. Dodatočné menu tlačidlá vizuálne zjednotiť s R5 rámami.
 - V menu/výbere/detailoch použiť schválené tvárou viditeľné ilustračné pózy, nie zadné bojové sprity. V boji všetky postavy smerujú dovnútra k bossovi; vizuálna formácia nezávisí od poradia klikania, engine a výpočet cieľa ostávajú podľa ID.
 - Menu hudba po povolenom dotyku/kliknutí; viditeľný stav prehrávania, neprepisovať uložené hlasitosti. Reálny posluch na mobile overiť. Odmeny musia byť skutočné ilustrované karty s aktuálnymi hodnotami, nie zoznam obyčajných tlačidiel.

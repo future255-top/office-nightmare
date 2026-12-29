@@ -40,9 +40,11 @@
 - [x] I4.1c audio: skrátená pomalá prvá stopa o 22 s, 0,28 s nábeh; druhá nezmenená, reálne dve stopy a crossfade overené v browseri.
 - [ ] I4.1c gate: fyzický posluch kratšieho intra.
 - [x] I4.V0: štyri vizuálne návrhy R6/menu, 3×3 kúzla, zvýraznené ciele + zelený ochranný štít Hydry, rámy a rank II; odložené v `v2/design/drafts/I4.1c/` iba ako náčrty.
+- [x] I4.1d/e: nové návrhy plného boja s prémiovými kartami a výhradne intenzívnymi modrými kruhmi spojencov, víťazného panelu a odmien, Aegis a Ember GIF + Chronos R2 GIF (Σ prívesok viditeľný 16/16 snímok). Archivované ako neimplementované návrhy; R1 Chronos GIF chybný.
+- [ ] I4.1d/e gate: výslovné schválenie všetkých stále otvorených návrhov (menu R6, karty/kruhy, Hydra targeting a ward, tri hrdinské animácie, victory/odmeny). Až potom výroba a testovanie produkčných vrstiev. Schválený dizajn 10 hrdinov zachovať.
 - [ ] I4.V1: schválenie R6 celého menu bez prilepených tlačidiel, priamy zelený dych k Aegis, až potom implementovať.
 - [ ] I4.V2: schválenie jednotných prémiových rámov 4 farieb + rank II; implementácia s dynamickými údajmi a mobilnou čitateľnosťou, 0–7 kariet.
-- [ ] I4.V3: schválenie výrazného targetingu oprávnených cieľov, zeleného štítu Hydry a efektu zásahu/absorpcie; zachovať engine výber a čitateľnosť.
+- [ ] I4.V3: schválenie výrazného targetingu oprávnených cieľov (spojenci len intenzívny modrý kruh na podlahe, žiadny box/obrys), zeleného štítu Hydry a efektu zásahu/absorpcie; zachovať engine výber a čitateľnosť.
 - [ ] I4.V4: schválenie prípravy/cast/release každého z 3 hrdinov; iterovať Aegis, Chronos, Ember, neskôr Elixir, samostatné kvalitné art/VFX žiadne jednoduché procedurálne ikony, test timing a ciele. Až po schválení.
 - [ ] I4.2a (po schválení dizajnu kariet): výhra a skutočné ilustrované odmenové karty podľa schváleného R1, filtrovanie podľa hrdinu, odomknutie vs. rank II, porovnanie starého a nového efektu, presne jedna voľba s potvrdením.
 - [ ] I4.2b: schválená mapa R2, odomknuté/porazené/zamknuté levely, detail každého hrdinu (živé štatistiky, karty, ranky), výhra/prehra/retry a dokončenie kampane podľa schválených návrhov.

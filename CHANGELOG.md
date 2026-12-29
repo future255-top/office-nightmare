@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I4.1d/e (iba vizuálne návrhy)
+- I4.1d/e: nový bojový návrh (5 prémiových kariet, oprávnení spojenci výhradne intenzívne modré podlahové kruhy, bez rámov/obrysu postavy), nový návrh obrazovky víťazstva (zlatý banner, 4 veľké ilustrované odmeny súčasne, stránkovanie všetkých 16 pri prvej výhre, potvrdenie presne jednej, nové karty a rank II s porovnaním). Tri animované bezhlučné štúdie Aegis/Chronos/Ember po 16 odlišných snímkach, 312×312, 3,2 s. Chronos R1 mal chýbajúci červený Σ prívesok počas lúča v snímkach 10–13; R2 vizuálne overený v 16/16 snímkach s príveskom. R1 archivovaný ako chybný, nie kandidát. Všetky návrhy sú v `v2/design/drafts/I4.1d/`, menu R6 a Hydra ward v `I4.1c/`. R2 boj nahrádza staré štvorcové zvýraznenie spojencov. Skutočná herná chronos-release.webp prívesok už obsahuje. Používateľ výslovne žiada najprv dokončiť a schváliť všetky neodsúhlasené vizuálne návrhy a až potom ich implementovať. Žiadne nové runtime assety, zmeny enginu, pravidiel, hudby, zostavy ani deploy. Nových 10 schválených hrdinov zachovať, nezamieňať s rozšírením MVP. 105/105 unit PASS na existujúcom lokálnom builde; obrazové makety nie sú funkčné UI, animácie nie sú produkčné sprity.
+
 ## 2026-12-29 – Schválenie kompletného vizuálneho rosteru (dokumentácia)
 - Používateľ 29.12.2026 výslovne schválil obe nové súhrnné predlohy všetkých 10 hrdinov (civilnú aj magickú). Sú záväznými vizuálnymi referenciami, individuálne schválené predlohy naďalej určujú presné detaily. Produkčné pózy, VFX a integrácia šiestich postáv mimo MVP čakajú na budúce podbloky. Žiadna zmena enginu, buildu či nasadenia.
 
