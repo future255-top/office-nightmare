@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
+
+Používateľ schválil [animáciu A3.1 R2](docs/A3_1_R2.md). Pred A3.2 počkať na rozhodnutie o druhej karte Chronosa. [Skúška obnovy energie](docs/K2_10_ENERGIA.md) zatiaľ nemení schválené pravidlá K2.1. Bez nasadenia.
+
 ## 2026-12-29 – A3.1 R2 · Absolútna hodnota a skúška Náhodnej vzorky
 
 Schválená je gradácia intenzity útokov. [A3.1 R2](docs/A3_1_R2.md) je silnejší vizuál základného kúzla na posúdenie. Udržať priestor pre silnejšie karty a trojfázovú ulti. Vzorka má naďalej cenu 1 a doberá 2 alebo 3 karty podľa úrovne a miesta v ruke. Rozbor jej využitia nemení pravidlá. Bez nasadenia.

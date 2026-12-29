@@ -1,16 +1,22 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
+
+- [x] Overiť, či niekto zo štvorice obnovuje energiu, a porovnať [možnosti druhej karty](docs/K2_10_ENERGIA.md).
+- [ ] Rozhodnúť o ďalšej podobe druhej karty. Pri zmene preveriť čas nabitia ulti a náročnosť aj s ďalšími zostavami. Potom navrhnúť A3.2.
+
 ## 2026-12-29 – A3.1 R2 · Absolútna hodnota a skúška Náhodnej vzorky
 
 - [x] Pripraviť [výraznejší útok A3.1 R2](docs/A3_1_R2.md) a preveriť využitie Náhodnej vzorky pri rovnakých počiatočných rozdaniach.
-- [ ] Vizuálne posúdiť A3.1 R2. Neskôr samostatne overiť reakciu štítu, integráciu a výkon na fyzickom telefóne.
-- [ ] Pri návrhu A3.2 zvážiť náhľad energie po dobraní a obsahu balíka bez prezradenia poradia. Návrh nebol nasadený.
+- [x] Vizuálne schváliť A3.1 R2.
+- [ ] Neskôr samostatne overiť reakciu štítu, integráciu a výkon na fyzickom telefóne.
+- [ ] Ak zostane doberanie, pri návrhu A3.2 zvážiť náhľad energie po dobraní a obsahu balíka bez prezradenia poradia. Návrh nebol nasadený.
 
 ## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
 
 - [x] [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) – ukážka jedného zásahu za 8 alebo 10, s prípadným ďalším 1 za poslednú energiu.
 - [x] Po spätnej väzbe na A3.1 pripraviť R2 s výraznejším zásahom.
-- [ ] A3.2 – odporúčaný ďalší námet je Náhodná vzorka. Ukázať presun z balíka do ruky podľa počtu skutočne dobraných kariet vrátane limitu ruky.
+- [ ] A3.2 – len pri zachovaní Náhodnej vzorky ukázať presun z balíka do ruky podľa počtu skutočne dobraných kariet vrátane limitu ruky.
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
