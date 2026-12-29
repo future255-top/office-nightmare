@@ -1,5 +1,8 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – P12.2 Prvá záchrana R2
+- Podľa používateľa je schválené hlavné menu R6 základom tlačidiel naprieč hrou. Na nových stránkach aj kartách opakovane používať rovnaký tmavomodrý rám so zlatou dvojlinkou a zrezanými rohmi, zlaté pätkové popisy a rozžiarený jantárový aktívny stav. Referencia v prologue-prototypes/story02/scene.html. Zachovať nenápadné ovládanie počas prehrávania a polygonálnu typografiu dialógov.
+
 ## Anatomická kontrola I4.R7 (29.12.2026)
 - Kontrolovať celé končatiny, nielen prsty: rameno → lakeť → predlaktie → zápästie → dlaň, aj pomocnú ruku pri boku. Žiadne osamotené ruky alebo premeny anatomického napojenia počas GIF. Každú snímku vizuálne overiť pred predložením, uviesť neviditeľné časti. R7 vychádza z originálneho idle postoja, nie odmietnutých výstupov.
 

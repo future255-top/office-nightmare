@@ -1,5 +1,9 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – P12.2 Prvá záchrana R2
+- [x] P12.2 R2 – zjednotené tlačidlá a menovky so schváleným menu R6 v prototype Prvá záchrana.
+- [ ] Vizuálne posúdenie R2 a overenie na telefóne pred integráciou.
+
 ## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
 - [x] P12.1 – oddelený interaktívny návrh a skúšky v prehliadači.
 - [ ] P12.2 – schválenie portrétov a scény, fyzický Android, neskôr plná integrácia podľa P12.

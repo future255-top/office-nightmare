@@ -1,5 +1,9 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – P12.2 Prvá záchrana R2
+- Súkromný prototyp R2 používa výrezy rámov zo schváleného menu R6 pre všetkých sedem menoviek a akčné tlačidlá. Živé serifové popisy, tmavomodrý a aktívny zlatý stav. Dialógy, hudba a MVP bez zmeny.
+- Chromium: 7 volieb, prechod scénami, uloženie a simulované mobilné rozlíšenia PASS. Reálny Android a schválenie R2 otvorené. Záloha 33bfb6167e2b9f71d3538e80190d3b6676a81cc1.
+
 ## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
 - Používateľ schválil celý prológ V3. Príbehovka 02 je samostatný návrh na posúdenie, bez zmeny MVP, produkčného menu a hudby.
 - Nová hra → 35 s dialógov → 7 kryštálov bez časového limitu → potvrdenie → 10 s záver → avízo Excel Hydry. Výber v oddelenom lokálnom úložisku, bez odomknutia pred výhrou.
