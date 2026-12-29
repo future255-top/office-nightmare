@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
+
+[A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) pridáva do simulácií dvojručný pohyb, dve úrovne kryštálov, odozvu Hydry, oddelený zásah Presného súčtu, obmedzený pohyb, kontrolné snímky a reprodukovateľný export videa. Klient, profily a pravidlá kampane ostávajú bez zmeny.
+
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
 Používateľ schválil pravidlá K2.9. [K2.9](docs/K2_9_KUCHYNKA.md) pridáva do dokumentácie a interného simulátora uzly kuchynky po 3., 6. a 9. bossovi, pretrvávajúce zranenie, výmenu padlých, núdzový návrat za HP a kontrolu jednorazovej odmeny. Skutočná hra a profily zostávajú nezmenené.

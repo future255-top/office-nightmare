@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
+
+[A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) čaká na schválenie. Ďalšou navrhnutou kartou je Náhodná vzorka. Zapojenie do živého boja a nasadenie sú samostatné kroky.
+
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
 [K2.9](docs/K2_9_KUCHYNKA.md) modeluje na desaťbossovej trase presne tri kuchynky po 3., 6. a 9. výhre nad novým bossom. Používateľ schválil následky pádu aj voľbu v kuchynke namiesto bežnej odmeny. Grafický návrh mapy, ostré ukladanie a vyváženie ďalších bossov zostávajú samostatné kroky. A3 patrí vlastným animáciám kariet.

@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
+
+[A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) je pripravený na posúdenie. Obe dlane ovládajú fazety znaku |−x|. Úroveň I spôsobí 8 bodov poškodenia, II spôsobí 10. Pri poslednej energii sa samostatne zobrazí Presný súčet. [Detail II](docs/visuals/a31-absolute.webp). Bez nasadenia.
+
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
 Používateľ schválil [K2.9](docs/K2_9_KUCHYNKA.md) vrátane voľby Oddych alebo Vylepšiť kartu namiesto bežnej odmeny iba po 3., 6. a 9. bossovi. Pravidlá sú zatiaľ v samostatnom simulátore. Prešlo osem kombinácií rozhodnutí na testovacej trase. Pri dvoch padlých sa podľa rezervy vracajú núdzovo dvaja, jeden alebo nikto. Živí členovia nastupujúcej trojice spolu odovzdajú 4 HP za každého núdzovo povolaného hrdinu. Útoky ďalších bossov a živá mapa neboli súčasťou skúšky. Bez nasadenia.

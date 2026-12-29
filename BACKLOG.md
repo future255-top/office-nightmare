@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – A3.1 · Chronos a Absolútna hodnota
+
+- [x] [A3.1](docs/A3_1_ABSOLUTNA_HODNOTA.md) – ukážka jedného zásahu za 8 alebo 10, s prípadným ďalším 1 za poslednú energiu.
+- [ ] Posúdiť pohyb A3.1 v bežnej rýchlosti aj detaile. Po schválení samostatne riešiť integráciu, zásah do štítu a výkon na fyzickom telefóne.
+- [ ] A3.2 – odporúčaný ďalší námet je Náhodná vzorka. Ukázať presun z balíka do ruky podľa počtu skutočne dobraných kariet vrátane limitu ruky.
+
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
 - [x] Overiť v simulátore [K2.9](docs/K2_9_KUCHYNKA.md) kuchynku výlučne po víťazstvách 3, 6 a 9, dve straty s nulou, jednou alebo dvoma náhradami, jednorazový odpočet a voľbu liečenia či vylepšenia.
@@ -10,7 +16,7 @@
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 - [x] [K2.8](docs/K2_8_KOMBINACIE.md) preveril poradie akcií, pasívky, ulti, 66 možností odmeny a zostavy a oba súboje. V simulátore opravené zostávajúce karty po páde hrdinu a úroveň II v ruke aj pri podržaní.
-- [ ] A3.1 – navrhnutá prvá ukážka pre Chronosovu Absolútnu hodnotu I a II. Zachovať schválený pohyb A1, obe ruky a prívesok, rozlíšiť vylepšenie a prípadný samostatný zásah pasívky. Pred integráciou ukázať na schválenie.
+- [x] A3.1 – pripraviť samostatnú ukážku Absolútnej hodnoty I a II s oboma rukami, príveskom a osobitným zásahom pasívky.
 - [ ] Pri testovaní s hráčmi porovnať Keepera s Aegis aj bez nej pri rovnakej odmene. Sledovať čitateľnosť Posledného podpisu a Nadčasu a stratu posledného štítu. Pri integrácii skontrolovať kartu II aj hru s jedným hrdinom na telefóne.
 
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
