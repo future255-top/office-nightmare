@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] Vizuálny roster / Nexus: navrhnúť kúzelnú palicu, jej VFX a civilný outfit podľa zadania používateľa; vizuálne schváliť pred produkciou. Volt: odlíšené elektrické VFX/blesky a civilný charakter. Bez rozšírenia MVP.
+
 - [x] Vizuálny roster / Aurora: R1 koncept výslovne schválený 29.12.2026, podrobnosti v HEROES.md.
 - [ ] Vizuálny roster / Aurora: po MVP vyrobiť konzistentné portréty a produkčné bojové pózy zo schváleného R1, vlastné svetelné VFX a karty, integrovať a otestovať. Nevytvárať GLB/rig; aktuálne 4 MVP postavy bez zmeny.
 
