@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 – I4.R6: nový Chronos motion návrh, anatomická kontinuita
+- R4 (veľké neprirodzené pohyby) a R5 (neprirodzené zmeny rúk) používateľ odmietol; upozornil aj na zmenu účesu. R6 vytvorený odznova z originálneho `chronos-release.webp` a čistej arény, nie editáciou R5.
+- Nový 312 × 312 GIF, 16 × 200 ms (3,2 s); všetkých 16 snímok dekódovaných a vizuálne kontrolovaných. Prsty, zápästia a smer dlane sú výrazne stabilnejšie, chodidlá ukotvené; červený Σ prívesok viditeľný, mikroreakcia tela. Pri výboji žiara prekrýva časť prstov, preto nemožno tvrdiť pixelovo identickú anatómiu/účes vo všetkých snímkach. Návrh nie je produkčný asset.
+- Čaká na používateľské schválenie R6; potom samostatné prirodzené pohyby Aegis/Ember podľa fyziky ich kúziel. Bez zásahu do hry, enginu, aktívneho artu alebo v10 playtestu. Revízia I4.R3.1–6 ostáva otvorená.
+
 ## 2026-12-29 – P3.6 / P3.13–14 / P4: prvý kompletný filmový prológ 04:00
 - Používateľ výslovne schválil S12 a požiadal dokončiť prológ a dodať kompletné video. S06 (01:27–01:54): šesť už akceptovaných ilustrácií, 2+4+1 zajatých = 7; pulz kristálových faziet, korekcia hodín 09:55, presné repliky Elixir/Aegis, náraz stoličky, monitor `HUMAN VARIABLES: 10 / CONTAINED: 7 / UNRESOLVED: 3`, chodba s kryštálmi. Kamera a lokálne VFX, nie plne rigované 3D postavy.
 - S13 (03:35–03:52): 4 nové polygonálne ilustrácie v tom istom interiéri: Aegis „Nikoho tu nenecháme.“ (215–219 s), Ember „Ani keby sme museli prejsť každou miestnosťou.“ (219–224 s), Chronos „Tak ich privedieme domov.“ (224–228.2 s), spoločný odhodlaný záber + tri farby magie (228.2–232 s). S14 (03:52–04:00): samostatná tmavá symetrická kancelárska chodba, postupný titul OFFICE NIGHTMARES / NIKTO NEZOSTANE ZABUDNUTÝ. Záverečný vizuálny fade. Schválený fazetovaný font a kinetické repliky mimo bublín, presné palm anchors.

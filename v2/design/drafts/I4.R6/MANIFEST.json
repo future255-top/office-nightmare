@@ -1,0 +1,20 @@
+{
+  "revision": "I4.R6",
+  "status": "draft_pending_approval",
+  "source": "generated from original chronos-release.webp and arena-hydra-clean.webp, not previous GIF",
+  "previousRejected": [
+    "R4 unnatural movement",
+    "R5 unnatural hand changes"
+  ],
+  "generatedFile": "exec-61372a0d-d946-458f-8a5a-e16cca53d5af.gif",
+  "resolution": [
+    312,
+    312
+  ],
+  "frames": 16,
+  "frameMs": 200,
+  "sha256": "966d143d6ec02dbe7da89751899f39c09fe2512e6d8d2f719106c105e566aaa3",
+  "qa": "16 frames decoded and inspected; visible pendant, more stable hand silhouettes and feet; light obscures portions of casting fingers during release; no pixel-perfect identity claim",
+  "assetLocation": "generated preview saved separately; binary not committed",
+  "deployment": "none"
+}

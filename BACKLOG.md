@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] I4.R6 – schválenie nanovo vytvoreného Chronos GIF s konzistentným účesom, rukami, príveskom, ukotvenými chodidlami a minimálnou fyzikálnou reakciou; R4/R5 odmietnuté. Aegis/Ember až podľa toho, potom samostatné transparentné produkčné sekvencie, kontrola palm anchors.
+
 - [x] I4.R3.0: 5 grafických návrhov + 3 pohybové GIF štúdie (48 odlišných snímok), QA a vizuálny review. Čaká na schválenie, nič nenasadené.
 - [ ] I4.R3.1–3: po schválení samostatné produkčné transparentné sekvencie Chronos, Aegis, Ember (ručne merané palm anchors pre každý frame, správny cieľ, osvetlenie, fade/impact, prívesok); neprehrávať kompozitné GIFy.
 - [ ] I4.R3.4: nový ilustrovaný HUD a tri Hydra spell intent polia s živými hodnotami a skutočnými cieľmi.

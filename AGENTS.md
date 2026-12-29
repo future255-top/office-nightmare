@@ -1,5 +1,8 @@
 # Office Nightmares – pravidlá projektu
 
+## Pohybové pravidlo I4.R6 (29.12.2026)
+- Chronosov pôvodný účes podľa aktívneho schváleného sprite, okuliare, brada, oblečenie a červený Σ prívesok sú identitné konštanty. Pri animácii sa nesmie meniť anatómia prstov, počet prstov, silueta dlane či zápästia medzi snímkami. Prirodzený minimálny pohyb: stabilné chodidlá, mierne pokrčenie kolien a reakcia trupu/ramien proti konkrétnemu výboju alebo nárazu; žiadne posúvanie, prehnané gestá ani náhodná zmena ruky, z ktorej vychádza kúzlo. Ak sekvencia zlyhá, vytvoriť nový návrh podľa originálu, nie opravovať odmietnutý GIF. Pred produkciou schváliť ukážku; po schválení kontrolovať každú snímku.
+
 ## Prológ a príbehovka 02 (29.12.2026)
 Schválený príbehový kontrakt a 2.5D produkčný brief: [PROLOGUE_2.0.md](PROLOGUE_2.0.md). Pri story vetve rešpektovať časový master V1, súkromné schválené referencie desiatich hrdinov a interiér kancelárie; po prológu pôvodné menu a pôvodná menu hudba. Výber prvej záchrany až po Nová hra. Dokumentovaný cieľ plnej kampane nemení aktuálny rozsah MVP ani bojový checkpoint.
 

@@ -1,5 +1,7 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+**I4.R6 (aktívny vizuálny gate):** nový Chronos návrh po odmietnutí R4/R5, čaká na schválenie konzistentných rúk, pôvodného účesu a prirodzenej mikroreakcie podľa fyziky kúzla. Ďalšie pohybové návrhy Aegis/Ember až po tomto gate; žiadne nasadenie.
+
 **Prioritná vizuálna revízia I4.R3 (29.12.2026):** používateľ neschválil efekty, víťazný panel a Hydra intent vo v10. I4.R3.0 – návrhy + tri pohybové štúdie predložené; po schválení I4.R3.1 Chronos, .2 Aegis, .3 Ember, .4 Hydra HUD, .5 odmeny, .6 vizuálne a funkčné testy/deploy. Ďalšie rozširovanie vizuálov až po tejto revízii. Samostatná vetva príbehu pokračuje nezávisle.
 
 ## Príbehová vetva P (29.12.2026)
