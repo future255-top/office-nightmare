@@ -1,5 +1,10 @@
 # Hrdinovia
 
+## Aurora: schválená vizuálna identita 2.0 (R1, 29.12.2026)
+- Dlhé rovné pieskovo-blond vlasy, biely voľný otvorený kardigán s vyhrnutými rukávmi, červený top s výstrihom do V, modré rovné džínsy, hnedý opasok a svetlé tenisky. Prirodzená dospelá silueta, priateľský výraz, bez zbroje.
+- Fantasy podpis: zlatá slnečná brošňa na kardigáne, zlatý slnečný prívesok na opasku, tyrkysovo-zlatý náramok; levitujúci zlatý slnečný kruh s tyrkysovým hviezdicovým kryštálom, lúče a tyrkysové fragmenty. Odlíšiť od fialového veštenia Oracle a ružových rún Hex.
+- Schválený privátny koncept R1, 1024 × 1536 px, SHA-256 `d4d35946aa68ddd489b725a05ec37d6452df40cdbed31e5c992a83c15320a925`. Má prednosť pred starším fantasy odevom 1.x; nejde o herný sprite, GLB ani odomknutie ďalšej MVP postavy.
+
 ## Oracle a Hex: schválená vizuálna identita 2.0 (R2, 29.12.2026)
 - **Oracle:** dlhé svetlohnedé vlasy s teplými medovými prameňmi, čierne tričko s krátkym rukávom, tmavé široké nohavice, hnedý opasok a tmavé topánky. Sebavedomá silueta, fialový kryštálový prívesok, fazetovaný magický náramenok na predlaktí, levitujúci fialový kryštál a veštecké geometrické symboly.
 - **Hex:** dlhé rovné tmavšie hnedé vlasy, čierny sveter s drobnou kvetinovou výšivkou, priliehavá rovná ružová károvaná sukňa po kolená, čierne nepriehľadné nadkolienky siahajúce pod lem sukne (kolená úplne zakryté, bez pásu odhalenej kože), tmavé členkové topánky. Menší vzrast a pokojnejšia silueta. Na opasku miniatúrna zamknutá magická knižka; ružovo-magentové runy, šesťuholníková pečať a svetelná niť okolo zápästia.
