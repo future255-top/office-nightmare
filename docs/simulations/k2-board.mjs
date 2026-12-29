@@ -36,18 +36,15 @@ const themes={
  }
 }
 
-export async function renderBoard({cards,title,artPath,output,theme='ruby',scale=1.5}){
-assert(Object.hasOwn(themes,theme))
-assert(cards.length===4 && cards.every((c,i)=>c.tile===i&&c.starter===(i<3)))
-assert(Number.isFinite(scale)&&scale>0&&scale<=4)
+export function cardValue(c,n){
+  if(['double','burn'].includes(c.effect))return '2 × '+n
+  if(c.effect==='regen')return n+' + '+n
+  if(c.effect==='catalyst')return n+' / '+(n+8)
+  return String(n)
+ }
+
+export function painter(g,theme,art,{small=false,metrics}={}){
 const ink=themes[theme]
-const art=await loadImage(artPath)
-assert(art.width===1536&&art.height===1024)
-const W=1560,H=884
-const board=createCanvas(W*scale,H*scale),g=board.getContext('2d')
-g.scale(scale,scale)
-g.imageSmoothingEnabled=true
-g.imageSmoothingQuality='high'
 const grad=(p,cols)=>{const a=g.createLinearGradient(...p);cols.forEach((v,i)=>a.addColorStop(i/(cols.length-1),v));return a}
 const vert=(y,h,...colors)=>grad([0,y,0,y+h],colors)
 const horiz=(x,w,...colors)=>grad([x,0,x+w,0],colors)
@@ -73,7 +70,13 @@ function text(str,x,y,size,color,limit,serif=true,tracking=0){
  g.fillStyle=color
  if(tracking)g.letterSpacing=tracking+'px'
  const width=g.measureText(str).width
- assert(width<limit*1.12,[str,width,limit].join(' / '))
+ if(small&&width>limit*1.06){
+  size*=limit*1.055/width
+  assert(size>=25,[str,size].join(' • '))
+  g.font='bold '+size+'px "'+(serif?'Liberation Serif':'Noto Sans')+'"'
+ }
+ if(small&&metrics)metrics.push({str,size,limit,width:g.measureText(str).width})
+ assert((small?g.measureText(str).width:width)<limit*1.12,[str,width,limit].join(' / '))
  g.fillText(str,x,y,limit)
  g.restore()
 }
@@ -99,8 +102,8 @@ function badge(x,y,cost){
  poly([[0,-31],[27,-15],[0,-19],[-27,-15]],ink.cap)
  poly([[-27,-15],[-21,12],[0,31],[-27,15]],ink.left)
  poly([[27,-15],[20,12],[0,31],[27,15]],ink.right)
- text(String(cost),0,4,43,ink.shade,50)
- text(String(cost),0,1.5,43,'#fff3c1',50)
+ text(String(cost),0,4,small?48:43,ink.shade,50)
+ text(String(cost),0,1.5,small?48:43,'#fff3c1',50)
  g.restore()
 }
 function card(c,x,y){
@@ -158,13 +161,16 @@ function card(c,x,y){
  const lines=c.name.split(' ')
  assert(lines.length<=2)
  for(const [j,l] of lines.entries()){
-  const x=half+28,y=lines.length===1?68:50+38*j
-  text(l,x,y+2,34,'#0e0208',232)
-  text(l,x,y,34,vert(y-18,31,'#fffbd3','#fff4ba','#ffc86e'),232)
+  const x=half+28,y=lines.length===1?68:small?48+40*j:50+38*j
+  text(l,x,y+2,small?38:34,'#0e0208',232)
+  text(l,x,y,small?38:34,vert(y-18,31,'#fffbd3','#fff4ba','#ffc86e'),232)
  }
  badge(45,59,c.cost)
  let body=c.face.split('|')
- body.forEach((l,j)=>text(l,half,body.length===1?382:360+40*j,body.length===1?l.length>11?31:37:j===1?27:34,'#321708',276))
+ body.forEach((l,j)=>{
+  const size=small?(body.length===1?40:j===1?32:37):(body.length===1?l.length>11?31:37:j===1?27:34)
+  text(l,half,body.length===1?382:360+40*j,size,'#321708',276)
+ })
  poly([[109,441],[127,431],[209,431],[227,441],[206,466],[130,466]],crown(110,117),'#5a2007',2)
  poly([[117,442],[130,435],[206,435],[219,442],[202,462],[134,462]],vert(435,27,ink.seal,ink.edge), '#fff39c',1)
  if(theme==='emerald'){
@@ -196,6 +202,22 @@ function ornament(x,y,width,title,w){
  }
  text(title,x+width/2,y,18,'#ffdd9c',w,false,3)
 }
+return {vert,horiz,poly,line,oct,diamond,text,haze,shine,card,ornament,crown,alloy}
+}
+
+export async function renderBoard({cards,title,artPath,output,theme='ruby',scale=1.5}){
+assert(Object.hasOwn(themes,theme))
+assert(cards.length===4 && cards.every((c,i)=>c.tile===i&&c.starter===(i<3)))
+assert(Number.isFinite(scale)&&scale>0&&scale<=4)
+const ink=themes[theme]
+const art=await loadImage(artPath)
+assert(art.width===1536&&art.height===1024)
+const W=1560,H=884
+const board=createCanvas(W*scale,H*scale),g=board.getContext('2d')
+g.scale(scale,scale)
+g.imageSmoothingEnabled=true
+g.imageSmoothingQuality='high'
+const {vert,horiz,poly,line,oct,diamond,text,haze,shine,card,ornament,crown,alloy}=painter(g,theme,art)
 g.fillStyle=vert(0,H,'#081122','#101e33','#091525','#06101d');g.fillRect(0,0,W,H)
 haze(780,-15,655,'#2d4d74a4')
 haze(785,491,668,ink.haze)
@@ -228,13 +250,7 @@ line([[1136,170],[1136,819]],vert(170,649,'#b1772200','#f4bd6d','#bd7e3400'),1.2
 cards.forEach((c,j)=>{
  const x=xs[j]
  card(c,x,237)
- const show=n=>{
-  if(['double','burn'].includes(c.effect))return '2 × '+n
-  if(c.effect==='regen')return n+' + '+n
-  if(c.effect==='catalyst')return n+' / '+(n+8)
-  return String(n)
- }
- const before=show(c.value),after=show(c.upgraded)
+ const before=cardValue(c,c.value),after=cardValue(c,c.upgraded)
  const center=x+168
  text(c.caption??(c.key==='r'?'DOBRANÉ KARTY':'SILA ÚTOKU'),center,763,15,'#abbfd3',314,false,2.4)
  oct(center-123,785,46,39,9,vert(785,39,'#324156','#131d32'),'#d7ad64',1.5)

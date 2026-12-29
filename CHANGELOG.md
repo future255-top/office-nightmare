@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.5 · Karty na bojisku
+
+Schválené Ember a Elixir. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) pridáva katalóg, statické zábery a reprodukovateľný export ukážky kariet na scéne A2. Ruka má pevnú mierku pre každú kartu. Vyriešený prekryv pri doberaní, výber spojenca je označený pod chodidlami. Zmeny iba v dokumentácii a samostatných ukážkach.
+
 ## 2026-12-29 – K2.4 · Elixir
 
 [Elixir K2.4](docs/K2_4_ELIXIR.md) pridáva štyri smaragdové ilustrácie a samostatné skúšky účinkov, poradia s Ember a sily Automatickej obnovy. Reprodukcia všetkých štyroch vizuálov a 120 testov klienta prešli. Elixir nebola odomknutá ani nasadená.

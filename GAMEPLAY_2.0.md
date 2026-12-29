@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.5 · Karty na bojisku
+
+Všetky štyri sady K2.1 až K2.4 sú schválené. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) ukazuje štartovnú ruku s piatimi kartami a doberanie do limitu sedem. Počet kariet na ruke mení polohu, veľkosť kariet zostáva stála. Elixir sa v návrhu objaví iba v samostatných situáciách po záchrane. Herné pravidlá a klient ostávajú bez zmeny.
+
 ## 2026-12-29 – K2.4 · Elixir
 
 [Elixir K2.4](docs/K2_4_ELIXIR.md) v simulátore zachováva Prenos zostatku 7 → 9, Doplnenie hodnôt 3 → 4 a Katalyzátor 8 → 10 s bonusom 8 pri horení. Automatická obnova navrhuje postup 4 + 4 → 5 + 5. Druhá dávka nepríde po páde príjemcu ani po skončení boja. Zostave bez Aegis ukázať pred výmenou, ak by prišla o Prenos.

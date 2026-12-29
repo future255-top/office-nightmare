@@ -1,6 +1,6 @@
 # K2.4 · Elixir
 
-29. 12. 2026 · [Ember](K2_3_EMBER.md) a Elixir čakajú na vizuálne posúdenie. Elixir zostáva v úvode zamknutá. Skúšky predpokladajú jej záchranu po Hydre. V klientovi sa nič neodomklo.
+29. 12. 2026 · Používateľ schválil sady [Ember](K2_3_EMBER.md) a Elixir vrátane Automatickej obnovy 4 + 4 → 5 + 5. Elixir zostáva v úvode zamknutá. Skúšky predpokladajú jej záchranu po Hydre. V klientovi sa nič neodomklo.
 
 ![Elixir, tri základné karty, odmena a postup na II](visuals/elixir-k24-board.webp)
 
@@ -66,10 +66,10 @@ Pri výmene Prenosu môže tím bez Aegis stratiť spoľahlivý zdroj štítu. V
 
 | Karta | Ilustrácia | Interná skúška | Vizuálny súhlas | A3 | Klient |
 |---|---|---|---|---|---|
-| Prenos zostatku | hotová | prešla | čaká | námet | čaká |
-| Doplnenie hodnôt | hotová | prešla | čaká | námet | čaká |
-| Katalyzátor | hotová | prešla | čaká | námet | čaká |
-| Automatická obnova | hotová | prešla | čaká | námet | čaká |
+| Prenos zostatku | hotová | prešla | schválené | námet | čaká |
+| Doplnenie hodnôt | hotová | prešla | schválené | námet | čaká |
+| Katalyzátor | hotová | prešla | schválené | námet | čaká |
+| Automatická obnova | hotová | prešla | schválené | námet | čaká |
 
 [Atlas](visuals/elixir-k24.webp) je pôvodný generovaný návrh projektu podľa štylistiky [Aegis](visuals/aegis-k22.webp). Bez nových externých assetov. Zdrojový PNG 1536 × 1024, SHA-256 `6bb9213578175d2cf8cbefa8ee5fb2a3218170d0772e2473c070933d74c7237d`. FFmpeg, WebP kvalita 96 bez zmeny rozmerov. Čítať po riadkoch. Rámy a texty sú v spoločnej šablóne. Kľúče l, t, x, E sú iba interné. Historické súboje ponechať pri pôvodných pravidlách a ID.
 

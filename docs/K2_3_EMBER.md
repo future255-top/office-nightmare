@@ -1,6 +1,6 @@
 # K2.3 · Ember
 
-29. 12. 2026 · [Sada Aegis](K2_2_AEGIS.md) je schválená. Ember má pripravený návrh a skúšky pravidiel. Vizuál čaká na schválenie. Aktívna verzia hry sa nemení.
+29. 12. 2026 · [Sada Aegis](K2_2_AEGIS.md) je schválená. Používateľ schválil štyri karty Ember vrátane Iskry s postupom priameho útoku 2 → 3. Aktívna verzia hry sa nemení.
 
 ![Ember a postup na druhú úroveň](visuals/ember-k23-board.webp)
 
@@ -63,10 +63,10 @@ Pri sile 4 je lacná Iskra s jednou dávkou veľmi výhodná oproti dvom dávkam
 
 | Karta | Ilustrácia | Interná skúška | Vizuálny súhlas | A3 | Klient |
 |---|---|---|---|---|---|
-| Chybná formula | hotová | prešla | čaká | námet | čaká |
-| Prehriatie | hotová | prešla | čaká | námet | čaká |
-| Tepelná poistka | hotová | prešla | čaká | námet | čaká |
-| Iskra | hotová | prešla | čaká | námet | čaká |
+| Chybná formula | hotová | prešla | schválené | námet | čaká |
+| Prehriatie | hotová | prešla | schválené | námet | čaká |
+| Tepelná poistka | hotová | prešla | schválené | námet | čaká |
+| Iskra | hotová | prešla | schválené | námet | čaká |
 
 [Atlas](visuals/ember-k23.webp) je pôvodný generovaný návrh projektu podľa štylistiky [Aegis](visuals/aegis-k22.webp). Žiadne nové externé assety. Zdrojový PNG 1536 × 1024, SHA-256 `864b5b9dd3fcf8b7d2dbbd44615c4bfec777474deb5f282b0c317b006f99db09`. FFmpeg, WebP kvalita 96 bez zmeny rozmerov. Čítať po riadkoch. Rámy a texty sú v spoločnej šablóne. Výstupy Chronosa a Aegis sú zhodné po bajtoch s pôvodnými. Overených 2 592 kombinácií náhľadu a zahrania, navyše poradie, kapacita ohňa, odplata, ulti a prerušenie. Zmenšený návrh skontrolovaný mimo klienta. Telefón a reálni hráči ešte neboli súčasťou skúšky.
 

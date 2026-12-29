@@ -1,8 +1,12 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.5 · Karty na bojisku
+
+[K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) obsahuje spoločné vizuály prvých štyroch schválených sád. Nasleduje K2.6 – pasívky a ulti, K2.7 – odmeny a výmeny, K2.8 – interná kontrola kombinácií. A3 začne samostatnými ukážkami pohybu jednotlivých kúziel. Bez nasadenia.
+
 ## 2026-12-29 – K2.4 · Elixir
 
-Na spoločné posúdenie je pripravená [sada Ember](docs/visuals/ember-k23-board.webp) a [sada Elixir](docs/visuals/elixir-k24-board.webp). Prvá štvorica má 16 návrhov. Ďalšie sady riešiť podľa úloh hrdinov. Animácie A3 vyrábať iba pre schválené karty, samostatne od nasadenia.
+Pri prechode do K2.5 bola schválená [sada Ember](docs/visuals/ember-k23-board.webp) aj [sada Elixir](docs/visuals/elixir-k24-board.webp). Prvá štvorica má 16 návrhov. Ďalšie sady riešiť podľa úloh hrdinov. Animácie A3 vyrábať iba pre schválené karty, samostatne od nasadenia.
 
 ## 2026-12-29 – K2.3 · Ember
 

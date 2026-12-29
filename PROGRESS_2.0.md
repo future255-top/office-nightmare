@@ -1,8 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.5 · Karty na bojisku
+
+Ember aj Elixir schválené. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) pripravuje na posúdenie spoločný katalóg [16 kariet](docs/visuals/k25-cards.webp), [bojisko R2.1](docs/visuals/k25-battle.webp), [rozdania](docs/visuals/k25-hands.webp) s 3, 5 a 7 kartami a 12-sekundovú ukážku pohybu kariet. Aktívny klient aj súkromná verzia zostali bez zmeny. Nasleduje K2.6 pre pasívky a ulti.
+
+Overené pravidlá K1.5 až K2.5, 120 testov klienta, rozmery a medzery pre 0 až 7 kariet, opakované vykreslenie štyroch pôvodných sád a 360 snímok pohybu. Opravené prekrývanie pri doberaní. Kontrola statického náhľadu v prehliadači v siedmich rozmeroch prešla. Pri skúške prehrávania MP4 v Chromium 360 snímok, bez vynechania. Fyzický mobil, vstupy a výkon pri hraní zostávajú na overenie.
+
 ## 2026-12-29 – K2.4 · Elixir
 
-[Ember K2.3](docs/K2_3_EMBER.md) a [Elixir K2.4](docs/K2_4_ELIXIR.md) majú samostatné návrhy a preverenie pravidiel. Na schválenie čaká [sada Ember](docs/visuals/ember-k23-board.webp) a [sada Elixir](docs/visuals/elixir-k24-board.webp). Chronos aj Aegis sú schválení. Elixir ostáva zamknutá do záchrany. Animácie A3 sú zatiaľ námety. Žiadne nasadenie, zmena zvuku, uložených hier ani aktívneho klienta.
+[Ember K2.3](docs/K2_3_EMBER.md) a [Elixir K2.4](docs/K2_4_ELIXIR.md) majú samostatné návrhy a preverenie pravidiel. Pri prechode do K2.5 bola schválená [sada Ember](docs/visuals/ember-k23-board.webp) aj [sada Elixir](docs/visuals/elixir-k24-board.webp). Chronos aj Aegis sú schválení. Elixir ostáva zamknutá do záchrany. Animácie A3 sú zatiaľ námety. Žiadne nasadenie, zmena zvuku, uložených hier ani aktívneho klienta.
 
 Elixir absolvovala 5 940 kontrol náhľadu a zahrania. Séria K2.4 mala 27 900 súbojov, K2.3 mala 36 000, úvodné boje používajú rovnaké miešania. K1.5 až K2.4 a všetkých 120 testov klienta prešlo. Pôvodný zostavený klient je zhodný s kontrolnou kópiou. Všetky štyri grafické sady sa vykresľujú opakovateľne. Skúška zahrania v klientovi a na zariadení ešte neprebehla.
 

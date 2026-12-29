@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.5 · Karty na bojisku
+
+Používateľ schválil sady Ember a Elixir. Schválených je prvých [16 kariet](docs/visuals/k25-cards.webp) pre štyroch hrdinov. [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) je samostatný návrh ich zobrazenia na bojisku. Schválenie kariet a schválenie animácií A3 sledovať samostatne. Zachovať pozastavené nasadenie.
+
 ## 2026-12-29 – K2.2 · Aegis
 
 [Chronos K2.1](docs/K2_1_CHRONOS.md) má schválenú sadu a postup Maticového súčinu 2 × 8 → 2 × 9. Pre nové sady používať rovnakú šablónu. [Aegis K2.2](docs/K2_2_AEGIS.md) je schválená vrátane Zastupovania 11 → 13. Pri ďalších simuláciách so Zastupovaním zapnúť `rememberRedirect:true` podľa K1.3. Schválenie návrhu kariet samo osebe nespúšťa nasadenie ani neschvaľuje nové animácie A3.
