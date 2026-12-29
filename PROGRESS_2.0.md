@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Vizuálny roster: Oracle/Hex R2
+- Oracle a Hex – R2 vizuálny koncept výslovne schválený používateľom 29.12.2026. Budúce rozšírenie rosteru mimo MVP; zachovať ilustrované fazetované 2D spracovanie podľa aktívneho smeru. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili. Produkčné pózy, card art, integrácia a QA ostávajú otvorené. Detaily v [HEROES.md](HEROES.md). Overená vizuálna kontrola návrhu a SHA-256; testy herného runtime sa nespúšťali (iba dokumentácia).
+
 ## 2026-12-29 – I4.1c: audio skrátenie + vizuálne návrhy pred implementáciou
 - I4.1c: používateľ chce najprv vizuálne návrhy na schválenie. Nasadená iba technická audio korekcia: prvá privátna menu stopa office_menu_loop.ogg (90,49 s → 68,49 s) skrátená o 22,00 s, nový 0,28 s nábeh; heroic a všetky ostatné súbory nezmenené. Originál SHA256 4ad2f83d07c0f5e837b98ba74948d31e43b820100d2978b228e9a07327e423ed; nový SHA256 733258f66702554e0e2a90fbae40f04d72f9c31af52c1c4dc380c69e82aad592. Úprava existujúcej privátnej stopy dekódovanej na PCM: atrim=start_sample=970200 pri 44,1 kHz, asetpts=N/SR/TB, afade=t=in:st=0:d=0.28, libvorbis q6; korelácia waveform po fade 0,99957. Ostatných 57 OGG byte-identických. Originál ponechaný v zálohe, audio sa nepublikuje v public GitHube.
 - 105/105 unit PASS, produkčný a standalone build PASS, reálne Chromium prehrá obe OGG, potvrdené 68,49 s a 87,62 s, crossfade a indikátor. Menu QA 3 viewporty, skutočné vyberanie/kliknutie kariet na oprávnené ciele (desktop/touch + no-canvas fallback) a 2 offline storage scenáre PASS. Fyzický mobilný posluch zostáva na používateľovi.
