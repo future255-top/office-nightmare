@@ -2,10 +2,11 @@
 
 - [x] P3.3: S03-A/B/C výslovne schválené; hodinová vrstva a bliknutie svetla patria do P4.
 - [x] P3.4: S04-A/B/C R2/D výslovne schválené; perspektívny log, 2.5D a testy otvorené v P4.
-- [ ] P3.5: S05-A/B/C/D pripravené, čakajú na schválenie. Znak, dvere, blikanie, rast geometrie a typografia ako samostatné 2.5D vrstvy. Potom S06 Zajatie (01:27–01:54).
+- [x] P3.5: S05-A/B/C/D výslovne schválené; približné vrstvy testu 06 pripravené.
+- [ ] P3/P4: test 06 00–87 s (17 záberov, WebP) pripravený, natívny Canvas a simulácia PASS; reálny browser/Android a používateľský retest otvorené. Produkčné vrstvy a integrácia otvorené. Ďalší storyboard S06 Zajatie (01:27–01:54).
 
 - [x] P3.2 S02-A/B/C akceptované pre súkromnú 34 s ukážku; S02-C výslovne schválený.
-- [ ] P3/P4: test 05 00–34 s pripravený a simulácia PASS, reálny browser/mobilný retest otvorený; ďalší storyboard S03 (34–49 s), produkčný engine a vrstvy ešte otvorené.
+- [x] P3/P4: test 05 00–34 s schválený, nahradený samostatnou ukážkou test 06 00–87 s; pôvodný checkpoint ponechaný.
 
 - [ ] P3.2: A R2 schválený, B používateľ požiadal pokračovať, C návrh na schválenie; potom synchronizácia S02 a ďalšia scéna S03.
 
