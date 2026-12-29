@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Prológ č. 2 · schválené
+Používateľ schválil celú verziu R2 vrátane scény po voľbe Nová hra, siedmich portrétov, výberu prvej záchrany a záveru pred Excel Hydrou. Pôvodný názov Prvá záchrana. Ponechať samostatne, zatiaľ nenasadzovať ani nenapájať na hru. [Zdroj a obnova](prologue-prototypes/story02/README.md). Overená zhoda zdroja a manifestu s R2 aj integrita súkromného balíka.
+
 ## 2026-12-29 – P12.2 Prvá záchrana R2
 - Súkromný prototyp R2 používa výrezy rámov zo schváleného menu R6 pre všetkých sedem menoviek a akčné tlačidlá. Živé serifové popisy, tmavomodrý a aktívny zlatý stav. Dialógy, hudba a MVP bez zmeny.
 - Chromium: 7 volieb, prechod scénami, uloženie a simulované mobilné rozlíšenia PASS. Reálny Android a schválenie R2 otvorené. Záloha 33bfb6167e2b9f71d3538e80190d3b6676a81cc1.

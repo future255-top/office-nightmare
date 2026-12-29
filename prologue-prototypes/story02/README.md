@@ -1,6 +1,13 @@
-# P12.2 – Prvá záchrana
+# Prológ č. 2
 
-Oddelený návrh. Médiá vrátane hudby a súbor Prva_zachrana_R2.html ponechať súkromné. Skopíruj tento adresár mimo repozitára ako rescue. Z jeho nadradeného adresára na Linuxe s Python 3, Node, Playwright a Chromium spusti v čistom pracovnom priestore s výstupným adresárom /mnt/data nasledujúce príkazy.
+**Schválené 29. 12. 2026 · P12.2 R2**
+
+Používateľ schválil celú verziu R2 vrátane scény po voľbe Nová hra, siedmich portrétov, výberu prvej záchrany a záveru pred Excel Hydrou. Pôvodný názov Prvá záchrana. Ponechať samostatne, zatiaľ nenasadzovať ani nenapájať na hru.
+
+Zdrojový checkpoint 273ce7f49fc4d90eb81cb716ba3e790eb2da1737. Súkromný súbor Prva_zachrana_R2.html má SHA-256 0ac8164693eb00b1db5bb8c515ecb0807c813a5b2f4589db9ff3d1f961f28652.
+
+## Obnova schválenej verzie
+ Médiá vrátane hudby a súbor Prva_zachrana_R2.html ponechať súkromné. Skopíruj tento adresár mimo repozitára ako rescue. Z jeho nadradeného adresára na Linuxe s Python 3, Node, Playwright a Chromium spusti v čistom pracovnom priestore s výstupným adresárom /mnt/data nasledujúce príkazy.
 
     python rescue/unpack.py /cesta/Prva_zachrana_R2.html
     python rescue/build.py

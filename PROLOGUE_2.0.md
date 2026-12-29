@@ -1,4 +1,7 @@
-# Office Nightmares 2.0 – Prológ a príbehovka 02
+# Office Nightmares 2.0 – Prológ a Prológ č. 2
+
+## 2026-12-29 – Prológ č. 2 · schválené
+Používateľ schválil celú verziu R2 vrátane scény po voľbe Nová hra, siedmich portrétov, výberu prvej záchrany a záveru pred Excel Hydrou. Pôvodný názov Prvá záchrana. Ponechať samostatne, zatiaľ nenasadzovať ani nenapájať na hru. [Zdroj a obnova](prologue-prototypes/story02/README.md). Overená zhoda zdroja a manifestu s R2 aj integrita súkromného balíka.
 
 ## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
 - Používateľ schválil celý prológ V3. Príbehovka 02 je samostatný návrh na posúdenie, bez zmeny MVP, produkčného menu a hudby.

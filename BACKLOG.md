@@ -2,11 +2,12 @@
 
 ## 2026-12-29 – P12.2 Prvá záchrana R2
 - [x] P12.2 R2 – zjednotené tlačidlá a menovky so schváleným menu R6 v prototype Prvá záchrana.
-- [ ] Vizuálne posúdenie R2 a overenie na telefóne pred integráciou.
+- [x] Prológ č. 2 – celá scéna R2 aj interaktívny výber schválené.
+- [ ] Overenie na fyzickom telefóne. Nasadenie na pokyn používateľa pozastavené.
 
 ## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
 - [x] P12.1 – oddelený interaktívny návrh a skúšky v prehliadači.
-- [ ] P12.2 – schválenie portrétov a scény, fyzický Android, neskôr plná integrácia podľa P12.
+- [x] P12.2 – portréty a scéna schválené ako súčasť Prológu č. 2.
 
 - [x] P4 V3 – Architekt s výkričníkom, pauza, vysvetlenie 8 s, oheň podľa obrysov, export a QA.
 - [x] P4 – používateľ schválil V3.
