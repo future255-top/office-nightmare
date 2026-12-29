@@ -1,5 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.3 · orientačná obťažnosť
+
+- [x] [Skúška celých súbojov K1.3](docs/K1_3_OBTIAZNOST.md) s pracovným balíkom K1.2.
+- [ ] K1.6 – overiť prínos obrany voči čisto útočnej stratégii, prežitie pri ignorovaní avíz a náročnosť Keepera po odmene za Hydru. Potvrdiť testami s hráčmi.
+
 ## 2026-12-29 – K1.3 · zámer, útoky a obrana
 
 - [x] Pripraviť [K1.3 · Útoky prvých dvoch bossov](docs/K1_3_UTOKY_BOSSOV.md) a ukážku zámerov, cieľov, obrany a zmeny fázy.

@@ -1,5 +1,9 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – K1.3 · orientačná obťažnosť
+
+[Kontrola obťažnosti K1.3](docs/K1_3_OBTIAZNOST.md) a reprodukovateľný skript. V 40 000 orientačných simuláciách návrhu so štartovnou trojicou vyhrali nad Hydrou všetky štyri stratégie vo všetkých pokusoch. Pri Keeperovi vyhral výber útokov bez obrany v 4 898 z 5 000 prípadov, taktika s obranou v 5 000 z 5 000. Bez pasívok, ulti a odmien. Výsledky nie sú odhadom úspešnosti ľudí. Balans ani nasadená hra sa nemenia.
+
 ## 2026-12-29 – K1.3 · zámer, útoky a obrana
 
 [K1.3 · Útoky prvých dvoch bossov](docs/K1_3_UTOKY_BOSSOV.md). Používateľ súhlasí so smerom K1.2. Návrh K1.3 dáva Hydre prerušiteľný Kruhový odkaz a Keeperovi Nadčas závislý od poslednej energie. Pevné cykly, ciele, zmeny fáz aj hodnoty sú na schválenie. Bez úprav herného kódu, zvuku alebo nasadenia.
