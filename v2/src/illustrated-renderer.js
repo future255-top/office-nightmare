@@ -1,3 +1,4 @@
+import {sheets,drawSequence,connectSpell} from './r8-motion.js';
 import {arenaCrop,bossFormation,hydraFrame,bakedHydraFrame,bossHitBox} from './game/battle-composition.js';
 import {drawHeroWard} from './hero-ward.js';
 import {drawEligibleRing,drawBossCorners} from './target-rings.js';
@@ -20,7 +21,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   const assets=new Map();let view=null,selection=null,targetColor='#62d9ff',dead=false,active=null,frame=0,down=null,boxes=[],heroPoses={},W=0,H=0,dpr=1;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let loaded=0,failed=0,bossFloor=.59,backgroundCrop=null,backgroundImage=null,layered=false;
-  const urls=[...new Set([...Object.values(arenaArt),...Object.values(arenaPlates),...Object.values(bossArt).flatMap(Object.values),...Object.values(heroArt).flatMap(Object.values)])];
+  const urls=[...new Set([...Object.values(sheets),...Object.values(arenaArt),...Object.values(arenaPlates),...Object.values(bossArt).flatMap(Object.values),...Object.values(heroArt).flatMap(Object.values)])];
   for(const url of urls){
     const im=new Image();im.decoding='async';assets.set(url,im);
     im.onload=()=>{if(dead)return;loaded++;viewport.dataset.artLoaded=String(loaded);if(loaded+failed===urls.length)viewport.dataset.artReady=failed?'partial':'true';draw();};
@@ -94,7 +95,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     // Keep feet at the existing baseline and preserve relative scale. A
     // kneeling hero must not be stretched back to standing height.
     const ratio=img&&idle?img.naturalHeight/idle.naturalHeight:1;
-    const h=standing*(pose==='fallen'?clamp(ratio,.54,.79):['victory','signature','charge','release'].includes(pose)?clamp(ratio,.94,1.19):1);
+    const h=standing*(pose==='fallen'?clamp(ratio,.54,.79):['signature','charge','release'].includes(pose)?clamp(ratio,.94,1.19):1);
     const eligible=selection?.eligibleTargetIds?.includes(unit.id)&&unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat';
     const w=img?h*img.naturalWidth/img.naturalHeight:h*.72;
     const ringW=idle?standing*idle.naturalWidth/idle.naturalHeight:w;
@@ -107,13 +108,16 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       else ring(x,y,ringW*.63,pose==='victory'?'#ffcd6d':'#47cfff',pose==='victory'?1:.82);
     }
     // Place the protection toward the boss, behind the character silhouette.
+    const sheet=ultimate&&get(sheets[unit.id]);
     const wardCast=unit.hp>0&&active?.spec.kind==='shield'&&inMotion(unit.id);
     const wardImpact=hit&&active.spec.blocked?Math.sin(p*Math.PI):0;
-    if(unit.hp>0&&pose!=='victory'&&(unit.shield>0||wardCast||wardImpact>0)){
+    if(!sheet&&unit.hp>0&&pose!=='victory'&&(unit.shield>0||wardCast||wardImpact>0)){
       drawHeroWard(ctx,{W,H,x,y,h,strength:unit.shield>0?.92:wardCast?.25+.7*Math.sin(p*Math.PI):wardImpact,impact:wardCast?Math.sin(p*Math.PI):wardImpact});
     }
     // The alpha PNG/WebP itself provides the exact character silhouette.
-    if(img){ctx.save();if(mirror){ctx.translate(x+offset,y);ctx.scale(-1,1);ctx.drawImage(img,-w/2,-h,w,h);}else ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
+    let sequence;
+    if(sheet){sequence=drawSequence(ctx,sheet,unit.id,x,y,standing,p);viewport.dataset.r8=unit.id+'-'+sequence.f;}
+    else if(img){ctx.save();if(mirror){ctx.translate(x+offset,y);ctx.scale(-1,1);ctx.drawImage(img,-w/2,-h,w,h);}else ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
     else{ctx.fillStyle='#d2c8a9';ctx.font='700 '+Math.max(10,H*.031)+'px system-ui';ctx.textAlign='center';ctx.fillText(unit.name,x,y-h*.5);}
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
     if(cast&&!ultimate&&p<.65){
@@ -123,7 +127,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       drawHandSpell(ctx,{id:unit.id,x:anchorX,y:anchorY-h*.055,h:h*.74,p:0,power:.24,opacity:.88});
     }
     ctx.restore();
-    boxes.push({id:unit.id,footX:x,footY:y,spriteH:h,anchorX,anchorY,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
+    boxes.push({id:unit.id,sequence,footX:x,footY:y,spriteH:sequence?standing:h,anchorX,anchorY,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
   }
   function drawBoss(boss,p){
     const floor=H*bossFloor,selected=selection?.eligibleTargetIds?.includes(boss.id)&&boss.hp>0;
@@ -161,7 +165,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
   }
   function draw(){
     if(dead||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);background();boxes=[];heroPoses={};
-    delete viewport.dataset.ultimatePhase;delete viewport.dataset.bossPose;delete viewport.dataset.bossFrame;
+    delete viewport.dataset.r8;delete viewport.dataset.ultimatePhase;delete viewport.dataset.bossPose;delete viewport.dataset.bossFrame;
     if(view){
       const p=active?clamp((performance.now()-active.start)/active.spec.duration,0,1):0;
       const boss=view.boss,orderedHeroes=visualFormation(view.heroes);
@@ -174,7 +178,8 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       orderedHeroes.forEach((unit,index)=>actor(unit,index,p));
       if(ultimate){
         const source=boxes.find(b=>b.id===active.spec.source),targets=(active.spec.targets??[]).map(id=>boxes.find(b=>b.id===id)).filter(Boolean);
-        drawUltimateEffects(ctx,{W,H,source,targets,p,id:active.spec.source});
+        if(source?.sequence)connectSpell(ctx,source.id,source.sequence,targets,p);
+        else drawUltimateEffects(ctx,{W,H,source,targets,p,id:active.spec.source});
       }else if(bossFrame&&boss.id==='excel-hydra'&&active?.spec.kind==='boss'&&active.spec.source===boss.id){
         const targets=(active.spec.targets??[]).map(id=>boxes.find(b=>b.id===id)).filter(Boolean);
         drawHydraAttack(ctx,{frame:bossFrame,H,targets,p});

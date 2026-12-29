@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 – I4.R8 súkromný playtest v11
+- Používateľ schválil Chronosa, Aegis aj Ember. Tri transparentné WebP atlasové textúry zo schválených GIF v2/design/drafts/I4.R8, po 16 snímok, oddelenie pozadia maskami a farebným výberom. Dynamické napojenie na herné ciele. Trvanie špeciálnych kariet 3,2 s. Bežné karty, Elixir, pravidlá a uloženia nezmenené.
+- Odmeny používajú pôvodný riadok kariet, víťazné postavy výšku stojaceho hrdinu. Test v Chrome s Hydrou pri 1280×720, 667×375 a 844×390 nameral pred výhrou aj po výhre rovnakú výšku arény 481, 209 a 224 px. Pri 844×390 pred opravou 224 → 181 px. Výber, potvrdenie a odomknutie ďalšieho bossa overené. Build a 117/117 testov prešli. Browser zachytil iba 7/6/8 rôznych snímok Aegis/Chronos/Ember. Overiť výkon na telefóne a okraje masiek. 
+- Záloha Sites v10 be7aa0a3de050e5a1d4673df8943bf0d9c1dd4e2. Súkromný deploy v11 8dd04b61a7c252742971a0213f20b79b8b29a444 potvrdený. Pre aktiváciu novej offline verzie zavrieť všetky karty hry a znovu otvoriť.
+
 ## 2026-12-29 – P4, tretí kompletný strih
 - Architekt „Vy ste chyba!“ zostáva v detaile do 02:06. Zväčšené fazetové písmo s prasklinou a úlomkami. Po 0,91 s reakcie bez textu odpovedá Chronos „Čo si zač?“
 - Vysvetlenie schopností trvá 8 s (02:25,5–02:33,5). Upravili sa trvanie nárazu do štítu a príprava kúzla. Chronosova replika sa vyhýba svietidlu. Úder o 02:40 a hudba zostávajú na mieste. Oheň sleduje vrchný obrys každého písmena PEKLOM podľa masky fontu, bez plameňa nad bodkou.
