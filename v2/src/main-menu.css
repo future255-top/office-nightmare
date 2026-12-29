@@ -88,3 +88,20 @@
 .roster-notice{position:absolute;left:16%;right:16%;top:1%;z-index:2;background:#101b30f0;border:1px solid #d5ab59;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:8px;padding:5px;font:700 clamp(10px,1.3cqw,18px) system-ui;color:#ffe4a0}
 .menu-music{position:absolute;right:2%;bottom:10%;min-height:32px;padding:5px 12px;border:1px solid #a68e58;border-radius:5px;background:#0a1a2cde;color:#f9e3b2;font-size:clamp(11px,1.25cqw,18px)}
 .menu-music[data-music-state="playing"]{color:#c6efd2;border-color:#72c392}
+.menu-home .menu-fullscreen,.menu-home .menu-music,.game-confirm button{
+ width:clamp(125px,18cqw,285px);height:clamp(32px,4.2cqw,66px);padding:0 6px;border:0;border-radius:0;
+ background:var(--r6-idle,linear-gradient(#263847,#081321)) center/100% 100% no-repeat;
+ clip-path:polygon(7% 0,93% 0,100% 30%,100% 70%,93% 100%,7% 100%,0 70%,0 30%);
+ color:#ffe7ab;text-shadow:0 2px 3px #000;text-transform:uppercase;
+ font:700 clamp(10px,1.22cqw,19px)/1.05 Georgia,serif;cursor:pointer
+}
+.menu-home .menu-music{bottom:calc(3% + clamp(32px,4.2cqw,66px) + 1%);font-size:clamp(9px,1.15cqw,18px)}
+.menu-home :is(.menu-fullscreen,.menu-music):is(:hover,:focus-visible),.game-confirm button:is(:hover,:focus-visible),.game-confirm button[value=yes]{background-image:var(--r6-hot)}
+.game-confirm{width:min(88vw,510px);color:#fff1c8;background:radial-gradient(ellipse at top,#253950,#07111e 85%);border:4px double #dbac59;border-radius:10px;padding:clamp(14px,4vh,30px);box-shadow:0 0 28px #0009;text-align:center}
+.game-confirm::backdrop{background:#010818bf;backdrop-filter:blur(4px)}
+.game-confirm h2{color:#ffdc91;font:700 clamp(21px,4vw,32px) Georgia,serif;margin:0}
+.game-confirm p{font:clamp(14px,2.1vw,18px)/1.4 system-ui;margin:1em 0}
+.game-confirm form div{display:flex;justify-content:center;gap:12px}
+.game-confirm button{width:45%;height:44px;font-size:clamp(11px,1.7vw,16px)}
+.story-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5000;background:#05030d}
+.roster-tile.locked:after{content:'UZAMKNUTÁ';position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#04112299,#020a16dc);color:#ffdb91;letter-spacing:.04em;font:700 clamp(10px,1.5cqw,22px) Georgia,serif;border:1px solid #9a7b42;border-radius:6px;backdrop-filter:grayscale(1)}

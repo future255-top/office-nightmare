@@ -13,7 +13,7 @@ test('main menu new profile, roster limit, locked map and preserved attempt',()=
  let team=menuDraft(a).team;
  assert.equal(menuToggleTeam(team,'elixir').length,3);
  team=menuToggleTeam(team,'ember');assert.equal(menuCanStart(a,a.bosses[0],team),false);
- team=menuToggleTeam(team,'elixir');assert.ok(menuCanStart(a,a.bosses[0],team));assert.equal(menuCanStart(a,a.bosses[1],team),false);
+ team=menuToggleTeam(team,'elixir');assert.equal(menuCanStart(a,a.bosses[0],team),false);team=menuDraft(a).team;assert.ok(menuCanStart(a,a.bosses[0],team));assert.equal(menuCanStart(a,a.bosses[1],team),false);
  assert.ok(s.startBattle({bossId:a.bosses[0].id,team,seed:99},a.revision).ok);a=s.snapshot();
  assert.equal(menuContinueDestination(a),'battle');assert.equal(menuCanEdit(a),false);assert.equal(menuCanStart(a,a.bosses[0],team),false);
  assert.deepEqual(menuDraft(a).team,team);
@@ -29,4 +29,17 @@ test('menu routes reward, error and defeat to existing safe campaign actions',()
  assert.equal(menuContinueDestination({stage:'completed'}),'map');
  assert.equal(menuCanEdit({stage:'completed'}),true);
  assert.equal(menuBossVisible({profile:null,loadError:'CORRUPT_PROFILE'},{unlocked:false,level:1}),false);
+});
+test('all seven rescue choices persist once and Elixir is locked before victory',()=>{
+ for(const name of ['Elixir','Hex','Volt','Oracle','Nexus','Nox','Aurora']){
+  const store=storage(),s=createGameSession({storage:store,createId:()=> 'fresh'});
+  assert.ok(s.newGame({},s.snapshot().revision).ok);
+  assert.equal(s.chooseRescue('Chronos',s.snapshot().revision).ok,false);
+  assert.ok(s.chooseRescue(name,s.snapshot().revision).ok);
+  assert.equal(s.chooseRescue('Elixir',s.snapshot().revision).ok,false);
+  const loaded=createGameSession({storage:store});
+  assert.equal(loaded.snapshot().profile.rescue,name);
+  assert.equal(loaded.startBattle({bossId:'excel-hydra',team:['aegis','chronos','elixir'],seed:99},loaded.snapshot().revision).error,'INVALID_TEAM');
+  loaded.dispose();s.dispose();
+ }
 });

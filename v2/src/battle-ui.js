@@ -1,3 +1,5 @@
+import {askGame} from './story-menu.js';
+import {availableTeam,canRecruit} from './game/campaign.js';
 import './battle-ui.css';
 import {createGameSession} from './game/game-session.js';
 import {createCardTargeting} from './game/card-targeting.js';
@@ -51,6 +53,14 @@ function chooseCard(id,token,keyboard=false){
     else focusEnabled(cardControl(id));
   }
 }
+function confirmAction(message,action){
+  const revision=session.snapshot().revision;
+  return askGame(message).then(ok=>{if(ok)run(()=>action(revision))});
+}
+function startFresh(){
+  if(mainMenu)return mainMenu.newGame();
+  return confirmAction('Vymazať postup v kampani?',rev=>session.newGame({confirmed:true},rev));
+}
 function run(action){const result=action(session.snapshot().revision);if(result.ok)audio?.play('ui_confirm','ui',.7);finish(result);}
 function project(positions){
   projection=positions;
@@ -69,11 +79,12 @@ function targetButton(el,id,selection,color){
 }
 function rosterControls(s){
   const key=s.profile.campaignId+':'+s.revision;
-  if(draftKey!==key){draftKey=key;draftTeam=[...s.profile.team];}
+  if(draftKey!==key){draftKey=key;draftTeam=[...availableTeam(s.profile)];}
   const group=node('fieldset',undefined,'qa-roster');
   group.append(node('legend','Vybraní hrdinovia '+draftTeam.length+'/'+RULES.teamSize));
   const roles={tank:'tank',fighter:'bojovník',support:'podpora'};
   for(const hero of s.roster){
+    if(!canRecruit(s.profile,hero.id))continue;
     const label=node('label'),input=node('input');input.type='checkbox';input.value=hero.id;
     input.checked=draftTeam.includes(hero.id);
     input.addEventListener('change',()=>{
@@ -90,14 +101,14 @@ function renderQA(s){
   const box=$('qa-controls'),show=s.stage!=='battle';box.hidden=!show;box.replaceChildren();
   box.classList.toggle('reward-panel',s.stage==='reward');
   if(s.stage==='reward'){
-    rewardPanel.render(box,s,{claim:reward=>run(rev=>{const r=session.claim({kind:reward.kind,cardId:reward.cardId},rev);if(r.ok)audio?.play(reward.kind==='unlock'?'reward_card':'reward_upgrade','sfx');return r;}),menu:mainMenu?()=>mainMenu.show('menu'):null,reset:()=>run(rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev)),reload:errorText===message('STALE_PROFILE')?()=>run(rev=>session.reload({},rev)):null,error:errorText});return;
+    rewardPanel.render(box,s,{claim:reward=>run(rev=>{const r=session.claim({kind:reward.kind,cardId:reward.cardId},rev);if(r.ok)audio?.play(reward.kind==='unlock'?'reward_card':'reward_upgrade','sfx');return r;}),menu:mainMenu?()=>mainMenu.show('menu'):null,reset:startFresh,reload:errorText===message('STALE_PROFILE')?()=>run(rev=>session.reload({},rev)):null,error:errorText});return;
   }
   rewardPanel.reset();
   if(!show){draftKey=null;return;}
   const title=node('p','Office Nightmares');
   const status=node('p'),actions=node('div',undefined,'qa-actions');
   const add=(text,fn,disabled=false)=>actions.append(button(text,()=>run(fn),disabled));
-  const reset=()=>add('Nová hra',rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev));
+  const reset=()=>actions.append(button('Nová hra',startFresh));
   let roster=null;
   switch(s.stage){
     case 'new':
@@ -112,15 +123,15 @@ function renderQA(s){
     case 'interrupted':
       status.textContent='Prerušený súboj – zopakuj od prvého ťahu.';
       add('Zopakovať',rev=>session.retryBattle({},rev));
-      add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));reset();break;
+      actions.append(button('Opustiť',()=>confirmAction('Opustiť prerušený pokus?',rev=>session.abandon({confirmed:true},rev))));reset();break;
     case 'save-error':
       status.textContent=message(s.saveError);
       add('Zopakovať uloženie',rev=>session.retrySave(rev));
-      add('Načítať profil',rev=>session.reload({confirmed:window.confirm('Opustiť neuložený výsledok?')},rev));break;
+      actions.append(button('Načítať profil',()=>confirmAction('Opustiť neuložený výsledok?',rev=>session.reload({confirmed:true},rev))));break;
     case 'storage-error':
       status.textContent=message(s.loadError);
       add('Načítať profil',rev=>session.reload({},rev));
-      if(s.loadError==='CORRUPT_PROFILE')add('Nový profil',rev=>session.newGame({confirmed:window.confirm('Nahradiť poškodený profil 2.0?')},rev));break;
+      if(s.loadError==='CORRUPT_PROFILE')actions.append(button('Nový profil',()=>confirmAction('Nahradiť poškodený profil 2.0?',rev=>session.newGame({confirmed:true},rev))));break;
     default:status.textContent=s.stage;
   }
   if(errorText)status.textContent+=' · '+errorText;
@@ -257,12 +268,21 @@ handObserver.observe($('hand'));
 $('hand').addEventListener('scroll',updateHandNav,{passive:true});
 $('hand-prev').onclick=()=>scrollHand(-1);
 $('hand-next').onclick=()=>scrollHand(1);
+let inStory=false,wantsFull=false,requesting=false;
+function restoreFull(){
+  if(!wantsFull||fullscreenElement()||requesting||document.hidden)return;
+  requesting=true;
+  enterLandscapeFullscreen().catch(()=>{}).finally(()=>{requesting=false;syncFullscreen()});
+}
+document.addEventListener('pointerup',e=>{if(!e.target.closest('[data-menu=fullscreen],#fullscreen-button,#orientation-fullscreen'))restoreFull()},true);
 const fullscreenButton=$('fullscreen-button');
 const fullscreenElement=()=>document.fullscreenElement??document.webkitFullscreenElement;
 function syncFullscreen(){
   const active=!!fullscreenElement();
   fullscreenButton.setAttribute('aria-pressed',String(active));
   fullscreenButton.setAttribute('aria-label',active?'Opustiť celú obrazovku':'Celá obrazovka');
+  const menuFull=document.querySelector('[data-menu=fullscreen]');
+  if(menuFull)menuFull.textContent=active?'Zmenšiť obrazovku':'Celá obrazovka';
   fullscreenButton.title=fullscreenButton.getAttribute('aria-label');
 }
 const portrait=window.matchMedia('(orientation: portrait)');
@@ -271,7 +291,7 @@ async function enterLandscapeFullscreen(){
   if(!fullscreenElement()){
     const root=document.documentElement,request=root.requestFullscreen??root.webkitRequestFullscreen;
     if(!request)throw new Error('Unsupported fullscreen');
-    await request.call(root);
+    await request.call(root);wantsFull=true;
   }
   // Browser-dependent; the portrait gate still works when this is unavailable.
   try{await screen.orientation?.lock?.('landscape');}catch{}
@@ -279,6 +299,7 @@ async function enterLandscapeFullscreen(){
 fullscreenButton.onclick=async()=>{
   try{
     if(fullscreenElement()){
+      wantsFull=false;
       try{screen.orientation?.unlock?.();}catch{}
       const exit=document.exitFullscreen??document.webkitExitFullscreen;if(!exit)throw new Error('Unsupported');
       await exit.call(document);
@@ -310,11 +331,11 @@ portrait.addEventListener('change',onOrientationChange);
 onOrientationChange();
 $('pause-button').onclick=()=>{if(session.snapshot().stage==='battle'&&!pauseDialog.open)pauseDialog.showModal();};
 $('resume-button').onclick=()=>pauseDialog.close();
-function onKeydown(e){if(portrait.matches||pauseDialog.open||audioDialog.open)return;if(mainMenu?.isOpen()){if(e.key==='Escape')mainMenu.show('menu');return;}if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
+function onKeydown(e){if(inStory||document.querySelector('.game-confirm[open]')||portrait.matches||pauseDialog.open||audioDialog.open)return;if(mainMenu?.isOpen()){if(e.key==='Escape')mainMenu.show('menu');return;}if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
-function onVisibilityChange(){audio.visibility(document.hidden);if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
+function onVisibilityChange(){audio.visibility(inStory||document.hidden);if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
 function onPageHide(event){if(event.persisted){audio.visibility(true);session.skipPresentation();}else dispose();}
-function onPageShow(event){if(event.persisted){audio.visibility(document.hidden);queueRender();}}
+function onPageShow(event){if(event.persisted){audio.visibility(inStory||document.hidden);queueRender();}}
 document.addEventListener('keydown',onKeydown);document.addEventListener('visibilitychange',onVisibilityChange);
 window.addEventListener('pagehide',onPageHide);
 window.addEventListener('pageshow',onPageShow);
@@ -333,7 +354,8 @@ mainMenu=mountMainMenu({
   onBattle:()=>{if(session.snapshot().stage==='battle')audio.setScene('battle');render();},
   onMenu:()=>audio.setScene('menu'),
   onSettings:()=>$('audio-button').click(),
-  onFullscreen:()=>fullscreenButton.onclick(),
+  onFullscreen:()=>fullscreenButton.onclick(),restore:restoreFull,
+  onStory:active=>{inStory=active;audio.visibility(active||document.hidden);return audio.settings().master*audio.settings().music;},
   onError:code=>message(code),
   sound:()=>audio.play('ui_click','ui')
 });

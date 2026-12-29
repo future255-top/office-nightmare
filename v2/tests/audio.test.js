@@ -24,7 +24,7 @@ test('audio unlock, scene routing, volume persistence, missing media and skip ar
  class FakeAudio{constructor(url){this.src=url;}play(){played.push(this.src);return Promise.resolve();}pause(){paused.push(this.src);}}
  const a=createGameAudio({storage:store,AudioClass:FakeAudio,Context:null});
  a.play('cards_select');assert.equal(played.length,0);
- a.unlock();assert.match(played[0],/office_menu_loop/);
+ a.unlock();assert.match(played[0],/office_menu_heroic/);
  a.setScene('menu');assert.equal(played.length,1);
  a.setScene('battle');assert.match(played.at(-1),/office_battle_loop/);
  a.setScene('battle');assert.equal(played.length,2);
@@ -56,7 +56,7 @@ test('mobile playback rejection is visible and a subsequent user gesture restart
  }
  const a=createGameAudio({AudioClass:NativeAudio,Context:SuspendedContext,fetcher:()=>Promise.reject(Error('offline')),onMusicState:s=>states.push(s)});
  assert.equal(a.musicState(),'locked');a.unlock();await new Promise(r=>setImmediate(r));assert.equal(a.musicState(),'blocked');
- allow=true;a.unlock();await new Promise(r=>setImmediate(r));assert.equal(a.musicState(),'playing');assert.equal(attempted.filter(x=>x.includes('office_menu_loop')).length,2);
+ allow=true;a.unlock();await new Promise(r=>setImmediate(r));assert.equal(a.musicState(),'playing');assert.equal(attempted.filter(x=>x.includes('office_menu_heroic')).length,2);
  a.set('music',0);assert.equal(a.musicState(),'muted');a.set('music',.38);assert.equal(a.musicState(),'playing');assert.ok(instances.at(-1).volume>.4);
  assert.ok(states.includes('blocked')&&states.includes('playing'));a.dispose();
 });

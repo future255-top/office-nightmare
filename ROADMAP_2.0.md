@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
+R2 je súčasťou novej hry. Ďalej otestovať Android a postupne doplniť zostávajúcich šesť bojových postáv.
+
 **I4.R8** – schválené a nasadené vo v11, vrátane stabilnej mierky bojiska pri odmenách. Overiť výkon na Androide.
 
 **Prioritná vizuálna revízia I4.R3 (29.12.2026):** používateľ neschválil efekty, víťazný panel a Hydra intent vo v10. I4.R3.0 – návrhy + tri pohybové štúdie predložené; po schválení I4.R3.1 Chronos, .2 Aegis, .3 Ember, .4 Hydra HUD, .5 odmeny, .6 vizuálne a funkčné testy/deploy. Ďalšie rozširovanie vizuálov až po tejto revízii. Samostatná vetva príbehu pokračuje nezávisle.

@@ -4,7 +4,7 @@ const clamp=n=>Math.min(1,Math.max(0,Number(n)||0));
 const settingKey='office-nightmares:v2:audio';
 export function createGameAudio({storage,AudioClass=globalThis.Audio,Context=globalThis.AudioContext??globalThis.webkitAudioContext,fetcher=globalThis.fetch,base='./audio/',rng=Math.random,onMusicState=()=>{}}={}){
  let settings={...DEFAULT};try{const saved=JSON.parse(storage?.getItem(settingKey)||'{}');for(const k of Object.keys(DEFAULT))if(typeof saved[k]==='number')settings[k]=clamp(saved[k]);}catch{}
- let context,unlocked=false,disposed=false,hidden=false,scene='menu',current=null,menuIndex=0,duckUntil=0,duckTimer=0,fadeTimer=0,returnTimer=0,previousVariant='',token=0;
+ let context,unlocked=false,disposed=false,hidden=false,scene='menu',current=null,duckUntil=0,duckTimer=0,fadeTimer=0,returnTimer=0,previousVariant='',token=0;
  let playback='locked';
  const musicState=()=>!settings.master||!settings.music?'muted':hidden?'paused':playback;
  const notify=()=>{try{onMusicState(musicState());}catch{}};
@@ -39,8 +39,7 @@ export function createGameAudio({storage,AudioClass=globalThis.Audio,Context=glo
   const fail=()=>{entry.starting=false;if(current!==entry)return;clearInterval(fadeTimer);for(const x of musicEntries)removeMusic(x);current=null;state('blocked');};
   try{Promise.resolve(entry.el.play()).then(()=>{entry.starting=false;if(current===entry&&!disposed&&!hidden)state('playing');},fail);}catch{fail();}
  }
- function preferredMenu(){const index=TRACKS.menu.findIndex((n,i)=>i===menuIndex&&!failed.has(n));return index>=0?TRACKS.menu[index]:TRACKS.menu.find(n=>!failed.has(n));}
- function nextMenu(){menuIndex=1-menuIndex;return preferredMenu();}
+ function preferredMenu(){return TRACKS.menu.find(n=>!failed.has(n));}
  
  function switchTrack(name,loop=false,ms=2000){
   if(!unlocked||disposed||!name||current?.name===name)return;
@@ -48,15 +47,14 @@ export function createGameAudio({storage,AudioClass=globalThis.Audio,Context=glo
   const old=current;current=next;clearInterval(fadeTimer);if(!old)ms=0;
   for(const entry of musicEntries)if(entry!==next&&entry!==old)removeMusic(entry);
   next.el.onerror=()=>{failed.add(name);if(current===next){clearInterval(fadeTimer);removeMusic(next);current=null;const alternate=preferredMenu();if(scene!=='menu'&&alternate)setScene('menu');else if(alternate)switchTrack(alternate,false,0);else state('unavailable');}};
-  next.el.onended=()=>{if(current!==next)return;if(scene==='menu'){const n=nextMenu();if(n===next.name){next.el.currentTime=0;tryMusic(next);}else switchTrack(n,false,2500);}else if(scene==='prologue')setScene('menu');};
-  next.el.ontimeupdate=()=>{if(scene==='menu'&&current===next&&next.el.duration-next.el.currentTime<=3&&next.el.duration>5){const n=nextMenu();if(n&&n!==next.name)switchTrack(n,false,3000);}};
+  next.el.onended=()=>{if(current!==next)return;if(scene==='menu'){next.el.currentTime=0;tryMusic(next);}else if(scene==='prologue')setScene('menu');};
   tryMusic(next);if(current!==next)return;
   const started=Date.now(),oldFade=old?.fade??0;
   const tick=()=>{const p=ms?Math.min(1,(Date.now()-started)/ms):1;next.fade=p;if(old)old.fade=oldFade*(1-p);update();if(p===1){clearInterval(fadeTimer);removeMusic(old);}};
   tick();if(ms)fadeTimer=setInterval(tick,40);
  }
  function setScene(next){if(!TRACKS[next])next='menu';scene=next;clearTimeout(returnTimer);if(!unlocked)return;
-  const name=next==='menu'?preferredMenu():TRACKS[next][0];if(!name){state('unavailable');return;}switchTrack(name,next==='battle',2000);
+  const name=next==='menu'?preferredMenu():TRACKS[next][0];if(!name){state('unavailable');return;}switchTrack(name,next!=='prologue',2000);
  }
  function unlock(){if(disposed)return; if(!unlocked){unlocked=true;if(Context)try{context=new Context();}catch{}if(context)void context.resume().catch(()=>{});setScene(scene);
    // preload effects in idle batches; music streams separately.

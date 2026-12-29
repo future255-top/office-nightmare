@@ -85,7 +85,7 @@ test('utility draw targets owner only; clicks on another hero/boss do nothing',a
 });
 test('hybrid shield/damage card selects ally, executes both effects on intended targets',async()=>{
   const team=['aegis','chronos','elixir'],id='elixir-korekcia';
-  const {session:s,target:t}=setup({team,seed:seedFor(team,id)});
+  const {session:s,target:t}=setup({profile:{...createProfile('rescued'),rescue:'Elixir',completed:[1],rewards:[{level:1,kind:'upgrade',cardId:'chrono-rez'}]},team,seed:seedFor(team,id)});
   assert.deepEqual(select(t,id).eligibleTargetIds,team);
   assert.equal((await click(t,'excel-hydra')).error,'INVALID_TARGET');
   assert.ok((await click(t,'chronos')).ok);

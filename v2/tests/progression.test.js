@@ -55,7 +55,7 @@ test('first victory unlocks boss 2 and a single pending choice, which blocks sta
   assert.equal(a.battle.deck.length,9);assert.equal(a.battle.campaignRef.attemptId,1);
   const f=win(a);assert.deepEqual(f.profile.completed,[1]);assert.equal(f.firstVictory,true);assert.equal(f.pendingReward,1);
   assert.deepEqual(unlockedBosses(f.profile),['excel-hydra','deadline-keeper']);
-  assert.equal(rewardOptions(f.profile).length,16);
+  assert.equal(rewardOptions(f.profile).length,12);
   assert.equal(startCampaignBattle(f.profile,{bossId:'deadline-keeper',team:TEAM,seed:2}).error,'REWARD_PENDING');
   assert.equal(finishCampaignBattle(f.profile,a.battle).error,'STALE_BATTLE');
   assert.equal(claimReward(f.profile,reward('unlock','chrono-rez')).error,'INVALID_REWARD');
@@ -66,7 +66,7 @@ test('unlock adds exactly one new card to the participating hero deck on future 
   assert.equal(ranks['aegis-sklad'],1);assert.equal(Object.keys(ranks).length,13);assert.equal(pendingReward(p),null);
   const a=begin(p,'deadline-keeper');assert.equal(a.battle.deck.length,10);
   assert.ok(a.battle.deck.includes('aegis-sklad'));assert.equal(a.battle.ranks['aegis-sklad'],1);
-  const b=begin(p,'deadline-keeper',['chronos','ember','elixir']);assert.equal(b.battle.deck.length,9);
+  const b=begin({...p,rescue:'Elixir'},'deadline-keeper',['chronos','ember','elixir']);assert.equal(b.battle.deck.length,9);
   assert.ok(!b.battle.deck.includes('aegis-sklad'));
   assert.equal(claimReward(p,reward('unlock','ember-makro')).error,'NO_PENDING_REWARD');
 });
@@ -205,4 +205,16 @@ test('malformed saves are not overwritten automatically; explicit corruption rec
   assert.ok(validProfile(fresh));
   assert.equal(resetCorruptCampaign(storage,{expectedRaw:storage.values.get(PROFILE_KEY),newCampaignId:'other',confirmed:true}).error,'PROFILE_NOT_CORRUPT');
   storage.blocked=true;assert.equal(readCampaign(storage).error,'STORAGE_UNAVAILABLE');
+});
+test('Elixir and her four rewards require both selection and a Hydra victory',()=>{
+ for(const rescue of ['Elixir','Hex']){
+  const p={...newProfile(),rescue};
+  const team=['chronos','ember','elixir'];
+  assert.equal(startCampaignBattle(p,{team,bossId:'excel-hydra',seed:99}).ok,false);
+  const f=win(begin(p)).profile;
+  assert.equal(rewardOptions(f).length,rescue==='Elixir'?16:12);
+  assert.equal(claimReward(f,reward('upgrade','elixir-obnova')).ok,rescue==='Elixir');
+  const next=claimReward(f,reward('upgrade','chrono-rez')).profile;
+  assert.equal(startCampaignBattle(next,{team,bossId:'deadline-keeper',seed:99}).ok,rescue==='Elixir');
+ }
 });

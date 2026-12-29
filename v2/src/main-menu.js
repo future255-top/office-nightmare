@@ -1,3 +1,5 @@
+import {askGame,menuFrames,storyFrame} from './story-menu.js';
+import {canRecruit} from './game/campaign.js';
 import './main-menu.css';
 import {CARDS, HEROES, RULES, rankedEffects} from './game/catalog.js';
 import {DEFAULT_TEAM} from './game/campaign.js';
@@ -9,9 +11,11 @@ import rosterArt from './art/menu/roster-r3.png';
 
 /** The approved R6 image remains unmodified; all six buttons occupy the exact artwork
  * positions. Panels read the authoritative session and never invent progress. */
-export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onFullscreen, onError, sound}) {
+export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onFullscreen, onStory, restore, onError, sound}) {
   const root=document.getElementById('front-menu');
   if(!root)return null;
+  menuFrames();
+  let story=storyFrame(),opening=false;
   const artwork=root.querySelector('.menu-art'),home=root.querySelector('.menu-home'),panel=root.querySelector('.menu-panel');
   const progress=root.querySelector('.menu-progress'),cont=root.querySelector('[data-menu=continue]');
   let screen='menu', tab='chronos',guideReturn='menu',draft=[...DEFAULT_TEAM],draftKey='',lastState='',localError='';
@@ -39,22 +43,49 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   function continueGame(){
     const s=session.snapshot();
     if(s.stage==='new'){newGame();return;}
+    if(s.stage==='ready'&&s.profile.nextBattleId===1&&!s.profile.rescue){openStory(s,false);return;}
     show(menuContinueDestination(s));
   }
-  function newGame(){
+  async function newGame(){
     const s=session.snapshot();
-    if((s.profile||s.loadError==='CORRUPT_PROFILE')&&!window.confirm('Začať novú hru? Uložený postup Office Nightmares 2.0 sa vymaže.'))return;
-    if(report(session.newGame({confirmed:!!s.profile||s.loadError==='CORRUPT_PROFILE'},s.revision)))show('heroes');
+    if(opening)return;
+    if((s.profile||s.loadError==='CORRUPT_PROFILE')&&!await askGame('Doterajší postup v kampani sa vymaže.','Nová hra'))return;
+    await openStory(s,true);
+  }
+  async function openStory(s,reset){
+    if(opening)return;
+    opening=true;
+    if(!await story.ready){
+      opening=false;story.frame.remove();story=storyFrame();
+      localError='Prológ sa nenačítal. Skús znova.';refresh(session.snapshot(),true);return;
+    }
+    if(reset&&!report(session.newGame({confirmed:!!s.profile||s.loadError==='CORRUPT_PROFILE'},s.revision))){opening=false;return;}
+    const current=session.snapshot(),campaign=current.profile.campaignId;
+    const frame=story.frame;
+    function leave(fight){
+      if(fight){
+        const now=session.snapshot();
+        if(now.profile?.campaignId!==campaign||!now.profile.rescue||!report(session.startBattle({bossId:'excel-hydra',team:[...DEFAULT_TEAM],seed:99},now.revision))){
+          frame.contentDocument.getElementById('warning').textContent='Súboj sa nepodarilo spustiť. Vráť sa do menu.';return;
+        }
+      }
+      frame.remove();delete window.storyBridge;story=storyFrame();opening=false;shell.inert=false;
+      show(fight?'battle':'menu');onStory(false);
+    }
+    window.storyBridge={
+      choose:name=>{const state=session.snapshot();return state.profile?.campaignId===campaign&&session.chooseRescue(name,state.revision).ok},
+      fight:()=>leave(true),home:()=>leave(false),full:onFullscreen,restore
+    };
+    shell.inert=true;frame.hidden=false;frame.focus();
+    frame.contentWindow.beginStory(onStory(true),current.profile.rescue);
   }
   function startBoss(bossId){
     let s=session.snapshot();
     const team=[...draft];
     const boss=s.bosses.find(b=>b.id===bossId);
     if(!boss||!menuCanStart(s,boss,team))return;
-    if(!s.profile){
-      if(!report(session.newGame({},s.revision)))return;
-      s=session.snapshot();
-    }
+    if(!s.profile){newGame();return;}
+    if(!s.profile.rescue&&s.profile.nextBattleId===1){openStory(s,false);return;}
     if(report(session.startBattle({bossId,team,seed:99},s.revision)))show('battle');
   }
   function header(title){
@@ -85,18 +116,19 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
     count.setAttribute('aria-live','polite');board.append(count);
     const editable=canEdit(s);
     for(const h of HEROES){
+      const locked=!canRecruit(s.profile,h.id);
       const selected=draft.includes(h.id),tile=el('div',null,'roster-tile');
-      tile.dataset.heroPanel=h.id;tile.style.setProperty('--hero',h.color);
+      tile.classList.toggle('locked',locked);tile.dataset.heroPanel=h.id;tile.style.setProperty('--hero',h.color);
       const b=action(h.name,()=>{
         draft=menuToggleTeam(draft,h.id);
         refresh(session.snapshot(),true);
         panel.querySelector('[data-hero="'+h.id+'"]')?.focus({preventScroll:true});
-      },!editable||(!selected&&draft.length>=RULES.teamSize),'roster-hit roster-select');
+      },locked||!editable||(!selected&&draft.length>=RULES.teamSize),'roster-hit roster-select');
       b.dataset.hero=h.id;b.setAttribute('aria-pressed',String(selected));b.setAttribute('aria-label',h.name+' · '+roles[h.role]+' · '+h.maxHp+' HP · '+h.atk+' ATK');
       tile.append(b);
       const check=el('span',selected?'✓':'','roster-check');check.setAttribute('aria-hidden','true');check.dataset.selected=String(selected);tile.append(check);
       tile.append(el('span',roles[h.role].toUpperCase(),'roster-role'),el('span','HP '+h.maxHp+'　 ATK '+h.atk,'roster-stats'));
-      const detail=action('Detail '+h.name,()=>{tab=h.id;guideReturn='heroes';show('guide');},false,'roster-hit roster-detail');tile.append(detail);board.append(tile);
+      const detail=action('Detail '+h.name,()=>{tab=h.id;guideReturn='heroes';show('guide');},false,'roster-hit roster-detail');if(locked){detail.disabled=true;b.setAttribute('aria-label',h.name+' · Uzamknutá');}tile.append(detail);board.append(tile);
     }
     board.append(action('Potvrdiť zostavu',()=>show('map'),!editable||draft.length!==RULES.teamSize,'roster-hit roster-confirm'));
     if(!editable||localError){
@@ -163,5 +195,5 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   const actions={continue:continueGame,new:newGame,heroes:()=>show('heroes'),map:()=>show('map'),settings:onSettings,guide:()=>{guideReturn='menu';show('guide')},fullscreen:async()=>{const result=await onFullscreen();if(result){localError=result;refresh(session.snapshot(),true);}}};
   for(const b of root.querySelectorAll('[data-menu]'))b.addEventListener('click',()=>{sound();actions[b.dataset.menu]?.();});
   show('menu',false);
-  return {refresh,show,isOpen:()=>screen!=='battle'};
+  return {refresh,show,newGame,isOpen:()=>screen!=='battle'};
 }

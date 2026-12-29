@@ -8,7 +8,7 @@ export const CARD_AUDIO=Object.freeze({
 export const VOICES=Object.freeze({'chrono-rez':'voice_chrono_rez','chrono-prepocet':'voice_chrono_prepocet','chrono-uzavierka':'voice_chrono_uzavierka','ember-odchylka':'voice_ember_odchylka'});
 export const HYDRA=['hydra_01_hlboky_rev','hydra_02_draci_dych','hydra_03_tri_hlavy','hydra_04_zurivy_vypad'];
 export const PBI=['pbi_vystrel_01','pbi_vystrel_02','pbi_vystrel_03','pbi_vystrel_04'];
-export const TRACKS={menu:['office_menu_loop','office_menu_heroic'],battle:['office_battle_loop'],prologue:['office_prologue']};
+export const TRACKS={menu:['office_menu_heroic'],battle:['office_battle_loop'],prologue:['office_prologue']};
 // Unlocked cards' recorded build-up; release around the audible impact, not the tail.
 export const ULTIMATE_LENGTH={'chrono-uzavierka':7200,'aegis-sklad':4400,'ember-makro':5100,'elixir-autoobnova':6100};
 export const audioNames=[...Object.values(CARD_AUDIO),...Object.values(VOICES),...HYDRA,...PBI,...Object.values(TRACKS).flat(),

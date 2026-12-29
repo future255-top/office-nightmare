@@ -1,6 +1,6 @@
 import {createBattleController} from './battle-controller.js';
 import {HEROES,BOSSES,CARD_BY_ID} from './catalog.js';
-import {profileRanks,pendingReward,rewardOptions,unlockedBosses,startCampaignBattle,
+import {availableTeam,captives,profileRanks,pendingReward,rewardOptions,unlockedBosses,startCampaignBattle,
   finishCampaignBattle,claimReward,abandonBattle} from './campaign.js';
 import {readCampaign,initializeCampaign,persistCampaign,resetCampaign,resetCorruptCampaign} from './profile-storage.js';
 
@@ -147,6 +147,13 @@ export function createGameSession({
     changed();return accept();
   }
 
+  function chooseRescue(name,expected){
+    const error=gate(expected)??requireProfile();if(error)return reject(error);
+    if(!captives.includes(name)||profile.rescue||profile.nextBattleId!==1||profile.activeBattle)return reject('INVALID_RESCUE');
+    const saved=persistCampaign(storage,profile,{...profile,rescue:name,revision:profile.revision+1});
+    if(!saved.ok)return reject(saved.error);
+    profile=saved.profile;changed();return accept();
+  }
   function startBattle(options={},expected){
     const e=gate(expected)??requireProfile();if(e)return reject(e);
     if(pendingSave)return reject('SAVE_PENDING');
@@ -162,7 +169,7 @@ export function createGameSession({
     const previous=profile.activeBattle??(lastResult?.result==='defeat'?lastResult.attempt:null);
     if(!previous)return reject('NO_RETRY_ATTEMPT');
     if(hasLiveBattle()&&confirmed!==true)return reject('RETRY_CONFIRMATION_REQUIRED');
-    return begin({bossId:previous.bossId,team:previous.team,seed:seed??previous.seed});
+    return begin({bossId:previous.bossId,team:availableTeam({...profile,team:previous.team}),seed:seed??previous.seed});
   }
 
   function abandon({confirmed=false}={},expected){
@@ -238,7 +245,7 @@ export function createGameSession({
   function exportReplay(){return controller?.exportReplay()??null;}
 
   installLoaded(readCampaign(storage));
-  const api=Object.freeze({snapshot,newGame,reload,startBattle,retryBattle,abandon,claim,dispatch,retrySave,
+  const api=Object.freeze({snapshot,newGame,chooseRescue,reload,startBattle,retryBattle,abandon,claim,dispatch,retrySave,
     skipPresentation,dispose,exportReplay});
   emit();return api;
 }

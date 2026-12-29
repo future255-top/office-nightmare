@@ -1,7 +1,11 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
+Nová hra otvára Prvú záchranu R2. Pri existujúcom uložení sa najprv zobrazí herné potvrdenie. Hudba a celá obrazovka majú rámy R6. Menu opakuje iba druhú skladbu office_menu_heroic.ogg. Celá obrazovka patrí koreňu dokumentu, pri prerušení sa hra pokúsi režim obnoviť pri ďalšom dotyku.
+Voľba jednej zo siedmich postáv sa uloží do kampane. Elixir je dostupná až po výbere jej kryštálu a výhre nad Hydrou. Ďalších šesť bojových verzií čaká na implementáciu.
+
 ## 2026-12-29 – Prológ č. 2 · schválené
-Používateľ schválil celú verziu R2 vrátane scény po voľbe Nová hra, siedmich portrétov, výberu prvej záchrany a záveru pred Excel Hydrou. Pôvodný názov Prvá záchrana. Ponechať samostatne, zatiaľ nenasadzovať ani nenapájať na hru. [Zdroj a obnova](prologue-prototypes/story02/README.md). Overená zhoda zdroja a manifestu s R2 aj integrita súkromného balíka.
+Používateľ schválil celú verziu R2 vrátane scény po voľbe Nová hra, siedmich portrétov, výberu prvej záchrany a záveru pred Excel Hydrou. Pôvodný názov Prvá záchrana. Následne povolené v P12.3. [Zdroj a obnova](prologue-prototypes/story02/README.md). Overená zhoda zdroja a manifestu s R2 aj integrita súkromného balíka.
 
 ## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
 - Používateľ schválil celý prológ V3. Príbehovka 02 je samostatný návrh na posúdenie, bez zmeny MVP, produkčného menu a hudby.

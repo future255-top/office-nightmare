@@ -1,6 +1,9 @@
 import {CARDS,CARD_BY_ID,BOSSES,BOSS_BY_ID,HERO_BY_ID,initialRanks} from './catalog.js';
 import {createBattle,isValidTeam} from './battle.js';
 
+export const captives=['Elixir','Oracle','Hex','Aurora','Volt','Nexus','Nox'];
+export const canRecruit=(profile,id)=>id!=='elixir'||(profile?.rescue==='Elixir'&&profile.completed.includes(1));
+export const availableTeam=profile=>profile?.team?.every(id=>canRecruit(profile,id))?profile.team:DEFAULT_TEAM;
 export const PROFILE_SCHEMA=1;
 export const DEFAULT_TEAM=Object.freeze(['aegis','chronos','ember']);
 const validId=id=>typeof id==='string' && /^[a-zA-Z0-9_-]{1,80}$/.test(id);
@@ -33,7 +36,7 @@ function ranksFromRewards(rewards) {
 
 export function validProfile(profile) {
   if(!profile||typeof profile!=='object'||Array.isArray(profile)||
-    profile.schema!==PROFILE_SCHEMA||!validId(profile.campaignId)||!integer(profile.revision)||
+    (profile.rescue!==undefined&&!captives.includes(profile.rescue))||profile.schema!==PROFILE_SCHEMA||!validId(profile.campaignId)||!integer(profile.revision)||
     !isValidTeam(profile.team)||!integer(profile.nextBattleId)||profile.nextBattleId<1||
     !Array.isArray(profile.completed)||profile.completed.length>BOSSES.length||
     !Array.from(profile.completed).every((level,i)=>level===i+1)||
@@ -70,6 +73,7 @@ export function rewardOptions(profile) {
   if(pendingReward(profile)===null) return [];
   const ranks=profileRanks(profile);
   return CARDS.flatMap(c=>{
+    if(!canRecruit(profile,c.heroId))return [];
     if(!c.starter&&!Object.hasOwn(ranks,c.id)) return [{kind:'unlock',cardId:c.id}];
     if(ranks[c.id]===1) return [{kind:'upgrade',cardId:c.id}];
     return [];
@@ -81,7 +85,7 @@ export function claimReward(profile,choice) {
   const level=pendingReward(profile);
   if(level===null) return reject(profile,'NO_PENDING_REWARD');
   const ranks=profileRanks(profile);
-  if(!applyReward(ranks,choice)) return reject(profile,'INVALID_REWARD');
+  if(!canRecruit(profile,CARD_BY_ID[choice?.cardId]?.heroId)||!applyReward(ranks,choice)) return reject(profile,'INVALID_REWARD');
   if(profile.revision===Number.MAX_SAFE_INTEGER) return reject(profile,'REVISION_LIMIT');
   const next=structuredClone(profile);
   next.revision++;
@@ -95,7 +99,7 @@ export function startCampaignBattle(profile,{bossId,team=profile?.team,seed}={})
   if(!validProfile(profile)) return reject(profile,'INVALID_PROFILE');
   if(pendingReward(profile)!==null) return reject(profile,'REWARD_PENDING');
   if(!unlockedBosses(profile).includes(bossId)) return reject(profile,'BOSS_LOCKED');
-  if(!isValidTeam(team)) return reject(profile,'INVALID_TEAM');
+  if(!isValidTeam(team)||!team.every(id=>canRecruit(profile,id))) return reject(profile,'INVALID_TEAM');
   if(!validSeed(seed)) return reject(profile,'INVALID_SEED');
   if(profile.revision===Number.MAX_SAFE_INTEGER||profile.nextBattleId===Number.MAX_SAFE_INTEGER)
     return reject(profile,'REVISION_LIMIT');

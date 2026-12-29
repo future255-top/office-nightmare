@@ -1,9 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
+- [x] Rámy R6, druhá skladba, herné potvrdenie, Prológ č. 2, zámok Elixir a obnova celej obrazovky pri geste.
+- [ ] Overiť fullscreen na Androide od menu cez potvrdenie po súboj.
+- [ ] Pripraviť bojové verzie ďalších šiestich zajatcov a doplniť ich do tímu podľa záchrany.
+
 ## 2026-12-29 – P12.2 Prvá záchrana R2
 - [x] P12.2 R2 – zjednotené tlačidlá a menovky so schváleným menu R6 v prototype Prvá záchrana.
 - [x] Prológ č. 2 – celá scéna R2 aj interaktívny výber schválené.
-- [ ] Overenie na fyzickom telefóne. Nasadenie na pokyn používateľa pozastavené.
+- [ ] Overenie na fyzickom telefóne. Nasadené v P12.3.
 
 ## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
 - [x] P12.1 – oddelený interaktívny návrh a skúšky v prehliadači.
