@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.2 · Aegis
+
+[Chronos K2.1](docs/K2_1_CHRONOS.md) má schválenú sadu a postup Maticového súčinu 2 × 8 → 2 × 9. Pre nové sady používať rovnakú šablónu. [Aegis K2.2](docs/K2_2_AEGIS.md) je návrh na posúdenie. Pri ďalších simuláciách so Zastupovaním zapnúť `rememberRedirect:true` podľa K1.3. Schválenie návrhu kariet samo osebe nespúšťa nasadenie ani neschvaľuje nové animácie A3.
+
 ## 2026-12-29 – K2.1 · Chronos a obnova zdravia
 
 Súboje, náročnosť a kombinácie testovať interne. Používateľovi neposielať skúšobné HTML na testovanie súbojov, pokiaľ o to výslovne nepožiada. Predkladať najmä grafické návrhy, viditeľné zmeny a stručné závery. Pravidlá pre K2 vychádzajú z piatich kariet na začiatku ťahu, obnovy polovice stratených HP po výhre a Keepera so 136 HP a Posledným podpisom. Prednosť má [aktuálny záznam K2](docs/K2_1_CHRONOS.md) pred staršími alternatívami. Karty spracovať po jednom hrdinovi. Bez nasadenia.
@@ -8,7 +12,7 @@ Súboje, náročnosť a kombinácie testovať interne. Používateľovi neposiel
 Pred každým blokom a podblokom povedz používateľovi, ktorý model a akú úroveň rozmýšľania odporúčaš na danú prácu. Výber robí používateľ. Pre A0 a A1 odporúčanie Astra 6.3 s veľmi vysokým rozmýšľaním.
 
 ## 2026-12-29 – Ukážka A0 a A1
-[Samostatná skúšobná scéna](v2/lab/a01) je schválená vrátane animácie Chronosa a Hydry. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) zaraďuje K1 a K2 pred A3. Každá karta má mať vlastnú rozpoznateľnú animáciu pri zahraní. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. Schválenie animácie A1 nezaručuje zaradenie karty Súčet hodnôt. V K1 a K2 vychádzať z úloh hrdinov a posudzovať aj úplne nové návrhy. Schválený vizuál R2.1, odmeny R2.2 aj pauza nasadenia zostávajú v platnosti.
+[Samostatná skúšobná scéna](v2/lab/a01) je schválená vrátane animácie Chronosa a Hydry. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) zaraďuje K1 a K2 pred A3. Každá karta má mať vlastnú rozpoznateľnú animáciu pri zahraní. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Stav nových sád K2 sa vedie po jednotlivých hrdinoch. V K1 a K2 vychádzať z úloh hrdinov a posudzovať aj úplne nové návrhy. Schválený vizuál R2.1, odmeny R2.2 aj pauza nasadenia zostávajú v platnosti.
 
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.

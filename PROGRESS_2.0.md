@@ -1,10 +1,16 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.2 · Aegis
+
+Používateľ schválil sadu [Chronos K2.1](docs/K2_1_CHRONOS.md) vrátane Maticového súčinu 2 × 8 → 2 × 9. Spoločná šablóna zachováva schválené rámy a veľkosti kariet. [Aegis K2.2](docs/K2_2_AEGIS.md) má tri štartovné karty a Zastupovanie ako odmenu. Na schválenie čaká [vizuál Aegis](docs/visuals/aegis-k22-board.webp). Po schválení pokračovať sadou K2.3 pre Ember. Bez nasadenia, úprav klienta, zvuku či uložených hier.
+
+Opravené zapamätanie skutočného cieľa Tlaku termínu po Zastupovaní v simulátore K2.2. Prešlo 756 kombinácií náhľadu a zahrania Aegis, 360 Chronosa, overenia K1.5 až K1.6.1 a 120 testov klienta. Po oprave prebehlo 27 900 simulovaných bojov. Kontrola pôvodného PNG Chronosa, balíka hry aj zálohy prešla. Test v hre a na telefóne zostáva otvorený.
+
 ## 2026-12-29 – K2.1 · Chronos a obnova zdravia
 
 Používateľ schválil obnovu polovice chýbajúcich HP po výhre. Každému hrdinovi sa doplní polovica jeho vlastnej straty, zaokrúhlená nahor, vrátane padlých podľa K1.6. Naďalej platí päť kariet a Keeper so 136 HP a Posledným podpisom.
 
-[K2.1 · Chronos](docs/K2_1_CHRONOS.md) má [vizuálny návrh štyroch kariet](docs/visuals/chronos-k21-board.webp) a overené pravidlá v samostatnej simulácii. Vizuál čaká na schválenie. Ďalšia sada v K2 je Aegis. Aktívna verzia 13, uloženia aj zvuky sú bez zmeny.
+[K2.1 · Chronos](docs/K2_1_CHRONOS.md) má [vizuálny návrh štyroch kariet](docs/visuals/chronos-k21-board.webp) a overené pravidlá v samostatnej simulácii. Vizuál bol následne schválený pri prechode do K2.2. Aktívna verzia 13, uloženia aj zvuky sú bez zmeny.
 
 Prešlo 360 kontrol náhľadu proti zahraniu, doplnkové kontroly horenia, štítov, doberania, pasívky, ulti, ID a obnovy. Dve série simulácií porovnali tri zostavy s Chronosom. Pôvodných 120 testov prešlo. K2.1 obsahuje námety pohybu, výroba bojových animácií patrí do A3.
 

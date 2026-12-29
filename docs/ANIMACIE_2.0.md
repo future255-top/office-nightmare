@@ -1,6 +1,6 @@
 # Animácie súbojov 2.0 – pracovný plán
 
-Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) obsahuje prvú sadu ilustrácií a námetov pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
+Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) má schválenú sadu kariet. [K2.2 · Aegis](K2_2_AEGIS.md) čaká na vizuálne posúdenie. Pohyby kariet v oboch sadách sú námety pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
 
 ## Technický základ
 
@@ -22,16 +22,16 @@ Východisko 039a2ee9 na v2-3d. Canvas 2D v illustrated-renderer.js prekresľuje 
 
 ### K1 – Rozdelenie kariet po A2
 
-**Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich.** Súpravy navrhnúť podľa potrieb hrdinov. Možno nahradiť aj všetkých 16 kariet. Počet troch štartovných a jednej získateľnej karty na hrdinu patrí iba k testu.
+**Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Nové sady K2 majú samostatné schválenia.** Súpravy navrhnúť podľa potrieb hrdinov. Možno nahradiť aj všetkých 16 kariet. Počet troch štartovných a jednej získateľnej karty na hrdinu patrí iba k testu.
 
 Pred výrobou ďalších kúziel určiť, čím sa každý hrdina hrá inak. Pre každého navrhnúť počet a skladbu štartovných kariet, ďalšie karty dostupné ako odmeny, spôsob ich odomykania a prípadnú špeciálnu schopnosť. Vyriešiť aj to, či majú mať hrdinovia rovnaké počty, ako sa skladá balík trojice a či majú existovať spoločné karty. Pri rozdielnych počtoch preveriť pravdepodobnosť potiahnutia kariet jednotlivých postáv. Rozdelenie predložiť na schválenie.
 
-Prehľad [aktuálneho prototypu](../v2/src/game/catalog.js) k 29. 12. 2026 obsahuje 12 štartovných a 4 získateľné karty. Pomlčka znamená, že hrdina zatiaľ v tomto katalógu nemá karty. Finálne počty, vlastníci aj výber zostávajú otvorené pri všetkých desiatich hrdinoch.
+Prehľad [aktuálneho prototypu](../v2/src/game/catalog.js) k 29. 12. 2026 obsahuje 12 štartovných a 4 získateľné karty. Pomlčka znamená, že hrdina zatiaľ v tomto katalógu nemá karty. Posledný stĺpec uvádza stav nových sád K2.
 
 | Hrdina | Testovacie štartovné karty | Testovacie získateľné karty | Finálne rozdelenie |
 |---|---|---|---|
-| Chronos | Absolútna hodnota, Náhodná vzorka, Súčet hodnôt | Maticový súčin | [K2.1 · návrh](K2_1_CHRONOS.md) |
-| Aegis | Validácia dát, Kontrola duplicít, Záložná kópia | Ochrana dátového skladu | otvorené |
+| Chronos | Absolútna hodnota, Náhodná vzorka, Súčet hodnôt | Maticový súčin | [K2.1 · schválené](K2_1_CHRONOS.md) |
+| Aegis | Validácia dát, Kontrola duplicít, Záložná kópia | Ochrana dátového skladu | [K2.2 · návrh so Zastupovaním](K2_2_AEGIS.md) |
 | Ember | Kritická odchýlka, Preťaženie výpočtu, Chybná formula | Zlyhanie makra | otvorené |
 | Elixir | Obnova dát, Doplnenie hodnôt, Korekcia výstupu | Automatická obnova | otvorené |
 | Oracle | — | — | otvorené |
@@ -54,7 +54,7 @@ Pracovať po jednom hrdinovi. Pri existujúcich kartách odporučiť ponechanie,
 
 Rozlíšiť aj karty s rovnakým typom efektu. Zdieľať možno pokojový postoj, kontaktné body a technické vrstvy. Samotné prefarbenie, iná hodnota alebo rovnaký útok pre celého hrdinu nestačí. Karta musí mať vlastný priebeh čitateľný aj so skrytým názvom. Platí to aj pre štíty, liečenie, zmenu stavu, ťahanie kariet a odmenové karty. V K2 rozhodnúť, ako animácia ukáže vylepšenie konkrétnej karty.
 
-1. Pre každé schválené ID pripraviť samostatnú ukážku. Schválená A1 určuje kvalitu pohybu, načasovania a efektu. Samotná karta Súčet hodnôt čaká na rovnaké posúdenie ako ostatné testovacie karty. Pri karte bez útoku smerovať pohyb k skutočnému príjemcovi účinku, napríklad z balíka do ruky pri ťahaní.
+1. Pre každé schválené ID pripraviť samostatnú ukážku. Schválená A1 určuje kvalitu pohybu, načasovania a efektu. Karta Súčet hodnôt je schválená v K2.1. Jej animáciu posúdiť samostatne. Pri karte bez útoku smerovať pohyb k skutočnému príjemcovi účinku, napríklad z balíka do ruky pri ťahaní.
 2. Po vizuálnom schválení napojiť animáciu na ID karty a udalosti súboja. Skontrolovať načasovanie každého účinku, správne ciele a návrat do pokoja. Opakovaná kópia rovnakej karty používa tú istú animáciu.
 3. Pre každú sadu porovnať zoznam kariet s animáciami. Test musí odhaliť chýbajúcu väzbu, rovnakú sekvenciu pre dve rôzne karty aj všeobecnú náhradu. Vizuálne porovnať podobné kúzla. Overiť základné aj vylepšené karty, znížený pohyb a zhodu herného výsledku pri zapnutých aj vypnutých animáciách. Pred vydaním musí kontrolou prejsť celý hrateľný katalóg.
 

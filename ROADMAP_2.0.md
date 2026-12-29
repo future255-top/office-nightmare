@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.2 · Aegis
+
+Schválený [Chronos K2.1](docs/K2_1_CHRONOS.md) určuje spoločný vzhľad. [Aegis K2.2](docs/K2_2_AEGIS.md) má pripravené návrhy a interné testy. Po vizuálnom schválení pokračovať K2.3 Ember, potom K2.4 Elixir. Pre každú sadu posúdiť účinky, výmeny a odlíšiteľné pohyby. Samostatné animácie A3 a nasadenie zostávajú ďalšími krokmi.
+
 ## 2026-12-29 – K2.1 · Chronos a obnova zdravia
 
 Rozhodnutia o piatich kartách, Keeperovi a obnove polovice straty HP sú uzatvorené. [K2.1 · Chronos](docs/K2_1_CHRONOS.md) má návrh kariet a interné testy. Nasleduje K2.2 Aegis a ďalšie sady po jednom hrdinovi. Na vizuálne posúdenie posielať najmä obrázky a ukážky pohybu. Výroba bojových animácií A3 a nasadenie sú osobitné kroky.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.2 · Aegis
+
+Schválená sada [Chronos K2.1](docs/K2_1_CHRONOS.md). Pribudol [návrh kariet Aegis](docs/visuals/aegis-k22-board.webp), [podklady K2.2](docs/K2_2_AEGIS.md) a spoločná šablóna. Simulátor K2.2 pri Nadčase zohľadňuje skutočný cieľ po prevzatí útoku a porovnáva tri sily štítu. Predvolené výsledky starších štúdií zostávajú reprodukovateľné. Bez nasadenia.
+
 ## 2026-12-29 – K2.1 · Chronos a obnova zdravia
 
 Potvrdená obnova polovice stratených HP po víťazstve. [K2.1](docs/K2_1_CHRONOS.md) pridáva Chronosove ilustrácie a kartu odmeny s porovnaním hodnoty každého zásahu v internom simulátore. Pôvodné ID, predvolené hodnoty starších simulácií a klient zostali zachované. Bez nasadenia.

@@ -1,6 +1,6 @@
 # K2.1 · Chronos
 
-29. 12. 2026 · Návrh prvej sady pre jedného hrdinu. Používateľ schválil **obnovu polovice stratených HP po vyhratom boji**. Platí postup z K1.6 pre každého hrdinu zvlášť, vrátane padlých, so zaokrúhlením dopĺňanej hodnoty nahor. Aegis na 27 zo 48 získa 11 a pokračuje s 38 HP. Plne zdravý hrdina nič nezíska. Obnovu vykonať raz pri prechode medzi bojmi. Samostatný tréning už takto počíta vstupné HP, produkčný klient a uloženia zostávajú nedotknuté.
+29. 12. 2026 · **Schválená sada Chronosa** vrátane Maticového súčinu 2 × 8 → 2 × 9. Šablóna je východiskom ďalších sád. Animácie A3 a integrácia zostávajú samostatné kroky. Používateľ schválil **obnovu polovice stratených HP po vyhratom boji**. Platí postup z K1.6 pre každého hrdinu zvlášť, vrátane padlých, so zaokrúhlením dopĺňanej hodnoty nahor. Aegis na 27 zo 48 získa 11 a pokračuje s 38 HP. Plne zdravý hrdina nič nezíska. Obnovu vykonať raz pri prechode medzi bojmi. Samostatný tréning už takto počíta vstupné HP, produkčný klient a uloženia zostávajú nedotknuté.
 
 ![Tri štartovné karty, odmenová karta a ich vylepšenia](visuals/chronos-k21-board.webp)
 
@@ -53,7 +53,7 @@ Pri pôvodnej trojici po výmene Vzorky za Maticový súčin vyšli tieto percen
 | 2 × 8 | 7,3 % | 89,0 % | 100 % | 8,7 % |
 | 2 × 9 | 53,0 % | 96,0 % | 100 % | 50,7 % |
 
-Odporúčanie pre K2.1 je 2 × 8 pri získaní. K1.5 používal 2 × 9 už v základe, túto silu navrhujeme ponechať pre II. Pri 2 × 7 po výmene Absolútnej hodnoty v zostave bez Aegis vyhralo plánovanie len 45 % z 300, pri 2 × 8 to bolo 60 %. Riziko zlej výmeny ostáva. Pred výmenou vždy ukázať obe karty aj cenu. Výsledky simulátora nepredpovedajú úspešnosť ľudí.
+Schválená sila je 2 × 8 pri získaní. Hodnota 2 × 9 z K1.5 patrí do II. Pri 2 × 7 po výmene Absolútnej hodnoty v zostave bez Aegis vyhralo plánovanie len 45 % z 300, pri 2 × 8 to bolo 60 %. Riziko zlej výmeny ostáva. Pred výmenou vždy ukázať obe karty aj cenu. Výsledky simulátora nepredpovedajú úspešnosť ľudí.
 
 360 kontrol porovnalo náhľad a zahranie pre základ, II, poslednú energiu, päť rôznych štítov a všetky prípustné Chronosove výmeny v troch tímoch. Navyše prešli kombinácie s ohňom, zmena držiteľa, strop ruky, prázdny balík, opätovné zamiešanie, obnova padlých, ulti a väzba ID na pôvodný katalóg. Pri 4 energiách odoberie Prehriatie → Súčet hodnôt 20 HP. Opačné poradie odoberie do útoku bossa 15 HP a ponechá jednu dávku. Pôvodných 120 testov hry prešlo. Kontrolovaný bol aj zmenšený náhľad grafiky. Telefón a bojové animácie neboli súčasťou skúšky.
 
@@ -61,10 +61,10 @@ Odporúčanie pre K2.1 je 2 × 8 pri získaní. K1.5 používal 2 × 9 už v zá
 
 | Karta | Návrh a vlastná ilustrácia | Interná skúška | Vizuálne schválenie | Animácia A3 | Integrácia |
 |---|---|---|---|---|---|
-| Absolútna hodnota | pripravené | prešla | čaká | námet | čaká |
-| Náhodná vzorka | pripravené | prešla | čaká | námet | čaká |
-| Súčet hodnôt | pripravené | prešla | čaká | námet s využitím A1 | čaká |
-| Maticový súčin | pripravené | prešla | čaká | námet | čaká |
+| Absolútna hodnota | pripravené | prešla | schválené | námet | čaká |
+| Náhodná vzorka | pripravené | prešla | schválené | námet | čaká |
+| Súčet hodnôt | pripravené | prešla | schválené | námet s využitím A1 | čaká |
+| Maticový súčin | pripravené | prešla | schválené | námet | čaká |
 
 Všetky ID, ceny, ciele, príznak štartovnej karty a väzby na ilustrácie rešpektujú existujúci katalóg. V simulácii sa používajú krátke kľúče a, r, u, B. Nesmú sa ukladať ako nové ID. Pri neskoršom prenose zohľadniť verziu pravidiel rozbehnutého súboja a prehrávania. Archívne výsledky sa nesmú spätne prepočítať. K1.5 až K1.6.1 majú nezmenené predvolené hodnoty.
 
