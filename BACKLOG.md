@@ -1,5 +1,8 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] Vizuálny roster / Oracle a Hex: R2 koncept výslovne schválený 29.12.2026, podrobnosti v HEROES.md.
+- [ ] Vizuálny roster / Oracle a Hex: po MVP vyrobiť konzistentné portréty a produkčné bojové pózy zo schváleného R2, vlastné VFX a karty, integrovať a otestovať. Nevytvárať GLB/rig; aktuálne 4 MVP postavy bez zmeny.
+
 - [x] A1: zvukový engine, 16 kariet, hlasové mapovanie, Hydra varianty, menu/boj, výsledky a nastavenia hlasitosti; 98 unit a browser smoke.
 - [ ] A1 gate: posluch v súkromnom playteste (fyzický mobil, mix, súbeh a synchronizácia ulti), vyhodnotiť spätnú väzbu. Pred akoukoľvek distribúciou audio audit licencií.
 - [ ] A2: prologue, inventár, výbava a budúci Power BI boss – priradiť pripravené zvuky pri implementácii týchto obrazoviek/mechaník. Deadline Keeper má dočasne všeobecné bojové zvuky.
