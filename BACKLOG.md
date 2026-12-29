@@ -1,9 +1,16 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
+
+- [x] [Porovnať stropy Ozveny a alternatívy ohňa](docs/K2_12D_LADENIE.md) na I a II, otestovať tímy s Aegis aj bez nej a priechod Hydra → obnova polovice stratených HP → Keeper.
+- [ ] Po schválení uzavrieť parametre a texty kariet pre samostatný návrh animácií. Požičaný čas ostáva schválený pre A3.2.
+- [ ] Pri návrhu výmeny odmeny upozorniť na stratu lacného útoku Chronosa. Pri Krycom ohni vyžiadať cieľ štítu iba pri aktívnej ochrane a vopred ukázať vplyv poslednej energie.
+- [ ] Pri ďalších bossoch opätovne preveriť výhodu dvojice Aegis a Elixir pri nízkych HP aj cenu zranení v štartovnej trojici.
+
 ## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
 
 - [x] [Porovnať päť náhrad v simulátore](docs/K2_12C_NAHRADY.md) vrátane oboch úrovní, zmeny poradia, rizika straty lacného útoku a zloženia tímu.
-- [ ] Po rozhodnutí používateľa doladiť prijaté mechaniky. Porovnať strop Ozveny 4, 5 a 6, cenu výmeny Absolútnej hodnoty a výsledky bez Aegis. Preveriť prekryv Ohnivej vlny s Prehriatím. Zachovať následky slabého hrania.
+- [x] V simulátore doladiť prijaté mechaniky. Porovnať strop Ozveny 4, 5 a 6, cenu výmeny Absolútnej hodnoty a výsledky bez Aegis. Preveriť prekryv Ohnivej vlny s Prehriatím. Zachovať následky slabého hrania.
 - [ ] Zopakovať kontrolu pri ďalších bossoch. Upravovať ilustrácie, animácie a pravidlá dotknutých kariet až po schválení. Nasadenie riešiť samostatne.
 
 ## 2026-12-29 – K2.12b · Prvé porovnanie kariet

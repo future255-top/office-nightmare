@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
+
+[K2.12d](docs/K2_12D_LADENIE.md) ukončuje aktuálne porovnanie štyroch hrdinov v simulátore. Pred prechodom na ilustrácie a animácie dotknutých kariet treba odsúhlasiť výsledný návrh. Po rozšírení ponuky bossov zopakovať test pri nízkych HP a skontrolovať nové interakcie. Bez zmeny náročnosti Hydry a Keepera.
+
 ## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
 
 [K2.12c](docs/K2_12C_NAHRADY.md) porovnal alternatívy na oboch úrovniach. Pred animáciou dotknutých kariet vybrať mechaniky a preveriť náročnosť zranených zostáv aj tímu bez Aegis. Výsledky simulátora nie sú súhlasom so zmenou hry.

@@ -21,3 +21,7 @@ Najvyššiu prioritu na výmenu má karta bez preukázateľnej vlastnej úlohy, 
 Ku každému kandidátovi navrhnúť odlišné, ľahko zapamätateľné rozhodnutie v štýle hrdinu. Porovnať náhradu so súčasnou kartou proti rovnakým bossom na rovnakých rozdaniach vrátane úrovne II. Až po schválení náhrady meniť pravidlá, ilustráciu a pohyb danej karty. Nepridávať ďalší systém iba pre jednu výmenu.
 
 [Prvé návrhy K2.12c a párové skúšky](K2_12C_NAHRADY.md) pokrývajú päť kariet štyroch hrdinov. Pred animáciami treba rozhodnúť, ktoré mechaniky sa prijmú, a preveriť vplyv na zranených hrdinov.
+
+## K2.12d · Overenie náhrad
+
+[Porovnanie náhrad a náročnosti](K2_12D_LADENIE.md) oddeľuje výhru od výhry bez pádu, sleduje cenu straty štartovnej karty a testuje opačné poradie kúziel na dvoch skutočných rozdaniach. Tento postup zopakovať po zmene protivníkov. Výsledky predstavujú návrh na schválenie.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
+
+[Návrh K2.12d a merania](docs/K2_12D_LADENIE.md) čakajú na rozhodnutie používateľa. Testované nastavenie zahŕňa strop Ozveny 5, Krycí oheň, Sérum 6 / 16 a bonus Úderu štítom +3. V zostave bez Aegis po Hydre prežili všetci v 258 oproti 210 zo 700 súbojov. Pri nízkom HP v celom súbore klesli výhry zo 758 na 700 z 2 200. Pôvodná trojica po Hydre stratila 38 výhier bez pádu. Obe poradia Krycieho ohňa a Séra sú overené na konkrétnych rozdaniach. Zmeny iba v simulátore, bez nasadenia.
+
 ## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
 
 [Návrhy a výsledky](docs/K2_12C_NAHRADY.md) pre Úder štítom, Časovú ozvenu, Dvojité sérum, Delenú dávku a Ohnivú vlnu. Úrovne I a II samostatne, spoločná skúška na I. Pri bežných HP stúpli výhry bez pádu z 1 493 na 1 545 z 2 200. Pri nízkych HP stúpli výhry zo 610 na 785. Bez Aegis ubudli výhry bez pádu. Testy sa opakovali s rovnakými výsledkami. Návrhy čakajú na rozhodnutie používateľa. Bez zmien klienta a nasadenia.

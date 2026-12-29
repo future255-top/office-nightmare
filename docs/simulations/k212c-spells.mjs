@@ -20,14 +20,16 @@ function ignite(s,n){
  if(s.fire.length<4)s.fire.push(n)
  s.burn=s.fire.length
 }
-export function game(team,state,prize,ii,choices={}){
+// The optional K2.12d probes leave all K2.12c defaults unchanged.
+export function game(team,state,prize,ii,choices={},{echoCap=6,emberReaction,aimCover=false,serumShift=0,emberHeat=4,bashBonus=4}={}){
+ assert([4,5,6].includes(echoCap)&&[0,1].includes(serumShift)&&[3,4].includes(emberHeat)&&[3,4].includes(bashBonus))
  const ctx=setup(team,state,prize,ii)
  const a=ctx.a,cast=a.cast,cost=a.cost,targeted=a.targeted
  for(const [key,name] of Object.entries(choices))assert(options[key].includes(name)||selection[key]===name||light[key]===name||alternative[key]===name)
  const variant=k=>choices[a.active(k)]
  const upgraded=k=>a.up(k)||(!byKey.get(a.active(k)).starter&&ii)
  a.cost=k=>costs[variant(k)]??cost(k)
- a.targeted=k=>['cover','split','share'].includes(variant(k))||targeted(k)
+ a.targeted=k=>(aimCover&&a.active(k)==='C')||['cover','split','share'].includes(variant(k))||targeted(k)
  const memory=Object.values(choices).some(v=>v==='echo'||v==='second'||v==='replay')
  const heal=(s,i,n)=>{s.life[i]=Math.min(a.life[i],s.life[i]+n)}
  function reset(s){
@@ -61,7 +63,7 @@ export function game(team,state,prize,ii,choices={}){
   let amount=0,bonus=false
   switch(name){
    case 'bash':
-    bonus=s.sh[j]>0;amount=4+2*up+(bonus?4:0);break
+    bonus=s.sh[j]>0;amount=4+2*up+(bonus?bashBonus:0);break
    case 'shield':
     bonus=s.sh[j]>0;amount=5+2*up+(bonus?3:0);break
    case 'cover':
@@ -73,13 +75,14 @@ export function game(team,state,prize,ii,choices={}){
    case 'echo':{
     const previous=s.atLoan===s.loan?s.direct:0
     bonus=previous>0
-    amount=2*up+(name==='echo'?6+Math.min(8,previous):8+Math.min(6,previous));break
+    amount=2*up+(name==='echo'?6+Math.min(8,previous):8+Math.min(echoCap,previous));break
    }
    case 'balance':
    case 'tonic':
    case 'serum':{
     bonus=!!s.burn
     amount=(name==='balance'?7:8)+2*up+(bonus?8:0)
+    if(name==='balance')amount+=bonus?serumShift:-serumShift
     if(!bonus){
      const patient=a.indices(s).filter(id=>s.life[id]<a.life[id]).sort((l,r)=>s.life[l]-s.life[r])[0]
      if(patient!==undefined)heal(s,patient,name==='balance'?2:name==='tonic'?3:4)
@@ -107,6 +110,11 @@ export function game(team,state,prize,ii,choices={}){
    case 'wave':
     // Read the same target projection as the HUD after paying the cost.
     // Later cards cannot retroactively add another dose.
+    if(emberReaction){
+     ignite(s,emberHeat+up)
+     bonus=emberReaction(a,s,j,aim)
+     break
+    }
     bonus=a.intent(s).target.length>1&&s.burn<3
     ignite(s,4+up);if(bonus)ignite(s,4+up);break
    case 'fan':

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
+
+[Simulátor K2.12d](docs/K2_12D_LADENIE.md) a výsledky porovnania 4 / 5 / 6 pre Ozvenu, cieleného štítu Ember a úprav Aegis a Elixir. Prešlo 1 460 testovacích zahraní, 432 kontrolných súbojov, dva príklady proti Poslednému podpisu, kontroly K2.1–K2.7, K2.11, K2.12b/c a 120 testov klienta. Zo šiestich sérií sa opakovali vybrané behy s identickým výstupom. Bez zmeny klienta a nasadenia.
+
 ## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
 
 Pridaný [návrh K2.12c](docs/K2_12C_NAHRADY.md), reprodukovateľné simulácie a výsledky pre Aegis, Chronosa, Elixir a Ember. Prešlo 3 348 skúšok zahratia, overenie poradia 23 oproti 13, kontroly K2.1–K2.7, K2.11 a K2.12b a 120 testov klienta. Záloha pôvodnej verzie overená. Bez zmeny klienta, uložení a nasadenia.
