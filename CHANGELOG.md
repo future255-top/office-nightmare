@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – Fantasy prvky Nexus a Volt (dokumentácia)
+- Vizuálny roster 2.0: Nexus má podľa novej požiadavky kúzelnú palicu, jej konkrétny vzhľad a farebný podpis ešte predložiť na schválenie. Volt zostáva blesková mágka (overené v 1.x engine), nový vzhľad a VFX ešte navrhnúť. Žiadny zásah do mechaník, assetov ani nasadenia.
+
 ## 2026-12-29 – Vizuálny roster Aurora R1 (dokumentácia)
 - Aurora R1 – vizuálny koncept 2.0 výslovne schválený používateľom 29.12.2026. Budúce rozšírenie mimo MVP, ilustrovaný fazetovaný 2D smer. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili; produkčné portréty/pózy, VFX, karty, integrácia a QA ostávajú otvorené.
 
