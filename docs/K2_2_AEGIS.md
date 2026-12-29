@@ -1,6 +1,6 @@
 # K2.2 · Aegis
 
-29. 12. 2026 · [Chronos K2.1](K2_1_CHRONOS.md) je schválený. Aegis má návrh štyroch kariet a overené pravidlá v samostatnej simulácii. Vizuál čaká na schválenie. Klient, uložené súboje, zvuk aj nasadenie ostávajú bez zmeny.
+29. 12. 2026 · [Chronos K2.1](K2_1_CHRONOS.md) je schválený. Používateľ schválil štyri karty Aegis aj návrh Zastupovania 11 → 13. Pravidlá sú overené v samostatnej simulácii. Klient, uložené súboje, zvuk aj nasadenie ostávajú bez zmeny.
 
 ![Aegis, tri štartovné karty, odmena a postup na II](visuals/aegis-k22-board.webp)
 
@@ -64,10 +64,10 @@ Odporúčanie je ponechať 11 pri získaní. Výmena za Záložnú kópiu uľah�
 
 | Karta | Ilustrácia | Pravidlá v simulácii | Vizuálne schválenie | Animácia A3 | Klient |
 |---|---|---|---|---|---|
-| Validácia dát | hotová | prešli | čaká | námet | čaká |
-| Kontrola duplicít | hotová | prešli | čaká | námet | čaká |
-| Záložná kópia | hotová | prešli | čaká | námet | čaká |
-| Zastupovanie | hotová | prešli | čaká | námet | čaká |
+| Validácia dát | hotová | prešli | schválené | námet | čaká |
+| Kontrola duplicít | hotová | prešli | schválené | námet | čaká |
+| Záložná kópia | hotová | prešli | schválené | námet | čaká |
+| Zastupovanie | hotová | prešli | schválené | námet | čaká |
 
 [Štyri ilustrácie](visuals/aegis-k22.webp) sú pôvodný generovaný návrh pre projekt podľa [schválenej grafiky Chronosa](visuals/chronos-k21.webp). Bez importu externých assetov. Zdrojový atlas PNG 1536 × 1024 má SHA-256 `47324bf008564aba87ab024aeff11c79c9ecfbdac6d1935361f672cf0510e04f`. Konverzia FFmpeg na WebP s kvalitou 96 bez zmeny veľkosti. Čítať po riadkoch v poradí tabuľky. Rámy a texty vykresľuje spoločná šablóna. Chronosov výstup PNG je po úprave zhodný po bajtoch. Zachovať existujúce ID v uloženiach. Simulačné kľúče v, d, g, A patria iba do testov.
 

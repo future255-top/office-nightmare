@@ -6,7 +6,7 @@ export const parties=[[0,1,2],[3,1,2],[0,3,2],[0,1,3]]
 export const tradable=k=>k!=='d'&&k!=='x'
 export const sum=xs=>xs.reduce((a,b)=>a+b,0)
 export const over=s=>!s.boss||!sum(s.life)
-export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1,keeper=null,matrixPower=9,guardPower=11,rememberRedirect=false}={}){
+export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1,keeper=null,matrixPower=9,guardPower=11,rememberRedirect=false,sparkPower=2}={}){
  // Optional K1.6.1 Keeper profile. Omitted in the earlier studies.
  const {hp=112,pressure=15,sweep=9+area,move='normal',delta=0}=keeper||{}
  assert([hp,pressure,sweep,delta].every(Number.isInteger)&&hp>0&&pressure>0&&sweep>0&&delta>=0)
@@ -14,6 +14,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
  const slots=parties[team]
  assert([7,8,9,10].includes(matrixPower))
  assert([11,12,13].includes(guardPower))
+ assert([2,3,4].includes(sparkPower))
  assert([1,2].includes(drawCost))
  assert([4,5,6].includes(handSize)&&[0,1,2].includes(area))
  assert(slots&&Number.isInteger(cap)&&cap>=0)
@@ -96,7 +97,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    switch(c){
     case 'A':s.sh[j]+=guardPower;s.guard=true;break
     case 'B':hit(s,matrixPower);hit(s,matrixPower);break
-    case 'C':hit(s,2);addFire(s,[4]);break
+    case 'C':hit(s,sparkPower);addFire(s,[4]);break
     case 'E':s.life[aim]=Math.min(life[aim],s.life[aim]+4);s.recover[aim]+=4;break
     case 'r':base.draw(s,up(k)?3:2);break
     case 'h':addFire(s,up(k)?[5,5]:[4,4]);break

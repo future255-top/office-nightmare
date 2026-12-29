@@ -1,8 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.3 · Ember
+
+Schválená [sada Aegis](docs/K2_2_AEGIS.md). [Ember K2.3](docs/K2_3_EMBER.md) má štyri nové ilustrácie, návrhy animácií, 2 592 kontrol a 36 000 simulovaných súbojov. Ďalší podblok v tej istej požiadavke je K2.4 Elixir. Vizuálny súhlas s Ember zatiaľ otvorený. Nasadenie a zvuky ostali bezo zmien.
+
 ## 2026-12-29 – K2.2 · Aegis
 
-Používateľ schválil sadu [Chronos K2.1](docs/K2_1_CHRONOS.md) vrátane Maticového súčinu 2 × 8 → 2 × 9. Spoločná šablóna zachováva schválené rámy a veľkosti kariet. [Aegis K2.2](docs/K2_2_AEGIS.md) má tri štartovné karty a Zastupovanie ako odmenu. Na schválenie čaká [vizuál Aegis](docs/visuals/aegis-k22-board.webp). Po schválení pokračovať sadou K2.3 pre Ember. Bez nasadenia, úprav klienta, zvuku či uložených hier.
+Používateľ schválil sadu [Chronos K2.1](docs/K2_1_CHRONOS.md) vrátane Maticového súčinu 2 × 8 → 2 × 9. Spoločná šablóna zachováva schválené rámy a veľkosti kariet. [Aegis K2.2](docs/K2_2_AEGIS.md) má tri štartovné karty a Zastupovanie ako odmenu. [Vizuál Aegis](docs/visuals/aegis-k22-board.webp) bol následne schválený. Bez nasadenia, úprav klienta, zvuku či uložených hier.
 
 Opravené zapamätanie skutočného cieľa Tlaku termínu po Zastupovaní v simulátore K2.2. Prešlo 756 kombinácií náhľadu a zahrania Aegis, 360 Chronosa, overenia K1.5 až K1.6.1 a 120 testov klienta. Po oprave prebehlo 27 900 simulovaných bojov. Kontrola pôvodného PNG Chronosa, balíka hry aj zálohy prešla. Test v hre a na telefóne zostáva otvorený.
 

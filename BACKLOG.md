@@ -1,11 +1,18 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.3 · Ember
+
+- [x] [Ember K2.3](docs/K2_3_EMBER.md) a interné testy poradia, štítov a dávok ohňa.
+- [ ] Posúdiť [sadu Ember](docs/visuals/ember-k23-board.webp) spolu s Elixir. A3 a nasadenie sú osobitné kroky.
+
 ## 2026-12-29 – K2.2 · Aegis
 
 - [x] [Aegis K2.2](docs/K2_2_AEGIS.md) má štyri ilustrácie, šablónu spoločnú s Chronosom, testy a námety pohybu pre každú kartu.
 - [x] V K2.2 overiť výber cieľa pri Nadčase po prevzatí útoku vrátane pádu Aegis.
-- [ ] Vizuálne posúdiť [návrh kariet Aegis](docs/visuals/aegis-k22-board.webp). V ďalšej časti kampane preveriť vylepšenie Zastupovania z 11 na 13 proti ďalšiemu bossovi.
-- [ ] K2.3 Ember. Zachovať čitateľnosť ohňa, odpálenia, oslabenia a odplaty pri úplnom bloku. Pri neskoršej integrácii preveriť aj spoločnú ruku piatich kariet na mobile.
+- [x] Schválený [návrh kariet Aegis](docs/visuals/aegis-k22-board.webp).
+- [ ] V ďalšej časti kampane preveriť vylepšenie Zastupovania z 11 na 13 proti ďalšiemu bossovi.
+- [x] K2.3 Ember. Navrhnuté karty, odplata a oslabenie.
+- [ ] Pri neskoršej integrácii preveriť aj spoločnú ruku piatich kariet na mobile.
 
 ## 2026-12-29 – K2.1 · Chronos a obnova zdravia
 

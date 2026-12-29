@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.3 · Ember
+
+Potvrdená Aegis. [Ember K2.3](docs/K2_3_EMBER.md) pridáva jantárový variant spoločnej šablóny, štyri ilustrácie a samostatnú skúšku síl Iskry. Všetkých 120 testov klienta prešlo. Oba skoršie vizuály zhodné po bajtoch. Bez nasadenia.
+
 ## 2026-12-29 – K2.2 · Aegis
 
 Schválená sada [Chronos K2.1](docs/K2_1_CHRONOS.md). Pribudol [návrh kariet Aegis](docs/visuals/aegis-k22-board.webp), [podklady K2.2](docs/K2_2_AEGIS.md) a spoločná šablóna. Simulátor K2.2 pri Nadčase zohľadňuje skutočný cieľ po prevzatí útoku a porovnáva tri sily štítu. Predvolené výsledky starších štúdií zostávajú reprodukovateľné. Bez nasadenia.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.3 · Ember
+
+[Ember K2.3](docs/K2_3_EMBER.md) zachováva Chybnú formulu, navrhuje Prehriatie, Tepelnú poistku a odmenu Iskra s postupom priameho útoku 2 → 3. Základná dávka ohňa Iskry zostáva 4. Prvá dávka v ťahu dostáva +1, bez opakovania pri odpálení. Aegis aj jej Zastupovanie 11 → 13 sú schválené.
+
 ## 2026-12-29 – K2.2 · Aegis
 
 Schválený [Chronos K2.1](docs/K2_1_CHRONOS.md) má Maticový súčin 2 × 8 → 2 × 9. [Aegis K2.2](docs/K2_2_AEGIS.md) v simulátore používa Validáciu dát 8 → 10, Kontrolu duplicít 6 → 8 a Záložnú kópiu 5 → 6 pre každého. Odmena Zastupovanie za 1 energiu navrhuje vlastný štít 11 → 13 a prevzatie útoku na jedného. Pri plošnom útoku chráni vlastný štít iba Aegis. Nadčas pri výbere nového cieľa vynechá skutočného príjemcu predchádzajúceho Tlaku termínu, ak má inú možnosť. Zmena je v simulátore K2.2.

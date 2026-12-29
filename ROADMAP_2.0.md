@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.3 · Ember
+
+Po schválení Aegis používateľ žiada pripraviť [Ember K2.3](docs/K2_3_EMBER.md) a Elixir K2.4 počas jedného kola. Každú sadu vyhodnotiť a uložiť samostatne. Obe ukázať naraz pred nasadením.
+
 ## 2026-12-29 – K2.2 · Aegis
 
 Schválený [Chronos K2.1](docs/K2_1_CHRONOS.md) určuje spoločný vzhľad. [Aegis K2.2](docs/K2_2_AEGIS.md) má pripravené návrhy a interné testy. Po vizuálnom schválení pokračovať K2.3 Ember, potom K2.4 Elixir. Pre každú sadu posúdiť účinky, výmeny a odlíšiteľné pohyby. Samostatné animácie A3 a nasadenie zostávajú ďalšími krokmi.

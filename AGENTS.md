@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K2.2 · Aegis
 
-[Chronos K2.1](docs/K2_1_CHRONOS.md) má schválenú sadu a postup Maticového súčinu 2 × 8 → 2 × 9. Pre nové sady používať rovnakú šablónu. [Aegis K2.2](docs/K2_2_AEGIS.md) je návrh na posúdenie. Pri ďalších simuláciách so Zastupovaním zapnúť `rememberRedirect:true` podľa K1.3. Schválenie návrhu kariet samo osebe nespúšťa nasadenie ani neschvaľuje nové animácie A3.
+[Chronos K2.1](docs/K2_1_CHRONOS.md) má schválenú sadu a postup Maticového súčinu 2 × 8 → 2 × 9. Pre nové sady používať rovnakú šablónu. [Aegis K2.2](docs/K2_2_AEGIS.md) je schválená vrátane Zastupovania 11 → 13. Pri ďalších simuláciách so Zastupovaním zapnúť `rememberRedirect:true` podľa K1.3. Schválenie návrhu kariet samo osebe nespúšťa nasadenie ani neschvaľuje nové animácie A3.
 
 ## 2026-12-29 – K2.1 · Chronos a obnova zdravia
 

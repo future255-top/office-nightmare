@@ -5,11 +5,35 @@ import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const {createCanvas,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 
+const themes={
+ ruby:{
+  inset:'#370409',light:'#fe5351',mid:'#b60e19',dark:'#62000a',
+  cap:'#ff947263',left:'#fa402d88',right:'#4e060c77',shade:'#520310',
+  header:'#59071a',high:'#1a0710',low:'#3b0818',glow:'#b20b244f',backing:'#280714',
+  crest:'#be1b1b',base:'#570717',gem:'#f94f1e',
+  seal:'#ed352a',edge:'#630412',haze:'#48162d55',accent:'#c82221'
+ },
+ sapphire:{
+  inset:'#031a3a',light:'#20d8ff',mid:'#0861ac',dark:'#031940',
+  cap:'#98ffffaa',left:'#3ad8ff88',right:'#030d3877',shade:'#001034',
+  header:'#063364',high:'#031328',low:'#042452',glow:'#077bee4f',backing:'#021028',
+  crest:'#168ee3',base:'#042862',gem:'#24eaff',
+  seal:'#1685dc',edge:'#042c65',haze:'#104a8c60',accent:'#08bbff'
+ },
+ amber:{
+  inset:'#441600',light:'#ffde62',mid:'#f48404',dark:'#8c2800',
+  cap:'#fff9a6ac',left:'#ffb63f88',right:'#73200577',shade:'#481000',
+  header:'#783608',high:'#291200',low:'#4d1e01',glow:'#f974004f',backing:'#270b00',
+  crest:'#f29112',base:'#8a2800',gem:'#ffc027',
+  seal:'#ff9d1c',edge:'#923000',haze:'#6c2b0755',accent:'#ff8b00'
+ }
+}
+
 export async function renderBoard({cards,title,artPath,output,theme='ruby',scale=1.5}){
-assert(['ruby','sapphire'].includes(theme))
+assert(Object.hasOwn(themes,theme))
 assert(cards.length===4 && cards.every((c,i)=>c.tile===i&&c.starter===(i<3)))
 assert(Number.isFinite(scale)&&scale>0&&scale<=4)
-const blue=theme==='sapphire'
+const ink=themes[theme]
 const art=await loadImage(artPath)
 assert(art.width===1536&&art.height===1024)
 const W=1560,H=884
@@ -63,12 +87,12 @@ function badge(x,y,cost){
  const hex=(r,c,b,w)=>poly(Array.from({length:6},(_,i)=>[Math.sin(i*Math.PI/3)*r,-Math.cos(i*Math.PI/3)*r]),c,b,w)
  hex(43,'#261206','#1b0903',3)
  hex(41,crown(-36,72),'#ffed97',1.8)
- hex(36,blue?'#031a3a':'#370409','#55210d',2)
- hex(32,vert(-31,62,blue?'#20d8ff':'#fe5351',blue?'#0861ac':'#b60e19',blue?'#031940':'#62000a'),'#ffb546',1.5)
- poly([[0,-31],[27,-15],[0,-19],[-27,-15]],blue?'#98ffffaa':'#ff947263')
- poly([[-27,-15],[-21,12],[0,31],[-27,15]],blue?'#3ad8ff88':'#fa402d88')
- poly([[27,-15],[20,12],[0,31],[27,15]],blue?'#030d3877':'#4e060c77')
- text(String(cost),0,4,43,blue?'#001034':'#520310',50)
+ hex(36,ink.inset,'#55210d',2)
+ hex(32,vert(-31,62,ink.light,ink.mid,ink.dark),'#ffb546',1.5)
+ poly([[0,-31],[27,-15],[0,-19],[-27,-15]],ink.cap)
+ poly([[-27,-15],[-21,12],[0,31],[-27,15]],ink.left)
+ poly([[27,-15],[20,12],[0,31],[27,15]],ink.right)
+ text(String(cost),0,4,43,ink.shade,50)
  text(String(cost),0,1.5,43,'#fff3c1',50)
  g.restore()
 }
@@ -80,14 +104,14 @@ function card(c,x,y){
  oct(0,0,w,h,20,alloy(0,h),'#713005',2)
  oct(2.5,2.5,w-5,h-5,18,null,'#fff5a8',1.8)
  oct(6,6,w-12,h-12,16,'#3b0d07','#522306',2)
- oct(10,10,w-20,h-20,13,vert(0,200,blue?'#063364':'#59071a',blue?'#031328':'#1a0710',blue?'#042452':'#3b0818'),alloy(0,h),2.3)
+ oct(10,10,w-20,h-20,13,vert(0,200,ink.header,ink.high,ink.low),alloy(0,h),2.3)
  g.save();oct(13,13,w-26,h-26,12);g.clip()
- haze(half,65,161,blue?'#077bee4f':'#b20b244f')
+ haze(half,65,161,ink.glow)
  for(let j=0;j<13;j++){
   const a=j*24-24
   line([[a-64,9],[a,86],[a+65,9]],'#ffe5ab09',1)
  }
- g.fillStyle=blue?'#021028':'#280714';g.fillRect(12,120,w-24,212)
+ g.fillStyle=ink.backing;g.fillRect(12,120,w-24,212)
  g.drawImage(art,(c.tile%2)*768+2,Math.floor(c.tile/2)*512+2,764,508,13,118,w-26,207)
  g.fillStyle=vert(326,118,'#e1ab64','#ffedbe','#fff0c9','#f2d89e','#bd8137')
  g.fillRect(11,326,w-22,114)
@@ -122,8 +146,8 @@ function card(c,x,y){
   line([[46,17],[105,17],[113,25],[142,25]],'#cc8125',1)
   g.restore()
  }
- poly([[123,5],[213,5],[202,20],[184,20],[168,30],[152,20],[134,20]],vert(6,23,blue?'#168ee3':'#be1b1b',blue?'#042862':'#570717'),crown(123,90),2.1)
- diamond(168,14,7,blue?'#24eaff':'#f94f1e')
+ poly([[123,5],[213,5],[202,20],[184,20],[168,30],[152,20],[134,20]],vert(6,23,ink.crest,ink.base),crown(123,90),2.1)
+ diamond(168,14,7,ink.gem)
  const lines=c.name.split(' ')
  assert(lines.length<=2)
  for(const [j,l] of lines.entries()){
@@ -135,8 +159,11 @@ function card(c,x,y){
  let body=c.face.split('|')
  body.forEach((l,j)=>text(l,half,body.length===1?382:360+40*j,body.length===1?l.length>11?31:37:j===1?27:34,'#321708',276))
  poly([[109,441],[127,431],[209,431],[227,441],[206,466],[130,466]],crown(110,117),'#5a2007',2)
- poly([[117,442],[130,435],[206,435],[219,442],[202,462],[134,462]],vert(435,27,blue?'#1685dc':'#ed352a',blue?'#042c65':'#630412'), '#fff39c',1)
- if(blue){
+ poly([[117,442],[130,435],[206,435],[219,442],[202,462],[134,462]],vert(435,27,ink.seal,ink.edge), '#fff39c',1)
+ if(theme==='amber'){
+  poly([[160,451],[162,444],[165,447],[168,436],[175,445],[177,451],[175,456],[168,460],[162,457]],'#ffda5e','#fffaaf',1)
+  poly([[164,455],[169,444],[173,453],[168,459]],'#fff9cd')
+ }else if(theme==='sapphire'){
   poly([[168,437],[177,448],[168,460],[159,448]],'#5af8ff','#fff8c7',1.5)
   poly([[168,437],[168,448],[159,448]],'#e4ffff')
   poly([[168,460],[168,448],[177,448]],'#0f95f6')
@@ -159,7 +186,7 @@ function ornament(x,y,width,title,w){
 }
 g.fillStyle=vert(0,H,'#081122','#101e33','#091525','#06101d');g.fillRect(0,0,W,H)
 haze(780,-15,655,'#2d4d74a4')
-haze(785,491,668,blue?'#104a8c60':'#48162d55')
+haze(785,491,668,ink.haze)
 for(let i=-9;i<26;i++){
  const x=i*102
  line([[x,0],[x+820,H]],'#a8c9ff08',.8)
@@ -178,7 +205,7 @@ text(title,780,117,70,vert(80,64,'#ffd77e','#fff4c9','#e69632'),640,true,6)
 for(const j of [0,1]){
  g.save();g.translate(780,116);if(j)g.scale(-1,1)
  line([[217,0],[239,0],[250,-10],[260,0],[487,0]],horiz(217,270,'#a86823','#efc879','#69461c00'),1.8)
- diamond(250,0,7,blue?'#08bbff':'#c82221')
+ diamond(250,0,7,ink.accent)
  line([[263,4],[340,4],[349,13],[365,13]],'#9c763b',1.5)
  g.restore()
 }
@@ -189,8 +216,8 @@ line([[1136,170],[1136,819]],vert(170,649,'#b1772200','#f4bd6d','#bd7e3400'),1.2
 cards.forEach((c,j)=>{
  const x=xs[j]
  card(c,x,237)
- const before=c.key==='B'?'2 × 8':String(c.value)
- const after=c.key==='B'?'2 × 9':String(c.upgraded)
+ const show=n=>['double','burn'].includes(c.effect)?'2 × '+n:String(n)
+ const before=show(c.value),after=show(c.upgraded)
  const center=x+168
  text(c.caption??(c.key==='r'?'DOBRANÉ KARTY':'SILA ÚTOKU'),center,763,15,'#abbfd3',314,false,2.4)
  oct(center-123,785,46,39,9,vert(785,39,'#324156','#131d32'),'#d7ad64',1.5)

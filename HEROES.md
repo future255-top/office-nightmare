@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## 2026-12-29 – K2.3 · Ember
+
+Schválená Aegis. [Ember K2.3](docs/K2_3_EMBER.md) používa jantárovú paletu, znak plameňa, prasknutý vzorec, procesor s dvomi plameňmi, odraz a hviezdu Iskry. [Návrh kariet](docs/visuals/ember-k23-board.webp) nemení samotnú postavu.
+
 ## 2026-12-29 – K2.2 · Aegis
 
 [Aegis K2.2](docs/K2_2_AEGIS.md) odlišuje štít pre jedného, jediný útok, tímovú kupolu a prevzatie zásahu. Zafírová farba a kryštál odlišujú [návrh kariet Aegis](docs/visuals/aegis-k22-board.webp) od rubínovej sady Chronosa. Obe používajú schválenú zlatú šablónu. Podoba postáv sa nemení.
