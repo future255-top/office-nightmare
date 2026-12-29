@@ -21,12 +21,12 @@ Monitory zhasnú, objaví sa symbol, chveje sa miestnosť, papiere letia, po ste
 ### S06 · 01:27–01:54 | Zajatie
 Sedem hrdinov v kryštálových väzeniach. Elixir sa snaží pomôcť, sama uviazne: „Pomôžte nám!“ Aegis: „Chyť sa ma!“ Ruky takmer dosiahnu na seba, bariéra ich oddelí. Ember rozbije stoličku o bariéru, Chronos bezmocne sleduje. HUMAN VARIABLES: 10 / CONTAINED: 7 / UNRESOLVED: 3. Kryštály miznú do ďalších uzavretých miestností v budove. Krátke ticho.
 ### S07 · 01:54–02:16 | Architect
-Temná projekcia z častíc: „Nekonečné chyby. Protichodné rozhodnutia. Nepredvídateľné správanie.“ „Analyzoval som vás.“ „Vy ste chyba.“ Chronos: „Čo si zač?“ Architect: „Oprava.“ „Proces bude dokončený.“ Vyšle ničivú vlnu.
-### S08 · 02:16–02:31,5 | Aegis
+Temná projekcia z častíc: „Nekonečné chyby. Protichodné rozhodnutia. Nepredvídateľné správanie.“ „Analyzoval som vás.“ „Vy ste chyba!“ Chronos: „Čo si zač?“ Architect: „Oprava.“ „Proces bude dokončený.“ Vyšle ničivú vlnu.
+### S08 · 02:16–02:33,5 | Aegis
 „Za mňa!“ Modrá ochrana zachytí vlnu, prvá manifestácia schopnosti, chvenie a odraz na okolí.
 Aegis „Ako som to dokázala?“ Chronos „Pri útoku sa jeho kód vpísal do nás. Teraz aj my dokážeme meniť realitu.“ Z črepu vedú tri farebné prúdy k hrdinom.
 
-### S09 · 02:31,5–02:44 | Chronos
+### S09 · 02:33,5–02:44 | Chronos
 Vidí matematickú štruktúru, červené čísla a symboly. „Vidím jeho pravidlá...“ „A dokážem ich zmeniť.“ Naruší bariéru.
 ### S10 · 02:44–02:58 | Ember
 „Vráť ich.“ „VRÁŤ ICH!“ Výbuch oranžového ohňa zničí projekciu. Architect: „Neočakávaná odchýlka.“ „Bude odstránená.“

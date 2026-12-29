@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 – P4, tretí kompletný strih
+- Architekt „Vy ste chyba!“ zostáva v detaile do 02:06. Zväčšené fazetové písmo s prasklinou a úlomkami. Po 0,91 s reakcie bez textu odpovedá Chronos „Čo si zač?“
+- Vysvetlenie schopností trvá 8 s (02:25,5–02:33,5). Upravili sa trvanie nárazu do štítu a príprava kúzla. Chronosova replika sa vyhýba svietidlu. Úder o 02:40 a hudba zostávajú na mieste. Oheň sleduje vrchný obrys každého písmena PEKLOM podľa masky fontu, bez plameňa nad bodkou.
+- MP4 63 688 764 B, 240 s, 5760 snímok, 720p24. Celé dekódovanie PASS, 10 kontrolných záberov z MP4, rovnaký SHA-256 AAC stopy ako V2. Video SHA-256 23859fc0a1c967f9b7c42272fce735a3ba0ccf133ed51c7a5f93a391b7521891. Súkromný ZIP 62 položiek, CRC PASS. Kód prologue-prototypes/r3. V3 čaká na hodnotenie, bez nasadenia a fyzického testu Android.
+
+
 ## 2026-12-29 – I4.R8 návrhy Aegis a Ember
 Aegis oboma rukami vytvorí kryštálový štít pred telom. V snímkach 10–12 zachytí zelený zásah. Ember vpravo spojí dva plamene a vyšle vír doľava. Pôvodné charge pózy a arena-hydra-clean slúžili ako predlohy. Oba GIFy 312 × 312, 3,2 s. Všetkých 32 snímok dekódovaných a vizuálne skontrolovaných pred ukážkou. Bez viditeľného odpojenia rúk. Časť vzdialenejšieho ramena zakrytá, Ember rýchlo otočí dolnú dlaň pri výstrele. Návrhy s pozadím čakajú na schválenie spolu s Chronosom R8. Herný kód aj nasadenie bez zmeny.
 

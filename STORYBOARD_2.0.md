@@ -131,9 +131,9 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
 | S07-A | 01:54–01:59 | Architect: „Nekonečné chyby. Protichodné rozhodnutia.“ | Skladanie projekcie z levitujúcich faziet, pomalý nájazd | Schválený |
-| S07-B | 01:59–02:04 | „Nepredvídateľné správanie. Analyzoval som vás.“ | Pulz masky a znaku, typografia | Schválený |
-| S07-C | 02:04–02:08 | Architect: „Vy ste chyba.“ Chronos: „Čo si zač?“ | Reverzný pohľad, drobná reakcia trojice | Schválený |
-| S07-D | 02:08–02:12 | „Oprava. Proces bude dokončený.“ | Ruka zbiera fialovú energiu, častice | Schválený |
+| S07-B | 01:59–02:06 | Architect „Nepredvídateľné správanie. Analyzoval som vás. Vy ste chyba!“ | Pulz masky a znaku, typografia | Schválený |
+| S07-C | 02:06–02:08,6 | Pauza 0,91 s. Chronos: „Čo si zač?“ | Reverzný pohľad, drobná reakcia trojice | Schválený |
+| S07-D | 02:08,6–02:12 | „Oprava. Proces bude dokončený.“ | Ruka zbiera fialovú energiu, častice | Schválený |
 | S07-E | 02:12–02:16 | Ničivá vlna k trojici, Aegis bez štítu | Expanzia vlny, otras a let papiera | Schválený |
 
 
@@ -240,3 +240,8 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - Kontrola V1 aj V2 po jednej snímke za sekundu, detaily kľúčových záberov a úplný decode V2 PASS. 5760 snímok, 1280×720, 24 fps, H.264, stereo AAC, obe stopy 240 s, −22,1 dBFS priemer a −0,9 dBFS maximum. Pôvodný súvislý soundtrack. 63 895 982 B, SHA-256 28517701897a2bd2d72c44fe28fc2a9476f684a68181d6d8b8e4af787668f25a. Súkromný zdrojový ZIP 62 položiek, CRC PASS. Kód v prologue-prototypes/r2, súkromné médiá mimo GitHubu. V2 čaká na hodnotenie. Bez nasadenia alebo fyzického testu Android/WhatsApp.
 
 Aegis „Ako som to dokázala?“ Chronos „Pri útoku sa jeho kód vpísal do nás. Teraz aj my dokážeme meniť realitu.“ Z črepu vedú tri farebné prúdy k hrdinom.
+
+## 2026-12-29 – P4, tretí kompletný strih
+- Architekt „Vy ste chyba!“ zostáva v detaile do 02:06. Zväčšené fazetové písmo s prasklinou a úlomkami. Po 0,91 s reakcie bez textu odpovedá Chronos „Čo si zač?“
+- Vysvetlenie schopností trvá 8 s (02:25,5–02:33,5). Upravili sa trvanie nárazu do štítu a príprava kúzla. Chronosova replika sa vyhýba svietidlu. Úder o 02:40 a hudba zostávajú na mieste. Oheň sleduje vrchný obrys každého písmena PEKLOM podľa masky fontu, bez plameňa nad bodkou.
+- MP4 63 688 764 B, 240 s, 5760 snímok, 720p24. Celé dekódovanie PASS, 10 kontrolných záberov z MP4, rovnaký SHA-256 AAC stopy ako V2. Video SHA-256 23859fc0a1c967f9b7c42272fce735a3ba0ccf133ed51c7a5f93a391b7521891. Súkromný ZIP 62 položiek, CRC PASS. Kód prologue-prototypes/r3. V3 čaká na hodnotenie, bez nasadenia a fyzického testu Android.

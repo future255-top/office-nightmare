@@ -1,7 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] P4 V3 – Architekt s výkričníkom, pauza, vysvetlenie 8 s, oheň podľa obrysov, export a QA.
+- [ ] P4 – posúdenie V3 používateľom a test na zariadení.
+
 - [x] P4 V2 – oprava monitora, porada a kábel, vysvetlenie schopností po štíte, pohyb písmen, horiace PEKLOM, celý MP4 a technická kontrola.
-- [ ] P4 – vizuálne hodnotenie V2 a kontrola na zariadení.
+- [x] P4 – pripomienky používateľa k V2 zapracované vo V3.
 
 - [x] I4.R6 – predložený, odmietnutý kvôli opticky odpojenej pomocnej ruke.
 - [ ] I4.R8 – schválenie ukážok Chronos, Aegis a Ember. Pri Ember overiť plynulosť otočenia dlane. Následne produkčné sekvencie, kotvenie na dlane a test v boji.
