@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] P3.1: S01-C návrh na schválenie; potom 17 s 2.5D test vrátane malých Fullscreen a Preskočiť hore vpravo.
+
 - [x] P3 typografia: Office Obsidian Facets R2 výslovne schválený.
 - [ ] P3/P4: test 03 s novým fontom – reálny browser/mobilný retest; pri S04/S05 návrh čitateľného polygonálneho rozpadu písmen.
 

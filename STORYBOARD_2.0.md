@@ -6,7 +6,7 @@ Pracovné časy podľa schváleného V1; presné cue ešte nezmerané. Všetky z
 |---|---|---|---|---|
 | S01-A | 00:00–00:06 | Široký open office, Oracle s kávou, Hex pri monitore a Chronos v pozadí. | Pomalý pan/push, popredie, dych, para, klávesnica. | Vizuál schválený 29.12.2026 |
 | S01-B | 00:06–00:12 | Bližší dvojzáber Oracle „Už sú dáta?“ Hex „Nie.“ | Jemná mimika, pohyb ruky a hrnčeka, svetlo. | Vizuál schválený 29.12.2026 |
-| S01-C | 00:12–00:17 | Reakcia na pointu, Oracle „A kedy budú?“ Hex „Keď budú.“ | Jemný pohyb hlavy, pauza, prechod. | Otvorené |
+| S01-C | 00:12–00:17 | Reakcia na pointu, Oracle „A kedy budú?“ Hex „Keď budú.“ | Jemný pohyb hlavy, pauza, prechod. | Návrh vygenerovaný, čaká na schválenie |
 
 S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a001870aa6f`; súkromný výstup „Tiché ráno v otvorenej kancelárii.png“. Schválený ako základ architektúry a vzhľadu. S01-B 1672×941, SHA-256 `4d76ef5efe19a971036bac1c77f849c7541e22a3f5e1c0685b3a298abc37ab2b`; súkromný schválený výstup „Oracle kladie pracovnú otázku, Hex mlčí.png“. Referenčné okná vľavo, pracoviská s dvojicami monitorov, sklená zasadačka vzadu, sivé deliace panely, drevené stoly, rastliny, studené zimné svetlo a teplé svietidlá. Dialógy dynamicky, nie v obrázkoch ani bublinách; kinetické písmo pri postave. P3 stále otvorené, produkčné vrstvy a implementácia zatiaľ nevznikli.
 
@@ -21,4 +21,9 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 ## 2026-12-29 – schválený font Obsidian Facets / 2.5D-03
 - Používateľ výslovne schválil pôvodný font Office Obsidian Facets R2: ostré polygonálne kapitálky, dva veľké farebné plány na písmeno, slovenská diakritika, ľubovoľná farba scény. TTF COLR/CPAL (`currentColor`, tieň 32 %, alternatívna svetlá paleta); SHA-256 `03c3028e8894b3374a01122cb64704195637db7075f9971acdc103facfa0d257`. Fontový návrh schválený, font sa použije na všetky repliky prológu. Podľa emócie občasné rozbitie/praskanie časti písmen na geometrické fragmenty, zachovať čitateľnosť, bez efektu v bežnom rozhovore. Prvý test rozpadu pri anomálii S04/S05; detail efektu na schválenie neskôr.
 - Súkromný 12 s HTML test 03 používa nový font; pôvodné audio/obrázky byte-identické. Freetype/Pillow vykreslenie oboch farebných plôch v dvoch farbách PASS, JS syntax a simulovaný test časovania/ovládania PASS; fyzický prehliadač/mobil ešte neoverený. Súbor Office_Nightmares_2.5D_Test_03.html SHA-256 `6fbdedcf7ef5def147ff2c93a403d914d38351d6f7d67c63bb4cea9eddd3131a`. P3/P4 stále otvorené, hra a menu audio nezmenené.
+
+
+## 2026-12-29 – P3.1: S01-C návrh a ovládanie prológu
+- Záber S01-C (00:12–00:17) vygenerovaný ako bližší pohľad cez rameno Oracle na Hex pri klávesnici, s rovnakou kanceláriou, outfity a svetlom. SHA-256 `6fdf1e5dbd079db5c19c513e8f0f265e417c7973fc7877a2628283ff650ce166`, 1672×941, súkromný návrh čaká na schválenie. Repliky Oracle „A kedy budú?“ Hex „Keď budú.“ Kinetická typografia schváleného Obsidian Facets sa pridá za behu.
+- Používateľ požaduje nenápadné malé ovládanie Fullscreen a Preskočiť hore; umiestniť vpravo hore, dostatočné dotykové ciele, mimo tváre a dialógov. Preskočiť ukončí prológ a jeho audio a prejde do existujúceho menu s pôvodnou menu hudbou, nie do príbehovky 02 ani boja. Fullscreen nezmení čas prehrávania; dostupný fallback pri nepodporovanom API. Doplniť v ďalšom 17 s teste po schválení S01-C. Zatiaľ len návrh a špecifikácia, žiadna zmena hry.
 
