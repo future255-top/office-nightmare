@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Vizuálny roster: Nexus a Volt
+- Vizuálny roster 2.0: Nexus má podľa novej požiadavky kúzelnú palicu, jej konkrétny vzhľad a farebný podpis ešte predložiť na schválenie. Volt zostáva blesková mágka (overené v 1.x engine), nový vzhľad a VFX ešte navrhnúť. Žiadny zásah do mechaník, assetov ani nasadenia. Overená identita Volt v `main:dist/engine.js`; iba dokumentácia, runtime testy neboli potrebné.
+
 ## 2026-12-29 – Vizuálny roster: Aurora R1
 - Aurora R1 – vizuálny koncept 2.0 výslovne schválený používateľom 29.12.2026. Budúce rozšírenie mimo MVP, ilustrovaný fazetovaný 2D smer. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili; produkčné portréty/pózy, VFX, karty, integrácia a QA ostávajú otvorené. Detaily v [HEROES.md](HEROES.md). Overená vizuálna kontrola návrhu a SHA-256; runtime testy sa nespúšťali (iba dokumentácia).
 
