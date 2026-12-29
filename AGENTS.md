@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A3.4 · Chronos a Časová ozvena
+
+Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. Zachovať jeden priamy zásah vrátane bonusu. Po schválení pripraviť A3.5 · Veľká uzávierka ako trojfázovú ulti. Bez nasadenia a bez nového zvuku.
+
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 Používateľ schválil [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). Samostatná ukážka [A3.3](docs/A3_3_SUCET_HODNOT.md) čaká na posúdenie. Po schválení pripraviť A3.4 · Časová ozvena podľa [K2.12d](docs/K2_12D_LADENIE.md). Zachovať samostatné rozlíšenie zásahu štítu a straty HP. Bez nasadenia.

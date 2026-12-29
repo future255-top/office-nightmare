@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.4 · Chronos a Časová ozvena
+
+Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. V simulácii sa bonus 0 až 5 zobrazuje priamo v ruke. Po otočení hodín sa ozveny spoja na znaku Hydry. Zdroj pre ďalšie pokračovanie je v `docs/simulations/a34-*`. Prešlo 39 690 kontrol výsledku, 1 628 kontrol spojitosti postavy a 120 lokálnych testov klienta. Prehrávanie MP4 a výkon pri hraní hodnotiť oddelene. Ďalšia po schválení bude Veľká uzávierka. Bez nasadenia.
+
 ## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
 
 Záloha pred úpravou je vo vetve `backup/v2-before-android-insets-20261230` na `ae355c32`. Obnovený produkčný build sa zhodoval s pôvodným APK po zapnutí jeho príznaku `data-standalone`. V simulácii 891 × 411 s ľavým výrezom 36 CSS px presahovali pravé okraje tlačidiel pre koniec ťahu a pauzu o 27 a 21 px. Po úprave ostáva rezerva 9 a 15 px. Bojisko, horný panel aj karty používajú rovnakú dostupnú šírku.

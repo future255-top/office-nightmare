@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.4 · Chronos a Časová ozvena
+
+- [x] Zaznamenať schválenie A3.3. Pre [A3.4](docs/A3_4_CASOVA_OZVENA.md) porovnať obe poradia, nulový bonus, čiastočné krytie a úroveň II. Skontrolovať napojenie oboch paží aj dráh kúzla.
+- [ ] Po schválení A3.4 pripraviť A3.5 · Veľká uzávierka. Ukázať tri fázy a silu 14, 18 alebo 22 podľa počtu rôznych spojencov, ktorí už hrali. Overiť nabitie 6, cenu 2 a vynechanie Presného súčtu.
+- [ ] Pri integrácii A3.4 odvodiť bonus zo živého ťahu, preveriť výmeny za všetky tri štartovné karty, živú polohu cieľa, štít a výkon na telefóne. Nepoužiť ukážkovú odmenu v prvom boji.
+
 ## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
 
 - [x] Reprodukovať orezanie, opraviť rozloženie a pripraviť podpísanú [aktualizáciu APK 13.2](docs/ANDROID_APP_2.0.md). Overiť ľavý aj pravý výrez, dotykové ovládanie a načítanie profilu v simulácii.
@@ -8,7 +14,7 @@
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 - [x] Zaznamenať schválenie A3.2. V [A3.3](docs/A3_3_SUCET_HODNOT.md) porovnať Súčet hodnôt samostatne, po Prehriatí, proti štítu a na úrovni II. Preveriť aj porážku bossa pred posledným efektom.
-- [ ] Po schválení A3.3 pripraviť A3.4 · Časová ozvena. Otestovať nulový bonus, útok pod stropom aj nad stropom 5, prerušenie vloženou kartou, nový ťah a oba stupne. Zobraziť len oprávnenú časť priameho útoku.
+- [x] Po schválení A3.3 pripraviť A3.4 · Časová ozvena. Otestovať nulový bonus, útok pod stropom aj nad stropom 5, prerušenie vloženou kartou, nový ťah a oba stupne. Zobraziť len oprávnenú časť priameho útoku.
 - [ ] V integrácii A3.3 používať skutočné udalosti boja. Overiť blok a stratu HP pri čiastočnom krytí, prípad štyroch dávok, ukončenie animácie pri porážke a výkon na mobile.
 
 ## 2026-12-30 – A3.2 · Chronos a Požičaný čas

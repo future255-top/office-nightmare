@@ -23,7 +23,7 @@ function hand(g,set,a,t,red){
  drawRow(g,set,s,{slots,focus:'u',amount:red?0:W(t,-.69,-.32,0,.172),ornaments:1-Math.sin(q*Math.PI)})
  guardUI(g,s.sh)
 }
-function hud(g,a,t,red){
+export function hud(g,a,t,red){
  const {hp,ward}=state(a,t)
  const {poly,vert,text,oct,crown}=painter(g,'ruby')
  if(a.turn!==1){
@@ -48,7 +48,7 @@ function hud(g,a,t,red){
   text(String(ward),11,0,25,'#d7ffec',34)
   g.restore()
  }
- if(hp===a.hp)return
+ if(hp===80)return
  const end=511+637*hp/80
  const trail=a.hits.reduce((r,k)=>r+(red||t<k.at?0:k.lost*(1-S(t-k.at,.04,.32))),0)*637/80
  g.save()
@@ -66,7 +66,7 @@ function hud(g,a,t,red){
  for(let i=0;i<3;i++)text(hp+' / 80',833,54,27,i===2?'#fff5b9':'#100912',145)
  g.restore()
 }
-function numerals(g,a,t){
+export function numerals(g,a,t){
  for(const k of a.hits){
   const d=t-k.at
   if(d<0||d>.74)continue

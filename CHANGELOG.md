@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.4 · Chronos a Časová ozvena
+
+Schválená A3.3. [Samostatná ukážka A3.4](docs/A3_4_CASOVA_OZVENA.md) obsahuje pohyb oboch rúk, presýpacie hodiny, vizuálne odlíšenie bonusu, reakciu Hydry a nový obrázok karty. Pomocné vykreslenie ruky v K2.5 prijíma aj upravený katalóg. Ukazovateľ HP v ukážkach A3.3 a A3.4 zohľadňuje aj poškodenie pred začiatkom záberu. Všetky tri kontrolné obrázky A3.3 sú zhodné s pôvodnými. Bez zásahu do hry, APK a uložených kampaní.
+
 ## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
 
 Súkromný Android build `2.0-test.13.2` (13002) zachováva identifikátor aplikácie, podpis, uloženia aj bojovú logiku. V `v2/src/battle-ui.css` sa priestor pre výrez vyhradzuje okolo celej hry. Dlhý názov karty Ochrana dátového skladu II sa pri 1280 × 720 zmestí do hlavičky. Nový test `safe-area-browser.mjs` overuje aj dotyky na krajoch tlačidiel. Test orientácie používa aktuálny prológ a mobilný test schopnosti Elixir začína s profilom po jej záchrane. Bez webového nasadenia.

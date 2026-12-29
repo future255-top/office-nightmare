@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.4 · Chronos a Časová ozvena
+
+Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. V rovnakom rozdaní proti Hydre rozhoduje poradie dvoch kariet Aegis. Ak prvá zahrá štít, tím odoberie 21 HP. V opačnom poradí odoberie 13 HP. Ukážka zobrazuje aj zásah proti štítu a úroveň II. Aktívna verzia hry a APK zostali bez zmeny.
+
 ## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK
 
 Pripravená je súkromná [aktualizácia 2.0-test.13.2](docs/ANDROID_APP_2.0.md). Pri výreze displeja sa hra zmestí do bezpečnej plochy vrátane pauzy a tlačidla „Ukončiť ťah“. Prešlo 120 testov klienta a 12 rozložení v Chromium. Fyzickú aktualizáciu a uložený postup na telefóne treba ešte overiť. Webové verzie ani vetva 1.x sa nemenili.

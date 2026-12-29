@@ -1,6 +1,6 @@
 # K2.1 · Chronos
 
-**Aktualizácia K2.12.** Schválený [Požičaný čas](K2_11_POZICANY_CAS.md) nahrádza Náhodnú vzorku v slote `chrono-posun`. Animácia [A3.2](A3_2_POZICANY_CAS.md) je schválená. [A3.3 · Súčet hodnôt](A3_3_SUCET_HODNOT.md) čaká na posúdenie. Schválená [Časová ozvena](K2_12D_LADENIE.md) nahrádza odmenu Maticový súčin. Texty a obrázok nižšie dokumentujú pôvodnú verziu K2.1.
+**Aktualizácia K2.12.** Schválený [Požičaný čas](K2_11_POZICANY_CAS.md) nahrádza Náhodnú vzorku v slote `chrono-posun`. Animácia [A3.2](A3_2_POZICANY_CAS.md) je schválená. Animácia [A3.3 · Súčet hodnôt](A3_3_SUCET_HODNOT.md) je schválená. [A3.4 · Časová ozvena](A3_4_CASOVA_OZVENA.md) čaká na posúdenie. Schválená [Časová ozvena](K2_12D_LADENIE.md) nahrádza odmenu Maticový súčin. V ukážke stojí 2 energie a pridáva k útoku 8 alebo 10 najviac 5 z priameho útoku poslednej karty v tomto ťahu. Texty a obrázok nižšie dokumentujú pôvodnú verziu K2.1.
 
 29. 12. 2026 · **Schválená sada Chronosa** vrátane Maticového súčinu 2 × 8 → 2 × 9. Šablóna je východiskom ďalších sád. Animácie A3 a integrácia zostávajú samostatné kroky. Používateľ schválil **obnovu polovice stratených HP po vyhratom boji**. Platí postup z K1.6 pre každého hrdinu zvlášť, vrátane padlých, so zaokrúhlením dopĺňanej hodnoty nahor. Aegis na 27 zo 48 získa 11 a pokračuje s 38 HP. Plne zdravý hrdina nič nezíska. Obnovu vykonať raz pri prechode medzi bojmi. Samostatný tréning už takto počíta vstupné HP, produkčný klient a uloženia zostávajú nedotknuté.
 
@@ -65,7 +65,7 @@ Schválená sila je 2 × 8 pri získaní. Hodnota 2 × 9 z K1.5 patrí do II. Pr
 |---|---|---|---|---|---|
 | Absolútna hodnota | pripravené | prešla | schválené | námet | čaká |
 | Náhodná vzorka | pripravené | prešla | schválené | námet | čaká |
-| Súčet hodnôt | pripravené | prešla | schválené | [A3.3 na posúdenie](A3_3_SUCET_HODNOT.md) | čaká |
+| Súčet hodnôt | pripravené | prešla | schválené | [A3.3 schválené](A3_3_SUCET_HODNOT.md) | čaká |
 | Maticový súčin | pripravené | prešla | schválené | námet | čaká |
 
 Všetky ID, ceny, ciele, príznak štartovnej karty a väzby na ilustrácie rešpektujú existujúci katalóg. V simulácii sa používajú krátke kľúče a, r, u, B. Nesmú sa ukladať ako nové ID. Pri neskoršom prenose zohľadniť verziu pravidiel rozbehnutého súboja a prehrávania. Archívne výsledky sa nesmú spätne prepočítať. K1.5 až K1.6.1 majú nezmenené predvolené hodnoty.

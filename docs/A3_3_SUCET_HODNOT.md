@@ -1,6 +1,6 @@
 # A3.3 · Chronos a Súčet hodnôt
 
-30. 12. 2026 · **Animácia na posúdenie.** Nadväzuje na schválený [Požičaný čas](A3_2_POZICANY_CAS.md). Pravidlá [K2.1](K2_1_CHRONOS.md) a [K2.3](K2_3_EMBER.md) zostávajú v platnosti pre túto kombináciu. Živý klient, zvuk, uložené kampane a nasadenie ostali bez zmeny.
+30. 12. 2026 · **Používateľ schválil animáciu.** Nadväzuje na schválený [Požičaný čas](A3_2_POZICANY_CAS.md). Pravidlá [K2.1](K2_1_CHRONOS.md) a [K2.3](K2_3_EMBER.md) zostávajú v platnosti pre túto kombináciu. Živý klient, zvuk, uložené kampane a nasadenie ostali bez zmeny.
 
 ![Čísla z oboch dlaní sa spojili do znaku Σ](visuals/a33-sum.webp)
 
@@ -48,4 +48,4 @@ node a33-film.mjs /tmp/office-a33 --preview
 bash a33-export.sh /tmp/office-a33
 ```
 
-[Export](simulations/a33-export.sh) vytvorí plnú a mobilnú verziu. Ďalšia po schválení je A3.4 · Časová ozvena podľa [K2.12d](K2_12D_LADENIE.md).
+[Export](simulations/a33-export.sh) vytvorí plnú a mobilnú verziu. Nadväzuje [A3.4 · Časová ozvena](A3_4_CASOVA_OZVENA.md) podľa [K2.12d](K2_12D_LADENIE.md).

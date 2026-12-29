@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-30 – A3.4 · Chronos a Časová ozvena
+
+Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. Chronos má schválené animácie troch štartovných kariet. Po posúdení odmeny nasleduje A3.5 · Veľká uzávierka podľa [K2.1](docs/K2_1_CHRONOS.md) a [K2.6](docs/K2_6_ULTI.md). Pripraviť dlhšie nabíjanie z okolia, zoslanie a zásah. Integrácia a nasadenie ostávajú oddelené.
+
 ## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
 
 Schválená [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). Ukážka [A3.3](docs/A3_3_SUCET_HODNOT.md) uzatvára návrhy troch štartovných kariet Chronosa a čaká na schválenie. Ďalšia je odmena Časová ozvena z [K2.12d](docs/K2_12D_LADENIE.md). Samostatné ukážky sa zatiaľ neprenášajú do klienta.

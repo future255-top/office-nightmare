@@ -83,9 +83,9 @@ export function counters(g,s){
   g.restore()
  }
 }
-export function drawCard(g,medium,slot,energy,focus=0){
+export function drawCard(g,medium,slot,energy,focus=0,catalogue=byKey){
  const {key,x,y,alpha=1}=slot
- const card=byKey.get(key)
+ const card=catalogue.get(key)
  assert(card)
  const locked=card.cost>energy
  g.save()
