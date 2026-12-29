@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] Vizuálny roster / Nox: navrhnúť dvojicu charakteristických tieňových dýk a civilný outfit, vizuálne schváliť pred produkciou. Hex R2 zachovať s knižkou, bez dýk.
+
 - [ ] Vizuálny roster / Nexus: navrhnúť kúzelnú palicu, jej VFX a civilný outfit podľa zadania používateľa; vizuálne schváliť pred produkciou. Volt: odlíšené elektrické VFX/blesky a civilný charakter. Bez rozšírenia MVP.
 
 - [x] Vizuálny roster / Aurora: R1 koncept výslovne schválený 29.12.2026, podrobnosti v HEROES.md.
