@@ -1,5 +1,6 @@
 import {arenaCrop,bossFormation,hydraFrame,bakedHydraFrame,bossHitBox} from './game/battle-composition.js';
 import {drawHeroWard} from './hero-ward.js';
+import {drawEligibleRing,drawBossCorners} from './target-rings.js';
 import {visualFormation} from './game/visual-formation.js';
 import {arenaArt,arenaPlates,bossArt,heroArt} from './illustrated-art.js';
 import {bossPose} from './game/boss-pose.js';
@@ -98,7 +99,10 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const ringW=idle?standing*idle.naturalWidth/idle.naturalHeight:w;
     const offset=hit&&pose!=='guard'?Math.sin(p*Math.PI*3)*W*.003:0;
     ctx.save();ctx.globalAlpha=unit.hp>0?1:pose==='fallen'?.9:.32;
-    if(unit.hp>0){ring(x,y,ringW*.63,pose==='victory'?'#ffcd6d':eligible?targetColor:'#47cfff',eligible||pose==='victory'?1:.82);}
+    if(unit.hp>0){
+      if(eligible)drawEligibleRing(ctx,{x,y,r:ringW*.64,H});
+      else ring(x,y,ringW*.63,pose==='victory'?'#ffcd6d':'#47cfff',pose==='victory'?1:.82);
+    }
     // Place the protection toward the boss, behind the character silhouette.
     const wardCast=unit.hp>0&&active?.spec.kind==='shield'&&inMotion(unit.id);
     const wardImpact=hit&&active.spec.blocked?Math.sin(p*Math.PI):0;
@@ -106,7 +110,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       drawHeroWard(ctx,{W,H,x,y,h,strength:unit.shield>0?.92:wardCast?.25+.7*Math.sin(p*Math.PI):wardImpact,impact:wardCast?Math.sin(p*Math.PI):wardImpact});
     }
     // The alpha PNG/WebP itself provides the exact character silhouette.
-    if(img){ctx.save();if(eligible){glow(targetColor,H*.014);}ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
+    if(img){ctx.save();ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
     else{ctx.fillStyle='#d2c8a9';ctx.font='700 '+Math.max(10,H*.031)+'px system-ui';ctx.textAlign='center';ctx.fillText(unit.name,x,y-h*.5);}
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
     if(cast&&!ultimate){
@@ -134,7 +138,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       viewport.dataset.bossPose=arenaArt[boss.id]?'baked':'unavailable';
       const frame=bakedHydraFrame(W,H,backgroundImage?.naturalWidth,backgroundImage?.naturalHeight,backgroundCrop);
       boxes.push(bossHitBox(frame,boss.id,boss.hp>0));
-      if(selected)ring(frame.x+frame.w*.5,frame.y+frame.h,frame.w*.38,targetColor,.91);
+      if(selected){drawEligibleRing(ctx,{x:frame.x+frame.w*.5,y:frame.y+frame.h,r:frame.w*.42,H,boss:true});drawBossCorners(ctx,frame,H);}
       return null;
     }
     const art=bossArt[boss.id],idle=get(art.idle),img=get(art[requested==='guard'?'idle':requested])||idle;
@@ -143,16 +147,21 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const hit=pose==='hit';
     const frame=hydraFrame({W,H,floor,cx:W*.5,idleWidth:idle.naturalWidth,idleHeight:idle.naturalHeight,width:img.naturalWidth,height:img.naturalHeight,p,pose});
     boxes.push(bossHitBox(frame,boss.id,boss.hp>0));
-    if(selected)ring(W*.5,frame.y+frame.h,frame.w*.38,targetColor,.91);
+    
     viewport.dataset.bossFrame=JSON.stringify(frame);
     hydraContactShadow(ctx,frame,H);
+    if(selected)drawEligibleRing(ctx,{x:W*.5,y:frame.y+frame.h,r:frame.w*.43,H,boss:true});
     ctx.save();
     if(hit){glow(active.spec.color||'#ff8059',H*.012*Math.sin(p*Math.PI));}
-    else if(selected){glow(targetColor,H*.014);}
+    else if(selected){glow('#ffb334',H*.017);}
     ctx.drawImage(img,frame.x,frame.y,frame.w,frame.h);
     ctx.restore();
-    if(pose==='guard')hydraGuard(ctx,frame,H,.47+.35*Math.sin(p*Math.PI));
-    else if(boss.shield>0&&boss.hp>0)hydraGuard(ctx,frame,H,.43);
+    if(selected)drawBossCorners(ctx,frame,H);
+    const blockedImpact=active?.spec.kind==='hit'&&active.spec.targets?.includes(boss.id)&&active.spec.blocked;
+    if(!blockedImpact){
+      if(pose==='guard')hydraGuard(ctx,frame,H,.76+.24*Math.sin(p*Math.PI));
+      else if(boss.shield>0&&boss.hp>0)hydraGuard(ctx,frame,H,.76);
+    }
     if(active?.spec.kind==='hit'&&active.spec.targets?.includes(boss.id))hydraImpact(ctx,{frame,H,p,color:active.spec.color,blocked:active.spec.blocked});
     return frame;
   }

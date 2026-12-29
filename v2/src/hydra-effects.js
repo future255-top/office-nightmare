@@ -10,23 +10,58 @@ export function hydraContactShadow(ctx,frame,H){
   g.addColorStop(0,'rgba(2,7,18,.70)');g.addColorStop(.64,'rgba(2,7,18,.43)');g.addColorStop(1,'rgba(2,7,18,0)');
   ctx.fillStyle=g;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore();
 }
-export function hydraGuard(ctx,frame,H,intensity){
+// Three separate faceted spreadsheet wards fan out across the Hydra's forelegs.
+// Small gaps and transparent glass preserve the illustration behind them.
+export const HYDRA_WARD_PANELS=[
+  {pts:[[.06,.40],[.38,.54],[.43,.93],[.20,.86]],hub:[.27,.68],grid:[.27,.66]},
+  {pts:[[.62,.54],[.94,.37],[.81,.87],[.57,.94]],hub:[.73,.67],grid:[.74,.65]},
+  {pts:[[.37,.37],[.67,.31],[.62,.84],[.50,.98],[.31,.84]],hub:[.50,.63],grid:[.48,.57]}
+];
+function path(ctx,points){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+}
+export function hydraGuard(ctx,frame,H,intensity,impact=0){
   if(intensity<=0)return;
-  const x=frame.x+frame.w*.54,y=frame.y+frame.h*.61,rx=frame.w*.42,ry=frame.h*.55;
-  ctx.save();ctx.globalAlpha=intensity;ctx.lineWidth=Math.max(1.2,H*.004);
-  ctx.shadowColor='#69ff47';ctx.shadowBlur=H*.018;ctx.strokeStyle='#9bff75';
-  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;ctx.clip();
-  const g=ctx.createRadialGradient(x,y,0,x,y,rx);g.addColorStop(0,'#52ff3610');g.addColorStop(.8,'#52ff3617');g.addColorStop(1,'#52ff3670');
-  ctx.fillStyle=g;ctx.fillRect(x-rx,y-ry,rx*2,ry*2);
-  // A sparse spreadsheet grid on the protective field.
-  ctx.strokeStyle='#a1ff7355';ctx.lineWidth=Math.max(.6,H*.0015);
-  for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(x+i*rx/4,y-ry);ctx.lineTo(x+i*rx/4,y+ry);ctx.stroke();}
-  for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(x-rx,y+i*ry/4);ctx.lineTo(x+rx,y+i*ry/4);ctx.stroke();}
+  const alpha=clamp(intensity),flash=clamp(impact),P=([u,v])=>[frame.x+u*frame.w,frame.y+v*frame.h];
+  ctx.save();ctx.globalAlpha=alpha;ctx.lineJoin='round';
+  // Shallow emerald reflection placed at the actual boss floor.
+  ctx.save();ctx.translate(frame.x+frame.w*.50,frame.y+frame.h*.99);ctx.scale(1,.12);
+  const radius=frame.w*.48,ref=ctx.createRadialGradient(0,0,0,0,0,radius);
+  ref.addColorStop(0,'#83ff671e');ref.addColorStop(.65,'#71ff4b80');ref.addColorStop(1,'#35ff2800');
+  ctx.fillStyle=ref;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
+  for(let n=0;n<HYDRA_WARD_PANELS.length;n++){
+    const {pts,hub,grid}=HYDRA_WARD_PANELS[n],points=pts.map(P),center=P(hub),[gx,gy]=P(grid);
+    const g=ctx.createLinearGradient(...points[0],...points[2]);
+    g.addColorStop(0,'#a4ff9d73');g.addColorStop(.35,'#0edb3b37');g.addColorStop(.70,'#096d402a');g.addColorStop(1,'#80ff5c8c');
+    path(ctx,points);ctx.fillStyle=g;ctx.fill();
+    for(let i=0;i<points.length;i++){
+      path(ctx,[center,points[i],points[(i+1)%points.length]]);
+      ctx.fillStyle=['#a9ffb32f','#25d9631f','#77eaa118','#c4ff7f45','#176d4030'][i%5];ctx.fill();
+      ctx.strokeStyle='#bdffaa43';ctx.lineWidth=Math.max(.6,H*.0015);ctx.stroke();
+    }
+    ctx.lineWidth=Math.max(1.7,H*.005);ctx.strokeStyle=flash?'#f0ffd7':'#afff90';ctx.shadowColor='#60ff35';ctx.shadowBlur=H*(.022+flash*.024);path(ctx,points);ctx.stroke();
+    ctx.shadowBlur=0;ctx.lineWidth=Math.max(.8,H*.0018);ctx.strokeStyle='#e2ffc5cc';
+    path(ctx,points.map(([x,y])=>[center[0]+(x-center[0])*.94,center[1]+(y-center[1])*.94]));ctx.stroke();
+    // Spreadsheet insignia embedded into the glass, skewed with each panel.
+    ctx.save();ctx.translate(gx,gy);ctx.transform(1,n===0?.12:n===1?-.22:-.03,n===0?.30:-.30,1,0,0);
+    const w=frame.w*(n===2?.087:.064),h=frame.h*.09;
+    ctx.fillStyle='#86ff5f25';ctx.fillRect(-w/2,-h/2,w,h);
+    ctx.strokeStyle='#d5ff9b';ctx.shadowColor='#8eff4f';ctx.shadowBlur=H*.009;ctx.lineWidth=Math.max(.7,H*.0018);
+    ctx.strokeRect(-w/2,-h/2,w,h);
+    for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(w*(i/4-.5),-h/2);ctx.lineTo(w*(i/4-.5),h/2);ctx.stroke();}
+    for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(-w/2,h*(i/3-.5));ctx.lineTo(w/2,h*(i/3-.5));ctx.stroke();}
+    ctx.restore();
+    // Small star-like energy nodes at the upper outer edges.
+    for(const [x,y] of [points[0],points[1]]){
+      const size=H*(.007+flash*.008);ctx.shadowColor='#71ff36';ctx.shadowBlur=H*.025;ctx.fillStyle='#e1ffb8';
+      path(ctx,[[x,y-size],[x+size*.46,y],[x,y+size],[x-size*.46,y]]);ctx.fill();ctx.shadowBlur=0;
+    }
+  }
   ctx.restore();
 }
 export function hydraImpact(ctx,{frame,H,p,color,blocked}){
   const t=clamp(p),fade=Math.sin(t*Math.PI);
-  if(blocked){hydraGuard(ctx,frame,H,.35+fade*.45);return;}
+  if(blocked){hydraGuard(ctx,frame,H,.78+fade*.22,fade);return;}
   const x=frame.x+frame.w*.57,y=frame.y+frame.h*.60;
   ctx.save();ctx.globalAlpha=.88*fade;ctx.strokeStyle=color||'#ff8667';ctx.fillStyle='#ffecb4';ctx.lineWidth=Math.max(1,H*.003);
   ctx.shadowColor=color||'#ff8667';ctx.shadowBlur=H*.018;

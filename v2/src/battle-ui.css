@@ -168,3 +168,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:5}
 .audio-sliders label{display:grid;grid-template-columns:115px 1fr 38px;align-items:center;gap:6px;font-size:13px}
 .audio-sliders input{width:100%;accent-color:#cba56a}
 .audio-sliders output{text-align:right;font-variant-numeric:tabular-nums}
+
+/* I4.V3: illustrated allies are highlighted only by their floor ring.
+   Retain accessible DOM controls and the old marker for non-canvas fallback. */
+.arena[data-renderer=illustrated] .hero-target.targetable{filter:none}
+.arena[data-renderer=illustrated] .hero-target.targetable .meter{border-color:#f4cf82;box-shadow:inset 0 0 0 1px #644830,0 1px 3px #000}
