@@ -2,7 +2,7 @@
 
 29. 12. 2026 · [Predchádzajúci návrh](K2_12C_NAHRADY.md) · [Výsledky](simulations/k212d-summary.csv) · [Reprodukcia](simulations/k212d-test.sh)
 
-Návrh na rozhodnutie používateľa. Zmeny sú iba v offline simulátore. Grafika, klient, uložené hry a nasadenie ostali bez zmeny.
+**Používateľ schválil odporúčanú zostavu 30. 12. 2026.** Zmeny sú iba v offline simulátore. Grafika, klient, uložené hry a nasadenie ostali bez zmeny.
 
 ## Odporúčaná zostava kariet
 
@@ -17,6 +17,18 @@ Návrh na rozhodnutie používateľa. Zmeny sú iba v offline simulátore. Grafi
 **Krycí oheň** je alternatíva Iskry a Ohnivej vlny. Prehriatie stále zakladá dve dávky ohňa. Krycí oheň založí jednu, pri viacerých cieľoch bossa môže hráč ochrániť seba alebo iného živého hrdinu. Platí limit štyroch dávok. Počet cieľov sa vyhodnotí po zaplatení energie, preto môže posledná energia spustiť ochranu pri Nadčase. Zmena útoku neskoršou kartou už štít spätne nepridá. Pri návrhu rozhrania ponúknuť výber príjemcu iba vtedy, keď štít skutočne vznikne. Inak stačí bežný útok na bossa.
 
 **Časová ozvena** pripočíta priamy útok bezprostredne predchádzajúcej karty v tom istom ťahu pred blokom, najviac päť. Nevzťahuje sa na horenie, reakcie, pasívky ani ulti. Aj vložené liečenie bez zásahu, štít či Požičaný čas prerušia nadviazanie. Dvojité sérum bez ohňa lieči živého zraneného člena s najnižšími aktuálnymi HP. Pri zhode rozhodne poradie v zostave. Pri horení nespotrebuje oheň. Ostatné pravidlá ostávajú podľa K2.12c.
+
+## Texty pre návrhy kariet po schválení
+
+| Karta | Úroveň I | Úroveň II |
+|---|---|---|
+| Úder štítom | Útok 4. So štítom +3. | Útok 6. So štítom +3. |
+| Časová ozvena | Útok 8. Pridaj až 5 z útoku predošlej karty. | Útok 10. Pridaj až 5 z útoku predošlej karty. |
+| Krycí oheň | Horenie 4. Pri plošnom útoku štít 4. | Horenie 5. Pri plošnom útoku štít 4. |
+| Dvojité sérum | Útok 6 a liečenie 2. Pri horení len útok 16. | Útok 8 a liečenie 2. Pri horení len útok 18. |
+| Delená dávka | Všetkým +2 HP. Cieľu ešte +3. | Všetkým +3 HP. Cieľu ešte +3. |
+
+Pri Ozvene v náhľade ukázať priamo vypočítaný bonus predošlej karty v tomto ťahu, vrátane nuly. Pri Údere štítom sa sleduje iba vlastný štít Aegis. Pri liečení ukázať skutočne obnovené HP iba živým. Ide o podklad pre návrh, zalomenie na kartách a ich integrácia zostávajú samostatnou úlohou.
 
 ## Kedy zvoliť slabší útok
 

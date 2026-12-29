@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A3.2 · Chronos a Požičaný čas
+
+Používateľ schválil [K2.12d](docs/K2_12D_LADENIE.md). Pri ďalších návrhoch kariet platia hodnoty a podmienky z tohto bloku spolu s [K2.11](docs/K2_11_POZICANY_CAS.md). Staršie obrázky K2 zobrazujú pôvodné schopnosti. [A3.2](docs/A3_2_POZICANY_CAS.md) je samostatná animovaná ukážka na posúdenie. Po schválení pokračovať návrhom Súčet hodnôt. Zatiaľ bez nasadenia.
+
 ## 2026-12-30 – Android aplikácia · schválená ikona R5/1
 
 Používateľ výslovne schválil [ikonu Architekta R5 č. 1](docs/visuals/office-nightmares-icon-r5-1.png) a požiadal uložiť ju do GitHubu spolu s požiadavkou na Android aplikáciu. [Samostatný plán Android](docs/ANDROID_APP_2.0.md) počíta s Capacitorom, inštalovateľným APK na priame testovanie a neskôr AAB pre Google Play. Nejde o schválenie nasadenia ani zmenu herného klienta; zachovať aktuálne herné checkpointy a pauzu nasadenia.

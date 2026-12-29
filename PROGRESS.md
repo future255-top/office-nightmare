@@ -1,4 +1,10 @@
-# Stav k 29.12.2026
+# Stav k 30.12.2026
+
+## 2026-12-30 – A3.2 · Chronos a Požičaný čas
+
+Používateľ schválil [K2.12d](docs/K2_12D_LADENIE.md). [A3.2](docs/A3_2_POZICANY_CAS.md) čaká na posúdenie. Chronos oboma rukami roztočí ciferník dozadu. Dva alebo tri kryštály letia k energii tímu. Po zaplatení jednej energie získa tím navyše 1 alebo 2 a v ďalšom ťahu začne s 3 zo 4. Úroveň II pri Hydre slúži iba na porovnanie.
+
+Prešlo 770 kontrol súvislosti postavy, 194 kontrol topánok a prívesku, skúška obmedzeného pohybu, A2, A3.1 R2, K2.11, K2.12d a 120 testov klienta. Po schválení nasleduje A3.3 · Súčet hodnôt. Klient, zvuk, uložené kampane a nasadenie ostali bez zmeny.
 
 ## 2026-12-30 – Android aplikácia · schválená ikona R5/1
 

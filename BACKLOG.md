@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.2 · Chronos a Požičaný čas
+
+- [x] Potvrdiť päť kariet po [K2.12d](docs/K2_12D_LADENIE.md) a pripraviť [A3.2](docs/A3_2_POZICANY_CAS.md) vrátane úrovne II, ceny, čistého zisku a dlhu.
+- [ ] Po schválení A3.2 pripraviť A3.3 · Súčet hodnôt. Zvlášť ukázať priamy zásah cez štít a odpálenie horenia. Bez horenia nehrať druhú časť.
+- [ ] Pri integrácii prepojiť cieľ letu s aktuálnou polohou ukazovateľa energie. Overiť rôzne ruky, pauzu, prerušenie a návrat, znížený pohyb a plynulosť na zariadení. Pozíciu hlásenia o dlhu prispôsobiť voľnému priestoru.
+
 ## 2026-12-30 – Android aplikácia · R5/1
 
 - [x] Schváliť a archivovať [ikonu R5 č. 1](docs/visuals/office-nightmares-icon-r5-1.png).
@@ -13,7 +19,7 @@ Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podb
 ## 2026-12-29 – K2.12d · Načasovanie a náročnosť po zranení
 
 - [x] [Porovnať stropy Ozveny a alternatívy ohňa](docs/K2_12D_LADENIE.md) na I a II, otestovať tímy s Aegis aj bez nej a priechod Hydra → obnova polovice stratených HP → Keeper.
-- [ ] Po schválení uzavrieť parametre a texty kariet pre samostatný návrh animácií. Požičaný čas ostáva schválený pre A3.2.
+- [x] Uzavrieť parametre a texty kariet pre samostatný návrh animácií podľa K2.12d.
 - [ ] Pri návrhu výmeny odmeny upozorniť na stratu lacného útoku Chronosa. Pri Krycom ohni vyžiadať cieľ štítu iba pri aktívnej ochrane a vopred ukázať vplyv poslednej energie.
 - [ ] Pri ďalších bossoch opätovne preveriť výhodu dvojice Aegis a Elixir pri nízkych HP aj cenu zranení v štartovnej trojici.
 
@@ -39,7 +45,7 @@ Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podb
 
 - [x] [K2.11](docs/K2_11_POZICANY_CAS.md) – overiť obe úrovne, automatické zahranie pri dobraní, voľné poradie a následky dlhu.
 - [x] Potvrdiť finálny účinok druhej karty Chronosa.
-- [ ] Po kontrole s Elixir pripraviť A3.2. V náhľade rozlíšiť cenu, čistý zisk a energiu na začiatku ďalšieho ťahu.
+- [x] Po kontrole s Elixir pripraviť A3.2. V náhľade rozlíšiť cenu, čistý zisk a energiu na začiatku ďalšieho ťahu.
 
 ## 2026-12-29 – Schválenie A3.1 R2 a alternatíva k Náhodnej vzorke
 
