@@ -1,7 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
 - [x] P3.6 S06-A/B/C/D/E/F akceptované na pokračovanie storyboardu; animácia a retest otvorené. 7 zajatých = 2+4+1, 3 nezajatí.
-- [ ] P3.7 S07-A/B/C/D/E pripravené na schválenie. Pôvodný návrh Architect projekcie, monológ, vlna; potom S08 Aegis (02:16–02:30).
+- [x] P3.7 S07-A/B/C/D/E výslovne schválené.
+- [ ] P3.8 S08-A/B/C návrh na schválenie; Aegis ochranný spell (02:16–02:30).
+- [x] P3/P4: samostatný 36 s spell test S07–S08 vytvorený v HTML + MP4, natívny Canvas a simulácia ovládania PASS; MP4 dekódovanie PASS.
+- [ ] P4: reálny browser/Android, používateľský retest spell testu; integrácia S06–S08 do celej časovej osi. Produkčné animácie otvorené; ďalšia scéna S09 Ember.
 
 - [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.
 

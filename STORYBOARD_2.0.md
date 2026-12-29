@@ -130,11 +130,11 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 ## S07 – Architect (01:54–02:16, The Summoning)
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
-| S07-A | 01:54–01:59 | Architect: „Nekonečné chyby. Protichodné rozhodnutia.“ | Skladanie projekcie z levitujúcich faziet, pomalý nájazd | Návrh |
-| S07-B | 01:59–02:04 | „Nepredvídateľné správanie. Analyzoval som vás.“ | Pulz masky a znaku, typografia | Návrh |
-| S07-C | 02:04–02:08 | Architect: „Vy ste chyba.“ Chronos: „Čo si zač?“ | Reverzný pohľad, drobná reakcia trojice | Návrh |
-| S07-D | 02:08–02:12 | „Oprava. Proces bude dokončený.“ | Ruka zbiera fialovú energiu, častice | Návrh |
-| S07-E | 02:12–02:16 | Ničivá vlna k trojici, Aegis bez štítu | Expanzia vlny, otras a let papiera | Návrh |
+| S07-A | 01:54–01:59 | Architect: „Nekonečné chyby. Protichodné rozhodnutia.“ | Skladanie projekcie z levitujúcich faziet, pomalý nájazd | Schválený |
+| S07-B | 01:59–02:04 | „Nepredvídateľné správanie. Analyzoval som vás.“ | Pulz masky a znaku, typografia | Schválený |
+| S07-C | 02:04–02:08 | Architect: „Vy ste chyba.“ Chronos: „Čo si zač?“ | Reverzný pohľad, drobná reakcia trojice | Schválený |
+| S07-D | 02:08–02:12 | „Oprava. Proces bude dokončený.“ | Ruka zbiera fialovú energiu, častice | Schválený |
+| S07-E | 02:12–02:16 | Ničivá vlna k trojici, Aegis bez štítu | Expanzia vlny, otras a let papiera | Schválený |
 
 
 ## 2026-12-29 – P3.7: S06 akceptovaná na pokračovanie / kompletný návrh S07 – Architect
@@ -143,3 +143,16 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - 2.5D plán: skladanie a drobná levitácia faziet, záblesky symbolu a masky, chladné fialové typografické repliky pri Architectovi s jemným fragmentovaním, kontrastná civilná replika Chronosa, perspektívne zhromažďovanie energie, rozšírenie tlakovej vlny a pohyb papiera. V S07-A sú ešte viditeľné slabé siluety odchádzajúcich kryštálov v pozadí; použiť ako posledné miznúce dozvuky S06 pri nástupe A, nie ako nové zajatie; od B už žiadni väzni. S07-A/C trojica pri projekcii kľakne alebo sa prikrčí. B má šírku o 1 px menšiu, normalizovať v produkcii. Exact hudobné/textové cue, VFX a runtime ešte otvorené.
 - PNG decode všetkých piatich PASS, vizuálna kontrola kontinuity originálneho Architecta a civilných protagonistov PASS. SHA-256 S07-A `f4e218793fcae1851fd094510701a5caaad3fcc2bb81eefeed2bcca4f88c519b` (1672×941), B `ae938444d7d1af2e22008bdc482af378f2d1f280060465cfbdf40274937d8951` (1671×941), C `f544d1fbbb0669b83df19ff9e222248784f44b73a5c705ea5a11668f17954111` (1672×941), D `bf1d0628b040c7f3c6a31ba08fef645031e891131e2a2c03cb3845ab7cdffdbb` (1672×941), E `004c50583c3bb143e08d182482ec38bd52ca21c46f9f03c2444fe0a2402f111d` (1672×941). Bez zmeny enginu, playtestu, hudby menu či balansu, žiadne súkromné médiá v public GitHube. Ďalší obrazový checkpoint po S07: S08 – Aegis (02:16–02:30).
 
+
+
+## S08 – Aegis (02:16–02:30, Uprising)
+| Záber | Čas | Akcia / dialóg | Animácia | Stav |
+|---|---|---|---|---|
+| S08-A | 02:16–02:20 | Aegis: „Za mňa!“ | Rast modrého štítu z jej dlane, približujúca sa fialová vlna | Návrh |
+| S08-B | 02:20–02:26 | Aegis zachytí vlnu, trojica v bezpečí | Náraz, otrasy, modro-fialové presmerované iskry a ripple | Návrh |
+| S08-C | 02:26–02:30 | Aegis prekvapená vlastnou schopnosťou | Pulzy od zápästí, doznievajúce častice a zvyškový štít | Návrh |
+
+## 2026-12-29 – P3.8 / P4: schválená S07, návrh S08 a animovaný spell test
+- Používateľ výslovne schválil S07-A–E a požiadal o výraznejšie pohyblivé vizualizácie kúziel v S07 aj Aegis v S08. Tri nové zábery S08-A–C čakajú na schválenie: 02:16–02:20 Aegis „Za mňa!“ – prvá modrá energia a rast fazetovaného štítu; 02:20–02:26 modrý štít zachytí fialovú vlnu, fragmenty odklonené okolo bariéry; 02:26–02:30 detail Aegis a prekvapenie trojice, doznievajúce modré častice. Všetko v interiéri kancelárie, civilné oblečenie, schválená typografia, nezmenený počet zajatých. S08-A `bef0aba21a484f420fcc9cd2fb7738b0d58382d10348f098f4bf69b3d10ebce7`, B `59431278851e55fda457df1374a2d84b68e4c17660781d3e5c3745f4c4b682eb`, C `e45206df38ebb7e880482c3e46b452e5444c15434a8896fe255d460fc4aa75aa`.
+- Samostatný 36 s offline HTML test 01:54–02:30 s pôvodným používateľom dodaným soundtrackom V1 (výrez 114–150 s), 8 obrazových záberov a 2 čisté pomocné vrstvy S07-A/E. Procedurálne Canvas efekty: nálet a skladanie faziet z obrázkov, pulz masky, kruhy a častice nabíjania dlane, pohyb a expanzia fialovej vlny, rast modrej konvexnej triangulovanej mriežky, náraz a odklon častíc, svetelné ripples a doznievanie. Kinetické repliky v schválenom fonte, čitateľne štiepené vybrané glyfy, malé Fullscreen/Preskočiť, čas, pause/seek/replay/mute. Obrázky postáv stále kľúčové statické pózy, nie plný rig, štít v záberoch B/C je súčasťou ilustrácie so živými efektmi. Exact zvukový cue retest používateľom otvorený.
+- Test: 10 WebP dekódovaných, 20 reprezentatívnych snímok natívne Canvas/Skia PASS, JS syntax PASS, simulované DOM/audio play, 8 seek, pause, mute, fullscreen dispatch, skip, replay a ended PASS. HTML 4 514 232 B SHA-256 `4cf7ae3ee3c84518ad713fe8a16b9de57cac3a65efa8be36a6ee884b17b75a9e`, súkromná Library `Office_Nightmares_Prolog_Sceny_7-8_Spell_Test.html`. MP4 export 1280×720 24 fps H.264 / AAC stereo 44,1 kHz, obe stopy 36,000 s, 8 440 191 B, plné dekódovanie PASS, mean −22,6 dBFS/max −5,2 dBFS, SHA-256 `73f9361735a52b6f154357765581c89ac0755b43f4b5f09dc588f2763b569ba5`, súkromná Library `Office_Nightmares_Prolog_Sceny_7-8_Spell_Test.mp4`. Reálny browser, Android a WhatsApp recipient neoverené; používateľský retest otvorený. Integrácia do celého prológu, S06 animácia a produkčný engine otvorené. Hra, playtest a menu hudba nezmenené. Ďalší obrazový checkpoint po S08: S09 Ember.
