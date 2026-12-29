@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K1.3 · zámer, útoky a obrana
+
+[K1.3 · Útoky prvých dvoch bossov](docs/K1_3_UTOKY_BOSSOV.md). Používateľ súhlasí so smerom K1.2. Návrh K1.3 dáva Hydre prerušiteľný Kruhový odkaz a Keeperovi Nadčas závislý od poslednej energie. Pevné cykly, ciele, zmeny fáz aj hodnoty sú na schválenie. Bez úprav herného kódu, zvuku alebo nasadenia.
+
+Súkromný interaktívny rozbor má šesť oddelených situácií. Kontrola v Node pokryla 1 570 postupností výberu a cieľov, 56 simulovaných akcií rozhrania a 336 modelových rúk K1.2. Náhľady skontrolované cez Canvas, regresia doterajšej hry 120/120. Vzhľad na fyzickom mobile a balans celých bojov neoverené.
+
+Bod obnovy pred návrhom je `329e33f5008596c0fe772c0ee0364197050e8c12`. Overená lokálna záloha dist a lab/a2, dist sa zhoduje so súkromnou verziou 13. Po schválení nasleduje návrh kartovej zostavy K1.4.
+
 ## 2026-12-29 – K1.2 · čitateľné karty a avíza bossov
 
 [K1.2 · Čitateľné karty a správanie bossov](docs/K1_2_JEDNODUCHY_BOJ.md). Používateľ chce, aby záležalo na poradí a aby si hráč zapamätal zopár kombinácií bez neustáleho čítania kariet. Pracovná vzorka 7 pevných a 2 podmienených účinkov, porovnanie avíz Hydry a Keepera a úvaha o dobrovoľnom načasovaní. Žiadny nový systém zbraní, zmeny enginu ani nasadenie.

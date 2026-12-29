@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.3 · zámer, útoky a obrana
+
+- [x] Pripraviť [K1.3 · Útoky prvých dvoch bossov](docs/K1_3_UTOKY_BOSSOV.md) a ukážku zámerov, cieľov, obrany a zmeny fázy.
+- [ ] Rozhodnúť o navrhovanom prerušení štítu, Nadčase, poradí útokov a výbere cieľov. Hru dovtedy nemeníme.
+- [ ] K1.4 – navrhnúť vyvážený balík štartovnej trojice. Pri výmene hrdinu preveriť odpovede na oba cykly. V K1.6 otestovať celé boje a podľa veľkosti ruky prehodnotiť prah poškodenia.
+
 ## 2026-12-29 – K1.2 · čitateľné karty a avíza bossov
 
 - [x] [K1.2 · Čitateľné karty a správanie bossov](docs/K1_2_JEDNODUCHY_BOJ.md) a overenie základných odpovedí v existujúcom engine.
