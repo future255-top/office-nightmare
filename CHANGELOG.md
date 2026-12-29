@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – Vizuálny roster Aurora R1 (dokumentácia)
+- Aurora R1 – vizuálny koncept 2.0 výslovne schválený používateľom 29.12.2026. Budúce rozšírenie mimo MVP, ilustrovaný fazetovaný 2D smer. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili; produkčné portréty/pózy, VFX, karty, integrácia a QA ostávajú otvorené.
+
 ## 2026-12-29 – Vizuálny roster Oracle/Hex R2 (dokumentácia)
 - Oracle a Hex – R2 vizuálny koncept výslovne schválený používateľom 29.12.2026. Budúce rozšírenie rosteru mimo MVP; zachovať ilustrované fazetované 2D spracovanie podľa aktívneho smeru. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili. Produkčné pózy, card art, integrácia a QA ostávajú otvorené.
 
