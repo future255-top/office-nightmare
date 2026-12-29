@@ -54,3 +54,15 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - Samostatný HTML test 05: šesť schválených obrazov, prvých 34 s používateľom schváleného soundtracku V1 (výrez z pôvodného súboru), plynulé prechody, jemná kamera/parallax/para, všetkých 8 replík (25 kinetických slov/fráz) v Obsidian Facets, drobné transparentné Fullscreen/Preskočiť podľa 04b. Časy S02: Ember 17.42–22.72, Aegis 23.12–26.24, Ember 26.33–28.87, Elixir 29.14–33.65. Testovacie preskočenie zastaví audio a ukáže koniec ukážky; produkčný prechod do menu ešte neimplementovaný.
 - Kontrolné súčty troch dočerpaných ilustračných súborov zhodné s evidenciou; pôvodné 3 obrázky a font byte-identické s 04b, JS syntax, simulácia 8 replík/6 záberov/25 kinetických častí, pauza, replay, seek, skip a koniec PASS. Skutočný vizuálny browser a Android retest otvorené. Súbor Office_Nightmares_Prolog_00-34_Test_05.html (17 897 306 B), SHA-256 `5171ce2c3ed65ddc469660bd952201ba83daa6cf2853d41834f7c25cc2faf8c6`. Hra ani menu hudba nezmenené, žiadne súkromné médiá v GitHube.
 
+
+## S03 – Porada (00:34–00:49, Amberlight)
+| Záber | Čas | Akcia / dialóg | Stav |
+|---|---|---|---|
+| S03-A | 00:34–00:39 | Aurora: „Toto bude len krátka päťminútová porada.“ Široký záber zasadačky, Volt, Nexus, Nox počúvajú. | Návrh |
+| S03-B | 00:39–00:44 | Preskok hodín +45 min, Volt: „Takže si k tomu dáme ešte jednu poradu?“ Všetci unavení. | Návrh |
+| S03-C | 00:44–00:49 | Nexus: „Pošlem pozvánku.“ Nox facepalm, prvé zablikanie lampy, prechod na Chronosa. | Návrh |
+
+## 2026-12-29 – P3.3: kompletný návrh S03 – Porada
+- Používateľ schválil 34 s ukážku S01/S02 a požiadal celú scénu 3. S03 (34–49 s, Amberlight) tri nové súkromné návrhy (všetky 1672×941), čakajú na vizuálne schválenie. H7 Aurora, H8 Volt, H9 Nexus, H10 Nox pracovné priradenie dialógov podľa schváleného scenára. Zasadačka v rovnakom kancelárskom komplexe, všetky štyri civilné postavy pri stole, žiadna mágia; prvé nenápadné zablikanie svetla na konci.
+- S03-A SHA-256 `5771808dd58dfee41bf7f84a838e3c4e2a2165f253ef57e7e4751aad6d7f4e77`; S03-B `62cd7d081b59f8d76c94a91a384bae72d511b4ab416a52e8a421c7ef9a0db01c`; S03-C `a5de1fbf1cf8e9756785276fab0b56d7eda1571e6f1a1c6de7bd52533504f37a`. Hodiny A/B/C vizuálne neukazujú presný +45 min konzistentne (C vracia ručičky približne na úvodnú polohu); pri 2.5D produkcii samostatná animovaná hodinová vrstva s presným preskokom a zachovaným časom v C, nezmeniť schválené postavy. Text dynamicky Obsidian Facets. Drobné bliknutie/svetlo programovo. Žiadne nové runtime testy ani zmeny hry, menu audio zachované.
+

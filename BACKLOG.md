@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] P3.3 S03-A/B/C návrhy pripravené, čakajú na schválenie; hodinová vrstva a prvé zablikanie svetla pri synchronizácii, následne S04 Chronos.
+
 - [x] P3.2 S02-A/B/C akceptované pre súkromnú 34 s ukážku; S02-C výslovne schválený.
 - [ ] P3/P4: test 05 00–34 s pripravený a simulácia PASS, reálny browser/mobilný retest otvorený; ďalší storyboard S03 (34–49 s), produkčný engine a vrstvy ešte otvorené.
 

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – P3.3: kompletný návrh S03 – Porada
+- Používateľ schválil 34 s ukážku S01/S02 a požiadal celú scénu 3. S03 (34–49 s, Amberlight) tri nové súkromné návrhy (všetky 1672×941), čakajú na vizuálne schválenie. H7 Aurora, H8 Volt, H9 Nexus, H10 Nox pracovné priradenie dialógov podľa schváleného scenára. Zasadačka v rovnakom kancelárskom komplexe, všetky štyri civilné postavy pri stole, žiadna mágia; prvé nenápadné zablikanie svetla na konci.
+- S03-A SHA-256 `5771808dd58dfee41bf7f84a838e3c4e2a2165f253ef57e7e4751aad6d7f4e77`; S03-B `62cd7d081b59f8d76c94a91a384bae72d511b4ab416a52e8a421c7ef9a0db01c`; S03-C `a5de1fbf1cf8e9756785276fab0b56d7eda1571e6f1a1c6de7bd52533504f37a`. Hodiny A/B/C vizuálne neukazujú presný +45 min konzistentne (C vracia ručičky približne na úvodnú polohu); pri 2.5D produkcii samostatná animovaná hodinová vrstva s presným preskokom a zachovaným časom v C, nezmeniť schválené postavy. Text dynamicky Obsidian Facets. Drobné bliknutie/svetlo programovo. Žiadne nové runtime testy ani zmeny hry, menu audio zachované.
+
 ## 2026-12-29 – S01/S02 schválené / 2.5D-05 (00:00–00:34)
 - Používateľ výslovne schválil S02-C a požiadal o celú schválenú časť. S01-A/B/C a S02-A R2/B/C, spolu 6 obrazov, sú akceptované na toto súkromné demo. S02: 3 samostatné pracoviská, rôzne uhly kamery, Ember/Aegis/Elixir. Ďalší obrazový checkpoint S03 – porada 34–49 s.
 - Samostatný HTML test 05: šesť schválených obrazov, prvých 34 s používateľom schváleného soundtracku V1 (výrez z pôvodného súboru), plynulé prechody, jemná kamera/parallax/para, všetkých 8 replík (25 kinetických slov/fráz) v Obsidian Facets, drobné transparentné Fullscreen/Preskočiť podľa 04b. Časy S02: Ember 17.42–22.72, Aegis 23.12–26.24, Ember 26.33–28.87, Elixir 29.14–33.65. Testovacie preskočenie zastaví audio a ukáže koniec ukážky; produkčný prechod do menu ešte neimplementovaný.
