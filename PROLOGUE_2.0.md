@@ -1,4 +1,9 @@
 # Office Nightmares 2.0 – Prológ a príbehovka 02
+
+## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
+- Používateľ schválil celý prológ V3. Príbehovka 02 je samostatný návrh na posúdenie, bez zmeny MVP, produkčného menu a hudby.
+- Nová hra → 35 s dialógov → 7 kryštálov bez časového limitu → potvrdenie → 10 s záver → avízo Excel Hydry. Výber v oddelenom lokálnom úložisku, bez odomknutia pred výhrou.
+- Chromium PASS: audio, pauza, preskočenie, automatický priebeh, 7/7 potvrdení, zmena výberu, návrat po obnovení, 1600×900, 844×390 a 390×844. Otvorené: Android na zariadení, vizuálne schválenie a napojenie kampane. Záloha 097a049d2acc284eb2e2799724362b7ef8c8f43e. Zdroj v prologue-prototypes/story02, médiá iba v súkromnom Prva_zachrana.html.
 **Schválené používateľom 29.12.2026.** Produkčný príbehový a vizuálny brief. Nie implementácia ani zmena aktuálneho MVP. Časové rozsahy sú pracovné strihové okná schváleného 4-minútového soundtracku; presné frame/cue body potvrdíme pri storyboarde.
 
 Priebežné obrazové checkpointy: [STORYBOARD_2.0.md](STORYBOARD_2.0.md). Celý svet dôsledne polygonálny, vrátane kancelárie a rekvizít.

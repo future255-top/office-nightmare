@@ -1,7 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
+- [x] P12.1 – oddelený interaktívny návrh a skúšky v prehliadači.
+- [ ] P12.2 – schválenie portrétov a scény, fyzický Android, neskôr plná integrácia podľa P12.
+
 - [x] P4 V3 – Architekt s výkričníkom, pauza, vysvetlenie 8 s, oheň podľa obrysov, export a QA.
-- [ ] P4 – posúdenie V3 používateľom a test na zariadení.
+- [x] P4 – používateľ schválil V3.
+- [ ] P4 – test V3 na zariadení.
 
 - [x] P4 V2 – oprava monitora, porada a kábel, vysvetlenie schopností po štíte, pohyb písmen, horiace PEKLOM, celý MP4 a technická kontrola.
 - [x] P4 – pripomienky používateľa k V2 zapracované vo V3.
@@ -29,7 +34,7 @@
 - [x] P3.12/P4: S12 Kancelársky komplex, 18 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
 - [x] P3.12: používateľské schválenie S12.
 - [x] P3.13–14/P4: S13 Prísaha + S14 Titul, dokončený prvý MP4 04:00 so všetkými 14 scénami; celé dekódovanie a kontrola 32 snímok PASS.
-- [ ] P3/P4: používateľské schválenie finále a celého 04:00 review videa; presný cue retest.
+- [ ] P3/P4: presný cue retest po schválení V3.
 - [ ] P4: produkčný interaktívny 2.5D prológ (fullscreen, skip, audio unlock, prechod menu), reálny browser/Android a výkon; animované vrstvy a integrácia po schválení celého MP4.
 
 - [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.

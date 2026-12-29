@@ -1,4 +1,7 @@
 # Prológ 2.0 – storyboard P3
+
+## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
+Samostatne po Nová hra. 00–06,7 s črep v zasadačke, 06,7–10,6 s cesta, 10,6–18 s Ember a Chronos, strážená brána, 18–25,9 s kľúč a väzenie, 25,9–35 s otázky trojice. Neobmedzená voľba, zlatý kryštál označí cieľ. Po potvrdení 0–4,7 s Aegis, 4,7–7,35 s otvorenie cesty a 7,35–10 s odchod trojice. Záver prototypu je avízo súboja.
 Pracovné časy podľa schváleného V1; presné cue ešte nezmerané. Všetky zábery 16:9, detailný cinematic polygonálny svet vrátane prostredia, nábytku, rekvizít a VFX; žiadny fotorealistický mix. Výtvarná kontinuita: schválené civilné/magické referencie v HEROES.md. Ilustrácie sú súkromné, do verejného repozitára len špecifikácia a kontrolné súčty.
 
 ## S01 – Obyčajný deň (00:00–00:17, Amberlight)

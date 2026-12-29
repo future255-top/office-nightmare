@@ -1,0 +1,84 @@
+<!doctype html><html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Office Nightmares • Prvá záchrana</title>
+<style>
+@font-face{font-family:Facet;src:url(@font.ttf@)}
+*{box-sizing:border-box}body{margin:0;background:#05030d;color:white;font:16px Arial,sans-serif;overflow:hidden}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:hover{color:#ffdc95}button:disabled{opacity:.55;cursor:default}
+#stage{position:absolute;inset:0;margin:auto;width:min(100vw,177.778dvh);height:min(56.25vw,100dvh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#100922;isolation:isolate}#art,canvas,#shade,.page{width:100%;height:100%;position:absolute;inset:0}#art{object-fit:cover;z-index:-4}#shade{z-index:-3;background:radial-gradient(ellipse,#08041a00 30%,#06021575 95%)}canvas{pointer-events:none;z-index:-1}
+[data-mode=pick] #shade,[data-mode=done] #shade,[data-mode=menu] #shade{background:linear-gradient(#050317a8,#150b2b70 50%,#060314cd),radial-gradient(ellipse,#2c135432,#09031735)}
+.page,nav button{display:none} [data-mode=menu] #menu,[data-mode=pick] #pick,[data-mode=done] #done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+nav{display:flex;position:absolute;top:1.1cqw;right:1.5cqw;z-index:10;align-items:center}nav button{padding:.75cqw;color:#e3def3b9;font-size:clamp(10px,1.05cqw,18px);text-shadow:0 1px 5px #000}nav button.always,[data-mode=intro] .play,[data-mode=outro] .play{display:block}h1,h2,.hero,.primary,.line{font-family:Facet,Arial,sans-serif;font-weight:normal;text-transform:uppercase}h1,h2{margin:0;line-height:1.08;filter:drop-shadow(0 .3cqw .35cqw #080119)}h1{font-size:7.6cqw}h2{font-size:4.25cqw;color:#fff4e6}.gold{color:#ffe1a0}.primary{font-size:1.7cqw;letter-spacing:.04em;min-width:23cqw;padding:1.3cqw 2.4cqw;color:#28142c;background:linear-gradient(165deg,#fff1bf,#e7aa55);clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);transition:.2s}
+.primary:hover:not(:disabled){background:#ffeeb5;color:#2e1530;transform:scale(1.035)}.primary:focus-visible{background:white}.plain{font-size:1.38cqw;padding:1cqw;color:#dbd0ee}#menu .primary{margin-top:5cqw}#done h2{margin:1cqw 0 2cqw}#done p{max-width:52cqw;line-height:1.55}p{font-size:1.55cqw;color:#e7def4;margin:1.2cqw 0 1.8cqw;text-shadow:0 2px 6px #000}
+#list{width:95%;display:flex;justify-content:center;align-items:center;gap:.56cqw;margin:1.2cqw 0 2.1cqw}.hero{position:relative;width:12.8cqw;padding:0;transition:transform .28s;filter:drop-shadow(0 1cqw 1cqw #080012)}.hero:hover,.hero:focus-visible{transform:translateY(-.55cqw)}.hero[aria-pressed=true]{transform:translateY(-.7cqw) scale(1.055);filter:drop-shadow(0 0 1.15cqw #ffaa4885);z-index:2}
+.gem,.face,.gem:before{display:block;clip-path:polygon(50% 0,88% 11%,100% 28%,95% 78%,76% 93%,50% 100%,24% 93%,5% 78%,0 28%,12% 11%)}.gem{height:20.9cqw;position:relative;background:conic-gradient(from 25deg,#f6efff,#66359e,#cf90ff,#5a268a,#ecbaff,#7541bb,#f6efff)}.gem:before{content:'';position:absolute;inset:.19cqw;background:#180d36}.face{position:absolute;inset:.48cqw;background-size:cover;background-position:center;filter:saturate(.89)}
+.face:after{content:'';position:absolute;inset:0;background:linear-gradient(154deg,#cca3ff66 14%,transparent 14.4%),linear-gradient(35deg,#8348ca88 14%,transparent 14.3%),linear-gradient(62deg,#e9cbff33 19%,transparent 19.3%),linear-gradient(-64deg,#c59df336 18%,transparent 18.4%),linear-gradient(transparent 55%,#14052dbf 87%,#180632)}
+.hero strong{position:absolute;bottom:2.9cqw;left:0;right:0;font:1.62cqw Facet;letter-spacing:.03em;text-shadow:0 2px 5px black}.hero small{position:absolute;bottom:.8cqw;width:1.15cqw;height:1.15cqw;left:calc(50% - .575cqw);transform:rotate(45deg);border:1px solid #d5acee;background:#2c1955}
+.hero[aria-pressed=true] .gem{background:linear-gradient(35deg,#c16d22,#ffedb5,#ffc879,#fff6db)}.hero[aria-pressed=true] .face{filter:brightness(1.14) saturate(1.2)}.hero[aria-pressed=true] strong{color:#ffe3a1}.hero[aria-pressed=true] small{background:#ffde8a;border-color:white;box-shadow:0 0 12px orange}
+#pick{padding-top:2cqw}#pick p{margin-bottom:1cqw}#note{font-size:1.35cqw;min-height:1.7cqw;color:#f0dcfb;margin:0 0 1.1cqw}.rule{width:40cqw;height:1px;background:linear-gradient(90deg,transparent,#e0ad74,transparent);margin:0 auto 2cqw;position:relative}.rule:before{content:'';position:absolute;left:49%;top:-.46cqw;width:.92cqw;height:.92cqw;transform:rotate(45deg);background:#ffd78a;box-shadow:0 0 1cqw #f6a14c}
+#talk{position:absolute;pointer-events:none;filter:drop-shadow(0 .3cqw .25cqw #020112);transform:rotate(-2deg)}.line{display:block;line-height:1.2;white-space:nowrap;transform-origin:left center;text-shadow:.1cqw .17cqw .4cqw #060211}#resume:empty,[hidden]{display:none!important}#rotate{display:none}#saved{font:2.6cqw Facet;color:#ffdc96;margin:1.4cqw}
+@media(orientation:portrait){#rotate{display:block;position:absolute;bottom:10vh;text-align:center;width:100%;color:#e2d9ed;font-size:14px}#stage[data-mode=pick]{width:100vw;height:100dvh;aspect-ratio:auto}#pick h2{font-size:6.7cqw;max-width:90%}#pick p{font-size:3.75cqw;max-width:85%}#list{flex-wrap:wrap;margin:3cqw 0;gap:1cqw}.hero{width:22cqw}.gem{height:36cqw}.hero strong{font-size:2.85cqw;bottom:5cqw}.hero small{bottom:1.8cqw;width:1.9cqw;height:1.9cqw}#pick .primary,#menu .primary,#done .primary{font-size:3.8cqw;padding:2.6cqw 5cqw}#note,.plain{font-size:3.6cqw;min-height:5cqw}body:has([data-mode=pick]) #rotate{display:none}#done p{max-width:85%;font-size:3cqw}#menu .plain{margin-top:1.5cqw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body><main id="stage" data-mode="menu"><img id="art" alt="" ><div id="shade"></div><canvas width="1440" height="810"></canvas>
+<nav><button class="play" id="pause">Pauza</button><button class="always" id="sound">Zvuk zap.</button><button class="always" id="full" aria-label="Celá obrazovka">⛶</button><button class="play" id="skip">Preskočiť ⏭</button></nav>
+<section id="menu" class="page"><h1>Office<br>Nightmares</h1><button class="primary" id="start">Nová hra</button><button class="plain" id="resume"></button><button class="plain" id="direct">Ukázať výber</button></section>
+<div id="talk" aria-live="polite"></div>
+<section id="pick" class="page"><div class="rule"></div><h2>Koho zachránime ako prvého?</h2><p>Po porážke Excel Hydry získame kľúč k jedinému väzeniu.</p><div id="list" role="group" aria-label="Zajatí hrdinovia"></div><div id="note" aria-live="polite">Vyber jeden zo siedmich kryštálov.</div><button class="primary" id="confirm" disabled>Potvrdiť výber</button></section>
+<section id="done" class="page"><div class="rule"></div><h2>Excel Hydra</h2><p>Do boja vstúpia Chronos, Aegis a Ember.<br>Po víťazstve sa k nim pridá</p><div id="saved"></div><small id="warning"></small><button class="primary" id="replay">Prehrať scénu znova</button><button class="plain" id="home">Späť do menu</button></section>
+</main><div id="rotate">Na sledovanie scény otoč telefón na šírku.</div>
+<script>
+const assets=@@ASSETS@@;
+const $=id=>document.getElementById(id),stage=$('stage'),art=$('art'),talk=$('talk'),canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
+const roster=['Elixir','Oracle','Hex','Aurora','Volt','Nexus','Nox'],key='office-nightmares:story02:preview:1';
+let selected='',saved='',mode='menu',paused=false,muted=false,shot='',last='',track,clockStart,offset=0,fallback=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const audio={};for(let id of ['intro','choice','outro']){audio[id]=new Audio(assets[id]);audio[id].loop=id==='choice';audio[id].volume=id==='choice'?.43:.84}
+for(const name of roster){
+ const btn=document.createElement('button');btn.className='hero';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label',name);btn.innerHTML='<span class="gem"><span class="face"></span></span><strong>'+name+'</strong><small></small>';btn.querySelector('.face').style.backgroundImage='url('+assets[name]+')';btn.onclick=()=>choose(name);$('list').append(btn)
+}
+function choose(name){selected=name;for(let b of $('list').children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-label')===name));$('note').textContent=name?'Po víťazstve sa k tímu pridá '+name+'.':'Vyber jeden zo siedmich kryštálov.';$('confirm').disabled=!name}
+function music(id){if(track)track.pause();track=audio[id];fallback=false;offset=0;clockStart=performance.now();if(track){track.muted=muted;track.currentTime=0;const now=track;track.play().catch(()=>{if(now===track&&!paused){fallback=true;clockStart=performance.now()}})}}
+function change(m){mode=stage.dataset.mode=m;paused=false;$('pause').textContent='Pauza';talk.replaceChildren();shot=last='';art.style.transform='';art.src=assets[m==='done'?'hall':'back'];music(m==='pick'?'choice':m);if(m==='pick')choose('');if(m==='done')$('saved').textContent=saved.toUpperCase();if(m==='menu')$('resume').textContent=saved?'Pokračovať · '+saved:'';if(m==='intro'||m==='outro')draw(0)}
+function confirmChoice(){if(mode!=='pick'||!roster.includes(selected))return;saved=selected;try{localStorage.setItem(key,JSON.stringify({target:saved,boss:'excel-hydra',party:['Chronos','Aegis','Ember']}))}catch{$('warning').textContent='Výber platí iba do zatvorenia tejto stránky.'}change('outro')}
+function skip(){if(mode==='intro')change('pick');else if(mode==='outro')change('done')}
+function pause(){if(!['intro','outro'].includes(mode))return;if(!paused){offset=time();track.pause()}else{clockStart=performance.now();if(!fallback)track.play().catch(()=>fallback=true)}paused=!paused;$('pause').textContent=paused?'Pokračovať':'Pauza'}
+function time(){return fallback?offset+(paused?0:(performance.now()-clockStart)/1000):track.currentTime}
+$('start').onclick=$('replay').onclick=()=>change('intro');$('home').onclick=()=>change('menu');$('direct').onclick=()=>change('pick');$('resume').onclick=()=>change('done');$('confirm').onclick=confirmChoice;$('skip').onclick=skip;$('pause').onclick=pause;
+$('sound').onclick=()=>{muted=!muted;if(track)track.muted=muted;$('sound').textContent=muted?'Zvuk vyp.':'Zvuk zap.'};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}};
+document.onvisibilitychange=()=>{if(document.hidden){if(!paused)pause();track?.pause()}else if(mode==='pick')track.play().catch(()=>{})};
+const portrait=matchMedia('(orientation:portrait)');portrait.onchange=()=>{if(portrait.matches&&!paused)pause()};
+document.onkeydown=e=>{if(e.key==='Escape'&&mode==='pick')change('menu');if(mode==='pick'&&['ArrowLeft','ArrowRight'].includes(e.key)){let j=roster.indexOf(selected);j=j<0?0:(j+(e.key==='ArrowRight'?1:6))%7;choose(roster[j]);$('list').children[j].focus()}};
+try{let v=JSON.parse(localStorage.getItem(key));if(roster.includes(v?.target))saved=v.target}catch{}
+const intro=[
+ [0,3.8,'room',6,10,'#c7f5ff','Podarilo sa ti|niečo zistiť?'],
+ [3.8,6.7,'room',43,10,'#ffdedb','Našiel som|ich väzenia.'],
+ [6.7,10.6,'path',32,7,'#ffdedb','Sú roztrúsené|v rôznych častiach|systému.'],
+ [10.6,13.2,'ember',12,12,'#ffe0ae','Tak otvorme|portál.'],
+ [13.2,15.95,'chronos',5,9,'#ffdedb','Nie je to také|jednoduché.'],
+ [15.95,18.75,'hall',7,11,'#ffdedb','Každú cestu|niečo stráži.'],
+ [18.75,22,'room',44,8,'#ffdedb','Ak prelomíme prvú|ochrannú vrstvu,'],
+ [22,25.9,'cell',5,10,'#ffdedb','získame prístupový|kľúč k jednému|z väzení.'],
+ [25.9,28.6,'aegis',9,11,'#c7f5ff','Koho dokážeme|oslobodiť?'],
+ [28.6,32,'chronos',4,12,'#ffdedb','Ktoréhokoľvek.|Ale iba jedného.'],
+ [32,35,'room',56,8,'#ffe0ae','Po koho pôjdeme|ako prvého?']
+];
+const outro=[[0,4.7,'aegis',5,8,'#c7f5ff','Dobre. Ostatných|zachránime hneď|potom.'],[4.7,7.35,'hall',6,11,'#ffdedb','Otváram|cestu.'],[7.35,10,'ready',62,6,'#ffe0ae','Ideme|na to.']];
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),rand=n=>Math.abs(Math.sin(n*733.8)*5323)%1;
+function glow(x,y,r,col,a){c.save();c.globalAlpha=a;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(.24,col+'65');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
+function effects(t,z=1){
+ c.clearRect(0,0,1440,810);c.save();c.globalCompositeOperation='screen';c.translate(720,405);c.scale(z,z);c.translate(-720,-405);
+ if(shot==='room'){glow(555,267,166,'#ee64ff',.4+.22*Math.sin(t*3));for(let j=0;j<7;j++){let a=j*.8976+t*.47,x=555+Math.cos(a)*109,y=267+Math.sin(a)*31;glow(x,y,17,'#ffce87',.82);glow(x,y,4,'#fffada',1)}}
+ if(shot==='hall'&&mode==='outro'){let p=ease((t-4.9)/2.3);glow(730,400,480*p+1,'#fb9147',p);glow(730,405,155*p+1,'#fff2bb',p);c.fillStyle='#ffde9a';c.globalAlpha=p;c.fillRect(728-p*5,210,10*p,395);c.globalAlpha=1}
+ if(shot==='cell'){glow(723,428,220,'#ab65ff',.4+.23*Math.sin(t*4))}
+ for(let i=0;i<70;i++){let p=(rand(i+9)+t*(.018+rand(i+7)*.043))%1,x=rand(i+12)*1440+12*Math.sin(i+t*.4),y=(1-p)*810,s=rand(i+21)*2+.6;c.save();c.translate(x,y);c.rotate(i+t*.33);c.fillStyle=i%4?'#d6a5ff':'#ffce76';c.globalAlpha=.6*Math.sin(p*Math.PI);c.beginPath();c.moveTo(0,-2*s);c.lineTo(s,0);c.lineTo(0,2*s);c.lineTo(-s,0);c.fill();c.restore()}c.restore()
+}
+function draw(t){
+ let seq=mode==='intro'?intro:outro,row=seq.find(q=>q[0]<=t&&t<q[1]);if(!row){skip();return}
+ let [a,b,id,x,y,col,words]=row;
+ if(shot!==id){shot=id;art.src=assets[id]}
+ if(last!==words){last=words;talk.style.cssText='left:'+x+'%;top:'+y+'%;color:'+col;talk.replaceChildren();let lines=words.split('|');lines.forEach((v,j)=>{let l=document.createElement('span');l.className='line';l.textContent=v.toUpperCase();l.style.fontSize=Math.min(j===lines.length-1?4.7:3.05,(id==='chronos'?48:55)/v.length)+'cqw';talk.append(l)})}
+ let d=t-a,pr=ease((id==='room'&&a<7?t:d)/(id==='room'&&a<7?6.7:b-a)),z=reduce?1:1.012+pr*.069;art.style.transform='scale('+z+')';effects(reduce?0:t,z);
+ [...talk.children].forEach((el,j)=>{let p=reduce?1:ease((d-.22*j)/.31);el.style.opacity=p*ease((b-t)/.23);el.style.transform='translateY('+((1-p)*-1)+'cqw) scale('+(1+.14*(1-p))+')'})
+}
+function tick(now){if(!paused){if(mode==='intro'||mode==='outro'){if(track.ended)skip();else draw(time())}else effects(reduce?0:now/1000)}requestAnimationFrame(tick)}
+change('menu');requestAnimationFrame(tick);
+</script></body></html>

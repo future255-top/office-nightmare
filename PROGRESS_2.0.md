@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – P12.1 Prvá záchrana (súkromný návrh)
+- Používateľ schválil celý prológ V3. Príbehovka 02 je samostatný návrh na posúdenie, bez zmeny MVP, produkčného menu a hudby.
+- Nová hra → 35 s dialógov → 7 kryštálov bez časového limitu → potvrdenie → 10 s záver → avízo Excel Hydry. Výber v oddelenom lokálnom úložisku, bez odomknutia pred výhrou.
+- Chromium PASS: audio, pauza, preskočenie, automatický priebeh, 7/7 potvrdení, zmena výberu, návrat po obnovení, 1600×900, 844×390 a 390×844. Otvorené: Android na zariadení, vizuálne schválenie a napojenie kampane. Záloha 097a049d2acc284eb2e2799724362b7ef8c8f43e. Zdroj v prologue-prototypes/story02, médiá iba v súkromnom Prva_zachrana.html.
+
 ## 2026-12-29 – I4.R8 súkromný playtest v11
 - Používateľ schválil Chronosa, Aegis aj Ember. Tri transparentné WebP atlasové textúry zo schválených GIF v2/design/drafts/I4.R8, po 16 snímok, oddelenie pozadia maskami a farebným výberom. Dynamické napojenie na herné ciele. Trvanie špeciálnych kariet 3,2 s. Bežné karty, Elixir, pravidlá a uloženia nezmenené.
 - Odmeny používajú pôvodný riadok kariet, víťazné postavy výšku stojaceho hrdinu. Test v Chrome s Hydrou pri 1280×720, 667×375 a 844×390 nameral pred výhrou aj po výhre rovnakú výšku arény 481, 209 a 224 px. Pri 844×390 pred opravou 224 → 181 px. Výber, potvrdenie a odomknutie ďalšieho bossa overené. Build a 117/117 testov prešli. Browser zachytil iba 7/6/8 rôznych snímok Aegis/Chronos/Ember. Overiť výkon na telefóne a okraje masiek. 
