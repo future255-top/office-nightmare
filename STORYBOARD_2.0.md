@@ -167,16 +167,16 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 ## S09 – Chronos (02:30–02:44)
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
-| S09-A | 02:30–02:34 | „Vidím jeho pravidlá...“ | Červené matematické znaky v odlesku okuliarov | Návrh |
-| S09-B | 02:34–02:40 | „A dokážem ich zmeniť.“ | Z dlane prúdia matematické symboly, priestorové fazety | Návrh |
-| S09-C | 02:40–02:44 | Narušenie fialovej bariéry | Trhlina a odletujúce fragmenty | Návrh |
+| S09-A | 02:30–02:34 | „Vidím jeho pravidlá...“ | Červené matematické znaky v odlesku okuliarov | Schválený |
+| S09-B | 02:34–02:40 | „A dokážem ich zmeniť.“ | Z dlane prúdia matematické symboly, priestorové fazety | Schválený |
+| S09-C | 02:40–02:44 | Narušenie fialovej bariéry | Trhlina a odletujúce fragmenty | Schválený |
 
 ## S10 – Ember (02:44–02:58)
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
-| S10-A | 02:44–02:48 | „Vráť ich.“ | Prvé teplo/iskry nad dlaňou | Návrh |
-| S10-B | 02:48–02:53 | „VRÁŤ ICH!“ | Nabitie v dlani, oranžovo-zlatý fazetovaný plameň | Návrh |
-| S10-C | 02:53–02:58 | Architect: „Neočakávaná odchýlka. Bude odstránená.“ | Rozpad projekcie, odletujúce úlomky, vyhasnutie | Návrh |
+| S10-A | 02:44–02:48 | „Vráť ich.“ | Prvé teplo/iskry nad dlaňou | Schválený |
+| S10-B | 02:48–02:53 | „VRÁŤ ICH!“ | Nabitie v dlani, oranžovo-zlatý fazetovaný plameň | Schválený |
+| S10-C | 02:53–02:58 | Architect: „Neočakávaná odchýlka. Bude odstránená.“ | Rozpad projekcie, odletujúce úlomky, vyhasnutie | Schválený |
 
 ## 2026-12-29 – P3.9/P3.10/P4: R2 schválené, Chronos a Ember
 - Používateľ výslovne schválil revíziu S07–S08 R2 a žiada pokračovanie s rovnakým vizuálnym štandardom pre Ember. Schválený scenár PROLOGUE_2.0.md určuje S09 Chronos (02:30–02:44), S10 Ember (02:44–02:58); staršia poznámka „S09 Ember“ bola nesprávnym označením, nie zmenou príbehu. Oba pripravené ako jeden súkromný 28 s test, pôvodný používateľom dodaný soundtrack V1 výrez 150–178 s. R2 záloha zachovaná, bez zmeny enginu/menu/playtestu.
@@ -184,4 +184,18 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - S10-A Ember detail, prvé teplé iskry stúpajú z dlane („Vráť ich.“); S10-B zhodný čistý a plný obraz, zrážka so siluetou Architecta, pomaly nabitá dlaň [1108,515] následne vypustí rozsiahlu fazetovanú oranžovo-zlatú vlnu („VRÁŤ ICH!“); postupné odhaľovanie detailnej textúry, vrstvené dynamické plamene, žiara, iskry, odlesky podlahy a krátky otras. S10-C rozklad projekcie na geometrické fragmenty, postupné zmiznutie do záberu s prázdnou kanceláriou, slabé doznievanie („Neočakávaná odchýlka. Bude odstránená.“). Hlavný boss nie je porazený, iba jeho projekcia. Trojica zostáva v civilnom oblečení, interiér kancelárie, 7 zajatých. Typografia Obsidian Facets s kontrolovaným rozpadom písmen. 
 - 6 kľúčových obrazov + 3 pomocné čisté/koncové vrstvy, WebP; Canvas VFX v `prologue-prototypes/spell-test-s09-s10.js`, animácia vrstiev a kamery, nie plný rig postáv. SHA-256 assetov v `prologue-prototypes/spell-test-s09-s10-manifest.json`. S09/10 vizuálne návrhy čakajú na používateľské schválenie.
 - Testy: 9 WebP dekódovaných, 21 reprezentatívnych snímok natívny Skia Canvas PASS s vizuálnou kontrolou, JS syntax/DOM simulácia (play, 8 seek, pause, mute, fullscreen dispatch, skip, replay a ended) PASS. HTML 4 096 742 B, SHA-256 `b9e4ffb4272d74f4dabdf54a3e2748c7fbe1206b8472f4df90cabf8f9b4f5ffa`. MP4 6 621 427 B, SHA-256 `be24f7f4a198460db76936b1e54a77256c32fd5b58f91d50389e3534a12fcf10`, 1280×720 H.264 / 24 fps / AAC stereo 44,1 kHz, obe stopy 28 s, plné dekódovanie PASS, mean −18,6 dBFS/max −5,3 dBFS. HTML/MP4 v súkromnom výstupe; reálny browser, Android, presný cue a integrácia celej časovej osi stále otvorené. Žiadne súkromné obrázky/audio v public GitHube. Ďalší obrazový checkpoint S11 Nádej (02:58–03:17) po schválení S09/S10.
+
+
+## S11 – Nádej (02:58–03:17, Echoes)
+| Záber | Čas | Akcia / dialóg | Animácia | Stav |
+|---|---|---|---|---|
+| S11-A | 02:58–03:02.6 | Ember: „Ešte pred chvíľou sme tu boli všetci...“ | Pomalý nájazd, ticho a prach | Návrh |
+| S11-B | 03:02.6–03:06.2 | Aegis: „Nemohli sme ich zachrániť.“ | Jemná kamera, tlmené okolie | Návrh |
+| S11-C | 03:06.2–03:11.4 | Chronos: „Počkajte. Stále ich cítim.“ | Sedem svetiel sa postupne zapáli v úlomku | Návrh |
+| S11-D | 03:11.4–03:17 | Ember: „Sú nažive?“ Chronos: „Všetci siedmi.“ | Všetkých sedem jemne pulzuje; reakcia trojice | Návrh |
+
+## 2026-12-29 – P3.11/P4: S09/S10 schválené, S11 Nádej
+- Používateľ výslovne schválil 28-sekundový spell test S09 Chronos/S10 Ember a požiadal pokračovať. Pôvodný schválený test ostáva nezmenený. Nasledujúci samostatný návrh S11 (02:58–03:17, Echoes) zachováva schválený scenár, civilné modely a rozpoznateľný kancelársky interiér; po akcii pokojnejší filmový strih. Štyri nové kľúčové obrazy, súkromné. A: Ember pred opustenými stolmi „Ešte pred chvíľou sme tu boli všetci...“; B: Aegis „Nemohli sme ich zachrániť.“, Chronos v pozadí zaregistruje úlomok; C: zblízka Chronos nad levitujúcim fialovým úlomkom „Počkajte. Stále ich cítim.“; D: detail trojice, Ember „Sú nažive?“ Chronos „Všetci siedmi.“ V C/D tmavé priesvitné vnútro úlomku bez zapečených svetiel, presne sedem samostatne pulzujúcich svetelných bodov renderovaných za behu. V D viditeľná okrajová modrá zvyšková ochrana Aegis; nejde o nové kúzlo. Nedošlo k oslobodeniu, neukazuje sa voľba konkrétneho hrdinu. Nezmenený príbeh.
+- Súkromný 19 s HTML + MP4 test s výrezom pôvodného soundtracku V1 178–197 s, žiadna zmena mixu (koncový fade len pre MP4 ukážku), kinetická typografia Office Obsidian Facets (pokojné nefragmentované repliky), mierny 2.5D nájazd kamery, prach a postupné rozsvietenie siedmich svetiel s jemnou žiarou. Postavy zostávajú v kľúčových ilustráciách, nie rigged animácia tela. VFX zdroj `prologue-prototypes/scene-s11-hope.js`; SHA-256 assetov a časová os v `prologue-prototypes/scene-s11-hope-manifest.json`. Časovanie jednotlivých záberov je pracovné, používateľský cue retest otvorený.
+- Testy: 4 WebP dekódované, 17 reprezentatívnych snímok natívny Skia Canvas PASS s vizuálnou kontrolou všetkých štyroch obrazov, repliky neprekrývajú tváre, sedem svetiel jasne odlíšených v konečnom detaile; JS syntax/DOM simulácia (play, 8 seek, pause, mute, fullscreen dispatch, skip, replay a ended) PASS. HTML 1 681 420 B, SHA-256 `465e4795d52f20bb1f30ff4dcdc08469f5716a97d94cc1b4075450abd8670f51`; MP4 2 797 603 B SHA-256 `3db4a7bb2381c8d46f27458c176322cab76d383d4a408a360e9a2c9904939610`, 1280×720 H.264 / 24 fps / AAC stereo 44,1 kHz, obe stopy 19 s, celé dekódovanie PASS, mean −27,4 dBFS/max −7,5 dBFS. Reálny browser/Android, integrácia, používateľské schválenie S11 otvorené. Žiadne súkromné obrázky/audio v public GitHube, bez zmeny enginu, playtestu, hudby menu či paralelných bojových zmien. Ďalší checkpoint S12 Kancelársky komplex (03:17–03:35) až po schválení S11.
 

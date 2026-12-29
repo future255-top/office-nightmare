@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "sha256": "f8c9208cd7eed687e7c4d82d112abc0ac80c12c0860acaf751fc4dbd1f5b0673",
+      "webp": "shot_0.webp",
+      "role": "S11-A"
+    },
+    {
+      "sha256": "f03ab5d885c724a4c1cf9d02a43ea523774947958c249e4e5fd2d97b0fba2f19",
+      "webp": "shot_1.webp",
+      "role": "S11-B"
+    },
+    {
+      "sha256": "bf3b049634d93e60ef0daf60255c7257e9a31b5c7cea9540e041d2f5cc686519",
+      "webp": "shot_2.webp",
+      "role": "S11-C"
+    },
+    {
+      "sha256": "6dbcb9272d604172ee3ac2309ac8c50c328479a7ec95f025e6a3e948dea4c1a7",
+      "webp": "shot_3.webp",
+      "role": "S11-D"
+    }
+  ],
+  "runtime": 19,
+  "cut_start": 178,
+  "cuts": [
+    0,
+    4.6,
+    8.2,
+    13.4,
+    19
+  ],
+  "bytes": 1681420,
+  "output": {
+    "html": {
+      "bytes": 1681420,
+      "sha256": "465e4795d52f20bb1f30ff4dcdc08469f5716a97d94cc1b4075450abd8670f51"
+    },
+    "mp4": {
+      "bytes": 2797603,
+      "sha256": "3db4a7bb2381c8d46f27458c176322cab76d383d4a408a360e9a2c9904939610"
+    }
+  }
+}
