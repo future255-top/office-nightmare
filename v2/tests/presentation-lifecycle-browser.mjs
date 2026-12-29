@@ -105,8 +105,8 @@ try{
         terminalObserved=true;
         const saved=await read();assert.equal(saved.activeBattle,null);assert.deepEqual(saved.completed,[1]);
         if(mode==='skip')await p.keyboard.press('Escape');else await p.reload();
-        await btn('+ Zlyhanie makra').waitFor();
-        await press(btn('+ Zlyhanie makra'));await btn('Deadline Keeper').waitFor();assert.ok(await btn('Deadline Keeper').isEnabled());
+        await p.locator('.reward-card').first().waitFor();
+        await p.locator('.reward-filter').selectOption('ember');await press(p.locator('.reward-card[data-card-id=ember-makro]'));await press(p.locator('.reward-confirm'));await btn('Deadline Keeper').waitFor();assert.ok(await btn('Deadline Keeper').isEnabled());
         await p.reload();await btn('Deadline Keeper').waitFor();
         profile=await read();assert.equal(profile.campaignId,id);assert.deepEqual(profile.completed,[1]);assert.equal(profile.rewards.length,1);
         assert.equal(await p.evaluate(()=>localStorage.getItem('office-nightmare-profile-v3')),'{"coins":77}');

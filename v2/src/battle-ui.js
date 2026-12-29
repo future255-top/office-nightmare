@@ -3,6 +3,8 @@ import {createGameSession} from './game/game-session.js';
 import {createCardTargeting} from './game/card-targeting.js';
 import {mountIllustratedRenderer} from './illustrated-renderer.js';
 import {makeCard} from './battle-card-ui.js';
+import {createRewardPanel} from './reward-panel.js';
+const rewardPanel=createRewardPanel();
 import {RULES} from './game/catalog.js';
 import {createBattlePresentation,lockPresentationView} from './game/battle-presentation.js';
 import {animateTray} from './battle-card-motion.js';
@@ -86,6 +88,11 @@ function rosterControls(s){
 }
 function renderQA(s){
   const box=$('qa-controls'),show=s.stage!=='battle';box.hidden=!show;box.replaceChildren();
+  box.classList.toggle('reward-panel',s.stage==='reward');
+  if(s.stage==='reward'){
+    rewardPanel.render(box,s,{claim:reward=>run(rev=>{const r=session.claim({kind:reward.kind,cardId:reward.cardId},rev);if(r.ok)audio?.play(reward.kind==='unlock'?'reward_card':'reward_upgrade','sfx');return r;}),menu:mainMenu?()=>mainMenu.show('menu'):null,reset:()=>run(rev=>session.newGame({confirmed:window.confirm('Resetovať iba postup verzie 2.0?')},rev)),reload:errorText===message('STALE_PROFILE')?()=>run(rev=>session.reload({},rev)):null,error:errorText});return;
+  }
+  rewardPanel.reset();
   if(!show){draftKey=null;return;}
   const title=node('p','Office Nightmares');
   const status=node('p'),actions=node('div',undefined,'qa-actions');
@@ -106,9 +113,6 @@ function renderQA(s){
       status.textContent='Prerušený súboj – zopakuj od prvého ťahu.';
       add('Zopakovať',rev=>session.retryBattle({},rev));
       add('Opustiť',rev=>session.abandon({confirmed:window.confirm('Opustiť prerušený pokus?')},rev));reset();break;
-    case 'reward':
-      status.textContent=s.lastResult?.result==='victory'?'Víťazstvo – vyber jednu odmenu':'Vyber jednu odmenu';
-      for(const reward of s.rewards)add((reward.kind==='unlock'?'+ ':'II ') + reward.name,rev=>{const r=session.claim({kind:reward.kind,cardId:reward.cardId},rev);if(r.ok)audio?.play(reward.kind==='unlock'?'reward_card':'reward_upgrade','sfx');return r;});reset();break;
     case 'save-error':
       status.textContent=message(s.saveError);
       add('Zopakovať uloženie',rev=>session.retrySave(rev));
@@ -153,6 +157,7 @@ function render(){
   if(banner.textContent!==resultText)banner.textContent=resultText;
   banner.hidden=!terminal;
   document.querySelector('.battle-shell').dataset.boss=view?.boss.id??'';
+  document.querySelector('.battle-shell').dataset.stage=s.stage;
   $('skip-motion').hidden=!s.busy;$('skip-motion').onclick=()=>session.skipPresentation();
   const selected=view?.hand.find(c=>c.id===sel.selectedCardId);
   const targetColor=selected?.color??'#62d9ff';

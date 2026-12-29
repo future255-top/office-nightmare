@@ -7,6 +7,7 @@ import {bossPose} from './game/boss-pose.js';
 import {hydraContactShadow,hydraGuard,hydraImpact,drawHydraAttack} from './hydra-effects.js';
 import {ultimatePose} from './game/ultimate-timing.js';
 import {drawUltimateBackdrop,drawUltimateEffects} from './ultimate-effects.js';
+import {drawHandSpell,drawSpellTravel,spellAnchor,spellMirror} from './hero-spells.js';
 
 /**
  * Layered 2D illustrations, not a 3D proxy. All state, targeting and effect
@@ -98,6 +99,8 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
     const w=img?h*img.naturalWidth/img.naturalHeight:h*.72;
     const ringW=idle?standing*idle.naturalWidth/idle.naturalHeight:w;
     const offset=hit&&pose!=='guard'?Math.sin(p*Math.PI*3)*W*.003:0;
+    const mirror=spellMirror(unit.id,index,pose),[u,v]=spellAnchor(unit.id,pose,mirror);
+    const anchorX=x-w/2+w*u+offset,anchorY=y-h+h*v;
     ctx.save();ctx.globalAlpha=unit.hp>0?1:pose==='fallen'?.9:.32;
     if(unit.hp>0){
       if(eligible)drawEligibleRing(ctx,{x,y,r:ringW*.64,H});
@@ -110,26 +113,17 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
       drawHeroWard(ctx,{W,H,x,y,h,strength:unit.shield>0?.92:wardCast?.25+.7*Math.sin(p*Math.PI):wardImpact,impact:wardCast?Math.sin(p*Math.PI):wardImpact});
     }
     // The alpha PNG/WebP itself provides the exact character silhouette.
-    if(img){ctx.save();ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
+    if(img){ctx.save();if(mirror){ctx.translate(x+offset,y);ctx.scale(-1,1);ctx.drawImage(img,-w/2,-h,w,h);}else ctx.drawImage(img,x-w/2+offset,y-h,w,h);ctx.restore();}
     else{ctx.fillStyle='#d2c8a9';ctx.font='700 '+Math.max(10,H*.031)+'px system-ui';ctx.textAlign='center';ctx.fillText(unit.name,x,y-h*.5);}
     if(active?.spec.kind==='heal'&&inMotion(unit.id))magic(x,y-h*.65,'#6dff93','elixir',p,1.7);
-    if(cast&&!ultimate){
-      if(pose==='signature'){
-        // Match the hand positions of these four actual illustrations.
-        const anchors={aegis:[[.11,.22],[.95,.15]],chronos:[[.8,.29]],ember:[[.86,.05]],elixir:[[.87,.08],[.07,.38]]};
-        for(const [u,v] of anchors[unit.id]??[[.9,.45]])magic(x-w/2+w*u,y-h+h*v,active.spec.color,unit.id,p,unit.id==='aegis'?1.0:1.55);
-      }else magic(x+w*.39,y-h*.55,active.spec.color,unit.id,p,1.5);
+    if(cast&&!ultimate&&p<.65){
+      drawHandSpell(ctx,{id:unit.id,x:anchorX,y:anchorY,h,p,power:.4+.6*Math.sin(p*Math.PI),opacity:Math.min(1,p*8+.35)});
+    }else if(pose==='idle'&&unit.hp>0){
+      // Idle power is a small, stable focus just above the open palm.
+      drawHandSpell(ctx,{id:unit.id,x:anchorX,y:anchorY-h*.055,h:h*.74,p:0,power:.24,opacity:.88});
     }
-    // Subtle always-on identity accents, matching the reference composition.
-    else if(pose==='idle'&&unit.hp>0&&(unit.id==='chronos'||unit.id==='ember'))magic(x+w*.40,y-h*.53,unit.id==='chronos'?'#ff7371':'#ffb34e',unit.id,0,.8);
     ctx.restore();
-    const anchors={
-      charge:{aegis:[.81,.30],chronos:[.81,.30],ember:[.50,.47],elixir:[.20,.31]},
-      signature:{aegis:[.5,.20],chronos:[.8,.29],ember:[.86,.08],elixir:[.87,.08]},
-      release:{aegis:[.90,.20],chronos:[.91,.13],ember:[.92,.17],elixir:[.89,.12]}
-    };
-    const [u,v]=anchors[pose]?.[unit.id]??[.75,.45];
-    boxes.push({id:unit.id,footX:x,footY:y,spriteH:h,anchorX:x-w/2+w*u,anchorY:y-h+h*v,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
+    boxes.push({id:unit.id,footX:x,footY:y,spriteH:h,anchorX,anchorY,x:x-w*.64,y:y-h*1.02,w:w*1.28,h:h*1.07,cx:x,cy:y-h*.5,alive:unit.hp>0&&view?.phase!=='victory'&&view?.phase!=='defeat'});
   }
   function drawBoss(boss,p){
     const floor=H*bossFloor,selected=selection?.eligibleTargetIds?.includes(boss.id)&&boss.hp>0;
@@ -188,11 +182,7 @@ export function mountIllustratedRenderer({canvas,viewport,fallback,onTarget,getT
         const source=boxes.find(b=>b.id===active.spec.source);
         if(source)for(const id of active.spec.targets??[]){
           const target=boxes.find(b=>b.id===id);if(!target||target===source)continue;
-          const t=clamp((p-.2)/.65,0,1);
-          if(t>0&&t<1){
-            const x=source.cx+(target.cx-source.cx)*t,y=source.cy+(target.cy-source.cy)*t-Math.sin(t*Math.PI)*H*.07;
-            magic(x,y,active.spec.color,active.spec.source,p,.7+Math.sin(p*Math.PI)*.6);
-          }
+          drawSpellTravel(ctx,{id:active.spec.source,source,target,H,progress:clamp((p-.23)/.72,0,1)});
         }
       }
       if(!bossFrame&&arenaArt[boss.id]&&active?.spec.kind==='hit'&&active.spec.targets?.includes(boss.id)){

@@ -18,6 +18,7 @@ function offline(){
   let out;
   return {name:'office-nightmares-offline',apply:'build',configResolved(config){out=resolve(config.root,config.build.outDir);},
     closeBundle(){
+      writeFileSync(resolve(out,'playtest.html'),readFileSync(resolve(out,'index.html')));
       const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[resolve(dir,e.name)]);
       const files=walk(out).map(path=>relative(out,path).replaceAll('\\','/')).filter(path=>path!=='sw.js'&&!path.endsWith('.map')).sort();
       const hash=createHash('sha256');hash.update(workerSource);

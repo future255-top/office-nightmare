@@ -1,4 +1,5 @@
 import {drawHeroWard} from './hero-ward.js';
+import {drawHandSpell,drawSpellTravel} from './hero-spells.js';
 import {ULTIMATE_CHARGE_END,ULTIMATE_RELEASE_START} from './game/ultimate-timing.js';
 
 const TAU=Math.PI*2;
@@ -71,7 +72,7 @@ function collect(ctx,{W,H,source,p,id,t}){
     if(i%4===0)symbol(ctx,px,py,h*.062,i,t,id,alpha);else orb(ctx,px,py,h*.025*(1+b),t,alpha);
   }
   const r=h*(.075+.13*power);
-  orb(ctx,x,y,r*1.9,t,power*.85);
+  drawHandSpell(ctx,{id,x,y,h:h*(.85+.65*power),p:p*2,power,opacity:.95});
   ellipse(ctx,x,y,r*.92,r*.92,H*.0025,t,power*.85);
   if(p>=ULTIMATE_CHARGE_END){
     const s=clamp((p-ULTIMATE_CHARGE_END)/(ULTIMATE_RELEASE_START-ULTIMATE_CHARGE_END));
@@ -109,17 +110,8 @@ function release(ctx,{W,H,source,targets,p,id,t}){
   for(const target of targets){
     const ally=id==='aegis'||id==='elixir',tx=target.cx,ty=target.cy;
     if(ally&&(!Number.isFinite(target.footY)||!Number.isFinite(target.spriteH)))continue;
-    const travel=ease(s*1.6),distance=Math.hypot(tx-x,ty-y);
-    if(distance>H*.025){
-      const vx=tx-x,vy=ty-y;
-      const curve=k=>[x+vx*k,y+vy*k-Math.sin(Math.PI*k)*H*.09];
-      const [px,py]=curve(travel);const [sx,sy]=curve(Math.max(0,travel-.36));
-      const [mx,my]=curve(Math.max(0,travel-.18));
-      const energy=Math.sin(Math.PI*clamp(s*.85))+.28;
-      ctx.save();ctx.globalAlpha=clamp(energy*(1-s*.45));ctx.lineCap='round';ctx.shadowColor=t.outer;ctx.shadowBlur=H*.035;
-      ctx.strokeStyle=t.outer;ctx.lineWidth=h*(ally?.055:.13)*(1-s*.48);ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(mx,my,px,py);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle=t.hot;ctx.lineWidth=h*.035;ctx.stroke();ctx.restore();
-      orb(ctx,px,py,h*(ally?.14:.24),t,1-s*.35);
-      for(let i=0;i<11;i++){const k=Math.max(0,travel-i*.028),[bx,by]=curve(k);const a=i*2.4+s*5;symbol(ctx,bx+Math.cos(a)*h*.065,by+Math.sin(a)*h*.09,h*.08,i,t,id,(1-i/13)*(1-s*.5));}
+    if(Math.hypot(tx-x,ty-y)>H*.025){
+      drawSpellTravel(ctx,{id,source,target,H,progress:clamp(s*1.4),ultimate:true});
     }
     const impact=clamp((s-.30)/.70);
     if(impact>0){

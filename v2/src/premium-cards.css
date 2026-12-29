@@ -76,3 +76,12 @@
   .card-btn.premium-card .card-name{padding:1px 1px;gap:2px;border-inline:0}
   .card-btn.premium-card .card-effect{padding:1px 0;border-inline:0}
 }
+/* More defined jewel-like corner metal, without stretching individual illustrations. */
+.card-btn.premium-card .card-art::after{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(135deg,#fff1b2 0 12%,#a05a20 13% 17%,transparent 18%) top left/13% 22% no-repeat,
+ linear-gradient(225deg,#fff1b2 0 12%,#a05a20 13% 17%,transparent 18%) top right/13% 22% no-repeat,
+ linear-gradient(45deg,#fff1b2 0 12%,#a05a20 13% 17%,transparent 18%) bottom left/13% 22% no-repeat,
+ linear-gradient(315deg,#fff1b2 0 12%,#a05a20 13% 17%,transparent 18%) bottom right/13% 22% no-repeat;
+ box-shadow:inset 0 0 0 1px #edbd6c55;
+}

@@ -59,8 +59,15 @@ try{
    assert.deepEqual(Object.values(await readPoses()),['idle','idle','idle']);
    assert.equal(await arena.getAttribute('data-boss-pose'),'idle');
   }else{
-   const reward=p.locator('#qa-controls button').filter({hasText:/^(\+ |II )/}).first();
-   await reward.click();
+   assert.equal(await p.locator('.reward-card').count(),4);
+   assert.equal(await p.locator('.reward-confirm').isDisabled(),true);
+   await p.locator('.reward-next').click();
+   assert.match(await p.locator('.reward-counter').innerText(),/5–8/);
+   await p.locator('.reward-prev').click();
+   await p.locator('.reward-card').first().click();
+   assert.equal(await p.locator('.reward-confirm').isEnabled(),true);
+   assert.equal(await p.locator('#battle-result').isVisible(),true);
+   await p.locator('.reward-confirm').click();
    assert.equal(await p.locator('#battle-result').isVisible(),false);
    assert.equal(await p.getByRole('button',{name:'Deadline Keeper',exact:true}).isEnabled(),true);
    await p.getByRole('button',{name:'Deadline Keeper',exact:true}).click();

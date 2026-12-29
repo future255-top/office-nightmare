@@ -102,15 +102,15 @@ try{
     await win('excel-hydra',{failTerminal:!touch});
     let saved=await read();assert.deepEqual(saved.completed,[1]);assert.equal(saved.rewards.length,0);assert.equal(saved.activeBattle,null);
     // Pending reward must survive reload; cancellation must not erase the win.
-    await p.reload();await btn('+ Zlyhanie makra').waitFor();
+    await p.reload();await p.locator('.reward-card').first().waitFor();
     p.once('dialog',d=>d.dismiss());await press(btn('Nová hra'));assert.deepEqual(await read(),saved);
-    await press(btn('+ Zlyhanie makra'));
+    await p.locator('.reward-filter').selectOption('ember');await press(p.locator('.reward-card[data-card-id=ember-makro]'));assert.deepEqual(await read(),saved);await press(p.locator('.reward-confirm'));
     await btn('Deadline Keeper').waitFor();assert.ok(await btn('Deadline Keeper').isEnabled());
     saved=await read();assert.equal(profileRanks(saved)['ember-makro'],1);
     assert.equal(saved.rewards.length,1);assert.deepEqual(saved.team,team);
     await press(btn('Deadline Keeper'));await waitBattle();
     await win('deadline-keeper');
-    await p.reload();await press(btn('II Zlyhanie makra'));
+    await p.reload();await p.locator('.reward-filter').selectOption('ember');await press(p.locator('.reward-card[data-card-id=ember-makro]'));await press(p.locator('.reward-confirm'));
     await p.getByText('Kampaň dokončená',{exact:true}).waitFor();
     saved=await read();assert.deepEqual(saved.completed,[1,2]);assert.equal(saved.rewards.length,2);
     assert.equal(profileRanks(saved)['ember-makro'],2);
