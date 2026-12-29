@@ -1,9 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+- [x] [K2.8](docs/K2_8_KOMBINACIE.md) preveril poradie akcií, pasívky, ulti, 66 možností odmeny a zostavy a oba súboje. V simulátore opravené zostávajúce karty po páde hrdinu a úroveň II v ruke aj pri podržaní.
+- [ ] A3.1 – navrhnutá prvá ukážka pre Chronosovu Absolútnu hodnotu I a II. Zachovať schválený pohyb A1, obe ruky a prívesok, rozlíšiť vylepšenie a prípadný samostatný zásah pasívky. Pred integráciou ukázať na schválenie.
+- [ ] Pri testovaní s hráčmi porovnať Keepera s Aegis aj bez nej pri rovnakej odmene. Sledovať čitateľnosť Posledného podpisu a Nadčasu a stratu posledného štítu. Pri integrácii skontrolovať kartu II aj hru s jedným hrdinom na telefóne.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 - [x] Zaznamenať schválenie K2.6. Pripraviť [K2.7](docs/K2_7_ODMENY.md), porovnanie II a NEW, výber nahrádzanej karty, stav po potvrdení, kontrolu ochrany posledného útoku a upozornenie pre Elixir.
-- [ ] Posúdiť vizuál K2.7. K2.8 vykonať interne bez skúšobného HTML pre hráča.
+- [x] Vizuál K2.7 schválený. K2.8 vykonaný interne bez skúšobného HTML pre hráča.
 - [ ] Pri integrácii preveriť podržanie, filter a potvrdenie na telefóne. Uloženie a znovuotvorenie kampane nesmie duplikovať odmenu ani obnovu HP.
 
 ## 2026-12-29 – K2.6 · Pasívky a ulti
@@ -19,7 +25,7 @@
 - [x] Posúdiť vizuál K2.5 vrátane zväčšenia karty pri podržaní a označenia spojenca kruhom.
 - [x] K2.6 – vizuál pasívok, nabíjania a aktivácie ulti bez zmenšenia bojiska.
 - [x] K2.7 – návrh získavania, výmeny a vylepšovania kariet.
-- [ ] K2.8 – spoločná kontrola kombinácií.
+- [x] K2.8 – spoločná kontrola kombinácií.
 - [ ] Pri integrácii overiť podržanie bez nechceného zahrania, čitateľnosť a výkon na fyzickom mobile.
 
 ## 2026-12-29 – K2.4 · Elixir

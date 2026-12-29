@@ -1,6 +1,6 @@
 import {createRequire} from 'node:module'
 import {painter,cardValue} from './k2-board.mjs'
-import {sets,collection,box} from './k25-collection.mjs'
+import {sets,collection,box,rankMarker} from './k25-collection.mjs'
 const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas')
 
 // The numbers come from K2.1–4, not the earlier illustrations embedded in R2.2.
@@ -23,9 +23,7 @@ export function ribbon(g,kind){
   text('NEW',0,0,43,'#f3ffff',145,true,3)
   g.restore()
  }else{
-  poly([[22,119],[88,119],[88,172],[55,187],[22,172]],'#311505',crown(22,66),3)
-  poly([[26,121],[84,121],[84,169],[55,182],[26,169]],vert(119,61,'#bf6c04','#7a3104','#361304'),'#ffe491',2)
-  text('II',55,151,43,'#fff6b8',48)
+  rankMarker(g)
  }
 }
 function progression(g,c){
@@ -43,20 +41,20 @@ function progression(g,c){
  text(label,168,405,label.length>14?31:37,ink,269)
 }
 export async function rewardArt(){
- const {atlas,medium}=await collection()
+ const {atlas,medium,upgraded}=await collection()
  const offers=new Map(),final=new Map()
  for(const set of sets)for(const card of set.cards){
   const key=card.key
   const render=(mode)=>{
    const f=createCanvas(box.width,box.height),g=f.getContext('2d')
-   const c={...card,face:mode==='upgrade'?' ':mode==='won'?card.rankII:card.face}
+   const c={...card,face:mode==='upgrade'?' ':card.face}
    painter(g,set.theme,atlas.get(set.theme),{small:true}).card(c,0,0)
    if(mode==='upgrade')progression(g,c)
    ribbon(g,mode)
    return f
   }
   offers.set(key,render(card.starter?'upgrade':'new'))
-  final.set(key,card.starter?render('won'):medium.get(key))
+  final.set(key,card.starter?upgraded.get(key):medium.get(key))
  }
  return {medium,offers,final}
 }

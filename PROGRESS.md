@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+Používateľ schválil [K2.7](docs/K2_7_ODMENY.md). [K2.8](docs/K2_8_KOMBINACIE.md) je otestovaný v samostatnom simulátore. Hydra padla vo všetkých 2 000 behoch. Proti Keeperovi v 126 z 500 porovnávaných súbojov rozhodlo poradie aspoň raz o prežití hrdinu v danom ťahu. Výsledky závisia aj od zostavy a spôsobu plánovania. Bez zmeny obťažnosti alebo nasadenia. Ďalší navrhovaný krok je A3.1, ukážka Absolútnej hodnoty.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 Používateľ schválil K2.6. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. Pripravená je [obrazovka víťazstva](docs/visuals/k27-victory.webp), [prehľad odmien](docs/visuals/k27-cards.webp), [výmena karty](docs/visuals/k27-trades.webp), [výstraha pre Elixir](docs/visuals/k27-warning.webp) a [výsledný balík](docs/visuals/k27-deck.webp). Bez nasadenia. Po schválení nasleduje interná kontrola K2.8.

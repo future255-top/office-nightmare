@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+Schválený K2.7. [K2.8](docs/K2_8_KOMBINACIE.md) pridáva opakovateľné merania pre oboch bossov, porovnanie poradia kariet, kontrolu dvojíc a výstup v CSV. Náhľad v simulátore po páde hrdinu očakáva len karty žijúcich hrdinov. Vylepšená karta v ruke a pri podržaní ukazuje hodnotu II. Hra bez zmien.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 Schválený K2.6. [K2.7](docs/K2_7_ODMENY.md) pridáva do dokumentácie a simulátora výber jednej odmeny, filtrovanie, porovnanie hodnôt II, výmenu NEW, ochranu posledného útoku a export 16-sekundovej ukážky. Opravené poradie miest Aegis oproti katalógu. Klient bez zmeny.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+K2.7 je schválený. [K2.8](docs/K2_8_KOMBINACIE.md) uzatvára internú kontrolu kariet, pasívok, ulti a odmien proti obom bossom. A3 začne samostatnou pohybovou ukážkou jednej karty. Navrhujeme Absolútnu hodnotu I a II. Zachovať R2.1, výsledok R2.2 a oddeliť schvaľovanie animácií od integrácie. Bez nasadenia.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 K2.6 je schválený. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. K2.8 preverí súhru kariet, pasívok, ulti a odmien s oboma bossmi. Vlastné animácie kúziel zostávajú v A3, prechod z boja na víťaznú scénu v A5.

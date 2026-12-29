@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+Používateľ schválil [K2.7](docs/K2_7_ODMENY.md). [K2.8](docs/K2_8_KOMBINACIE.md) je otestovaný v samostatnom simulátore. Hydra padla vo všetkých 2 000 behoch. Proti Keeperovi v 126 z 500 porovnávaných súbojov rozhodlo poradie aspoň raz o prežití hrdinu v danom ťahu. Výsledky závisia aj od zostavy a spôsobu plánovania. Bez zmeny obťažnosti alebo nasadenia. Ďalší navrhovaný krok je A3.1, ukážka Absolútnej hodnoty.
+
+[Výsledky](docs/simulations/k28-results.csv) zahŕňajú 140 000 nadväzujúcich vetiev proti Keeperovi vrátane kontrol bez odmeny. Opakovanie dalo zhodné CSV. Samostatne overených 77 274 dvojíc v pripravených stavoch a 42 468 použití s náhľadmi. Prešli kontroly K1.5 až K2.8 a 120 testov klienta. Po oprave náhľadu sa všetkých 14 kontrolných obrázkov z K2.5 až K2.7 zhoduje po bajtoch. Klient, zostavená hra a uloženia bez zmeny.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 Používateľ schválil K2.6. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. Pripravená je [obrazovka víťazstva](docs/visuals/k27-victory.webp), [prehľad odmien](docs/visuals/k27-cards.webp), [výmena karty](docs/visuals/k27-trades.webp), [výstraha pre Elixir](docs/visuals/k27-warning.webp) a [výsledný balík](docs/visuals/k27-deck.webp). Bez nasadenia. Po schválení nasleduje interná kontrola K2.8.

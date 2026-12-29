@@ -1,6 +1,6 @@
 # K2.7 · Odmena po víťazstve
 
-29. 12. 2026 · [K2.6](K2_6_ULTI.md) je schválený. K2.7 čaká na posúdenie. Návrh používa schválené [víťazstvo R2.2](visuals/vitazstvo-R2.2.png) a karty [K2.5](K2_5_KARTY_NA_BOJISKU.md). Zmeny sú v dokumentácii a simulátore. Klient, zvuky, uložené kampane a súkromná verzia zostali bez zmeny.
+29. 12. 2026 · [K2.6](K2_6_ULTI.md) je schválený. Používateľ schválil K2.7 pri prechode na [K2.8](K2_8_KOMBINACIE.md). Návrh používa schválené [víťazstvo R2.2](visuals/vitazstvo-R2.2.png) a karty [K2.5](K2_5_KARTY_NA_BOJISKU.md). Zmeny sú v dokumentácii a simulátore. Klient, zvuky, uložené kampane a súkromná verzia zostali bez zmeny.
 
 ![Víťazstvo nad Hydrou a vylepšenie štítu z 8 na 10](visuals/k27-victory.webp)
 

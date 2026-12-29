@@ -59,7 +59,8 @@ export function frame(view,t){
   const x=22,y=200+(1-peek.alpha)*18
   g.globalAlpha=peek.alpha
   g.shadowColor='#030610';g.shadowBlur=23;g.shadowOffsetY=9
-  g.drawImage(view.set.medium.get(peek.key),x,y,w,h)
+  const media=view.turns[index].upgraded.includes(peek.key)?view.set.upgraded:view.set.medium
+  g.drawImage(media.get(peek.key),x,y,w,h)
   g.restore()
  }
  return field

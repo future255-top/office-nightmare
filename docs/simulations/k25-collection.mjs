@@ -17,8 +17,15 @@ export const sets=[
 export const cards=sets.flatMap(s=>s.cards)
 export const byKey=new Map(cards.map(c=>[c.key,c]))
 export const box={width:336,height:473}
+// Same level badge in the reward list and in the following battle.
+export function rankMarker(g){
+ const {poly,crown,vert,text}=painter(g,'ruby')
+ poly([[22,119],[88,119],[88,172],[55,187],[22,172]],'#311505',crown(22,66),3)
+ poly([[26,121],[84,121],[84,169],[55,182],[26,169]],vert(119,61,'#bf6c04','#7a3104','#361304'),'#ffe491',2)
+ text('II',55,151,43,'#fff6b8',48)
+}
 export async function collection(){
- const atlas=new Map(),medium=new Map(),metrics=[]
+ const atlas=new Map(),medium=new Map(),upgraded=new Map(),metrics=[]
  for(const [i,s] of sets.entries()){
   const art=await loadImage('../visuals/'+s.cards[0].heroId+'-k2'+(i+1)+'.webp')
   assert(art.width===1536&&art.height===1024)
@@ -28,10 +35,16 @@ export async function collection(){
    const sizes=[]
    painter(g,s.theme,art,{small:true,metrics:sizes}).card(c,0,0)
    medium.set(c.key,f)
+   if(c.starter){
+    const u=createCanvas(box.width,box.height),ctx=u.getContext('2d')
+    painter(ctx,s.theme,art,{small:true}).card({...c,face:c.rankII},0,0)
+    rankMarker(ctx)
+    upgraded.set(c.key,u)
+   }
    metrics.push({id:c.id,sizes})
   }
  }
- return {medium,atlas,metrics}
+ return {medium,upgraded,atlas,metrics}
 }
 
 export function header(g,title,w){

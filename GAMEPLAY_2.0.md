@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+[K2.8](docs/K2_8_KOMBINACIE.md) potvrdzuje význam poradia bez pridávania nových kombinácií. Pri Poslednom podpise preberá dodatočný úder posledný hrajúci hrdina. V ukážke so zhodným poškodením bossa dokázala Aegis prevziať zásah a zachrániť Ember. Pri výbere karty musí byť zrejmé, kto preberie úder. Pri Nadčase treba vidieť prechod zo zásahu jedného hrdinu na zásah celej zostavy po minutí poslednej energie.
+
+V boji zostávajú po páde hrdinu v obehu len karty živých. Pri jednom hrdinovi sú to tri karty. Vylepšenie z odmeny sa musí prejaviť na karte aj v náhľade. Rozdiely medzi zostavami preveriť s hráčmi pred ďalším ladením.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 [K2.7](docs/K2_7_ODMENY.md) preveruje odmenu po Hydre v samostatnej simulácii. Zostava na ďalší boj určuje ponuku. II vylepší vybranú kartu bez zmeny ceny. NEW vymení jednu kartu toho istého hrdinu a zostane na základnej úrovni. Posledný útok nemožno vymeniť za podporu. Pri strate poslednej karty so štítom v tíme bez Aegis ukázať výstrahu. Jedna odmena nemení veľkosť balíka ani výšku obnovy zdravia.

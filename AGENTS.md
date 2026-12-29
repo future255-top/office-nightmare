@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.8 · Súhra kariet a bossov
+
+[K2.7](docs/K2_7_ODMENY.md) je schválený. [K2.8](docs/K2_8_KOMBINACIE.md) uzatvára internú kontrolu prvých štyroch sád s oboma bossmi. Zachovať silu kariet, 80 a 136 HP bossov a päť kariet pri dostatočnom počte živých hrdinov. V A3 najprv ukázať samostatnú animáciu kúzla. Bez nasadenia.
+
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
 [K2.6](docs/K2_6_ULTI.md) je schválený. [K2.7](docs/K2_7_ODMENY.md) je návrh na posúdenie. Používa hodnoty z K2.1 až K2.4 a vizuálny základ R2.2. K2.8 bude samostatná interná kontrola. Pokračuje zákaz nasadenia.

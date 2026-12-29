@@ -7,9 +7,15 @@ import {painter} from './k2-board.mjs'
 
 export function snapshot(a,s){
  const keys=s.hand.map(a.active)
- assert.equal(keys.length+s.pile.length+s.discard.length,9)
+ // Only the living heroes' slots survive a knockout. Reject duplicates and stale slots.
+ const live=a.deck.filter(k=>s.life[a.owner(k)]>0)
+ const slots=[...s.hand,...s.pile,...s.discard]
+ assert.equal(slots.length,live.length)
+ assert.equal(new Set(slots).size,slots.length)
+ assert(slots.every(k=>live.includes(k)))
+ const upgraded=s.hand.filter(a.up).map(a.active)
  assert(keys.every(k=>byKey.has(k)))
- return {keys,energy:s.e,stock:s.pile.length,discard:s.discard.length,sh:s.sh.slice()}
+ return {keys,upgraded,energy:s.e,stock:s.pile.length,discard:s.discard.length,sh:s.sh.slice()}
 }
 export function deal(){
  const a=starter(),s=a.begin(0,9485)
@@ -140,5 +146,8 @@ export function guardUI(g,sh,lights=[0,0,0]){
 }
 export function drawRow(g,set,state,{slots=layout(state.keys),focus='',amount=0,ornaments=1}={}){
  backdrop(g,slots.length,ornaments);counters(g,state)
- for(const slot of slots)drawCard(g,set.medium,slot,state.energy,slot.key===focus?amount:0)
+ for(const slot of slots){
+  const media=state.upgraded.includes(slot.key)?set.upgraded:set.medium
+  drawCard(g,media,slot,state.energy,slot.key===focus?amount:0)
+ }
 }
