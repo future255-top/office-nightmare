@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
+
+Schválené sú referenčná scéna A0 a animácia karty Súčet hodnôt v A1. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) rozdeľuje návrh súprav kariet, ich herné pravidlá a výrobu vlastnej animácie pre každú kartu. Zmena sa týka iba dokumentácie.
+
 ## 2026-12-29 – A1 – Chronos a Excel Hydra, skúšobná animácia
 [Ukážka A1](v2/lab/a01) nadväzuje na zálohu A0 a31359e1. Chronos oboma rukami vyčaruje Súčet hodnôt. Zásah znaku Hydry v čase 4,20 s zníži HP z 80 na 66. Šesť sekúnd, 180 snímok pri 30 fps. Vizuálne skontrolované hárky rúk bez kúzla. Vzdialenú ruku čiastočne zakrýva telo. Prešli skúšky opory, spojitosti siluety, prívesku, projekcie dlaní, kontrola polôh v Blenderi, ovládače HTML v Node, 120 testov a zostavenie. Výstup hry zhodný s lokálnou kópiou v13. Priamy test prehrávača v prehliadači a na telefóne zostáva otvorený. Bez nasadenia a zvuku.
 

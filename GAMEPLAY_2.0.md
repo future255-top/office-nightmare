@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
+
+[Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) pokrýva všetkých desať hrdinov. Pravidlo troch štartovných kariet nižšie opisuje dnešný prototyp. O finálnom počte, skladbe, vlastníkoch, účinkoch a postupe získavania kariet rozhodnú K1 a K2. Každá hrateľná karta vrátane podpory a odmien dostane vlastnú animáciu pri zahraní. Dovtedy zostávajú v platnosti súčasné herné hodnoty.
+
 ## Cieľ plnej príbehovej kampane – doplnenie 29.12.2026
 [PROLOGUE_2.0.md](PROLOGUE_2.0.md) definuje nový príbeh: po Nová hra tri štartovné postavy Chronos, Aegis, Ember; voľba jedného zo siedmich zajatcov, po Hydre sa odomkne ako štvrtý. Bossovia v pôvodnom poradí, ďalšie záchrany fixné s preskočením už oslobodeného. Toto je schválený budúci cieľ, nie aktuálny stav MVP (nižšie), ktorý dnes nemeníme.
 

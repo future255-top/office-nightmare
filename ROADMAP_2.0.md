@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
+
+Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Nasleduje A2, pokojové pohyby tímu a bossa. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Počty, vlastníci a finálny výber kariet zostávajú otvorené. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
+
+1. **A2** – pokojový pohyb nezávislý od výberu kariet.
+2. **K1** – navrhnúť a odsúhlasiť rozdelenie kariet medzi všetkých 10 hrdinov vrátane štartovných a získateľných kariet.
+3. **K2** – po hrdinoch navrhnúť herné účinky, vylepšenia, vyváženie a priebeh animácie každej karty. Pred výrobou schváliť príslušnú sadu.
+4. **A3** – pripraviť, predložiť a po schválení zapracovať animácie po jednotlivých kartách. Skontrolovať pokrytie každej sady a pred vydaním aj celého katalógu. A4 až A6 zachovávajú pôvodný rozsah.
+
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.
 

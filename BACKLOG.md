@@ -1,12 +1,23 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
+
+[Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) platí pre všetkých 10 hrdinov.
+
+- [x] A0 a A1 – používateľ schválil vizuálny štandard aj skúšobnú animáciu karty Súčet hodnôt.
+- [ ] A2 – mierne pohyby tímu a Hydry v pokoji.
+- [ ] K1 – dohodnúť počet, typy a rozdelenie štartovných a získateľných kariet pre každého hrdinu. Označiť, čo ponechať, zmeniť alebo doplniť.
+- [ ] K2 – spracovať a schváliť každú kartu vrátane nákladov, cieľa, účinku, vylepšení, ilustrácie a vlastnej animácie.
+- [ ] A3 – po kartách pripraviť pohybové ukážky, schváliť a integrovať ich. Overiť, že žiadna hrateľná karta nepoužíva náhradnú všeobecnú animáciu.
+- [ ] A6 – overiť prehrávač A1 v skutočnom prehliadači a na telefóne.
+
 ## 2026-12-29 – A1 – Chronos a Excel Hydra, skúšobná animácia
 [Ukážka A1](v2/lab/a01) nadväzuje na zálohu A0 a31359e1. Chronos oboma rukami vyčaruje Súčet hodnôt. Zásah znaku Hydry v čase 4,20 s zníži HP z 80 na 66. Šesť sekúnd, 180 snímok pri 30 fps. Vizuálne skontrolované hárky rúk bez kúzla. Vzdialenú ruku čiastočne zakrýva telo. Prešli skúšky opory, spojitosti siluety, prívesku, projekcie dlaní, kontrola polôh v Blenderi, ovládače HTML v Node, 120 testov a zostavenie. Výstup hry zhodný s lokálnou kópiou v13. Priamy test prehrávača v prehliadači a na telefóne zostáva otvorený. Bez nasadenia a zvuku.
-- [ ] A1 – používateľ posúdi pohyb a vzhľad pred A2. Overiť HTML v reálnom prehliadači a na mobile.
+- [x] A1 – pohyb a vzhľad schválené. Priamy test prehrávača je vedený samostatne v A6.
 
 ## 2026-12-29 – A0 – vrstvy bojiska R2.1
 [Skúšobná scéna](v2/lab/a01) obsahuje samostatné vrstvy z R2.1, kontaktné body a skúšku udalostí pre Súčet hodnôt. Záloha 00d4c01a. Overené porovnanie vybraných oblastí predlohy, kontrola stavu 80 → 66 a 120 testov. V13 a zvuk nezmenené.
-- [ ] Po ukážke potvrdiť vizuálny štandard.
+- [x] Po ukážke potvrdený vizuálny štandard.
 
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.

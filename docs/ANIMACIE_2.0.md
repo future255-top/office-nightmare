@@ -1,6 +1,6 @@
 # Animácie súbojov 2.0 – pracovný plán
 
-Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). Implementácia pohybu je návrh. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
+Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. Nasleduje A2, potom K1 a K2 pred A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
 
 ## Technický základ
 
@@ -11,10 +11,50 @@ Východisko 039a2ee9 na v2-3d. Canvas 2D v illustrated-renderer.js prekresľuje 
 1. A0 – Záloha, snímky v13 a samostatná skúšobná scéna R2.1. Oddeliť pozadie, tiene, postavy, mágiu a rozhranie. Porovnať mierku, siluety, farby a polohu chodidiel oproti predlohe. Pri chýbajúcich vrstvách schváliť čistý statický záber pred pohybom.
 2. A1 – Chronos a Hydra. Pripraviť slučku dýchania, obojručný útok, kontakt s hrudným znakom, reakciu a návrat. Blender pre priestorové pózy, oporu nôh a trajektórie. Ručne skontrolované kreslené medzifázy v pôvodnom štýle. Prehrať normálne, spomalene aj po snímkach. Pred rozšírením schváliť ukážku.
 3. A2 – Pokojový pohyb tímu a bossa. Nezávislé rytmy dýchania, šatka, pohyb rúk, oddelené krky, oči a krídla. Stabilná kamera a ukazovatele. Pozastaviť mimo záberu, v pauze a pri skrytej karte prehliadača.
-4. A3 – Nové útoky a kúzla po postavách. Zámer, príprava, vypustenie, let, dopad a návrat. Chronos používa obe ruky a matematické obrazce, Aegis kryštál a lomené plochy štítu, Ember plameň a žeravé úlomky. Elixir po odomknutí. Ultimátky majú tri kľúčové pózy spojené medzifázami, východiskové trvanie 3,2 s.
-5. A4 – Hydra útočí z konkrétnej papule, pri plošnom útoku zasiahne správne ciele. Odlišné reakcie na plný blok, čiastočný prienik, zásah, prelomenie štítu, liečenie, priebežný efekt a vyradenie. Skontrolovať aj zelený štít a prerušovanie akcií.
-6. A5 – Porážka bossa, víťazstvo a odmeny R2.2 bez zmeny mierky alebo polohy hrdinov. Pôvodná hodnota → zelená nová hodnota, NEW len na novej karte. Zachovať filtrovanie, listovanie a jedno potvrdenie.
-7. A6 – Testy v prehliadači aj na Samsungu A36. Cieľ 60 snímok/s, pri záťaži najprv obmedziť sekundárne častice. Skontrolovať pamäť, dlhé zápasy, pauzu, návrat, znížený pohyb a rôzne pomery strán. Až po schválení preniesť systém na ďalších bossov a postavy.
+4. K1 a K2 – [rozdelenie kariet a návrh každej schopnosti](#karty-vsetkych-hrdinov). Pred A3 schváliť príslušnú sadu.
+5. A3 – Vlastná animácia každej karty. Zámer, príprava, vypustenie, let, dopad a návrat. Chronos používa obe ruky a matematické obrazce, Aegis kryštál a lomené plochy štítu, Ember plameň a žeravé úlomky. Elixir po odomknutí. Ultimátky majú tri kľúčové pózy spojené medzifázami, východiskové trvanie 3,2 s.
+6. A4 – Hydra útočí z konkrétnej papule, pri plošnom útoku zasiahne správne ciele. Odlišné reakcie na plný blok, čiastočný prienik, zásah, prelomenie štítu, liečenie, priebežný efekt a vyradenie. Skontrolovať aj zelený štít a prerušovanie akcií.
+7. A5 – Porážka bossa, víťazstvo a odmeny R2.2 bez zmeny mierky alebo polohy hrdinov. Pôvodná hodnota → zelená nová hodnota, NEW len na novej karte. Zachovať filtrovanie, listovanie a jedno potvrdenie.
+8. A6 – Testy v prehliadači aj na Samsungu A36. Cieľ 60 snímok/s, pri záťaži najprv obmedziť sekundárne častice. Skontrolovať pamäť, dlhé zápasy, pauzu, návrat, znížený pohyb a rôzne pomery strán. Až po schválení preniesť systém na ďalších bossov a postavy.
+
+<a id="karty-vsetkych-hrdinov"></a>
+## Karty všetkých hrdinov
+
+### K1 – Rozdelenie kariet po A2
+
+Pred výrobou ďalších kúziel určiť, čím sa každý hrdina hrá inak. Pre každého navrhnúť počet a skladbu štartovných kariet, ďalšie karty dostupné ako odmeny, spôsob ich odomykania a prípadnú špeciálnu schopnosť. Vyriešiť aj to, či majú mať hrdinovia rovnaké počty, ako sa skladá balík trojice a či majú existovať spoločné karty. Pri rozdielnych počtoch preveriť pravdepodobnosť potiahnutia kariet jednotlivých postáv. Rozdelenie predložiť na schválenie.
+
+Prehľad [aktuálneho prototypu](../v2/src/game/catalog.js) k 29. 12. 2026 obsahuje 12 štartovných a 4 získateľné karty. Pomlčka znamená, že hrdina zatiaľ v tomto katalógu nemá karty. Finálne počty, vlastníci aj výber zostávajú otvorené pri všetkých desiatich hrdinoch.
+
+| Hrdina | Štartovné karty v prototype | Získateľné v prototype | Finálne rozdelenie |
+|---|---|---|---|
+| Chronos | Absolútna hodnota, Náhodná vzorka, Súčet hodnôt | Maticový súčin | otvorené |
+| Aegis | Validácia dát, Kontrola duplicít, Záložná kópia | Ochrana dátového skladu | otvorené |
+| Ember | Kritická odchýlka, Preťaženie výpočtu, Chybná formula | Zlyhanie makra | otvorené |
+| Elixir | Obnova dát, Doplnenie hodnôt, Korekcia výstupu | Automatická obnova | otvorené |
+| Oracle | — | — | otvorené |
+| Hex | — | — | otvorené |
+| Aurora | — | — | otvorené |
+| Volt | — | — | otvorené |
+| Nexus | — | — | otvorené |
+| Nox | — | — | otvorené |
+
+### K2 – Návrh každej karty
+
+Pracovať po jednom hrdinovi. Pri existujúcich kartách odporučiť ponechanie, úpravu alebo vyradenie s dôvodom. Zachovať väzby na uložené hry. Ku každej navrhnutej karte zapísať tieto údaje.
+
+- Stabilné ID, hrdina, slovenský názov, úloha v balíku, získanie a cena energie.
+- Platný cieľ, poradie účinkov, hodnoty, trvanie, interakcie so štítmi a ďalšími kartami. Pri vylepšení uviesť presný rozdiel pred a po.
+- Vlastná ilustrácia a stručný opis animácie. Kto ju spúšťa, odkiaľ vychádza, ako sa pohybuje, kedy sa účinok prejaví a ako sa postava vráti do postoja.
+- Spolu so zostavou tímu preveriť využiteľnosť, cenu, tempo a kombinácie. Stav návrhu, schválenia, animácie, integrácie a testov sledovať osobitne pre každé ID.
+
+### A3 – Jedna karta, jedna rozpoznateľná animácia
+
+Rozlíšiť aj karty s rovnakým typom efektu. Zdieľať možno pokojový postoj, kontaktné body a technické vrstvy. Samotné prefarbenie, iná hodnota alebo rovnaký útok pre celého hrdinu nestačí. Karta musí mať vlastný priebeh čitateľný aj so skrytým názvom. Platí to aj pre štíty, liečenie, zmenu stavu, ťahanie kariet a odmenové karty. V K2 rozhodnúť, ako animácia ukáže vylepšenie konkrétnej karty.
+
+1. Pre každé schválené ID pripraviť samostatnú ukážku. Schválená A1 už poskytuje predlohu pre Súčet hodnôt. Pri karte bez útoku smerovať pohyb k skutočnému príjemcovi účinku, napríklad z balíka do ruky pri ťahaní.
+2. Po vizuálnom schválení napojiť animáciu na ID karty a udalosti súboja. Skontrolovať načasovanie každého účinku, správne ciele a návrat do pokoja. Opakovaná kópia rovnakej karty používa tú istú animáciu.
+3. Pre každú sadu porovnať zoznam kariet s animáciami. Test musí odhaliť chýbajúcu väzbu, rovnakú sekvenciu pre dve rôzne karty aj všeobecnú náhradu. Vizuálne porovnať podobné kúzla. Overiť základné aj vylepšené karty, znížený pohyb a zhodu herného výsledku pri zapnutých aj vypnutých animáciách. Pred vydaním musí kontrolou prejsť celý hrateľný katalóg.
 
 ## Kontrola kvality
 
