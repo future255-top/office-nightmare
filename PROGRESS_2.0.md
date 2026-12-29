@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Vizuálny roster: Volt/Nexus/Nox R2 + 10 hrdinov
+- Volt, Nexus a Nox – spoločný R2 výslovne schválený používateľom 29.12.2026. Doplnene dve nové súkromné prehľadové ilustrácie všetkých 10 hrdinov (civilná a magická), obe v poradí Chronos/Aegis/Ember/Elixir/Oracle a Hex/Aurora/Volt/Nexus/Nox. Prehľady sú návrhy, individuálne schválené predlohy majú prednosť; nejde o produkčné sprity či rozšírenie MVP. Bez zmeny enginu, buildu či nasadenia. Vizuálne skontrolovaných 10/10 postáv v každej predlohe a správne priradenie predmetov; detaily a SHA-256 v HEROES.md. Iba dokumentácia; runtime testy neboli potrebné.
+
 ## 2026-12-29 – Vizuálny roster: Nox/Hex predmety
 - Používateľ výslovne upresnil: **Nox má dvojicu magických dýk, Hex má knižku, nie dýky**. Nox – tieňové dýky, konkrétny dizajn ešte schváliť. Hex R2 zostáva nezmenená. Bez zmeny herného buildu alebo pravidiel. Iba dokumentácia; runtime testy neboli potrebné.
 
