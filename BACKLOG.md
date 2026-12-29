@@ -1,6 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
-- [ ] P3.6 S06-A/B/C/D/E/F pripravené, čakajú na vizuálne schválenie. 7 zajatých = 2+4+1, 3 nezajatí. Vrstvy kryštálov, ruky, náraz stoličky, log 10/7/3, miznutie a hodiny v P4. Potom S07 Architect (01:54–02:16).
+- [x] P3.6 S06-A/B/C/D/E/F akceptované na pokračovanie storyboardu; animácia a retest otvorené. 7 zajatých = 2+4+1, 3 nezajatí.
+- [ ] P3.7 S07-A/B/C/D/E pripravené na schválenie. Pôvodný návrh Architect projekcie, monológ, vlna; potom S08 Aegis (02:16–02:30).
 
 - [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.
 

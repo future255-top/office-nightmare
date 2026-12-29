@@ -112,12 +112,12 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 ## S06 – Zajatie (01:27–01:54, Monomyth – The Fall)
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
-| S06-A | 01:27–01:32 | Oracle a Hex zajaté; Elixir sa snaží pomôcť | Pulz väzení, prach, siahanie k bariére | Návrh |
-| S06-B | 01:32–01:36 | Volt, Aurora, Nexus, Nox zajaté v zasadačke | Samostatné krištáľové odlesky, hodiny 09:55, iskry | Návrh |
-| S06-C | 01:36–01:41 | Elixir: „Pomôžte nám!“ Aegis: „Chyť sa ma!“ | Pohyb k takmer dotýkajúcim sa prstom, bariéra | Návrh |
-| S06-D | 01:41–01:46 | Ember rozbije stoličku o bariéru, Chronos bezmocný | Náraz, ripple, úlomky stoličky | Návrh |
-| S06-E | 01:46–01:50 | HUMAN VARIABLES: 10 / CONTAINED: 7 / UNRESOLVED: 3 | Perspektívne animovaný log, zvýraznené čísla | Návrh |
-| S06-F | 01:50–01:54 | Kryštály miznú do ďalších miestností; trojica ostáva | Presun a rozpad na častice, krátke ticho | Návrh |
+| S06-A | 01:27–01:32 | Oracle a Hex zajaté; Elixir sa snaží pomôcť | Pulz väzení, prach, siahanie k bariére | Akceptovaný na pokračovanie |
+| S06-B | 01:32–01:36 | Volt, Aurora, Nexus, Nox zajaté v zasadačke | Samostatné krištáľové odlesky, hodiny 09:55, iskry | Akceptovaný na pokračovanie |
+| S06-C | 01:36–01:41 | Elixir: „Pomôžte nám!“ Aegis: „Chyť sa ma!“ | Pohyb k takmer dotýkajúcim sa prstom, bariéra | Akceptovaný na pokračovanie |
+| S06-D | 01:41–01:46 | Ember rozbije stoličku o bariéru, Chronos bezmocný | Náraz, ripple, úlomky stoličky | Akceptovaný na pokračovanie |
+| S06-E | 01:46–01:50 | HUMAN VARIABLES: 10 / CONTAINED: 7 / UNRESOLVED: 3 | Perspektívne animovaný log, zvýraznené čísla | Akceptovaný na pokračovanie |
+| S06-F | 01:50–01:54 | Kryštály miznú do ďalších miestností; trojica ostáva | Presun a rozpad na častice, krátke ticho | Akceptovaný na pokračovanie |
 
 
 ## 2026-12-29 – P3.6: kompletný návrh S06 – Zajatie
@@ -125,4 +125,21 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - S06-A 01:27–01:32 Oracle a Hex každá v samostatnom kryštáli, Elixir zvonka siaha k Hex; B 01:32–01:36 Volt, Aurora, Nexus, Nox v štyroch odlišných kryštáloch v pôvodnej zasadačke; C 01:36–01:41 Elixir sa sama ocitne v siedmom kryštáli, „Pomôžte nám!“ Aegis „Chyť sa ma!“, prsty sa takmer dotknú, bariéra medzi nimi; D 01:41–01:46 Ember rozbije operadlo kancelárskej stoličky o Elixirin neporušený kryštál, Chronos a Aegis bezmocne sledujú; E 01:46–01:50 detail monitora rezervovaný pre perspektívne animované hlásenia HUMAN VARIABLES: 10 / CONTAINED: 7 / UNRESOLVED: 3; F 01:50–01:54 pohľad zozadu na trojicu do vnútornej chodby, miznúce kryštály smerujú do rôznych miestností, posledné častice a ticho. Viditeľná len časť zo siedmich kryštálov vo F; počet explicitne potvrdený v E. Zachované všetky schválené repliky a pravidlá.
 - 2.5D plán: pulz a jemné vrstvenie priesvitných plôch kryštálov, častice, papier a odrazy, opatrný nájazd k rukám v C, krátky náraz/otras/ripple a oddelené úlomky stoličky v D; E log za behu bez textu zapečeného v ilustrácii; F postupné miznutie kryštálov/častíc do dverí, stíšenie podľa časového masteru V1. S06-B hodiny vizuálne ukazujú iný čas než 09:55 v S03; pri produkcii zjednotiť existujúcou vrstvou ručičiek. B/C/D sú o 1 px užšie (1671×941), pri zložení normalizovať na 1672×941 bez viditeľnej deformácie. D je koncový moment nárazu, nie plná animácia úderu. S06-A a C ukazujú stavy pred/po zajatí Elixir, prepojiť prechodom/rastom kryštálu. 
 - Dekódovanie všetkých šiestich PNG PASS, vizuálna kontrola 7 odlišných zajatcov a troch nezajatých PASS. SHA-256 S06-A `b3617b8018bab13fa4a242e81f9d9c5ec8fc04cc503bc99a8a518cb6d500692e` (1672×941), B `1cbd98678080805793be047e474907c73fb66515df157b8b0f67246e3b5d0a66` (1671×941), C `507fc94768360d746cbe251981a892c4bed433e0a650d34ce5253c25b6c36bbe` (1671×941), D `79fb7bcc01f25e3551bb2ec9c5d4295c33bee268a5a7455995a2ffe962bed90e` (1671×941), E `b5c271fcdf804aa90475c72fdb5f7e565b82069432a425d9408daeee195c36eb` (1672×941), F `2c60a5aab49ef8d7437aec9a64ca97db744776e16a54f0bdeb7d704e7b375d72` (1672×941). Nové runtime animácie ešte neimplementované ani netestované. Hra, playtest a menu hudba nezmenené, súkromné obrázky nedávať na public GitHub. Ďalší obrazový checkpoint po schválení S06: S07 Architect (01:54–02:16).
+
+
+## S07 – Architect (01:54–02:16, The Summoning)
+| Záber | Čas | Akcia / dialóg | Animácia | Stav |
+|---|---|---|---|---|
+| S07-A | 01:54–01:59 | Architect: „Nekonečné chyby. Protichodné rozhodnutia.“ | Skladanie projekcie z levitujúcich faziet, pomalý nájazd | Návrh |
+| S07-B | 01:59–02:04 | „Nepredvídateľné správanie. Analyzoval som vás.“ | Pulz masky a znaku, typografia | Návrh |
+| S07-C | 02:04–02:08 | Architect: „Vy ste chyba.“ Chronos: „Čo si zač?“ | Reverzný pohľad, drobná reakcia trojice | Návrh |
+| S07-D | 02:08–02:12 | „Oprava. Proces bude dokončený.“ | Ruka zbiera fialovú energiu, častice | Návrh |
+| S07-E | 02:12–02:16 | Ničivá vlna k trojici, Aegis bez štítu | Expanzia vlny, otras a let papiera | Návrh |
+
+
+## 2026-12-29 – P3.7: S06 akceptovaná na pokračovanie / kompletný návrh S07 – Architect
+- Používateľ po predložení S06 požiadal priamo pokračovať; S06-A–F akceptované na pokračovanie storyboardu (bez samostatného výslovného schválenia animovanej ukážky). S07 (01:54–02:16, The Summoning) obsahuje päť nových súkromných polygonálnych obrazových návrhov čakajúcich na vizuálne schválenie. Architect je pracovná príbehová prezývka posledného bossa The Corporate Nightmare (level 10), nie Query Architect (level 5). S07 ukazuje len jeho projekciu, nie finálny bojový model. Nový pôvodný výtvarný návrh: obrovská nehmotná humanoidná silueta z odtrhnutých čierno-ametystových faziet, ostré ramená a klopy deformovaného korporátneho obleku, päťuholníková bezústna maska s úzkymi fialovými očami a zvislou svetelnou trhlinou, na hrudi rozlomený diamant s dvojicou pravosmerných chevronov z monitorového znaku S05. Dolná časť sa rozpadá na levitujúce polygóny. Všetky zábery vnútri kancelárskeho komplexu; trojica ešte civilná bez schopností.
+- S07-A 01:54–01:59 projekcia sa skladá z častíc pred skrčenou trojicou: „Nekonečné chyby. Protichodné rozhodnutia.“ B 01:59–02:04 detail masky a hrude: „Nepredvídateľné správanie. Analyzoval som vás.“ C 02:04–02:08 reverzný záber na Chronosa a kolegyne, Architect: „Vy ste chyba.“ Chronos: „Čo si zač?“ D 02:08–02:12 Architect: „Oprava. Proces bude dokončený.“, dvíha ruku, zhromažďuje energiu; E 02:12–02:16 široká bočná kompozícia ničivej fialovej vlny smerujúcej k trojici, Aegis vpredu dvíha ruku, vlna ju ešte nezasiahne, bez modrého štítu. S08 nadviaže presne na túto geometriu a smer vlny (zľava doprava).
+- 2.5D plán: skladanie a drobná levitácia faziet, záblesky symbolu a masky, chladné fialové typografické repliky pri Architectovi s jemným fragmentovaním, kontrastná civilná replika Chronosa, perspektívne zhromažďovanie energie, rozšírenie tlakovej vlny a pohyb papiera. V S07-A sú ešte viditeľné slabé siluety odchádzajúcich kryštálov v pozadí; použiť ako posledné miznúce dozvuky S06 pri nástupe A, nie ako nové zajatie; od B už žiadni väzni. S07-A/C trojica pri projekcii kľakne alebo sa prikrčí. B má šírku o 1 px menšiu, normalizovať v produkcii. Exact hudobné/textové cue, VFX a runtime ešte otvorené.
+- PNG decode všetkých piatich PASS, vizuálna kontrola kontinuity originálneho Architecta a civilných protagonistov PASS. SHA-256 S07-A `f4e218793fcae1851fd094510701a5caaad3fcc2bb81eefeed2bcca4f88c519b` (1672×941), B `ae938444d7d1af2e22008bdc482af378f2d1f280060465cfbdf40274937d8951` (1671×941), C `f544d1fbbb0669b83df19ff9e222248784f44b73a5c705ea5a11668f17954111` (1672×941), D `bf1d0628b040c7f3c6a31ba08fef645031e891131e2a2c03cb3845ab7cdffdbb` (1672×941), E `004c50583c3bb143e08d182482ec38bd52ca21c46f9f03c2444fe0a2402f111d` (1672×941). Bez zmeny enginu, playtestu, hudby menu či balansu, žiadne súkromné médiá v public GitHube. Ďalší obrazový checkpoint po S07: S08 – Aegis (02:16–02:30).
 
