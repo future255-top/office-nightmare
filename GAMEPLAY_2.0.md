@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K1.4 · štartovný balík
+
+[K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) skúša sedem priamych účinkov a dva bonusy. Prehriatie pred Uzávierkou vezme Hydre bez štítu 18 HP pred jej akciou, opačné poradie len 14. Pri Trojitom výdychu sa dá s Poistkou, oslabením a tímovým štítom vrátiť 15 poškodenia bez straty HP. Bossovia ostávajú podľa návrhu K1.3. Počet kariet v ruke, pasívky, ulti, odmeny a výsledná obťažnosť ostávajú otvorené.
+
 ## 2026-12-29 – K1.3 · zámer, útoky a obrana
 
 [K1.3 · Útoky prvých dvoch bossov](docs/K1_3_UTOKY_BOSSOV.md). Používateľ súhlasí so smerom K1.2. Návrh K1.3 dáva Hydre prerušiteľný Kruhový odkaz a Keeperovi Nadčas závislý od poslednej energie. Pevné cykly, ciele, zmeny fáz aj hodnoty sú na schválenie. Bez úprav herného kódu, zvuku alebo nasadenia.

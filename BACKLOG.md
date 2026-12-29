@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.4 · štartovný balík
+
+- [x] [K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) pre úvodnú trojicu, skúška celých súbojov, poradia kariet, obrany a Nadčasu v samostatnom tréningu.
+- [ ] K1.4 – potvrdiť karty. Po výbere náhradných kariet preveriť výmenu hrdinu, najmä Aegis. V šiestich päťkartových rukách bez jej kariet stratí trojica pri výdychu aspoň 15 HP bez doberania, prenesených účinkov či dorazenia bossa.
+- [ ] K1.5 – navrhnúť jednu pasívku a jednu ulti na hrdinu, vylepšenia II a odmeny NEW pre vybrané karty.
+- [ ] K1.6 – porovnať 4/5/6 kariet, mieru ohrozenia pri Hydre a trvanie Keepera po prvej odmene. Pridať skúšku s hráčmi. Až po schválení mechaník navrhnúť vlastnú animáciu každej karty.
+
 ## 2026-12-29 – K1.3 · orientačná obťažnosť
 
 - [x] [Skúška celých súbojov K1.3](docs/K1_3_OBTIAZNOST.md) s pracovným balíkom K1.2.

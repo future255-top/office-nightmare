@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K1.4 · štartovný balík
+
+[K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) obsahuje návrh deviatich kariet pre Aegis, Chronosa a Ember. Pri rovnakých 5 000 počiatočných miešaniach klesli výhry pri výbere útokov bez obrany proti Keeperovi z 97,96 % na 50,16 %. Taktika vyhrala 100 % s priemerom 8,09 ťahu. Hydra ostáva príliš ľahká. Ide o simuláciu bez pasívok, ulti a odmien. Zatiaľ bez zmien hry, zvuku či nasadenia.
+
+[Reprodukovateľné porovnanie](docs/simulations/k14-deck.mjs) vrátane druhého rozsahu miešaní. Pri opakovaní sa obidva výstupy zhodovali. Súboje samostatného HTML tréningu sa zhodovali so simuláciou v 1 000 prípadoch. Vyskúšaných aj 150 simulovaných stlačení v HTML. Testy hry 120/120. Overená záloha, obsah dist zhodný s verziou 13. Predchádzajúci checkpoint `0d40d450eed9fe495cec990d164c05b7f4370aeb`. Otvorená voľba kariet a skúška po prvej záchrane.
+
 ## 2026-12-29 – K1.3 · orientačná obťažnosť
 
 [Kontrola obťažnosti K1.3](docs/K1_3_OBTIAZNOST.md) a reprodukovateľný skript. V 40 000 orientačných simuláciách návrhu so štartovnou trojicou vyhrali nad Hydrou všetky štyri stratégie vo všetkých pokusoch. Pri Keeperovi vyhral výber útokov bez obrany v 4 898 z 5 000 prípadov, taktika s obranou v 5 000 z 5 000. Bez pasívok, ulti a odmien. Výsledky nie sú odhadom úspešnosti ľudí. Balans ani nasadená hra sa nemenia.

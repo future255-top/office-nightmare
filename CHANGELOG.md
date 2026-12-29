@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K1.4 · štartovný balík
+
+[K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) a [izolovaná simulácia](docs/simulations/k14-deck.mjs) porovnávajú tri zmenené karty s K1.3. Overených všetkých 126 päťkartových rúk pri oboch cykloch útokov. Samostatný HTML tréning je určený na pripomienky. Nasadená verzia 13 ostáva nezmenená.
+
 ## 2026-12-29 – K1.3 · orientačná obťažnosť
 
 [Kontrola obťažnosti K1.3](docs/K1_3_OBTIAZNOST.md) a reprodukovateľný skript. V 40 000 orientačných simuláciách návrhu so štartovnou trojicou vyhrali nad Hydrou všetky štyri stratégie vo všetkých pokusoch. Pri Keeperovi vyhral výber útokov bez obrany v 4 898 z 5 000 prípadov, taktika s obranou v 5 000 z 5 000. Bez pasívok, ulti a odmien. Výsledky nie sú odhadom úspešnosti ľudí. Balans ani nasadená hra sa nemenia.
