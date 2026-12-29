@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – Charakteristické predmety Nox a Hex (dokumentácia)
+- Používateľ výslovne upresnil: **Nox má dvojicu magických dýk, Hex má knižku, nie dýky**. Nox – tieňové dýky, konkrétny dizajn ešte schváliť. Hex R2 zostáva nezmenená. Bez zmeny herného buildu alebo pravidiel.
+
 ## 2026-12-29 – Fantasy prvky Nexus a Volt (dokumentácia)
 - Vizuálny roster 2.0: Nexus má podľa novej požiadavky kúzelnú palicu, jej konkrétny vzhľad a farebný podpis ešte predložiť na schválenie. Volt zostáva blesková mágka (overené v 1.x engine), nový vzhľad a VFX ešte navrhnúť. Žiadny zásah do mechaník, assetov ani nasadenia.
 
