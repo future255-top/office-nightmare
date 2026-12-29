@@ -1,5 +1,8 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] P4 V2 – oprava monitora, porada a kábel, vysvetlenie schopností po štíte, pohyb písmen, horiace PEKLOM, celý MP4 a technická kontrola.
+- [ ] P4 – vizuálne hodnotenie V2 a kontrola na zariadení.
+
 - [x] I4.R6 – predložený, odmietnutý kvôli opticky odpojenej pomocnej ruke.
 - [ ] I4.R7 – nový GIF podľa pôvodného idle, kontrola všetkých 16 snímok a anatómie pred predložením; čaká na schválenie. Potom Aegis/Ember, produkčné sekvencie a integračné QA.
 

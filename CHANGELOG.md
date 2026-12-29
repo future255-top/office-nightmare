@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 – P4, druhý kompletný strih prológu
+- Po revízii celej V1 sa časový skok porady predĺžil na 2,63 s. Repliky nad stolom majú nové rozloženie a časovanie. Chronos vytiahne kábel samostatnou vrstvou ruky a zástrčky s pohyblivým káblom a čistým pozadím. S06 má všetky riadky vnútri rámu monitora, výraznejšiu kameru a pohyb úlomkov.
+- S08 od 02:24 otázka Aegis. Nový záber 02:26–02:31,5 vysvetľuje pôvod schopností. Črep prepája trojicu modrým, červeným a oranžovým prúdom. Chronosova príprava výboja od 02:34 a ďalšie hudobné body ostávajú na pôvodných miestach. Plynulé písmená s individuálnou rotáciou, mierkou a fazetami. Architektove repliky sa prekrývajú v samostatných riadkoch. Ember hovorí „Ani keby sme museli prejsť peklom.“ Slovo PEKLOM horí od 03:41,48.
+- Kontrola V1 aj V2 po jednej snímke za sekundu, detaily kľúčových záberov a úplný decode V2 PASS. 5760 snímok, 1280×720, 24 fps, H.264, stereo AAC, obe stopy 240 s, −22,1 dBFS priemer a −0,9 dBFS maximum. Pôvodný súvislý soundtrack. 63 895 982 B, SHA-256 28517701897a2bd2d72c44fe28fc2a9476f684a68181d6d8b8e4af787668f25a. Súkromný zdrojový ZIP 62 položiek, CRC PASS. Kód v prologue-prototypes/r2, súkromné médiá mimo GitHubu. V2 čaká na hodnotenie. Bez nasadenia alebo fyzického testu Android/WhatsApp.
+
+
 ## 2026-12-29 – I4.R7: nový Chronos návrh s kontrolou celej anatómie
 - R6 odmietnutý: pomocná zadná ruka pôsobila oddelene od ramena a predlaktia. R7 vytvorený odznova podľa pôvodného `chronos-idle.webp` a arény `arena-hydra-clean.webp`, nie editáciou R6.
 - Všetkých 16 snímok (312 × 312, 200 ms, 3,2 s) úspešne dekódovaných a skontrolovaných na kontaktnom hárku **pred predložením GIF**. Nezosielajúca ruka kopíruje pôvodný postoj, lakťom a predlaktím je súvisle vedená k zadnému boku; nevzniká osamotená dlaň pred pásom. Časť zápästia/dlane je prirodzene za trupom, preto sa skrytá anatómia nedá priamo overiť. Zosielajúca ruka má mierny pohyb lakťa, zdroj útoku je v rovnakej dlani, chodidlá ukotvené; účes, okuliare, brada, oblečenie, Σ prívesok vizuálne zodpovedajú originálu, nie pixelovo identická kópia.

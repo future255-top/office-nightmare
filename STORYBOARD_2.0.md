@@ -220,7 +220,7 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
 | S13-A | 03:35–03:39 | Aegis: Nikoho tu nenecháme. | Modrá svetelná fazeta pri dlani | Kompletné review |
-| S13-B | 03:39–03:44 | Ember: Ani keby sme museli prejsť každou miestnosťou. | Živé oranžové plamene pri dlani | Kompletné review |
+| S13-B | 03:39–03:44 | Ember: Ani keby sme museli prejsť peklom. | Plameň pri dlani aj na slove PEKLOM | Kompletné review |
 | S13-C | 03:44–03:48.2 | Chronos: Tak ich privedieme domov. | Červená matematická energia okolo fragmentu | Kompletné review |
 | S13-D | 03:48.2–03:52 | Trojica spoločne, pripravená na boj | Kamera dozadu, tri odlišné živé efekty | Kompletné review |
 
@@ -233,3 +233,10 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - Jediné MP4 (prvých 87 s z predtým schváleného zostrihu, S06 nová animácia, S07–12 pôvodné akceptované Canvas rendery bez testovacích čiernych fadeov, S13–14 nové). Súvislý originálny používateľský soundtrack V1 0–240 s bez strihov na hraniciach klipov. 1280×720, 24 FPS, H.264 main + AAC stereo 44.1 kHz 192 kb/s, 5760 obrazových snímok, obe stopy 240.000 s, 43 009 711 B, SHA-256 `15b940d825a357d58a0f76a4e551e42e606b1d046fa5e99562fa9434ef5e3fe9`. Kompletné FFmpeg dekódovanie bez chyby, mean −22.1 dBFS/max −0.9 dBFS, 32 vizuálne kontrolovaných snímok vrátane hraníc a finále, JS syntax PASS. Finálny titul a Chronosov nový záber skontrolované zo samotného MP4 po oprave.
 - Stav: **prvé kompletné review video**, používateľské schválenie S13–14 / celej časovej osi a presný cue retest otvorené. Nie je integrované do produkčnej hry, nebol vykonaný fyzický Android/WhatsApp/browser test. Bez zmeny enginu, playtestu, hudby menu či paralelnej práce I4. Príbehovka #2 (voľba prvého väzňa až po Nová hra) zostáva ďalší samostatný blok.
 - Zdrojové renderery a manifest `prologue-prototypes/scene-s06-containment.js`, `scene-s13-14-oath-title.js`, `full-prologue-render.cjs`, `full-prologue-manifest.json`; obrazové a audio súbory ostávajú súkromné. Kompletný MP4 uložený v Library; súkromný zdrojový ZIP je pripravený (55 súborov, ZIP CRC PASS). GitHub obsahuje iba kód a kontrolné súčty.
+
+## 2026-12-29 – P4, druhý kompletný strih prológu
+- Po revízii celej V1 sa časový skok porady predĺžil na 2,63 s. Repliky nad stolom majú nové rozloženie a časovanie. Chronos vytiahne kábel samostatnou vrstvou ruky a zástrčky s pohyblivým káblom a čistým pozadím. S06 má všetky riadky vnútri rámu monitora, výraznejšiu kameru a pohyb úlomkov.
+- S08 od 02:24 otázka Aegis. Nový záber 02:26–02:31,5 vysvetľuje pôvod schopností. Črep prepája trojicu modrým, červeným a oranžovým prúdom. Chronosova príprava výboja od 02:34 a ďalšie hudobné body ostávajú na pôvodných miestach. Plynulé písmená s individuálnou rotáciou, mierkou a fazetami. Architektove repliky sa prekrývajú v samostatných riadkoch. Ember hovorí „Ani keby sme museli prejsť peklom.“ Slovo PEKLOM horí od 03:41,48.
+- Kontrola V1 aj V2 po jednej snímke za sekundu, detaily kľúčových záberov a úplný decode V2 PASS. 5760 snímok, 1280×720, 24 fps, H.264, stereo AAC, obe stopy 240 s, −22,1 dBFS priemer a −0,9 dBFS maximum. Pôvodný súvislý soundtrack. 63 895 982 B, SHA-256 28517701897a2bd2d72c44fe28fc2a9476f684a68181d6d8b8e4af787668f25a. Súkromný zdrojový ZIP 62 položiek, CRC PASS. Kód v prologue-prototypes/r2, súkromné médiá mimo GitHubu. V2 čaká na hodnotenie. Bez nasadenia alebo fyzického testu Android/WhatsApp.
+
+Aegis „Ako som to dokázala?“ Chronos „Pri útoku sa jeho kód vpísal do nás. Teraz aj my dokážeme meniť realitu.“ Z črepu vedú tri farebné prúdy k hrdinom.
