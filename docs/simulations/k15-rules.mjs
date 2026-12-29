@@ -6,7 +6,11 @@ export const parties=[[0,1,2],[3,1,2],[0,3,2],[0,1,3]]
 export const tradable=k=>k!=='d'&&k!=='x'
 export const sum=xs=>xs.reduce((a,b)=>a+b,0)
 export const over=s=>!s.boss||!sum(s.life)
-export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1}={}){
+export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1,keeper=null}={}){
+ // Optional K1.6.1 Keeper profile. Omitted in the earlier studies.
+ const {hp=112,pressure=15,sweep=9+area,move='normal',delta=0}=keeper||{}
+ assert([hp,pressure,sweep,delta].every(Number.isInteger)&&hp>0&&pressure>0&&sweep>0&&delta>=0)
+ assert(['normal','meeting','signature'].includes(move)&&!(move==='meeting'&&sweep<=delta))
  const slots=parties[team]
  assert([1,2].includes(drawCost))
  assert([4,5,6].includes(handSize)&&[0,1,2].includes(area))
@@ -43,7 +47,12 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
   }
   s.recover=[0,0,0];s.mended=-1
   base.announce(s,handSize)
-  if(s.b&&s.t===2)s.base+=area
+  if(s.b){
+   s.late=s.boss<=Math.floor(hp/2)
+   s.base=[pressure,9,sweep][s.t]+(s.late?3:0)
+   s.attended=0
+   s.signer=indices(s).sort((i,j)=>s.life[j]-s.life[i])[0]
+  }
   s.startLife=sum(s.life)
   if(s.crystal&&alive(s,0))s.sh[a]+=boost
   s.remembered=s.crystal&&alive(s,0);s.crystal=false
@@ -54,6 +63,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
   assert(b===1||(!team&&!prize&&b===0))
   assert(entry.length===3&&entry.every((v,i)=>Number.isInteger(v)&&v>0&&v<=life[i]))
   const s=base.begin(b,seed)
+  if(b)s.boss=hp
   s.life=entry.slice()
   Object.assign(s,{charge:0,fired:0,crystal:false,recover:[0,0,0],fire:[]})
   announce(s);return s
@@ -100,6 +110,11 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    if(passive&&slots[j]===1&&s.e===0){hit(s,boost);s.plus=true}
    s.discard.push(k)
   }
+  if(s.b&&s.t===2){
+   const caster=ulti(k)?Number(k.slice(1)):owner(k)
+   s.attended|=1<<caster
+   s.signer=caster
+  }
   if(passive&&alive(s,3)&&s.mended===-1){
    const i=old.findIndex((v,i)=>s.life[i]>v)
    if(i>=0){s.mended=i;s.recover[i]+=boost}
@@ -108,13 +123,21 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
  function intent(s){
   const {target,force}=base.intent(s)
   const fortify=!s.b&&s.t===2
-  return {target:s.guard&&target.length===1?[slot(0)]:target,
-    force:fortify?0:Math.max(0,force-(s.weak&&up('w')?1:0)),fortify}
+  const targets=s.guard&&target.length===1?[slot(0)]:target
+  const n=fortify?0:Math.max(0,force-(s.weak&&up('w')?1:0))
+  const special=s.b&&s.t===2?move:'normal'
+  const forces=[0,0,0]
+  for(const i of targets){
+   const adjustment=special==='meeting'&&(s.attended&(1<<i))?-delta:
+    special==='signature'&&s.signer===i?delta:0
+   forces[i]=Math.max(0,n+adjustment)
+  }
+  return {target:targets,force:n,forces,fortify,special}
  }
  function resolve(s){
   let tick=0,echo=0,reflected=0
   if(s.boss&&s.burn){const old=s.boss;flame(s);tick=old-s.boss}
-  const {target,force,fortify}=intent(s)
+  const {target,force,fortify,forces,special}=intent(s)
   if(!s.boss)return {tick,echo,reflected,force:0,target:[],fortify:false}
   if(fortify){
    s.interrupted=s.before-s.boss>=18
@@ -123,17 +146,18 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    s.weak=false
    let absorbed=0,blocks=0
    for(const i of target){
-    const block=Math.min(force,s.sh[i])
+    const incoming=forces[i]
+    const block=Math.min(incoming,s.sh[i])
     absorbed+=block
-    if(force>0&&block===force)blocks++
-    s.life[i]=Math.max(0,s.life[i]-force+block)
+    if(incoming>0&&block===incoming)blocks++
+    s.life[i]=Math.max(0,s.life[i]-incoming+block)
    }
    if(blocks&&passive&&alive(s,0))s.crystal=true
    if(s.echo)echo=4*blocks
    if(s.reflect)reflected=Math.min(8,Math.floor(absorbed/2))
    hit(s,echo+reflected)
   }
-  return {tick,echo,reflected,target,force,fortify}
+  return {tick,echo,reflected,target,force,fortify,forces,special}
  }
  function end(s){
   assert(!over(s))

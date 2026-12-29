@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070e19">
+<title>Office Nightmares · K1.6.1 · Deadline Keeper a päť kariet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#040910;color:#fee4ad;font:16px/1.5 system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{position:relative;width:min(100%,182.37vh,1600px);width:min(100%,182.37dvh,1600px);aspect-ratio:1200/658;isolation:isolate}
+canvas{width:100%;height:auto;display:block;touch-action:manipulation}
+button{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;border-radius:4px}
+button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media (hover:hover){button:hover{background:#ffdf9015;box-shadow:inset 0 0 0 1px #fff3ae55}}
+button:active{background:#ffecbe30}
+#loading{position:absolute;inset:30% 0 auto;text-align:center;padding:12px;pointer-events:none}
+#vertical{display:none;margin:0 12px 20px;text-align:center}
+.sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+@media(orientation:portrait){#vertical{display:block}main{display:none}}
+</style></head>
+<body><p id="vertical">Otoč telefón na šírku.</p>
+<main id="lab" aria-label="K1.6.1 – Tréning proti Hydre a Keeperovi">
+<canvas width="1200" height="658" id="board" aria-label="Tréning štartovného balíka"></canvas>
+<div id="controls"></div><div id="status" role="status" class="sr"></div>
+<div id="loading">Načítavam ukážku…<noscript>Otvor súbor v prehliadači s povoleným JavaScriptom.</noscript></div>
+</main><script>/**CODE**/</script></body></html>

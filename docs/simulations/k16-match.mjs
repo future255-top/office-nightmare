@@ -17,11 +17,11 @@ export function entry(life,mode,team){
  return parties[team].map(h=>pool[h])
 }
 export const keeperSeed=seed=>(Math.imul(seed,48271) + 71)>>>0
-export function match({handSize=4,restore='half',area=2,team=0,prize='',seed=53,previous=null}={}){
+export function match({handSize=4,restore='half',area=2,team=0,prize='',seed=53,previous=null,keeper=null}={}){
  assert(restores.includes(restore)&&Number.isSafeInteger(seed)&&seed>0)
  const b=Number(previous!==null)
- const a=training({handSize,team,prize,area})
+ const a=training({handSize,team,prize,area,keeper})
  const hp=b?entry(previous,restore,team):a.life
  const s=a.begin(b,b?keeperSeed(seed):seed,hp)
- return {a,s,hp,seed,handSize,restore,area,team,prize,previous}
+ return {a,s,hp,seed,handSize,restore,area,team,prize,previous,keeper}
 }

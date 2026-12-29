@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K1.6.1 · päť kariet a Keeper
+
+Po rozhodnutí používateľa je základom **5 kariet na začiatku ťahu**. Zostáva doberanie do siedmich a obmedzenie počtom dostupných kariet živých hrdinov. Návrh štyroch z K1.6 už neplatí. Náročnosť riešiť úpravami bossov. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) skúša stabilné pravidlá ruky s meniteľnými HP a akciami Keepera. Obnova polovice straty po Hydre sa tu používa ako skúšobný predpoklad.
+
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
 [Schválené K1.5](docs/K1_5_ULTI_A_ODMENY.md) zostáva základom. [K1.6](docs/K1_6_VYVAZENIE.md) navrhuje skúšku so 4 kartami na začiatku ťahu, 4 energiami, 9 kartami v balíku a limitom 7 v ruke. Po výhre nad Hydrou sa každému vrátane padlých vráti polovica jeho straty HP zaokrúhlená nahor. Nová Elixir v tréningu začína s 34 HP. Bez odmeny sa hrá iba na porovnanie. Žiadny z nových parametrov zatiaľ nie je potvrdený pre kampaň.

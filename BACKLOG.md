@@ -1,11 +1,17 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.6.1 · päť kariet a Keeper
+
+- [x] Rozhodnutie používateľa pre 5 kariet na začiatku ťahu. Ďalšie ladenie smerovať na HP, silu a mechaniky bossov.
+- [x] [K1.6.1](docs/K1_6_1_KEEPER.md) – v samostatnom tréningu porovnať vyššie HP, silnejšie zásahy, Povinnú poradu a Posledný podpis. Pridaná skúška poradia dvoch kariet.
+- [ ] Odohrávať s piatimi kartami. Na mobile posúdiť, či je zmena držiteľa Podpisu zrozumiteľná. Pri 136 HP porovnať Poradu a Podpis s rovnakou zostavou a odmenou. Sledovať Maticový súčin, útok po dobre zvládnutej Hydre a prežitie trojice bez Aegis.
+- [ ] Potvrdiť čísla a útoky pred prenosom do hry. Každý ďalší boss môže mať vlastnú špeciálnu akciu s jasnou odpoveďou hráča.
+
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
 - [x] Používateľ schválil K1.5 vrátane spoločného nabitia 6 a jednej ulti za tím za 2 energie na súboj. Šestnásť starších testovacích kariet tým nezískava finálne schválenie.
 - [x] [K1.6](docs/K1_6_VYVAZENIE.md) – dokončené simulácie veľkosti ruky, prenosu HP, štyroch zostáv, štýlov hry, cien doberania a odmien. Pripravená samostatná skúška s históriou výsledkov.
-- [ ] K1.6 – získať spätnú väzbu z hrania na mobile. Porovnať najmä 4 a 5 kariet na rovnakom rozdaní. Pri 4 kartách zaznamenať ťahy bez možnosti obrany alebo inej rozumnej odpovede.
-- [ ] Porovnať 10 / 13 s 11 / 14 bez Aegis aj s dvojicou Aegis a Elixir. Preveriť hodnotu výmeny Vzorky za Maticový súčin. Hodnoty K1.6 zatiaľ neschvaľovať automaticky a nenasadzovať.
+- [x] Voľba veľkosti ruky uzavretá rozhodnutím pre päť kariet. Ďalšie skúšky odmien a zostáv sa presúvajú do K1.6.1 vyššie.
 
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K1.6.1 · päť kariet a Keeper
+
+[K1.6.1](docs/K1_6_1_KEEPER.md) zachováva 5 kariet, porovnáva 20 nastavení Keepera a pridáva dve nové skúšobné akcie. Tréning zobrazuje budúceho držiteľa Podpisu, účasť na Porade a ohrozenie pádom už pri výbere karty. Umožňuje zopakovať Keepera bez zmeny vstupných HP a odmeny. Zdroj tréningu a kontroly sú v docs/simulations. Bez zmeny herného klienta, zvuku, uloženia alebo nasadenia.
+
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
 [K1.6](docs/K1_6_VYVAZENIE.md) dopĺňa izolovaný simulátor a opakovateľné kontroly. Samostatný tréning vie meniť počet kariet, spôsob liečenia a silu Poslednej uzávierky. Zobrazuje vstupné HP, predpokladaný výsledok a históriu posledných ôsmich bojov v pamäti. Pôvodné hodnoty pre staršie simulácie ostávajú predvolené. Bez úprav herného kódu, produkčnej grafiky, zvuku, uloženia alebo nasadenia.

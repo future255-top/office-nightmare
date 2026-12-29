@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K1.6.1 · päť kariet a Keeper
+
+Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie náročnosti na jednotlivých bossov. Po odohraní potvrdiť pravidlo obnovy HP a profil Keepera. V ďalších súbojoch používať zrozumiteľné špeciálne akcie a avízo následkov. K2 a príprava finálnych animácií ostávajú samostatné kroky. Bez nasadenia.
+
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
 [K1.5](docs/K1_5_ULTI_A_ODMENY.md) je schválené. [K1.6](docs/K1_6_VYVAZENIE.md) má výsledky simulácií a samostatný tréning pripravený pre hráčov. Nasleduje vyhodnotenie hrania, výber počtu kariet, liečenia a sily druhého bossa. K2 až po výbere mechaník, každá finálna karta dostane vlastnú rozpoznateľnú animáciu. Pauza nasadenia ostáva v platnosti.

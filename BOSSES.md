@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-29 – K1.6.1 · päť kariet a Keeper
+
+[K1.6.1](docs/K1_6_1_KEEPER.md) ponecháva Hydru na 80 HP a schválený Nadčas B. V samostatnom tréningu možno zvoliť 112 až 160 HP a štyri profily Keepera. Predvolený návrh má 136 HP, fázu II od 68 HP a na treťom mieste Posledný podpis. Za 8 zasiahne všetkých a poslednému aktívnemu hrdinovi pridá 8 v tom istom zásahu. Alternatívna Povinná porada dá 15 každému a zníži vlastný zásah aktívnemu hrdinovi o 6. Obe akcie reagujú aj na ulti. V druhej fáze sa zásahy zvýšia o 3. Zatiaľ ide o alternatívy na skúšku.
+
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
 [K1.6](docs/K1_6_VYVAZENIE.md) zachováva jednoduchú Hydru, Keeperových 112 HP, Tlak termínu, hranicu 56 HP a schválený Nadčas B. V samostatnom tréningu sa dá porovnať tretí útok Posledná uzávierka za 9 / 12, 10 / 13 alebo 11 / 14 na každého. Hodnoty 11 / 14 sú návrhom na vyskúšanie. Zostava bez Aegis je pri nich výrazne krehkejšia.
