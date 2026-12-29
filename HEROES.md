@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## Nox a Hex – charakteristické predmety (29.12.2026)
+- **Nox:** dvojica magických dýk (výslovná požiadavka používateľa), tematicky tieňová mágia, konkrétny vizuál ešte predložiť na schválenie.
+- **Hex:** zamknutá magická knižka a runy podľa schváleného R2. Žiadne dýky.
+
 ## Charakteristické fantasy prvky – doplnenie 29.12.2026
 - **Nexus:** používateľ výslovne požaduje kúzelnú palicu ako charakteristický predmet. Jej dizajn, výtvarný koncept a VFX čakajú na schválenie; pôvodná rola sieťovej podpory/liečenia zachovaná.
 - **Volt:** blesková mágka, elektrina, blesky a reťazový blesk podľa existujúcej 1.x identity. Konkrétny vzhľad a prenos do 2.0 ostávajú otvorené.
