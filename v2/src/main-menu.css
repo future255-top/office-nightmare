@@ -1,32 +1,26 @@
-/* I4.1: original R5 canvas with live hit areas, not a second recreated logo. */
+/* I4.V1: approved R6 image, all six frames occupy the original art. */
 .battle-shell[data-screen]:not([data-screen="battle"]) > :not(.front-menu){visibility:hidden;pointer-events:none}
 .front-menu{position:absolute;inset:0;z-index:20;overflow:hidden;background:#081525;color:#fff0c8}
 .menu-home,.menu-panel{position:absolute;inset:0}
 .menu-home{overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#234638,#101c2c 60%,#070d17)}
 .menu-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-.menu-hit{position:absolute;left:9.25%;width:21.5%;height:8.45%;padding:0;background:linear-gradient(#15283f,#07111d);border:2px solid #d5ab59;border-radius:7px;box-shadow:0 2px 6px #000b;font-family:Georgia,serif;font-weight:700;letter-spacing:.025em;font-size:clamp(12px,1.9cqw,31px);color:#ffe7a7;text-shadow:0 2px 2px #000;text-transform:uppercase}
-.menu-home[data-art="ready"] .menu-hit:not(.menu-extra){color:transparent;text-shadow:none;background:transparent;border-color:transparent;box-shadow:none}
+.menu-hit{position:absolute;left:7.8%;width:20.05%;height:7.75%;padding:0;background:linear-gradient(#15283f,#07111d);border:2px solid #d5ab59;border-radius:7px;box-shadow:0 2px 6px #000b;font-family:Georgia,serif;font-weight:700;letter-spacing:.025em;font-size:clamp(12px,1.85cqw,31px);color:#ffe7a7;text-shadow:0 2px 2px #000;text-transform:uppercase}
+.menu-home[data-art="ready"] .menu-hit{color:transparent;text-shadow:none;background:transparent;border-color:transparent;box-shadow:none}
 .menu-home[data-art="ready"] .menu-hit:hover:not(:disabled),.menu-home[data-art="ready"] .menu-hit:focus-visible:not(:disabled){background:#ffde8a16;box-shadow:0 0 15px #f4bc5d88,inset 0 0 13px #f4bc5d44;border-color:#ffe7a7}
-.menu-home[data-art="ready"] .menu-hit:disabled{background:#07121c88;border-color:#7e765e66;box-shadow:none}
+.menu-home[data-art="ready"] .menu-hit:disabled{background:#07121c99;border-color:transparent;box-shadow:none;clip-path:polygon(5% 0,95% 0,100% 20%,100% 80%,95% 100%,5% 100%,0 80%,0 20%)}
 .menu-home[data-art="fallback"] .menu-art{display:none}
 .menu-home[data-art="fallback"]::before{content:'OFFICE NIGHTMARES';position:absolute;top:8%;left:5%;width:40%;font:bold clamp(21px,4cqw,70px)/1.1 Georgia,serif;color:#f8d48c;text-align:center}
-.menu-hit[data-menu="continue"]{left:8.8%;width:22.6%;height:10.4%;top:34.6%}
-.menu-hit[data-menu="new"]{top:51.9%}
-.menu-hit[data-menu="heroes"]{top:62.5%}
-.menu-hit[data-menu="map"]{top:72.4%}
-.menu-hit[data-menu="settings"]{top:82.5%}
-.menu-progress{position:absolute;top:45.8%;left:15.5%;width:9.9%;height:3.05%;display:grid;place-items:center;background:linear-gradient(90deg,transparent 0%,#101924 9%,#101924 91%,transparent 100%);font:700 clamp(10px,1.45cqw,23px)/1 Georgia,serif;color:#ffe5a0;white-space:nowrap;text-shadow:0 1px 3px #000}
-/* Sixth button follows the exact beveled gold/navy R5 button language.
-   No altered illustration, flat rectangle, or mismatched rounded corners. */
-.menu-extra{left:9.35%;width:21.15%;top:91.65%;height:7.35%;font-size:clamp(10px,1.54cqw,24px);letter-spacing:.015em;border:0;border-radius:0;isolation:isolate;box-shadow:none;background:linear-gradient(180deg,#f3ce79 0%,#a37229 16%,#c7a261 50%,#6e4714 85%,#d1a153 100%);clip-path:polygon(5% 0,95% 0,100% 24%,100% 42%,98.3% 50%,100% 58%,100% 76%,95% 100%,5% 100%,0 76%,0 58%,1.7% 50%,0 42%,0 24%);filter:drop-shadow(0 2px 3px #000b);color:#e8c984}
-.menu-extra::before,.menu-extra::after{content:'';position:absolute;pointer-events:none;clip-path:polygon(4.5% 0,95.5% 0,100% 24%,100% 42%,98.3% 50%,100% 58%,100% 76%,95.5% 100%,4.5% 100%,0 76%,0 58%,1.7% 50%,0 42%,0 24%);z-index:-1}
-.menu-extra::before{inset:clamp(1px,.12cqw,2px);background:#1a1109}
-.menu-extra::after{inset:clamp(2px,.27cqw,4px);background:linear-gradient(180deg,#b38a39,#785115 43%,#c3a15d);box-shadow:inset 0 0 0 1px #684717}
-.menu-extra>span{position:absolute;inset:clamp(3px,.38cqw,6px);display:grid;place-items:center;white-space:nowrap;clip-path:polygon(4% 0,96% 0,100% 22%,100% 42%,98.3% 50%,100% 58%,100% 78%,96% 100%,4% 100%,0 78%,0 58%,1.7% 50%,0 42%,0 22%);background:radial-gradient(ellipse at 50% 25%,#142535,#07121c 75%);text-shadow:0 2px 2px #000;color:#ffe1a0;box-shadow:inset 0 1px 5px #0009}
-.menu-home[data-art="ready"] .menu-extra:hover:not(:disabled),.menu-home[data-art="ready"] .menu-extra:focus-visible:not(:disabled){background:linear-gradient(#ffe49b,#b57d2d);filter:drop-shadow(0 0 5px #ffd78d)}
-.menu-extra:hover>span,.menu-extra:focus-visible>span{background:radial-gradient(ellipse at 50% 25%,#263d48,#0a1927 75%)}
+/* Coordinates measured on the 1672×941 approved R6 artwork. One native
+   hit area per existing frame, including the sixth frame. */
+.menu-hit[data-menu="continue"]{left:7.8%;width:20.05%;height:8.9%;top:26.15%}
+.menu-hit[data-menu="new"]{top:36.85%}
+.menu-hit[data-menu="heroes"]{top:46.55%}
+.menu-hit[data-menu="map"]{top:56.15%}
+.menu-hit[data-menu="settings"]{top:65.55%}
+.menu-hit[data-menu="guide"]{top:75.05%}
+.menu-progress{position:absolute;top:85%;left:7.8%;width:20.05%;height:3.2%;display:grid;place-items:center;pointer-events:none;background:linear-gradient(90deg,transparent,#081525bb 20%,#081525bb 80%,transparent);font:700 clamp(10px,1.45cqw,23px)/1 Georgia,serif;color:#ffe5a0;white-space:nowrap;text-shadow:0 2px 3px #000}
 .menu-fullscreen{position:absolute;right:2%;bottom:3%;min-height:32px;padding:5px 12px;border:1px solid #a68e58;border-radius:5px;background:#0a1a2cde;color:#f9e3b2;font-size:clamp(11px,1.25cqw,18px)}
-.menu-status{position:absolute;left:6.3%;top:49%;width:27%;text-align:center;margin:0;font:600 clamp(9px,1.05cqw,15px)/1.15 system-ui;color:#ffe0a2;text-shadow:0 1px 3px #000}
+.menu-status{position:absolute;left:5.7%;top:89%;width:24.25%;text-align:center;margin:0;font:600 clamp(9px,1.05cqw,15px)/1.15 system-ui;color:#ffe0a2;text-shadow:0 1px 3px #000}
 .menu-panel{background:linear-gradient(115deg,#101d30e8,#071320f5),var(--menu-art) center/cover;display:flex;flex-direction:column;gap:clamp(5px,1cqw,14px);padding:clamp(8px,2cqw,25px) clamp(10px,3cqw,40px);overflow:auto;font-size:clamp(13px,1.5cqw,19px)}
 .menu-panel-head{display:flex;align-items:center;gap:2cqw;border-bottom:1px solid #a68148;padding-bottom:clamp(4px,.75cqw,12px);flex:none}
 .menu-panel h2{margin:0;color:#ffe1a0;font:bold clamp(19px,2.7cqw,38px)/1.15 Georgia,serif}

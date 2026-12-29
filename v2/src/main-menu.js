@@ -4,10 +4,10 @@ import {DEFAULT_TEAM} from './game/campaign.js';
 import {menuCanEdit as canEdit,menuContinueDestination,menuDraft,menuToggleTeam,menuBossVisible,menuCanStart} from './game/menu-state.js';
 import {cardArt, bossArt} from './illustrated-art.js';
 import {effectText} from './battle-card-ui.js';
-import menuArt from './art/menu/menu-r5.png';
+import menuArt from './art/menu/menu-r6.png';
 import rosterArt from './art/menu/roster-r3.png';
 
-/** The approved R5 image remains unmodified; buttons occupy the exact artwork
+/** The approved R6 image remains unmodified; all six buttons occupy the exact artwork
  * positions. Panels read the authoritative session and never invent progress. */
 export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onFullscreen, onError, sound}) {
   const root=document.getElementById('front-menu');

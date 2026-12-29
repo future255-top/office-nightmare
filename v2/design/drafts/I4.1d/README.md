@@ -1,6 +1,6 @@
 # I4.1d/e – vizuálne návrhy na spoločné schválenie (29.12.2026)
 
-**Návrhy, nie aktívne assety.** V používateľovom poslednom zadaní je výslovná podmienka: najprv všetky neodsúhlasené grafické návrhy dokončiť a schváliť, až potom implementovať. Tento prehľad nemá vplyv na publikovanú hru. Zobrazené statické čísla sú maketa, engine je zdroj pravdy.
+**29.12.2026 výslovne schválené všetky návrhy vrátane Chronos R2.** Táto stránka archivuje referencie, nie produkčné sprity; implementácia po jednotlivých checkpointoch (I4.V1 menu R6 hotové, ďalšie otvorené). Zobrazené statické čísla sú maketa, engine je zdroj pravdy.
 
 ## 1. Boj: karty, kúzla v rukách a výber spojenca
 

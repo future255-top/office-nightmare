@@ -15,8 +15,8 @@
 
 ## Vizuálna schvaľovacia brána I4.V (29.12.2026)
 - I4.1c: technická menu audio korekcia nasadená. Štyri návrhy v `v2/design/drafts/I4.1c/` sú podklady na schválenie, nie aktívne herné assety.
-- I4.1d/e: dokončené návrhy na vizuálne schválenie v `v2/design/drafts/I4.1d/`: bojové karty a iba intenzívne modré kruhy pod spojencami, nový víťazný panel s odmenami, tri 3,2 s animácie (Chronos R2 s príveskom vo všetkých 16 snímkach). Žiadna runtime implementácia. Starý ally square a Chronos R1 zamietnuté; ostatné návrhy čakajú na schválenie.
-- **Používateľ musí schváliť návrhy pred zmenou vizuálu.** Postup po schválení: R6 menu → jednotné rámy kariet → targeting a Hydra ward → hrdinské idle/charge/release kúzla (po jednom hrdinovi) → I4.2a odmeny. Herné hodnoty, ceny a efekty z engine sa nemenia podľa makiet.
+- I4.1d/e: dokončené návrhy na vizuálne schválenie v `v2/design/drafts/I4.1d/`: bojové karty a iba intenzívne modré kruhy pod spojencami, nový víťazný panel s odmenami, tri 3,2 s animácie (Chronos R2 s príveskom vo všetkých 16 snímkach). Žiadna runtime implementácia. Starý ally square a Chronos R1 zamietnuté; ostatné návrhy následne výslovne schválené 29.12.2026.
+- **29.12.2026 všetky aktuálne návrhy výslovne schválené.** I4.V1 R6 menu implementované/testované. Ďalej I4.V2 jednotné rámy kariet → I4.V3 targeting a Hydra ward → I4.V4 hrdinské idle/charge/release kúzla (po jednom hrdinovi) → I4.2a odmeny. Herné hodnoty, ceny a efekty z engine sa nemenia podľa makiet.
 
 ## Poradie najbližších podblokov po mobilnom playteste 29.12.2026
 1. I4.1a/b – korekcie podľa používateľa: R3/formácia/hudba, zladenie R5 príručky, prirodzené proporcie a väčšia hĺbka arény a bossa, nový štítový efekt. Implementované, 105/105 unit + browser/offline QA; mobilný retest otvorený.
