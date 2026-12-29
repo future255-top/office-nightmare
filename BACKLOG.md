@@ -1,8 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – A0 – vrstvy bojiska R2.1
+[Skúšobná scéna](v2/lab/a01) obsahuje samostatné vrstvy z R2.1, kontaktné body a skúšku udalostí pre Súčet hodnôt. Záloha 00d4c01a. Overené porovnanie vybraných oblastí predlohy, kontrola stavu 80 → 66 a 120 testov. V13 a zvuk nezmenené.
+- [ ] Po ukážke potvrdiť vizuálny štandard.
+
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.
-- [ ] A0 – kontrolný záber R2.1 a oddelené vrstvy.
+- [x] A0 – kontrolný záber R2.1 a oddelené vrstvy.
 - [ ] A1 – skúšobná sekvencia Chronos a Hydra na schválenie.
 
 ## 2026-12-29 – Schválená šablóna všetkých súbojov

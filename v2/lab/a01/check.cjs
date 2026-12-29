@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict')
+const {load,reference}=require('./platform.cjs')
+const hash=require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(reference)).digest('hex')
+assert.equal(hash,'f1df4a280be18668833388f817abd61c901053e6079fefc0b00edbe88d3e233b')
+async function test(){
+ const {encounter}=await import('./encounter.js')
+ const e=encounter()
+ assert.deepEqual(e.before.hand,['ember-odchylka','chrono-rez','aegis-validacia','ember-pretazenie','chrono-prepocet'])
+ assert.deepEqual([e.before.boss.hp,e.after.boss.hp,e.after.energy,e.cast.duration,e.hit.kind],[80,66,2,3200,'hit'])
+ const {layers:a,c}=await load()
+ const regions=[[0,0,1672,78],[0,586,1672,355],[330,326,195,254],[1122,370,210,210],[730,538,180,25],[801,331,28,30],[883,264,40,28],[824,453,12,16]]
+ const sample=()=>regions.map(r=>Buffer.from(c.getImageData(...r).data))
+ c.drawImage(a.art,0,0)
+ const target=sample()
+ a.still(c)
+ const stats=sample().map((buf,i)=>buf.reduce((n,x,k)=>n+Math.abs(x-target[i][k]),0)/buf.length)
+ console.log('Mean absolute RGBA errors, HUD, allies, feet, hair, crest, charm',stats)
+ assert(stats.every((x,i)=>x<(i<2?.001:1.5)))
+ console.log('R2.1 / A0 passed')
+}
+test().catch(err=>{console.error(err);process.exitCode=1})
