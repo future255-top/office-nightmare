@@ -1,7 +1,9 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] Vizuálny roster / všetkých 10: civilná aj magická súhrnná predloha výslovne schválená 29.12.2026; referencie a kontrolné súčty v HEROES.md. Produkčné assety a integrácia ostávajú samostatné otvorené podbloky.
+
 - [x] Vizuálny roster / Volt, Nexus, Nox: R2 koncept výslovne schválený 29.12.2026, podrobnosti v HEROES.md. Predchádzajúce požiadavky na návrh palice/dýk a bleskov splnené v koncepte.
-- [ ] Vizuálny roster / Volt, Nexus, Nox: po MVP vyrobiť produkčné pózy, VFX (blesky, palica, dýky), karty, integrovať a otestovať. Dve súhrnné civilné/magické predlohy všetkých 10 pripravené na posúdenie; bez rozšírenia MVP.
+- [ ] Vizuálny roster / Volt, Nexus, Nox: po MVP vyrobiť produkčné pózy, VFX (blesky, palica, dýky), karty, integrovať a otestovať. Dve súhrnné civilné/magické predlohy všetkých 10 schválené; bez rozšírenia MVP.
 
 - [ ] Vizuálny roster / Nox: navrhnúť dvojicu charakteristických tieňových dýk a civilný outfit, vizuálne schváliť pred produkciou. Hex R2 zachovať s knižkou, bez dýk.
 
