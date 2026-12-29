@@ -1,5 +1,10 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – Schválená šablóna všetkých súbojov
+[Bojisko R2.1](docs/visuals/bojisko-R2.1.png) je finálna predloha R2 s kryštálom priamo v dlani Aegis. Nahrádza návrh R1. Nasadenie pozastavené na pokyn používateľa. Súkromný playtest zostáva vo verzii 13.
+
+Pri každom bossovi zachovať väčšiu arénu, kompaktný spodný panel približne vo štvrtine výšky, menšie karty v jednom rade, ukazovatele životov, avízo útoku a tmavomodré tlačidlá so zlatým rámovaním podľa menu R6. Prostredie a boss sa menia podľa súboja. Kúzla ukotviť v dlaniach postáv.
+
 ## 2026-12-29 – P12.2 Prvá záchrana R2
 - Podľa používateľa je schválené hlavné menu R6 základom tlačidiel naprieč hrou. Na nových stránkach aj kartách opakovane používať rovnaký tmavomodrý rám so zlatou dvojlinkou a zrezanými rohmi, zlaté pätkové popisy a rozžiarený jantárový aktívny stav. Referencia v prologue-prototypes/story02/scene.html. Zachovať nenápadné ovládanie počas prehrávania a polygonálnu typografiu dialógov.
 

@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – Schválená šablóna všetkých súbojov
+[Bojisko R2.1](docs/visuals/bojisko-R2.1.png) je finálna predloha R2 s kryštálom priamo v dlani Aegis. Nahrádza návrh R1. Nasadenie pozastavené na pokyn používateľa. Súkromný playtest zostáva vo verzii 13.
+
+Pri každom bossovi zachovať väčšiu arénu, kompaktný spodný panel približne vo štvrtine výšky, menšie karty v jednom rade, ukazovatele životov, avízo útoku a tmavomodré tlačidlá so zlatým rámovaním podľa menu R6. Prostredie a boss sa menia podľa súboja. Kúzla ukotviť v dlaniach postáv.
+
 ## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
 R2 je súčasťou novej hry. Ďalej otestovať Android a postupne doplniť zostávajúcich šesť bojových postáv.
 

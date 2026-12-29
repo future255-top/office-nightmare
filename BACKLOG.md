@@ -1,8 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – Schválená šablóna všetkých súbojov
+[Bojisko R2.1](docs/visuals/bojisko-R2.1.png) je finálna predloha R2 s kryštálom priamo v dlani Aegis. Nahrádza návrh R1. Nasadenie pozastavené na pokyn používateľa. Súkromný playtest zostáva vo verzii 13.
+
 ## 2026-12-29 – P12.4 · Portál v prológu č. 2
 Súkromná verzia 13. Žiara sleduje škáru pri kľučke až po prah vrátane priblíženia. Záloha v12. Prešlo 120 testov, produkčný build a vizuálna kontrola záberu pri 7,18 s v Chrome. Nové bojisko R1 je len obrazový návrh a čaká na schválenie.
-- [ ] Po schválení zjednotiť bojisko, karty a tlačidlá s menu R6.
+- [x] Schválená predloha R2.1 pre všetky boje.
+- [ ] Implementácia a mobilné testy R2.1. Nasadiť až na ďalší pokyn.
 
 ## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
 - [x] Rámy R6, druhá skladba, herné potvrdenie, Prológ č. 2, zámok Elixir a obnova celej obrazovky pri geste.

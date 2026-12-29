@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Schválená šablóna všetkých súbojov
+[Bojisko R2.1](docs/visuals/bojisko-R2.1.png) je finálna predloha R2 s kryštálom priamo v dlani Aegis. Nahrádza návrh R1. Nasadenie pozastavené na pokyn používateľa. Súkromný playtest zostáva vo verzii 13.
+
 ## 2026-12-29 – P12.4 · Portál v prológu č. 2
 Súkromná verzia 13. Žiara sleduje škáru pri kľučke až po prah vrátane priblíženia. Záloha v12. Prešlo 120 testov, produkčný build a vizuálna kontrola záberu pri 7,18 s v Chrome. Nové bojisko R1 je len obrazový návrh a čaká na schválenie.
 
