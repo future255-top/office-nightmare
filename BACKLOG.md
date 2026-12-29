@@ -1,9 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
+
+- [x] Zaznamenať schválenie A3.2. V [A3.3](docs/A3_3_SUCET_HODNOT.md) porovnať Súčet hodnôt samostatne, po Prehriatí, proti štítu a na úrovni II. Preveriť aj porážku bossa pred posledným efektom.
+- [ ] Po schválení A3.3 pripraviť A3.4 · Časová ozvena. Otestovať nulový bonus, útok pod stropom aj nad stropom 5, prerušenie vloženou kartou, nový ťah a oba stupne. Zobraziť len oprávnenú časť priameho útoku.
+- [ ] V integrácii A3.3 používať skutočné udalosti boja. Overiť blok a stratu HP pri čiastočnom krytí, prípad štyroch dávok, ukončenie animácie pri porážke a výkon na mobile.
+
 ## 2026-12-30 – A3.2 · Chronos a Požičaný čas
 
 - [x] Potvrdiť päť kariet po [K2.12d](docs/K2_12D_LADENIE.md) a pripraviť [A3.2](docs/A3_2_POZICANY_CAS.md) vrátane úrovne II, ceny, čistého zisku a dlhu.
-- [ ] Po schválení A3.2 pripraviť A3.3 · Súčet hodnôt. Zvlášť ukázať priamy zásah cez štít a odpálenie horenia. Bez horenia nehrať druhú časť.
+- [x] Po schválení A3.2 pripraviť A3.3 · Súčet hodnôt. Zvlášť ukázať priamy zásah cez štít a odpálenie horenia. Bez horenia nehrať druhú časť.
 - [ ] Pri integrácii prepojiť cieľ letu s aktuálnou polohou ukazovateľa energie. Overiť rôzne ruky, pauzu, prerušenie a návrat, znížený pohyb a plynulosť na zariadení. Pozíciu hlásenia o dlhu prispôsobiť voľnému priestoru.
 
 ## 2026-12-30 – Android aplikácia · R5/1

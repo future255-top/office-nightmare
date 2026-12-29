@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
+
+Používateľ schválil [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). [A3.3](docs/A3_3_SUCET_HODNOT.md) čaká na posúdenie. Chronos spojí čísla z oboch dlaní do Σ. Priamy zásah, odpálenie horenia a Presný súčet majú samostatné reakcie. Štyri ukážky v poradí videa odoberú Hydre 10, 20, 9 a 22 HP. Tretia odstráni aj jej štít 11. Úroveň II pri Hydre je iba porovnanie.
+
+Prešlo 8 640 kombinácií stavov, 1 436 kontrol spojenia postavy, 360 kontrol prívesku a topánok, opakované prehratie snímok a režim obmedzeného pohybu. Prešli A3.2, K2.1, K2.3, K2.8, K2.11, K2.12d aj 120 testov klienta. Po schválení nasleduje A3.4 · Časová ozvena. Bez nasadenia a zásahu do hry.
+
 ## 2026-12-30 – A3.2 · Chronos a Požičaný čas
 
 Používateľ schválil [K2.12d](docs/K2_12D_LADENIE.md). [A3.2](docs/A3_2_POZICANY_CAS.md) čaká na posúdenie. Chronos oboma rukami roztočí ciferník dozadu. Dva alebo tri kryštály letia k energii tímu. Po zaplatení jednej energie získa tím navyše 1 alebo 2 a v ďalšom ťahu začne s 3 zo 4. Úroveň II pri Hydre slúži iba na porovnanie.

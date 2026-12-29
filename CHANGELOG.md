@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.3 · Chronos a Súčet hodnôt
+
+Schválená [A3.2 · Požičaný čas](docs/A3_2_POZICANY_CAS.md). Samostatná animácia [A3.3](docs/A3_3_SUCET_HODNOT.md) obsahuje obojručné zoslanie znaku Σ, samostatné odpálenie dávok ohňa, zásah Presného súčtu, reakcie Hydry a priehľadný štít so zobrazením jeho zostatku. Náhľad vynechá ďalší projektil po porážke. Zdroj aj testy sú v `docs/simulations/a33-*`. Klient, nasadenie, hudba a uložené kampane ostali bez zmeny.
+
 ## 2026-12-30 – A3.2 · Chronos a Požičaný čas
 
 Schválené nastavenie [K2.12d](docs/K2_12D_LADENIE.md) a krátke texty piatich kariet. [A3.2](docs/A3_2_POZICANY_CAS.md) pridáva do samostatnej ukážky kresbu karty I a II, obojručné kúzlo, prenos energie a výsledný dlh. Opravené presvitanie efektu do hornej lišty a posun karty pri obmedzenom pohybe. Zdroj, kontrola a export sú v `docs/simulations/a32-*`. Bez zmien v `v2/` a bez nasadenia.

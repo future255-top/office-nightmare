@@ -1,6 +1,6 @@
 # A3.2 · Chronos a Požičaný čas
 
-30. 12. 2026 · **Animácia na posúdenie.** Pravidlá [K2.11](K2_11_POZICANY_CAS.md) a nastavenie [K2.12d](K2_12D_LADENIE.md) sú schválené. Ukážka beží samostatne. Hra, zvuky, uložené kampane a nasadenie ostali bez zmeny.
+30. 12. 2026 · **Používateľ schválil animáciu oboch úrovní.** Pravidlá [K2.11](K2_11_POZICANY_CAS.md) a nastavenie [K2.12d](K2_12D_LADENIE.md) sú schválené. Ukážka beží samostatne. Hra, zvuky, uložené kampane a nasadenie ostali bez zmeny.
 
 ![Chronos vytvára ciferník medzi prúdmi z oboch dlaní na bojisku R2.1, úroveň II](visuals/a32-loan.webp)
 
@@ -39,4 +39,4 @@ node a32-film.mjs /tmp/office-a32 --preview
 bash a32-export.sh /tmp/office-a32
 ```
 
-[Export](simulations/a32-export.sh) vytvorí plnú a mobilnú verziu. Video slúži na schválenie pohybu. Po schválení nasleduje A3.3 · Súčet hodnôt.
+[Export](simulations/a32-export.sh) vytvorí plnú a mobilnú verziu. Video slúži na schválenie pohybu. Nadväzuje [A3.3 · Súčet hodnôt](A3_3_SUCET_HODNOT.md).
