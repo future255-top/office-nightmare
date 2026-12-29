@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K1.6 · vyváženie súbojov
+
+[Schválené K1.5](docs/K1_5_ULTI_A_ODMENY.md) zostáva základom. [K1.6](docs/K1_6_VYVAZENIE.md) navrhuje skúšku so 4 kartami na začiatku ťahu, 4 energiami, 9 kartami v balíku a limitom 7 v ruke. Po výhre nad Hydrou sa každému vrátane padlých vráti polovica jeho straty HP zaokrúhlená nahor. Nová Elixir v tréningu začína s 34 HP. Bez odmeny sa hrá iba na porovnanie. Žiadny z nových parametrov zatiaľ nie je potvrdený pre kampaň.
+
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
 Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.

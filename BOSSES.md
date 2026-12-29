@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-29 – K1.6 · vyváženie súbojov
+
+[K1.6](docs/K1_6_VYVAZENIE.md) zachováva jednoduchú Hydru, Keeperových 112 HP, Tlak termínu, hranicu 56 HP a schválený Nadčas B. V samostatnom tréningu sa dá porovnať tretí útok Posledná uzávierka za 9 / 12, 10 / 13 alebo 11 / 14 na každého. Hodnoty 11 / 14 sú návrhom na vyskúšanie. Zostava bez Aegis je pri nich výrazne krehkejšia.
+
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
 Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá. Tento smer má prednosť pred starším porovnaním A/B. V [tréningu K1.5](docs/K1_5_ULTI_A_ODMENY.md) aj použitie ulti môže minúť poslednú energiu a zmeniť avízo skôr, než hráč potvrdí výber. Produkčná hra ostáva nezmenená.

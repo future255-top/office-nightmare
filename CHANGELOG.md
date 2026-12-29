@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K1.6 · vyváženie súbojov
+
+[K1.6](docs/K1_6_VYVAZENIE.md) dopĺňa izolovaný simulátor a opakovateľné kontroly. Samostatný tréning vie meniť počet kariet, spôsob liečenia a silu Poslednej uzávierky. Zobrazuje vstupné HP, predpokladaný výsledok a históriu posledných ôsmich bojov v pamäti. Pôvodné hodnoty pre staršie simulácie ostávajú predvolené. Bez úprav herného kódu, produkčnej grafiky, zvuku, uloženia alebo nasadenia.
+
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
 Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.

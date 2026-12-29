@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K1.6 · vyváženie súbojov
+
+[K1.5](docs/K1_5_ULTI_A_ODMENY.md) je schválené. [K1.6](docs/K1_6_VYVAZENIE.md) má výsledky simulácií a samostatný tréning pripravený pre hráčov. Nasleduje vyhodnotenie hrania, výber počtu kariet, liečenia a sily druhého bossa. K2 až po výbere mechaník, každá finálna karta dostane vlastnú rozpoznateľnú animáciu. Pauza nasadenia ostáva v platnosti.
+
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
 [K1.5 · Pasívky, ulti a odmeny](docs/K1_5_ULTI_A_ODMENY.md) je pripravený na vyskúšanie. Schválený variant Nadčasu B ostáva základom testov druhého bossa. Nasleduje K1.6 s rôznymi veľkosťami ruky, zostavami a vplyvom odmeny. Obťažnosť merať aj podľa ceny chýb a strát hrdinov. K2 až po výbere mechaník. Bez nasadenia.

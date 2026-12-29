@@ -1,5 +1,9 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – K1.6 · vyváženie súbojov
+
+Používateľ schválil [K1.5](docs/K1_5_ULTI_A_ODMENY.md). [K1.6](docs/K1_6_VYVAZENIE.md) porovnáva 4, 5 a 6 kariet, obnovu HP, štyri zostavy, cenu doberania, odmeny a tri sily Poslednej uzávierky. V samostatnom tréningu K1_6_Vyvazenie.html možno zopakovať rozdanie a porovnať posledných osem výsledkov. Na skúšku odporúčame 4 karty, 4 energie, doplnenie polovice straty a Keeperovu uzávierku 11 / 14. Tieto čísla čakajú na odohranie a schválenie. Nasadená verzia 13 ostáva bez zmien.
+
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
 Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.

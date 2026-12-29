@@ -1,4 +1,4 @@
-// Only for the K1.4 and K1.4.1 desktop simulations. No game state, storage or network.
+// Offline training simulations only. No game state, storage or network.
 import assert from 'node:assert/strict'
 
 export function makeArena({
@@ -37,13 +37,13 @@ function begin(b,seed){
  const s={b,rng:Math.imul(seed,2654435761)>>>0,life:life.slice(),boss:b?112:80,ward:0,burn:0,weak:false,prev:-1,pile:[],hand:[],discard:deck.slice(),turn:0}
  return s
 }
-function announce(s){
+function announce(s,handSize=5){
  s.t=s.turn++%3
  s.target=action(s.b,s.t,s.life,s.prev)
  if(s.b&&s.t===0)s.prev=s.target[0]
  s.base=(s.b?[15,9,9]:[13,8,0])[s.t]+(s.b&&s.boss<=56?3:0)
  s.e=4;s.sh=[0,0,0];s.before=s.boss;s.echo=false
- draw(s,5)
+ draw(s,handSize)
  const expected=deck.filter(k=>s.life[owner(k)]>0)
  const dealt=[...s.pile,...s.discard,...s.hand]
  assert(expected.length===dealt.length && expected.every(c=>dealt.includes(c)))

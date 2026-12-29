@@ -1,11 +1,17 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.6 · vyváženie súbojov
+
+- [x] Používateľ schválil K1.5 vrátane spoločného nabitia 6 a jednej ulti za tím za 2 energie na súboj. Šestnásť starších testovacích kariet tým nezískava finálne schválenie.
+- [x] [K1.6](docs/K1_6_VYVAZENIE.md) – dokončené simulácie veľkosti ruky, prenosu HP, štyroch zostáv, štýlov hry, cien doberania a odmien. Pripravená samostatná skúška s históriou výsledkov.
+- [ ] K1.6 – získať spätnú väzbu z hrania na mobile. Porovnať najmä 4 a 5 kariet na rovnakom rozdaní. Pri 4 kartách zaznamenať ťahy bez možnosti obrany alebo inej rozumnej odpovede.
+- [ ] Porovnať 10 / 13 s 11 / 14 bez Aegis aj s dvojicou Aegis a Elixir. Preveriť hodnotu výmeny Vzorky za Maticový súčin. Hodnoty K1.6 zatiaľ neschvaľovať automaticky a nenasadzovať.
+
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
 - [x] Používateľ schválil Nadčas B. Pri zostatku energie Keeper zasiahne jedného za 9 alebo 12, pri 0 energie každého za 5 alebo 8 podľa fázy. Hydra zostáva jednoduchá.
 - [x] [K1.5 · Pasívky, ulti a odmeny](docs/K1_5_ULTI_A_ODMENY.md) – návrh a skúška prvých štyroch hrdinov vrátane kontroly posledného útoku a porovnania II s NEW.
-- [ ] Vyhodnotiť spätnú väzbu na spoločné nabitie, limit jednej ulti na súboj, hodnoty pasívok a výmenu kariet. Potvrdiť efekty pred produkciou animácií.
-- [ ] K1.6 – porovnať 4, 5 a 6 kariet, tempo s odmenou aj bez nej, prenos zdravia a rôzne štýly hrania. Udržať Hydru ľahkú a Nadčas B. Pri Keeperovi preveriť najmä rozdiel medzi zostavami s Aegis a bez nej a cenu doberania kariet. Pridať skúšku s hráčmi.
+- [x] Schválenie smeru K1.5 a porovnanie pravidiel v simulátore K1.6. Skúška s hráčmi a finálne potvrdenie kariet ostávajú otvorené vyššie.
 
 ## 2026-12-29 – K1.4.1 · prvá výmena
 

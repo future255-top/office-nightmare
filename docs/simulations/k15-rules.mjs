@@ -6,8 +6,10 @@ export const parties=[[0,1,2],[3,1,2],[0,3,2],[0,1,3]]
 export const tradable=k=>k!=='d'&&k!=='x'
 export const sum=xs=>xs.reduce((a,b)=>a+b,0)
 export const over=s=>!s.boss||!sum(s.life)
-export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1}={}){
+export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1}={}){
  const slots=parties[team]
+ assert([1,2].includes(drawCost))
+ assert([4,5,6].includes(handSize)&&[0,1,2].includes(area))
  assert(slots&&Number.isInteger(cap)&&cap>=0)
  assert(prize[0]!=='*'||tradable(prize[1]))
  const up=k=>prize==='+'+k
@@ -17,7 +19,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
  const slot=h=>slots.indexOf(h)
  const alive=(s,h)=>s.life[slot(h)]>0
  const active=k=>prize==='*'+k?'ABCE'[slots[owner(k)]]:k
- const cost=k=>({A:1,B:3,C:1,E:1})[active(k)]||base.cost(k)
+ const cost=k=>({A:1,B:3,C:1,E:1,r:drawCost})[active(k)]||base.cost(k)
  const targeted=k=>['v','l','E'].includes(active(k))
  const ulti=k=>k.startsWith('!')
  const eligible=(s,i)=>limit==='free'||(limit==='team'?!s.fired:!(s.fired&(1<<i)))
@@ -40,16 +42,19 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    s.life[i]+=s.gains[i]
   }
   s.recover=[0,0,0];s.mended=-1
-  base.announce(s)
+  base.announce(s,handSize)
+  if(s.b&&s.t===2)s.base+=area
   s.startLife=sum(s.life)
   if(s.crystal&&alive(s,0))s.sh[a]+=boost
   s.remembered=s.crystal&&alive(s,0);s.crystal=false
   s.used=false;s.marks=0;s.guard=false;s.reflect=false;s.ignited=false
   s.plus=false;s.interrupted=null
  }
- function begin(b,seed){
+ function begin(b,seed,entry=life){
   assert(b===1||(!team&&!prize&&b===0))
+  assert(entry.length===3&&entry.every((v,i)=>Number.isInteger(v)&&v>0&&v<=life[i]))
   const s=base.begin(b,seed)
+  s.life=entry.slice()
   Object.assign(s,{charge:0,fired:0,crystal:false,recover:[0,0,0],fire:[]})
   announce(s);return s
  }
