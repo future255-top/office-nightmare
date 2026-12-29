@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] I4.R3.0: 5 grafických návrhov + 3 pohybové GIF štúdie (48 odlišných snímok), QA a vizuálny review. Čaká na schválenie, nič nenasadené.
+- [ ] I4.R3.1–3: po schválení samostatné produkčné transparentné sekvencie Chronos, Aegis, Ember (ručne merané palm anchors pre každý frame, správny cieľ, osvetlenie, fade/impact, prívesok); neprehrávať kompozitné GIFy.
+- [ ] I4.R3.4: nový ilustrovaný HUD a tri Hydra spell intent polia s živými hodnotami a skutočnými cieľmi.
+- [ ] I4.R3.5: nové víťazstvo a panel odmien presne podľa schváleného R3, kontakt Hydry s podlahou, ornamenty ako art vrstvy, skutočné stále dynamické karty; žiadny flattenovaný obrázok UI.
+- [ ] I4.R3.6: fyzický mobilný/desktop test vizuálu aj všetkých skutočných cieľov, regresie enginu a nasadenie až po schválení.
+
 - [x] P3.6 S06-A/B/C/D/E/F akceptované na pokračovanie storyboardu; animácia a retest otvorené. 7 zajatých = 2+4+1, 3 nezajatí.
 - [x] P3.7 S07-A/B/C/D/E výslovne schválené.
 - [x] P3.8 S08-A/B/C (R2) výslovne schválené; Aegis ochranný spell (02:16–02:30).
@@ -96,9 +102,9 @@
 - [x] I4.V1: aktívne schválené R6 menu, všetky 6 rámov v obraze, priamy dych, živé klikanie/progres. 106/106 unit + oba buildy, managed Chromium smoke PASS; mobilný retest otvorený.
 - [x] I4.V2: prémiové dynamické karty v boji aj katalógu, zachovaných všetkých 16 ilustrácií a živé údaje (cena, názov, efekt, rank). Kovové zlaté viacvrstvové okraje, farebná príslušnosť 4 hrdinov, medailóny a rank II, zvýraznenie výberu. Rám je implementáciou schválenej grafickej predlohy v CSS, nie statickou kópiou makety. 106/106 unit a Vite + standalone build PASS. Managed Chromium 1363×936: päť kariet s prémiovým rámom, čitateľné dvojriadkové názvy/efekty, zmena počtu 5→4→3→2 pri zachovaní 167 px šírky, energia 4→3→1→0, Hydra HP 80→71→56, platná podporná karta dala Chronosovi 8 štítu a neumožnila výber bossa. Fyzický mobil/rank II vizuálny retest ostáva otvorený, lokálna viacviewportová automatizácia nedostupná. GitHub parent d0cbd4bc8c79fe7f85e79c9df48566abccf546a3, záloha work/backup-before-I4V2-code.tar.gz SHA256 387401a9692cc91e02a53e1a47ab81804598776fca20867281f85c746824707f. Audio nezmenené.
 - [x] I4.V3: oprávnení spojenci výlučne dvojitý intenzívny modrý podlahový kruh a odraz, žiaden box, tieň obrysu ani zmenený HP rám (záložné DOM ovládanie zachované). Boss samostatný zlatý segmentovaný kruh, zlaté rohy rámu a halo podľa schváleného návrhu. Hydra ward: tri transparentné smaragdové fazetované panely s tabuľkovými znakmi, zeleným odrazom, zábleskom pri absorpcii, bez prekrytia celého modelu kupolou. 110/110 unit PASS (4 nové testy geometrie, oddelenia ally/boss a ward), Vite produkčný + standalone PASS. Managed Chromium 1363×936: vizuálne všetky 3 modré dvojkruhy bez obrysu (CSS filter none), pri útočnej karte 0 oprávnených spojencov a výrazný boss target, reálne 3 ťahy a team štít: Hydra HP 71/80 + štít 11 v 4. ťahu, Absolútna hodnota 9 štít znížila na 2 bez poškodenia HP a energia 3/4. Vizuál aj mechanika PASS. Audio 58 súborov byte-identické. Záloha work/backup-before-I4V3-code.tar.gz SHA256 1b02c03ec43334ec30dbd21a4131595750856390911ad9608f6169fa44d9b844. Fyzický mobilný retest otvorený.
-- [x] I4.V4: produkčné kúzla Chronos/Aegis/Ember a základ Elixir, dlaň, ciele, skutočné tri fázy; 114 unit a managed Chromium PASS.
+- [x] I4.V4: technická implementácia v10 a testy; používateľ 29.12. vizuálne zamietol (nahradiť R3).
 - [ ] I4.V4 follow-up: používateľský mobilný test, samostatné detailné Elixir animácie a vizuálny polish podľa spätnej väzby.
-- [x] I4.2a: ilustrácie reálnych odmien, rank II/nová karta, filtrovanie, stránkovanie, porovnanie efektov, výber a potvrdenie, zlatý banner. Managed Chromium víťazstvo a claim PASS.
+- [x] I4.2a: technická implementácia v10 a claim test PASS; používateľ 29.12. vizuálne zamietol (nahradiť R3).
 - [ ] I4.2a follow-up: fyzický Android/reflow; doladiť ukotvenie ležiacej Hydry a vyrezávaný detail podľa porovnania so schválenou maketou.
 - [ ] I4.2b: schválená mapa R2, odomknuté/porazené/zamknuté levely, detail každého hrdinu (živé štatistiky, karty, ranky), výhra/prehra/retry a dokončenie kampane podľa schválených návrhov.
 - [ ] I4.3: krátky úvod, prechod medzi súbojmi a dokončenie MVP; zladiť obrazovky/menu/hudbu, bez zmeny balansu.

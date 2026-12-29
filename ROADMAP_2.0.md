@@ -1,5 +1,7 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+**Prioritná vizuálna revízia I4.R3 (29.12.2026):** používateľ neschválil efekty, víťazný panel a Hydra intent vo v10. I4.R3.0 – návrhy + tri pohybové štúdie predložené; po schválení I4.R3.1 Chronos, .2 Aegis, .3 Ember, .4 Hydra HUD, .5 odmeny, .6 vizuálne a funkčné testy/deploy. Ďalšie rozširovanie vizuálov až po tejto revízii. Samostatná vetva príbehu pokračuje nezávisle.
+
 ## Príbehová vetva P (29.12.2026)
 Samostatné podbloky podľa [PROLOGUE_2.0.md](PROLOGUE_2.0.md): P1 scenár a P2 soundtrack schválené; P3 storyboard (najbližší story krok), P4–5 živý 2.5D prototyp, P6–9 produkčné zábery po dávkach, P10 synchronizácia, P11 regresie/integrácia, P12 príbehovka 02 a záchrana. Ďalšie hrdinské produkčné assety až podľa existujúceho MVP gate. I4.V4/I4.2a pokračujú nezávisle. Menu audio zachovať.
 
