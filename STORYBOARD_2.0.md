@@ -148,9 +148,9 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 ## S08 – Aegis (02:16–02:30, Uprising)
 | Záber | Čas | Akcia / dialóg | Animácia | Stav |
 |---|---|---|---|---|
-| S08-A | 02:16–02:20 | Aegis: „Za mňa!“ | Rast modrého štítu z jej dlane, približujúca sa fialová vlna | Návrh |
-| S08-B | 02:20–02:26 | Aegis zachytí vlnu, trojica v bezpečí | Náraz, otrasy, modro-fialové presmerované iskry a ripple | Návrh |
-| S08-C | 02:26–02:30 | Aegis prekvapená vlastnou schopnosťou | Pulzy od zápästí, doznievajúce častice a zvyškový štít | Návrh |
+| S08-A | 02:16–02:20 | Aegis: „Za mňa!“ | Rast modrého štítu z jej dlane, približujúca sa fialová vlna | Schválený R2 |
+| S08-B | 02:20–02:26 | Aegis zachytí vlnu, trojica v bezpečí | Náraz, otrasy, modro-fialové presmerované iskry a ripple | Schválený R2 |
+| S08-C | 02:26–02:30 | Aegis prekvapená vlastnou schopnosťou | Pulzy od dlaní, doznievajúce častice a zvyškový štít | Schválený R2 |
 
 ## 2026-12-29 – P3.8 / P4: schválená S07, návrh S08 a animovaný spell test
 - Používateľ výslovne schválil S07-A–E a požiadal o výraznejšie pohyblivé vizualizácie kúziel v S07 aj Aegis v S08. Tri nové zábery S08-A–C čakajú na schválenie: 02:16–02:20 Aegis „Za mňa!“ – prvá modrá energia a rast fazetovaného štítu; 02:20–02:26 modrý štít zachytí fialovú vlnu, fragmenty odklonené okolo bariéry; 02:26–02:30 detail Aegis a prekvapenie trojice, doznievajúce modré častice. Všetko v interiéri kancelárie, civilné oblečenie, schválená typografia, nezmenený počet zajatých. S08-A `bef0aba21a484f420fcc9cd2fb7738b0d58382d10348f098f4bf69b3d10ebce7`, B `59431278851e55fda457df1374a2d84b68e4c17660781d3e5c3745f4c4b682eb`, C `e45206df38ebb7e880482c3e46b452e5444c15434a8896fe255d460fc4aa75aa`.
@@ -163,3 +163,25 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 - S07-D: nový detailný kľúčový obraz temnej gravitačnej trhliny s rozlámanou obsidiánovou schránkou, svetlo prenikajúce medzi fazetami, samostatné rotujúce 3D-projektované úlomky, do jadra sa zrýchľujúce častice, osvetlenie dlane, lokálne animovaná rotácia textúry víru. Zhodná čistá vrstva pre plynulý vznik bez dvojitých prstov. S07-A skladanie projekcie z pohybujúcich sa priestorových faziet, S07-E postupný pohyb čela vlny, vrstvené fazetované plochy, trajektórie častíc a odlesky.
 - S08-A: očistené všetky predkreslené magické slučky z predlaktia a zápästia; jasný zdroj iba na otvorenej dlani (x približne 733, y 387 pri 1672×941), vykresľovanie živých lúčov pred dlaňou, priesvitná členitá sklenená bariéra postupne odhaľovaná od dlane, lomené modré svetlo; S08-B žiadna duplicitná drôtená mriežka cez pôvodný detailný štít, pohyb svetelných vĺn pozdĺž skutočnej krivky, tangenciálne odletujúce fragmenty, krátky náraz; S08-C odstránené predkreslené náramky, jemné doznievanie od dlaní. Vrstvenie kľúčových ilustrácií a procedural Canvas VFX, nie rigged animácia tela. Nové súkromné assety: čistá S07-D `badd02d95dc673fad641cf395b660e132bf5f945d3b9cd23e9c8274fbc168057`, nabitá S07-D `52e39d58ff9c9d90be31f5d9a81fb0b0e5e8c9fe23c3ad5174279f7e024f8151`, S08-A čistá `3aff92ddd14cd7c33d48d51e419e1f701826631b78f8ecd82b7c56c1babc3bd3`, plný vznik štítu S08-A `4f831b904620f900b3b1fc5dcf88967e303c28bad62a6fdf2c13a01f66240b21`, čisté zápästia S08-C `ce3f441bffc37d1a07a621303f27373b8e88a1016d8173b07fa880dd8312bd90`. R2 zdroj oddelený od R1. Žiadne súkromné obrázky ani audio v public repozitári.
 - Testy: 12 WebP, 23 kontrolných záberov natívny Canvas/Skia PASS, JS syntax/DOM simulácia vrátane play, 8 seek, pause, mute, fullscreen dispatch, skip, replay a ended PASS. HTML 5 088 545 B SHA-256 `51afde5be9f98b893c05538bae986f6ea17f90cb15f9388e6003abf2431b85b6`. MP4 7 750 601 B SHA-256 `9b5f071a587c17abd431e3ac578093fccf0048e35a1d47a3b7440eb71c0b2651`, 1280×720 H.264 / 24 fps / AAC stereo 44,1 kHz, obe stopy 36,000 s, celé dekódovanie PASS, mean −22,6 dBFS/max −5,2 dBFS. Špecificky vizuálne kontrolovaná poloha zdroja v dlani, prechod z čistého ruky na nabitú, svetelná vrstva a collision. Reálne zariadenie, browser/Android výkon, používateľský vizuálny retest a integrácia otvorené. Hra/menu hudba/playtest nezmenené. Ďalší checkpoint S09 Ember až po schválení R2.
+
+## S09 – Chronos (02:30–02:44)
+| Záber | Čas | Akcia / dialóg | Animácia | Stav |
+|---|---|---|---|---|
+| S09-A | 02:30–02:34 | „Vidím jeho pravidlá...“ | Červené matematické znaky v odlesku okuliarov | Návrh |
+| S09-B | 02:34–02:40 | „A dokážem ich zmeniť.“ | Z dlane prúdia matematické symboly, priestorové fazety | Návrh |
+| S09-C | 02:40–02:44 | Narušenie fialovej bariéry | Trhlina a odletujúce fragmenty | Návrh |
+
+## S10 – Ember (02:44–02:58)
+| Záber | Čas | Akcia / dialóg | Animácia | Stav |
+|---|---|---|---|---|
+| S10-A | 02:44–02:48 | „Vráť ich.“ | Prvé teplo/iskry nad dlaňou | Návrh |
+| S10-B | 02:48–02:53 | „VRÁŤ ICH!“ | Nabitie v dlani, oranžovo-zlatý fazetovaný plameň | Návrh |
+| S10-C | 02:53–02:58 | Architect: „Neočakávaná odchýlka. Bude odstránená.“ | Rozpad projekcie, odletujúce úlomky, vyhasnutie | Návrh |
+
+## 2026-12-29 – P3.9/P3.10/P4: R2 schválené, Chronos a Ember
+- Používateľ výslovne schválil revíziu S07–S08 R2 a žiada pokračovanie s rovnakým vizuálnym štandardom pre Ember. Schválený scenár PROLOGUE_2.0.md určuje S09 Chronos (02:30–02:44), S10 Ember (02:44–02:58); staršia poznámka „S09 Ember“ bola nesprávnym označením, nie zmenou príbehu. Oba pripravené ako jeden súkromný 28 s test, pôvodný používateľom dodaný soundtrack V1 výrez 150–178 s. R2 záloha zachovaná, bez zmeny enginu/menu/playtestu.
+- S09-A detail Chronosových okuliarov, pohyb červených odrazov matematických znakov („Vidím jeho pravidlá...“); S09-B zhodná čistá vrstva a detailný nabitý obraz, matematické priestorové plochy, čísla a symboly vychádzajú zo stredu dlane [580,441], nie z predlaktia („A dokážem ich zmeniť.“); S09-C červená energia narúša nepriateľskú fialovú bariéru, modrý Aegisin štít ostáva funkčný.
+- S10-A Ember detail, prvé teplé iskry stúpajú z dlane („Vráť ich.“); S10-B zhodný čistý a plný obraz, zrážka so siluetou Architecta, pomaly nabitá dlaň [1108,515] následne vypustí rozsiahlu fazetovanú oranžovo-zlatú vlnu („VRÁŤ ICH!“); postupné odhaľovanie detailnej textúry, vrstvené dynamické plamene, žiara, iskry, odlesky podlahy a krátky otras. S10-C rozklad projekcie na geometrické fragmenty, postupné zmiznutie do záberu s prázdnou kanceláriou, slabé doznievanie („Neočakávaná odchýlka. Bude odstránená.“). Hlavný boss nie je porazený, iba jeho projekcia. Trojica zostáva v civilnom oblečení, interiér kancelárie, 7 zajatých. Typografia Obsidian Facets s kontrolovaným rozpadom písmen. 
+- 6 kľúčových obrazov + 3 pomocné čisté/koncové vrstvy, WebP; Canvas VFX v `prologue-prototypes/spell-test-s09-s10.js`, animácia vrstiev a kamery, nie plný rig postáv. SHA-256 assetov v `prologue-prototypes/spell-test-s09-s10-manifest.json`. S09/10 vizuálne návrhy čakajú na používateľské schválenie.
+- Testy: 9 WebP dekódovaných, 21 reprezentatívnych snímok natívny Skia Canvas PASS s vizuálnou kontrolou, JS syntax/DOM simulácia (play, 8 seek, pause, mute, fullscreen dispatch, skip, replay a ended) PASS. HTML 4 096 742 B, SHA-256 `b9e4ffb4272d74f4dabdf54a3e2748c7fbe1206b8472f4df90cabf8f9b4f5ffa`. MP4 6 621 427 B, SHA-256 `be24f7f4a198460db76936b1e54a77256c32fd5b58f91d50389e3534a12fcf10`, 1280×720 H.264 / 24 fps / AAC stereo 44,1 kHz, obe stopy 28 s, plné dekódovanie PASS, mean −18,6 dBFS/max −5,3 dBFS. HTML/MP4 v súkromnom výstupe; reálny browser, Android, presný cue a integrácia celej časovej osi stále otvorené. Žiadne súkromné obrázky/audio v public GitHube. Ďalší obrazový checkpoint S11 Nádej (02:58–03:17) po schválení S09/S10.
+

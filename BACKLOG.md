@@ -2,10 +2,13 @@
 
 - [x] P3.6 S06-A/B/C/D/E/F akceptované na pokračovanie storyboardu; animácia a retest otvorené. 7 zajatých = 2+4+1, 3 nezajatí.
 - [x] P3.7 S07-A/B/C/D/E výslovne schválené.
-- [ ] P3.8 S08-A/B/C návrh na schválenie; Aegis ochranný spell (02:16–02:30).
+- [x] P3.8 S08-A/B/C (R2) výslovne schválené; Aegis ochranný spell (02:16–02:30).
 - [x] P3/P4: samostatný 36 s spell test S07–S08 vytvorený v HTML + MP4, natívny Canvas a simulácia ovládania PASS; MP4 dekódovanie PASS.
 - [x] P4: R2 revízia Architectovho jadra, vlny a Aegisinho štítu na základe výhrad k R1, zdroj kúzla výlučne dlaň, čisté zápästia. Samostatný HTML/MP4 test, natívne vykreslenie, simulácia a dekódovanie PASS.
-- [ ] P4: používateľské schválenie R2 VFX; reálny browser/Android a výkon; integrácia S06–S08 do celej časovej osi. Produkčné animácie otvorené; ďalšia scéna S09 Ember.
+- [x] P4: používateľské schválenie R2 VFX.
+- [x] P3.9/P3.10/P4: návrhy S09 Chronos + S10 Ember, 28 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
+- [ ] P3.9/P3.10: používateľské schválenie S09/10 a presný cue retest; ďalší checkpoint S11 Nádej.
+- [ ] P4: reálny browser/Android a výkon; integrácia S06–S10 do celej časovej osi. Produkčné animácie otvorené.
 
 - [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.
 
