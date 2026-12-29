@@ -8,12 +8,13 @@ import {createBattlePresentation,lockPresentationView} from './game/battle-prese
 import {animateTray} from './battle-card-motion.js';
 import {createGameAudio} from './game/game-audio.js';
 import {ULTIMATE_LENGTH} from './game/audio-cues.js';
+import {mountMainMenu} from './main-menu.js';
 
 const $=id=>document.getElementById(id);
 const arena=document.querySelector('.arena');
 let session,targeting,renderer,presentation,lastSettledView,errorText='',disposed=false,queued=false,projection={};
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionToken=null,audio,previousStage=null,previousTerminal='';
+let motionToken=null,audio,previousStage=null,previousTerminal='',mainMenu;
 const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const button=(text,action,disabled=false)=>{
   const e=node('button',text);e.type='button';e.disabled=disabled;e.addEventListener('click',action);return e;
@@ -119,7 +120,7 @@ function renderQA(s){
   }
   if(errorText)status.textContent+=' · '+errorText;
   if(errorText===message('STALE_PROFILE')&&s.stage!=='save-error')add('Načítať profil',rev=>session.reload({},rev));
-  box.append(title,status);if(document.documentElement.dataset.previewStorage==='temporary')box.append(node('p','Dočasný režim – postup sa po zatvorení neuloží.'));if(roster)box.append(roster);box.append(actions);
+  box.append(title,status);if(document.documentElement.dataset.previewStorage==='temporary')box.append(node('p','Dočasný režim – postup sa po zatvorení neuloží.'));if(roster)box.append(roster);if(mainMenu)actions.append(button('Hlavné menu',()=>mainMenu.show('menu')));box.append(actions);
 }
 // Keep all 0–7 cards the same size, with a touch/keyboard/arrow scroll rail.
 function updateHandNav(){
@@ -186,7 +187,7 @@ function render(){
   end.onclick=async e=>{const result=await session.dispatch({type:'endTurn'},s.revision);if(!disposed){finish(result);if(e.detail===0&&result.ok)focusAfterAction();}};
   $('hint').textContent=errorText||(s.busy?'Prebieha akcia…':selected?selected.target==='boss'?'Vyber bossa':'Vyber hrdinu':'');
   $('pause-button').disabled=s.stage!=='battle'; 
-  renderQA(s);renderer?.sync(view,sel,color,s.stage==='battle'||s.busy);project(projection);
+  renderQA(s);mainMenu?.refresh(s);renderer?.sync(view,sel,color,s.stage==='battle'||s.busy);project(projection);
   if(focusedCard)focusEnabled(cardControl(focusedCard),true);else if(focusedEntity)focusEnabled(entityControl(focusedEntity),true);
 }
 
@@ -261,7 +262,7 @@ fullscreenButton.onclick=async()=>{
     }else await enterLandscapeFullscreen();
     errorText='';render();
   }catch{errorText='Celá obrazovka nie je dostupná.';render();}
-  syncFullscreen();
+  syncFullscreen();return errorText;
 };
 $('orientation-fullscreen').onclick=async()=>{
   orientationNote.textContent='';
@@ -286,7 +287,7 @@ portrait.addEventListener('change',onOrientationChange);
 onOrientationChange();
 $('pause-button').onclick=()=>{if(session.snapshot().stage==='battle'&&!pauseDialog.open)pauseDialog.showModal();};
 $('resume-button').onclick=()=>pauseDialog.close();
-function onKeydown(e){if(portrait.matches||pauseDialog.open)return;if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
+function onKeydown(e){if(portrait.matches||pauseDialog.open||audioDialog.open)return;if(mainMenu?.isOpen()){if(e.key==='Escape')mainMenu.show('menu');return;}if(e.key!=='Escape')return;if(session.snapshot().busy){e.preventDefault();session.skipPresentation();}else if(targeting.snapshot().canCancel){e.preventDefault();const sel=targeting.snapshot();finish(targeting.cancel(sel.token));focusEnabled(cardControl(sel.selectedCardId));}}
 function onPreferenceChange(event){if(event.matches&&session.snapshot().busy)session.skipPresentation();}
 function onVisibilityChange(){audio.visibility(document.hidden);if(document.hidden&&session.snapshot().busy)session.skipPresentation();}
 function onPageHide(event){if(event.persisted){audio.visibility(true);session.skipPresentation();}else dispose();}
@@ -304,6 +305,16 @@ function dispose(){
   reducedMotion.removeEventListener('change',onPreferenceChange);portrait.removeEventListener('change',onOrientationChange);
 }
 if(import.meta.hot)import.meta.hot.dispose(dispose);
+mainMenu=mountMainMenu({
+  session,shell:document.querySelector('.battle-shell'),
+  onBattle:()=>{if(session.snapshot().stage==='battle')audio.setScene('battle');render();},
+  onMenu:()=>audio.setScene('menu'),
+  onSettings:()=>$('audio-button').click(),
+  onFullscreen:()=>fullscreenButton.onclick(),
+  onError:code=>message(code),
+  sound:()=>audio.play('ui_click','ui')
+});
+if($('pause-menu'))$('pause-menu').onclick=()=>{pauseDialog.close();if(session.snapshot().busy)session.skipPresentation();mainMenu?.show('menu');};
 render();
 
 window.officeNightmaresStartup?.ready();

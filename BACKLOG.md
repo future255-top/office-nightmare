@@ -16,7 +16,9 @@
 - [x] I2 / Blok 2: 9 kľúčových póz pre každého zo 4 MVP hrdinov, charakteristické efekty, trojfázové ulti; ďalšie individuálne efekty bežných kariet a HUD polish podľa spätnej väzby. Portréty v I4.
 - [x] I3.1 / Blok 4: Excel Hydra oddelená od pozadia, 4 kľúčové pózy, výdych na pravé ciele, štít, reálny hit/defeat, pôvodná zapečená aréna ako bezpečný fallback, 99/99 unit + browser QA.
 - [ ] I3.2 / Blok 4: samostatná aréna a ilustrácia Deadline Keeper, útok/reakcia/porážka; kompletný I3 až po overení druhého bossa.
-- [ ] I4: vizuál výberu hrdinov/menu/kampane/odmien a portréty podľa rovnakých ilustrácií.
+- [x] I4.1: implementácia schváleného menu R5, profil, výber 3/4, mapa a skutočný katalóg kariet, nastavenia, návrat z pauzy, reset; unit/build PASS.
+- [ ] I4.1 gate: reálny browser/mobilný test menu (runtime blokovaný chýbajúcou Chromium binárkou/stará cache); posúdenie používateľom.
+- [ ] I4.2: finálne schválené vizuály výberu hrdinov, mapy, odmien a portréty podľa rovnakých ilustrácií.
 - [ ] I5: celý dvojlevelový playtest vrátane fyzického Androidu; schválenie MVP.
 - [ ] I6: ďalší hrdinovia a bossovia v jednotnom štýle až po schválení MVP.
 **Staré úlohy model-first/3D nižšie sú zrušené a uchované len ako záznam. 1.x backlog nezmenený a oddelený.**

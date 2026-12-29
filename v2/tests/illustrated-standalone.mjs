@@ -12,7 +12,7 @@ try{
   if(blocked)await p.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Denied','SecurityError')}})});
   await p.goto(pathToFileURL(file).href);
   await p.waitForFunction(()=>document.querySelector('.arena')?.dataset.artReady==='true');
-  await p.getByRole('button',{name:'Nový profil',exact:true}).tap();await p.getByRole('button',{name:'Excel Hydra',exact:true}).tap();
+  await p.locator('[data-menu=new]').tap();await p.getByRole('button',{name:'Prejsť na mapu',exact:true}).tap();await p.getByRole('button',{name:'Začať súboj',exact:true}).tap();
   const card=p.locator('[data-card-id="chrono-rez"]');await card.tap();
   const xy=await p.locator('#boss-target').evaluate(el=>({x:Number(el.dataset.hitX),y:Number(el.dataset.hitY)}));
   await p.touchscreen.tap(xy.x,xy.y);

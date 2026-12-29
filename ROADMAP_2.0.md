@@ -9,7 +9,7 @@
 | I1.1 / Blok 1 | Karty/HUD: konštantné veľkosti, 0–7, texty, samostatná cena a status, fullscreen, mobilný rail, iba landscape, samostatný privátny playtest | implementované/testované; fyzický Android a spätná väzba otvorené |
 | I2 / Bloky 2–3 | Konzistentné kľúčové pózy hrdinov, jednotlivé kúzla, reakcie, HP stav, VFX (čísla/štít/oheň/heal), animácie | I2.3: 9 póz pre každého zo 4 hrdinov, 3.2 s ulti a tematické VFX; implementované/testované, ďalší I3 |
 | I3 / Blok 4 | I3.1 Excel Hydra: oddelenie, 4 pózy, výdych a ochrana; I3.2 Deadline Keeper + rokovacia aréna | I3.1 implementované/testované, I3.2 otvorené |
-| I4 | Výber hrdinov, portréty z rovnakej identity, výber bossov, odmeny, výsledky, vizuál kampane a menu | technické ovládanie zachované, finálny art otvorený |
+| I4 | I4.1 hlavné menu R5 a funkčné navigačné panely; I4.2 finálne portréty, mapa, odmeny/výsledky a vizuálny polish | I4.1 implementované, unit/build PASS, runtime QA otvorené; I4.2 otvorené |
 | I5 | Kompletný playtest 4 hrdinov/2 bossov, dotyk, reálne Android zariadenie, offline, balans iba po súhlase | otvorené |
 | I6 | Po schválení MVP postupne ďalších 6 hrdinov, 8 bossov a karty | odložené |
 

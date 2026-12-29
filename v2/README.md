@@ -10,3 +10,6 @@ Node >=22.12, npm ci, npm test, npm run dev; alebo npm run build a npm run previ
 
 ## Rozsah
 4 ilustrovaní hrdinovia (idle/cast/guard/hit/fallen/victory/charge/signature/release), 16 jedinečných kariet, samostatná Hydra arena a 4 pózy Hydry (idle/attack/hit/defeat) s nezávislými zelenými efektmi. Attack 1150 ms, guard 850 ms; iba prezentácia. Osem určených silnejších kariet má trojfázové ulti (štartovné 3.2 s, odomykateľné 4.4–7.2 s podľa A1 audio nábehu) (zber energie, plný náboj, vypustenie na skutočný cieľ), bez zmeny pravidiel alebo ceny. Ďalšia aréna a ilustrácia Deadline Keeper a finálny vizuál menu ešte otvorené. Privátny playtest zachováva audio balík A1 (58 OGG); GitHub neobsahuje binárne audio, standalone HTML hrateľnosť overená, audio offline neoverené. Zachované všetky herné pravidlá 4-hero/2-boss MVP, kontrolér, session, targeting a progres. Pracovné hodnoty balansu nezmenené. [ROADMAP_2.0](../ROADMAP_2.0.md), [PROGRESS_2.0](../PROGRESS_2.0.md) a [manifest artu](VISUAL_REGISTER_2.0.json).
+
+## I4.1 – hlavné menu
+Vstup `index.html` používa schválený obrázok R5 s funkčnými tlačidlami. `battle.html` ostáva priamym technickým QA vstupom. Nová hra/reset, výber tímu, odomknutie mapy a ranky čerpajú z existujúcej session. Zatiaľ bez finálnych I4.2 portrétov a mapového artu.

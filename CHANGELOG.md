@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – 2.0 Illustrated I4.1
+- Pôvodné schválené menu R5, šesť funkčných vstupov, dynamický progres, výber zostavy, funkčná mapa, príručka kariet, nastavenia a fullscreen. Návrat z boja bez straty aktuálneho pokusu, reset s potvrdením.
+- 101/101 unit + build a standalone build. Browser QA otvorené; finálny art podpanelov v I4.2.
+
 ## 2026-12-29 – 2.0 Illustrated I3.1
 - Excel Hydra: čisté pozadie a 4 samostatné WebP pózy (idle/attack/hit/defeat), tematický zelený výdych na skutočné ciele, štít, bezpečný fallback, mobilná hit-projekcia. Útok 1150 ms, obrana 850 ms; pravidlá a 1.x nezmenené. Zachovaných 58 privátnych OGG A1 bez zmien. 99/99 unit, reálne desktop/touch a offline QA.
 

@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-29",
-  "scope": "Illustrated I1 + I2.1 + I2.2 + I2.3 + I3.1 active assets; user reference retained privately; original derived project art; historical register preserved on backup/v2-before-illustrated-20261228",
+  "scope": "Illustrated I1 + I2.1 + I2.2 + I2.3 + I3.1 + I4.1 active assets; user reference retained privately; original derived project art; historical register preserved on backup/v2-before-illustrated-20261228",
   "assets": [
     {
       "path": "src/art/arena-hydra-clean.webp",
@@ -640,6 +640,17 @@
       ],
       "alpha": true,
       "origin": "Original project ImageGen key pose from existing I1 and I2.1 character atlases; cropped per character, converted to alpha WebP; retained identities/outfits; no external asset or private photo."
+    },
+    {
+      "path": "src/art/menu/menu-r5.png",
+      "sha256": "4ddb9e41d7316c00e42cf462f0c6e26f734118b451bad4662b61913d9db9f283",
+      "bytes": 2169479,
+      "dimensions": [
+        1671,
+        941
+      ],
+      "alpha": false,
+      "origin": "Original project ImageGen; menu R5 explicitly approved 2026-12-28 and recovered from project Library. Original PNG byte-identical; interactive HTML overlays only, no external asset."
     }
   ]
 }
