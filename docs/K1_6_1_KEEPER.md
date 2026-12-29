@@ -1,10 +1,10 @@
 # K1.6.1 · Päť kariet a Deadline Keeper
 
-29. 12. 2026 · Hráč si vybral **5 kariet na začiatku každého ťahu**. Toto rozhodnutie má prednosť pred odporúčaním štyroch v [K1.6](K1_6_VYVAZENIE.md). Dobratím možno prekročiť päť až po strop sedem. Po páde hrdinov môže v balíku zostať menej ako päť kariet. **Zmeny Keepera sú skúšobné.** Bez nasadenia.
+29. 12. 2026 · Hráč si vybral **5 kariet na začiatku každého ťahu**. Toto rozhodnutie má prednosť pred odporúčaním štyroch v [K1.6](K1_6_VYVAZENIE.md). Dobratím možno prekročiť päť až po strop sedem. Po páde hrdinov môže v balíku zostať menej ako päť kariet. **Schválený Deadline Keeper má 136 HP a Posledný podpis.** Bez nasadenia.
 
-## Návrh pre druhý boj
+## Schválený druhý boj a porovnanie variantov
 
-Odporúčam vyskúšať **136 HP a Posledný podpis**. Pri rovnakom počte kariet núti hráča rozhodnúť, kto dokončí ťah. Alternatívou je Povinná porada, ktorá lepšie brzdí čisto útočnú hru. Vždy sa používa iba jedna z týchto schopností. Prvý boj s Excel Hydrou ostáva výučbový na 80 HP. Zo skúšky K1.6 preberáme 4 energie, 9 kariet, obnovu polovice straty HP nahor po Hydre a zo schváleného K1.5 jednu ulti na tím za 2 energie po nabití 6.
+Schválený cyklus je **Tlak termínu → Nadčas B → Posledný podpis** s druhou fázou od 68 HP. Ostatné varianty ostávajú v tréningu na porovnanie. Povinná porada je nápad pre ďalšieho bossa. Prvý boj s Excel Hydrou ostáva výučbový na 80 HP. Zo skúšky K1.6 preberáme 4 energie, 9 kariet, obnovu polovice straty HP nahor po Hydre a zo schváleného K1.5 jednu ulti na tím za 2 energie po nabití 6.
 
 | Variant | 1. Tlak termínu | 2. Nadčas B | 3. Útok na všetkých |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Rovnaké stratégie ako v K1.6, pôvodná trojica, odmena Absolútna hodnota II.
 - **Zostavy.** Pri Podpise 136 HP bez Aegis a s Absolútnou hodnotou II dosiahlo plánovanie 94,4 % výhier, ale iba 22,4 % výhier s tromi živými. Pôvodný tím v tej istej sérii dosiahol 100 % a 84 %. Bez Chronosa s Kontrolou duplicít II to bolo 100 % a 98,4 %, bez Ember s Absolútnou hodnotou II 100 % a 96 %. Rozdiely zahŕňajú odmeny aj príchod plne zdravej Elixir.
 - **Všetkých 66 legálnych volieb odmeny a zostavy** sa preverilo na 100 rozdaniach pre každý zo štyroch postupov pri Podpise na 136 HP. Najslabšia voľba pri plánovaní bez Aegis bola výmena Absolútnej hodnoty za Maticový súčin so 69 výhrami zo 100. Rozdiel v cene karty môže znížiť možnosti obrany.
 
-Simulácie opisujú správanie konkrétnych algoritmov. O náročnosti pre ľudí rozhodne až hranie. Pred ďalším zvyšovaním poškodenia porovnať Podpis a Poradu s tou istou odmenou a vstupnými HP. Všímať si, či hráč sám postrehne zmenu držiteľa a či má rozumnú možnosť zachrániť ohrozeného hrdinu.
+Simulácie opisujú správanie konkrétnych algoritmov. O náročnosti pre ľudí rozhodne až hranie. Všímať si, či hráč sám postrehne zmenu držiteľa a či má rozumnú možnosť zachrániť ohrozeného hrdinu.
 
 ## Reprodukcia
 

@@ -2,7 +2,15 @@
 
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
-[K1.6.1](docs/K1_6_1_KEEPER.md) ponecháva Hydru na 80 HP a schválený Nadčas B. V samostatnom tréningu možno zvoliť 112 až 160 HP a štyri profily Keepera. Predvolený návrh má 136 HP, fázu II od 68 HP a na treťom mieste Posledný podpis. Za 8 zasiahne všetkých a poslednému aktívnemu hrdinovi pridá 8 v tom istom zásahu. Alternatívna Povinná porada dá 15 každému a zníži vlastný zásah aktívnemu hrdinovi o 6. Obe akcie reagujú aj na ulti. V druhej fáze sa zásahy zvýšia o 3. Zatiaľ ide o alternatívy na skúšku.
+**Schválené pre druhý boj v [K1.6.1](docs/K1_6_1_KEEPER.md) · Deadline Keeper, 136 HP.** Prvá fáza trvá do 69 HP. Pri 68 HP alebo menej sa od najbližšieho avíza zvýši sila každého zásahu o 3. Poradie ostane zachované.
+
+| Ťah cyklu | Fáza I | Fáza II |
+|---|---|---|
+| Tlak termínu | 15 jednému | 18 jednému |
+| Nadčas B | 9 jednému, pri 0 energie 5 každému | 12 jednému, pri 0 energie 8 každému |
+| Posledný podpis | 16 držiteľovi, 8 ostatným | 19 držiteľovi, 11 ostatným |
+
+Podpis na začiatku tretieho ťahu drží živý hrdina s najviac HP. Každá zahraná karta či ulti ho presunie na svojho používateľa. Každý živý hrdina dostane jeden zásah. Ak hráč nič nezahrá, podpis zostane pôvodnému držiteľovi. Povinná porada ostáva iba v tréningu a ako nápad pre iného bossa. Bez nasadenia.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

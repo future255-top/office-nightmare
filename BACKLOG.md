@@ -4,8 +4,9 @@
 
 - [x] Rozhodnutie používateľa pre 5 kariet na začiatku ťahu. Ďalšie ladenie smerovať na HP, silu a mechaniky bossov.
 - [x] [K1.6.1](docs/K1_6_1_KEEPER.md) – v samostatnom tréningu porovnať vyššie HP, silnejšie zásahy, Povinnú poradu a Posledný podpis. Pridaná skúška poradia dvoch kariet.
-- [ ] Odohrávať s piatimi kartami. Na mobile posúdiť, či je zmena držiteľa Podpisu zrozumiteľná. Pri 136 HP porovnať Poradu a Podpis s rovnakou zostavou a odmenou. Sledovať Maticový súčin, útok po dobre zvládnutej Hydre a prežitie trojice bez Aegis.
-- [ ] Potvrdiť čísla a útoky pred prenosom do hry. Každý ďalší boss môže mať vlastnú špeciálnu akciu s jasnou odpoveďou hráča.
+- [x] Používateľ schválil Keepera so 136 HP a Posledným podpisom ako treťou akciou.
+- [ ] Na mobile posúdiť, či je zmena držiteľa Podpisu zrozumiteľná. Sledovať Maticový súčin, útok po dobre zvládnutej Hydre a prežitie trojice bez Aegis.
+- [ ] Rozhodnúť o obnove HP medzi súbojmi. Povinnú poradu ponechať ako návrh pre ďalšieho bossa.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

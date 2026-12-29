@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
-Po rozhodnutí používateľa je základom **5 kariet na začiatku ťahu**. Zostáva doberanie do siedmich a obmedzenie počtom dostupných kariet živých hrdinov. Návrh štyroch z K1.6 už neplatí. Náročnosť riešiť úpravami bossov. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) skúša stabilné pravidlá ruky s meniteľnými HP a akciami Keepera. Obnova polovice straty po Hydre sa tu používa ako skúšobný predpoklad.
+Po rozhodnutí používateľa je základom **5 kariet na začiatku ťahu**. Zostáva doberanie do siedmich a obmedzenie počtom dostupných kariet živých hrdinov. Návrh štyroch z K1.6 už neplatí. Náročnosť riešiť úpravami bossov. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) používa ako predvolený schválený variant Keepera so 136 HP a Posledným podpisom. Každý tretí ťah preberie zvýšený zásah hrdina, ktorý ako posledný použil kartu alebo ulti. Náhľad ukáže držiteľa pred potvrdením. Obnova polovice straty po Hydre sa tu používa ako skúšobný predpoklad.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

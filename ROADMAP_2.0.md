@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
-Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie náročnosti na jednotlivých bossov. Po odohraní potvrdiť pravidlo obnovy HP a profil Keepera. V ďalších súbojoch používať zrozumiteľné špeciálne akcie a avízo následkov. K2 a príprava finálnych animácií ostávajú samostatné kroky. Bez nasadenia.
+Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie náročnosti na jednotlivých bossov. Používateľ schválil 136 HP a Posledný podpis pre Keepera. Otvorená ostáva obnova HP po Hydre. V ďalších súbojoch používať zrozumiteľné špeciálne akcie a avízo následkov. K2 a príprava finálnych animácií ostávajú samostatné kroky. Bez nasadenia.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

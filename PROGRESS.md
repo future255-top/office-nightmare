@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
-Používateľ zvolil **5 kariet na začiatku ťahu**. Tým sa nahrádza odporúčanie štyroch v K1.6. Obťažnosť sa ladí cez bossov. [K1.6.1](docs/K1_6_1_KEEPER.md) ponúka samostatný tréning K1_6_1_Keeper.html s piatimi hodnotami HP a štyrmi variantmi Keepera. Na skúšku odporúčame 136 HP a Posledný podpis, porovnať s Povinnou poradou. Excel Hydra ostáva jednoduchá, Nadčas B nezmenený. Nové hodnoty a útoky čakajú na odohranie a schválenie. Nasadená verzia 13 ostáva bez zmien.
+Používateľ schválil pre Deadline Keepera **136 HP a Posledný podpis**. Pri 68 HP alebo menej začne druhá fáza od najbližšieho avíza. Cyklus tvorí Tlak termínu → Nadčas B → Posledný podpis. Platí 5 kariet na začiatku ťahu. [Tréning K1.6.1](docs/K1_6_1_KEEPER.md) má tento variant už predvolený. Obnova HP po Hydre ostáva otvorená. Bez nasadenia, verzia 13 ostáva nezmenená.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 

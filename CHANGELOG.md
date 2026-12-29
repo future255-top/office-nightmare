@@ -2,6 +2,8 @@
 
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
+Používateľ schválil 136 HP a Posledný podpis pre Deadline Keepera. Overené predvolené nastavenie tréningu aj hranica fáz pri 68 HP. Všetkých 120 testov pôvodnej hry prešlo. Zmena sa týka dokumentácie, bez nasadenia.
+
 [K1.6.1](docs/K1_6_1_KEEPER.md) zachováva 5 kariet, porovnáva 20 nastavení Keepera a pridáva dve nové skúšobné akcie. Tréning zobrazuje budúceho držiteľa Podpisu, účasť na Porade a ohrozenie pádom už pri výbere karty. Umožňuje zopakovať Keepera bez zmeny vstupných HP a odmeny. Zdroj tréningu a kontroly sú v docs/simulations. Bez zmeny herného klienta, zvuku, uloženia alebo nasadenia.
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
