@@ -1,5 +1,9 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – A1 – Chronos a Excel Hydra, skúšobná animácia
+[Ukážka A1](v2/lab/a01) nadväzuje na zálohu A0 a31359e1. Chronos oboma rukami vyčaruje Súčet hodnôt. Zásah znaku Hydry v čase 4,20 s zníži HP z 80 na 66. Šesť sekúnd, 180 snímok pri 30 fps. Vizuálne skontrolované hárky rúk bez kúzla. Vzdialenú ruku čiastočne zakrýva telo. Prešli skúšky opory, spojitosti siluety, prívesku, projekcie dlaní, kontrola polôh v Blenderi, ovládače HTML v Node, 120 testov a zostavenie. Výstup hry zhodný s lokálnou kópiou v13. Priamy test prehrávača v prehliadači a na telefóne zostáva otvorený. Bez nasadenia a zvuku.
+- [ ] A1 – používateľ posúdi pohyb a vzhľad pred A2. Overiť HTML v reálnom prehliadači a na mobile.
+
 ## 2026-12-29 – A0 – vrstvy bojiska R2.1
 [Skúšobná scéna](v2/lab/a01) obsahuje samostatné vrstvy z R2.1, kontaktné body a skúšku udalostí pre Súčet hodnôt. Záloha 00d4c01a. Overené porovnanie vybraných oblastí predlohy, kontrola stavu 80 → 66 a 120 testov. V13 a zvuk nezmenené.
 - [ ] Po ukážke potvrdiť vizuálny štandard.
@@ -7,7 +11,7 @@
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.
 - [x] A0 – kontrolný záber R2.1 a oddelené vrstvy.
-- [ ] A1 – skúšobná sekvencia Chronos a Hydra na schválenie.
+- [x] A1 – skúšobná sekvencia Chronos a Hydra na schválenie.
 
 ## 2026-12-29 – Schválená šablóna všetkých súbojov
 [Bojisko R2.1](docs/visuals/bojisko-R2.1.png) je finálna predloha R2 s kryštálom priamo v dlani Aegis. Nahrádza návrh R1. Nasadenie pozastavené na pokyn používateľa. Súkromný playtest zostáva vo verzii 13.

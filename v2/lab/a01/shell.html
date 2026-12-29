@@ -1,0 +1,22 @@
+<!doctype html><html lang="sk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chronos • Súčet hodnôt | Office Nightmares</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030914;color:#ffdf9a;font:16px Georgia,serif;height:100dvh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+main{min-height:0;display:grid;place-items:center;position:relative}canvas{width:100%;height:100%;object-fit:contain;position:absolute;cursor:pointer}
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 1vw;background:linear-gradient(#0b2038,#040e1a);border-top:1px solid #b38435}
+button,select{background:#0b1c2f;color:#ffe4a3;border:1px solid #bd9555;min-height:36px;border-radius:4px;font:inherit;padding:5px 10px;cursor:pointer}
+#play{background:linear-gradient(#ac640e,#583008);border-color:#ffdc6b;color:white;min-width:80px}#fx{min-width:108px}button:hover,button:focus-visible{border-color:white;color:white}label{white-space:nowrap}input{accent-color:#ffc355;cursor:pointer}#seek{flex:1;min-width:100px;max-width:560px;height:24px}output{color:#ffebbe;font-variant-numeric:tabular-nums;width:58px;text-align:center}
+@media(max-width:950px){nav{gap:4px;padding:4px;font-size:13px}button,select{padding:3px 6px;min-height:33px}#fx{min-width:82px}#play{min-width:66px}}
+@media(orientation:portrait){body{align-content:center;grid-template-rows:56.3vw auto}nav{padding:10px}#seek{flex-basis:70%}main:after{content:"Na väčší náhľad otoč telefón na šírku.";position:absolute;bottom:110%}}
+</style>
+<main><canvas id="scene" width="1672" height="941" aria-label="Chronos proti Excel Hydre. Ťuknutím pozastavíš alebo spustíš ukážku."></canvas><div id="loading">Načítavam bojisko…</div></main>
+<nav aria-label="Ovládanie ukážky">
+<button id="play">Pauza</button><button id="again" aria-label="Od začiatku">↻</button>
+<button id="prev" aria-label="Predošlá snímka">◀</button><button id="next" aria-label="Ďalšia snímka">▶</button>
+<input id="seek" aria-label="Čas" type="range" min="0" max="180" value="0"><output id="time">0,00 s</output>
+<select id="rate" aria-label="Rýchlosť"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select>
+<button id="fx">Kúzla zap.</button><label><input id="loop" type="checkbox" checked> Opakovať</label>
+<button id="full" aria-label="Celá obrazovka">⛶</button>
+</nav>
+<script>/*BUNDLE*/</script></html>

@@ -1,5 +1,11 @@
 # Office Nightmares – pravidlá projektu
 
+## Voľba modelu pred vývojovým blokom
+Pred každým blokom a podblokom povedz používateľovi, ktorý model a akú úroveň rozmýšľania odporúčaš na danú prácu. Výber robí používateľ. Pre A0 a A1 odporúčanie Astra 6.3 s veľmi vysokým rozmýšľaním.
+
+## 2026-12-29 – Ukážka A0 a A1
+[Samostatná skúšobná scéna](v2/lab/a01) čaká na posúdenie animácie Chronosa a Hydry pred A2. Schválený vizuál R2.1, odmeny R2.2 aj pauza nasadenia zostávajú v platnosti.
+
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.
 
