@@ -13,9 +13,13 @@
 | I5 | Kompletný playtest 4 hrdinov/2 bossov, dotyk, reálne Android zariadenie, offline, balans iba po súhlase | otvorené |
 | I6 | Po schválení MVP postupne ďalších 6 hrdinov, 8 bossov a karty | odložené |
 
+## Vizuálna schvaľovacia brána I4.V (29.12.2026)
+- I4.1c: technická menu audio korekcia nasadená. Štyri návrhy v `v2/design/drafts/I4.1c/` sú podklady na schválenie, nie aktívne herné assety.
+- **Používateľ musí schváliť návrhy pred zmenou vizuálu.** Postup po schválení: R6 menu → jednotné rámy kariet → targeting a Hydra ward → hrdinské idle/charge/release kúzla (po jednom hrdinovi) → I4.2a odmeny. Herné hodnoty, ceny a efekty z engine sa nemenia podľa makiet.
+
 ## Poradie najbližších podblokov po mobilnom playteste 29.12.2026
 1. I4.1a/b – korekcie podľa používateľa: R3/formácia/hudba, zladenie R5 príručky, prirodzené proporcie a väčšia hĺbka arény a bossa, nový štítový efekt. Implementované, 105/105 unit + browser/offline QA; mobilný retest otvorený.
-2. I4.2a – samostatný víťazný panel s reálne ilustrovanými odmenovými kartami (schválený R1): odomknutie alebo rank II, porovnanie numerického účinku, potvrdiť presne jednu voľbu.
+2. Po schválení I4.V dizajnu kariet: I4.2a – samostatný víťazný panel s reálne ilustrovanými odmenovými kartami (schválený R1): odomknutie alebo rank II, porovnanie numerického účinku, potvrdiť presne jednu voľbu.
 3. I3.2 – Deadline Keeper: schválený vizuál, rokovacia aréna, 4 pózy, fázy/útoky a špeciálne efekty; reálny druhý súboj.
 4. I4.2b – schválená mapa kampane R2, detaily hrdinov a ich karty, výhra/prehra/retry a dokončenie kampane. Zamknutí bossovia anonymní.
 5. I4.3 – príbehový úvod a prechody; ucelený vizuálny a zvukový flow. Bez nových rozsiahlych mechaník.

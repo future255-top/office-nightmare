@@ -22,7 +22,14 @@
 - [ ] I4.1a gate: používateľ znova overí menu hudbu, všetky zostavy, viditeľnosť labelov, reálny dotyk.
 - [x] I4.1b: zladenie šiesteho R5 tlačidla, rovnomerne škálovaná aréna a prirodzené/deeper Hydra proporcie, fazetované ochranné plochy namiesto kupoly; 105 unit + reálne browser a offline QA.
 - [ ] I4.1b gate: fyzický mobilný retest vizuálu menu, perspektívy a štítov podľa používateľa.
-- [ ] I4.2a (najbližšie): výhra a skutočné ilustrované odmenové karty podľa schváleného R1, filtrovanie podľa hrdinu, odomknutie vs. rank II, porovnanie starého a nového efektu, presne jedna voľba s potvrdením.
+- [x] I4.1c audio: skrátená pomalá prvá stopa o 22 s, 0,28 s nábeh; druhá nezmenená, reálne dve stopy a crossfade overené v browseri.
+- [ ] I4.1c gate: fyzický posluch kratšieho intra.
+- [x] I4.V0: štyri vizuálne návrhy R6/menu, 3×3 kúzla, zvýraznené ciele + zelený ochranný štít Hydry, rámy a rank II; odložené v `v2/design/drafts/I4.1c/` iba ako náčrty.
+- [ ] I4.V1: schválenie R6 celého menu bez prilepených tlačidiel, priamy zelený dych k Aegis, až potom implementovať.
+- [ ] I4.V2: schválenie jednotných prémiových rámov 4 farieb + rank II; implementácia s dynamickými údajmi a mobilnou čitateľnosťou, 0–7 kariet.
+- [ ] I4.V3: schválenie výrazného targetingu oprávnených cieľov, zeleného štítu Hydry a efektu zásahu/absorpcie; zachovať engine výber a čitateľnosť.
+- [ ] I4.V4: schválenie prípravy/cast/release každého z 3 hrdinov; iterovať Aegis, Chronos, Ember, neskôr Elixir, samostatné kvalitné art/VFX žiadne jednoduché procedurálne ikony, test timing a ciele. Až po schválení.
+- [ ] I4.2a (po schválení dizajnu kariet): výhra a skutočné ilustrované odmenové karty podľa schváleného R1, filtrovanie podľa hrdinu, odomknutie vs. rank II, porovnanie starého a nového efektu, presne jedna voľba s potvrdením.
 - [ ] I4.2b: schválená mapa R2, odomknuté/porazené/zamknuté levely, detail každého hrdinu (živé štatistiky, karty, ranky), výhra/prehra/retry a dokončenie kampane podľa schválených návrhov.
 - [ ] I4.3: krátky úvod, prechod medzi súbojmi a dokončenie MVP; zladiť obrazovky/menu/hudbu, bez zmeny balansu.
 - [ ] I7 (po schválení rozšírenia): návrh pasív a komb (pre každú dvojicu), progres/výbava a obtiažnosť, príbeh a epilóg, záverečné štatistiky; rozsah a mechaniky samostatne schváliť. Neimportovať automaticky 1.x.
