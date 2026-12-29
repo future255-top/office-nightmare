@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – 2.5D-02: kinetická typografia
+- Používateľ zrušil dialógové bubliny. Repliky majú voľne vstupovať a miznúť pri hovoriacej postave s dynamickými veľkosťami slov a pohybom spredu dozadu; jednotná polygonálna typografia. Pracovný font Office Facet (geometricky upravený Barlow Condensed Bold, SIL OFL, slovenská diakritika). V2 samostatný 12 s HTML test: UŽ / SÚ / DÁTA? postupné a perspektívne, NIE. samostatná výrazná reakcia. Rovnaké obrázky a soundtrack byte-identické s V1. JS syntax, simulované časovanie a ovládanie PASS, kontrola glyphov PASS; reálny browser a používateľské vizuálne schválenie ešte otvorené. Kód hry a menu audio nezmenené. Súkromný výstup Office_Nightmares_2.5D_Test_02.html SHA-256 `cd70f03163b33705c2a3e80099fc413b3e8cd8f34af78a58bd9a88dc7dd10bbc`.
+
 ## 2026-12-29 – P3.1 / technická skúška 2.5D-01
 - S01-B používateľom schválený. S01-A/B v samostatnej súkromnej HTML ukážke 00:00–00:12; dve pôvodné ilustrácie, Canvas 2D kamera, jemné lokálne vrstvy a para, dynamické slovenské dialógy, čas master audio V1 (12 s výrez), play/pause/replay/seek/mute/fullscreen. Bez zmeny kódu či menu aktuálnej hry. Kontrola embedded assetov, ffprobe, JS syntax a simulovaný test časovania/ovládania PASS; reálny browser test neprebehol (lokálny Chromium bez binárky), fyzický mobil a vizuálny/audio retest používateľom otvorené. Dočasné masky na ilustráciách, nie finálne separované produkčné vrstvy. P3/P4 stále otvorené. Súkromný súbor: Office_Nightmares_2.5D_Test_01.html, SHA-256 `b4bef7ecd5d235a1171aaef47b775fe5235cb71f10e0815da66118042a1c64cf`.
 

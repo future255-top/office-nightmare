@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] P3.1 / 2.5D-02: kinetická typografia bez bublín, font a pohyb slov – test vytvorený, schválenie a reálny browser retest otvorené.
+
 - [ ] P3.1: S01-A/B schválené; súkromná 12 s 2.5D skúška pripravená, reálny browser/mobilný retest a spätná väzba otvorené. S01-C ďalej otvorený.
 
 - [ ] P3.1: S01-A schválený; S01-B návrh na schválenie; S01-C a ďalšie scény otvorené. [STORYBOARD_2.0.md](STORYBOARD_2.0.md).
