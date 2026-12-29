@@ -1,5 +1,8 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – I4.R8 Chronos obojručne
+Používateľ žiada zapojiť obe ruky a obnoviť silu a zložitosť efektu. Nový návrh z chronos-charge.webp a arena-hydra-clean.webp. Obe dlane obklopujú číselnú špirálu, vrstvené jadro Σ a široký výboj. GIF 312 × 312, 2,88 s. Vizuálne skontrolovaných všetkých 16 snímok pred ukážkou. Prívesok viditeľný, bez oddelenej dlane, vzdialenejšie rameno čiastočne za trupom. Čaká na schválenie. Hra aj nasadenie nezmenené.
+
 ## 2026-12-29 – P4, druhý kompletný strih prológu
 - Po revízii celej V1 sa časový skok porady predĺžil na 2,63 s. Repliky nad stolom majú nové rozloženie a časovanie. Chronos vytiahne kábel samostatnou vrstvou ruky a zástrčky s pohyblivým káblom a čistým pozadím. S06 má všetky riadky vnútri rámu monitora, výraznejšiu kameru a pohyb úlomkov.
 - S08 od 02:24 otázka Aegis. Nový záber 02:26–02:31,5 vysvetľuje pôvod schopností. Črep prepája trojicu modrým, červeným a oranžovým prúdom. Chronosova príprava výboja od 02:34 a ďalšie hudobné body ostávajú na pôvodných miestach. Plynulé písmená s individuálnou rotáciou, mierkou a fazetami. Architektove repliky sa prekrývajú v samostatných riadkoch. Ember hovorí „Ani keby sme museli prejsť peklom.“ Slovo PEKLOM horí od 03:41,48.

@@ -1,0 +1,12 @@
+{
+  "status": "pending approval",
+  "source": [
+    "chronos-charge.webp",
+    "arena-hydra-clean.webp"
+  ],
+  "preview": "exec-b0783d88-ba51-473b-818c-81881efd1e80.gif",
+  "binary": "separate chat preview",
+  "sha256": "8937d22061a77699f5af3e9a3bb48d2fa579c01398e3c5400ec348ad577fa71d",
+  "frames": 16,
+  "durationMs": 2880
+}
