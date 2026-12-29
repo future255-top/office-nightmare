@@ -1,5 +1,8 @@
 # Hrdinovia
 
+## Schválenie kompletného rosteru 2.0 – 29.12.2026
+- Používateľ 29.12.2026 výslovne schválil obe nové súhrnné predlohy všetkých 10 hrdinov (civilnú aj magickú). Sú záväznými vizuálnymi referenciami, individuálne schválené predlohy naďalej určujú presné detaily. Produkčné pózy, VFX a integrácia šiestich postáv mimo MVP čakajú na budúce podbloky. Žiadna zmena enginu, buildu či nasadenia. Presné SHA-256 oboch prehľadov sú uvedené v sekcii Súhrnné predlohy desiatich hrdinov 2.0.
+
 ## Volt, Nexus a Nox – R2 schválená vizuálna identita (29.12.2026)
 - **Volt:** pôvodná montáž dolná ľavá bunka. Dlhé svetlohnedé vlasy, voľný čierny sveter s výrazným bielym diagonálnym geometrickým vzorom, modré džínsy, svetlé tenisky a šalviovozelená kabelka. Zlatý bleskový prívesok, žlto-biele a svetlomodré elektrické výboje z rúk; bez palice.
 - **Nexus:** pôvodná montáž dolná pravá bunka. Dlhé vlnité tmavohnedé vlasy, biela blúzka s drobným čiernym bodkovaním, čierne nohavice a tmavé topánky. Vysoká kúzelná palica s dvoma prepojenými zlatými kruhmi okolo tyrkysového kryštálu, svetelné uzly siete po palici, tyrkysová sieťová podpora; malý uzlový prívesok na opasku.
@@ -7,7 +10,7 @@
 - R2 1752 × 897 px, súkromná predloha SHA-256 `5c332414d5a742af1b86cf1dcd6494b5923b84e33e02d5bcaac6ccf432daac41`. Výslovne schválená; nevkladať súkromné zdrojové fotografie do repozitára.
 
 ## Súhrnné predlohy desiatich hrdinov 2.0 (29.12.2026)
-- Civilný prehľad 1774 × 887 px SHA-256 `d29a25ae88a9aeeb636027ca59e4297fa71c18b2bee8357b9466225546861237`; magický prehľad 1774 × 887 px SHA-256 `d4362670902d14211bf8db0d471f8e5b461f4644f398526399b786a0977225fc`. Súkromné výstupy; prehľadové ilustrácie vytvorené podľa schválených charakterov, zatiaľ samostatne neschválené. Rovnaké poradie v oboch verziách.
+- Civilný prehľad 1774 × 887 px SHA-256 `d29a25ae88a9aeeb636027ca59e4297fa71c18b2bee8357b9466225546861237`; magický prehľad 1774 × 887 px SHA-256 `d4362670902d14211bf8db0d471f8e5b461f4644f398526399b786a0977225fc`. Súkromné výstupy; prehľadové ilustrácie vytvorené podľa schválených charakterov, obe výslovne schválené 29.12.2026. Rovnaké poradie v oboch verziách.
 - Prvý rad: Chronos, Aegis, Ember, Elixir, Oracle. Druhý: Hex, Aurora, Volt, Nexus, Nox. Civilné oblečenie nemeniť pri aktivácii magie. Individuálne schválené predlohy majú prednosť pred drobnými odchýlkami generovaných prehľadov. Produkcia neskôr.
 
 ## Nox a Hex – charakteristické predmety (29.12.2026)
