@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.4 · Elixir
+
+Na spoločné posúdenie je pripravená [sada Ember](docs/visuals/ember-k23-board.webp) a [sada Elixir](docs/visuals/elixir-k24-board.webp). Prvá štvorica má 16 návrhov. Ďalšie sady riešiť podľa úloh hrdinov. Animácie A3 vyrábať iba pre schválené karty, samostatne od nasadenia.
+
 ## 2026-12-29 – K2.3 · Ember
 
 Po schválení Aegis používateľ žiada pripraviť [Ember K2.3](docs/K2_3_EMBER.md) a Elixir K2.4 počas jedného kola. Každú sadu vyhodnotiť a uložiť samostatne. Obe ukázať naraz pred nasadením.

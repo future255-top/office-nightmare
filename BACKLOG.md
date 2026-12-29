@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.4 · Elixir
+
+- [x] [Elixir K2.4](docs/K2_4_ELIXIR.md), štyri ilustrácie, testy liečenia, odkladu, poradia a Katalyzátora.
+- [ ] Vizuálne posúdiť [návrh Elixir](docs/visuals/elixir-k24-board.webp) spolu s Ember.
+- [ ] Pri návrhu výmeny označiť stratu posledného pravidelného štítu v zostave bez Aegis. Pri ďalšom bossovi preveriť budúcu II pre Iskru aj Automatickú obnovu.
+
 ## 2026-12-29 – K2.3 · Ember
 
 - [x] [Ember K2.3](docs/K2_3_EMBER.md) a interné testy poradia, štítov a dávok ohňa.

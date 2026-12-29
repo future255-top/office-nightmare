@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.4 · Elixir
+
+[Elixir K2.4](docs/K2_4_ELIXIR.md) pridáva štyri smaragdové ilustrácie a samostatné skúšky účinkov, poradia s Ember a sily Automatickej obnovy. Reprodukcia všetkých štyroch vizuálov a 120 testov klienta prešli. Elixir nebola odomknutá ani nasadená.
+
 ## 2026-12-29 – K2.3 · Ember
 
 Potvrdená Aegis. [Ember K2.3](docs/K2_3_EMBER.md) pridáva jantárový variant spoločnej šablóny, štyri ilustrácie a samostatnú skúšku síl Iskry. Všetkých 120 testov klienta prešlo. Oba skoršie vizuály zhodné po bajtoch. Bez nasadenia.

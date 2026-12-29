@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## 2026-12-29 – K2.4 · Elixir
+
+[Elixir K2.4](docs/K2_4_ELIXIR.md) má smaragdové ilustrácie, znak kvapky a zlaté rámy. Vizuálnu väzbu na Ember ukazuje oranžový plameň pri zásahu Katalyzátorom. Elixir je v úvode zamknutá. Skúša sa len po záchrane.
+
 ## 2026-12-29 – K2.3 · Ember
 
 Schválená Aegis. [Ember K2.3](docs/K2_3_EMBER.md) používa jantárovú paletu, znak plameňa, prasknutý vzorec, procesor s dvomi plameňmi, odraz a hviezdu Iskry. [Návrh kariet](docs/visuals/ember-k23-board.webp) nemení samotnú postavu.

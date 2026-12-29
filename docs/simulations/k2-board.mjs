@@ -20,6 +20,13 @@ const themes={
   crest:'#168ee3',base:'#042862',gem:'#24eaff',
   seal:'#1685dc',edge:'#042c65',haze:'#104a8c60',accent:'#08bbff'
  },
+ emerald:{
+  inset:'#07301c',light:'#7fff96',mid:'#08a35e',dark:'#01442a',
+  cap:'#cbffbcaa',left:'#47fcb088',right:'#082f2377',shade:'#002213',
+  header:'#06553b',high:'#02221a',low:'#043126',glow:'#00b7654f',backing:'#001d15',
+  crest:'#21cb7d',base:'#025242',gem:'#62ffba',
+  seal:'#10af60',edge:'#04552c',haze:'#136a4855',accent:'#47eb90'
+ },
  amber:{
   inset:'#441600',light:'#ffde62',mid:'#f48404',dark:'#8c2800',
   cap:'#fff9a6ac',left:'#ffb63f88',right:'#73200577',shade:'#481000',
@@ -160,7 +167,12 @@ function card(c,x,y){
  body.forEach((l,j)=>text(l,half,body.length===1?382:360+40*j,body.length===1?l.length>11?31:37:j===1?27:34,'#321708',276))
  poly([[109,441],[127,431],[209,431],[227,441],[206,466],[130,466]],crown(110,117),'#5a2007',2)
  poly([[117,442],[130,435],[206,435],[219,442],[202,462],[134,462]],vert(435,27,ink.seal,ink.edge), '#fff39c',1)
- if(theme==='amber'){
+ if(theme==='emerald'){
+  poly([[168,436],[176,447],[176,453],[173,457],[168,460],[163,457],[160,453],[160,447]],'#5af2a3','#fffabd',1)
+  poly([[168,438],[168,451],[161,448]],'#ecffed')
+  poly([[168,459],[168,451],[175,448],[175,453]],'#0dad62')
+  line([[163,451],[164,454],[167,456]],'#fffcd0',1.8)
+ }else if(theme==='amber'){
   poly([[160,451],[162,444],[165,447],[168,436],[175,445],[177,451],[175,456],[168,460],[162,457]],'#ffda5e','#fffaaf',1)
   poly([[164,455],[169,444],[173,453],[168,459]],'#fff9cd')
  }else if(theme==='sapphire'){
@@ -216,7 +228,12 @@ line([[1136,170],[1136,819]],vert(170,649,'#b1772200','#f4bd6d','#bd7e3400'),1.2
 cards.forEach((c,j)=>{
  const x=xs[j]
  card(c,x,237)
- const show=n=>['double','burn'].includes(c.effect)?'2 × '+n:String(n)
+ const show=n=>{
+  if(['double','burn'].includes(c.effect))return '2 × '+n
+  if(c.effect==='regen')return n+' + '+n
+  if(c.effect==='catalyst')return n+' / '+(n+8)
+  return String(n)
+ }
  const before=show(c.value),after=show(c.upgraded)
  const center=x+168
  text(c.caption??(c.key==='r'?'DOBRANÉ KARTY':'SILA ÚTOKU'),center,763,15,'#abbfd3',314,false,2.4)

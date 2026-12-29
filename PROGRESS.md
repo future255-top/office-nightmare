@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – K2.4 · Elixir
+
+[Ember K2.3](docs/K2_3_EMBER.md) a [Elixir K2.4](docs/K2_4_ELIXIR.md) majú samostatné návrhy a preverenie pravidiel. Na schválenie čaká [sada Ember](docs/visuals/ember-k23-board.webp) a [sada Elixir](docs/visuals/elixir-k24-board.webp). Chronos aj Aegis sú schválení. Elixir ostáva zamknutá do záchrany. Animácie A3 sú zatiaľ námety. Žiadne nasadenie, zmena zvuku, uložených hier ani aktívneho klienta.
+
 ## 2026-12-29 – K2.3 · Ember
 
 Schválená [sada Aegis](docs/K2_2_AEGIS.md). [Ember K2.3](docs/K2_3_EMBER.md) má štyri nové ilustrácie, návrhy animácií, 2 592 kontrol a 36 000 simulovaných súbojov. Ďalší podblok v tej istej požiadavke je K2.4 Elixir. Vizuálny súhlas s Ember zatiaľ otvorený. Nasadenie a zvuky ostali bezo zmien.

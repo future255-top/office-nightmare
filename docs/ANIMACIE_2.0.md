@@ -1,6 +1,6 @@
 # Animácie súbojov 2.0 – pracovný plán
 
-Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) má schválenú sadu kariet. [K2.2 · Aegis](K2_2_AEGIS.md) je schválená. [K2.3 · Ember](K2_3_EMBER.md) čaká na posúdenie. Pohyby kariet sú námety pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
+Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) má schválenú sadu kariet. [K2.2 · Aegis](K2_2_AEGIS.md) je schválená. [K2.3 · Ember](K2_3_EMBER.md) a [K2.4 · Elixir](K2_4_ELIXIR.md) čakajú na posúdenie. Pohyby kariet sú námety pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
 
 ## Technický základ
 
@@ -33,7 +33,7 @@ Prehľad [aktuálneho prototypu](../v2/src/game/catalog.js) k 29. 12. 2026 obsah
 | Chronos | Absolútna hodnota, Náhodná vzorka, Súčet hodnôt | Maticový súčin | [K2.1 · schválené](K2_1_CHRONOS.md) |
 | Aegis | Validácia dát, Kontrola duplicít, Záložná kópia | Ochrana dátového skladu | [K2.2 · schválené so Zastupovaním](K2_2_AEGIS.md) |
 | Ember | Kritická odchýlka, Preťaženie výpočtu, Chybná formula | Zlyhanie makra | [K2.3 · návrh s Iskrou](K2_3_EMBER.md) |
-| Elixir | Obnova dát, Doplnenie hodnôt, Korekcia výstupu | Automatická obnova | otvorené |
+| Elixir | Obnova dát, Doplnenie hodnôt, Korekcia výstupu | Automatická obnova | [K2.4 · návrh s Katalyzátorom](K2_4_ELIXIR.md) |
 | Oracle | — | — | otvorené |
 | Hex | — | — | otvorené |
 | Aurora | — | — | otvorené |

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.4 · Elixir
+
+[Elixir K2.4](docs/K2_4_ELIXIR.md) v simulátore zachováva Prenos zostatku 7 → 9, Doplnenie hodnôt 3 → 4 a Katalyzátor 8 → 10 s bonusom 8 pri horení. Automatická obnova navrhuje postup 4 + 4 → 5 + 5. Druhá dávka nepríde po páde príjemcu ani po skončení boja. Zostave bez Aegis ukázať pred výmenou, ak by prišla o Prenos.
+
 ## 2026-12-29 – K2.3 · Ember
 
 [Ember K2.3](docs/K2_3_EMBER.md) zachováva Chybnú formulu, navrhuje Prehriatie, Tepelnú poistku a odmenu Iskra s postupom priameho útoku 2 → 3. Základná dávka ohňa Iskry zostáva 4. Prvá dávka v ťahu dostáva +1, bez opakovania pri odpálení. Aegis aj jej Zastupovanie 11 → 13 sú schválené.
