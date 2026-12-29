@@ -2,9 +2,9 @@
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
-Kuchynka patrí iba za 3., 6. a 9. bossa. [K2.9](docs/K2_9_KUCHYNKA.md) skúša na každej zastávke jedinú voľbu medzi úplným uzdravením odomknutej družiny a vylepšením jednej karty na II. Inde zostáva počas postupu bežná odmena. Zachovať obnovu polovice chýbajúcich HP z pôvodného maxima.
+Kuchynka patrí iba za 3., 6. a 9. bossa. Schválené pravidlá [K2.9](docs/K2_9_KUCHYNKA.md) určujú na každej zastávke jedinú voľbu medzi úplným uzdravením odomknutej družiny a vylepšením jednej karty na II. Inde zostáva počas postupu bežná odmena. Zachovať obnovu polovice chýbajúcich HP z pôvodného maxima.
 
-Navrhnuté následky pádu sú vynechanie ďalšieho bossa a strop 75 % zdravia, kým hrdina osobne prežije víťazstvo alebo využije Oddych. Prednosť má rezerva. Pri nedostatku postáv doplnia živí členovia novej zostavy spolu 4 HP z cieľovej obnovy každého nutného navrátilca. Úhradu vykonať raz po potvrdení, iba po prvom víťazstve. Náhľad aj prehra nesmú opakovať prevod.
+Padlý hrdina vynechá ďalšieho bossa, ak je dostupná náhrada. Jeho maximum klesne na 75 % pôvodnej hodnoty zaokrúhlenej nahor, kým osobne prežije víťazstvo alebo využije Oddych. Zranenia sa nesčítavajú. Prednosť má rezerva. Pri nedostatku postáv doplnia živí členovia novej zostavy spolu 4 HP z cieľovej obnovy každého nutného navrátilca. Úhradu vykonať raz po potvrdení, iba po prvom víťazstve. Náhľad aj prehra nesmú opakovať prevod.
 
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 

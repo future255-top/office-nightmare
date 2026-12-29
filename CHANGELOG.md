@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
-[K2.9](docs/K2_9_KUCHYNKA.md) pridáva do dokumentácie a interného simulátora uzly kuchynky po 3., 6. a 9. bossovi, pretrvávajúce zranenie, výmenu padlých, núdzový návrat za HP a kontrolu jednorazovej odmeny. Skutočná hra a profily zostávajú nezmenené.
+Používateľ schválil pravidlá K2.9. [K2.9](docs/K2_9_KUCHYNKA.md) pridáva do dokumentácie a interného simulátora uzly kuchynky po 3., 6. a 9. bossovi, pretrvávajúce zranenie, výmenu padlých, núdzový návrat za HP a kontrolu jednorazovej odmeny. Skutočná hra a profily zostávajú nezmenené.
 
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
-Kuchynku zaradiť na mapu výhradne po 3., 6. a 9. bossovi. [K2.9](docs/K2_9_KUCHYNKA.md) je interná skúška zranenia, povinného oddychu, odovzdania HP v núdzi a voľby liečenia alebo vylepšenia. Presné hodnoty a spôsob nahradenia bežnej odmeny sú návrh. Klient, ukladanie, grafika a nasadenie bez zmien.
+Kuchynku zaradiť na mapu výhradne po 3., 6. a 9. bossovi. Používateľ schválil [K2.9](docs/K2_9_KUCHYNKA.md). Kuchynka nahrádza bežnú odmenu jednou voľbou medzi úplným uzdravením družiny a vylepšením jednej karty na II. Zachovať povinné vynechanie súboja pri dostupnej náhrade, dočasný strop 75 % maximálneho zdravia a prenos 4 HP za každý núdzový návrat. Klient, ukladanie, grafika a nasadenie bez zmien.
 
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 

@@ -1,6 +1,6 @@
 # K2.9 · Kuchynka a návrat padlých
 
-29. 12. 2026 · Interný návrh pre mapu a pravidlá kampane. **Kuchynka je iba po 3., 6. a 9. bossovi.** Miesta určil používateľ. Ceny, rozsah liečenia a vzťah k odmene sú návrh na posúdenie. Bez nasadenia, zásahov do uložených hier, grafiky či zvuku.
+29. 12. 2026 · **Schválené pravidlá K2.9. Kuchynka je iba po 3., 6. a 9. bossovi.** Schválenie sa týka voľby namiesto odmeny, rozsahu liečenia, zranenia, povinnej prestávky a núdzového návratu za 4 HP. Pravidlá sú overené v simulátore. Bez nasadenia, zásahov do uložených hier, grafiky či zvuku.
 
 ## Jedna voľba na mape
 
@@ -57,7 +57,7 @@ Rovnakých 500 miešaní pre každý variant, ako protivník slúžil už overen
 | Obnova z pôvodného maxima a prenos 6 za každého | 18 / 16 / 14 | 66 |
 | Oddych bez vylepšenia karty | 48 / 32 / 28 | 499 |
 
-Odporúčaná cena je 4. Rozdiel 222 oproti 96 je už veľký. Pri jedinej preživšej Ember s 1 HP jej z 15 po obnove zostane 7, pri cene 6 by jej ostali iba 3. S Elixir v zálohe, navrátilcom Chronosom a cenou 4 vyhralo plánovanie 489 z 500. Takú zostavu sa môže oplatiť nasadiť aj bez Oddychu.
+Schválená cena je 4 HP za jedného hrdinu. Rozdiel 222 oproti 96 je už veľký. Pri jedinej preživšej Ember s 1 HP jej z 15 po obnove zostane 7, pri cene 6 by jej ostali iba 3. S Elixir v zálohe, navrátilcom Chronosom a cenou 4 vyhralo plánovanie 489 z 500. Takú zostavu sa môže oplatiť nasadiť aj bez Oddychu.
 
 [Výsledky](simulations/k29-results.csv) zahŕňajú päť situácií a sedem variantov. A12, C12 a E1 sú preživší Aegis s 12, Chronos s 12 a Ember s 1 HP. Pri A12+C a A12+E je k dispozícii Elixir a vracia sa Chronos alebo Ember. Old znamená pôvodné HP, stack4 a stack6 zníženú obnovu, číslo samotné zachovanie pôvodnej obnovy s daným prenosom, heal plné HP bez karty. Ostatné vetvy používajú Validáciu dát II. Greedy hodnotí jednu akciu, plan dostupný ťah. Posledný stĺpec počíta výhry plánovania s tromi živými.
 

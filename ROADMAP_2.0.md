@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
-[K2.9](docs/K2_9_KUCHYNKA.md) modeluje na desaťbossovej trase presne tri kuchynky po 3., 6. a 9. výhre nad novým bossom. Ďalším krokom pre túto časť je posúdenie dôsledkov pádu a voľby v kuchynke. Grafický návrh mapy, ostré ukladanie a vyváženie ďalších bossov zostávajú samostatné kroky. A3 patrí vlastným animáciám kariet.
+[K2.9](docs/K2_9_KUCHYNKA.md) modeluje na desaťbossovej trase presne tri kuchynky po 3., 6. a 9. výhre nad novým bossom. Používateľ schválil následky pádu aj voľbu v kuchynke namiesto bežnej odmeny. Grafický návrh mapy, ostré ukladanie a vyváženie ďalších bossov zostávajú samostatné kroky. A3 patrí vlastným animáciám kariet.
 
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 

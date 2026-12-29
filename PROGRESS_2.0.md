@@ -2,9 +2,9 @@
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
-[K2.9](docs/K2_9_KUCHYNKA.md) pridáva do samostatného simulátora kuchynku iba po 3., 6. a 9. bossovi. Prešlo osem kombinácií rozhodnutí na testovacej trase. Pri dvoch padlých sa podľa rezervy vracajú núdzovo dvaja, jeden alebo nikto. Cena 4 HP za návrat je návrh. Útoky ďalších bossov a živá mapa neboli súčasťou skúšky. Bez nasadenia.
+Používateľ schválil [K2.9](docs/K2_9_KUCHYNKA.md) vrátane voľby Oddych alebo Vylepšiť kartu namiesto bežnej odmeny iba po 3., 6. a 9. bossovi. Pravidlá sú zatiaľ v samostatnom simulátore. Prešlo osem kombinácií rozhodnutí na testovacej trase. Pri dvoch padlých sa podľa rezervy vracajú núdzovo dvaja, jeden alebo nikto. Živí členovia nastupujúcej trojice spolu odovzdajú 4 HP za každého núdzovo povolaného hrdinu. Útoky ďalších bossov a živá mapa neboli súčasťou skúšky. Bez nasadenia.
 
-[Porovnanie](docs/simulations/k29-results.csv) 35 konfigurácií používa Keepera ako jednotného protivníka. Prešli aj kontroly pravidiel K1.5 až K2.8, 120 testov klienta a kontrola zálohy. Zostáva potvrdenie návrhu a neskorší test s reálnymi bossmi. Samostatné animácie A3 sú stále v pláne.
+[Porovnanie](docs/simulations/k29-results.csv) 35 konfigurácií používa Keepera ako jednotného protivníka. Prešli aj kontroly pravidiel K1.5 až K2.8, 120 testov klienta a kontrola zálohy. Po schválení opäť prešli skúšky pravidiel zranenia a mapy. Zostáva grafický návrh, integrácia a test s ďalšími bossmi. Samostatné animácie A3 sú stále v pláne.
 
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 

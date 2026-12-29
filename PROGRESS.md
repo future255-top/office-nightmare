@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
 
-[K2.9](docs/K2_9_KUCHYNKA.md) pridáva do samostatného simulátora kuchynku iba po 3., 6. a 9. bossovi. Prešlo osem kombinácií rozhodnutí na testovacej trase. Pri dvoch padlých sa podľa rezervy vracajú núdzovo dvaja, jeden alebo nikto. Cena 4 HP za návrat je návrh. Útoky ďalších bossov a živá mapa neboli súčasťou skúšky. Bez nasadenia.
+Používateľ schválil [K2.9](docs/K2_9_KUCHYNKA.md) vrátane voľby Oddych alebo Vylepšiť kartu namiesto bežnej odmeny iba po 3., 6. a 9. bossovi. Pravidlá sú zatiaľ v samostatnom simulátore. Prešlo osem kombinácií rozhodnutí na testovacej trase. Pri dvoch padlých sa podľa rezervy vracajú núdzovo dvaja, jeden alebo nikto. Živí členovia nastupujúcej trojice spolu odovzdajú 4 HP za každého núdzovo povolaného hrdinu. Útoky ďalších bossov a živá mapa neboli súčasťou skúšky. Bez nasadenia.
 
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
