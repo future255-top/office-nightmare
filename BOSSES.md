@@ -1,5 +1,11 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-29 – K1.4.1 · prvá výmena
+
+Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.
+
+[K1.4.1 · Prvá výmena a Nadčas](docs/K1_4_1_PRVA_VYMENA.md) skúša pri Nadčase verziu A podľa K1.3 a alternatívu B. Pri zostatku energie obe zasiahnu jedného za 9 alebo 12. Pri nulovej energii A zasiahne jedného za 15 alebo 18, B každého za 5 alebo 8 podľa fázy. V tréningu pred potvrdením ukázať výsledok oboch možností. Výber ostáva otvorený.
+
 ## 2026-12-29 – K1.3 · zámer, útoky a obrana
 
 [K1.3 · Útoky prvých dvoch bossov](docs/K1_3_UTOKY_BOSSOV.md). Používateľ súhlasí so smerom K1.2. Návrh K1.3 dáva Hydre prerušiteľný Kruhový odkaz a Keeperovi Nadčas závislý od poslednej energie. Pevné cykly, ciele, zmeny fáz aj hodnoty sú na schválenie. Bez úprav herného kódu, zvuku alebo nasadenia.

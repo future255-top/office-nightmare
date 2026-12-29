@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K1.4.1 · prvá výmena
+
+Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.
+
+[K1.4.1 · Prvá výmena a Nadčas](docs/K1_4_1_PRVA_VYMENA.md) je tréning štyroch zostáv pre prípad, že prvá záchrana padla na Elixir. Spôsob odomknutia v kampani sa nemení. Pri Nadčase porovnávame zosilnenie jedného útoku s prechodom na zásah celej skupiny po minutí poslednej energie. Katalyzátor zdvojnásobí zásah proti horiacemu bossovi. Prenos zostatku zmení prebytok liečenia na dočasný štít. Zatiaľ bez nasadenia.
+
 ## 2026-12-29 – K1.4 · štartovný balík
 
 [K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) skúša sedem priamych účinkov a dva bonusy. Prehriatie pred Uzávierkou vezme Hydre bez štítu 18 HP pred jej akciou, opačné poradie len 14. Pri Trojitom výdychu sa dá s Poistkou, oslabením a tímovým štítom vrátiť 15 poškodenia bez straty HP. Bossovia ostávajú podľa návrhu K1.3. Počet kariet v ruke, pasívky, ulti, odmeny a výsledná obťažnosť ostávajú otvorené.

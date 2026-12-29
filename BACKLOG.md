@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.4.1 · prvá výmena
+
+- [x] Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.
+- [x] [K1.4.1 · Prvá výmena a Nadčas](docs/K1_4_1_PRVA_VYMENA.md) – porovnať štyri zostavy pri prvej záchrane Elixir a overiť rozdiel medzi šetrením a minutím poslednej energie.
+- [ ] Vybrať po vyskúšaní Nadčas A alebo B a posúdiť balík Elixir vrátane Katalyzátora. Ďalšie zostavy preverovať s ich vlastnými kartami.
+- [ ] K1.5 – jedna pasívka a jedna ulti každému z úvodnej štvorice, odmena II alebo NEW.
+- [ ] K1.6 – pri Keeperovi overiť tempo bez Chronosa, pády bez Aegis a úspešnosť čistých útokov bez Ember. Zahrnúť odmenu, veľkosť ruky a skúšky s hráčmi. Pri Hydre overiť zrozumiteľnosť výučby, nezvyšovať jej obťažnosť pre samotnú vysokú úspešnosť.
+
 ## 2026-12-29 – K1.4 · štartovný balík
 
 - [x] [K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) pre úvodnú trojicu, skúška celých súbojov, poradia kariet, obrany a Nadčasu v samostatnom tréningu.

@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K1.4.1 · prvá výmena
+
+Používateľ potvrdil, že Excel Hydra má zostať jednoduchým úvodom. Od druhého bossa má náročnosť rásť vďaka zaujímavým rozhodnutiam pri hre.
+
+[K1.4.1 · Prvá výmena a Nadčas](docs/K1_4_1_PRVA_VYMENA.md) porovnáva pôvodnú trojicu a tri možné výmeny po záchrane Elixir. Vyskúšané dve verzie Keeperovho Nadčasu. Vo variante B posledná energia zmení útok na slabší zásah všetkým. Karty a verzia B ostávajú návrhom. Súkromný playtest v13 bez zmien.
+
+430 000 simulácií Keepera vrátane kontrolných zostáv v dvoch rozsahoch. Pri B vyhrala taktika bez Aegis 95,26 % v prvom rozsahu, s celou trojicou nažive iba 1 806 z 5 000 pokusov. Tréning zhodný v 2 000 porovnaniach, 676 stlačení v simulovanom HTML. Testy hry 120/120, overená záloha a zhoda dist s v13. Predchádzajúci checkpoint `8c7028399d7d1907bf2adf92c9e3d1afc7cd2230`. Fyzický mobil a skúška s hráčmi ostávajú otvorené.
+
 ## 2026-12-29 – K1.4 · štartovný balík
 
 [K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) obsahuje návrh deviatich kariet pre Aegis, Chronosa a Ember. Pri rovnakých 5 000 počiatočných miešaniach klesli výhry pri výbere útokov bez obrany proti Keeperovi z 97,96 % na 50,16 %. Taktika vyhrala 100 % s priemerom 8,09 ťahu. Hydra ostáva príliš ľahká. Ide o simuláciu bez pasívok, ulti a odmien. Zatiaľ bez zmien hry, zvuku či nasadenia.

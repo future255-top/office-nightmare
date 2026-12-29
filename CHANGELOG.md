@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K1.4.1 · prvá výmena
+
+[K1.4.1 · Prvá výmena a Nadčas](docs/K1_4_1_PRVA_VYMENA.md) pridáva skúšobné účinky Elixir a porovnanie Nadčasu A/B v izolovanom tréningu. [Simulácia](docs/simulations/k141-rescue.mjs) používa spoločné pravidlá s K1.4. Pôvodný výstup K1.4 pre 5 000 miešaní sa zhoduje. Bez zmeny Hydry, herného kódu či nasadenia.
+
 ## 2026-12-29 – K1.4 · štartovný balík
 
 [K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) a [izolovaná simulácia](docs/simulations/k14-deck.mjs) porovnávajú tri zmenené karty s K1.3. Overených všetkých 126 päťkartových rúk pri oboch cykloch útokov. Samostatný HTML tréning je určený na pripomienky. Nasadená verzia 13 ostáva nezmenená.
