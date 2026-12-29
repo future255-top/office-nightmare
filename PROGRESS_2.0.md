@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Vizuálny roster: Nox/Hex predmety
+- Používateľ výslovne upresnil: **Nox má dvojicu magických dýk, Hex má knižku, nie dýky**. Nox – tieňové dýky, konkrétny dizajn ešte schváliť. Hex R2 zostáva nezmenená. Bez zmeny herného buildu alebo pravidiel. Iba dokumentácia; runtime testy neboli potrebné.
+
 ## 2026-12-29 – Vizuálny roster: Nexus a Volt
 - Vizuálny roster 2.0: Nexus má podľa novej požiadavky kúzelnú palicu, jej konkrétny vzhľad a farebný podpis ešte predložiť na schválenie. Volt zostáva blesková mágka (overené v 1.x engine), nový vzhľad a VFX ešte navrhnúť. Žiadny zásah do mechaník, assetov ani nasadenia. Overená identita Volt v `main:dist/engine.js`; iba dokumentácia, runtime testy neboli potrebné.
 
