@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – P12.4 · Portál v prológu č. 2
+Súkromná verzia 13. Žiara sleduje škáru pri kľučke až po prah vrátane priblíženia. Záloha v12. Prešlo 120 testov, produkčný build a vizuálna kontrola záberu pri 7,18 s v Chrome. Nové bojisko R1 je len obrazový návrh a čaká na schválenie.
+
 ## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
 Nová hra otvára Prvú záchranu R2. Pri existujúcom uložení sa najprv zobrazí herné potvrdenie. Hudba a celá obrazovka majú rámy R6. Menu opakuje iba druhú skladbu office_menu_heroic.ogg. Celá obrazovka patrí koreňu dokumentu, pri prerušení sa hra pokúsi režim obnoviť pri ďalšom dotyku.
 Voľba jednej zo siedmich postáv sa uloží do kampane. Elixir je dostupná až po výbere jej kryštálu a výhre nad Hydrou. Ďalších šesť bojových verzií čaká na implementáciu.

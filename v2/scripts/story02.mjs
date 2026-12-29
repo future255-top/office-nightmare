@@ -1,3 +1,4 @@
+import {portal} from './portal.mjs';
 // Private build input. Do not commit the embedded soundtrack or illustrations.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -12,6 +13,7 @@ const embedded=source.replace(/function confirmChoice\(\).*$/m,`function confirm
  saved=selected;change('outro')
 }`).replace(/try\{let v=JSON.parse\(localStorage.*$/m,'')
 .replace(/\$\('full'\).onclick=.*$/m,"$('full').onclick=()=>parent.storyBridge.full()")
+.replace(/ if\(shot==='hall'&&mode==='outro'\).*$/m,' ('+portal.toString()+')(c,glow,ease,t,reduce,mode,shot);')
 .replace("'Po víťazstve sa k tímu pridá '+name+'.'", "(name==='Elixir'?'Po víťazstve sa k tímu pridá Elixir.':name+' · Výber sa uloží. Bojová verzia zatiaľ nie je dostupná.')")
 .replace("if(e.key==='Escape'&&mode==='pick')change('menu');","")
 .replace("change('menu');requestAnimationFrame(tick);",`

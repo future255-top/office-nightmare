@@ -1,5 +1,9 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – P12.4 · Portál v prológu č. 2
+Súkromná verzia 13. Žiara sleduje škáru pri kľučke až po prah vrátane priblíženia. Záloha v12. Prešlo 120 testov, produkčný build a vizuálna kontrola záberu pri 7,18 s v Chrome. Nové bojisko R1 je len obrazový návrh a čaká na schválenie.
+- [ ] Po schválení zjednotiť bojisko, karty a tlačidlá s menu R6.
+
 ## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
 - [x] Rámy R6, druhá skladba, herné potvrdenie, Prológ č. 2, zámok Elixir a obnova celej obrazovky pri geste.
 - [ ] Overiť fullscreen na Androide od menu cez potvrdenie po súboj.
