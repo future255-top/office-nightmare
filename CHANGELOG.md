@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 – Vizuálny roster Oracle/Hex R2 (dokumentácia)
+- Oracle a Hex – R2 vizuálny koncept výslovne schválený používateľom 29.12.2026. Budúce rozšírenie rosteru mimo MVP; zachovať ilustrované fazetované 2D spracovanie podľa aktívneho smeru. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili. Produkčné pózy, card art, integrácia a QA ostávajú otvorené.
+
 ## 2026-12-29 – 2.0 Illustrated I4.1c
 - I4.1c: používateľ chce najprv vizuálne návrhy na schválenie. Nasadená iba technická audio korekcia: prvá privátna menu stopa office_menu_loop.ogg (90,49 s → 68,49 s) skrátená o 22,00 s, nový 0,28 s nábeh; heroic a všetky ostatné súbory nezmenené.
 - 105/105 unit PASS, produkčný a standalone build PASS, reálne Chromium prehrá obe OGG, potvrdené 68,49 s a 87,62 s, crossfade a indikátor. Menu QA 3 viewporty, skutočné vyberanie/kliknutie kariet na oprávnené ciele (desktop/touch + no-canvas fallback) a 2 offline storage scenáre PASS. Fyzický mobilný posluch zostáva na používateľovi.
