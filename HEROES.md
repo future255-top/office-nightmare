@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## Charakteristické fantasy prvky – doplnenie 29.12.2026
+- **Nexus:** používateľ výslovne požaduje kúzelnú palicu ako charakteristický predmet. Jej dizajn, výtvarný koncept a VFX čakajú na schválenie; pôvodná rola sieťovej podpory/liečenia zachovaná.
+- **Volt:** blesková mágka, elektrina, blesky a reťazový blesk podľa existujúcej 1.x identity. Konkrétny vzhľad a prenos do 2.0 ostávajú otvorené.
+
 ## Aurora: schválená vizuálna identita 2.0 (R1, 29.12.2026)
 - Dlhé rovné pieskovo-blond vlasy, biely voľný otvorený kardigán s vyhrnutými rukávmi, červený top s výstrihom do V, modré rovné džínsy, hnedý opasok a svetlé tenisky. Prirodzená dospelá silueta, priateľský výraz, bez zbroje.
 - Fantasy podpis: zlatá slnečná brošňa na kardigáne, zlatý slnečný prívesok na opasku, tyrkysovo-zlatý náramok; levitujúci zlatý slnečný kruh s tyrkysovým hviezdicovým kryštálom, lúče a tyrkysové fragmenty. Odlíšiť od fialového veštenia Oracle a ružových rún Hex.
