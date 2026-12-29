@@ -1,5 +1,8 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] P3.1 S01-A/B/C – všetky tri obrazové návrhy schválené.
+- [ ] 17 s HTML test 04 pripravený; skutočný browser/mobilný retest, produkčné vrstvy a integrácia otvorené. Ďalšie zábery S02.
+
 - [ ] P3.1: S01-C návrh na schválenie; potom 17 s 2.5D test vrátane malých Fullscreen a Preskočiť hore vpravo.
 
 - [x] P3 typografia: Office Obsidian Facets R2 výslovne schválený.
