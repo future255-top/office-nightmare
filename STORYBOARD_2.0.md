@@ -58,11 +58,26 @@ S01-A 1672×941, SHA-256 `481928355642698a58c1b6bb5d12f852031f0eeeabed27a0bc894a
 ## S03 – Porada (00:34–00:49, Amberlight)
 | Záber | Čas | Akcia / dialóg | Stav |
 |---|---|---|---|
-| S03-A | 00:34–00:39 | Aurora: „Toto bude len krátka päťminútová porada.“ Široký záber zasadačky, Volt, Nexus, Nox počúvajú. | Návrh |
-| S03-B | 00:39–00:44 | Preskok hodín +45 min, Volt: „Takže si k tomu dáme ešte jednu poradu?“ Všetci unavení. | Návrh |
-| S03-C | 00:44–00:49 | Nexus: „Pošlem pozvánku.“ Nox facepalm, prvé zablikanie lampy, prechod na Chronosa. | Návrh |
+| S03-A | 00:34–00:39 | Aurora: „Toto bude len krátka päťminútová porada.“ Široký záber zasadačky, Volt, Nexus, Nox počúvajú. | Schválený 29.12.2026 |
+| S03-B | 00:39–00:44 | Preskok hodín +45 min, Volt: „Takže si k tomu dáme ešte jednu poradu?“ Všetci unavení. | Schválený 29.12.2026 |
+| S03-C | 00:44–00:49 | Nexus: „Pošlem pozvánku.“ Nox facepalm, prvé zablikanie lampy, prechod na Chronosa. | Schválený 29.12.2026 |
 
 ## 2026-12-29 – P3.3: kompletný návrh S03 – Porada
 - Používateľ schválil 34 s ukážku S01/S02 a požiadal celú scénu 3. S03 (34–49 s, Amberlight) tri nové súkromné návrhy (všetky 1672×941), čakajú na vizuálne schválenie. H7 Aurora, H8 Volt, H9 Nexus, H10 Nox pracovné priradenie dialógov podľa schváleného scenára. Zasadačka v rovnakom kancelárskom komplexe, všetky štyri civilné postavy pri stole, žiadna mágia; prvé nenápadné zablikanie svetla na konci.
 - S03-A SHA-256 `5771808dd58dfee41bf7f84a838e3c4e2a2165f253ef57e7e4751aad6d7f4e77`; S03-B `62cd7d081b59f8d76c94a91a384bae72d511b4ab416a52e8a421c7ef9a0db01c`; S03-C `a5de1fbf1cf8e9756785276fab0b56d7eda1571e6f1a1c6de7bd52533504f37a`. Hodiny A/B/C vizuálne neukazujú presný +45 min konzistentne (C vracia ručičky približne na úvodnú polohu); pri 2.5D produkcii samostatná animovaná hodinová vrstva s presným preskokom a zachovaným časom v C, nezmeniť schválené postavy. Text dynamicky Obsidian Facets. Drobné bliknutie/svetlo programovo. Žiadne nové runtime testy ani zmeny hry, menu audio zachované.
+
+
+## S04 – Skript (00:49–01:09, Incredulity)
+| Záber | Čas | Akcia / dialóg | Animácia | Stav |
+|---|---|---|---|---|
+| S04-A | 00:49–00:54 | Chronos zazrie cudzí proces: „Čo je toto za proces?“ | Pomalý nájazd, studený jas monitora, blikajúci kurzor | Návrh |
+| S04-B | 00:54–01:00 | Detail cez rameno; proces analyzuje ľudí, odmietne ukončenie | Perspektívne premietnutie logu, písanie, glitch | Návrh |
+| S04-C R2 | 01:00–01:04 | Chronos vytiahne napájací kábel zo zásuvky | Ruka a kábel jemný pohyb, svetlo neprestane | Návrh |
+| S04-D | 01:04–01:09 | Drží odpojený kábel; monitor stále svieti. „To nedáva zmysel.“ | Nájazd na tvár, postupné znepokojenie, kontrast monitorov | Návrh |
+
+
+## 2026-12-29 – P3.4: S03 schválená / kompletný návrh S04 – Skript
+- Používateľ výslovne schválil všetky tri zábery S03 (34–49 s); hodinová vrstva (+45 min a zachovaná poloha ručičiek) a prvé bliknutie zostávajú na 2.5D implementáciu. S04 (49–69 s, Incredulity) štyri súkromné polygonálne obrazové návrhy, čakajú na vizuálne schválenie. Rovnaký kancelársky interiér a civilný Chronos, dramatické ochladenie svetla bez magických schopností.
+- S04-A 00:49–00:54 Chronos zazrie neznámy proces: „Čo je toto za proces?“; B 00:54–01:00 detail monitora cez rameno, progresívny zapisovaný skript a odmietnutie ukončenia; C R2 01:00–01:04 detail odpojeného napájacieho kábla (opravená európska zásuvka a okrúhle kolíky, R1 vyradený); D 01:04–01:09 Chronos s odpojenou zástrčkou, druhý monitor čierny, hlavný stále svieti; „To nedáva zmysel.“ Príbeh nemení schválený scenár. Text skriptu ako samostatná perspektívna vrstva na monitore, nie vygenerovaný obrázok: INITIALIZING PROCESS... / ANALYZING ENVIRONMENT... / HUMAN VARIABLES DETECTED: 10 / ERROR: UNDEFINED HUMAN BEHAVIOR / CORRECTION REQUIRED; po pokuse o ukončenie TERMINATION DENIED / REALITY ACCESS GRANTED. Začať logom v A, v B nechať čitateľné hlavné hlásenia, v D ponechať odmietnutie. Repliky Obsidian Facets, jemné čitateľné rozdrobenie/glitch len v kritickom momente. Presné animácie a časy textu sa otestujú pri 2.5D implementácii.
+- Všetky štyri PNG dekódovateľné, 1672×941; vizuálna kontrola kamerovej kontinuity a opravy zásuvky PASS. SHA-256 S04-A `42d46e0993826c08d4a986068db8192de8c0ff825f310694fa9efc9d5a7e5c35`, B `9c51fdbad469c8c641a90d489c9e8a15c9cb850488bb8145e85b318ecb32ac5b`, C R2 `65041461d1adbde4d8a5deb0bf5e06d6e38cd1145ffda2aaccac3aa59bc1eaa1`, D `d0be2c1cb41a4f0bb9871d883e63c4e1c3a5b2d08aa92c375b800b9ee42d9bf1`. Žiadne nové runtime testy, integrácia hry ani zmena menu hudby. Ďalší obrazový checkpoint po schválení S04: S05 – Anomália (01:09–01:27).
 
