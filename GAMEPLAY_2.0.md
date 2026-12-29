@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
-[Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) pokrýva všetkých desať hrdinov. Pravidlo troch štartovných kariet nižšie opisuje dnešný prototyp. O finálnom počte, skladbe, vlastníkoch, účinkoch a postupe získavania kariet rozhodnú K1 a K2. Každá hrateľná karta vrátane podpory a odmien dostane vlastnú animáciu pri zahraní. Dovtedy zostávajú v platnosti súčasné herné hodnoty.
+[Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) pokrýva všetkých desať hrdinov. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. A0 a A1 zostávajú vizuálnym a animačným štandardom. Aj karta Súčet hodnôt použitá v A1 môže byť zmenená alebo vyradená. Ani tri štartovné karty na hrdinu nie sú pevne dané. O finálnom počte, skladbe, vlastníkoch, účinkoch a postupe získavania kariet rozhodnú K1 a K2. Každá hrateľná karta vrátane podpory a odmien dostane vlastnú animáciu pri zahraní. Dovtedy zostávajú v platnosti súčasné herné hodnoty.
 
 ## Cieľ plnej príbehovej kampane – doplnenie 29.12.2026
 [PROLOGUE_2.0.md](PROLOGUE_2.0.md) definuje nový príbeh: po Nová hra tri štartovné postavy Chronos, Aegis, Ember; voľba jedného zo siedmich zajatcov, po Hydre sa odomkne ako štvrtý. Bossovia v pôvodnom poradí, ďalšie záchrany fixné s preskočením už oslobodeného. Toto je schválený budúci cieľ, nie aktuálny stav MVP (nižšie), ktorý dnes nemeníme.
@@ -26,7 +26,7 @@ Stav 28.12.2026: existujúci engine a progres implementované; výtvarný smer i
 
 Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každého vznikne 9-kartový balík. Na začiatku ťahu 5 kariet, spoločná energia 4, zahrané/nezahrané karty do odkladu, po vyčerpaní premiešať. Útoky bossa vopred avizované; štíty pohltia damage do konca nasledujúcej boss akcie. Boss vykoná akciu po ukončení hráčovho ťahu. ATK určuje útočné hodnoty (napr. ATK + modifikátor karty); tabuľka uvádza výsledok pri základnej štatistike, nie hodnotu pridanú k ATK druhýkrát. Heal/štít nezávisia priamo od ATK. Bez dodatočnej komplikácie s pasívami/kombami v prvej skúške; pridávať ich po overení základných rolí. Pilotné pravidlá v kóde: max. 7 kariet v ruke, padlý hrdina svoje karty vyradí z aktívnych kôp, bez vzkriesenia. Single intent cieli najnižšie % HP (zhoda podľa poradia tímu); burn raz pred boss akciou ignoruje štít, weaken sa spotrebuje pri najbližšom damaging útoku na každý cieľ. 16 engine testov a 512 orientačných simulácií; finálny balans až po progres mechanike.
 
-## 12 základných kariet (pracovný návrh)
+## 12 štartovných kariet na testovanie
 | ID | Hrdina | Slovenský názov | Energia | Základný efekt | Návrh originálnej ilustrácie |
 |---|---|---|---:|---|---|
 | chrono-rez | Chronos | Absolútna hodnota | 1 | 9 damage | záporné čísla a červené zvislé matematické zátvorky sústredené do lúča |
@@ -42,7 +42,7 @@ Navrhovaný turnový základ: vybrať 3 zo 4; z troch základných kariet každ�
 | elixir-hodnoty | Elixir | Doplnenie hodnôt | 2 | liečenie 5 HP každému živému | zelené svetlo vypĺňa prázdne bunky |
 | elixir-korekcia | Elixir | Korekcia výstupu | 1 | 5 damage a 3 štít zvolenému spojencovi | zelený lúč opravuje poškodený výstup |
 
-## Progres – ďalšie 4 karty (implementovaný pracovný model)
+## Progres – 4 získateľné karty na testovanie
 Za prvú výhru nad Hydrou aj Keeperom hráč dostane jednu voľbu: odomknutie novej karty ktoréhokoľvek zo štyroch hrdinov alebo rank II už získanej karty. Hydra odomkne Keepera; pred ďalším súbojom vybrať čakajúcu odmenu. Opakované výhry nedávajú ďalšie odmeny. Celkom 2 voľby za kampaň. Získaná karta sa automaticky pridáva do balíka, keď jej vlastník patrí do vybranej trojice. Rank II nemení energiu ani trvanie, zvyšuje damage/individuálny heal a štít o 2, plošný heal a štít/draw/stavové efekty o 1 podľa efektu. Vylepšenia zachovať po prehre a reštarte; potvrdený reset iba 2.0 profilu. Prebiehajúci boj zatiaľ neukladá jednotlivé akcie. UI odmien/resetu ešte nie je implementované; hodnoty pracovné.
 - Chronos: **Maticový súčin** – 3 energie, 21 damage; priestorové červené matice čísel a geometrická vlna.
 - Aegis: **Ochrana dátového skladu** – 1 energia, 5 vlastného štítu a presmerovanie najbližšieho jednotarget útoku na živého Aegis; plošný útok neovplyvní.

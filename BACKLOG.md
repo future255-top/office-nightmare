@@ -6,7 +6,7 @@
 
 - [x] A0 a A1 – používateľ schválil vizuálny štandard aj skúšobnú animáciu karty Súčet hodnôt.
 - [ ] A2 – mierne pohyby tímu a Hydry v pokoji.
-- [ ] K1 – dohodnúť počet, typy a rozdelenie štartovných a získateľných kariet pre každého hrdinu. Označiť, čo ponechať, zmeniť alebo doplniť.
+- [ ] K1 – navrhnúť počet, typy a rozdelenie kariet podľa úloh hrdinov. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. Zvážiť aj úplnú náhradu všetkých 16 vrátane karty Súčet hodnôt.
 - [ ] K2 – spracovať a schváliť každú kartu vrátane nákladov, cieľa, účinku, vylepšení, ilustrácie a vlastnej animácie.
 - [ ] A3 – po kartách pripraviť pohybové ukážky, schváliť a integrovať ich. Overiť, že žiadna hrateľná karta nepoužíva náhradnú všeobecnú animáciu.
 - [ ] A6 – overiť prehrávač A1 v skutočnom prehliadači a na telefóne.

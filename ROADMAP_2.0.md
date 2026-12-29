@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
-Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Nasleduje A2, pokojové pohyby tímu a bossa. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Počty, vlastníci a finálny výber kariet zostávajú otvorené. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
+Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Nasleduje A2, pokojové pohyby tímu a bossa. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. V K1 možno nahradiť aj celý testovací katalóg. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
 
 1. **A2** – pokojový pohyb nezávislý od výberu kariet.
 2. **K1** – navrhnúť a odsúhlasiť rozdelenie kariet medzi všetkých 10 hrdinov vrátane štartovných a získateľných kariet.

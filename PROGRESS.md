@@ -1,5 +1,9 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – Testovacie karty v K1 a K2
+
+Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. A0 a A1 zostávajú vizuálnym a animačným štandardom. Aj karta Súčet hodnôt použitá v A1 môže byť zmenená alebo vyradená. [Výber kariet pre všetkých hrdinov](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) zostáva otvorený. Súčasný prototyp ostáva hrateľný so všetkými 16 kartami. Iba dokumentácia, bez nasadenia. Mená všetkých 16 kariet overené oproti katalógu, prešlo 120 testov.
+
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
 Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Nasleduje A2, pokojové pohyby tímu a bossa. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Počty, vlastníci a finálny výber kariet zostávajú otvorené. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
