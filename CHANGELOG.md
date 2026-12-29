@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – Schválené A2 a prieskum K1
+
+Používateľ schválil A2. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) obsahuje návrhy podporných kúziel, reakcií, kombinácií a porovnanie rúk so 4, 5 a 6 kartami. K1 zostáva otvorené. Najprv vybrať mechaniky, potom stanoviť počty kariet. Všetkých 16 testovacích kariet zostáva bez finálneho schválenia. Bez zmeny hry, zvuku či nasadenia.
+
 ## 2026-12-29 – A2 · pokojový pohyb tímu a Hydry
 
 [A2 – pokoj na bojisku](v2/lab/a2) je samostatná 12-sekundová ukážka na schválenie. Aegis, Chronos a Ember majú odlišný rytmus pohybu, kúzla sledujú dlane. Hydra dýcha, hýbe hlavami, krídlami a chvostom a každá hlava žmurká samostatne. Prehrávač má priblíženie, spomalenie, krokovanie, vypnutie efektov a porovnanie s predlohou R2.1. Bez integrácie do hry, nasadenia, zmien kariet a zvuku.

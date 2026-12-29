@@ -2,7 +2,7 @@
 
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
-Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Samostatná [ukážka A2](v2/lab/a2) čaká na posúdenie používateľom. Potom nasleduje K1. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. V K1 možno nahradiť aj celý testovací katalóg. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
+Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. V K1 možno nahradiť aj celý testovací katalóg. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
 
 1. **A2** – pokojový pohyb nezávislý od výberu kariet.
 2. **K1** – navrhnúť a odsúhlasiť rozdelenie kariet medzi všetkých 10 hrdinov vrátane štartovných a získateľných kariet.

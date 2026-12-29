@@ -3,14 +3,16 @@
 ## 2026-12-29 – A2 · pokojový pohyb tímu a Hydry
 
 - [x] A2 – pripraviť [samostatnú ukážku](v2/lab/a2) so všetkými tromi hrdinami a Hydrou.
-- [ ] A2 – posúdenie pohybu používateľom. Následne K1 podľa plánu. Integrácia až po schválení, nasadenie len na samostatný pokyn.
+- [x] A2 – pohyb schválený používateľom. Nasadenie len na samostatný pokyn.
+- [x] K1 – prieskum mechaník a [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) vrátane porovnania rôznych veľkostí ruky.
+- [ ] K1 – vybrať princípy kúziel a kombinácií. Počet kariet v ruke zostáva otvorený, otestovať 4, 5 a 6 podľa zvolenej skladby.
 
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
 [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) platí pre všetkých 10 hrdinov.
 
 - [x] A0 a A1 – používateľ schválil vizuálny štandard aj skúšobnú animáciu karty Súčet hodnôt.
-- [x] A2 – ukážka miernych pohybov tímu a Hydry v pokoji pripravená na posúdenie.
+- [x] A2 – ukážka miernych pohybov tímu a Hydry v pokoji schválená.
 - [ ] K1 – navrhnúť počet, typy a rozdelenie kariet podľa úloh hrdinov. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. Zvážiť aj úplnú náhradu všetkých 16 vrátane karty Súčet hodnôt.
 - [ ] K2 – spracovať a schváliť každú kartu vrátane nákladov, cieľa, účinku, vylepšení, ilustrácie a vlastnej animácie.
 - [ ] A3 – po kartách pripraviť pohybové ukážky, schváliť a integrovať ich. Overiť, že žiadna hrateľná karta nepoužíva náhradnú všeobecnú animáciu.
