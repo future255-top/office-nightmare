@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
+
+Kuchynku zaradiť na mapu výhradne po 3., 6. a 9. bossovi. [K2.9](docs/K2_9_KUCHYNKA.md) je interná skúška zranenia, povinného oddychu, odovzdania HP v núdzi a voľby liečenia alebo vylepšenia. Presné hodnoty a spôsob nahradenia bežnej odmeny sú návrh. Klient, ukladanie, grafika a nasadenie bez zmien.
+
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 [K2.7](docs/K2_7_ODMENY.md) je schválený. [K2.8](docs/K2_8_KOMBINACIE.md) uzatvára internú kontrolu prvých štyroch sád s oboma bossmi. Zachovať silu kariet, 80 a 136 HP bossov a päť kariet pri dostatočnom počte živých hrdinov. V A3 najprv ukázať samostatnú animáciu kúzla. Bez nasadenia.

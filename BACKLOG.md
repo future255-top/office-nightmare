@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
+
+- [x] Overiť v simulátore [K2.9](docs/K2_9_KUCHYNKA.md) kuchynku výlučne po víťazstvách 3, 6 a 9, dve straty s nulou, jednou alebo dvoma náhradami, jednorazový odpočet a voľbu liečenia či vylepšenia.
+- [ ] Posúdiť výšku prenosu 4 HP za núdzový návrat, zranenie do prvej prežitej výhry a jednu voľbu namiesto bežnej odmeny. Overiť s reálnymi bossmi 4 a 5, neskôr so 7 a 10 a postupne odomknutou rezervou.
+- [ ] Pred integráciou ukázať vizuál mapy a kuchynky, náhľad HP pred rozhodnutím a odlíšenie už využitej zastávky. Pri integrácii overiť opakovanie súbojov, uloženie pred voľbou aj po nej a návrat do hry na telefóne.
+
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 - [x] [K2.8](docs/K2_8_KOMBINACIE.md) preveril poradie akcií, pasívky, ulti, 66 možností odmeny a zostavy a oba súboje. V simulátore opravené zostávajúce karty po páde hrdinu a úroveň II v ruke aj pri podržaní.

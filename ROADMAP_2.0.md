@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
+
+[K2.9](docs/K2_9_KUCHYNKA.md) modeluje na desaťbossovej trase presne tri kuchynky po 3., 6. a 9. výhre nad novým bossom. Ďalším krokom pre túto časť je posúdenie dôsledkov pádu a voľby v kuchynke. Grafický návrh mapy, ostré ukladanie a vyváženie ďalších bossov zostávajú samostatné kroky. A3 patrí vlastným animáciám kariet.
+
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 K2.7 je schválený. [K2.8](docs/K2_8_KOMBINACIE.md) uzatvára internú kontrolu kariet, pasívok, ulti a odmien proti obom bossom. A3 začne samostatnou pohybovou ukážkou jednej karty. Navrhujeme Absolútnu hodnotu I a II. Zachovať R2.1, výsledok R2.2 a oddeliť schvaľovanie animácií od integrácie. Bez nasadenia.

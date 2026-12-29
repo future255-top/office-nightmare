@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
+
+[K2.9](docs/K2_9_KUCHYNKA.md) pridáva do dokumentácie a interného simulátora uzly kuchynky po 3., 6. a 9. bossovi, pretrvávajúce zranenie, výmenu padlých, núdzový návrat za HP a kontrolu jednorazovej odmeny. Skutočná hra a profily zostávajú nezmenené.
+
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 Schválený K2.7. [K2.8](docs/K2_8_KOMBINACIE.md) pridáva opakovateľné merania pre oboch bossov, porovnanie poradia kariet, kontrolu dvojíc a výstup v CSV. Náhľad v simulátore po páde hrdinu očakáva len karty žijúcich hrdinov. Vylepšená karta v ruke a pri podržaní ukazuje hodnotu II. Hra bez zmien.

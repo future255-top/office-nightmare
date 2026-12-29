@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
+
+Kuchynka patrí iba za 3., 6. a 9. bossa. [K2.9](docs/K2_9_KUCHYNKA.md) skúša na každej zastávke jedinú voľbu medzi úplným uzdravením odomknutej družiny a vylepšením jednej karty na II. Inde zostáva počas postupu bežná odmena. Zachovať obnovu polovice chýbajúcich HP z pôvodného maxima.
+
+Navrhnuté následky pádu sú vynechanie ďalšieho bossa a strop 75 % zdravia, kým hrdina osobne prežije víťazstvo alebo využije Oddych. Prednosť má rezerva. Pri nedostatku postáv doplnia živí členovia novej zostavy spolu 4 HP z cieľovej obnovy každého nutného navrátilca. Úhradu vykonať raz po potvrdení, iba po prvom víťazstve. Náhľad aj prehra nesmú opakovať prevod.
+
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 [K2.8](docs/K2_8_KOMBINACIE.md) potvrdzuje význam poradia bez pridávania nových kombinácií. Pri Poslednom podpise preberá dodatočný úder posledný hrajúci hrdina. V ukážke so zhodným poškodením bossa dokázala Aegis prevziať zásah a zachrániť Ember. Pri výbere karty musí byť zrejmé, kto preberie úder. Pri Nadčase treba vidieť prechod zo zásahu jedného hrdinu na zásah celej zostavy po minutí poslednej energie.

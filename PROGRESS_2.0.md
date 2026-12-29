@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.9 · Kuchynka a návrat padlých
+
+[K2.9](docs/K2_9_KUCHYNKA.md) pridáva do samostatného simulátora kuchynku iba po 3., 6. a 9. bossovi. Prešlo osem kombinácií rozhodnutí na testovacej trase. Pri dvoch padlých sa podľa rezervy vracajú núdzovo dvaja, jeden alebo nikto. Cena 4 HP za návrat je návrh. Útoky ďalších bossov a živá mapa neboli súčasťou skúšky. Bez nasadenia.
+
+[Porovnanie](docs/simulations/k29-results.csv) 35 konfigurácií používa Keepera ako jednotného protivníka. Prešli aj kontroly pravidiel K1.5 až K2.8, 120 testov klienta a kontrola zálohy. Zostáva potvrdenie návrhu a neskorší test s reálnymi bossmi. Samostatné animácie A3 sú stále v pláne.
+
 ## 2026-12-29 – K2.8 · Súhra kariet a bossov
 
 Používateľ schválil [K2.7](docs/K2_7_ODMENY.md). [K2.8](docs/K2_8_KOMBINACIE.md) je otestovaný v samostatnom simulátore. Hydra padla vo všetkých 2 000 behoch. Proti Keeperovi v 126 z 500 porovnávaných súbojov rozhodlo poradie aspoň raz o prežití hrdinu v danom ťahu. Výsledky závisia aj od zostavy a spôsobu plánovania. Bez zmeny obťažnosti alebo nasadenia. Ďalší navrhovaný krok je A3.1, ukážka Absolútnej hodnoty.
