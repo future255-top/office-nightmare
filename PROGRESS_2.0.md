@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – Vizuálny roster: Aurora R1
+- Aurora R1 – vizuálny koncept 2.0 výslovne schválený používateľom 29.12.2026. Budúce rozšírenie mimo MVP, ilustrovaný fazetovaný 2D smer. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili; produkčné portréty/pózy, VFX, karty, integrácia a QA ostávajú otvorené. Detaily v [HEROES.md](HEROES.md). Overená vizuálna kontrola návrhu a SHA-256; runtime testy sa nespúšťali (iba dokumentácia).
+
 ## 2026-12-29 – Vizuálny roster: Oracle/Hex R2
 - Oracle a Hex – R2 vizuálny koncept výslovne schválený používateľom 29.12.2026. Budúce rozšírenie rosteru mimo MVP; zachovať ilustrované fazetované 2D spracovanie podľa aktívneho smeru. Žiadne herné assety, mechaniky, build ani nasadenie sa nemenili. Produkčné pózy, card art, integrácia a QA ostávajú otvorené. Detaily v [HEROES.md](HEROES.md). Overená vizuálna kontrola návrhu a SHA-256; testy herného runtime sa nespúšťali (iba dokumentácia).
 
