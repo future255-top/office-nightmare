@@ -6,7 +6,7 @@
 - [ ] I4.R3.5: nové víťazstvo a panel odmien presne podľa schváleného R3, kontakt Hydry s podlahou, ornamenty ako art vrstvy, skutočné stále dynamické karty; žiadny flattenovaný obrázok UI.
 - [ ] I4.R3.6: fyzický mobilný/desktop test vizuálu aj všetkých skutočných cieľov, regresie enginu a nasadenie až po schválení.
 
-- [x] P3.6 S06-A/B/C/D/E/F akceptované na pokračovanie storyboardu; animácia a retest otvorené. 7 zajatých = 2+4+1, 3 nezajatí.
+- [x] P3.6 S06-A/B/C/D/E/F akceptované; animácia v kompletnom MP4 a technický decode PASS; 7 zajatých = 2+4+1, 3 nezajatí. Vizuálny retest v celku otvorený.
 - [x] P3.7 S07-A/B/C/D/E výslovne schválené.
 - [x] P3.8 S08-A/B/C (R2) výslovne schválené; Aegis ochranný spell (02:16–02:30).
 - [x] P3/P4: samostatný 36 s spell test S07–S08 vytvorený v HTML + MP4, natívny Canvas a simulácia ovládania PASS; MP4 dekódovanie PASS.
@@ -17,8 +17,10 @@
 - [x] P3.11/P4: S11 Nádej, 19 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
 - [x] P3.11: S11 akceptovaná na pokračovanie storyboardu (bez výslovného schválenia animácie); presný cue retest otvorený.
 - [x] P3.12/P4: S12 Kancelársky komplex, 18 s samostatný HTML/MP4 test, natívne Canvas, simulácia ovládania a celé dekódovanie PASS.
-- [ ] P3.12: používateľské schválenie S12 a presný cue retest; ďalší checkpoint S13 Prísaha.
-- [ ] P4: reálny browser/Android a výkon; integrácia S06–S12 do celej časovej osi. Produkčné animácie otvorené.
+- [x] P3.12: používateľské schválenie S12.
+- [x] P3.13–14/P4: S13 Prísaha + S14 Titul, dokončený prvý MP4 04:00 so všetkými 14 scénami; celé dekódovanie a kontrola 32 snímok PASS.
+- [ ] P3/P4: používateľské schválenie finále a celého 04:00 review videa; presný cue retest.
+- [ ] P4: produkčný interaktívny 2.5D prológ (fullscreen, skip, audio unlock, prechod menu), reálny browser/Android a výkon; animované vrstvy a integrácia po schválení celého MP4.
 
 - [x] P3/P4: súkromný 87 s MP4 export testu 06 pre WhatsApp; H.264/AAC dekódovanie PASS. Reálny recipient retest otvorený.
 

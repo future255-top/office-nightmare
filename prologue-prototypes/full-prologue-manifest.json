@@ -1,0 +1,257 @@
+{
+  "status": "First full cinematic review, S13–14 and full cut pending user approval; not deployed",
+  "duration": 240,
+  "fps": 24,
+  "frames": 5760,
+  "resolution": [
+    1280,
+    720
+  ],
+  "video_sha256": "15b940d825a357d58a0f76a4e551e42e606b1d046fa5e99562fa9434ef5e3fe9",
+  "video_bytes": 43009711,
+  "opening": {
+    "start": 0,
+    "end": 87,
+    "sha256": "5bd7412549076bb6e724e07680851309e6941c673650952a6144263e53681692"
+  },
+  "soundtrack": {
+    "filename": "Office_Nightmares_Prolog_V1.mp3",
+    "sha256": "8b3ca6ea34d94618e4838fe0206ec5ad3bdc2274ae7d4792e2a7304762aa2347",
+    "continuous": true
+  },
+  "segments": [
+    {
+      "dir": "prologue_s06",
+      "start": 87,
+      "duration": 27,
+      "renderer_sha256": "3cbdb3cdf299d9556dba561bfefed82bae747cc8a048a20e040bbcf48fbfad73",
+      "plates": [
+        {
+          "filename": "shot_0.webp",
+          "sha256": "aac3e94eab68e53eb04ebaa3015a2c7d2acbdc4383f17f587fa72fbb97002ae1"
+        },
+        {
+          "filename": "shot_1.webp",
+          "sha256": "fb4dd0350c2972cacd9f165c069615e3ede1f6b6a55763ddf012f8cd401b43d5"
+        },
+        {
+          "filename": "shot_2.webp",
+          "sha256": "d62e61e45f2bf90ec6a28447be0420dbb0ded6279e224509626c52523983252d"
+        },
+        {
+          "filename": "shot_3.webp",
+          "sha256": "5d4f57ebe343ba9b682da878de62cdb0fb947ea67561e417f7f200170ce99fef"
+        },
+        {
+          "filename": "shot_4.webp",
+          "sha256": "032fd2919b76bd8c1cd30f944b6c8b806828faf12f952cfe13f4b69a412b8b61"
+        },
+        {
+          "filename": "shot_5.webp",
+          "sha256": "504cc399f83377563df1b13dc9ae12b5b4e670c2f02e60eeca13ccaafd62c711"
+        }
+      ]
+    },
+    {
+      "dir": "spelltest_r2",
+      "start": 114,
+      "duration": 36,
+      "renderer_sha256": "34a6cdd41a8428a8a688c20746afb1cadfb7a568466f3af8aaf2bf6af2323d71",
+      "plates": [
+        {
+          "filename": "shot_0.webp",
+          "sha256": "eaa9589b327b2a23a3c7e9a62971ff5176320c80856581c324ab2a88d1b68eb8"
+        },
+        {
+          "filename": "shot_1.webp",
+          "sha256": "9e342987ec4adf1b1c3fb929e79f7051a0c76238167ae88c1d9087e1d459f0e4"
+        },
+        {
+          "filename": "shot_2.webp",
+          "sha256": "9df574ec0a55070b9ab54a5ce755f6ebb8f24f4e13cd18d11ef4e76f2aa534c4"
+        },
+        {
+          "filename": "shot_3.webp",
+          "sha256": "8db6fba7e2a39b01397d96beed889fff3200d925a0e6023fc4a15515e2a98d3c"
+        },
+        {
+          "filename": "shot_4.webp",
+          "sha256": "3eb5fc7ea74c0aa85574e97964c9799023bbffe8b128a0242297cc2f9d00013a"
+        },
+        {
+          "filename": "shot_5.webp",
+          "sha256": "3380b3c7087149d8bbc8d3246fb1baa867c3dc36888831ae440a0c05e451d580"
+        },
+        {
+          "filename": "shot_6.webp",
+          "sha256": "71ffc0ae054802e0506a36e2246af99eb06d423c2b577c9199cb695ce3e1bd8e"
+        },
+        {
+          "filename": "shot_7.webp",
+          "sha256": "a2fc63dba1772cb20d60e3c2515656263e2e5df66afa43e2aec0522f15dab666"
+        },
+        {
+          "filename": "shot_8.webp",
+          "sha256": "6e663e735635da97060a275b2d9e4933e3a0b9cf1efde42d42f552108e37764a"
+        },
+        {
+          "filename": "shot_9.webp",
+          "sha256": "7e5c6b921523c932c94026b58bcda773de8187400b9c4718750bf57a15d93183"
+        },
+        {
+          "filename": "shot_10.webp",
+          "sha256": "21f8185e54f66d19d5967e42cf03b494af1d8515e1915c81efd6482d2083ea82"
+        },
+        {
+          "filename": "shot_11.webp",
+          "sha256": "c5ee3a0deb7abc095671dd3712c9a433b8350017eaf1397dde1173408bf97a04"
+        }
+      ]
+    },
+    {
+      "dir": "spelltest_s09_s10",
+      "start": 150,
+      "duration": 28,
+      "renderer_sha256": "84514823a2868ea47630311ddba186c58d8a13f12baa33c4eaa3e47d038053fb",
+      "plates": [
+        {
+          "filename": "shot_0.webp",
+          "sha256": "232184ab29c98a4bd1f2f0b2385166a55730f1b7ebdfa5b23da202e22fb271d6"
+        },
+        {
+          "filename": "shot_1.webp",
+          "sha256": "2b4f9f44321c578b5831f4e875703251faf5f39694729e3d863fbc9018009815"
+        },
+        {
+          "filename": "shot_2.webp",
+          "sha256": "b704518ddcd044bc83c9b93f9e26d779f397b2ed0e999415e926a09daea12aae"
+        },
+        {
+          "filename": "shot_3.webp",
+          "sha256": "097b86957dbe1281ed3b55480db4410e3c93a3a1d4e90ad54f7a5457d2137416"
+        },
+        {
+          "filename": "shot_4.webp",
+          "sha256": "cb12ac524ff40b8337dbe8395a889dc39648c72c1bd8351609fc41f212d32987"
+        },
+        {
+          "filename": "shot_5.webp",
+          "sha256": "9a41cf4d4efcaff953d35e8f3effc84f09cf51e8cb494e75adf647155bc89608"
+        },
+        {
+          "filename": "shot_6.webp",
+          "sha256": "c1029ccce1ad5f9cc84f26bd03180ac608f424091e6696f76739fb5fcfdba04e"
+        },
+        {
+          "filename": "shot_7.webp",
+          "sha256": "e162226ca88e0420ad75cb682e3cd45d4a8e479185ebac99083554368f9cc6eb"
+        },
+        {
+          "filename": "shot_8.webp",
+          "sha256": "be9b923a44c5e859889b778efa6b9539ea802e89a5177b1344f2cd2bf09b316d"
+        }
+      ]
+    },
+    {
+      "dir": "prologue_s11",
+      "start": 178,
+      "duration": 19,
+      "renderer_sha256": "37bf501acd94888fb7c456734907a98c5abfc9fb9cfd18981ed0ac06d248fcef",
+      "plates": [
+        {
+          "filename": "shot_0.webp",
+          "sha256": "cd8b75bb77109df426b55a5dff5e6fda36ab74c0d768caa17d409008be79c4da"
+        },
+        {
+          "filename": "shot_1.webp",
+          "sha256": "3f76beb9bc756bb9a8c3382f0e83efbeffab71f76eef8c86c103082f869954b4"
+        },
+        {
+          "filename": "shot_2.webp",
+          "sha256": "529df7f6a0704a6cd2b05ef3de76a19a40d9a865da43db59aedd71b6d88f0d99"
+        },
+        {
+          "filename": "shot_3.webp",
+          "sha256": "dff7898d7c238227d11a6e8a70d65e7b21982eb77432b9b03bfedb446b94e661"
+        }
+      ]
+    },
+    {
+      "dir": "prologue_s12",
+      "start": 197,
+      "duration": 18,
+      "renderer_sha256": "ceb6a358758c06b5f8704b6ed8a50c8901c2f8589c2cad3c04e21c0844490161",
+      "plates": [
+        {
+          "filename": "shot_0.webp",
+          "sha256": "3b7446c090125f0e84b7e2315f0a55d4ad46fa4aee6ad21282b942b444dfee4d"
+        },
+        {
+          "filename": "shot_1.webp",
+          "sha256": "f7007324921dbd342e4ddd8d0839341d8dbe1ec96197e7ee4538d16c1b68ac11"
+        },
+        {
+          "filename": "shot_2.webp",
+          "sha256": "e5fe79395e3c6e4830b23d008699a51760f7ab56b39fdc1e317bfb9857611435"
+        },
+        {
+          "filename": "shot_3.webp",
+          "sha256": "7471b5a6b090332209d6ea4ff95ca50b39f96013d8a1ee5503494b8dbeb1c1bb"
+        },
+        {
+          "filename": "shot_4.webp",
+          "sha256": "290a29363c98fd6369932def7d8d3ed7129e72ec0c59392c13c02b61d23a6c2f"
+        },
+        {
+          "filename": "shot_5.webp",
+          "sha256": "d2f908fa23499d8d892708c06740f6255aebbc17b520a652aeb7b5275c4dbaf8"
+        }
+      ]
+    },
+    {
+      "dir": "prologue_final",
+      "start": 215,
+      "duration": 25,
+      "renderer_sha256": "db1359ec9726e2d4396c7599781f5c588cd8a8b169d35d9d1c66c76dbbd63442",
+      "plates": [
+        {
+          "filename": "shot_0.webp",
+          "sha256": "3b2f6c76ffd3b8c43f73f69637bed922e5c0c51739bc8cf52762f8e8e9d26625"
+        },
+        {
+          "filename": "shot_1.webp",
+          "sha256": "7e21dbcb1e70189eaf3d4879015587f5561945309f51ac265acc3bc55b04ec11"
+        },
+        {
+          "filename": "shot_2.webp",
+          "sha256": "473754378f99ef28eed6d92f27aaca70ee79445b5246bf9fd25962497ed1fadc"
+        },
+        {
+          "filename": "shot_3.webp",
+          "sha256": "a31b9ea7d18d7a3a6bd6f0c5bc761b5077f3bba70a2f09922e10087ed52b9a39"
+        },
+        {
+          "filename": "shot_4.webp",
+          "sha256": "7191771ae34f43bc307e44c2d4994b7010e3de4c68afd2906cbcf0d0173e6bdb"
+        }
+      ]
+    }
+  ],
+  "s06_cuts": [
+    87,
+    92,
+    96,
+    101,
+    106,
+    110,
+    114
+  ],
+  "s13_14_cuts": [
+    215,
+    219,
+    224,
+    228.2,
+    232,
+    240
+  ]
+}
