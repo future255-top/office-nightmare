@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – schválený font Obsidian Facets / 2.5D-03
+- Používateľ výslovne schválil pôvodný font Office Obsidian Facets R2: ostré polygonálne kapitálky, dva veľké farebné plány na písmeno, slovenská diakritika, ľubovoľná farba scény. TTF COLR/CPAL (`currentColor`, tieň 32 %, alternatívna svetlá paleta); SHA-256 `03c3028e8894b3374a01122cb64704195637db7075f9971acdc103facfa0d257`. Fontový návrh schválený, font sa použije na všetky repliky prológu. Podľa emócie občasné rozbitie/praskanie časti písmen na geometrické fragmenty, zachovať čitateľnosť, bez efektu v bežnom rozhovore. Prvý test rozpadu pri anomálii S04/S05; detail efektu na schválenie neskôr.
+- Súkromný 12 s HTML test 03 používa nový font; pôvodné audio/obrázky byte-identické. Freetype/Pillow vykreslenie oboch farebných plôch v dvoch farbách PASS, JS syntax a simulovaný test časovania/ovládania PASS; fyzický prehliadač/mobil ešte neoverený. Súbor Office_Nightmares_2.5D_Test_03.html SHA-256 `6fbdedcf7ef5def147ff2c93a403d914d38351d6f7d67c63bb4cea9eddd3131a`. P3/P4 stále otvorené, hra a menu audio nezmenené.
+
 ## 2026-12-29 – 2.5D-02: kinetická typografia
 - Používateľ zrušil dialógové bubliny. Repliky majú voľne vstupovať a miznúť pri hovoriacej postave s dynamickými veľkosťami slov a pohybom spredu dozadu; jednotná polygonálna typografia. Pracovný font Office Facet (geometricky upravený Barlow Condensed Bold, SIL OFL, slovenská diakritika). V2 samostatný 12 s HTML test: UŽ / SÚ / DÁTA? postupné a perspektívne, NIE. samostatná výrazná reakcia. Rovnaké obrázky a soundtrack byte-identické s V1. JS syntax, simulované časovanie a ovládanie PASS, kontrola glyphov PASS; reálny browser a používateľské vizuálne schválenie ešte otvorené. Kód hry a menu audio nezmenené. Súkromný výstup Office_Nightmares_2.5D_Test_02.html SHA-256 `cd70f03163b33705c2a3e80099fc413b3e8cd8f34af78a58bd9a88dc7dd10bbc`.
 

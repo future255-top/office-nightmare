@@ -1,5 +1,8 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [x] P3 typografia: Office Obsidian Facets R2 výslovne schválený.
+- [ ] P3/P4: test 03 s novým fontom – reálny browser/mobilný retest; pri S04/S05 návrh čitateľného polygonálneho rozpadu písmen.
+
 - [ ] P3.1 / 2.5D-02: kinetická typografia bez bublín, font a pohyb slov – test vytvorený, schválenie a reálny browser retest otvorené.
 
 - [ ] P3.1: S01-A/B schválené; súkromná 12 s 2.5D skúška pripravená, reálny browser/mobilný retest a spätná väzba otvorené. S01-C ďalej otvorený.
