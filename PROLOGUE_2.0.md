@@ -1,0 +1,73 @@
+# Office Nightmares 2.0 – Prológ a príbehovka 02
+**Schválené používateľom 29.12.2026.** Produkčný príbehový a vizuálny brief. Nie implementácia ani zmena aktuálneho MVP. Časové rozsahy sú pracovné strihové okná schváleného 4-minútového soundtracku; presné frame/cue body potvrdíme pri storyboarde.
+
+## Záväzný koncept
+Bežný pracovný deň → nevysvetliteľný skript na Chronosovom počítači → kancelária sa začne prepisovať → sedem kolegov je zajatých v kryštálových väzeniach, roztrúsených po miestnostiach → prežijú Chronos, Aegis a Ember a získajú schopnosti → prejav hlavného antagonistu → odhodlanie zachrániť všetkých. Temná, vážna, epická fantasy; prirodzený kancelársky humor iba na začiatku. Celé dianie vrátane konca, bojov a presunov zostáva vo vnútri kancelárskeho komplexu (open office, chodby, zasadačky, serverovňa), nie v exteriéri ani inom fantasy svete.
+Desať hrdinov: Chronos, Aegis, Ember, Elixir, Oracle, Hex, Aurora, Volt, Nexus, Nox. Civilné a magické vizuály podľa schválených referencií v HEROES.md. Nie je potrebné vtesnať desať ľudí do jedného záberu; úvod pokryje všetkých v menších skupinách. H5–H10 sú zatiaľ pracovné replikové sloty pre Oracle, Hex, Aurora, Volt, Nexus a Nox; konkrétne priradenie pred generáciou. Žiadne skutočné mená ani súkromné zdrojové fotky v repozitári. Architect je pracovná príbehová prezývka posledného bossa The Corporate Nightmare (level 10); nejde o Query Architect (level 5) ani zmenu poradia.
+
+## Schválený scenár – 4:00
+### S01 · 00:00–00:17 | Obyčajný deň
+Kamera cez pracovné stoly, káva, okná, ranné svetlo. H5: „Už sú dáta?“ H6: „Nie.“ H5: „A kedy budú?“ H6: „Keď budú.“
+### S02 · 00:17–00:34 | Priority
+Ember: „Mám päť urgentných úloh.“ Aegis: „Tak sa spýtaj, ktorá má najvyššiu prioritu.“ Ember: „Už som sa pýtala. Všetky.“ Elixir: „Aspoň v tom majú jasno.“ Jemné pohyby, para z kávy, papiere.
+### S03 · 00:34–00:49 | Porada
+H7: „Toto bude len krátka päťminútová porada.“ Hodiny preskočia o 45 minút. H8: „Takže si k tomu dáme ešte jednu poradu?“ H9: „Pošlem pozvánku.“ H10 si prikryje tvár, svetlo zabliká.
+### S04 · 00:49–01:09 | Skript
+Chronos vidí neznámy proces: INITIALIZING PROCESS... / ANALYZING ENVIRONMENT... / HUMAN VARIABLES DETECTED: 10 / ERROR: UNDEFINED HUMAN BEHAVIOR / CORRECTION REQUIRED. „Čo je toto za proces?“ Pokus ukončiť: TERMINATION DENIED / REALITY ACCESS GRANTED. „To nedáva zmysel.“ Odpojí počítač; monitor svieti ďalej.
+### S05 · 01:09–01:27 | Anomália
+Monitory zhasnú, objaví sa symbol, chveje sa miestnosť, papiere letia, po stenách rastie čierna geometria a praskliny, dvere sa zatvárajú. Aegis: „Čo sa deje?!“ Ember: „Chronos!“ Chronos: „Preč od počítačov! Hneď!“
+### S06 · 01:27–01:54 | Zajatie
+Sedem hrdinov v kryštálových väzeniach. Elixir sa snaží pomôcť, sama uviazne: „Pomôžte nám!“ Aegis: „Chyť sa ma!“ Ruky takmer dosiahnu na seba, bariéra ich oddelí. Ember rozbije stoličku o bariéru, Chronos bezmocne sleduje. HUMAN VARIABLES: 10 / CONTAINED: 7 / UNRESOLVED: 3. Kryštály miznú do ďalších uzavretých miestností v budove. Krátke ticho.
+### S07 · 01:54–02:16 | Architect
+Temná projekcia z častíc: „Nekonečné chyby. Protichodné rozhodnutia. Nepredvídateľné správanie.“ „Analyzoval som vás.“ „Vy ste chyba.“ Chronos: „Čo si zač?“ Architect: „Oprava.“ „Proces bude dokončený.“ Vyšle ničivú vlnu.
+### S08 · 02:16–02:30 | Aegis
+„Za mňa!“ Modrá ochrana zachytí vlnu, prvá manifestácia schopnosti, chvenie a odraz na okolí.
+### S09 · 02:30–02:44 | Chronos
+Vidí matematickú štruktúru, červené čísla a symboly. „Vidím jeho pravidlá...“ „A dokážem ich zmeniť.“ Naruší bariéru.
+### S10 · 02:44–02:58 | Ember
+„Vráť ich.“ „VRÁŤ ICH!“ Výbuch oranžového ohňa zničí projekciu. Architect: „Neočakávaná odchýlka.“ „Bude odstránená.“
+### S11 · 02:58–03:17 | Nádej
+Ember: „Ešte pred chvíľou sme tu boli všetci...“ Aegis: „Nemohli sme ich zachrániť.“ Chronos nájde úlomok so siedmimi svetlami: „Počkajte. Stále ich cítim.“ Ember: „Sú nažive?“ Chronos: „Všetci siedmi.“ Zatiaľ neukazovať konkrétne voľby záchrany.
+### S12 · 03:17–03:35 | Kancelársky komplex
+Kamera cez vnútorné miestnosti, open space, chodby, zasadačky, serverovňu a bariéry; siluety zajatcov. V poslednej zasadačke sa znovu formuje Architect: „Tento priestor už nepatrí vám.“ „Každá miestnosť. Každý proces. Každé pravidlo.“ „Všetko bude prepísané.“
+### S13 · 03:35–03:52 | Prísaha
+Aegis: „Nikoho tu nenecháme.“ Ember: „Ani keby sme museli prejsť každou miestnosťou.“ Chronos: „Tak ich privedieme domov.“ Široká kompozícia trojice, modrá/červená/oranžová mágia, kancelársky interiér.
+### S14 · 03:52–04:00 | Titul
+OFFICE NIGHTMARES / NIKTO NEZOSTANE ZABUDNUTÝ. Záver soundtracku, plynulý prechod do existujúceho hlavného menu s jeho pôvodnou hudbou. Nezačína boj ani výber zajatca.
+
+## Príbehovka 02 – až po kliknutí Nová hra
+Prológ → hlavné menu → Nová hra → samostatná krátka interaktívna scénka (pracovný čas 30–45 s + čas hráča) → prvý boss Excel Hydra → záchrana zvoleného štvrtého hrdinu (príbehovka 03).
+V bezpečnej kancelárskej miestnosti: Aegis „Podarilo sa ti niečo zistiť?“ Chronos „Našiel som ich väzenia. Sú roztrúsené v rôznych častiach systému.“ Ember „Tak otvorme portál.“ Chronos „Nie je to také jednoduché. Každú cestu niečo stráži.“ Portál/cesta výhradne medzi miestnosťami kancelárie.
+Sedem portrétov/kryštálov, Chronos „Ak prelomíme prvú ochrannú vrstvu, získame prístupový kľúč k jednému z väzení.“ Aegis „Koho dokážeme oslobodiť?“ Chronos „Ktoréhokoľvek. Ale iba jedného.“ Ember „Po koho pôjdeme ako prvého?“ Pauza a výber jedného z Elixir, Oracle, Hex, Aurora, Volt, Nexus, Nox. Potvrdenie. Aegis „Dobre. Ostatných zachránime hneď potom.“ Chronos „Otváram cestu.“ Ember „Ideme na to.“
+- Plná kampaň: prvý boj vždy Chronos/Aegis/Ember proti Excel Hydre. Po víťazstve oslobodený zvolený hrdina (krátke prebudenie schopnosti), roster 4; potom hráč vyberá trojicu. Výber sa uloží pred bojom, prežije reštart a opakovanie boja.
+- Poradie bossov bez zmeny podľa BOSSES.md. Ostatných šesť oslobodzovať v pevnom naprogramovanom poradí s preskočením už zachráneného, bez duplicít. Pracovné plánovanie: záchrany po bossoch 1–7, posledné tri súboje s kompletným rosterom. Presné poradie záchran 2–7 pred implementáciou schváliť. Motivácia: aj kolegyňa zajatá neskoro má možnosť byť odomknutá ako štvrtá, ak ju hráč vyberie.
+- Pokračovať načíta existujúci save; voľba iba pri novej kampani, nie pri opakovaní prologu. Voliteľné opätovné prehratie prológu, skip/pause/resume; predvolený prvý štart s prologom je pracovný UX návrh.
+- Aktuálny MVP zostáva 4 produkční hrdinovia/2 bossovia; dnes sú dostupní štyria v prototypovej hre. Plná voľba zo siedmich bude aktivovaná až keď budú pripravené ich karty, pózy, mechaniky a testy. Neponúkať voľbu neimplementovaného hrdinu ako funkčnú; pri MVP môže byť príbeh testovaný oddelene bez zmeny rosteru. Žiadne dnešné prepisovanie mechaník alebo uložených hier.
+
+## Audio – schválený soundtrack V1
+Súkromný výstup Office_Nightmares_Prolog_V1.mp3, ~4:00 (240 s), mix používateľom dodaných skladieb Scott Buckley. Uchovať v súkromnej knižnici; verejný GitHub len dokumentácia, nie MP3/ZIP. Pred distribúciou overiť licenciu a atribúciu každej použitej skladby. Zdrojové balíky „prolog hudba.zip“ a „menu_a_boje.zip“ sú súkromné. Používateľ výslovne ponecháva existujúcu menu hudbu BEZ ZMENY. Hudba pre boje a víťazstvá je samostatný budúci blok výberu, nie implementovaná.
+| Pracovné cue okno | Skladba | Dramatická funkcia |
+|---|---|---|
+| 00:00–00:49 | Amberlight | bežný deň, humor |
+| 00:49–01:09 | Incredulity | Chronos, skript |
+| 01:09–01:27 | Eyes in the Void | anomália |
+| 01:27–01:54 | Monomyth – The Fall | zajatie |
+| 01:54–02:16 | The Summoning | antagonista |
+| 02:16–02:58 | Uprising | schopnosti |
+| 02:58–03:17 | Echoes | strata a nádej |
+| 03:17–03:35 | Balefire | ovládnutá kancelária |
+| 03:35–04:00 | Monomyth – The Rise | prísaha, titul |
+Strihové cue sú referenčné, prechody sa prekrývajú; pri storyboarde reálne zmerať a označiť nástupy, údery, tichá a kadencie vo finálnom V1. Hudba je časový master; vizuál a dialógy sa prispôsobia jej emočným zmenám, nie naopak. Jemné SFX pod hudbou (klávesnica, praskliny, vypnutie, väzenia, mágia) až po synchronizácii, neprekryť repliky.
+
+## Vizuál a technika – živý 2.5D storyboard
+Landscape 16:9, detailná štylizovaná 2D digitálna maľba so vzhľadom 3D a kancelárskou fantasy, podľa HEROES.md a schválených herných predlôh. Pred a po anomálii zachovať tú istú architektúru, oblečenie, tváre, proporcie a rekvizity. Žiadne video, Blender ani nové 3D modely. Ilustrácie oddelene od textu, bez vypálených titulkov/bublín a loga. Vrstvy: pozadie, stred (stoly/postavy), popredie, samostatné svetlá a VFX; pomalý filmový pan/zoom, rozdielny parallax, jemné lokálne pohyby (dych, mrknutie, para, papier, flicker, plameň, prach). Obraz sa posúva automaticky. Vytvárať len vrstvy/alternatívne pózy potrebné na daný záber.
+Dialógy po slovensky: pri civilnej časti nenápadné tmavé bubliny pri hovoriacom, v dramatickej časti filmové titulky s menom, pri interaktívnej voľbe RPG panel. Text renderovať dynamicky, čitateľnosť na mobile, žiadny text schovaný za UI. Programovať v existujúcom webovom engine (Canvas 2D/JS/CSS, bez plateného video nástroja; ďalšia knižnica iba ak preukázateľne treba). Čas odvodený od audio currentTime, nie samostatných timeoutov; pause/resume, skip, replay a reduced motion; pozastavenie pri skrytí/otočení na výšku, zachovať progres. Testovať prvý štart, menu a Nová hra oddelene.
+Storyboard: približne 30–40 filmových záberov je pracovný odhad, nie pevný kvantitatívny záväzok. Každý shot má ID, interval, hudobný cue, miesto, postavy, framing, akciu, vrstvy/VFX, text a vlastný ImageGen prompt využívajúci schválené referencie. Najprv vizuálna kontinuita (civilná vs. magická verzia a mapa miestností), potom prvé návrhy a schválenie; skúšobná animácia 15–20 s S04 (Chronos). Po schválení postupne produkčné zábery v menších dávkach. 
+## Checkpointy
+- P1 [x] scenár, mechanika záchrany a technický brief schválené, zdokumentované.
+- P2 [x] soundtrack V1 používateľom schválený; integrácia a presné cue meranie otvorené.
+- P3 [ ] storyboard a vizuálna kontinuita vrátane replikových slotov; prvé obrázky na schválenie. **Najbližší príbehový podblok.**
+- P4 [ ] 2.5D prehrávač a časová synchronizácia; P5 [ ] skúška S04.
+- P6–P9 [ ] postupná výroba a schválenie záberov v malých blokoch.
+- P10 [ ] synchronizácia obrazu/textu/zvuku, P11 [ ] regresie a bezpečné zapojenie prologu do privátneho playtestu; P12 [ ] príbehovka 02 a záchrany podľa pripravenosti herného rosteru.
+Neprerušovať existujúce bojové checkpointy I4.V4/I4.2a, neprepisovať menu audio ani 1.x. Pred kódom záloha, po podbloku test, PROGRESS/BACKLOG/CHANGELOG a commit.

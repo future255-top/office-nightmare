@@ -1,5 +1,8 @@
 # Office Nightmares – pravidlá projektu
 
+## Prológ a príbehovka 02 (29.12.2026)
+Schválený príbehový kontrakt a 2.5D produkčný brief: [PROLOGUE_2.0.md](PROLOGUE_2.0.md). Pri story vetve rešpektovať časový master V1, súkromné schválené referencie desiatich hrdinov a interiér kancelárie; po prológu pôvodné menu a pôvodná menu hudba. Výber prvej záchrany až po Nová hra. Dokumentovaný cieľ plnej kampane nemení aktuálny rozsah MVP ani bojový checkpoint.
+
 ## Nadradené rozhodnutie používateľa (28.12.2026): ilustrované kartové RPG
 **Jediná záväzná výtvarná predloha je posledný dodaný obraz boja s Excel Hydrou, Aegis/Chronos/Ember a piatimi kartami.** Používateľ chce čo najpresnejšiu zhodu celej hry s týmto obrazom. Vizuál a karty majú prednosť pred technológiou animácie. Kvalitné vrstvené 2D ilustrácie so vzhľadom detailnej štylizovanej 3D maľby sú finálny smer. Žiadny ďalší model-first, Blender, GLB, rigging, Quaternius, retarget ani generovanie old-style assetov. Staršie prototypy a rozporné výtvarné zadania sú archív, nie backlog. Vetva `backup/v2-before-illustrated-20261228` zachováva stav pred zmenou; privátne 3D zálohy nezverejňovať.
 

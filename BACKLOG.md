@@ -1,5 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## Prológ / príbehovka 02 – P bloky
+- [x] P1: schválený scenár a pravidlá prvej záchrany – [PROLOGUE_2.0.md](PROLOGUE_2.0.md).
+- [x] P2: soundtrack prologu V1 schválený; pôvodné menu audio zachovať.
+- [ ] P3: storyboard, replikové sloty, kontinuita a prvé obrazové návrhy na schválenie; presné hudobné cue.
+- [ ] P4–P5: 2.5D prehrávač, skúšobný 15–20 s záber Chronosa.
+- [ ] P6–P9: postupne schválené produkčné ilustrácie a vrstvy; P10–P11 synchronizácia, testy a privátna integrácia.
+- [ ] P12: príbehovka 02, perzistencia voľby, záchrana po Hydre; plná voľba až s produkčnými hrdinami, fixné neskoršie poradie schváliť, testy bez duplicít. Boss order identický. Aktuálne MVP nedotknuté.
+- [ ] Hudba budúcich bossov/víťazstiev: výber zo súkromných zdrojov, mix a licencia; žiadne zmeny menu hudby.
+
 - [x] Vizuálny roster / všetkých 10: civilná aj magická súhrnná predloha výslovne schválená 29.12.2026; referencie a kontrolné súčty v HEROES.md. Produkčné assety a integrácia ostávajú samostatné otvorené podbloky.
 
 - [x] Vizuálny roster / Volt, Nexus, Nox: R2 koncept výslovne schválený 29.12.2026, podrobnosti v HEROES.md. Predchádzajúce požiadavky na návrh palice/dýk a bleskov splnené v koncepte.

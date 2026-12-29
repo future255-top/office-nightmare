@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – P1/P2: schválený prológ a soundtrack V1
+- Príbehová špecifikácia [PROLOGUE_2.0.md](PROLOGUE_2.0.md): 4-minútový temný 2.5D prológ, 10 postáv, sedem zajatých, trojica Chronos/Aegis/Ember, Architect ako finálny antagonista, všetko v interiéri kancelárie. Po titule existujúce menu (hudbu zachovať); až Nová hra spustí príbehovku 02 s výberom prvej záchrany, Hydra vždy prvá a ďalšie záchrany v pevnom poradí bez duplicít. Aktuálne 4/2 MVP nemení tento dokumentačný podblok.
+- Schválené scenár a súkromný MP3 mix V1; storyboard, presné cue, assety, implementácia a testovanie ešte otvorené. Verejný GitHub bez nových súkromných obrázkov a audia. Ďalší príbehový checkpoint P3 – storyboard; bojový checkpoint nezmenený. Dokumentačná kontrola bez behov herných testov (kód nezmenený).
+
 > Súkromný playtest v9 úspešne nasadený 29.12.2026: https://office-nightmares-v2-private-playtest.dewybiscuit2.chatgpt.site (owner-only custom, 1 používateľ, 0 skupín/editorov/externých návštevníkov). Produkčný zdroj hry 54459b666f69ba94a731d34d407d4fcd52631a85, privátny build commit e912c6817c2b7ec7cfa36a0d6c289b22c424902d, deployment appgdep_6b337c139f608191995e2c47ead51cae, stav succeeded. Zachované všetky 58 privátnych audio súborov; verejný GitHub neobsahuje nový privátny audio obsah. I4.V1–V3 uzavreté, ďalší I4.V4 (Chronos R2, Aegis, Ember po samostatných podblokoch) a I4.2a odmeny.
 
 ## 2026-12-29 – I4.V3: ciele a smaragdový štít Hydry

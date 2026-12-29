@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## Príbehová vetva P (29.12.2026)
+Samostatné podbloky podľa [PROLOGUE_2.0.md](PROLOGUE_2.0.md): P1 scenár a P2 soundtrack schválené; P3 storyboard (najbližší story krok), P4–5 živý 2.5D prototyp, P6–9 produkčné zábery po dávkach, P10 synchronizácia, P11 regresie/integrácia, P12 príbehovka 02 a záchrana. Ďalšie hrdinské produkčné assety až podľa existujúceho MVP gate. I4.V4/I4.2a pokračujú nezávisle. Menu audio zachovať.
+
 **28.12.2026: používateľ zrušil model-first a skutočný 3D smer.** Záväzný cieľ je posledný obraz boja s Excel Hydrou, Aegis/Chronos/Ember a piatimi ilustrovanými kartami. Presný vzhľad je dôležitejší než skutočná 3D geometria a pohyb postáv. Zachovať engine a existujúci postup. Staré 3D plány sú archivované na `backup/v2-before-illustrated-20261228`; ďalej ich nerealizovať.
 
 ## Aktívne bloky

@@ -1,5 +1,8 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## Cieľ plnej príbehovej kampane – doplnenie 29.12.2026
+[PROLOGUE_2.0.md](PROLOGUE_2.0.md) definuje nový príbeh: po Nová hra tri štartovné postavy Chronos, Aegis, Ember; voľba jedného zo siedmich zajatcov, po Hydre sa odomkne ako štvrtý. Bossovia v pôvodnom poradí, ďalšie záchrany fixné s preskočením už oslobodeného. Toto je schválený budúci cieľ, nie aktuálny stav MVP (nižšie), ktorý dnes nemeníme.
+
 Stav 28.12.2026: existujúci engine a progres implementované; výtvarný smer ilustrovaný 2D podľa obrazu Excel Hydra, prvý hrateľný výrez I1. Pravidlá a balans nezmenené. Výsledky [v2/BATTLE_BASELINE.md](v2/BATTLE_BASELINE.md) a [v2/PROGRESSION_BASELINE.md](v2/PROGRESSION_BASELINE.md).
 
 ## Rozsah prvej hrateľnej verzie (MVP)
