@@ -1,5 +1,7 @@
 # K2.11 · Požičaný čas I a II
 
+**Schválené pre návrh hry na oboch úrovniach.** [Kontrola všetkých sád](K2_12_KONTROLA_KARIET.md) nasleduje pred animáciami. Bez nasadenia.
+
 29. 12. 2026 · Skúška návrhu druhej karty Chronosa po [K2.10](K2_10_ENERGIA.md). Iba simulátor. Klient, profil, zvuk, ilustrácia a nasadenie ostali bez zmeny.
 
 **Na oboch úrovniach sa oplatí kartu niekedy vynechať.** Pri prvej úrovni stálo bezmyšlienkové použitie viac životov ako jej ignorovanie. Na druhej úrovni bolo hranie pri každom dobraní úspešnejšie ako vynechanie všetkých príležitostí. Selektívne hranie dopadlo ešte lepšie aj tam.

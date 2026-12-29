@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
+
+Chronos má v druhom slote schválený [Požičaný čas](docs/K2_11_POZICANY_CAS.md). Každú sadu vyhodnotiť voči ostatným hrdinom podľa [K2.12](docs/K2_12_KONTROLA_KARIET.md).
+
 ## 2026-12-29 – K2.4 · Elixir
 
 [Elixir K2.4](docs/K2_4_ELIXIR.md) má smaragdové ilustrácie, znak kvapky a zlaté rámy. Vizuálnu väzbu na Ember ukazuje oranžový plameň pri zásahu Katalyzátorom. Elixir je v úvode zamknutá. Skúša sa len po záchrane.

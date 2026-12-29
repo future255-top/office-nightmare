@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
+
+Schválená náhrada Náhodnej vzorky Požičaným časom v návrhu. [K2.12](docs/K2_12_KONTROLA_KARIET.md) dopĺňa opakovanú kontrolu užitočnosti a podobnosti kariet pred tvorbou ich animácií.
+
 ## 2026-12-29 – K2.11 · Požičaný čas I a II
 
 Pridané oddelené [skúšky Požičaného času](docs/K2_11_POZICANY_CAS.md), dve série rozdaní, kontrola splátky pri totožnej ruke a opakovateľné prípady pre obe úrovne. Klient, grafika, uloženia aj nasadená verzia bez zmeny.

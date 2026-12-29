@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
+
+Schválený Požičaný čas I a II z [K2.11](docs/K2_11_POZICANY_CAS.md) nahrádza v návrhu Náhodnú vzorku. Platí pre každý kladný zostatok energie. Po vyhodnotení celej karty je čistý zisk 1 alebo 2, nasledujúci ťah začína s 3 energiami.
+
 ## 2026-12-29 – K2.11 · Požičaný čas I a II
 
 V [skúške K2.11](docs/K2_11_POZICANY_CAS.md) platí hráč 1, získava späť 2 na I alebo 3 na II a nasledujúci ťah začína s 3 energiami. Pôžička vyžaduje aspoň 1 energiu. Výsledok podporuje selektívne hranie oboch úrovní. Skúška nemení pravidlá nasadenej hry.

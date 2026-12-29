@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
+
+Používateľ schválil Požičaný čas I a II namiesto Náhodnej vzorky. [K2.12](docs/K2_12_KONTROLA_KARIET.md) platí pre všetkých hrdinov pred animáciami ich kariet a opakovane pri rozšírení sád. Vyhľadať nepotrebné a príliš podobné karty. Čím menší vlastný prínos karty, tým vyššia priorita výmeny. Náhrady musia obohatiť rozhodovanie hráča.
+
 ## 2026-12-29 – K2.11 · Požičaný čas I a II
 
 Používateľ odsúhlasil skúšku [Požičaného času](docs/K2_11_POZICANY_CAS.md) namiesto Náhodnej vzorky. Obe úrovne otestované mimo klienta. Pred A3.2 potvrdiť definitívnu podobu druhej karty. Bez nasadenia.

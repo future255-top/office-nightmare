@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
+
+Používateľ schválil Požičaný čas I a II. [K2.12a](docs/K2_12_KONTROLA_KARIET.md) určuje kontrolu užitočnosti a podobnosti pre všetky sady. Overené pravidlá na kontrolných prípadoch K2.11. Ďalej preveriť zostavy s Elixir a prvých 16 kariet. Bez nasadenia.
+
 ## 2026-12-29 – K2.11 · Požičaný čas I a II
 
 [K2.11](docs/K2_11_POZICANY_CAS.md) porovnal obe úrovne Požičaného času na 36 000 simulovaných súbojoch. Pri rovnakom štarte proti Keeperovi vyhrali všetci traja živí 777-krát na I a 858-krát na II pri selektívnej stratégii s prahom 6. Povinné hranie vo voliteľnom poradí dosiahlo 610 a 801 z 1 000. Overené aj účinky samotnej splátky. Bez integrácie a nasadenia.
