@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
+
+Pridaný [návrh K2.12c](docs/K2_12C_NAHRADY.md), reprodukovateľné simulácie a výsledky pre Aegis, Chronosa, Elixir a Ember. Prešlo 3 348 skúšok zahratia, overenie poradia 23 oproti 13, kontroly K2.1–K2.7, K2.11 a K2.12b a 120 testov klienta. Záloha pôvodnej verzie overená. Bez zmeny klienta, uložení a nasadenia.
+
 ## 2026-12-29 – K2.12b · Prvé porovnanie kariet
 
 Pridané [porovnanie 16 kariet](docs/K2_12B_VYSLEDKY.md), všetkých dvojíc a zameniteľných slotov odmien. Simulátor K2.11 podporuje v oddelenej skúške aj zostavy s Elixir a Maticový súčin v slote pôžičky. Pôvodné výsledky reprodukované, hra ostáva bez zmeny.

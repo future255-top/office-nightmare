@@ -1,0 +1,34 @@
+# state shield rank name n self other loss avoidable
+# state extra/extraMix rank team n w i oldw oldi seen used bonus
+normal shield 1 old 300 239 0 0 0
+normal shield 1 bash 300 360 0 0 0
+normal extra 1 all 900 894 599 894 673 4126 3181 1558
+normal extra 1 0 300 299 219 298 226 1326 983 521
+normal extra 1 1 300 295 105 296 157 1135 885 393
+normal extra 1 2 300 300 275 300 290 1665 1313 644
+normal extraMix 1 all 900 892 610 894 673 4096 3200 1218
+normal extraMix 1 0 300 300 234 298 226 1276 959 418
+normal extraMix 1 1 300 293 93 296 157 1188 921 336
+normal extraMix 1 2 300 299 283 300 290 1632 1320 464
+normal shield 2 old 300 270 0 0 0
+normal shield 2 bash 300 432 1 1 0
+normal extra 2 all 900 899 671 898 707 3931 3432 1708
+normal extra 2 0 300 300 242 299 240 1259 1113 591
+normal extra 2 1 300 299 140 299 175 1104 965 451
+normal extra 2 2 300 300 289 300 292 1568 1354 666
+low shield 1 old 300 289 1 1 0
+low shield 1 bash 300 416 3 3 0
+low extra 1 all 900 241 45 264 54 4099 3078 1473
+low extra 1 0 300 19 0 29 0 1160 836 441
+low extra 1 1 300 10 0 20 0 1096 851 327
+low extra 1 2 300 212 45 215 54 1843 1391 705
+low extraMix 1 all 900 245 25 264 54 4206 3173 1234
+low extraMix 1 0 300 30 0 29 0 1181 869 370
+low extraMix 1 1 300 4 0 20 0 1143 880 294
+low extraMix 1 2 300 211 25 215 54 1882 1424 570
+low shield 2 old 300 293 0 0 0
+low shield 2 bash 300 473 4 4 0
+low extra 2 all 900 301 67 300 57 4027 3464 1633
+low extra 2 0 300 43 0 42 0 1156 988 488
+low extra 2 1 300 19 0 31 0 1088 962 387
+low extra 2 2 300 239 67 227 57 1783 1514 758

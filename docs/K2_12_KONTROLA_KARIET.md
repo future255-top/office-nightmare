@@ -19,3 +19,5 @@
 Najvyššiu prioritu na výmenu má karta bez preukázateľnej vlastnej úlohy, najmä ak rovnakú voľbu ponúka iná karta. Ďalej preveriť slabé a príliš podobné karty, ktoré predsa len plnia dôležitú funkciu. Silná karta hraná automaticky si zaslúži kontrolu ceny alebo podmienky. Pri každej označenej dvojici určiť, ktorú ponechať a prečo.
 
 Ku každému kandidátovi navrhnúť odlišné, ľahko zapamätateľné rozhodnutie v štýle hrdinu. Porovnať náhradu so súčasnou kartou proti rovnakým bossom na rovnakých rozdaniach vrátane úrovne II. Až po schválení náhrady meniť pravidlá, ilustráciu a pohyb danej karty. Nepridávať ďalší systém iba pre jednu výmenu.
+
+[Prvé návrhy K2.12c a párové skúšky](K2_12C_NAHRADY.md) pokrývajú päť kariet štyroch hrdinov. Pred animáciami treba rozhodnúť, ktoré mechaniky sa prijmú, a preveriť vplyv na zranených hrdinov.

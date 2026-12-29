@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
+
+[Návrhy a výsledky](docs/K2_12C_NAHRADY.md) pre Úder štítom, Časovú ozvenu, Dvojité sérum, Delenú dávku a Ohnivú vlnu. Úrovne I a II samostatne, spoločná skúška na I. Pri bežných HP stúpli výhry bez pádu z 1 493 na 1 545 z 2 200. Pri nízkych HP stúpli výhry zo 610 na 785. Bez Aegis ubudli výhry bez pádu. Testy sa opakovali s rovnakými výsledkami. Návrhy čakajú na rozhodnutie používateľa. Bez zmien klienta a nasadenia.
+
 ## 2026-12-29 – K2.12b · Prvé porovnanie kariet
 
 [K2.12b](docs/K2_12B_VYSLEDKY.md) preveril 16 kariet na I aj II, všetkých 120 dvojíc a zostavy s Elixir. Na prepracovanie odporúčame ako prvú Kontrolu duplicít pri zachovaní jediného priameho útoku Aegis. K2.12c má otestovať náhrady pred zmenou ilustrácií. Požičaný čas ostáva schválený pre A3.2. Bez nasadenia.

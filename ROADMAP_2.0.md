@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.12c · Návrhy na výmenu piatich kariet
+
+[K2.12c](docs/K2_12C_NAHRADY.md) porovnal alternatívy na oboch úrovniach. Pred animáciou dotknutých kariet vybrať mechaniky a preveriť náročnosť zranených zostáv aj tímu bez Aegis. Výsledky simulátora nie sú súhlasom so zmenou hry.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 Medzi návrh schopností a A3 zaradiť [K2.12](docs/K2_12_KONTROLA_KARIET.md). Najprv 16 súčasných kariet, potom každá ďalšia sada v porovnaní s celým zoznamom. Kontrolu všetkých desiatich hrdinov zopakovať pred finálnym vyvážením. Návrhy na výmenu riešiť pred animáciou dotknutej karty.
