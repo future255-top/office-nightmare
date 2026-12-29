@@ -1,5 +1,9 @@
 # Stav k 29.12.2026
 
+## 2026-12-29 – K2.7 · Odmena po víťazstve
+
+Používateľ schválil K2.6. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. Pripravená je [obrazovka víťazstva](docs/visuals/k27-victory.webp), [prehľad odmien](docs/visuals/k27-cards.webp), [výmena karty](docs/visuals/k27-trades.webp), [výstraha pre Elixir](docs/visuals/k27-warning.webp) a [výsledný balík](docs/visuals/k27-deck.webp). Bez nasadenia. Po schválení nasleduje interná kontrola K2.8.
+
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
 Používateľ schválil K2.5. [K2.6](docs/K2_6_ULTI.md) je pripravený na posúdenie. [Výber ulti](docs/visuals/k26-picker.webp) sa zobrazí v priestore kariet, každá schopnosť pod svojím hrdinom. [Prehľad](docs/visuals/k26-heroes.webp) zahŕňa aj Elixir po záchrane. Ukážka zobrazuje nabíjanie, tri možnosti proti Hydre a aktiváciu Pamäti kryštálu. Bez nasadenia. Po schválení nasleduje K2.7 pre odmeny, výmeny a vylepšovanie kariet.

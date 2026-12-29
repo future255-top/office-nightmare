@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-29 – K2.7 · Odmena po víťazstve
+
+[K2.6](docs/K2_6_ULTI.md) je schválený. [K2.7](docs/K2_7_ODMENY.md) je návrh na posúdenie. Používa hodnoty z K2.1 až K2.4 a vizuálny základ R2.2. K2.8 bude samostatná interná kontrola. Pokračuje zákaz nasadenia.
+
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
 [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) je schválený. [K2.6](docs/K2_6_ULTI.md) je návrh rozhrania na schválenie. Simulátor počíta náhľad bez zmeny ťahu a bez doberania kariet. Zachovať oddelenie od klienta, existujúce uloženia aj pozastavené nasadenie.

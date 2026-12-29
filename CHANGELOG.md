@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 – K2.7 · Odmena po víťazstve
+
+Schválený K2.6. [K2.7](docs/K2_7_ODMENY.md) pridáva do dokumentácie a simulátora výber jednej odmeny, filtrovanie, porovnanie hodnôt II, výmenu NEW, ochranu posledného útoku a export 16-sekundovej ukážky. Opravené poradie miest Aegis oproti katalógu. Klient bez zmeny.
+
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
 Schválený K2.5. [K2.6](docs/K2_6_ULTI.md) pridáva do dokumentácie štyri ilustrácie ulti, stavy nabitia, výber s predpoveďou, oznámenie pasívky a reprodukovateľný 19-sekundový náhľad. Svetlo znaku pri mene už nepresahuje do HP. Úpravy sú iba v samostatných ukážkach a dokumentácii.

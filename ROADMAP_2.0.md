@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-29 – K2.7 · Odmena po víťazstve
+
+K2.6 je schválený. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. K2.8 preverí súhru kariet, pasívok, ulti a odmien s oboma bossmi. Vlastné animácie kúziel zostávajú v A3, prechod z boja na víťaznú scénu v A5.
+
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
 K2.5 je schválený. [K2.6](docs/K2_6_ULTI.md) čaká na posúdenie. Ďalší je K2.7 podľa víťazstva R2.2 s presným rozdielom hodnôt pri vylepšení a označením NEW pri novej karte. Potom K2.8 pre kontrolu kombinácií. Samostatné animácie kúziel zostávajú v A3.

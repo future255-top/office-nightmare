@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K2.7 · Odmena po víťazstve
+
+[K2.7](docs/K2_7_ODMENY.md) preveruje odmenu po Hydre v samostatnej simulácii. Zostava na ďalší boj určuje ponuku. II vylepší vybranú kartu bez zmeny ceny. NEW vymení jednu kartu toho istého hrdinu a zostane na základnej úrovni. Posledný útok nemožno vymeniť za podporu. Pri strate poslednej karty so štítom v tíme bez Aegis ukázať výstrahu. Jedna odmena nemení veľkosť balíka ani výšku obnovy zdravia.
+
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
 [K2.6](docs/K2_6_ULTI.md) používa pravidlá K1.5 v simulátore. Po naplnení 6/6 si hráč vyberá jednu ulti živého hrdinu za dve energie na celý súboj. Prezeranie aj zrušenie sú bezplatné. Náhľad predpokladá ukončenie ťahu po použití ulti, samotné potvrdenie ťah neukončí. Pasívky sa spúšťajú samy. Plné nabitie s nedostatkom energie sa prenáša do ďalšieho ťahu. Klient ostáva bez zmeny.

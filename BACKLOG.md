@@ -1,9 +1,16 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K2.7 · Odmena po víťazstve
+
+- [x] Zaznamenať schválenie K2.6. Pripraviť [K2.7](docs/K2_7_ODMENY.md), porovnanie II a NEW, výber nahrádzanej karty, stav po potvrdení, kontrolu ochrany posledného útoku a upozornenie pre Elixir.
+- [ ] Posúdiť vizuál K2.7. K2.8 vykonať interne bez skúšobného HTML pre hráča.
+- [ ] Pri integrácii preveriť podržanie, filter a potvrdenie na telefóne. Uloženie a znovuotvorenie kampane nesmie duplikovať odmenu ani obnovu HP.
+
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
 - [x] Zaznamenať schválenie K2.5. Vytvoriť [návrh K2.6](docs/K2_6_ULTI.md) pre štyri pasívky, spoločné nabitie a výber jednej ulti.
-- [ ] Schváliť výber pod hrdinami a náhľad výsledku ťahu. Pred integráciou overiť čitateľnosť na telefóne a dotykovú plochu potvrdenia.
+- [x] Schváliť výber pod hrdinami a náhľad výsledku ťahu.
+- [ ] Pred integráciou overiť čitateľnosť na telefóne a dotykovú plochu potvrdenia.
 - [ ] Pri napojení overiť zmeny zámeru Keepera pred potvrdením a zabrániť dvojitému minutiu energie. Nasadenie zostáva pozastavené.
 
 ## 2026-12-29 – K2.5 · Karty na bojisku
@@ -11,14 +18,16 @@
 - [x] [K2.5](docs/K2_5_KARTY_NA_BOJISKU.md) – spoločná šablóna, [16 kariet](docs/visuals/k25-cards.webp), [bojisko R2.1](docs/visuals/k25-battle.webp) a [rozdania](docs/visuals/k25-hands.webp). Overiť stabilnú veľkosť pri doberaní a hraní kariet.
 - [x] Posúdiť vizuál K2.5 vrátane zväčšenia karty pri podržaní a označenia spojenca kruhom.
 - [x] K2.6 – vizuál pasívok, nabíjania a aktivácie ulti bez zmenšenia bojiska.
-- [ ] K2.7 – získavanie, výmeny a vylepšovanie kariet. K2.8 – spoločná kontrola kombinácií.
+- [x] K2.7 – návrh získavania, výmeny a vylepšovania kariet.
+- [ ] K2.8 – spoločná kontrola kombinácií.
 - [ ] Pri integrácii overiť podržanie bez nechceného zahrania, čitateľnosť a výkon na fyzickom mobile.
 
 ## 2026-12-29 – K2.4 · Elixir
 
 - [x] [Elixir K2.4](docs/K2_4_ELIXIR.md), štyri ilustrácie, testy liečenia, odkladu, poradia a Katalyzátora.
 - [x] [Sada Elixir](docs/visuals/elixir-k24-board.webp) schválená.
-- [ ] Pri návrhu výmeny označiť stratu posledného pravidelného štítu v zostave bez Aegis. Pri ďalšom bossovi preveriť budúcu II pre Iskru aj Automatickú obnovu.
+- [x] Pri návrhu výmeny označiť stratu posledného pravidelného štítu v zostave bez Aegis.
+- [ ] Pri ďalšom bossovi preveriť budúcu II pre Iskru aj Automatickú obnovu.
 
 ## 2026-12-29 – K2.3 · Ember
 

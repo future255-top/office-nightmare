@@ -1,6 +1,6 @@
 # K2.6 · Pasívky a výber ulti
 
-29. 12. 2026 · [Karty K2.5](K2_5_KARTY_NA_BOJISKU.md) sú schválené. K2.6 je samostatný návrh na posúdenie. Hra aj uložené kampane ostávajú bez zmeny.
+29. 12. 2026 · [Karty K2.5](K2_5_KARTY_NA_BOJISKU.md) sú schválené. Používateľ schválil K2.6 pri prechode na [K2.7](K2_7_ODMENY.md). Hra aj uložené kampane ostávajú bez zmeny.
 
 ![Výber Aegis pod jej postavou a výsledok ťahu](visuals/k26-picker.webp)
 
