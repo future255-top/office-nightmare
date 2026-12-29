@@ -1,5 +1,8 @@
 # Stav k 27.12.2026
 
+## 2026-12-29 – P3.1 / technická skúška 2.5D-01
+- S01-B používateľom schválený. S01-A/B v samostatnej súkromnej HTML ukážke 00:00–00:12; dve pôvodné ilustrácie, Canvas 2D kamera, jemné lokálne vrstvy a para, dynamické slovenské dialógy, čas master audio V1 (12 s výrez), play/pause/replay/seek/mute/fullscreen. Bez zmeny kódu či menu aktuálnej hry. Kontrola embedded assetov, ffprobe, JS syntax a simulovaný test časovania/ovládania PASS; reálny browser test neprebehol (lokálny Chromium bez binárky), fyzický mobil a vizuálny/audio retest používateľom otvorené. Dočasné masky na ilustráciách, nie finálne separované produkčné vrstvy. P3/P4 stále otvorené. Súkromný súbor: Office_Nightmares_2.5D_Test_01.html, SHA-256 `b4bef7ecd5d235a1171aaef47b775fe5235cb71f10e0815da66118042a1c64cf`.
+
 ## 2026-12-29 – P3.1: úvodný záber prológu
 - [STORYBOARD_2.0.md](STORYBOARD_2.0.md): S01-A výslovne schválený, jednotný detailný polygonálny svet postáv aj kancelárie. S01-B návrh čaká na schválenie, S01-C otvorený. Oracle a Hex obsadené do úvodného dialógu, Chronos v pozadí. Zdrojové obrázky súkromné, rozmery a SHA-256 overené; žiadne zmeny enginu, žiadne nové runtime testy. P3 otvorené, menu audio nezmenené.
 
