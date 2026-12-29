@@ -1,5 +1,7 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+- [ ] P3.2: A R2 schválený, B používateľ požiadal pokračovať, C návrh na schválenie; potom synchronizácia S02 a ďalšia scéna S03.
+
 - [ ] P3.2 S02-A R2: rozličné pracoviská a nová kamera, návrh čaká na schválenie. Test 04b s redukovanými ovládacími prvkami pripravený, mobilný retest otvorený.
 
 - [x] P3.1 S01-A/B/C – všetky tri obrazové návrhy schválené.
