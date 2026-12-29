@@ -1,7 +1,8 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
 - [x] P3.3: S03-A/B/C výslovne schválené; hodinová vrstva a bliknutie svetla patria do P4.
-- [ ] P3.4 S04-A/B/C R2/D návrhy pripravené, čakajú na schválenie; runtime perspektívny log, 2.5D a test stále otvorené. Potom S05 Anomália (01:09–01:27).
+- [x] P3.4: S04-A/B/C R2/D výslovne schválené; perspektívny log, 2.5D a testy otvorené v P4.
+- [ ] P3.5: S05-A/B/C/D pripravené, čakajú na schválenie. Znak, dvere, blikanie, rast geometrie a typografia ako samostatné 2.5D vrstvy. Potom S06 Zajatie (01:27–01:54).
 
 - [x] P3.2 S02-A/B/C akceptované pre súkromnú 34 s ukážku; S02-C výslovne schválený.
 - [ ] P3/P4: test 05 00–34 s pripravený a simulácia PASS, reálny browser/mobilný retest otvorený; ďalší storyboard S03 (34–49 s), produkčný engine a vrstvy ešte otvorené.
