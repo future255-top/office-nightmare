@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-29 – K1.2 · čitateľné karty a avíza bossov
+
+- [x] [K1.2 · Čitateľné karty a správanie bossov](docs/K1_2_JEDNODUCHY_BOJ.md) a overenie základných odpovedí v existujúcom engine.
+- [ ] K1 – pred výberom kariet navrhnúť sled avíz Hydry a Keepera. Pri každej akcii uviesť viac jednoduchých odpovedí. Vyhnúť sa povinným dvojiciam postáv.
+- [ ] K1/K2 – väčšina kariet s jedným pevným účinkom, opakovať malý počet známych kombinácií. Overiť zapamätanie pri opakovanom útoku a zmene zostavy. Pomer 7 + 2 je skúšobný.
+- Nápad do rezervy bez záväzku – presný zásah v jednej voliteľnej karte, ak po overení dvoch bossov chýba aktívny moment. Výbava a minihra nie sú schválené úlohy.
+
 ## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
 
 - [x] Pripraviť návrh [K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) vrátane pasívok, jednej ultimátky pre každého hrdinu a príkladov vylepšenia kariet.

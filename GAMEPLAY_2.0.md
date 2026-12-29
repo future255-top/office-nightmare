@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-29 – K1.2 · čitateľné karty a avíza bossov
+
+[K1.2 · Čitateľné karty a správanie bossov](docs/K1_2_JEDNODUCHY_BOJ.md). Používateľ chce, aby záležalo na poradí a aby si hráč zapamätal zopár kombinácií bez neustáleho čítania kariet. Pracovná vzorka 7 pevných a 2 podmienených účinkov, porovnanie avíz Hydry a Keepera a úvaha o dobrovoľnom načasovaní. Žiadny nový systém zbraní, zmeny enginu ani nasadenie.
+
+Pri návrhu ďalších kariet využiť avízo bossa, počet cieľov a známe stavy. Bonus má byť čitateľný priamo na karte. Podrobnejšie alternatívy K1.1 vrátane vetiev II zostávajú v zásobe. Počet kariet v ruke aj finálny výber kúziel ostávajú otvorené.
+
 ## 2026-12-29 – K1.1 · poradie kariet, pasívky, ulti a odmeny
 
 [K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) rozoberá 17 príkladov bežných kúziel, šesť taktických porovnaní a jednu skúšku poradia. Používateľ potvrdil, že na poradí zahrania kariet má záležať a každý hrdina má mať vlastnú ultimátku. Návrhy pasívok pre 10 hrdinov, konkrétne účinky, cena ulti a vetvy vylepšení čakajú na rozhodnutie. Ruka 4/5/6 je otvorená a žiadna zo 16 testovacích kariet nie je finálne schválená. Bez zmien enginu, zvuku a nasadenia.
