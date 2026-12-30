@@ -1,5 +1,9 @@
 # Aktualizačné bloky
 
+## 2026-12-30 – Vetva 2.0 · Prvé dve kapitoly
+
+Stav ilustrovanej hry a ďalšie kroky uvádza [ROADMAP_2.0.md](ROADMAP_2.0.md). Vydanie [v21.0](docs/PWA_V21.md) končí po Keeperovi. Pôvodný plán 1.x ostáva samostatný.
+
 Príbehový plán 2.0: [PROLOGUE_2.0.md](PROLOGUE_2.0.md) a blok P v [ROADMAP_2.0.md](ROADMAP_2.0.md). 1.x plán nezmenený.
 
 Stav 27.12.2026: **3/8 blokov dokončených** – blok 01 (01.1–01.6), blok 02 (02.1–02.3), blok 03 (03.1–03.2 Oracle/Hex/Aurora, v1.5). Nasleduje 04.1 Combat Synergy: audit 45 dvojíc a návrh výberu dvoch kômb pred bojom; implementácia v menších dávkach. Voliteľné viacnásobné sloty 17d posúdiť pri balanse v bloku 06.

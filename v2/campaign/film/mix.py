@@ -21,7 +21,7 @@ def make(f,n,layers):
 tick=lambda t:('foley',t,155.597,.34,-1,.012,.09)
 heartbeat=lambda t:('foley',t,115.08,.72,0,.01,.16)
 make('04a',49.5,[('Incantation',0,.8,29,-1,1.4,3.8),('sb_thesummoning',25.5,4,24,-.7,3.6,2.1)]+[tick(k+.21) for k in [0,1,2,3,4,5,39,40,41,42]]+[heartbeat(43.2)])
-make('04b',66,[('Uprising',0,18,33,.3,.28,2.65),('Phoenix2026',34.22,0,24.5,-1,2,2.62),('EyesInTheVoid',57.65,7,8.35,-1,1.67,1.52),('foley',.01,106.24,4.43,-1,.04,.6),heartbeat(8.7),tick(11.7),tick(15.47),('foley',17.06,106.3,.96,-5,.04,.22),('foley',26.76,130.23,1.8,-7,.06,.33),('foley',30.35,106.27,2.15,0,.07,.45),heartbeat(33.15),heartbeat(34.15),heartbeat(41.47)])
+make('04b',71.5,[('foley',66,124.375,5.5,-2,.26,.25),('EyesInTheVoid',65.3,14.65,6.2,-4,.71,1.34),('Uprising',0,18,33,.3,.28,2.65),('Phoenix2026',34.22,0,24.5,-1,2,2.62),('EyesInTheVoid',57.65,7,8.35,-1,1.67,1.52),('foley',.01,106.24,4.43,-1,.04,.6),heartbeat(8.7),tick(11.7),tick(15.47),('foley',17.06,106.3,.96,-5,.04,.22),('foley',26.76,130.23,1.8,-7,.06,.33),('foley',30.35,106.27,2.15,0,.07,.45),heartbeat(33.15),heartbeat(34.15),heartbeat(41.47)])
 for i,(hero,tune,at) in enumerate(zip(['Elixir','Oracle','Hex','Aurora','Volt','Nexus','Nox'],['Amberlight','Simulacra','Incantation','Starfire','Uprising','sb_lightindarkplaces_2019','monomyth_9_thefall'],[36,6.1,14.2,12.76,30.6,9.3,17.1])):
  layers=[(tune,0,at,8.5,-1,.62,1.3),('foley',.12,130.02,4.18,-.4,.09,.75)]
  if i==0:layers.extend([heartbeat(3.1),heartbeat(4.23)])

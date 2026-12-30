@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
+
+- Súkromná hra [21.0](docs/PWA_V21.md) integruje obidva prológy, Hydru a Keepera vrátane druhého oslobodenia, odmeny a konca kapitoly. Živý playtest 1.x zostal samostatný.
+- Výber v 02 určí film aj kartu postavy. Postup umožňuje prehrať získané scény bez zmeny kampane. Hrdinovia zobrazujú zámky, pasívky, ulti, základné karty, výmeny a hodnoty oboch úrovní.
+- Nový hráčsky vstup nemá ovládače FPS. Zelený kruh Hydry je pevný. Aegis má v nových záberoch sivú bundu a svetlé nohavice. Efekty tlačidiel, kúziel, postáv a bossov počas boja zostali vypnuté.
+- Úložisko najprv pripraví boj a potom videá. Ak sa všetky scény nezmestia na disk, dajú sa prehrať online. Súčasťou samostatného ZIP-u je aj galéria záchran.
+
 ## 2026-12-30 – 8A.1 · Kryštály, film 04 a záchrany
 
 Ukotvenie cieľa Hydry na podlahe, oddelený ovládač súboja pre kampaň, ukladanie voľby a odmien, nové súkromné ilustrácie a filmy s hudbou z dodaných nahrávok. Výstupy v `v2/campaign/film/sha256.txt`. Vytvorená príprava pred pripojením rozhrania.

@@ -17,6 +17,10 @@ if(is4){
     frame.getContext('2d').drawImage(im,-(n%2)*836-6,-(n>>1)*470-6);A[f+n]=frame
   }
  }
+ if(id==='04b'){
+  A.B1=await loadImage('ref/escape21.png')
+  for(let f of ['vault','empty'])A[f]=await loadImage('hy/art/'+f+'.png')
+ }
  words04(id)
 }else if(!map){
  A.hero=await loadImage('dist/art/'+hero+'.webp')
@@ -34,7 +38,7 @@ if(sample){
  return
 }
 let args=['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','24','-i','-']
-if(!map)args.push('-i','assets/'+name+'.wav')
+args.push('-i','assets/'+(map?'map':name)+'.wav')
 args.push('-filter_threads','1','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','2','-preset','veryfast','-crf',map?'21':'18.7','-x264-params','keyint=60:ref=3:rc-lookahead=18','-c:a','aac','-b:a','160k','-movflags','+faststart','dist/film/'+name+'.mp4')
 let f=spawn('ffmpeg',args,{stdio:['pipe','ignore','inherit']}),end=once(f,'close')
 for(let j=0;j<len*24;j++){frame(j/24);if(!f.stdin.write(Buffer.from(can.data())))await once(f.stdin,'drain')}

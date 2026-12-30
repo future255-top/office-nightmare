@@ -1,8 +1,12 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
-## Postup po v14.5
+## Kampaň cez druhý súboj
 
-Aktuálny stav k 30. 12. 2026 je v [súkromnej v20.0](docs/PWA_V20.md). Obe strany majú dlhšie bojové animácie. Rozpis zahŕňa karty, ulti a odmeny. Tlačidlo Pasívky vysvetľuje schopnosti tímu. Priama odmena po Hydre vychádza z hrdinov odomknutých pred záchranou. Opravené sú výrezy Keepera a príprava bojiska. Pred A5 preveriť plynulosť a návrat po snímke na telefóne.
+K 30. 12. 2026 je nasadená [súkromná v21.0](docs/PWA_V21.md). Prvé dve kapitoly majú filmy, mapu, uloženie, zostavy a archív. Po prechode na telefóne vyhodnotiť offline prehrávanie a pripomienky. Nasledujúca príbehová časť je 05 podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md). Rozpracovať bojové sady šiestich postáv v zálohe samostatne. Bez zmeny poradia ešte neodohraných záchran v už uloženej kampani.
+
+## Staršie poradie po v14.5
+
+Predchádzajúci stav je v [súkromnej v20.0](docs/PWA_V20.md). Obe strany majú dlhšie bojové animácie. Rozpis zahŕňa karty, ulti a odmeny. Tlačidlo Pasívky vysvetľuje schopnosti tímu. Priama odmena po Hydre vychádza z hrdinov odomknutých pred záchranou. Opravené sú výrezy Keepera a príprava bojiska. Pred A5 preveriť plynulosť a návrat po snímke na telefóne.
 
 ### Poradie vývoja
 

@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
+
+Súkromná [v21.0](docs/PWA_V21.md) je nasadená. Nová hra vedie cez 01, 02, Excel Hydru a Deadline Keepera až po druhú odmenu. Hrateľní sú Chronos, Aegis, Ember a po prvej záchrane Elixir. Všetkých sedem volieb má vlastný film, prehľad kariet a záznam v Postupe. Ostatných šesť bojových sád zostáva v návrhu. V Chrome prešli oba závery z pripravených pozícií, skutočné odmeny aj archív. Pri nedostatku miesta sa zachová lokálny boj a hra oznámi potrebu internetu pre filmy. Kompletné stiahnutie v zariadení a výkon na fyzickom Androide treba ešte overiť.
+
 ## 2026-12-30 – 8A.1 · Kryštály, film 04 a záchrany
 
 Pripravené sú vetvenie od výberu v 02, sedem predstavení, mapa podľa ID a oba strihy filmu s Keeperom. Desať profilov číta štyri bojové sady a šesť návrhov pre zálohu. Východisko v20.0 je na vetve `backup/v2-before-campaign21-4fcf7905`. `node v2/campaign/test.mjs` prešiel všetkými prvými voľbami, 108 kombináciami odmeny so zostavou a oboma súbojmi s Elixir. Prepojenie stránky a nasadenie zatiaľ čakajú.

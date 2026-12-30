@@ -6,7 +6,7 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 **Stav**
 
-Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#záznam-03--excel-hydra-r2). Časti 04 až 19 sú plánované. [Prechody v kampani](#návrh-prechodov-v-kampani) sú schválené bez nasadenia. [Predstavenie zachránenej postavy](#predstavenie-zachránenej-postavy) je samostatný návrh.
+Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#záznam-03--excel-hydra-r2). [Vydanie 21.0](PWA_V21.md) obsahuje aj časť 04 pred bojom a po ňom, [schválené prechody](#návrh-prechodov-v-kampani) a sedem [predstavení](#predstavenie-zachránenej-postavy). Nové zábery a poradie po prvej voľbe čakajú na posúdenie v hre. Časti 05 až 19 zostávajú v pláne.
 
 ## Obraz, pohyb a zvuk
 
@@ -15,7 +15,7 @@ Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#z
 | 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | V4 R4 schválené | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
 | 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 schválené | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
 | 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | R2 schválené | Začať celkovým záberom na trojicu pred Hydrou. Prvé tri repliky prebehnú v jednom zábere. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
-| 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | Predlohy sú | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |
+| 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | 21.0 · 49,5 s + 71,5 s | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |
 | 05 | [3. The Inbox Overlord](8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) | Nový vzhľad | Návrh Overlorda medzi monitormi. Hlásenie pozná len úraz. Po boji druhá kamera ukáže príčinu návratu. | Reťaz sa napne, prepálený článok zrastie. Na navijak smeruje oheň. Zvuk v zázname tlmiť. |
 | 06 | [Kuchynka č. 1](8A_SCENAR_KAMPANE.md#kuchynka-č-1) | Nové zábery | Po 3. výhre. Aegis ošetruje Ember zápästie, Chronos pri okne. Tu určiť polohu stola, okna a dverí pre 10 a 15. | Nechať dohrať ticho pred „Nie.“ Bez hudobnej bodky zmierenia. |
 | 07 | [4. The Dashboard Colossus](8A_SCENAR_KAMPANE.md#4-the-dashboard-colossus) | Nový vzhľad | Obsidiánovo-zlatý Colossus a porovnanie údajov. Chýba šťastie. Po boji sa ukáže neobmedzená izolácia, projekcia Architekta a pôvodný displej 3 → 4. | Grafy hľadajú chýbajúci údaj a zastavia sa. Obraz z 03 zopakovať až po odhalení významu. |
@@ -132,21 +132,21 @@ Zdrojová ilustrácia mapy je v `Zdroje/art/offices.webp`. Pri ďalších šiest
 
 ## Návrh prechodov v kampani
 
-**Schválené 30. 12. 2026 pre budúcu príbehovú kampaň. Zatiaľ nenasadzovať.** Kampaň postupuje bez povinného návratu do menu. Hra čaká na hráča pri ťahu a skutočných rozhodnutiach. V súčasnom teste platí [A4.10](PWA_V17.md) s priamym pásom odmien po páde.
+**Schválené a nasadené po Keepera v súkromnej v21.0.** Kampaň postupuje bez povinného návratu do menu. Hra čaká na hráča pri ťahu a skutočných rozhodnutiach. Nová hra začne prvým prológom a priamo pokračuje voľbou v druhom. Po prvej záchrane nasleduje mapa a počítadlo. Pred odmenou sa otvorí čitateľný profil, odkiaľ hráč môže rovno prejsť na výber karty.
 
 1. Po voľbe Nová hra vedie príbeh hráča od výberu prvého kryštálu až k Hydre. Medzi scénami sa nevyžaduje potvrdenie. Mapa je dostupná z pauzy.
 2. Po verdikte Hydry sa na približne 1,5 sekundy objaví krátky zlatý titulok „Súboj s Hydrou“ s linkami a kosoštvorcami na stlmenej aréne. Prichádzajú karty a ukazovatele zdravia. Hráč dostane prvý ťah, keď je rozhranie pripravené. Štvorsekundový predel z pracovného videa sa do hry nepridáva. Titulok patrí iba k prvému vstupu do boja s daným bossom.
 3. Dokončiť pád, nechať doznieť náraz a skryť bojové rozhranie. Na ležiacu Hydru nadviaže posledný výdych z časti 03. Bez opakovania pádu, tabule víťazstva či kliknutia. Kľúč a štvrté svetlo predchádzajú oznámeniu záchrany a výberu odmeny. Oprávnenie na odmenu určujú pravidlá boja.
-4. Po reakcii na počítadlo sa pri záverečnom zábere zasadačky objaví pôvodný spodný pás [odmien](K2_7_ODMENY.md). Má ukázať aj portrét a meno podľa skutočnej záchrany. Zachovať zostavu, ak môže pokračovať. Zmenu umožniť na tom istom mieste, pred potvrdením ukázať prípadné povinné náhrady. Potvrdením odmeny sa dej pohne ďalej. Tikot hodín nadviaže na úvod časti 04. Po 3., 6. a 9. výhre bežnú odmenu nahrádza jediná voľba v [kuchynke](K2_9_KUCHYNKA.md). Po finále nasleduje záver a epilóg.
+4. Po reakcii na počítadlo sa pri záverečnom zábere zasadačky objaví prehľad [odmien](K2_7_ODMENY.md). Má ukázať aj portrét a meno podľa skutočnej záchrany. Zachovať zostavu, ak môže pokračovať. Zmenu umožniť na tom istom mieste, pred potvrdením ukázať prípadné povinné náhrady. Potvrdením odmeny sa dej pohne ďalej. Tikot hodín nadviaže na úvod časti 04. Po 3., 6. a 9. výhre bežnú odmenu nahrádza jediná voľba v [kuchynke](K2_9_KUCHYNKA.md). Po finále nasleduje záver a epilóg.
 5. Uložiť výsledok po boji a priebežne zaznamenať scénu, záchranu aj rozhodnutia. Pri preskočení odovzdať hráčovi najbližší povinný krok. Po prerušení nadviazať na uložený bod. Neopakovať záchranu ani potvrdenú odmenu. Po prehre možnosť Znova spustí rovno boj. Pri prehrávaní v kampani používať lokálne úseky podľa plánu pre Android.
 
 ## Predstavenie zachránenej postavy
 
-**Návrh na posúdenie.** Sedem krátkych predstavení pre sedem hrdinov. Patria k hernému oznámeniu o odomknutí v rámci existujúcich 19 častí. Schválené filmy 01 až 03 zostávajú v pôvodnom strihu.
+**Schválený princíp, spracovanie vo v21.0 na posúdenie.** Sedem krátkych predstavení pre sedem hrdinov. Patria k hernému oznámeniu o odomknutí v rámci existujúcich 19 častí. Schválené filmy 01 až 03 zostávajú v pôvodnom strihu.
 
 ### Čo uvidí hráč
 
-- **Pri otvorení väzenia** ponechať približne 6 až 8 sekúnd na praskliny, prvý krok a jedno gesto charakteristické pre postavu. Pri Hydre už kľúč rozbíja kryštál. V budúcom hernom strihu sa vložený záber napojí na tú istú prasklinu a vráti sa k svetlu putujúcemu po mape. Kryštál sa rozbije len raz. Neprerušiť počítadlo ani reakciu Ember. Pri ostatných bossoch vybrať miesto podľa deja, aby sa zachoval súvislý pohyb pri úniku či rozhovore.
+- **Pri otvorení väzenia** ponechať približne 6 až 8 sekúnd na praskliny, prvý krok a jedno gesto charakteristické pre postavu. Pri Hydre už kľúč rozbíja kryštál. V hernom strihu v21.0 sa vložený záber napája na tú istú prasklinu a vráti sa k svetlu putujúcemu po mape. Kryštál sa rozbije len raz. Neprerušiť počítadlo ani reakciu Ember. Pri ostatných bossoch vybrať miesto podľa deja, aby sa zachoval súvislý pohyb pri úniku či rozhovore.
 - **Príklad s Elixir.** Cez prasklinu presvitá smaragdové svetlo. Elixir sa oprie dlaňou o stenu, vystúpi z črepov a zachytí kvapku nad fľaštičkou. Druhá kvapka príde o úder srdca neskôr. Hráč si tento obraz môže spojiť s pasívkou Druhá dávka. Pri Nox by záblesk na hranách črepov prešiel na dve obsidiánové dýky.
 - Hrdina je v zábere sám. Zachovať pôvodnú podobu a oblečenie. Vyhnúť sa stopám po konkrétnom bossovi, číslu záchrany a rozhovoru s trojicou. Naďalej platí [pravidlo účasti v príbehu](8A_SCENAR_KAMPANE.md#kto-môže-byť-v-zábere). Spoločná scéna Opäť desiati sa môže spustiť až po overení všetkých siedmich rôznych záchran.
 - **Pri najbližšom rozhodnutí** sa z rovnakého portrétu rozvinie prehľad schopností. Po Hydre to bude pri hodinách v zasadačke. Hráč môže bez časového limitu čítať alebo rovno vybrať odmenu. Po 3. a 6. výhre sprístupniť prehľad pri kuchynke. Žiadna ďalšia povinná voľba ani dodatočná odmena. Prehľad sa dá znova otvoriť pri zostave.
@@ -167,11 +167,11 @@ Príklad podľa [sady Elixir](A3_9_ELIXIR.md) a [ladenia kariet](K2_12D_LADENIE.
 
 ### Ako sa vyberie správny záber
 
-1. V kampani uložiť voľbu z prológu pod stálym identifikátorom hrdinu. Poradie vytvoriť zo zvolenej postavy a zvyšných šiestich v pevnom poradí po vynechaní vybratej. Presné poradie ostatných zostáva na schválenie. Uchovať ho v kampani aj po aktualizácii hry.
+1. V kampani uložiť voľbu z prológu pod stálym identifikátorom hrdinu. Poradie vytvoriť zo zvolenej postavy a zvyšných šiestich v pevnom poradí po vynechaní vybratej. Predbežný rad po vynechaní zvolenej postavy tvorí Elixir, Oracle, Hex, Aurora, Volt, Nexus, Nox. Presné poradie ostatných zostáva na schválenie. Uchovať ho v kampani aj po aktualizácii hry.
 2. Prvú výhru nad príslušným bossom v rozsahu 1 až 7 spojiť s jediným záznamom záchrany. V jednom zápise uložiť identitu, odomknutie a čakajúce predstavenie. Pri návrate použiť ten istý záznam. Prehra ani opakovanie nevytvoria druhú záchranu. Po 7. výhre ďalší boj nikoho neodomyká.
 3. Z totožného identifikátora načítať príslušný kryštál, trasu, výstup, portrét a schopnosti. Pri chýbajúcom videu použiť overený portrét danej postavy. Pri neplatnej identite obnoviť posledný platný stav, nevyberať náhodnú náhradu. Preskočenie či prehratie ovplyvní len prezentáciu. Po obnovení ponúknuť ešte nepotvrdené rozhodnutie.
 4. Pred nasadením overiť všetkých sedem volieb na skutočných uloženiach, výpadok počas animácie a po odomknutí, preskočenie, opakovaný boj, chýbajúce video, zhodu kariet s bojom a čitateľnosť na telefóne. Otestovať aj nadviazanie na kuchynku a poslednú záchranu pred časťou 12.
 
-## Neskoršie začlenenie
+## Ďalšie začlenenie na Androide
 
-Pre [Android](ANDROID_APP_2.0.md) pripraviť samostatné lokálne videá pred prvým bojom. Približne 500 MB je orientačný cieľ, ktorý sa prepočíta z hotových strihov. Počas súboja nesťahovať scény, nevytvárať prehrávač ani nedekódovať video na pozadí. Po prehratí uvoľniť pamäť. Do herného HTML nevkladať všetky filmy. Samostatný interaktívny súbor v ZIPe pre 02 slúži iba na posúdenie.
+Pre [Android](ANDROID_APP_2.0.md) pripraviť samostatné lokálne videá pred prvým bojom. Približne 500 MB je orientačný cieľ, ktorý sa prepočíta z hotových strihov. Počas súboja nesťahovať scény, nevytvárať prehrávač ani nedekódovať video na pozadí. Po prehratí uvoľniť pamäť. Do herného HTML nevkladať všetky filmy. Verzia 21.0 používa upravenú 02 R4 ako samostatný interaktívny úsek. Neupravený pôvodný ZIP 02 zostáva predlohou.

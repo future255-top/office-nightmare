@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – 8A.2 · Hráčske vydanie 21.0
+
+Povolené vydanie siaha po druhú odmenu. Hráčsky vstup je `v2/campaign/main.mjs`. Základom ďalších blokov je [v21.0](docs/PWA_V21.md), nie testovacie vstupy z v20 a predchádzajúcich verzií. Diagnostiku a dočasné pozície nechaj mimo hry. Pre Aegis použi súkromné `ref/ten.png`, `ref/greya.png` a `ref/masters.png`. Pri úniku platí samostatný `ref/escape21.png` namiesto starého políčka B1. Skontrolovať aj úseky po súboji. Súkromné médiá zostávajú v archívoch. Ďalšie postavy v zálohe nezaraďuj do zostavy na základe samotného zobrazenia profilu.
+
 ## 2026-12-30 – 8A.1 · Vizuál a schopnosti
 
 Aegis má neutrálnu sivú bundu s vysokým golierom a vyhrnutými rukávmi, krémové široké nohavice, svetlé tenisky, hodinky, strieborné kruhy a polmesiac. Modrý je štít. Kontrolovať spredu, zozadu i v pozadí. Vychádzať z pôvodnej predlohy, zachovať výrazné polygonálne plochy bez posunu k realistickej maľbe. Všetky zmeny schopností overiť aj v predstavení zachránenej postavy, detailoch, odmenách a archíve. Údaje a hodnoty do filmu napevno nevkladať.

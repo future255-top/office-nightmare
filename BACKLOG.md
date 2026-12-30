@@ -1,9 +1,17 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
+
+- [x] Prepojiť oba prológy, dvojicu súbojov, automatické prechody, správne oslobodenia, odmeny, pokračovanie a záver kapitoly. [Vydanie 21.0](docs/PWA_V21.md).
+- [x] Doplniť Postup, archív, náhľady desiatich hrdinov, ozubené koliesko, príručku a statický zelený kruh. Odstrániť diagnostické ovládanie z hráčskeho rozhrania.
+- [x] Zachovať sivú bundu Aegis a ďalšie detaily podľa pôvodného hárka. Vymeniť evakuáciu za záber pred stlačením tlačidla.
+- [ ] Overiť celú offline kópiu v Chrome na telefóne s dostatkom voľného miesta, výkon, zvuk, čitateľnosť a návrat z pozadia.
+- [ ] Vyhodnotiť spätnú väzbu k 04, siedmim predstaveniam a poradiu po prvom výbere. Pred pokračovaním na 05 overiť nadväznosť jazvy a skrytého návratu Ember.
+
 ## 2026-12-30 – 8A.1 · Kryštály, film 04 a záchrany
 
 - [x] Vytvoriť sedem výstupov z kryštálu a spoločný katalóg schopností. Pripraviť scénu 04 pred bojom i po ňom. Zachovať siluetu aj sivú bundu Aegis.
-- [ ] Dokončiť prepojenie menu, PWA, odmien a archívu scén, overiť súkromné vydanie.
+- [x] Prepojenie menu, PWA, odmien a archívu aj súkromné vydanie sú v 8A.2.
 - [ ] Dopracovať šesť rezervných sád do boja a overiť ich balans. Bez nových zvukov tlačidiel, kúziel, postáv a bossov počas boja.
 
 ## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0

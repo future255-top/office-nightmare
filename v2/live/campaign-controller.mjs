@@ -26,7 +26,7 @@ function sound(fn){
  try{return fn()}catch(e){console.warn('Zvuk nie je dostupný',e)}
 }
 import {prepareIdle,remaining} from './idle-preparation.mjs'
-export function install({packed,book,audio,full,store,back,onWin,settings}){
+export function install({packed,book,audio,full,store,back,onWin,settings,progress}){
  cards()
  const menu=$('#front-menu'),home=$('.menu-home')
  const wrap=el('section',menu,null,'live14');wrap.hidden=true
@@ -157,6 +157,9 @@ export function install({packed,book,audio,full,store,back,onWin,settings}){
   }
   if(!g)throw Error('Chýba podpora grafiky Canvas 2D.')
   paint()
+  // Chrome treats images loaded via file:// as opaque origins. They can
+  // be drawn normally, but reading those pixels would reject the frame.
+  if(location.protocol==='file:'&&candidate==='layered')return
   if(candidate==='layered'){
    // Only the tiny verification surface ever requests pixel readback.
    const probe=make(144,81),p=probe.getContext('2d')
@@ -354,6 +357,7 @@ export function install({packed,book,audio,full,store,back,onWin,settings}){
  function pause(){
   show('Pauza',storeOK?'':'Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
+  btn(box,'Postup',progress)
   btn(box,'Nastavenia',settings)
   btn(box,'Hlavné menu',hide)
  }
