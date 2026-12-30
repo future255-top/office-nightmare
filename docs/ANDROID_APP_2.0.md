@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – Android aplikácia
 
+## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
+
+PWA je oddelená od natívnej aplikácie. Chrome používa úložisko svojho profilu na pôvodnej doméne, takže progres z APK sa do nej automaticky neprenáša. Aktualizácia zachováva schválené ikony 192 a 512 px, režim celej obrazovky na šírku a cestu `/`. Obsah vychádza z rovnakého buildu ako AND3.1. Webová verzia zachováva registráciu service workera, manifest a samostatné ukladanie súborov prológu. Nová vyrovnávacia pamäť `v13-pwa-02` sa po stiahnutí aktivuje po zavretí všetkých kariet aj otvorenej PWA. Pri aktualizácii netreba vymazávať dáta webu.
+
 ## AND3.1 · Súkromný Android test 30.12.2026
 
 Prvá testovacia aplikácia použila lokálny Android WebView. Aktualizácia `2.0-test.13.2` zvyšuje `versionCode` z 13001 na 13002. Identifikátor `sk.futuregaming.officenightmares.test`, podpisový certifikát, pôvod lokálneho obsahu, natívny kód a herný JavaScript zostali rovnaké. APK ani podpisové údaje nepatria do verejného repozitára. Capacitor a AAB ostávajú v pláne.

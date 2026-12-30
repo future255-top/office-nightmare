@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
+
+V súkromnej PWA je teraz opravené rozloženie hry 13.2. Nová verzia vyrovnávacej pamäte používa rovnakú adresu, manifest, spúšťaciu ikonu a webové uloženia. Pri otvorenej starej verzii sa po stiahnutí aktualizácie musia zatvoriť všetky okná s hrou.
+
 ## 2026-12-30 – A3.4 · Chronos a Časová ozvena
 
 Schválená A3.3. [Samostatná ukážka A3.4](docs/A3_4_CASOVA_OZVENA.md) obsahuje pohyb oboch rúk, presýpacie hodiny, vizuálne odlíšenie bonusu, reakciu Hydry a nový obrázok karty. Pomocné vykreslenie ruky v K2.5 prijíma aj upravený katalóg. Ukazovateľ HP v ukážkach A3.3 a A3.4 zohľadňuje aj poškodenie pred začiatkom záberu. Všetky tri kontrolné obrázky A3.3 sú zhodné s pôvodnými. Bez zásahu do hry, APK a uložených kampaní.

@@ -1,5 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
+
+- [x] Sprístupniť súkromnú PWA s opravou orezania AND3.1 cez existujúcu adresu a zachovať ikonu Architekta. Skontrolovať súbory a oba pravé ovládacie prvky v Chrome.
+- [ ] Overiť inštaláciu z Chrome na fyzickom mobile, otočenie v oboch smeroch a opätovné spustenie po načítaní obsahu bez siete.
+
 ## 2026-12-30 – A3.4 · Chronos a Časová ozvena
 
 - [x] Zaznamenať schválenie A3.3. Pre [A3.4](docs/A3_4_CASOVA_OZVENA.md) porovnať obe poradia, nulový bonus, čiastočné krytie a úroveň II. Skontrolovať napojenie oboch paží aj dráh kúzla.

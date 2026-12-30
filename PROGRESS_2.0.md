@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
+
+Súkromná PWA prevzala zostavenie s opravou AND3.1 z vetvy `v2-3d`. Záloha zdroja Sites `c519f46`, publikovaný zdroj `db39c5a`, vyrovnávacia pamäť `v13-pwa-02`. Overený manifest, obe ikony, syntax obslužného skriptu a úplnosť zoznamu 131 súborov. Náhľad v Chrome po zatvorení a opätovnom otvorení načítal nový štýl a obnovil profil. V boji fungovala pauza aj koniec ťahu. Samotné nasadenie potvrdili Sites. Inštalácia na fyzickom Androide a hranie bez siete na ňom ostávajú neoverené. Verejný playtest 1.x a samostatné ukážky A3 sa nemenili.
+
 ## 2026-12-30 – A3.4 · Chronos a Časová ozvena
 
 Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. V simulácii sa bonus 0 až 5 zobrazuje priamo v ruke. Po otočení hodín sa ozveny spoja na znaku Hydry. Zdroj pre ďalšie pokračovanie je v `docs/simulations/a34-*`. Prešlo 39 690 kontrol výsledku, 1 628 kontrol spojitosti postavy a 120 lokálnych testov klienta. Prehrávanie MP4 a výkon pri hraní hodnotiť oddelene. Ďalšia po schválení bude Veľká uzávierka. Bez nasadenia.

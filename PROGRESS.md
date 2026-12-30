@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
+
+Oprava AND3.1 je aj v súkromnej webovej aplikácii [Office Nightmares](docs/ANDROID_APP_2.0.md) na inštaláciu cez Chrome. Identita aplikácie, ikona a pôvod webových uložených dát sa nemenili. Samostatný APK a verejný playtest 1.x ostali bez zmeny.
+
 ## 2026-12-30 – A3.4 · Chronos a Časová ozvena
 
 Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. V rovnakom rozdaní proti Hydre rozhoduje poradie dvoch kariet Aegis. Ak prvá zahrá štít, tím odoberie 21 HP. V opačnom poradí odoberie 13 HP. Ukážka zobrazuje aj zásah proti štítu a úroveň II. Aktívna verzia hry a APK zostali bez zmeny.
