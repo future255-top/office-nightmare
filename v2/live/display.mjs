@@ -1,4 +1,6 @@
 import {groupFor,feetAt} from './space.mjs'
+import {encounter} from './encounter.mjs'
+import {badges} from '../lab/a43/scene.mjs'
 import {partyStage} from './party.mjs'
 import {cardLines,paintLabels} from './lettering.mjs'
 import {visibleState} from './presentation.mjs'
@@ -79,7 +81,7 @@ function boss(g,s,a,hp,ward){
  g.fillRect(61,14,146,45);g.fillRect(250,14,144,45);g.fillRect(669,0,335,32)
  text('LEVEL '+(s.b+1),132,39,32,'#ffe699',141)
  text('ŤAH '+s.turn,309,39,32,'#ffe699',133)
- text(s.b?'Deadline Keeper':'EXCEL HYDRA',836,17,30,'#ffe699',320)
+ text(s.b?(s.late?'Deadline Keeper  ·  II':'Deadline Keeper'):'EXCEL HYDRA',836,17,30,s.late?'#ff9861':'#ffe699',320)
  g.restore()
  g.save()
  poly([[510,53],[523,40],[1137,40],[1149,53],[1136,66],[523,66]],'#171427')
@@ -91,7 +93,9 @@ function boss(g,s,a,hp,ward){
  const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
  const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
  g.save();poly([[1257,11],[1421,11],[1439,28],[1439,51],[1421,65],[1257,65]],vert(11,54,'#280910','#170510','#22090d'))
- text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165);g.restore()
+ if(hp>0){text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165)}
+ else text(s.b?'PORAZENÝ':'PORAZENÁ',1344,38,23,'#ffe599',167)
+ g.restore()
  if(s.fire.length)block(g,978,83,166,43,'Oheň  '+s.fire.join(' + '))
 }
 export function prepared({floor,rig,packed}){
@@ -106,7 +110,9 @@ export function prepared({floor,rig,packed}){
 }
 export function display(make,Path,art,layers){
  const l=prepared(art)
- const face=dialImage(make),actors=art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
+ const full=!!(art.keeper&&art.down&&art.room)
+ const cut=full&&badges()
+ const face=dialImage(make),actors=full?encounter(make,Path,art,l,face):art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
  const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
  v.scale(plate.width/W,plate.height/H)
  let last=null
@@ -130,7 +136,12 @@ export function display(make,Path,art,layers){
    }
    return
   }
-  l.hud(v);captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
+  l.hud(v)
+  if(full&&s.b){
+   v.drawImage(art.room,0,507,W,114,0,586,W,114)
+   v.save();v.clip(cut);v.drawImage(art.floor,0,0);v.restore()
+  }
+  captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
   const target=selectionTarget(ui)
   guardUI(v,sort(s.sh),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
   const m=gauge(a,s)
@@ -141,8 +152,13 @@ export function display(make,Path,art,layers){
    v.save();v.translate(39,711);v.beginPath();v.rect(0,0,1594,210);v.clip()
    drawTray(v,art.ulti,opts,pos[ult]??-1,1,s.b?'Keeper':'Hydra',target)
    v.restore()
-  }else if(!over(s)){
+  }else if(!over(s)||full&&ui.fx?.killAt!=null&&!ui.fx.strike){
    drawRow(v,set,snapshot(a,s),{focus:key?a.active(key):'',amount:1})
+  }
+  if(full&&over(s)){
+   // The template contains placeholder counters. Never show a fresh hand
+   // or an active end-turn button during a terminal animation.
+   v.save();v.fillStyle='#020c1bc2';v.fillRect(0,705,W,233);v.restore()
   }
   if(key){
    const label=ui.next?'V poradí':target==='team'?'Ťukni na tím':target==='ally'?'Vyber spojenca':'Ťukni na bossa'
@@ -176,7 +192,7 @@ export function display(make,Path,art,layers){
   if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers&&!movable,ui.ctx)
   const loan=a?.motif==='loan'&&a.paths&&!reduced
   if(layers){
-   const numbers=!!a&&!movable&&!reduced&&a.hits.some(h=>t>=h.at&&t<h.at+.74)
+   const numbers=!!a&&!(full&&a.strike)&&!movable&&!reduced&&a.hits.some(h=>t>=h.at&&t<h.at+.74)
    layers.damage(numbers,ctx=>numerals(ctx,a,t))
    layers.loan(!!loan&&!movable,ctx=>streams(ctx,a,t))
    if(loan&&movable)streams(g,a,t)

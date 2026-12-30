@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
+
+Používateľ schválil Posledný podpis, dokončenie Keepera aj nasadenie. Záloha `backup/v2-before-a49-live-2fdbb473`. Vydanie `v16.0-631cca4dc98664` bolo úspešne nasadené do pôvodnej súkromnej PWA z jej zdroja `b805d8a817c4c29c08ad0c20ce2441770ad101a7`. Verzia PWA pred zásahom mala zdroj `a5a37dad9872fb9e5adacb3c2b91c205c2e7f253`. Bez zmeny prístupov, verejného playtestu, hudby, príbehu a formátu kampane. [Skúšobné vstupy, meranie a opakovanie testov](docs/PWA_V16.md).
+
+Prešlo 165 testov, 893 snímok hrdinov so 73 zoslanými akciami a 73 voľbami, 170 kontrol kreslenia pri zmenených kotvách a 1 358 kontrol obrázkového režimu. Kontrola A4.9 pokryla 154 vykreslení, 10 ukončených ťahov, 4 trojice, 2 porážky, hranicu 69/68/67 HP, odraz aj horenie. Kontrola offline balíka prešla pre 245 súborov vrátane 82 strán s 2 951 snímkami. Na fyzickom telefóne sa offline režim ešte neoveroval.
+
+V náhľade Chrome overené ručné zoslanie, Posledný podpis, zmena fázy, obidve porážky, výber zostavy, vylepšenie, prechod ku Keeperovi, pauza a automatický test. Pri finálnom meraní sa zapojil náhradný časovač. Výsledok 29 krokov/s, 95 % do 41 ms, 58 z 2 317 intervalov nad 50 ms. Najdlhší interval pri karte bol 185 ms. Nejde o meranie na telefóne. Ďalej preveriť plynulosť vrátane návratu zo systémovej snímky a uloženie na Androide. Nasleduje A5, samostatne pokračuje príbeh podľa 8A.
+
 ## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
 
 Schválená A4.6. Záloha `backup/v2-before-a47-keeper-d154bee0`. [Premena a porážka](v2/lab/a47/transition.mjs) sledujú kĺby pri zmene farby, krátkom zrýchlení ručičiek aj poslednom výdychu. Overené cez `node lab/a47/check.mjs <combat14>` vo v2. Prešlo 884 polôh Keepera, 1 326 siluet hrdinov, posun oboch osí, prvá aj druhá fáza pri porážke a 165 testov klienta. Vizuálna kontrola oboch sekvencií prešla. Nasleduje integrácia A4.9, test na telefóne zostáva otvorený.

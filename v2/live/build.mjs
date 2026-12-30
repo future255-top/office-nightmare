@@ -1,4 +1,4 @@
-import {artwork} from './boot.mjs'
+import {artwork,bossFiles} from './boot.mjs'
 // Run from v2 after npm ci. Supply the PWA distribution with its existing manifest and icons.
 import {build} from 'vite'
 import {bake} from './bake.mjs'
@@ -14,15 +14,19 @@ mkdirSync(dest,{recursive:true})
 if(!process.env.KEEP_ART||!existsSync(resolve(dest,'combat14/arena.webp')))execFileSync(process.execPath,['live/assets.mjs',dest])
 else execFileSync(process.execPath,['live/assets.mjs',dest,'--cards-only'])
 copyFileSync(resolve('src/art/heroes/elixir-idle.webp'),resolve(dest,'combat14/elixir.webp'))
+for(const [id,file] of Object.entries(bossFiles)){
+ const source=id.startsWith('down')?'src/art/heroes/'+file:'lab/a43/'+id+'.webp'
+ copyFileSync(resolve(source),resolve(dest,'combat14',file))
+}
 const packed=await bake(resolve(dest,'combat14'))
 writeFileSync(resolve(dest,'combat14/rig-142.json'),JSON.stringify(packed))
-const spells=resolve(dest,'combat14/spells-15')
+const spells=resolve(dest,'combat14/spells-16')
 mkdirSync(spells,{recursive:true})
 const book=await bakeSpells(resolve(dest,'combat14'),packed)
 const live={
  name:'combat14',enforce:'pre',
  resolveId(id){
-  if(['node:path','node:module','node:assert/strict','node:fs'].includes(id))return resolve('live/platform.mjs')
+  if(['node:url','node:path','node:module','node:assert/strict','node:fs'].includes(id))return resolve('live/platform.mjs')
  },
  transform(src,id){
   if(id.endsWith('/k2-board.mjs')){
@@ -46,7 +50,7 @@ const storyPath=resolve(dest,'story02/index.html')
 writeFileSync(storyPath,readFileSync(storyPath,'utf8')
  .replace(/const g=sheet\.getContext\('2d'\);(?!if\(!g\)return;)/,"const g=sheet.getContext('2d');if(!g)return;")
  .replace(/function effects\(t,z=1\)\{(?!if\(!c\)return;)/,'function effects(t,z=1){if(!c)return;'))
-const files=['hra-15.html','boj-15.html','hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
+const files=['hra-16.html','boj-16.html','hra-15.html','boj-15.html','hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
 const manifest=existsSync(resolve(dest,'manifest.webmanifest'))
 for(const path of files){
  const page=readFileSync(resolve(core,'playtest.html'),'utf8')
@@ -57,7 +61,7 @@ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()
 for(const dir of ['assets','audio','story02'])files.push(...walk(resolve(core,dir)))
 // Keep previous online assets available to existing tabs, but never download
 // obsolete atlases or intermediate output into a fresh release's offline cache.
-const runtime=new Set(['rig-142.json',...Object.values(artwork.canvas),...Object.values(artwork.images),
+const runtime=new Set(['rig-142.json',...Object.values(bossFiles),...Object.values(artwork.canvas),...Object.values(artwork.images),
  ...Object.values(book.clips).flatMap(c=>c.files)])
 files.push(...Array.from(runtime,f=>'combat14/'+f))
 if(manifest)files.push('manifest.webmanifest','icon-192.png','icon-512.png')
@@ -65,6 +69,6 @@ const hash=createHash('sha256')
 const worker=readFileSync('src/offline-worker.js','utf8')
 hash.update(worker)
 for(const file of files.sort())hash.update(file+'\0').update(readFileSync(resolve(dest,file)))
-const release='v15.0-'+hash.digest('hex').slice(0,14)
+const release='v16.0-'+hash.digest('hex').slice(0,14)
 writeFileSync(resolve(dest,'sw.js'),worker.replace('__RELEASE__',JSON.stringify(release)).replace('__FILES__',JSON.stringify(files)))
 console.log(release,files.length)

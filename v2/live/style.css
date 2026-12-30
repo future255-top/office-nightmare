@@ -79,3 +79,7 @@
 .lessons15 footer{justify-content:center}
 .lessons15 footer button{width:21cqw;font-size:1.38cqw;height:4.85cqw}
 .lineup15 button{display:block;width:52cqw;margin:1.1cqw auto}
+.panel14 .test16 section{display:grid;grid-template-columns:repeat(3,1fr);gap:.65cqw;margin:1.55cqw auto}
+.panel14 .test16 section button{margin:0;width:100%;height:5.8cqw}
+.panel14 .test16 .measure16{background-image:var(--r6-hot)}
+.live14 .results16{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqh 1.4cqw;font-size:clamp(10px,1.36cqw,20px);color:#fff0bd;line-height:1.55}

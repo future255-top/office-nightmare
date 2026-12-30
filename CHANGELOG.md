@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
+
+- Nasadená [súkromná v16.0](docs/PWA_V16.md). Živý boj používa pohyby Hydry a Keepera, zásahy, blokovanie, odrazy, vyradenie hrdinov, premenu a obe porážky. Časovanie útočného pera nezasahuje do výpočtu poškodenia.
+- Skúšobné menu ponúka priame vstupy na obe bojiská, tesne pred premenu a pred posledný zásah. Test FPS odohrá oba súboje bez zápisu do uloženej hry.
+- Spoločné vrstvy pre Elixir a pády hrdinov obmedzujú počet kópií v pamäti. Pri aktualizácii používajú nové snímky a podklady samostatné cesty. Uloženia z v15.0 zostávajú v tom istom profile.
+
 ## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
 
 - Schválený Posledný podpis R1. Vznikli pohyby Keepera pre nástup druhej fázy a zastavenie hodín pri porážke. Rám hodín sa dá predkresliť v dvoch farbách. Hrateľná verzia zatiaľ ostáva v15.0.

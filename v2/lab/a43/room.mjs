@@ -1,13 +1,13 @@
 import {brass} from './clock.mjs'
 import {N,arc,stroke,rgb,aura,glint,PI,cos,sin,tau,path} from '../../../docs/simulations/a37-jewels.mjs'
-export function roomLight(g,t){
+export function roomLight(g,t,live=false){
  const p=t*tau/12
  // Glass only. Drops stop above the furniture, inside each pane.
  g.save()
  g.beginPath()
  for(const c of [[0,70,113,193],[123,68,61,243],[195,72,61,240],[266,75,47,251],[1319,78,61,201],[1393,78,78,224],[1483,77,59,213],[1552,76,58,224],[1621,73,51,183]])g.rect(...c)
  g.clip()
- for(let j=0;j<197;j++){
+ for(let j=0;j<197;j+=live?3:1){
   const x=N(j+757)*355,y=53+306*((N(j+10)+(5+j%6)*t/12)%1)
   const xx=j%2?x-8:1314+x
   stroke(g,[[xx,y],[xx-.74,y+7+N(j)*19]],rgb('128,198,255',.08+.31*N(j+2)),.78)

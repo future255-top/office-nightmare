@@ -14,7 +14,7 @@ const path=f=>join(dest,'combat14',f)
 const temp=mkdtempSync(join(tmpdir(),'office-spell-check-'))
 let tiles=0,pages=0,casts=0
 try{
- mkdirSync(join(temp,'spells-15'))
+ mkdirSync(join(temp,'spells-16'))
  for(const f of ['rig-142.png','arena.webp','elixir.webp'])copyFileSync(path(f),join(temp,f))
  const book=await bakeSpells(temp,JSON.parse(readFileSync(path('rig-142.json'))))
  const worker=readFileSync(join(dest,'sw.js'),'utf8')

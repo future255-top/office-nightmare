@@ -203,19 +203,22 @@ export function partyStage(make,l,art,face,isolated=false){
   const p=motion(a,t,time)
   if(group.caster>=0&&!p.elixir)p.elixir=herbPose({id:'idle',duration:0},0,time).elixir
   p.group=group
-  const world=worldBoss(p,delta)
+  let world=worldBoss(p,delta)
+  if(scene?.core)world={...world,hydra:{...world.hydra,crest:add(scene.core,[0,38])}}
   const v=a&&visual(a),q=a&&a.family!=='response'?attached(world,a,a.owner):null
   const classic=group.caster<0&&!group.custom
   g.save();g.beginPath();g.rect(0,79,1672,507);g.clip()
   if(!isolated){
-   ground(g,group)
-   g.save();g.translate(...delta)
-   if(focus==='boss'){
+   if(scene?.ground)scene.ground(g,group)
+   else ground(g,group)
+   g.save();if(!scene?.keeper)g.translate(...delta)
+   if(!scene?.keeper&&focus==='boss'){
     const [x,y]=p.hydra.crest
     arc(g,x,y+108,s.b?184:354,39,'#ffd651',7)
     arc(g,x,y+108,s.b?184:354,39,'#fffada',2)
    }
-   if(scene?.dragon)scene.dragon(g,p)
+   if(scene?.keeper)scene.keeper(g,p)
+   else if(scene?.dragon)scene.dragon(g,p)
    else if(s.b)keeper(g,p,time,face)
    else original.dragon(g,p.hydra,p.t)
    g.restore()
@@ -250,6 +253,7 @@ export function partyStage(make,l,art,face,isolated=false){
   if(customActors)scene.actors(g,p)
   else for(const i of group.order){
    if(isolated&&a.owner!==i)continue
+   if(!s.life[i]&&scene?.fallen){scene.fallen(g,p,group,i);continue}
    const who=artId(group,i)
    g.save()
    if(!s.life[i])g.globalAlpha=.27

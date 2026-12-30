@@ -31,7 +31,7 @@ function atlas(dir,name,duration,paint){
  const files=[],frames=[]
  let u=2,v0=2,row=0
  function flush(){
-  const file='spells-15/'+name+'-'+files.length+'.webp'
+  const file='spells-16/'+name+'-'+files.length+'.webp'
   const out=make(edge,v0+row+2)
   out.getContext('2d').drawImage(sheet,0,0)
   writeFileSync(dir+'/'+file,out.toBuffer('image/webp',86))

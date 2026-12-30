@@ -12,4 +12,5 @@ check.deepEqual=check.deepStrictEqual=(x,y)=>check(JSON.stringify(x)===JSON.stri
 check.ok=check
 export default check
 export const resolve=()=>{throw Error('Offline path only')}
+export const fileURLToPath=resolve
 export const readFileSync=()=>{throw Error('Offline assets only')}

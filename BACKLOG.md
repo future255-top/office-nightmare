@@ -1,9 +1,16 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
+
+- [x] V [súkromnej v16.0](docs/PWA_V16.md) sprístupniť oba súboje, všetky štyri trojice a samostatné skúšky animácií. Po poslednom zásahu prehrať porážku pred odmenou či výsledkom.
+- [x] Pridať meranie cez 39 skutočných akcií od Hydry až po Keepera bez zápisu do kampane.
+- [ ] Porovnať v Chrome a nainštalovanej PWA prvé kúzlo, premeny, pády a okamžité hranie po systémovej snímke. V náhľade sa pri kartách objavil interval 185 ms. Zaznamenať verziu, režim vykreslenia a výsledok merania z telefónu.
+- [ ] A5 rozšíriť skúšky výhry, výmeny kariet a obnovy. V kampani overiť uloženie po zatvorení okna počas posledného zásahu aj počas výberu odmeny.
+
 ## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
 
 - [x] Schváliť A4.6 a pripraviť nástup druhej fázy aj samostatnú porážku Keepera. Overiť celistvosť, pohyb rúk a hodiniek aj pri premiestnení.
-- [ ] A4.9 spojiť útoky a porážky oboch bossov so štyrmi sadami hrdinov a sprístupniť súkromný test na mobile.
+- [x] A4.9 spojiť útoky a porážky oboch bossov so štyrmi sadami hrdinov a sprístupniť súkromný test na mobile.
 - [ ] Pri každom ďalšom bossovi zaradiť do jeho bloku vlastnú animáciu porážky. Overiť všetky spôsoby posledného zásahu aj návrat do hry.
 
 ## 2026-12-30 – A4.6 · Posledný podpis R1
@@ -56,7 +63,8 @@
 - [x] V štyroch zostavách preveriť viditeľnosť oboch ciferníkov, tváre a kúzliacej dlane aj výber cieľa útočnou kartou. Overiť obmedzený pohyb.
 - [x] Používateľ schválil postoj Keepera, hodiny aj zasadačku R1.
 - [x] A4.4 · Pripraviť ukážku Tlaku termínu. Zosúladiť gesto, výber živého hrdinu a dopad s reakciami A4.2.
-- [ ] Ďalej pripraviť obe vetvy Nadčasu, Posledný podpis, zmenu fázy, zásah a porážku. Pri integrácii presmerovať kúzla na hruď Keepera, overiť náhradné zobrazenie aj reálny telefón.
+- [x] Obe vetvy Nadčasu, Posledný podpis, zmena fázy, zásah, porážka a živé mierenie na hruď Keepera sú zapojené v A4.9.
+- [ ] Na telefóne porovnať plátno s náhradným zobrazením.
 
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
@@ -70,7 +78,8 @@
 - [x] Odstrániť dojem, že Hydre odpadnú hlavy. V [samostatnej ukážke R2](v2/lab/a42b/README.md) podlomiť predné nohy, preniesť pohyb pliec po krkoch a nechať hlavy dosadnúť bez odskoku. Nadviazať na [víťazný obraz R2.2](docs/visuals/vitazstvo-R2.2.png).
 - [x] Skontrolovať napojenie každej hlavy na krk aj trup na všetkých snímkach pádu. Overiť priamy zásah, horenie, odplatu aj odraz a jedinú odmenu.
 - [x] Používateľ schválil pád Hydry R2 a pokračovanie na A4.3.
-- [ ] A4/A5 · Pri schválenej integrácii prepojiť prechod s prehrávačom a odmenou. Otestovať ďalšie posledné karty, vyradených spojencov, výber zachraňovaného hrdinu, obmedzený pohyb, zamknutie vstupu, návrat z pozadia a jednu odmenu po obnovení. Zmerať výkon na telefóne.
+- [x] A4.9 · Prepojiť pád Hydry s prehrávačom a odmenou.
+- [ ] A5 · Rozšíriť skúšky na ďalšie posledné karty, vyradených spojencov, výber zachraňovaného hrdinu, obmedzený pohyb, zamknutie vstupu, návrat z pozadia a jednu odmenu po obnovení. Zmerať výkon na telefóne.
 
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 
@@ -91,7 +100,7 @@
 - [x] Zaznamenať schválenie v15.0 vrátane Veľkej uzávierky R2.
 - [x] Predložiť [tri akcie Hydry](v2/lab/a41/README.md) v šiestich záberoch. Overiť zásah, prelomenie štítu, úplný blok a rozdiel medzi 17 a 18 bodmi pri Ochrane dát.
 - [x] Excel Hydra R1 schválená. Nadväzujúci návrh reakcií je v A4.2.
-- [ ] Po schválení pri integrácii preveriť avízo ochrany, odplatu, odraz, úsporný režim a výkon. Ďalej pokračovať podľa A4 s Keeperom.
+- [ ] Na telefóne preveriť avízo ochrany, odplatu, odraz, úsporný režim a výkon v oboch arénach.
 
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
 

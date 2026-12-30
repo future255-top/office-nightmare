@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
+
+[V16.0](docs/PWA_V16.md) spája živé kúzla so všetkými tromi avízami oboch bossov. Excel Hydra sa zloží s hlavami spojenými s telom. Deadline Keeper má samostatnú zasadačku, druhú fázu a porážku so zastavením hodín. O výsledku rozhoduje súboj. Pre jednu porážku sa prehrá iba jeden záver, aj keď kúzlo obsahuje viac zásahov. Ďalších bossov rozširovať rovnakým spôsobom.
+
 ## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
 
 Keeper pri prvom novom avíze s najviac 68 zo 136 HP zrýchli oba ciferníky, zmení postoj a rozpošle červenú tlakovú vlnu. Útoky získajú už existujúce +3. Pri porážke sa zastavia hodiny, ruka klesne, ciferník praskne a celá silueta zhasne. **Každý boss musí mať vlastnú animáciu porážky.** Volá ju výsledok boja bez ohľadu na pôvod posledného poškodenia.

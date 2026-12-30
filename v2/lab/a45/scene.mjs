@@ -6,7 +6,7 @@ import {ornaments,volley} from './chain.mjs'
 export function stage(art,take){
  const {a,plan,clock}=take
  const routes=tracks(a,plan,clock)
- const bits=ornaments(make,plan.late)
+ const bits=take.runtime?.pieces('chain',plan.late,ornaments)??ornaments(make,plan.late)
  return response(art,take,gesture,routes,(g,k,time,d,guards)=>{
   volley(g,bits,k,routes,d,plan.late,guards)
  })

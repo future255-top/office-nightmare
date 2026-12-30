@@ -5,9 +5,17 @@ export function within(promise,ms,message){
  return Promise.race([promise,deadline]).finally(()=>clearTimeout(timer))
 }
 
+export const bossFiles={keeper:'keeper16.webp',room:'room16.webp',
+ down0:'aegis-fallen.webp',down1:'chronos-fallen.webp',down2:'ember-fallen.webp',down3:'elixir-fallen.webp'}
+export async function fullBoard(frames=false){
+ const files=frames?{...artwork.images,room:bossFiles.room,keeper:bossFiles.keeper}:{...artwork.canvas,...bossFiles}
+ const art=await battleImages(Image,files)
+ if(!frames)art.down=[art.down0,art.down1,art.down2,art.down3]
+ return art
+}
 export const artwork={
  canvas:{office:'office.webp',arena:'arena.webp',elixir:'elixir.webp',floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-15.webp',victory:'victory.webp',ulti:'ulti.webp'},
- images:{floor:'floor-15.webp',figures:'figures-15.webp',cards:'deck-15.webp',victory:'victory.webp'}
+ images:{floor:'floor-16.webp',figures:'figures-16.webp',cards:'deck-15.webp',victory:'victory.webp'}
 }
 export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=15000){
  const images={}
@@ -21,7 +29,7 @@ export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=
    if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
    // onload can precede pixel decoding. Move this work out of the first
    // attack, but keep WebViews with absent/rejecting decode() usable.
-   if(files===artwork.canvas&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
+   if((files===artwork.canvas||files.keeper)&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
    images[name]=img
   }catch{
    img.removeAttribute('src')

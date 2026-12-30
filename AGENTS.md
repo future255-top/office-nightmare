@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A4.9 · Porážka patrí ku každému bossovi
+
+Pri každom súčasnom aj budúcom bossovi pripraviť a zapojiť jeho animáciu porážky. Rešpektovať fyziku tela a polohu na bojisku. Jeden výsledok súboja spúšťa jeden záver pri priamom zásahu, horení aj odraze. Neviazať porážku na kartu ani konkrétneho útočníka. Zmenu fázy pri porážke nespúšťať. Pred ďalšou obrazovkou overiť dokončenie animácie, obmedzenie pohybu, pauzu a obnovu stavu bez opakovania účinku či odmeny. [Postup pre prvých dvoch bossov](docs/PWA_V16.md).
+
 ## 2026-12-30 – A4.5b · Spoločné pravidlá všetkých bojových animácií
 
 - Pri desiatich hrdinoch používame spoločné pohyby a efekty pre obe strany. Karta, ulti, pasívka aj útok bossa určujú účinok a môžu si vybrať existujúci vizuálny štýl. Vykresľovanie pracuje s typom pohybu, silou, skutočným zdrojom a zoznamom cieľov. Nevytvárať animácie pre konkrétne ID karty, meno postavy, dvojicu, zostavu ani miesto. Rovnaké pravidlo platí pre zásah, blok, návrat, pád a smrť bez ohľadu na posledný úder.

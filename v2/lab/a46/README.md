@@ -2,6 +2,8 @@
 
 30. 12. 2026 · Používateľ schválil [Nadčas B R1](../a45/README.md). Táto ukážka predstavuje tretí útok Deadline Keepera. Na posúdenie je červená pečať, písmo vo vzduchu a spoločný dopad na tím. Obe videá sú bez zvuku. Vydaná [PWA v15.0](../../../docs/PWA_V15.md) ostáva bez zmien.
 
+**Aktualizácia A4.9** · Posledný podpis R1 je schválený. Aj v [hrateľnej verzii](../../../docs/PWA_V16.md) sa čas písania vkladá do prezentácie útoku. Pravidlá a výsledok ťahu zostávajú rovnaké.
+
 ## Rovnaké karty, dvaja rôzni držitelia
 
 Na konci tretieho ťahu má Keeper v oboch ukážkach 87 HP. Aegis má 11, Chronos 22 a Ember 18 HP. Tím nemá voľnú energiu ani štíty. Začiatok detailu porovnáva rovnakú situáciu vedľa seba.

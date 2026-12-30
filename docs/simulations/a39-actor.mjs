@@ -17,14 +17,18 @@ const parts={
  head:'M146 0L325 0L338 86L321 143L333 194L295 212L249 207L212 169L191 147L180 130L147 125Z',
  hair:'M207 49L242 86L295 84L308 66L388 94L429 171L380 254L338 247L309 219L281 209L253 205L245 169L202 161L185 130Z'
 }
+// The same decoded illustration appears in the idle and reaction layers
+// in both rooms. Cut it once, release it with its owning set of images.
+const shared=new WeakMap()
 function healer(art){
+ if(shared.has(art))return shared.get(art)
  const cache={}
  for(const [id,d] of Object.entries(parts)){
   const c=make(art.width,art.height),g=c.getContext('2d')
   g.clip(new Path2D(d));g.drawImage(art,0,0)
   cache[id]=c
  }
- return (g,m)=>{
+ const paint=(g,m)=>{
   g.save();g.translate(...project([0,0]));g.scale(scale,scale)
   const put=(name,base,loc,ang)=>{
    g.save();g.translate(...loc);g.rotate(ang);g.translate(-base[0],-base[1]);g.drawImage(cache[name],0,0);g.restore()
@@ -46,6 +50,8 @@ function healer(art){
   put('hair',body.neck,m.head,m.tilt+m.hair)
   g.restore()
  }
+ shared.set(art,paint)
+ return paint
 }
 
 const pants=[

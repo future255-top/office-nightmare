@@ -65,6 +65,8 @@ export function base(g,x,id,t){
  arc(g,0,0,139-22*v,139-22*v,rgb(hue[id],.26),3)
  g.restore()
 }
+// Both arenas use the identical four joint assemblies on the floor.
+const sharedDescent=new WeakMap()
 export function bodies(l,art){
  const party=actors(l,art),bend=crouch(make)
  const torso=cast({...l,layer:path=>/^(M745 486|M782 435)/.test(path)?()=>{}:l.layer(path)})
@@ -73,7 +75,9 @@ export function bodies(l,art){
  neutral.chronos.base=[808,100]
  neutral.chronos.farElbow=[760,88];neutral.chronos.farHand=[783,95]
  neutral.chronos.shoulder=[835,108];neutral.chronos.elbow=[849,155]
- const floor=art.down.map((image,i)=>kneeling(make,Path2D,image,i))
+ if(!sharedDescent.has(art.down))
+  sharedDescent.set(art.down,art.down.map((image,i)=>kneeling(make,Path2D,image,i)))
+ const floor=sharedDescent.get(art.down),restingTiles=[]
  const dim=make(284,312),v=dim.getContext('2d')
  function draw(g,p,a,i,d){
   const id=artId(a,i),x=place(a,i)
@@ -97,10 +101,19 @@ export function bodies(l,art){
    },b=>party.draw(b,neutral,a,i,true))
   }else if(d>=land){
    // An opaque, cooler silhouette keeps the floor from showing through.
-   v.reset();v.translate(0,-290);floor[id](v,142,d);v.resetTransform()
+   if(d>=.94&&restingTiles[id]){
+    g.drawImage(restingTiles[id],x-142,290);g.restore();return
+   }
+   v.save();v.clearRect(0,0,dim.width,dim.height)
+   v.translate(0,-290);floor[id](v,142,d);v.resetTransform()
    v.globalCompositeOperation='source-atop'
    v.fillStyle=rgb('6,17,50',.39*S(d,land,.939))
    v.fillRect(0,0,dim.width,dim.height)
+   v.restore()
+   if(d>=.94){
+    const c=restingTiles[id]=make(dim.width,dim.height)
+    c.getContext('2d').drawImage(dim,0,0)
+   }
    g.drawImage(dim,x-142,290)
   }else floor[id](g,x,d)
   g.restore()
@@ -148,11 +161,11 @@ function rescue(g,p,a,plan,d,t){
   deflect(g,q,r,d)
  }
 }
-export function board(art){
+export function board(art,runtime=null){
  const layers=prepared(art),dragon=articulated(layers),face=dialImage(make)
- const party=bodies(layers,art)
- const hud=make(W,H),buffer=make(32,18).getContext('2d')
- const paint=display(make,Path2D,art,{hud,damage(){},loan(){}})
+ const party=runtime?.heroes??bodies(layers,art)
+ const hud=!runtime&&make(W,H),buffer=!runtime&&make(32,18).getContext('2d')
+ const paint=!runtime&&display(make,Path2D,art,{hud,damage(){},loan(){}})
  let last,previous
  return (g,take,t,time,red=false)=>{
   const {a,plan,run,ctx,lead}=take
@@ -164,7 +177,7 @@ export function board(art){
   }
   const local=frame(a,plan,t,time,red),delta=bossShift(a),p=worldBoss(local,delta)
   const d=t-a.impact,{state:s}=visibleState(run,a,t)
-  if(s!==last){
+  if(!runtime&&s!==last){
    buffer.save();buffer.scale(32/W,18/H)
    paint(buffer,{ctx,run:{...run,s},key:null,ult:null,fx:null,reduced:true},1.6,0)
    buffer.restore();last=s
@@ -208,7 +221,7 @@ export function board(art){
    numerals(g,a,t)
   }
   g.restore()
-  g.drawImage(hud,0,0)
+  if(!runtime)g.drawImage(hud,0,0)
  }
 }
 export async function setup(dir){return board(await resources(dir))}

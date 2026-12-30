@@ -28,7 +28,7 @@ export function entry(team=3){
 const hues=['21,157,255','255,41,58','255,138,27','26,254,128']
 // The old blue floor is baked into the HUD below the feet. Retain the gold
 // frames, live type, meters and icons without copying the old room.
-const badges=new Path2D([
+export const badges=()=>new Path2D([
  'M54 598L74 578H256L276 598V656L256 676H74L54 656Z',
  ...[426,820,1244].map((x,i)=>{
   const left=[352,732,1157][i],right=[501,905,1326][i],seal=[327,707,1132][i]
@@ -45,7 +45,7 @@ export function interfaceLayer(art,take,key){
  const out=make(W,H),g=out.getContext('2d')
  g.drawImage(hud,0,0,W,79,0,0,W,79)
  g.drawImage(hud,0,700,W,H-700,0,700,W,H-700)
- g.save();g.clip(badges);g.drawImage(hud,0,0);g.restore()
+ g.save();g.clip(badges());g.drawImage(hud,0,0);g.restore()
  if(key)g.drawImage(hud,1359,575,281,96,1359,575,281,96)
  else if(take.run.s.loan){
   g.save();g.clip(new Path2D('M1398 606H1606L1619 619V657L1606 670H1398L1385 657V619Z'))

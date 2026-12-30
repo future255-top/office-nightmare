@@ -1,5 +1,9 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
+
+[A4.9 v súkromnej PWA](PWA_V16.md) prepája A4.1 až A4.8 s kúzlami štyroch hrdinov. Karty a ulti sa zameriavajú na aktuálnu polohu bossa. Pri prechode do druhej fázy vychádzajú aj ďalšie útoky zo zmenenej pózy. Pred koncom útoku nemožno znovu minúť tú istú kartu. Nasleduje hodnotenie hrateľnosti na telefóne a A5.
+
 ## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
 
 [Posledný podpis](../v2/lab/a46/README.md) je schválený. [Premena a porážka](../v2/lab/a47/transition.mjs) vychádzajú zo skutočnej polohy jadra a nôh. Pri každom bossovi vyžadovať aj vlastnú porážku s udržaním väzieb tela. Overiť priamy zásah, priebežný účinok, protiútok, posun v oboch osiach, preskočenú snímku a obmedzenie pohybu.

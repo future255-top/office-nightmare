@@ -15,7 +15,7 @@ const pct=(v,base)=>100*v/base+'%'
 export function imageBoard(root,art,book){
  root.className='image142'
  let stamp='',mode=null
- let team,ui,glow,group,xs,dx,dy
+ let team,ui,glow,group,xs,dx,dy,enemy
  function place(parent,cls,x,y,w,h,str,pt=27){
   const n=document.createElement('div')
   n.className=cls
@@ -38,18 +38,20 @@ export function imageBoard(root,art,book){
   ;[dx,dy]=bossShift(group,b)
   stamp='';action=movie=null
   image(root,view.run.reward?'victory':'floor',0,0,1672,941)
-  team=[]
+  team=[];enemy=null
   if(!view.run.reward){
    const arena=place(root,'arena',0,79,1672,507)
    arena.style.overflow='hidden'
    // Child percentages use the same reference plane as the HUD.
    const layer=place(arena,'plane',0,0,1672,941)
    layer.style.height=pct(941,507)
+   if(b&&art.room)image(layer,'room',0,0,1672,621)
    for(const i of group.order){
     const [x,y]=feetAt(group,i)
     image(layer,'figures',x-204,y-351,408,386,1240,0,408,386)
    }
-   image(layer,'figures',216+dx,dy,1240,386,0,b*386,1240,386)
+   enemy=b&&art.keeper?image(layer,'keeper',679+dx+(group.field?.boss?31:0),8+dy+(group.field?.boss?48:0),338,338):
+    image(layer,'figures',216+dx,dy,1240,386,0,b*386,1240,386)
    team=group.rigs.map((id,i)=>{
     const [x,y]=feetAt(group,i)
     return image(layer,'figures',x-206,y-403,412,338,id*412,772,412,338)
@@ -123,15 +125,15 @@ export function imageBoard(root,art,book){
   const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
   const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
   text(325,13,65,48,s.turn,32,'ink142')
-  if(s.b){text(51,12,168,50,'LEVEL 2',32,'ink142');text(609,0,452,34,'Deadline Keeper',31,'ink142')}
+  if(s.b){text(51,12,168,50,'LEVEL 2',32,'ink142');text(609,0,452,34,s.late?'Deadline Keeper  ·  II':'Deadline Keeper',31,'ink142')}
   bar(513,41,632,25,hp,s.b?136:80,'#11b94b')
-  text(1258,11,178,54,title+'\n'+detail,20,'intent142')
+  text(1258,11,178,54,!hp?(s.b?'PORAZENÝ':'PORAZENÁ'):title+'\n'+detail,20,'intent142')
   if(ward){
    text(1033,0,119,38,'◆ '+ward,25)
    text(795+dx,209+dy,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'15.0  ·  Snímky  Ⅱ',22)
+  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'16.0  ·  Snímky  Ⅱ',22)
   if(target==='boss')text(489+dx,357+dy,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
@@ -225,6 +227,13 @@ export function imageBoard(root,art,book){
   const next=run.reward?'reward':run.s.b+'-'+(run.team||0)
   if(mode!==next||group.field!==(fx??view.ctx).field)field(next,view)
   const {state:s,hp,ward}=visibleState(run,fx,t)
+  if(enemy){
+   const u=fx?.killAt==null?0:Math.min(1,Math.max(0,(t-fx.killAt)/1.86))
+   const hot=s.b&&s.late&&(fx?.phaseAt==null||t>=fx.phaseAt+.57)
+   enemy.style.opacity=String(!fx&&!hp?0:1-u)
+   enemy.style.transform='translateY('+u*(s.b?7:29)+'%) rotate('+u*(s.b?8:-4)+'deg)'
+   enemy.style.filter=hot?'sepia(.44) saturate(2) hue-rotate(-27deg) drop-shadow(0 0 .65cqw red)':''
+  }
   const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,s.sh,s.life,s.e,s.fire,view.reduced])
   if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
   effects(fx,t,view.reduced)

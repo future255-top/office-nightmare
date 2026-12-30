@@ -28,8 +28,10 @@ export function stage(art,take){
 // HP, backfire and next-hand effects only once for a simultaneous volley.
 export function response(art,take,move,routes,cast,foreground){
  const {a,plan,ctx,run,clock}=take
- const boss=clockwork(art.keeper,true),{layers,media}=registered(art)
- const heroes=bodies(layers,media)
+ const {runtime}=take
+ const boss=runtime?.boss??clockwork(art.keeper,true)
+ const {layers,media}=runtime??registered(art)
+ const heroes=runtime?.heroes??bodies(layers,media)
  const markers=plan.rays.map((r,j)=>({r,x:place(a,r.slot),dy:liftAt(a,r.slot),route:routes[j]}))
  const [bx,by]=displacement(a.field)
  const shields=Object.fromEntries(markers.map(({r,route})=>[r.slot,route.hit.shield]))
@@ -52,9 +54,10 @@ export function response(art,take,move,routes,cast,foreground){
   const active=markers.length>0&&!reduced
   g.save()
   // Cover subpixel seams at both HUD boundaries at fractional scales.
-  g.fillStyle='#061327';g.fillRect(0,0,width,H)
+  if(runtime){g.beginPath();g.rect(0,79,width,507);g.clip()}
+  else{g.fillStyle='#061327';g.fillRect(0,0,width,H)}
   g.drawImage(art.room,0,79)
-  roomLight(g,time)
+  roomLight(g,time,!!runtime)
   g.save();g.beginPath();g.rect(0,79,width,507);g.clip()
   bases(g,a,elapsed)
   if(active){
@@ -104,7 +107,7 @@ export function response(art,take,move,routes,cast,foreground){
    if(a.before.recover.some(Boolean))regeneration(g,p,a,t)
   }
   g.restore()
-  g.drawImage(overlay(s),0,0,width,H)
+  if(!runtime)g.drawImage(overlay(s),0,0,width,H)
   g.restore()
   return {k,p,s,route:routes[0],routes}
  }
