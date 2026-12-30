@@ -157,6 +157,12 @@ Obe PNG bez postáv sa úspešne dekódovali pri 1672 × 941 px. Kontrola vzhľa
 
 ## Príbehové scény v kampani
 
+V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba **Chronos, Aegis a Ember**, kým uložený stav nepotvrdí odomknutie všetkých desiatich. Dovtedy s akýmkoľvek bossom hovorí iba niekto z tejto trojice. Ak je dialóg priamo v boji, rešpektovať aj skutočnú prítomnosť hovoriaceho. Zachránené postavy môžu dostať dejovú úlohu až po potvrdení celej desiatky. Pri neznámom stave platí základná trojica.
+
+Overiť všetkých sedem rôznych identifikátorov zachránených postáv v aktuálnej kampani. Číslo bossa, počet miest v zostave, voľba kryštálu ani odomknutie všetkých postáv dostupných v prototype nestačia. Pravidlo sa týka rozprávania. Nemení výber záchrany, odomykanie, bojové schopnosti ani civilný úvod pred zajatím.
+
+**Poradie práce.** Najprv dokončiť celý prológ V4. Až potom sa vrátiť k príbehu pred súbojmi a po nich.
+
 **Hlavnú dejovú líniu nesie Architekt.** Ľudia podľa neho robia chyby, kým on ako súčasť stroja sa nemôže mýliť. V S07 preto označí za chybu samotných ľudí. „Vy ste chyba!“ Keď sa ho Chronos opýta, čo je zač, odpovie „Oprava.“
 
 Pre Architekta je zajatie siedmich kolegov súčasťou opravy. Pre Chronosa, Aegis a Ember je každý z nich niekto, koho sľúbili priviesť domov. Tento konflikt rozvíjať cez rozhodnutia hrdinov pri záchranách a cez Architektove reakcie na ich následky. Keď Ember v S10 zničí jeho projekciu, Architekt má pre svoje prekvapenie vysvetlenie. „Neočakávaná odchýlka.“ Ani na chvíľu nezapochybuje o vlastnom úsudku.
@@ -174,10 +180,10 @@ Kampaň na PZP a dvanásť kalkulácií pre jedno auto patria k úvodnému kance
 | Príležitosť | Čo má scéna priniesť |
 |---|---|
 | Po smrti bossa | Ukázať, čo sa po víťazstve v kancelárii zmenilo, akú stopu družina získala alebo prečo musí pokračovať ďalej. |
-| Pri záchrane hrdinu | Predstaviť oslobodenú postavu prostredníctvom jej reakcie na stretnutie s tímom, skúsenosti zo zajatia alebo prebudenia schopnosti. |
+| Pri záchrane hrdinu | Uložiť skutočnú voľbu hráča. Kým nie je odomknutá celá desiatka, príbeh nesmie závisieť od totožnosti zachránenej postavy. |
 | Pred záverom kampane | Prepojiť skoršie zistenia s rozhodujúcim stretnutím a uzavrieť otvorené príbehové línie. |
 
-**Príbehovka č. 3 · [Si prvá](docs/8A_1_SI_PRVA.md)** je návrh po prvom víťazstve nad Excel Hydrou. Spája oslobodenie postavy vybranej v prológu č. 2 s prvou skúškou Architektovej predpovede. Na posúdenie je scenár s Elixir a šesť krátkych obmien pre ďalšie voľby. Ďalšie scény majú rešpektovať už zachránené postavy a stav kampane.
+[Návrh 8A.1](docs/8A_1_SI_PRVA.md) bol vyradený. Prvá výhra stále odomkne vybranú postavu podľa pravidiel kampane.
 
 Zachovať výtvarný štýl prológov, slovenské dialógy pri postavách, možnosť preskočiť scénu a bezpečne pokračovať z uloženého stavu. Samotné prehrávanie scény nesmie opätovne prideliť odmenu ani odomknúť hrdinu.
 
@@ -233,10 +239,10 @@ Aegis: „Nikoho tu nenecháme.“ Ember: „Ani keby sme museli prejsť peklom.
 OFFICE NIGHTMARES / NIKTO NEZOSTANE ZABUDNUTÝ. Záver soundtracku, plynulý prechod do existujúceho hlavného menu s jeho pôvodnou hudbou. Nezačína boj ani výber zajatca.
 
 ## Príbehovka 02 – až po kliknutí Nová hra
-Prológ → hlavné menu → Nová hra → samostatná krátka interaktívna scénka (pracovný čas 30–45 s + čas hráča) → prvý boss Excel Hydra → záchrana zvoleného štvrtého hrdinu (príbehovka 03).
+Prológ → hlavné menu → Nová hra → samostatná krátka interaktívna scénka (pracovný čas 30–45 s + čas hráča) → prvý boss Excel Hydra → odomknutie zvoleného štvrtého hrdinu.
 V bezpečnej kancelárskej miestnosti: Aegis „Podarilo sa ti niečo zistiť?“ Chronos „Našiel som ich väzenia. Sú roztrúsené v rôznych častiach systému.“ Ember „Tak otvorme portál.“ Chronos „Nie je to také jednoduché. Každú cestu niečo stráži.“ Portál/cesta výhradne medzi miestnosťami kancelárie.
 Sedem portrétov/kryštálov, Chronos „Ak prelomíme prvú ochrannú vrstvu, získame prístupový kľúč k jednému z väzení.“ Aegis „Koho dokážeme oslobodiť?“ Chronos „Ktoréhokoľvek. Ale iba jedného.“ Ember „Po koho pôjdeme ako prvého?“ Pauza a výber jedného z Elixir, Oracle, Hex, Aurora, Volt, Nexus, Nox. Potvrdenie. Aegis „Dobre. Ostatných zachránime hneď potom.“ Chronos „Otváram cestu.“ Ember „Ideme na to.“
-- Plná kampaň: prvý boj vždy Chronos/Aegis/Ember proti Excel Hydre. Po víťazstve oslobodený zvolený hrdina (krátke prebudenie schopnosti), roster 4; potom hráč vyberá trojicu. Výber sa uloží pred bojom, prežije reštart a opakovanie boja.
+- Plná kampaň: prvý boj vždy Chronos/Aegis/Ember proti Excel Hydre. Po víťazstve sa odomkne vybraná postava. Hráč si potom vyberie trojicu zo štyroch hrdinov. Výber sa uloží pred bojom, prežije reštart a opakovanie boja.
 - Poradie bossov bez zmeny podľa BOSSES.md. Ostatných šesť oslobodzovať v pevnom naprogramovanom poradí s preskočením už zachráneného, bez duplicít. Pracovné plánovanie: záchrany po bossoch 1–7, posledné tri súboje s kompletným rosterom. Presné poradie záchran 2–7 pred implementáciou schváliť. Motivácia: aj kolegyňa zajatá neskoro má možnosť byť odomknutá ako štvrtá, ak ju hráč vyberie.
 - Pokračovať načíta existujúci save; voľba iba pri novej kampani, nie pri opakovaní prologu. Voliteľné opätovné prehratie prológu, skip/pause/resume; predvolený prvý štart s prologom je pracovný UX návrh.
 - Aktuálny MVP zostáva 4 produkční hrdinovia/2 bossovia; dnes sú dostupní štyria v prototypovej hre. Plná voľba zo siedmich bude aktivovaná až keď budú pripravené ich karty, pózy, mechaniky a testy. Neponúkať voľbu neimplementovaného hrdinu ako funkčnú; pri MVP môže byť príbeh testovaný oddelene bez zmeny rosteru. Žiadne dnešné prepisovanie mechaník alebo uložených hier.

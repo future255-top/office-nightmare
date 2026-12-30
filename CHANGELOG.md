@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Obsadenie príbehových scén
+
+Do odomknutia celej desiatky hovoria s bossmi iba Chronos, Aegis a Ember. Návrh „Si prvá“ je vyradený. Prioritu má dokončenie prológu V4.
+
 ## 2026-12-30 – 8A.1 · Si prvá
 
 Chronosova odpoveď s pauzou pred poslednými dvoma slovami je vyhradená pre finále. Pribudol [návrh scény po Excel Hydre](docs/8A_1_SI_PRVA.md). Bez zmeny klienta, ukladania a nasadenia.

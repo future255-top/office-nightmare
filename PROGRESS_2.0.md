@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Obsadenie príbehových scén
+
+Vyradený návrh 8A.1 vrátane všetkých obmien. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) chráni dej pred predčasnou účasťou zachránených. Skontrolované znenie voči prológu, voľbe v príbehovke č. 2 a plánu 8A. Záloha `backup/v2-before-g1-6-6e548bb6`. Ide o scenáristické pravidlo. Prehrávač ani hrateľná verzia sa nemenili. Ďalej prológ V4.
+
 ## 2026-12-30 – 8A.1 · Si prvá
 
 [Príbehovka č. 3 · Si prvá](docs/8A_1_SI_PRVA.md) je textový návrh R1 s Elixir a so šiestimi alternatívnymi námetmi. Skontrolované mená siedmich volieb oproti zdroju prológu č. 2, nadväznosť rúk na U09 a S06, súvislé časové úseky a zachovanie presnej Chronosovej repliky iba vo finále. Záloha `backup/v2-before-8a-01-0b73cd09`. Ďalej posúdiť scenár. Obraz, audio, prehrávanie a napojenie na kampaň nie sú súčasťou tohto kroku. PWA v15.0 aj U18–U19 bez zmien.

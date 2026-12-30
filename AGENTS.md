@@ -1,5 +1,13 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – Obsadenie príbehových scén
+
+V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba **Chronos, Aegis a Ember**, kým uložený stav nepotvrdí odomknutie všetkých desiatich. Dovtedy s akýmkoľvek bossom hovorí iba niekto z tejto trojice. Ak je dialóg priamo v boji, rešpektovať aj skutočnú prítomnosť hovoriaceho. Zachránené postavy môžu dostať dejovú úlohu až po potvrdení celej desiatky. Pri neznámom stave platí základná trojica.
+
+Overiť všetkých sedem rôznych identifikátorov zachránených postáv v aktuálnej kampani. Číslo bossa, počet miest v zostave, voľba kryštálu ani odomknutie všetkých postáv dostupných v prototype nestačia. Pravidlo sa týka rozprávania. Nemení výber záchrany, odomykanie, bojové schopnosti ani civilný úvod pred zajatím.
+
+Najprv dokončiť celý prológ V4. K scénam pred a po súbojoch sa vrátiť až potom. Návrh 8A.1 „Si prvá“ je vyradený. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) má prednosť pred staršími námetmi.
+
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
 **Pravidlo pre celú hru.** Poradie kariet a kombinácie hrdinov môžu meniť účinok. Každé kúzlo vrátane ulti musí fungovať samostatne pri ľubovoľnej zostave aj pri páde spojenca. Efekt vychádza z vlastnej animovanej pózy, prostredia alebo skutočného cieľa. Pre bonus sa odovzdá číselná úroveň. Nezlučovať samostatné kúzla spojencov, nepožičiavať si ich farebné lúče, gestá či grafiku. Cielenú podporu viazať na aktuálneho príjemcu. Zdroj, gesto a odozvu prispôsobiť postave a fyzike konkrétnej karty. Toto pravidlo nahrádza staršie pokyny o prepájaní kúziel v A3.5b.

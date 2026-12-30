@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Obsadenie príbehových scén
+
+[Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) nahrádza návrh 8A.1. Najbližšou úlohou je strih prológu V4 od U01 cez U19 k S04 a nadväzujúcim scénam. Scény pri bossoch sú odložené.
+
 ## 2026-12-30 – 8A.1 · Si prvá
 
 Chronos vysloví schválenú repliku pri záverečnej konfrontácii. Pred „Ty nie.“ urobí krátku pauzu. Na posúdenie je [scenár prvej záchrany po Hydre](docs/8A_1_SI_PRVA.md) s Elixir. Hra aj rozpracovaný obrazový úvod V4 zostávajú bez zmeny.
