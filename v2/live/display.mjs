@@ -12,14 +12,23 @@ import {panel} from '../../docs/simulations/k27-panel.mjs'
 import {names,goal,byKey,over,heroes,nextTeam} from './combat.mjs'
 export const W=1672,H=941
 export function media(make,sheet){
- const set={medium:new Map(),upgraded:new Map(),offers:new Map()}
- sets.flatMap(s=>s.cards).forEach(({key},i)=>{
-  for(const [j,m] of Object.values(set).entries()){
-   const c=make(280,394)
-   c.getContext('2d').drawImage(sheet,i%4*280,(Math.floor(i/4)+j*4)*394,280,394,0,0,280,394)
-   m.set(key,c)
-  }
- })
+ // Only materialise cards which have actually been drawn. The initial hand
+ // needs five tiles, not all 48 ranks and reward variants.
+ const indices=new Map(sets.flatMap(s=>s.cards).map(({key},i)=>[key,i]))
+ function tiles(row){
+  const cache=new Map()
+  return {get(key){
+   const i=indices.get(key)
+   if(i===undefined)throw Error('Neznáma karta '+key)
+   if(!cache.has(key)){
+    const c=make(280,394)
+    c.getContext('2d').drawImage(sheet,i%8*280,(Math.floor(i/8)+row*2)*394,280,394,0,0,280,394)
+    cache.set(key,c)
+   }
+   return cache.get(key)
+  }}
+ }
+ const set={medium:tiles(0),upgraded:tiles(1),offers:tiles(2)}
  set.final=set.upgraded
  return set
 }

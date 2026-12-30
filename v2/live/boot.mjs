@@ -1,0 +1,49 @@
+// Startup is independent of audio unlock, autoplay and animation timing.
+export function within(promise,ms,message){
+ let timer
+ const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms)})
+ return Promise.race([promise,deadline]).finally(()=>clearTimeout(timer))
+}
+
+export async function battleImages(ImageCtor=Image){
+ const files={arena:'arena',office:'office',cards:'cards-141',victory:'victory',ulti:'ulti'}
+ const images={}
+ await Promise.all(Object.entries(files).map(async ([name,file])=>{
+  const img=new ImageCtor()
+  try{
+   await within(new Promise((resolve,reject)=>{
+    img.onload=resolve;img.onerror=reject
+    img.src='./combat14/'+file+'.webp'
+   }),15000,'timeout')
+   if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
+   images[name]=img
+  }catch{
+   img.removeAttribute('src')
+   throw Error('Nepodarilo sa načítať grafiku ('+file+'). Skontroluj pripojenie.')
+  }finally{img.onerror=img.onload=null}
+ }))
+ return images
+}
+
+// The prologue calls us from its own frame. Hand off once, on the host's queue,
+// so no loading, resizing or drawing runs inside an iframe being destroyed.
+export function exitStory(cleanup,next,fail,schedule=cb=>window.setTimeout(cb,0)){
+ let leaving=false
+ return fight=>{
+  if(leaving)return
+  leaving=true
+  schedule(()=>{
+   try{cleanup();next(fight)}catch(e){fail(e)}
+  })
+ }
+}
+
+export function checkFrame(g){
+ if(g.isContextLost?.())throw Error('Prehliadač prerušil vykresľovanie.')
+ const {width:w,height:h}=g.canvas
+ for(const y of [.25,.5,.88]){
+  const data=g.getImageData(Math.floor(w*.4),Math.floor(h*y),Math.floor(w*.2),1).data
+  for(let i=0;i<data.length;i+=4)if(data[i+3]&&Math.max(data[i],data[i+1],data[i+2])>48)return
+ }
+ throw Error('Bojisko sa nevykreslilo.')
+}

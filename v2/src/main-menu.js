@@ -15,7 +15,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   const root=document.getElementById('front-menu');
   if(!root)return null;
   menuFrames();
-  let story=storyFrame(),opening=false;
+  let story=null,opening=false;
   const artwork=root.querySelector('.menu-art'),home=root.querySelector('.menu-home'),panel=root.querySelector('.menu-panel');
   const progress=root.querySelector('.menu-progress'),cont=root.querySelector('[data-menu=continue]');
   let screen='menu', tab='chronos',guideReturn='menu',draft=[...DEFAULT_TEAM],draftKey='',lastState='',localError='';
@@ -55,8 +55,9 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
   async function openStory(s,reset){
     if(opening)return;
     opening=true;
+    story??=storyFrame();
     if(!await story.ready){
-      opening=false;story.frame.remove();story=storyFrame();
+      opening=false;story.frame.remove();story=null;
       localError='Prológ sa nenačítal. Skús znova.';refresh(session.snapshot(),true);return;
     }
     if(reset&&!report(session.newGame({confirmed:!!s.profile||s.loadError==='CORRUPT_PROFILE'},s.revision))){opening=false;return;}
@@ -69,7 +70,7 @@ export function mountMainMenu({session, shell, onBattle, onMenu, onSettings, onF
           frame.contentDocument.getElementById('warning').textContent='Súboj sa nepodarilo spustiť. Vráť sa do menu.';return;
         }
       }
-      frame.remove();delete window.storyBridge;story=storyFrame();opening=false;shell.inert=false;
+      frame.remove();delete window.storyBridge;story=null;opening=false;shell.inert=false;
       show(fight?'battle':'menu');onStory(false);
     }
     window.storyBridge={

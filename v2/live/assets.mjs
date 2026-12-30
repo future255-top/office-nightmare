@@ -14,7 +14,7 @@ mkdirSync(out,{recursive:true})
 chdir(new URL('../../docs/simulations',import.meta.url).pathname)
 const save=(name,c,q=95)=>writeFileSync(out+'/'+name+'.webp',c.toBuffer('image/webp',q))
 cards()
-const sheet=createCanvas(4*280,12*394),brush=sheet.getContext('2d')
+const sheet=createCanvas(8*280,6*394),brush=sheet.getContext('2d')
 let i=0
 for(const [n,set] of sets.entries()){
  const atlas=await loadImage('../visuals/'+set.cards[0].heroId+'-k2'+(n+1)+'.webp')
@@ -37,12 +37,12 @@ for(const [n,set] of sets.entries()){
     g.font='bold 32px sans-serif';g.fillText(labels[key],168,417,273)
    }
    if(mode===2&&!c.starter)ribbon(g,'new')
-   brush.drawImage(f,i%4*280,(Math.floor(i/4)+mode*4)*394,280,394)
+   brush.drawImage(f,i%8*280,(Math.floor(i/8)+mode*2)*394,280,394)
   }
   i++
  }
 }
-save('cards',sheet,96)
+save('cards-141',sheet,96)
 for(const [name,file] of [['arena','bojisko-R2.1'],['victory','vitazstvo-R2.2']]){
  const pic=await loadImage('../visuals/'+file+'.png'),c=createCanvas(pic.width,pic.height)
  c.getContext('2d').drawImage(pic,0,0);save(name,c,98)

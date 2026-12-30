@@ -1,5 +1,12 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.5d · Vstup do boja po prológu vo v14.1
+
+Súkromná PWA v14.1 upravuje prechod **Nová hra → prológ č. 2 → Do boja**. Menu vytvorí iba jeden prológ. Hra spustí bojovú hudbu a zapíše novú pozíciu po kontrole obrazu. Pri chybe prenosu použije bežné plátno, pri chýbajúcej grafike ponúkne opakovanie. Profil v14 a pravidlá boja ostávajú zachované. [Podrobnosti a testy](docs/PWA_V14.md).
+
+Prešlo 126 automatických testov, 2 304 kontrol časovania a 173 780 prechodov v 46 278 stavoch vrátane kontroly vzoriek animácií a odmien. V náhľade Chrome pri 853 × 393 prešiel prológ, výber a útok na Hydru. Priemer v samostatnom teste rýchleho režimu bol 56 FPS pri 1120 × 630. Pôvodný výpadok z telefónu sa v náhľade priamo nezopakoval. Zostáva overenie na fyzickom Androide.
+
+
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
 Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.

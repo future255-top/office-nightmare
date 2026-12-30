@@ -32,7 +32,10 @@ export function storyFrame(){
  const frame=document.createElement('iframe');frame.title='Prológ č. 2 – Prvá záchrana';
  frame.className='story-frame';frame.hidden=true;frame.allow='autoplay';
  const ready=new Promise(resolve=>{
-   frame.onload=()=>resolve(!!frame.contentWindow?.beginStory);
+   frame.onload=()=>{
+     try{resolve(typeof frame.contentWindow?.beginStory==='function');}
+     catch{resolve(false);}
+   };
    frame.onerror=()=>resolve(false);
  });
  frame.src='./story02/index.html';document.body.append(frame);

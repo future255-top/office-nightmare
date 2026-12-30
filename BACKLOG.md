@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5d · Vstup do boja po prológu vo v14.1
+
+- [x] Súkromná PWA v14.1 upravuje prechod **Nová hra → prológ č. 2 → Do boja**. Menu vytvorí iba jeden prológ. Hra spustí bojovú hudbu a zapíše novú pozíciu po kontrole obrazu. Pri chybe prenosu použije bežné plátno, pri chýbajúcej grafike ponúkne opakovanie. Profil v14 a pravidlá boja ostávajú zachované. [Podrobnosti a testy](docs/PWA_V14.md).
+- [ ] Potvrdiť zobrazenie po prológu na telefóne v Chrome aj v nainštalovanej PWA, pri prepnutí na celú obrazovku a po odpojení siete. Ak príde ďalšie hlásenie, zistiť verziu v menu, poslednú viditeľnú obrazovku a výsledok vstupu cez `/boj.html`.
+
+
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
 - [x] Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.

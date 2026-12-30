@@ -1,5 +1,21 @@
 # Office Nightmares · PWA v14
 
+## 2026-12-30 – A3.5d · Vstup do boja po prológu vo v14.1
+
+Súkromná PWA v14.1 upravuje prechod **Nová hra → prológ č. 2 → Do boja**. Menu vytvorí iba jeden prológ. Hra spustí bojovú hudbu a zapíše novú pozíciu po kontrole obrazu. Pri chybe prenosu použije bežné plátno, pri chýbajúcej grafike ponúkne opakovanie. Profil v14 a pravidlá boja ostávajú zachované.
+
+Pred zmenami vznikla lokálna záloha zdroja a vydania v14. Východisko GitHub `b4fb8fc465b51fbf27732651861bb9595db75e2b`, zdroj Sites `45f4958db5a12d7adf431b16cb69365dd362510d`. Aktualizácia Sites `06005b695bce06e5b41032cdf6d3a57d76db3009`. Identifikátor zostavenia `v14.1-b039431739babe`, overených 138 položiek. Starú verziu a jej súbory zachovať pre otvorené karty. Pri novej inštalácii sa do vyrovnávacej pamäte ukladajú aj navigácie do vloženého prológu a oba nové vstupy.
+
+- `/hra-141.html` otvorí rovnaké menu aj pri aktívnej cache v14. `/boj.html` obíde prológ a použije kompatibilný režim. Pri rozhranej kampani načíta posledný stav. Bez pozície začne súboj a pri ukončenej kampani bez čakajúcej odmeny otvorí dočasný súboj. `?classic=1` ostáva dostupné.
+- Spustenie preberá hlavná stránka až po dokončení kliknutia v prológu. Prvá snímka sa overí aj na prvku stránky. Pri neúspechu sa použije nové plátno. Túto kontrolu neopakovať v každej snímke. Obrázky majú časový limit. Atlas kariet má 2240 × 2364 namiesto 1120 × 4728 a výrezy vznikajú až pri zobrazení konkrétnej karty.
+- Pri vývoji v Chrome prešiel celý prológ s Nox aj preskočenie dialógov s Elixir. V oboch prípadoch sa po útoku zmenilo HP Hydry z 80 na 72 a energia zo 4 na 3. Pokračovanie a priamy vstup zachovali 72 HP. V izolovanom teste s chýbajúcim obrázkom sa zobrazila možnosť opakovania a pôvodná Nox zostala uložená. Vynútená chyba po odovzdaní plátna v testovacej kópii viedla k automatickému zobrazeniu boja s 72 HP. Diagnostické kópie neboli nasadené.
+- Porovnanie v jednom prostredí Chrome pri 1120 × 630 dalo pôvodnej v14 priemer 55 FPS, variantom priameho vykresľovania 28 až 35 FPS a finálnemu rýchlemu režimu 56 FPS. V ňom 95 % snímok trvalo do 17 ms, 12 z 1 355 presiahlo 50 ms. Ide o intervaly requestAnimationFrame. Zariadenie používateľa môže dosiahnuť iný výsledok. Celá obrazovka v testovacom prehliadači nebola dostupná. Inštalácia a režim bez siete na zariadení ešte čakajú na overenie.
+
+Prešlo 126 automatických testov, 2 304 kontrol časovania a 173 780 prechodov v 46 278 stavoch vrátane kontroly vzoriek animácií a odmien. V náhľade Chrome pri 853 × 393 prešiel prológ, výber a útok na Hydru. Priemer v samostatnom teste rýchleho režimu bol 56 FPS pri 1120 × 630. Pôvodný výpadok z telefónu sa v náhľade priamo nezopakoval. Zostáva overenie na fyzickom Androide.
+
+## Predchádzajúce vydanie v14
+
+
 30. 12. 2026 · Vetva `v2-3d` · Súkromný web pre Chrome. Nasadenie úspešné, prístup ostal obmedzený na majiteľa. Pôvodný zdroj Sites `db39c5ac65f8904635feacc09606354693963101`, nový `45f4958db5a12d7adf431b16cb69365dd362510d`. Východisko GitHub `c0d55386c700ee89aa3b11638a84bc462ce1d760`. Overená lokálna záloha pred úpravou. Úplná verzia s hudbou zostáva v súkromnom zdroji Sites. Verejný GitHub neobsahuje súkromné audio ani históriu hrania.
 
 ## Pravidlá

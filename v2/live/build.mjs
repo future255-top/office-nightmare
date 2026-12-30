@@ -29,21 +29,21 @@ install({audio,full:()=>fullscreenButton.onclick(),restore:restoreFull,
 }
 await build({plugins:[live],logLevel:'warn'})
 for(const p of ['assets','audio','story02'])cpSync(resolve(core,p),resolve(dest,p),{recursive:true})
-const files=['index.html','battle.html','playtest.html']
+const files=['index.html','battle.html','playtest.html','hra-141.html','boj.html']
 const manifest=existsSync(resolve(dest,'manifest.webmanifest'))
 for(const path of files){
  const page=readFileSync(resolve(core,'playtest.html'),'utf8')
  writeFileSync(resolve(dest,path),manifest?page.replace('<head>','<head>\n  <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="icon" href="./icon-192.png">'):page)
 }
-if(!process.env.KEEP_ART||!existsSync(resolve(dest,'combat14/cards.webp')))execFileSync(process.execPath,['live/assets.mjs',dest])
+if(!process.env.KEEP_ART||!existsSync(resolve(dest,'combat14/cards-141.webp')))execFileSync(process.execPath,['live/assets.mjs',dest])
 const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(dir.startsWith(core)?core:dest,resolve(dir,e.name))])
 for(const dir of ['assets','audio','story02'])files.push(...walk(resolve(core,dir)))
-files.push(...walk(resolve(dest,'combat14')))
+files.push(...walk(resolve(dest,'combat14')).filter(f=>f!=='combat14/cards.webp'))
 if(manifest)files.push('manifest.webmanifest','icon-192.png','icon-512.png')
 const hash=createHash('sha256')
 const worker=readFileSync('src/offline-worker.js','utf8')
 hash.update(worker)
 for(const file of files.sort())hash.update(file+'\0').update(readFileSync(resolve(dest,file)))
-const release='v14-'+hash.digest('hex').slice(0,14)
+const release='v14.1-'+hash.digest('hex').slice(0,14)
 writeFileSync(resolve(dest,'sw.js'),worker.replace('__RELEASE__',JSON.stringify(release)).replace('__FILES__',JSON.stringify(files)))
 console.log(release,files.length)

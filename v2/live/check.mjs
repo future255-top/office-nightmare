@@ -47,7 +47,7 @@ for(let n=1;n<=Number(process.env.RUNS||100);n++){
 console.log({wins,keeper,steps,states,examples:[...examples.keys()]})
 if(process.argv[2]){
  const art={}
- for(const file of ['arena','office','cards','victory','ulti'])art[file]=await loadImage(process.argv[2]+'/combat14/'+file+'.webp')
+ for(const file of ['arena','office','cards','victory','ulti'])art[file]=await loadImage(process.argv[2]+'/combat14/'+(file==='cards'?'cards-141':file)+'.webp')
  const draw=display(createCanvas,Path2D,art),c=createCanvas(1088,612),g=c.getContext('2d')
  g.scale(c.width/W,c.height/H)
  function frame(ui,t=0,name){
