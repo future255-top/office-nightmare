@@ -1,4 +1,5 @@
 // Glass and metal shared by the five effects. All dimensions in R2.1 units.
+import {economical} from '../../v2/live/ambient.mjs'
 import {smooth as S,clamp,tau,add} from '../../v2/lab/a01/pose.js'
 import {aura} from '../../v2/lab/a01/spell.js'
 import {noise as N,point,inter,path,stroke,linear,flash,windowAt as W} from './a32-watch.mjs'
@@ -67,6 +68,7 @@ export function ribbon(g,fn,u,breadth=7,color=blue,span=.43){
 }
 export function burst(g,o,dt,r,n=28,col=ice,duration=.54){
  if(dt<0||dt>duration)return
+ if(economical(g)&&n>16)n=Math.ceil(n*.62)
  const t=dt/duration,k=(1-t)**1.54
  g.save();g.translate(...o);g.globalCompositeOperation='lighter'
  g.globalAlpha*=k

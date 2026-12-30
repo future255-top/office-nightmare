@@ -2,7 +2,7 @@ import {TRACKS,audioCues,pickVariant,audioNames,VOICES} from './audio-cues.js';
 const DEFAULT={master:.8,music:.38,sfx:.75,ui:.52,voice:.8};
 const clamp=n=>Math.min(1,Math.max(0,Number(n)||0));
 const settingKey='office-nightmares:v2:audio';
-export function createGameAudio({storage,AudioClass=globalThis.Audio,Context=globalThis.AudioContext??globalThis.webkitAudioContext,fetcher=globalThis.fetch,base='./audio/',rng=Math.random,onMusicState=()=>{}}={}){
+export function createGameAudio({storage,preload=true,AudioClass=globalThis.Audio,Context=globalThis.AudioContext??globalThis.webkitAudioContext,fetcher=globalThis.fetch,base='./audio/',rng=Math.random,onMusicState=()=>{}}={}){
  let settings={...DEFAULT};try{const saved=JSON.parse(storage?.getItem(settingKey)||'{}');for(const k of Object.keys(DEFAULT))if(typeof saved[k]==='number')settings[k]=clamp(saved[k]);}catch{}
  let context,unlocked=false,disposed=false,hidden=false,scene='menu',current=null,duckUntil=0,duckTimer=0,fadeTimer=0,returnTimer=0,previousVariant='',token=0;
  let playback='locked';
@@ -58,7 +58,7 @@ export function createGameAudio({storage,AudioClass=globalThis.Audio,Context=glo
  }
  function unlock(){if(disposed)return; if(!unlocked){unlocked=true;if(Context)try{context=new Context();}catch{}if(context)void context.resume().catch(()=>{});setScene(scene);
    // preload effects in idle batches; music streams separately.
-   if(context){const effects=audioNames.filter(n=>!Object.values(TRACKS).flat().includes(n));let i=0;const batch=()=>{if(disposed||i>=effects.length)return;void Promise.all(effects.slice(i,i+=6).map(load)).then(()=>setTimeout(batch,60));};batch();}
+   if(context&&preload){const effects=audioNames.filter(n=>!Object.values(TRACKS).flat().includes(n));let i=0;const batch=()=>{if(disposed||i>=effects.length)return;void Promise.all(effects.slice(i,i+=6).map(load)).then(()=>setTimeout(batch,60));};batch();}
  }else if(context?.state==='suspended')void context.resume().catch(()=>{});if(!current)setScene(scene);}
  function duck(ms=2500,signal){duckUntil=Math.max(duckUntil,Date.now()+ms);clearTimeout(duckTimer);update();duckTimer=setTimeout(update,duckUntil-Date.now()+10);signal?.addEventListener('abort',()=>{duckUntil=0;clearTimeout(duckTimer);update();},{once:true});}
  function event(e,ctx){if(e.type==='cardPlayed'&&VOICES[e.cardId])duck(1800,ctx.signal);for(const [n,k,v] of audioCues(e,ctx,list=>previousVariant=pickVariant(list,previousVariant,rng)))play(n,k,v,ctx.signal);}

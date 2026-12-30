@@ -190,8 +190,8 @@ export function board(art,runtime=null){
   }
   const elapsed=a.slots.map((_,i)=>age(a,i,t,red))
   g.save();g.beginPath();g.rect(0,79,W,507);g.clip()
-  g.drawImage(art.office,0,0)
-  bases(g,a,elapsed)
+  if(runtime?.floor)runtime.floor(g,0,a,elapsed,time)
+  else{g.drawImage(art.office,0,0);bases(g,a,elapsed)}
   if(s.b)keeper(g,p,p.t,face)
   else{g.save();g.translate(...delta);dragon.dragon(g,local.hydra,p.t);g.restore()}
   if(!red&&!a.lethal)darken(g,d,plan.fortify)

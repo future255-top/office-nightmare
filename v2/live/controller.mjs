@@ -10,10 +10,11 @@ import {at,swap} from '../../docs/simulations/k27-panel.mjs'
 import {route,start} from '../../docs/simulations/k29-map.mjs'
 import {make} from './platform.mjs'
 import {imageBoard} from './images.mjs'
+import {pacing} from './pacing.mjs'
 import {playbackClock} from './frames.mjs'
 import {timeline} from './encounter.mjs'
 import {hydraSteps,keeperSteps,testHydra,testKeeper,rewardForTest,phaseTrial,finalHit,sampleId} from './replay.mjs'
-import {fullBoard,checkFrame,exitStory,within,initialMode,nextMode,presentWithFallback} from './boot.mjs'
+import {boardReserve,fullBoard,checkFrame,exitStory,within,initialMode,nextMode,presentWithFallback} from './boot.mjs'
 const $=q=>document.querySelector(q),storage='office-nightmares:14:campaign'
 const el=(tag,parent,label,cls='')=>{
  const n=document.createElement(tag);if(cls)n.className=cls
@@ -32,20 +33,20 @@ export function install({packed,book,audio,full,story,restore}){
  cards()
  const menu=$('#front-menu'),home=$('.menu-home'),cont=$('[data-menu=continue]')
  const wrap=el('section',menu,null,'live14');wrap.hidden=true
- let canvas,surface,g,images,buffer,layers,primed=false
+ let canvas,surface,g,images,buffer,layers,primed=null
  function lost(event){
-  if((event.target!==surface&&event.target!==canvas&&!layers?.group.contains(event.target))||!active||busy)return
+  if((event.target!==surface&&event.target!==canvas&&event.target!==layers?.terrain&&!layers?.group.contains(event.target))||!active||busy)return
   recover(new Error('Prehliadač prerušil vykresľovanie.'))
  }
  function newCanvas(){
-  layers?.group.remove();layers=null
+  layers?.terrain?.remove();layers?.group.remove();layers=null
   canvas?.remove()
-  images=buffer=draw=null;canvas=el('canvas',wrap);surface=canvas;g=null
+  primed=images=buffer=draw=null;canvas=el('canvas',wrap);surface=canvas;g=null
   canvas.setAttribute('aria-label','Bojisko • zvoľ kartu a jej cieľ')
   bindBoard(canvas,readBoard,onTap)
   canvas.addEventListener('contextlost',lost)
  }
- let fps='v17.0'
+ let fps='v18.0'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
  let lesson=null
@@ -71,23 +72,23 @@ export function install({packed,book,audio,full,story,restore}){
  let ui={seq:0,key:null,ult:null,info:null,fx:null,reduced:false}
  const portrait=matchMedia('(orientation:portrait)')
  const stopped=()=>!panel.hidden||document.hidden||portrait.matches||!!document.querySelector('dialog[open]')
- const clock=playbackClock(loop)
+ const clock=playbackClock(loop),pace=pacing()
  const resting=()=>still&&!auto&&!ui.fx
  const schedule=()=>{
-  if(document.hidden||resting()){clock.stop();return}
+  if(document.hidden||portrait.matches||resting()||!panel.hidden||ui.run?.reward||ui.reduced&&!ui.fx&&!auto){clock.stop();return}
   const watch=!stopped()
-  clock.schedule(images&&watch?book.fps:0,age,watch&&!images,last)
+  clock.schedule(images&&watch?book.fps:0,age,watch&&!images?pace.timeout:false,last)
  }
- const buttonLabel='Súboj  ·  v17.0'
+ const buttonLabel='Súboj  ·  v18.0'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
  btn(home,'Kúzla',()=>chooseSpell(),'menu-music train15')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v17.0')
+  cont.setAttribute('aria-label','Pokračovať v hre v18.0')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v17.0':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v18.0':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
@@ -96,7 +97,7 @@ export function install({packed,book,audio,full,story,restore}){
   controls.hidden=true;panel.classList.remove('outcome');box.className='';panel.hidden=false;box.replaceChildren();el('h2',box,title)
   if(message)el('p',box,message)
  }
- function close(){panel.hidden=true;controls.hidden=!lesson;last=0;displayAt=0;paint();if(active)schedule()}
+ function close(){pace.reset();panel.hidden=true;controls.hidden=!lesson;last=0;displayAt=0;paint();if(active)schedule()}
  function hide(){
   active=false;auto=null;lesson=null;controls.hidden=true;wrap.hidden=true;home.inert=false;canvas.hidden=false
   clock.stop();panel.hidden=true
@@ -113,10 +114,12 @@ export function install({packed,book,audio,full,story,restore}){
  function paint(){
   if(images){images(ui,track,fps);return}
   if(!draw||!g)return
+  if(g.isContextLost?.()||layers?.terrain?.getContext('2d').isContextLost?.())throw Error('Strata grafického kontextu.')
+  ui.eco=pace.eco
   g.save()
   let complete
   try{g.scale(surface.width/W,surface.height/H);complete=draw(g,ui,totalTime,track)
-   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v17.0  ·  Pokoj  Ⅱ':fps
+   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v18.0  ·  Pokoj  Ⅱ':fps
    if(layers)layers.label(ui.run.reward?'':label)
    else if(!ui.run.reward){
     g.fillStyle='#061730e8';g.fillRect(1402,92,245,40)
@@ -130,12 +133,14 @@ export function install({packed,book,audio,full,story,restore}){
  }
  newCanvas()
  mode=initialMode(q)
+ const reserve=boardReserve()
+ function prepareBoard(){
+  if(mode!=='frames'&&!draw&&!document.hidden)void reserve.prepare()
+ }
  async function present(candidate){
   // CSS fits the viewport without reallocating or clearing either bitmap
   // when mobile browser controls change the visible height.
   if(!g){
-   const w=Math.round(Math.max(960,Math.min(1120,canvas.clientWidth*Math.min(devicePixelRatio,1.4))))
-   canvas.width=w;canvas.height=Math.round(w*H/W)
    if(candidate==='buffer'){
     buffer=bufferedScreen(canvas,()=>document.createElement('canvas'))
     g=buffer.draw;surface=g.canvas
@@ -145,11 +150,25 @@ export function install({packed,book,audio,full,story,restore}){
      surface=canvas.transferControlToOffscreen()
      surface.addEventListener('contextlost',lost)
     }
-    g=surface.getContext('2d',{alpha:false,willReadFrequently:true})
+    g=surface.getContext('2d',candidate==='layered'?{alpha:true,desynchronized:false}:{alpha:false,willReadFrequently:true})
    }
   }
   if(!g)throw Error('Chýba podpora grafiky Canvas 2D.')
   paint()
+  if(candidate==='layered'){
+   // Only the tiny verification surface ever requests pixel readback.
+   const probe=make(144,81),p=probe.getContext('2d')
+   const check=(node,rows)=>{
+    if(node.getContext('2d').isContextLost?.())throw Error('Strata vrstvy bojiska.')
+    p.clearRect(0,0,144,81);p.drawImage(node,0,0,144,81);checkFrame(p,rows)
+   }
+   check(layers.hud,[.055,.69,.88])
+   if(!ui.run.reward){
+    check(layers.terrain,[.24,.39,.56])
+    check(canvas,[.25,.39,.46,.54])
+   }
+   return
+  }
   if(layers)checkFrame(layers.hud.getContext('2d'),[.055,.69,.88])
   if(!layers||!ui.run.reward)checkFrame(buffer?.view||g)
   if(buffer||surface===canvas)return
@@ -184,9 +203,11 @@ export function install({packed,book,audio,full,story,restore}){
    }
    if(candidate==='transfer'&&!canvas.transferControlToOffscreen)throw Error('Prenos nie je dostupný.')
    if(!draw){
-    art??=fullBoard()
+    art??=reserve.get()
     const ready=await art
-    if(candidate==='buffer')layers=battleLayers(wrap,canvas,make,lost,devicePixelRatio)
+    const w=Math.round(Math.max(960,Math.min(1120,canvas.clientWidth*Math.min(devicePixelRatio,1.4))))
+    canvas.width=w;canvas.height=Math.round(w*H/W)
+    if(candidate==='buffer'||candidate==='layered')layers=battleLayers(wrap,canvas,make,lost,devicePixelRatio,candidate==='layered')
     draw=display(make,globalThis.Path2D,{...ready,packed},layers)
    }
    await present(candidate)
@@ -204,12 +225,13 @@ export function install({packed,book,audio,full,story,restore}){
   mode=nextMode(mode)
   try{
    newCanvas();await mount()
-   last=0;active=true;schedule()
+   pace.reset();last=0;active=true;schedule()
   }catch(e){fail(e)}
   finally{busy=false}
  }
  function resetStats(){
-  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v17.0  ·  FPS'
+  pace.reset(true)
+  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v18.0  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -222,7 +244,7 @@ export function install({packed,book,audio,full,story,restore}){
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v17.0   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late||images?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
+  fps='v18.0   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late||images?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
   late=false
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
@@ -233,7 +255,7 @@ export function install({packed,book,audio,full,story,restore}){
   return Math.round(avg)+label+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v17.0',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v18.0',summary)
   const names={cast:'Karty',ult:'Ulti',hydra:'Hydra',collapse:'Pád Hydry',pressure:'Tlak termínu',
    overtime:'Nadčas',signature:'Podpis',phase:'Premena',defeat:'Pád Keepera'}
   const results=el('section',box,null,'results16')
@@ -291,6 +313,13 @@ export function install({packed,book,audio,full,story,restore}){
   if(run===lesson?.run&&!lesson.started){ui.key=lesson.key;ui.ult=lesson.ult}
   track=age=0
  }
+ function prime(run){
+  if(!draw||ui.reduced||run.reward||over(run.s))return
+  const tag=[run.s.b,run.team,lesson?.slot].join('/')
+  if(primed===tag)return
+  primed=tag
+  try{draw.warm(run,lesson?.slot)}catch(e){console.warn('Príprava prvého kúzla',e.message)}
+ }
  function benchmark(){launch(testHydra(),true,true)}
  function resume(quick=false){
   const saved=read()
@@ -300,6 +329,9 @@ export function install({packed,book,audio,full,story,restore}){
  async function launch(run,temp=false,test=false){
   if(busy)return
   busy=true;active=false;clock.stop()
+  // Preserve the menu under a cold load until the first verified frame.
+  // Visibility leaves the layout measurable for the high-density HUD.
+  if(wrap.hidden)wrap.style.visibility='hidden'
   wrap.hidden=false;home.inert=true;canvas.hidden=false
   if(!run.training)lesson=null
   temporary=temp||!!run.training;auto=test?[...testSteps]:null
@@ -309,10 +341,7 @@ export function install({packed,book,audio,full,story,restore}){
   try{
    reset(run);resetStats()
    await mount()
-   if((!primed||lesson?.ult!=null)&&draw&&!ui.reduced&&!run.reward&&!over(run.s)){
-    primed=true
-    try{draw.warm(run,lesson?.slot)}catch(e){console.warn('Príprava prvého kúzla',e.message)}
-   }
+   prime(run)
    active=true
    panel.hidden=true;controls.hidden=!lesson;keep()
    schedule()
@@ -321,15 +350,17 @@ export function install({packed,book,audio,full,story,restore}){
   }catch(e){
    draw=null
    fail(e,()=>{newCanvas();launch(run,temp,test)})
-  }finally{busy=false}
+  }finally{wrap.style.visibility='';busy=false}
  }
- function loop(now,delayed=false){
+ function loop(now,delayed=false,stamp=now){
   if(!active)return
   try{
-   if(stopped()||images?.waiting()){last=0}
+   if(stopped()||images?.waiting()){pace.reset();last=0}
    else{
+    const playing=!!ui.fx
+    if(!images&&!pace.ready(stamp,playing,delayed)){schedule();return}
     const dt=last?Math.max(0,now-last):0;last=now
-    const elapsed=Math.min(dt,135)/1000
+    const elapsed=pace.elapsed(dt)
     totalTime+=elapsed
     if(!ui.run.reward&&!over(ui.run.s)||ui.fx){
      if(delayed)assisted=late=true
@@ -354,6 +385,7 @@ export function install({packed,book,audio,full,story,restore}){
       if(!step||!cast(step))throw Error('Neplatný krok testu '+step)
      }
      try{paint()}catch(e){recover(e);return}
+     if(!images)pace.observe(dt,performance.now()-now,playing)
     }
    }
    schedule()
@@ -394,7 +426,7 @@ export function install({packed,book,audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v17.0',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v18.0',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
   if(lesson)btn(box,'Znova',repeat)
@@ -413,7 +445,7 @@ export function install({packed,book,audio,full,story,restore}){
   const doIt=(type,k)=>{next=prize.act(r,type,k)}
   if(y<697){if(x<290&&y<123)pause();return}
   if(r.prize){
-   if(x>1320){reset(advance(ui.run));resetStats();keep()}
+   if(x>1320){reset(advance(ui.run));resetStats();prime(ui.run);keep()}
    return
   }
   if(r.replacing){
@@ -472,9 +504,9 @@ export function install({packed,book,audio,full,story,restore}){
   if(active&&!busy&&!stopped())return {ui,t:track}
  }
  function onTap(x,y,slot){
-  const wake=resting()
+  const wake=resting()||ui.reduced||ui.run.reward
   try{press(x,y,slot)}catch(e){fail(e);return}
-  if(active)try{paint();if(wake&&ui.fx)schedule()}catch(e){recover(e)}
+  if(active)try{paint();if(wake||ui.fx)schedule()}catch(e){recover(e)}
  }
  function menuPage(type){
   wrap.hidden=false;home.inert=true;canvas.hidden=true
@@ -531,7 +563,7 @@ export function install({packed,book,audio,full,story,restore}){
   try{
    if(!await within(chapter.ready,18000,'Načítanie prológu trvá príliš dlho.'))throw Error('Prológ sa nenačítal.')
    window.storyBridge={choose:name=>{choice=name;return true},fight:()=>leave(true),home:()=>leave(false),full,restore}
-   chapter.frame.hidden=false;chapter.frame.focus()
+   chapter.frame.hidden=false;chapter.frame.focus();prepareBoard()
    chapter.frame.contentWindow.beginStory(sound(()=>story(true))??0,null)
   }catch(e){cleanup();fail(e,()=>fresh().catch(fail))}
  }
@@ -543,12 +575,15 @@ export function install({packed,book,audio,full,story,restore}){
   else if(id==='new')fresh().catch(fail)
   else menuPage(id)
  },true)
- document.addEventListener('visibilitychange',()=>{
+ function resync(){
   // A background app must spend no frames and no part of a turn.
-  clock.stop();last=displayAt=0;tickAt=stamps.length;late=false
+  clock.stop();pace.reset();last=displayAt=0;tickAt=stamps.length;late=false
   if(active&&!document.hidden)schedule()
- })
- window.addEventListener('pageshow',()=>requestAnimationFrame(refresh))
+ }
+ document.addEventListener('visibilitychange',resync)
+ portrait.addEventListener?.('change',resync)
+ window.addEventListener('pagehide',()=>clock.stop())
+ window.addEventListener('pageshow',()=>{resync();requestAnimationFrame(refresh)})
  document.addEventListener('keydown',e=>{
   if(busy||wrap.hidden||e.key!=='Escape'||document.querySelector('dialog[open]'))return
   e.stopImmediatePropagation()
@@ -567,5 +602,9 @@ export function install({packed,book,audio,full,story,restore}){
  else if(q.get('test')==='hydra')launch(testHydra(),true)
  else if(q.get('test')==='kuzla')chooseSpell()
  else if(q.get('test')==='chronos')explore(1,'ult')
- else if(q.has('boj')||/\/boj(?:-14[2345]|-15|-16|-17)?\.html$/.test(location.pathname))resume(true)
+ else if(q.has('boj')||/\/boj(?:-14[2345]|-15|-16|-17|-18)?\.html$/.test(location.pathname))resume(true)
+ else if(!navigator.connection?.saveData){
+  if(window.requestIdleCallback)window.requestIdleCallback(prepareBoard,{timeout:1600})
+  else window.setTimeout(prepareBoard,360)
+ }
 }

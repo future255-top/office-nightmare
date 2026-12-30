@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
+
+- [Verzia 18.0](docs/PWA_V18.md) využíva voľné chvíle v menu a prológu na prípravu grafiky. Menej práce pri kreslení postáv, ohňa a svetiel. Cieľ v pokoji je 30 FPS, pri akcii do 60 FPS. Pri záťaži sa obmedzia doplnkové efekty. Po dlhej prestávke sa snímky nedobiehajú naraz.
+- Pri odovzdaní ťahu zostáva rovnaká podlaha. Karty a texty majú samostatnú ostrú vrstvu. Pri prepínaní portrétov sa mení zvýraznenie kryštálu a menovky bez obdĺžnikového pozadia.
+- Ostávajú dlhšie animácie oboch strán, priama odmena a údaj FPS vpravo hore. Nepribudlo žiadne nové okno.
+
 ## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
 
 - Prológ 02 R4 je schválený. V scenári Chronos po otázke „Len jedno?“ odpovie „Áno.“ podľa schváleného strihu.

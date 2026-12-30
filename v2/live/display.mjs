@@ -1,3 +1,4 @@
+import {register} from './ambient.mjs'
 import {groupFor,feetAt} from './space.mjs'
 import {encounter} from './encounter.mjs'
 import {badges} from '../lab/a43/scene.mjs'
@@ -119,9 +120,9 @@ function sameTray(a,b){
 }
 export function display(make,Path,art,layers){
  const l=prepared(art)
- const full=!!(art.keeper&&art.down&&art.room)
+ const full=!!((art.tiles||art.keeper)&&art.down&&art.room)
  const cut=full&&badges()
- const face=dialImage(make),actors=full?encounter(make,Path,art,l,face):art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
+ const face=dialImage(make),actors=full?encounter(make,Path,art,l,face,layers?.terrain):art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
  const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
  v.scale(plate.width/W,plate.height/H)
  let last=null
@@ -178,6 +179,10 @@ export function display(make,Path,art,layers){
   if(ui.info&&!ui.fx)block(v,459,86,754,75,...ui.info)
  }
  function draw(g,ui,time,t){
+  register(g,art.glows,ui.eco,art.tiles)
+  if(full&&layers?.terrain&&!ui.run.reward){
+   g.save();g.resetTransform();g.clearRect(0,0,g.canvas.width,g.canvas.height);g.restore()
+  }
   const {run,fx:a,reduced}=ui
   const {state:s,hp,ward}=visibleState(run,a,t)
   // The combat state is immutable between actions. A boss hit changes
@@ -218,6 +223,6 @@ export function display(make,Path,art,layers){
   if(loan)streams(g,a,t)
   return changed||hit||!!a||!!run.reward
  }
- draw.warm=(run,first)=>warmHand(make,face,run,undefined,art.elixir?actors:null,first)
+ draw.warm=(run,first)=>warmHand(make,face,run,undefined,full||art.elixir?actors:null,first,art)
  return draw
 }

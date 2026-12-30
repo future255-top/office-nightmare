@@ -6,7 +6,7 @@ export function hudSize(bounds,dpr){
  return {width:Math.max(1,Math.round((bounds.width||W)*ratio)),
   height:Math.max(1,Math.round((bounds.height||H)*ratio))}
 }
-export function battleLayers(root,front,make,lost,dpr){
+export function battleLayers(root,front,make,lost,dpr,separate=false){
  const {width,height}=hudSize(front.getBoundingClientRect(),dpr)
  const group=document.createElement('div')
  group.className='overlay145'
@@ -17,6 +17,14 @@ export function battleLayers(root,front,make,lost,dpr){
   node.addEventListener('contextlost',lost)
   group.append(node)
   return node
+ }
+ let terrain
+ if(separate){
+  terrain=make(front.width,front.height)
+  terrain.className='terrain18'
+  terrain.setAttribute('aria-hidden','true')
+  terrain.addEventListener('contextlost',lost)
+  front.before(terrain)
  }
  const hud=canvas('hud145',width,height)
  const counter=document.createElement('div')
@@ -47,5 +55,5 @@ export function battleLayers(root,front,make,lost,dpr){
  const damage=area('damage145',444,98,964,343,width/W)
  const loan=area('loan145',0,0,1100,866,Math.min(width,1120)/W)
  root.append(group)
- return {group,hud,label,damage,loan}
+ return {group,terrain,hud,label,damage,loan}
 }

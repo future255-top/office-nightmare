@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import {make,Path2D,loadImage} from '../lab/a41/scene.mjs'
+import {plateSheet} from './plates.mjs'
+import {glowSheet} from './ambient.mjs'
 import {sheet} from './fire-plates.mjs'
 import {artwork,bossFiles} from './boot.mjs'
 import {display} from './display.mjs'
@@ -13,7 +15,8 @@ import {phase,defeat} from '../lab/a47/transition.mjs'
 const root=process.argv[2]+'/combat14/',dest=process.argv[3]
 cards()
 const art={packed:JSON.parse(readFileSync(root+'rig-142.json'))}
-for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles,fire:sheet}))art[id]=await loadImage(root+path)
+for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles,fire:sheet,glows:glowSheet,tiles:plateSheet}))art[id]=await loadImage(root+path)
+for(const key of ['arena','elixir','keeper'])delete art[key]
 art.down=[art.down0,art.down1,art.down2,art.down3]
 const w=1116,h=628
 const c=make(w,h),g=c.getContext('2d')

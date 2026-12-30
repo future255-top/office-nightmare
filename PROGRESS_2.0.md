@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
+
+Záloha pred úpravou je `backup/v2-before-opt-v18-d6f28059` a súkromné vydanie v17.0 má revíziu `12e8a5acb832`. [Vydanie v18.0](docs/PWA_V18.md) zahŕňa OPT.1 až OPT.6, spoločný podklad arény, výber kryštálov a aktualizáciu súborov na hranie bez siete. Zachované sú časy v17, pravidlá cieľov, jedna odmena a meranie vpravo hore.
+
+Prešlo 179 automatizovaných testov, premena, obe porážky aj 366 porovnaní podlahy v každej aréne. V Chrome prebehli oba súboje, prerušenie Emberinho ulti, priama odmena a prepínanie všetkých siedmich portrétov. Najbližšie porovnať bežný štart a návrat po snímke na Androide. Výkon prehliadača v testovacom prostredí je len orientačný.
+
 ## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
 
 Záloha pred úpravou `backup/v2-before-8a-aftermath-5356aa5e`. Schválenú 02 R4 sme zosúladili so scenárom podľa súkromného ZIPu. V [pláne](docs/8A_PLAN_SCEN.md#čo-sa-stane-po-porážke) sú návrhy pre všetkých desať bossov. Pád Hydry je v boji, posledný výdych a rozpad sú návrhom pre 03. Keeper už pri porážke zhasína. Architektovi zostáva po strate právomocí poradná úloha.

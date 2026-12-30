@@ -1,3 +1,4 @@
+import {plate} from '../../live/plates.mjs'
 import {instruments,orrery,palmDial,brass} from './clock.mjs'
 import {add,spin,tau} from '../a01/pose.js'
 import {make,Path2D} from '../a41/scene.mjs'
@@ -16,7 +17,7 @@ const masks=casting=>({
  hand:forearm(casting)+'L1020 358L1038 242L1254 221V524L1030 552L903 593Z',
  timepiece:'M0 678L220 678L242 710L259 765C285 844 255 904 198 938L167 953L0 954Z'
 })
-function segments(art,casting){
+export function segments(art,casting){
  // The wider elbow rotation exposes the blue contour of the sleeve.
  // Keep the fold at the joint and the raised edge on the forearm.
  return Object.fromEntries(Object.entries(masks(casting)).map(([name,d])=>{
@@ -75,8 +76,8 @@ function shadow(g,[x,y],rx,ry,power){
 }
 // The intricate brass rim is stationary relative to the set. Keep a single
 // small painted plate per colour, away from the hot per-frame path.
-function halo(){
- const layers=[0,1].map(h=>{
+export function rims(){
+ return [0,1].map(h=>{
   const c=make(616,396),g=c.getContext('2d')
   g.translate(-569,-71);orrery(g,0)
   if(h){
@@ -88,12 +89,16 @@ function halo(){
   }
   return c
  })
+ }
+function halo(media){
+ const layers=media?.tiles?null:rims()
+ const rim=(g,i)=>layers?g.drawImage(layers[i],569,71):plate(media,'rim-'+i,g,569,71)
  return (g,t,heat,alpha)=>{
   g.save();g.translate(877,269);g.rotate(.01*sin(t*1.07));g.translate(-877,-269)
   g.globalAlpha*=alpha
-  if(heat<1)g.drawImage(layers[0],569,71)
+  if(heat<1)rim(g,0)
   if(heat){
-   g.save();g.globalAlpha*=heat;g.drawImage(layers[1],569,71);g.restore()
+   g.save();g.globalAlpha*=heat;rim(g,1);g.restore()
   }
   g.globalCompositeOperation='lighter'
   for(let i=0;i<5;i++){
@@ -103,13 +108,14 @@ function halo(){
   g.restore()
  }
 }
-export function clockwork(art,casting=false,cached=false){
- const rim=cached?halo():null
- const part=segments(art,casting),dial=instruments(make)
+export function clockwork(art,casting=false,cached=false,media=null){
+ const rim=cached?halo(media):null
+ const part=media?.tiles&&casting?null:segments(art,casting),dial=instruments(make)
+ const paint=(g,name,x,y,w)=>part?g.drawImage(part[name],x,y,w,w):plate(media,'boss-'+name,g,x,y,w/half)
  function draw(g,k,t,fx){
   if(fx?.elapsed!=null)t-=Math.max(0,fx.elapsed-.58)
   const heat=k.heat,red='255,12,4',dialFx={...fx,heat}
-  const show=name=>g.drawImage(part[name],0,0,1254,1254)
+  const show=name=>paint(g,name,0,0,1254)
   g.save();g.translate(...start);g.scale(scale,scale)
   show('fixed')
   g.translate(...k.shift)
@@ -152,7 +158,7 @@ export function clockwork(art,casting=false,cached=false){
   g.save();g.beginPath();g.rect(676,415,368,86);g.clip()
   g.translate(0,832);g.scale(1,-1)
   g.globalAlpha*=.132
-  g.drawImage(part.fixed,start[0],start[1],338,338)
+  paint(g,'fixed',start[0],start[1],338)
   g.restore()
   shadow(g,[864,413],187,23,.85)
   for(const foot of k.feet)shadow(g,foot,41,7,.99)

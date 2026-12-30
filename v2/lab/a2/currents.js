@@ -1,3 +1,4 @@
+import {ornament} from '../../live/ambient.mjs'
 import {add,tau} from '../a01/pose.js'
 import {aura,magic} from '../a01/spell.js'
 import {wave,duration} from './tracks.js'
@@ -28,7 +29,8 @@ export function reflections(c,{t,aegis,chronos,ember}){
  c.restore()
 }
 // Aegis. A short octahedron pivots in 3D around the axis through its anchored tip.
-function ice(c,hand,t,phase){
+function ice(c,m,t,phase,baking){
+ const hand=m.palmR
  const h=53+1.6*wave(t,4,.5)
  const bottom=[0,0],top=[0,-h],o=[0,-h*.5],yaw=phase+PI*.22
  const points=Array.from({length:4},(_,j)=>{
@@ -38,7 +40,10 @@ function ice(c,hand,t,phase){
  })
  c.save();c.translate(...hand)
  c.globalCompositeOperation='lighter'
- aura(c,o,53,'4,151,255',.54+.15*wave(t,4));aura(c,bottom,21,'0,172,255',.35)
+ if(!baking){aura(c,o,53,'4,151,255',.54+.15*wave(t,4));aura(c,bottom,21,'0,172,255',.35)}
+ c.restore()
+ if(ornament(c,m,0,t))return
+ c.save();c.translate(...hand)
  c.globalCompositeOperation='source-over'
  c.lineJoin='round'
  const faces=points.map(({p,z},i)=>({a:p,b:points[(i+1)%4].p,z:z+points[(i+1)%4].z})).sort((a,b)=>a.z-b.z)
@@ -63,12 +68,18 @@ function ice(c,hand,t,phase){
  c.restore()
 }
 // Ember. Independent, tapered tongues flicker upward, fed by a vortex just above her hand.
-function fire(c,hand,t,phase){
+function fire(c,m,t,phase,baking){
+ const hand=m.palmL
  const u=wave(t,9),v=wave(t,17,.4),pulse=.5+.22*u+.14*v+.14*wave(t,21)
  c.save();c.translate(hand[0]-11,hand[1]-16)
  c.globalCompositeOperation='lighter'
- aura(c,[0,-3],60,'255,51,3',.59+pulse*.26)
- aura(c,[0,10],37,'255,109,3',.54)
+ if(!baking){
+  aura(c,[0,-3],60,'255,51,3',.59+pulse*.26)
+  aura(c,[0,10],37,'255,109,3',.54)
+ }
+ c.restore()
+ if(ornament(c,m,2,t))return
+ c.save();c.translate(hand[0]-11,hand[1]-16)
  c.globalCompositeOperation='source-over'
  const r=18+pulse*2
  const core=c.createRadialGradient(0,6,2,0,0,23)
@@ -114,9 +125,9 @@ function sum(c,p,t,phase){
  }
  aura(c,[0,0],28,'241,37,8',.17+.13*wave(t,5));c.restore()
 }
-export function lights(c,{t,aegis,chronos,ember},visible=[true,true,true]){
+export function lights(c,{t,aegis,chronos,ember},visible=[true,true,true],baking=false){
  const phase=t*tau/duration
- if(visible[0])ice(c,aegis.palmR,t,phase)
- if(visible[1])sum(c,chronos,t,phase)
- if(visible[2])fire(c,ember.palmL,t,phase)
+ if(visible[0])ice(c,aegis,t,phase,baking)
+ if(visible[1]&&!ornament(c,chronos,1,t))sum(c,chronos,t,phase)
+ if(visible[2])fire(c,ember,t,phase,baking)
 }

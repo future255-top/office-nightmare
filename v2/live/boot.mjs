@@ -5,19 +5,34 @@ export function within(promise,ms,message){
  return Promise.race([promise,deadline]).finally(()=>clearTimeout(timer))
 }
 
+import {plateSheet} from './plates.mjs'
+import {glowSheet} from './ambient.mjs'
 import {sheet} from './fire-plates.mjs'
 export const bossFiles={keeper:'keeper16.webp',room:'room16.webp',
  down0:'aegis-fallen.webp',down1:'chronos-fallen.webp',down2:'ember-fallen.webp',down3:'elixir-fallen.webp'}
-export async function fullBoard(frames=false){
- const files=frames?{...artwork.images,room:bossFiles.room,keeper:bossFiles.keeper}:{...artwork.canvas,...bossFiles}
+export async function fullBoard(frames=false,load=battleImages,ctor=Image){
+ if(frames)return load(ctor,{...artwork.images,room:bossFiles.room,keeper:bossFiles.keeper})
+ const {arena,elixir,keeper,...files}={...artwork.canvas,...bossFiles}
  // Loss of an optional sheet must never cost us the entire live renderer.
- const [art,parts]=await Promise.all([battleImages(Image,files),frames?null:
-  battleImages(Image,{fire:sheet},4500).catch(()=>null)])
- if(!frames){
-  art.down=[art.down0,art.down1,art.down2,art.down3]
-  if(parts)art.fire=parts.fire
- }
+ const [art,parts,lights,atlas]=await Promise.all([
+  load(ctor,files),
+  load(ctor,{fire:sheet},4500).catch(()=>null),
+  load(ctor,{glows:glowSheet},4500).catch(()=>null),
+  load(ctor,{tiles:plateSheet},4500).catch(()=>load(ctor,{arena,elixir,keeper}))
+ ])
+ art.down=[art.down0,art.down1,art.down2,art.down3]
+ Object.assign(art,parts,lights,atlas)
  return art
+}
+// The menu/prologue and the first visible frame share one decode. Do not
+// retain a failed speculative load or turn it into a launch-time error.
+export function boardReserve(load=fullBoard){
+ let pending
+ function get(){
+  if(!pending)pending=load().catch(error=>{pending=null;throw error})
+  return pending
+ }
+ return {get,prepare:()=>get().catch(()=>null)}
 }
 export const artwork={
  canvas:{office:'office.webp',arena:'arena.webp',elixir:'elixir.webp',floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-15.webp',victory:'victory.webp',ulti:'ulti.webp'},
@@ -35,7 +50,7 @@ export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=
    if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
    // onload can precede pixel decoding. Move this work out of the first
    // attack, but keep WebViews with absent/rejecting decode() usable.
-   if((files===artwork.canvas||files.keeper||files.fire)&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
+   if((files===artwork.canvas||files.rig||files.keeper||files.fire||files.glows||files.tiles)&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
    images[name]=img
   }catch{
    img.removeAttribute('src')
@@ -68,13 +83,13 @@ export function checkFrame(g,rows=[.25,.5,.88]){
  throw Error('Bojisko sa nevykreslilo.')
 }
 
-// Prefer an opaque, buffered DOM canvas. Retain the previous two live
-// renderers for devices that fail the first frame or lose a drawing surface.
+// A static ground, live actors and independent type. Keep the buffered path
+// available for phones which fail the first frame or lose a drawing surface.
 export function initialMode(query){
  if(query.has('basic'))return 'frames'
- return query.has('direct')?'direct':'buffer'
+ return query.has('direct')?'direct':query.has('buffer')?'buffer':'layered'
 }
-export const nextMode=mode=>mode==='buffer'?'transfer':mode==='transfer'?'direct':'frames'
+export const nextMode=mode=>mode==='layered'?'buffer':mode==='buffer'?'transfer':mode==='transfer'?'direct':'frames'
 export async function presentWithFallback(mode,attempt,discard){
  for(;;){
   try{await attempt(mode);return mode}

@@ -1,7 +1,7 @@
 // HUD, dial and card layers must also work if OffscreenCanvas is broken.
 export function make(width,height){
  const c=Object.assign(document.createElement('canvas'),{width:Math.ceil(width),height:Math.ceil(height)})
- if(!c.getContext('2d',{willReadFrequently:true}))throw Error('Chýba vrstva plátna.')
+ if(!c.getContext('2d'))throw Error('Chýba vrstva plátna.')
  return c
 }
 export const createRequire=()=>()=>({createCanvas:make,Path2D:globalThis.Path2D})

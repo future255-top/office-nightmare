@@ -2,7 +2,7 @@
 
 ## Postup po v14.5
 
-Aktuálny stav k 30. 12. 2026 je v [súkromnej v17.0](docs/PWA_V17.md). Obe strany majú dlhšie bojové animácie. Po Hydre nasleduje priamo odmena. Pred A5 preveriť tempo a výkon na fyzickom telefóne.
+Aktuálny stav k 30. 12. 2026 je v [súkromnej v18.0](docs/PWA_V18.md). Obe strany majú dlhšie bojové animácie. Po Hydre nasleduje priamo odmena. Prvá úprava výkonu je nasadená. Pred A5 preveriť plynulosť a návrat po snímke na telefóne.
 
 ### Poradie vývoja
 
@@ -10,9 +10,9 @@ Aktuálny stav k 30. 12. 2026 je v [súkromnej v17.0](docs/PWA_V17.md). Obe stra
 |---|---|---|
 | 1 | Animácie hrdinov · A3 | [A3.10](docs/PWA_V15.md) je nasadený a schválený vrátane Veľkej uzávierky R2. Na telefóne ostáva meranie výkonu. |
 | 2 | Animácie bossov · A4 | [Hydra A4.1](v2/lab/a41/README.md) je schválená. [Reakcie hrdinov A4.2](v2/lab/a42/README.md) sú schválené. Schválený je aj [pád Hydry A4.2b R2](v2/lab/a42b/README.md). Používateľ schválil [Keepera a zasadačku A4.3 R1](v2/lab/a43/README.md). [Tlak termínu A4.4 R1](v2/lab/a44/README.md) je schválený. Pri každom ďalšom návrhu použiť [spoločné pohyby a aktuálne kotvy A4.5b](docs/A45B_ANIMACIE.md). Používateľ schválil [Nadčas B A4.5 R1](v2/lab/a45/README.md). [A4.6 · Posledný podpis R1](v2/lab/a46/README.md) je schválený. [A4.9](docs/PWA_V16.md) obsahuje premenu, útoky a obe porážky. [A4.10](docs/PWA_V17.md) upravuje tempo a prechod k odmene. Ostáva meranie na telefóne. |
-| 3 | Víťazstvo a odmeny · A5 | Prechod A4.2b, výber zostavy a odmena R2.2 už nadväzujú na pád Hydry. Po Keeperovi nasleduje výsledok dvoch súbojov. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. |
+| 3 | Víťazstvo a odmeny · A5 | Na pád Hydry nadväzuje priama odmena v spodnom páse bez výberu zostavy. Po Keeperovi nasleduje výsledok dvoch súbojov. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. |
 | 4 | Zvuk · A5 | Zladiť zvuky, hlasy a hudbu s pohybom, zásahmi, pauzou a návratom do menu. |
-| 5 | Výkon a načítavanie · A6 | Po dokončení týchto animácií a zvukov vyskúšať [prednačítanie súboja](BACKLOG.md#prednačítanie-súboja) najprv na úvodnej trojici proti Hydre. Porovnať s východiskom na rovnakom zariadení. Potom preveriť Keepera, ďalšie zostavy, slabšie zariadenie, dlhé hranie, režim s obmedzeným pohybom a návrat z pozadia. Cieľom je plynulých 60 FPS pri zachovaní čitateľnosti a odozvy. |
+| 5 | Výkon a načítavanie · A6 | [Prvá časť prednačítania](BACKLOG.md#prednačítanie-súboja) je v teste v18.0. Zmerať na rovnakom zariadení prvé a opakované zoslanie, čas do prvého ťahu, pamäť a zotavenie po prerušení. Po doplnení zvukov zopakovať pre oboch bossov, rôzne zostavy, dlhé hranie a režim s obmedzeným pohybom. Cieľ v akcii je do 60 FPS pri zachovaní čitateľnosti a odozvy. |
 | **5A** | **[Vizuál všetkých obrazoviek](BACKLOG.md#vizuál-všetkých-obrazoviek)** | Začať sekciami Hrdinovia a Mapa. Skontrolovať všetky ďalšie obrazovky, okná a prechody podľa schváleného menu R6 a bojiska R2.1. Úpravy schváliť a otestovať na mobile pred krokom 6. |
 | 6 | Prvá kompletná verzia · I5 | Prejsť cestu od menu a prológu cez Hydru, odmenu, prvú záchranu a zmenu trojice až po Keepera. Overiť mapu, detaily hrdinov, všetky štyri trojice zo štyroch hrdinov, 16 kariet, uloženie a pokračovanie. Vyskúšať Chrome aj nainštalovanú PWA na Androide, celú obrazovku, dotyk a hranie bez siete. Vyhodnotiť spätnú väzbu pred rozšírením. |
 | 7 | Ďalší hrdinovia · I6 | Po schválení prvej verzie postupne pripraviť Oracle, Hex, Auroru, Volt, Nexus a Nox. Pri každej postave prejsť návrh kariet, pasívnu schopnosť, ulti, ilustrácie, pózy, animácie, zvuky, zostavy a výkon. Umožniť všetkých sedem volieb [prvej záchrany](PROLOGUE_2.0.md). Poradie ďalších záchran bez duplicít ešte schváliť. |

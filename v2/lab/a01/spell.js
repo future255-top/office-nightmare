@@ -1,4 +1,5 @@
 // Dual Σ: two independently projected sources, one contact on the chest plate.
+import {softLight} from '../../live/ambient.mjs'
 import {add,clamp,smooth as S,tau,contact} from './pose.js'
 const {cos,sin,PI}=Math
 const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
@@ -7,7 +8,7 @@ const unit=(a,r)=>[r*cos(a),r*sin(a)]
 const rgba=(rgb,a)=>'rgba('+rgb+','+clamp(a)+')'
 const red='255,35,20',gold='255,156,56',light='255,235,174'
 export function aura(c,[x,y],r,rgb,k=1){
- if(k<=0||r<.2)return
+ if(k<=0||r<.2||softLight(c,x,y,r,rgb,k))return
  const g=c.createRadialGradient(x,y,0,x,y,r)
  g.addColorStop(0,rgba(rgb,k));g.addColorStop(.24,rgba(rgb,k*.64));g.addColorStop(.62,rgba(rgb,k*.18));g.addColorStop(1,rgba(rgb,0))
  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)

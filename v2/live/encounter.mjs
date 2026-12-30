@@ -12,7 +12,7 @@ import {champions,rings} from '../lab/a42b/cheer.mjs'
 import {lights} from '../lab/a2/currents.js'
 import {registered} from '../lab/a43/scene.mjs'
 import {pose,clockwork} from '../lab/a43/keeper.mjs'
-import {roomLight} from '../lab/a43/room.mjs'
+import {floorPainter} from './floor.mjs'
 import {pressure} from '../lab/a44/motion.mjs'
 import {overtime} from '../lab/a45/motion.mjs'
 import {signature,windup} from '../lab/a46/motion.mjs'
@@ -58,18 +58,19 @@ function renderReply(art,runtime,fx,clock,ctx){
 }
 // One set of reusable masks, articulated bodies and small ornament plates.
 // Creating another card or changing the party does not allocate another set.
-export function encounter(make,Path,art,l,face){
+export function encounter(make,Path,art,l,face,terrain){
  const hall=registered(art),cache=new Map()
- const source=[bodies(l,art),bodies(hall.layers,hall.media)]
- const runtime={...hall,boss:clockwork(art.keeper,true,true),heroes:source[1],
-  volley:board(art,{heroes:source[0]}),
+ const floor=floorPainter(terrain,art,bases)
+ const body=bodies(hall.layers,hall.media)
+ const runtime={...hall,boss:clockwork(art.keeper,true,true,art),heroes:body,floor,
+  volley:board(art,{heroes:body,floor}),
   pieces(id,red,create){
    const key=id+Number(red)
    if(!cache.has(key))cache.set(key,create(make,red))
    return cache.get(key)
   }}
- const fight=[partyStage(make,l,art,face),partyStage(make,hall.layers,hall.media,face)]
- const down=creature(l,art.victory,Path),salute=champions(l,art,Path)
+ const fight=partyStage(make,hall.layers,hall.media,face)
+ const down=creature(l,art.victory,Path),salute=champions(hall.layers,art,Path)
  let previous,reply
  return function show(g,s,fx,t,time,reduced,focus,external,ctx){
   if(reduced)time=1.6
@@ -86,14 +87,9 @@ export function encounter(make,Path,art,l,face){
   const action=a&&!a.strike&&t<a.duration?a:null
   const group=a??groupFor(ctx),field=group.field
   const elapsed=s.life.map(hp=>hp?-Infinity:Infinity)
-  const scene={}
-  if(b||s.life.includes(0)){
-   scene.ground=(g,slots)=>{
-    if(b){g.drawImage(art.room,0,79);roomLight(g,time,true)}
-    else g.drawImage(art.office,0,0)
-    bases(g,slots,elapsed)
-   }
-   scene.fallen=(g,p,slots,i)=>source[b].draw(g,p,slots,i,Infinity)
+  const scene={
+   ground:(g,slots)=>floor(g,b,slots,elapsed,time),
+   fallen:(g,p,slots,i)=>body.draw(g,p,slots,i,Infinity)
   }
   const age=t-a?.killAt
   if(b){
@@ -117,8 +113,7 @@ export function encounter(make,Path,art,l,face){
     scene.actors=(g,p)=>{rings(g,age,group,s.life);salute(g,p,age,group,s.life)}
    scene.lights=(g,p,active)=>fade(g,lit,h=>lights(h,p,active))
   }
-  fight[b](g,s,action,t,time,reduced,focus,external,ctx,
-   b||falling||s.life.includes(0)?scene:undefined)
+  fight(g,s,action,t,time,reduced,focus,external,ctx,scene)
   if(falling&&!b){
    g.save();g.beginPath();g.rect(0,79,1672,507);g.clip()
    g.translate(...bossShift(group,false));embers(g,age);g.restore()

@@ -7,21 +7,22 @@ import {player,playbackClock} from '../live/frames.mjs'
 test('Normal and direct fight links prefer live effects. Only basic opts in to frames.',()=>{
  for(const path of ['boj.html','boj-142.html','boj-143.html','hra-143.html','boj-144.html','hra-144.html','boj-145.html','hra-145.html','?boj=1']){
   const q=new URL(path,'https://game.invalid/').searchParams
-  assert.equal(initialMode(q),'buffer')
+  assert.equal(initialMode(q),'layered')
  }
+ assert.equal(initialMode(new URLSearchParams('buffer')),'buffer')
  assert.equal(initialMode(new URLSearchParams('direct')),'direct')
  assert.equal(initialMode(new URLSearchParams('basic')),'frames')
 })
 
 test('Try all live paths before switching to images when the surface is black',async()=>{
- for(const last of ['buffer','transfer','direct','frames']){
+ for(const last of ['layered','buffer','transfer','direct','frames']){
   const seen=[],dropped=[]
-  const result=await presentWithFallback('buffer',mode=>{
+  const result=await presentWithFallback('layered',mode=>{
    seen.push(mode)
    if(mode!==last)throw Error('black')
   },(e,m)=>dropped.push(m))
   assert.equal(result,last)
-  assert.deepEqual(seen,['buffer','transfer','direct','frames'].slice(0,seen.indexOf(last)+1))
+  assert.deepEqual(seen,['layered','buffer','transfer','direct','frames'].slice(0,seen.indexOf(last)+1))
   assert.deepEqual(dropped,seen.slice(0,-1))
  }
  await assert.rejects(presentWithFallback('frames',()=>{throw Error('art')},assert.fail),/art/)

@@ -1,3 +1,4 @@
+import {plate} from '../../v2/live/plates.mjs'
 import {artId,shiftAt} from '../../v2/live/space.mjs'
 // Independent articulated pieces traced on the original transparent Elixir
 // combat sprite. The boots and legs always use the same world transform.
@@ -20,23 +21,29 @@ const parts={
 // The same decoded illustration appears in the idle and reaction layers
 // in both rooms. Cut it once, release it with its owning set of images.
 const shared=new WeakMap()
-function healer(art){
- if(shared.has(art))return shared.get(art)
+export function split(art){
  const cache={}
  for(const [id,d] of Object.entries(parts)){
   const c=make(art.width,art.height),g=c.getContext('2d')
   g.clip(new Path2D(d));g.drawImage(art,0,0)
   cache[id]=c
  }
+ return cache
+}
+function healer(media){
+ const art=media.tiles||media.elixir
+ if(shared.has(art))return shared.get(art)
+ const cache=media.tiles?null:split(art)
+ const draw=(g,name)=>cache?g.drawImage(cache[name],0,0):plate(media,'care-'+name,g)
  const paint=(g,m)=>{
   g.save();g.translate(...project([0,0]));g.scale(scale,scale)
   const put=(name,base,loc,ang)=>{
-   g.save();g.translate(...loc);g.rotate(ang);g.translate(-base[0],-base[1]);g.drawImage(cache[name],0,0);g.restore()
+   g.save();g.translate(...loc);g.rotate(ang);g.translate(-base[0],-base[1]);draw(g,name);g.restore()
   }
   function joint([x,y],w,h,c,angle=0){
    g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,angle,0,tau);g.fill()
   }
-  g.drawImage(cache.legs,0,0)
+  draw(g,'legs')
   joint([241,290],52,17,'#24341f',-.169)
   joint([296,333],35,54,'#243221')
   joint(m.head,37,29,'#533020')
@@ -60,7 +67,7 @@ const pants=[
  'M1206 450Q1232 442 1258 450L1277 469L1293 492L1257 503L1224 493L1180 504L1178 480Z'
 ]
 export function actors(l,art){
- const drawing=cast(l),elixir=healer(art.elixir)
+ const drawing=cast(l),elixir=healer(art)
  const lower=pants.map(d=>{
   if(!d)return
   const p=new Path2D(d)
@@ -73,7 +80,7 @@ export function actors(l,art){
   if(id===3)elixir(g,p.elixir)
   else{
    if(id!==1){
-    lower[id](g)
+    if(!l.fullLegs)lower[id](g)
     for(const f of l.feet.slice(id,id+2))f(g)
    }
    ;[drawing.guard,drawing.man,drawing.mage][id](g,[p.aegis,p.chronos,p.ember][id])

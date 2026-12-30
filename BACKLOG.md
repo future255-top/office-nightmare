@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
+
+- [x] [OPT.1 až OPT.6](docs/PWA_V18.md) Zmerať starú a novú verziu, odstrániť kópiu obrazu, vopred pripraviť podklady, rozdeliť vrstvy, ošetriť dlhé prestávky a prispôsobiť efekty pri záťaži.
+- [x] Zjednotiť podlahu pri zmene ťahu. Porovnať obe arény aj bez vstupu a pri zmene detailu.
+- [x] Odobrať obdĺžnik pri zmene voľby v prológu. Vyskúšať všetkých sedem kryštálov a návrat k prvej voľbe.
+- [ ] V Chrome a nainštalovanej PWA na fyzickom Androide zopakovať prvý boj, prvé aj ďalšie ulti, snímku obrazovky, návrat z pozadia a dlhšiu hru. Zaznamenať verziu pri FPS, prípadný výpadok obrazu a čas zotavenia. Pri pretrvávajúcom trhaní porovnať rovnaký okamih v priamom a záložnom režime.
+
 ## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
 
 - [x] Zapísať schválenie 02 R4, priebeh porážky, prípravu predlôh, filmové tempo a samostatnú kontrolu kvality do [plánu scén](docs/8A_PLAN_SCEN.md). Rozpísať návrhy pre všetkých desať bossov.
@@ -225,7 +232,7 @@
 
 ## Prednačítanie súboja
 
-Požiadavka z 30. 12. 2026 je otvorená. [Verzia 14.5](docs/PWA_V14.md) už pripravuje vybrané efekty z úvodnej ruky. Cieľom je obmedziť trhnutie aj pri prvom použití ďalších schopností bez zbytočného čakania pred bojom. Podľa [plánu po v14.5](ROADMAP_2.0.md#postup-po-v145) najprv odmeriame súčasný výkon. Prednačítanie rozšírime v A6, keď budú hotové animácie a zvuky prvých dvoch súbojov.
+Prvá časť je v [teste v18.0](docs/PWA_V18.md). Menu a prológ pripravujú grafiku pred bojom, štart súboja zahŕňa úvodnú ruku a dostupné ulti. Dlhá hudba sa prehráva priebežne. Ďalšie kroky A6 zahŕňajú meranie času do prvého ťahu a pamäte na Androide aj doplnenie budúcich zvukov. Nová načítavacia obrazovka nie je súčasťou vydania.
 
 - [ ] **Zmerať východiskový stav.** Pri rovnakom rozdaní zaznamenať čas od stlačenia „Do boja“ po prvý možný ťah, prvé aj ďalšie použitie kúzla a počet snímok dlhších ako 50 ms. Porovnať čerstvé spustenie a opakovaný súboj.
 - [ ] **Vybrať obsah podľa súboja.** Pripraviť arénu, aktuálneho bossa a jeho útoky, vybranú trojicu, jej pózy, dostupné karty, kúzla, ulti, zvuky, hlasy a hudbu. Pre súboj držať v operačnej pamäti len potrebné podklady. Zachovať súbory na hranie bez siete.

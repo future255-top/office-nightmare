@@ -133,7 +133,7 @@ export function imageBoard(root,art,book){
    text(795+dx,209+dy,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'17.0  ·  Snímky  Ⅱ',19)
+  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'18.0  ·  Snímky  Ⅱ',19)
   if(target==='boss')text(489+dx,357+dy,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27

@@ -75,17 +75,17 @@ export function playbackClock(tick,host=window){
    // A visible canvas can also stall on mobile. Let the first callback
    // win, never advance twice, and use one time origin for both sources.
    let pending=true,timer
-   const fire=assisted=>{
+   const fire=(assisted,stamp)=>{
     if(!pending)return
     stop()
-    tick(host.performance.now(),assisted)
+    tick(host.performance.now(),assisted,stamp)
    }
-   const id=host.requestAnimationFrame(()=>fire(false))
+   const id=host.requestAnimationFrame(stamp=>fire(false,stamp))
    if(watch){
-    // Include composition in the 30 Hz deadline. Do not add a full frame
+    // Include composition in the watchdog deadline. Do not add a full frame
     // of delay after doing the work, or spin if a heavy effect overruns it.
     const spent=started?host.performance.now()-started:0
-    timer=host.setTimeout(()=>fire(true),Math.max(4,Math.ceil(1000/30-spent)))
+    timer=host.setTimeout(()=>fire(true),Math.max(4,Math.ceil((typeof watch==='number'?watch:1000/30)-spent)))
    }
    cancel=()=>{
     pending=false

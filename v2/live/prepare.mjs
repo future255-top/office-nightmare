@@ -1,3 +1,4 @@
+import {register} from './ambient.mjs'
 import {action,context,over} from './combat.mjs'
 import {motif} from './motifs.mjs'
 import {impact,launch,magic} from './effects.mjs'
@@ -6,14 +7,19 @@ import {streams} from '../../docs/simulations/a32-spell.mjs'
 
 // Warm the effects actually present in the opening hand. Only the tiny
 // scratch surface sees them. No cast is sent to the controller or saved.
-export function warmHand(make,face,run,now=()=>performance.now(),actors=null,first=null){
+export function warmHand(make,face,run,now=()=>performance.now(),actors=null,first=null,art={}){
  if(run.reward||over(run.s))return 0
  const start=now(),s=structuredClone(run.s),ctx=context(run)
  const scratch=make(224,126),g=scratch.getContext('2d')
+ // Touch each active sheet once, away from the visible stage. This also
+ // requests the first texture upload in hardware-accelerated browsers.
+ register(g,art.glows,false,art.tiles)
+ for(const image of [art.fire,art.glows,art.tiles,art.ulti])if(image)g.drawImage(image,0,0,32,24)
  g.scale(224/1672,126/941)
  const seen=new Set(),aim=ctx.a.indices(s)[0]
- const label=key=>motif({id:key.startsWith('!')?key:ctx.a.active(key)})
+ const label=key=>motif({id:key.startsWith('!')?'!'+ctx.a.slots[+key[1]]:ctx.a.active(key)})
  const keys=s.hand.slice().sort((x,y)=>Number(label(y).family==='time')-Number(label(x).family==='time'))
+ if(actors)keys.push(...ctx.a.slots.map((_,i)=>'!'+i))
  if(first)keys.unshift(first)
  for(const key of keys){
   const style=label(key),kind=actors||style.family==='time'?style.name:'burst'

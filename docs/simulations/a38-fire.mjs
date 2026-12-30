@@ -4,6 +4,7 @@ import {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI
   zero,rgb,glint,line,arc,curve} from './a37-jewels.mjs'
 export {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI,
   zero,rgb,glint,line,arc,curve}
+import {economical,hotRing} from '../../v2/live/ambient.mjs'
 import {tongue,ash} from '../../v2/live/fire-plates.mjs'
 export const red='255,29,2',flame='255,81,1',gold='255,164,9',sun='255,222,107'
 export function shine(g,p,r,k=1){
@@ -109,6 +110,7 @@ export function arrow(g,o,r,d,wide=false){
 }
 export function spurt(g,o,dt,r,count=31,span=.52){
  if(dt<0||dt>span)return
+ if(economical(g)&&count>18)count=Math.ceil(count*.61)
  const v=dt/span,k=(1-v)**1.21
  if(k<.0005)return
  g.save();g.translate(...o);g.globalAlpha*=k
@@ -149,6 +151,7 @@ export function emberRing(g,x,y,w,k,t){
  if(w<.4||k<.001)return
  g.save();g.globalAlpha*=k;g.translate(x,y);g.scale(1,.129)
  g.globalCompositeOperation='lighter'
+ if(hotRing(g,w,t)){g.restore();return}
  aura(g,zero,w*1.42,red,.75)
  for(let i=0;i<5;i++){
   const theta=1.2566*i+t*.9

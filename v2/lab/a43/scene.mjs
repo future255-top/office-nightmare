@@ -10,6 +10,7 @@ import {pose,place} from '../../../docs/simulations/a39-actions.mjs'
 import {formation,groupFor,liftAt,artId} from '../../live/space.mjs'
 import {handLight} from '../a42/scene.mjs'
 import {clockwork} from './keeper.mjs'
+import {plate} from '../../live/plates.mjs'
 import {roomLight} from './room.mjs'
 
 export async function assets(dir){
@@ -56,8 +57,7 @@ export function interfaceLayer(art,take,key){
 // The original hip tiles include a triangle of the blue Open Space floor
 // between each pair of trouser legs. Use the same registered artwork with
 // a single silhouette all the way from belt to soles in the new room.
-export function registered(art){
- const layers=prepared(art)
+export function legArt(art){
  const shape=[
   'M408 442Q432 434 457 446L497 486L518 544L510 549Q535 556 534 568L533 573Q504 578 477 577L478 561L466 560L460 534L461 510L433 476L391 538L393 540L382 552L373 547Q377 553 374 565L372 568Q353 573 334 568Q334 547 347 540L348 533L354 516L361 512L383 486L397 460Z',
   'M1207 448Q1233 441 1258 450L1295 486L1306 505L1312 508L1318 519L1311 525L1318 534L1324 549L1338 562L1339 571L1322 571L1301 574L1300 555L1297 541L1291 534L1282 537L1276 524L1277 519L1232 475L1190 522L1193 528L1183 542L1172 537L1167 557L1168 572L1148 573L1126 571L1127 562L1143 549L1147 533L1154 528L1148 525L1154 512L1159 512L1167 491Z'
@@ -65,11 +65,17 @@ export function registered(art){
  const legs=make(W,590),v=legs.getContext('2d')
  for(const [j,d] of shape.entries()){
   v.save();v.clip(new Path2D(d));v.drawImage(art.arena,0,0);v.restore()
-  const x=j?1120:330
-  layers.feet[j*2]=g=>g.drawImage(legs,x,434,226,149,x,434,226,149)
+ }
+ return legs
+}
+export function registered(art){
+ const layers=prepared(art),legs=art.tiles?null:legArt(art)
+ layers.fullLegs=true
+ for(const [j,x] of [330,1120].entries()){
+  layers.feet[j*2]=legs?g=>g.drawImage(legs,x,434,226,149,x,434,226,149):g=>plate(art,'legs-'+j,g,x,434)
   layers.feet[j*2+1]=()=>{}
  }
- return {layers,media:{...art,arena:legs}}
+ return {layers,media:art}
 }
 export function stage(art,take=entry(),key=null){
  const {run}=take,group=groupFor(take.ctx)

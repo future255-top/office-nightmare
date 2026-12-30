@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
+
+V [súkromnej HTML hre v18.0](docs/PWA_V18.md) sa grafika prvého boja pripravuje už v menu a prológu. Podlaha pri Hydre ostáva rovnaká pri zmene ťahu. Výber záchrany zvýrazní iba kryštál a menovku. Overené v prehliadači vrátane prechodu cez odmenu ku Keeperovi. Ostáva odozva na fyzickom telefóne najmä po snímke obrazovky.
+
 ## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
 
 Schválené sú oba prológy vrátane [Prvej záchrany R4](docs/8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4). Pri ďalšej výrobe nasleduje 03 s Hydrou. Plán obsahuje osudy bossov po boji a postup kontroly kvality. Tento krok upravuje iba dokumentáciu.

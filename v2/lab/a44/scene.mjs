@@ -57,10 +57,10 @@ export function response(art,take,move,routes,cast,foreground){
   // Cover subpixel seams at both HUD boundaries at fractional scales.
   if(runtime){g.beginPath();g.rect(0,79,width,507);g.clip()}
   else{g.fillStyle='#061327';g.fillRect(0,0,width,H)}
-  g.drawImage(art.room,0,79)
-  roomLight(g,time,!!runtime)
+  if(runtime?.floor)runtime.floor(g,1,a,elapsed,time)
+  else{g.drawImage(art.room,0,79);roomLight(g,time,!!runtime)}
   g.save();g.beginPath();g.rect(0,79,width,507);g.clip()
-  bases(g,a,elapsed)
+  if(!runtime?.floor)bases(g,a,elapsed)
   if(active){
    g.fillStyle=rgb('12,3,17',.286*W(d,-.72,-.422,-.01,.465))
    g.fillRect(0,79,width,507)

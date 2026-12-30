@@ -1,3 +1,8 @@
+import {storyChoice} from './story-choice.mjs'
+import {plateSheet} from './plates.mjs'
+import {bakePlates} from './bake-plates.mjs'
+import {glowSheet} from './ambient.mjs'
+import {bakeAmbient} from './bake-ambient.mjs'
 import {artwork,bossFiles} from './boot.mjs'
 // Run from v2 after npm ci. Supply the PWA distribution with its existing manifest and icons.
 import {build} from 'vite'
@@ -21,7 +26,9 @@ for(const [id,file] of Object.entries(bossFiles)){
  copyFileSync(resolve(source),resolve(dest,'combat14',file))
 }
 bakeFire(resolve(dest,'combat14'))
+bakeAmbient(resolve(dest,'combat14'))
 const packed=await bake(resolve(dest,'combat14'))
+packed.cuts=await bakePlates(resolve(dest,'combat14'))
 writeFileSync(resolve(dest,'combat14/rig-142.json'),JSON.stringify(packed))
 const spells=resolve(dest,'combat14/spells-16')
 mkdirSync(spells,{recursive:true})
@@ -32,12 +39,16 @@ const live={
   if(['node:url','node:path','node:module','node:assert/strict','node:fs'].includes(id))return resolve('live/platform.mjs')
  },
  transform(src,id){
+  if(id===resolve('src/story-menu.js'))return src.replace('story02/index.html','story02/pick-18.html')
   if(id.endsWith('/k2-board.mjs')){
    // Text has an explicit maxWidth on Chrome. Font metrics differ from the offline type specimen.
    return src.replace(/ assert\(\(small\?g.measureText[^\n]+/,'').replace(/ assert\(size>=25[^\n]+/,'')
      .replace("'Noto Sans')+'\"'","'Noto Sans')+'\",sans-serif'")
   }
   if(id===resolve('src/battle-ui.js'))return src
+   // Live battles stream only their existing music. Do not decode the
+   // unused legacy effects and voices on the first input.
+   .replace('audio=createGameAudio({storage,','audio=createGameAudio({storage,preload:!liveMode,')
    .replace('renderer=mountIllustratedRenderer(', "renderer=liveMode?{dispose(){}}:mountIllustratedRenderer(")
    .replace('function render(){', 'const liveMode=!new URLSearchParams(location.search).has("classic");\nfunction render(){if(liveMode)return;')+`
 import {install} from '../live/controller.mjs'
@@ -50,10 +61,11 @@ install({packed:${JSON.stringify(packed)},book:${JSON.stringify(book)},audio,ful
 await build({plugins:[live],logLevel:'warn'})
 for(const p of ['assets','audio','story02'])cpSync(resolve(core,p),resolve(dest,p),{recursive:true})
 const storyPath=resolve(dest,'story02/index.html')
-writeFileSync(storyPath,readFileSync(storyPath,'utf8')
+writeFileSync(storyPath,storyChoice(readFileSync(storyPath,'utf8'))
  .replace(/const g=sheet\.getContext\('2d'\);(?!if\(!g\)return;)/,"const g=sheet.getContext('2d');if(!g)return;")
  .replace(/function effects\(t,z=1\)\{(?!if\(!c\)return;)/,'function effects(t,z=1){if(!c)return;'))
-const files=['hra-17.html','boj-17.html','hra-16.html','boj-16.html','hra-15.html','boj-15.html','hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
+copyFileSync(storyPath,resolve(dest,'story02/pick-18.html'))
+const files=['hra-18.html','boj-18.html','hra-17.html','boj-17.html','hra-16.html','boj-16.html','hra-15.html','boj-15.html','hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
 const manifest=existsSync(resolve(dest,'manifest.webmanifest'))
 for(const path of files){
  const page=readFileSync(resolve(core,'playtest.html'),'utf8')
@@ -61,10 +73,10 @@ for(const path of files){
 }
 
 const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(dir.startsWith(core)?core:dest,resolve(dir,e.name))])
-for(const dir of ['assets','audio','story02'])files.push(...walk(resolve(core,dir)))
+for(const dir of ['assets','audio','story02'])files.push(...walk(resolve(core,dir)).map(f=>f==='story02/index.html'?'story02/pick-18.html':f))
 // Keep previous online assets available to existing tabs, but never download
 // obsolete atlases or intermediate output into a fresh release's offline cache.
-const runtime=new Set([sheet,'rig-142.json',...Object.values(bossFiles),...Object.values(artwork.canvas),...Object.values(artwork.images),
+const runtime=new Set([plateSheet,glowSheet,sheet,'rig-142.json',...Object.values(bossFiles),...Object.values(artwork.canvas),...Object.values(artwork.images),
  ...Object.values(book.clips).flatMap(c=>c.files)])
 files.push(...Array.from(runtime,f=>'combat14/'+f))
 if(manifest)files.push('manifest.webmanifest','icon-192.png','icon-512.png')
@@ -72,6 +84,6 @@ const hash=createHash('sha256')
 const worker=readFileSync('src/offline-worker.js','utf8')
 hash.update(worker)
 for(const file of files.sort())hash.update(file+'\0').update(readFileSync(resolve(dest,file)))
-const release='v17.0-'+hash.digest('hex').slice(0,14)
+const release='v18.0-'+hash.digest('hex').slice(0,14)
 writeFileSync(resolve(dest,'sw.js'),worker.replace('__RELEASE__',JSON.stringify(release)).replace('__FILES__',JSON.stringify(files)))
 console.log(release,files.length)
