@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Plán po v14.5
+
+Hráč potvrdil ostré texty a plynulé animácie pri bežnom hraní. Pri hre ihneď po vytvorení snímky obrazovky pozoruje spomalenie. Meranie A3.5h ostáva otvorené. Do [backlogu](BACKLOG.md#prednačítanie-súboja) pribudla príprava vybraného súboja a krátka načítavacia obrazovka. [Ďalší krok](ROADMAP_2.0.md#postup-po-v145) je ukážka Validácie dát pre Aegis. Súkromná verzia ostáva v14.5.
+
 ## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
 
 Útočnú ulti Chronosa a Ember potvrdíš ťuknutím na bossa. Pri ochrane Aegis ťukni na živého spojenca. Bočné tlačidlo nahradil pokyn k cieľu. Karty, mená, lišty a čísla zásahov sa v hlavnom režime kreslia oddelene od pohyblivej scény. Hra pri načítaní pripraví efekty z úvodnej ruky a po skrytí zastaví hodiny súboja. Cena ulti, priebeh ťahu, profil v14 a plné animácie zostali zachované.

@@ -1,5 +1,31 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## Postup po v14.5
+
+Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. Najbližší výstup je samostatná ukážka **Aegis – Validácia dát**. Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
+
+### Prvé dva súboje
+
+1. **A3 · Aegis.** Z kryštálu pri dlani sa poskladá štít na vybranom živom hrdinovi. Ukázať ochranu seba aj spojenca a obe úrovne Validácie dát (8 a 10 bodov štítu). Potom po jednom pripraviť Úder štítom, Záložnú kópiu, Zastupovanie a ulti Nedobytný archív. Skontrolovať odozvu pasívnej schopnosti Pamäť kryštálu.
+2. **A3 · Ember.** Odlíšiť oslabenie, horenie, zásah po bloku a ochranu tímu. Nasledujú Chybná formula, Prehriatie, Tepelná poistka, Krycí oheň a ulti Kolaps serverovne. Overiť Žeravé jadro aj súhru s ostatnými kartami.
+3. **A3 · Elixir.** Pripraviť Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, ulti Núdzová obnova a odozvu Druhej dávky. Skontrolovať pokrytie všetkých 16 kariet prvých štyroch hrdinov vrátane vylepšení. Elixir je prvá skúška štvrtej postavy. V kampani sa jej záchrana po Hydre viaže na hráčovu voľbu v prológu č. 2.
+4. **A4 · Excel Hydra a Deadline Keeper.** Doladiť útoky z jednotlivých hláv Hydry, ochranu a prerušenie. Overiť finálny vzhľad Keepera, arénu, pózy, fázy a načasovanie útokov. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie.
+5. **A5 · Výsledok boja a zvuk.** Prepojiť porážku bossa, víťazstvo a odmeny R2.2 bez zmeny mierky postáv. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. Zladiť zvuky, hlasy a hudbu s pohybom, zásahmi, pauzou a návratom do menu.
+6. **A6 · Výkon.** Po dokončení týchto animácií a zvukov vyskúšať [prednačítanie súboja](BACKLOG.md#prednačítanie-súboja) najprv na úvodnej trojici proti Hydre. Porovnať s východiskom na rovnakom zariadení. Potom preveriť Keepera, ďalšie zostavy, slabšie zariadenie, dlhé hranie, režim s obmedzeným pohybom a návrat z pozadia. Cieľom je plynulých 60 FPS pri zachovaní čitateľnosti a odozvy.
+
+### Od prvej záchrany po vydanie
+
+7. **I5 · Prvá ucelená verzia.** Prejsť cestu od menu a prológu cez Hydru, odmenu, prvú záchranu a zmenu trojice až po Keepera. Overiť mapu, detaily hrdinov, všetky štyri trojice zo štyroch hrdinov, 16 kariet, uloženie a pokračovanie. Vyskúšať Chrome aj nainštalovanú PWA na Androide, celú obrazovku, dotyk a hranie bez siete. Vyhodnotiť spätnú väzbu pred rozšírením.
+8. **I6 · Ďalší hrdinovia.** Po schválení prvej verzie postupne pripraviť Oracle, Hex, Auroru, Volt, Nexus a Nox. Pri každej postave prejsť návrh kariet, pasívnu schopnosť, ulti, ilustrácie, pózy, animácie, zvuky, zostavy a výkon. Umožniť všetkých sedem volieb [prvej záchrany](PROLOGUE_2.0.md). Poradie ďalších záchran bez duplicít ešte schváliť.
+9. **I6 · Kampaň.** S novými hrdinami postupne dopĺňať [bossov 3 až 10](BOSSES.md), arény, vlastné útoky, príbehové prechody, odmeny a mapu so skrytými ďalšími súpermi. Po 3., 6. a 9. bossovi zaradiť [kuchynku](docs/K2_9_KUCHYNKA.md) s voľbou medzi úplným uzdravením tímu a vylepšením jednej karty. Skontrolovať zranenia, návrat padlých, uloženie a dokončenie kampane.
+10. **Celá hra a distribúcia.** Preveriť náročnosť, dostupné zostavy, všetky animácie, pamäť a prechody naprieč kampaňou. Zopakovať testy po aktualizácii a bez siete. Na priebežné hranie ponechať súkromnú PWA cez Chrome. Pre [Android](docs/ANDROID_APP_2.0.md) samostatne preveriť aktualizáciu testovacieho APK a zachovanie postupu. Pred prípadným vydaním cez Google Play skontrolovať práva ku grafike a zvukom, podpis a balík AAB.
+
+Rozšírenia I7 ako výbava, ďalšie režimy náročnosti, kombá a štatistiky ostávajú na samostatné rozhodnutie. Tento plán nemení pravidlá hry ani neschvaľuje nové nasadenie.
+
+### Ako budeme postupovať pri každej zmene
+
+Pri každej karte najprv ukázať samostatnú [animáciu](docs/ANIMACIE_2.0.md). Zachovať vlastné gesto a skutočný cieľ aj pri inej zostave alebo páde spojenca. Po schválení vzhľadu a zálohe zapojiť efekt do existujúcej hry. Otestovať obe úrovne, dotyky, zhodu účinku s animáciou aj bez nej a výkon. Po každom podbloku uložiť výsledky, otvorené body a commit na GitHub. Nasadenie súkromnej verzie riešiť osobitne po dohode.
+
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
 Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.

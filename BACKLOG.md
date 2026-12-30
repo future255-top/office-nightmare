@@ -1,5 +1,18 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## Prednačítanie súboja
+
+Požiadavka z 30. 12. 2026 je otvorená. [Verzia 14.5](docs/PWA_V14.md) už pripravuje vybrané efekty z úvodnej ruky. Cieľom je obmedziť trhnutie aj pri prvom použití ďalších schopností bez zbytočného čakania pred bojom. Podľa [plánu po v14.5](ROADMAP_2.0.md#postup-po-v145) najprv odmeriame súčasný výkon. Prednačítanie rozšírime v A6, keď budú hotové animácie a zvuky prvých dvoch súbojov.
+
+- [ ] **Zmerať východiskový stav.** Pri rovnakom rozdaní zaznamenať čas od stlačenia „Do boja“ po prvý možný ťah, prvé aj ďalšie použitie kúzla a počet snímok dlhších ako 50 ms. Porovnať čerstvé spustenie a opakovaný súboj.
+- [ ] **Vybrať obsah podľa súboja.** Pripraviť arénu, aktuálneho bossa a jeho útoky, vybranú trojicu, jej pózy, dostupné karty, kúzla, ulti, zvuky, hlasy a hudbu. Pre súboj držať v operačnej pamäti len potrebné podklady. Zachovať súbory na hranie bez siete.
+- [ ] **Rozložiť prácu.** Najprv pripraviť obraz bojiska, úvodnú ruku a prvé akcie. Ďalšie efekty a krátke zvuky spracovať po dávkach podľa dostupnej pamäte, dlhú hudbu načítavať priebežne. Po boji uvoľniť nepotrebné podklady. Príprava nesmie zahrať kartu, spustiť zvuk ani zmeniť uloženú pozíciu.
+- [ ] **Navrhnúť krátku načítavaciu obrazovku.** Pri citeľnom čakaní ukázať schválenú ilustráciu aktuálneho bossa alebo arény, stručný herný tip a skutočný priebeh prípravy. Neodhaliť zamknutých bossov. Pri rýchlom štarte obrazovku preskočiť, po pripravení boja ihneď povoliť ťah. Vzhľad najprv predložiť na schválenie.
+- [ ] **Ošetriť slabší telefón a chyby.** Obmedziť rozsah prípravy pri nedostatku pamäte. Chýbajúci voliteľný zvuk nesmie blokovať súboj. Pri chybe dôležitého súboru umožniť nový pokus bez straty postupu.
+- [ ] **Porovnať výsledok na telefóne.** V Chrome a v nainštalovanej PWA prejsť rovnaký test pred zmenou aj po nej, online aj bez siete. Overiť prvé zoslanie vrátane ulti, dotyky, ostrosť textu, plné animácie, opakované súboje a vývoj spotreby pamäte. Zaznamenať, či menej trhnutí vyváži prípadné dlhšie čakanie.
+
+**Samostatné meranie A3.5h.** Podľa hráča je bežný boj vo v14.5 plynulý. Spomalenie sa prejaví pri hre ihneď po vytvorení snímky obrazovky. Porovnať rovnakú akciu bez snímky, hneď po nej a po návrate z pozadia. Zmerať čas zotavenia aj pri opakovaní už použitého kúzla. Príčina zatiaľ nie je potvrdená.
+
 ## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
 
 - [x] Potvrdiť útočné ulti na bossovi a tímovú ochranu na živom spojencovi. Ošetriť nesprávny cieľ, výmenu hrdinu, návrat, dvojitý dotyk a pôvodné miesto tlačidla.

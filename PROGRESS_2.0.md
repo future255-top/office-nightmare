@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Plán po v14.5
+
+Aktívny herný bod je A3.5h. Záloha pred úpravou dokumentácie je na vetve `backup/v2-before-preload-plan-145-9b518498`. Hráč potvrdil ostrosť textov a plynulé animácie, pri okamžitom pokračovaní po snímke obrazovky ešte hlási spomalenie. Tento prípad odmerať zvlášť. [Prednačítanie súboja](BACKLOG.md#prednačítanie-súboja) je otvorená úloha pre A6 po príprave animácií a zvukov prvých dvoch súbojov.
+
+Pokračovať podľa [plánu po v14.5](ROADMAP_2.0.md#postup-po-v145) ukážkou [Validácie dát](docs/K2_2_AEGIS.md) na Aegis aj na spojencovi. Schválenie animácie, zapojenie do živého boja a skúška na telefóne zostávajú samostatné kroky. Kód hry a nasadenie sú bez zmien.
+
 ## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
 
 Útočnú ulti Chronosa a Ember potvrdíš ťuknutím na bossa. Pri ochrane Aegis ťukni na živého spojenca. Bočné tlačidlo nahradil pokyn k cieľu. Karty, mená, lišty a čísla zásahov sa v hlavnom režime kreslia oddelene od pohyblivej scény. Hra pri načítaní pripraví efekty z úvodnej ruky a po skrytí zastaví hodiny súboja. Cena ulti, priebeh ťahu, profil v14 a plné animácie zostali zachované.

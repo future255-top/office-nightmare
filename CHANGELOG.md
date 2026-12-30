@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Plán po v14.5
+
+Do [backlogu](BACKLOG.md#prednačítanie-súboja) pribudlo prednačítanie vybraného súboja, návrh krátkej načítavacej obrazovky a porovnanie výkonu na telefóne. [Plán vývoja](ROADMAP_2.0.md#postup-po-v145) uvádza poradie od Validácie dát po dokončenie kampane a prípravu vydania. Zmenila sa iba dokumentácia. Hrateľná verzia ostáva v14.5.
+
 ## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
 
 Útočnú ulti Chronosa a Ember potvrdíš ťuknutím na bossa. Pri ochrane Aegis ťukni na živého spojenca. Bočné tlačidlo nahradil pokyn k cieľu. Karty, mená, lišty a čísla zásahov sa v hlavnom režime kreslia oddelene od pohyblivej scény. Hra pri načítaní pripraví efekty z úvodnej ruky a po skrytí zastaví hodiny súboja. Cena ulti, priebeh ťahu, profil v14 a plné animácie zostali zachované.
