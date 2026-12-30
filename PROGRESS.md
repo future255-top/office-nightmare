@@ -10,6 +10,8 @@ Schválená bola aj sada Elixir R1. V [súkromnej v15.0](docs/PWA_V15.md) sú za
 
 V [pláne príbehu](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je zaznamenaný konflikt medzi Architektom a hrdinami, ktorí chcú zachrániť svojich kolegov. PZP zostáva v úvode V4. U18–U19 čakajú na posúdenie.
 
+Doplnená Chronosova odpoveď Architektovi. Výber scény zostáva otvorený.
+
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 Schválené sú U01–U17 vrátane opravy Nox v U16 R2. Na posúdenie sú [posledné dva zábery s Chronosom](PROLOGUE_2.0.md) a súkromný prehľad všetkých 19 obrazov. Pôvodný prológ aj hra ostávajú bez zmeny.

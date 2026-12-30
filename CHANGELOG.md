@@ -11,6 +11,8 @@
 
 Spresnená motivácia Architekta v [pláne kampane](PROLOGUE_2.0.md#príbehové-scény-v-kampani) a v kroku 8A. Schválené dialógy, zábery a hra ostávajú bez zmeny.
 
+Do plánu kampane pribudla Chronosova replika o tom, že ľudia sa dokážu zo svojich chýb poučiť.
+
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 Zaznamenané schválenie U12–U17 vrátane U16 R2. Pribudli [dva návrhy pri Chronosovom stole](PROLOGUE_2.0.md) a súkromný náhľad celého úvodu s 19 záložkami. Hra, strih V3 aj hudba ostávajú nezmenené.
