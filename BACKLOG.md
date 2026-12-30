@@ -1,19 +1,26 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.6 · Posledný podpis R1
+
+- [x] Po schválení Nadčasu B pripraviť [Posledný podpis R1](v2/lab/a46/README.md). Ukázať účinok poradia dvoch kariet, liečenie inej postavy, spoločný odraz a druhú fázu.
+- [x] Overiť jeden zásah na každého živého, skutočného držiteľa, útok bez zahrania karty, presun postáv, samostatný zdroj a prerušenie horiacim účinkom. Opraviť pretrvávajúci oznam o cene ďalšieho ťahu po skončení boja.
+- [ ] Posúdiť označenie držiteľa, ťah perom, rozlíšenie pečatí a okamih dopadu.
+- [ ] Po schválení R1 pripraviť prechod Keepera do druhej fázy pri najbližšom avíze od 68 HP nadol. Potom samostatne jeho porážku.
+
 ## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
 
 - [x] Zapísať [trvalé pravidlo](docs/A45B_ANIMACIE.md) pre obe strany. Jedna sekvencia môže obslúžiť viac kariet, postáv aj rozostavení. Zachovať pôvodné výtvarné motívy.
 - [x] Oddeliť telo, miesto a účinok v živom vykresľovaní a ukážkach A4.1 až A4.5. Preveriť samostatný bod, posun v oboch osiach, obsadenie inej pozície, odraz, zásah, vyradenie a rôzne príčiny smrti Hydry.
 - [x] Vypustiť samostatné sady snímok pre posunutých kúzelníkov. Preveriť aj náhradné prehrávanie a dotyk.
 - [ ] Pri každom novom hrdinovi a bossovi doplniť jednorazovo jeho kresbu, pózu a lokálne kotvy. Pri každej schopnosti najprv vybrať existujúci pohyb. Zopakovať skúšku so zmeneným zdrojom a cieľom.
-- [ ] Pri najbližšom dohodnutom nasadení vyskúšať na telefóne najmä zmenené pozície, potvrdenie ulti a režim bez Canvasu. Nadčas B R1 stále čaká na posúdenie pred A4.6.
+- [ ] Pri najbližšom dohodnutom nasadení vyskúšať na telefóne najmä zmenené pozície, potvrdenie ulti a režim bez Canvasu.
 
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 - [x] Pripraviť [obe podoby Nadčasu R1](v2/lab/a45/README.md) a porovnať dôsledok poslednej karty na tom istom rozdaní.
 - [x] Overiť oba stupne sily, rôzne poradie hrdinov, vyradenie, bloky a odraz. Udržať spojenie závažia s retiazkou aj v zákrute.
-- [ ] Posúdiť pohyb hodiniek, čitateľnosť rozdelenia retiazok a súčasný dopad na všetkých živých hrdinov.
-- [ ] A4.6 · Po schválení pripraviť Posledný podpis. Rozlíšiť držiteľa, jeho jediný silnejší zásah a spoločný odraz. Overiť aj ťah bez zahrania karty.
+- [x] Používateľ schválil Nadčas B R1 s kyvadlami.
+- [x] A4.6 · Pripraviť Posledný podpis. Rozlíšiť držiteľa, jeho jediný silnejší zásah a spoločný odraz. Overiť aj ťah bez zahrania karty.
 
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 

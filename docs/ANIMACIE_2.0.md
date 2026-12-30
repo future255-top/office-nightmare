@@ -1,16 +1,20 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.6 · Posledný podpis R1
+
+[Posledný podpis R1](../v2/lab/a46/README.md) čaká na posúdenie. Pero vychádza z aktuálnej dlane alebo bodu v priestore. Po 0,885 s sa z konca podpisu uvoľnia pečate. Po 1,420 s zasiahnu svojich príjemcov naraz. Silnejšia pečať predstavuje jediný zásah. Pri podpore ju dostáva pôvodca. Pri smrteľnom horení vynechať útok. Pri obmedzenom pohybe vynechať pero a let. Po schválení pripraviť zmenu fázy.
+
 ## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
 
 [Pravidlá A4.5b](A45B_ANIMACIE.md) platia pre všetkých desať plánovaných hrdinov, všetky karty a bossov. Nový pôvodca alebo cieľ, iná dvojica či miesto v tíme nepodmieňujú vznik ďalšej animácie. Pri nových ilustráciách určiť lokálne kotvy iba raz. V každej scéne ich previesť do aktuálnej polohy v osiach X aj Y. Umožniť aj samostatný bod v priestore. Správanie po vypustení určuje druh efektu.
 
-Toto rozhodnutie nahrádza staršiu požiadavku jedinečnej sekvencie pre každú kartu. Doterajšie výtvarné návrhy ostávajú v knižnici. Nadčas čaká na posúdenie.
+Toto rozhodnutie nahrádza staršiu požiadavku jedinečnej sekvencie pre každú kartu. Doterajšie výtvarné návrhy ostávajú v knižnici. Používateľ schválil Nadčas B R1.
 
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
-[Nadčas B R1](../v2/lab/a45/README.md) čaká na posúdenie. Zdrojom je pohyblivý bod `watch` v pravej ruke. Po 0,228 s z neho vyrazia retiazky. Všetky závažia dopadnú 0,720 s od začiatku gesta. Očko každého kyvadla drží aj pri zmene smeru. Vzdialenejšie retiazky sú za štítmi. Každý odraz vychádza z miesta vlastného bloku a smeruje na `core`. Celková strata HP sa zobrazí raz.
+[Nadčas B R1](../v2/lab/a45/README.md) je schválený. Zdrojom je pohyblivý bod `watch` v pravej ruke. Po 0,228 s z neho vyrazia retiazky. Všetky závažia dopadnú 0,720 s od začiatku gesta. Očko každého kyvadla drží aj pri zmene smeru. Vzdialenejšie retiazky sú za štítmi. Každý odraz vychádza z miesta vlastného bloku a smeruje na `core`. Celková strata HP sa zobrazí raz.
 
-Nulová energia určuje plošný útok aj pri poslednom žijúcom hrdinovi. Použiť skutočné ciele a umiestnenie každého z nich. Pri smrteľnom horení vynechať útok. Pri obmedzenom pohybe vynechať retiazky a častice. Po schválení pripraviť A4.6 · Posledný podpis.
+Nulová energia určuje plošný útok aj pri poslednom žijúcom hrdinovi. Použiť skutočné ciele a umiestnenie každého z nich. Pri smrteľnom horení vynechať útok. Pri obmedzenom pohybe vynechať retiazky a častice. Nasleduje A4.6 · Posledný podpis.
 
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 

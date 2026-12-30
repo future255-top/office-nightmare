@@ -94,6 +94,9 @@ function response(f,ctx){
   // Its display-only copy must retain the post-impact balance, even when
   // the hit and the end of the response have the same timestamp.
   resolved.sh=struck.sh
+  // A terminal response never deals another hand. Clear its next-turn
+  // notice at the final hit, just as advance() did on the committed state.
+  if(!survived)resolved.loan=x.loan
   events.push([impact,struck],[back,resolved])
   if(strike.echo||strike.reflected)hits.push({at:back,kind:'direct',hp:resolved.boss,ward:resolved.ward,
    lost:lit.boss-resolved.boss,block:b.ward-resolved.ward})

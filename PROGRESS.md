@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.6 · Posledný podpis R1
+
+Používateľ schválil Nadčas B R1. V [samostatnej ukážke Posledného podpisu](v2/lab/a46/README.md) napíše Keeper podpis do vzduchu. Väčšia červená pečať označuje hrdinu so silnejším zásahom. Pri rovnakom rozdaní stačí obrátiť poradie posledných dvoch kariet a Aegis aj Ember prežijú. Ďalšie zábery ukazujú liečenie, odraz a druhú fázu.
+
+Posledný podpis R1 čaká na posúdenie. Po schválení nasleduje zmena fázy. Scenár 8A a nasadená v15.0 ostávajú bez zmeny.
+
 ## 2026-12-30 – 8A · Schválený scenár kampane
 
 [Celý scenár a repliky](docs/8A_SCENAR_KAMPANE.md) sú schválené po poslednej úprave. Zahŕňajú oba prológy, desať bossov, tri kuchynky, stretnutie celej desiatky, finále a epilóg. Nové znenie Prvej záchrany je v scenári. Hrateľná R2, hra aj nasadenie ostali bez zmien. [Rozsah kontroly](PROGRESS_2.0.md#2026-12-30--8a--schválený-scenár-kampane).
@@ -8,13 +14,13 @@
 
 V zdroji hry aj v skúšobných scénach do A4.5 je [spoločné umiestňovanie a opakované použitie animácií](docs/A45B_ANIMACIE.md). Skutočnú postavu a príjemcu určuje súboj. Pohyb sa dá spustiť z dlane, predmetu, úst, podlahy alebo voľného bodu na bojisku. Pravidlo pre desať plánovaných hrdinov a všetkých bossov je aj v AGENTS.md.
 
-Overené na súčasných štyroch postavách. Skúška 120 trojíc používa testovacie identifikátory. Súkromný playtest zostal na v15.0. Nadčas B R1 čaká na posúdenie, A4.6 sa nezačal.
+Overené na súčasných štyroch postavách. Skúška 120 trojíc používa testovacie identifikátory. Súkromný playtest zostal na v15.0. Na tento blok nadväzuje A4.6.
 
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 Používateľ schválil Tlak termínu R1. V [ukážke Nadčasu B](v2/lab/a45/README.md) vysiela Keeper z vreckových hodiniek zlaté retiazky s kyvadlami. Dve zakončenia toho istého ťahu ukazujú, ako Úder štítom minie posledný bod energie a zmení jeden zásah na tri. Ďalšie zábery ukazujú odraz z troch štítov, druhú fázu a vynechanie padlej Ember.
 
-Nadčas čaká na posúdenie. Hra v15.0 aj pravidlá zostávajú nezmenené. Po schválení pokračovať A4.6 · Posledný podpis.
+Používateľ schválil Nadčas B R1. Hra v15.0 aj pravidlá zostávajú nezmenené.
 
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 

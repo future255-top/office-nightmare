@@ -192,3 +192,17 @@ for(const reflected of [false,true]){
   assert.deepEqual(fx.after,expected)
  })
 }
+
+test('A final signature clears the next-turn loan notice when the last hero falls',()=>{
+ const {s,ctx,slot}=fixture(1,'r',1,false,1)
+ Object.assign(s,{life:[0,6,0],target:[1],signer:1,t:2,base:11,late:true,boss:24})
+ for(const zone of ['hand','pile','discard'])s[zone]=s[zone].filter(k=>ctx.a.owner(k)===1)
+ const paid=action(ctx,s,slot).after
+ const fx=action(ctx,paid,'end')
+ assert.equal(fx.strike.special,'signature')
+ assert.deepEqual(fx.after.life,[0,0,0])
+ assert.equal(visibleState({s:fx.after},fx,fx.impact-.001).state.loan,1)
+ assert.equal(visibleState({s:fx.after},fx,fx.impact).state.loan,0)
+ assert.equal(visibleState({s:fx.after},fx,fx.duration).state.loan,fx.after.loan)
+ assert.equal(paid.loan,1)
+})

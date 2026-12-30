@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.6 · Posledný podpis R1
+
+[Posledný podpis, priebeh a export](v2/lab/a46/README.md) · záloha pred prácou `backup/v2-before-a46-signature-443a1abb`. Pred uložením sa doplnil schválený scenár 8A. Spoločný východiskový stav je v `backup/v2-before-a46-signature-90f0bcd1`.
+
+Používateľ schválil Nadčas B R1. Päť samostatných ukážok Posledného podpisu zobrazuje vyšší zásah na všetkých štyroch hrdinoch podľa priebehu ťahu. Dve opačné poradia tých istých kariet spôsobia pád Aegis alebo prežitie celej trojice. Ďalej Elixir lieči Ember, tri štíty vracajú 8 bodov a Chronos čelí zásahu za 19 v druhej fáze. Efekt používa svetové súradnice podľa A4.5b. Opravené je aj oneskorené zhasnutie oznamu Požičaného času pri porážke posledného hrdinu.
+
+Prešlo 165 testov klienta, kontrola rozhrania, zostáv, polôh a opakované skúšky A4.4 a A4.5. Na 108 snímkach boli predošlé dva útoky zhodné. A4.6 pokrýva 768 kombinácií, 2 516 polôh bossa, 3 774 siluet hrdinov, 960 polôh letiacich pečatí a 221 vykreslení. Obe videá aj GIF prešli úplným dekódovaním. Prešlo tiež porovnanie videí po rozbalení ZIPu. Posledný podpis R1 čaká na schválenie pred zmenou fázy. Zvuk, nasadenie a skúška na Galaxy A36 ostávajú otvorené.
+
 ## 2026-12-30 – 8A · Schválený scenár kampane
 
 [Scenár kampane](docs/8A_SCENAR_KAMPANE.md) je schválený vrátane replík a úprav. Záloha pred zápisom `backup/v2-before-8a-scenario-443a1abb`. Prológ V4 R4 pokračuje cez menu a Novú hru do upravenej Prvej záchrany. Prvý pohľad na dvere po Keeperovi doplní až druhá kamera po Overlordovi. Pri ďalších dverách dostane Chronos príležitosť zmeniť vlastné rozhodnutie.
@@ -12,13 +20,13 @@ Kontrola dokumentácie pokrýva 25 úvodných textových vstupov podľa R4, pora
 
 V `v2/live` sa oddeľuje výber efektu od identity a poloha od poradia v zostave. Živé vykresľovanie, dotyk a náhradné snímky berú do úvahy oba rozmery. Ukážky Hydry a Keepera čítajú skutočných príjemcov. Pád Hydry preberá poslednú akciu zo súboja a zachováva napojenie krkov. Testy zahŕňajú aj presunuté telo, zdroj mimo postavy a výmenu pôvodcu pri všetkých 20 motívoch.
 
-Ostáva fyzický telefón po dohodnutom nasadení. Ďalší tvorivý krok je posúdenie Nadčasu B R1. A4.6 · Posledný podpis sa začne po schválení. Tento blok nemení uloženú kampaň, pravidlá boja, vydanú v15.0 ani schvaľovanie výtvarných návrhov.
+Ostáva fyzický telefón po dohodnutom nasadení. Na A4.5b nadväzuje ukážka A4.6. Tento blok nemení uloženú kampaň, pravidlá boja, vydanú v15.0 ani schvaľovanie výtvarných návrhov.
 
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 [Nadčas B, priebeh, testy a export](v2/lab/a45/README.md) · záloha pred prácou `backup/v2-before-a45-overtime-a5b35e23`. Používateľ schválil A4.4 R1. Päť samostatných ukážok zachytáva oba stavy energie, zásahy v oboch fázach, tri úplné bloky s jedným odrazom za 7 a dvojicu hrdinov po páde Ember. Spomalený detail otvára priame porovnanie dvoch zakončení rovnakého ťahu.
 
-Prešlo 158 testov klienta, kontrola rozhrania, zostáv, A4.2, A4.3 aj A4.4. Na 48 vzorkách Tlaku termínu zostal obraz zhodný. A4.5 overila 280 kombinácií, 1 976 polôh Keepera, 2 964 siluet hrdinov, 590 polôh očka retiazky a 208 vykreslení. Dekódovanie oboch videí a GIFu aj kontrola ZIPu prešli. R1 čaká na posúdenie. Zvuk, nasadenie a skúška na Galaxy A36 ostávajú otvorené. Po schválení nasleduje A4.6 · Posledný podpis.
+Prešlo 158 testov klienta, kontrola rozhrania, zostáv, A4.2, A4.3 aj A4.4. Na 48 vzorkách Tlaku termínu zostal obraz zhodný. A4.5 overila 280 kombinácií, 1 976 polôh Keepera, 2 964 siluet hrdinov, 590 polôh očka retiazky a 208 vykreslení. Dekódovanie oboch videí a GIFu aj kontrola ZIPu prešli. Používateľ schválil Nadčas B R1. Zvuk, nasadenie a skúška na Galaxy A36 ostávajú otvorené.
 
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 

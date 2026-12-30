@@ -26,7 +26,7 @@ export function stage(art,take){
 }
 // Register each hit with its own guard and return point. Draw the party,
 // HP, backfire and next-hand effects only once for a simultaneous volley.
-export function response(art,take,move,routes,cast){
+export function response(art,take,move,routes,cast,foreground){
  const {a,plan,ctx,run,clock}=take
  const boss=clockwork(art.keeper,true),{layers,media}=registered(art)
  const heroes=bodies(layers,media)
@@ -80,6 +80,7 @@ export function response(art,take,move,routes,cast){
   heroes.items(g,p,a,{life})
   handLight(g,p,a,life,reduced)
   if(active){
+   foreground?.(g,d)
    for(const {x,r,route,dy} of markers){
     atFloor(g,a,r.slot,()=>pool(g,x,d,late,true))
     strike(g,r,route,d,late)

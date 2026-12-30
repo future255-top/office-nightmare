@@ -1,6 +1,6 @@
 # A4.5 · Nadčas B R1
 
-Používateľ schválil [Tlak termínu R1](../a44/README.md). Táto ukážka z 30. 12. 2026 predstavuje druhý útok Deadline Keepera. Na posúdenie je práca pravej ruky s hodinkami, rozdelenie útoku a čitateľnosť jednotlivých zásahov. [Mobilná v15.0](../../../docs/PWA_V15.md) zostáva bez zmeny. Videá sú bez zvuku.
+Používateľ schválil [Tlak termínu R1](../a44/README.md). Táto ukážka z 30. 12. 2026 predstavuje druhý útok Deadline Keepera. Používateľ schválil aj Nadčas B R1 s kyvadlami. [Mobilná v15.0](../../../docs/PWA_V15.md) zostáva bez zmeny. Videá sú bez zvuku.
 
 ## Rovnaký ťah, rozdiel jednej karty
 
@@ -46,4 +46,4 @@ bash export.sh "$OUT/combat14" "$OUT/overtime"
 
 [Kontrola pohybu](../a43/continuity.mjs) preverila 1 976 polôh Keepera a 2 964 siluet hrdinov. Na okrajoch masiek zostalo najviac šesť jednotlivých bodov mimo hlavnej siluety. Pri 590 meraniach spoja kyvadla a retiazky bola odchýlka pod 0,08 obrazového bodu. Prešlo 158 testov klienta, kontrola rozhrania a zostáv aj opakované skúšky A4.2, A4.3 a A4.4. Na 48 porovnaných snímkach Tlaku termínu zostal obraz po úprave spoločných vrstiev zhodný. Obe videá aj GIF prešli úplným dekódovaním a vizuálnou kontrolou prehľadov. Obe MP4 v archíve sa po rozbalení zhodujú so zdrojovými videami. Z exportu nemožno určiť výkon telefónu.
 
-Po schválení pokračovať A4.6 · Posledný podpis. Overiť skutočného držiteľa, jeho jediný silnejší zásah a odraz. Samostatne zostáva zmena fázy, porážka Keepera, zvuk, integrácia, návrat do hry a meranie na Galaxy A36.
+Držiteľa, silnejší zásah a odraz ukazuje [A4.6 · Posledný podpis](../a46/README.md). Samostatne zostáva zmena fázy, porážka Keepera, zvuk, integrácia, návrat do hry a meranie na Galaxy A36.

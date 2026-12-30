@@ -1,8 +1,12 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – A4.6 · Posledný podpis R1
+
+Používateľ schválil Nadčas B R1. [Tretí útok Keepera](v2/lab/a46/README.md) čaká na posúdenie. Vlastníka podpisu označí červená pečať. Pero opíše svetelný podpis a z konca ťahu vyletia pečate k živým hrdinom. Väčšia pečať patrí držiteľovi. Aj pri úplnom bloku ide o jediný zásah. Hodnoty a držiteľa určuje [K1.6.1](docs/K1_6_1_KEEPER.md).
+
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
-[Druhý útok Keepera](v2/lab/a45/README.md) čaká na posúdenie. Pokiaľ ostala energia, jedno kyvadlo zasiahne cieľ za 9. Pri nule zasiahnu kyvadlá všetkých živých naraz za 5. V druhej fáze sú hodnoty 12 a 8. Ak ostane jediný živý hrdina a energia je nulová, naďalej platí slabší plošný zásah. [Pravidlá K1.6.1](docs/K1_6_1_KEEPER.md) sa nemenia. Nasleduje Posledný podpis.
+Používateľ schválil [druhý útok Keepera](v2/lab/a45/README.md). Pokiaľ ostala energia, jedno kyvadlo zasiahne cieľ za 9. Pri nule zasiahnu kyvadlá všetkých živých naraz za 5. V druhej fáze sú hodnoty 12 a 8. Ak ostane jediný živý hrdina a energia je nulová, naďalej platí slabší plošný zásah. [Pravidlá K1.6.1](docs/K1_6_1_KEEPER.md) sa nemenia. Nasleduje Posledný podpis.
 
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 

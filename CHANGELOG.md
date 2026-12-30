@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.6 · Posledný podpis R1
+
+- Po schválení Nadčasu B vznikla samostatná [ukážka Posledného podpisu](v2/lab/a46/README.md). Pero píše vo vzduchu a z konca podčiarknutia vyletí jedna pečať na každého živého hrdinu. Držiteľ má väčšiu červenú pečať.
+- Video porovnáva dva výsledky rovnakého ťahu. Ďalšie tri ukážky zobrazujú podpis pri liečení, tri úplné bloky s jedným odrazom a prelomenie štítov v druhej fáze.
+- V zdroji klienta sa po porážke posledného hrdinu skryje oznam o cene ďalšieho ťahu. Pravidlá, scenár 8A, zvuk a nasadenie zostávajú bez zmien.
+
 ## 2026-12-30 – 8A · Schválený scenár kampane
 
 - Zaznamenané schválenie [scenára od rána po titulky](docs/8A_SCENAR_KAMPANE.md) so všetkými desiatimi stretnutiami, oboma pohľadmi na úraz Ember, dvoma nulami v audite, ilúziami, návratom k dverám a trinástou kalkuláciou PZP.
