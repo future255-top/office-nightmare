@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.9 · Sada animácií Elixir
+
+Používateľ schválil sadu Ember R1. Záloha pred A3.9 je na vetve `backup/v2-before-elixir-set-119526bf`. [Ukážky Elixir](docs/A3_9_ELIXIR.md) zachytávajú tri zostavy po záchrane v 11 samostatných situáciách proti Keeperovi. Automatická obnova II je skúšobné vylepšenie. Prešlo 4 032 platných a 11 424 odmietnutých pokusov, 72 skúšok obnovy v ďalšom ťahu, 11 656 kontrol póz a 148 testov klienta. Ďalej posúdiť Elixir a po schválení preveriť pokrytie prvých 16 kariet a štyroch ulti. Záchrana, pripojenie animácií do hry a meranie na telefóne zostávajú otvorené.
+
 ## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
 
 Schválené U01–U05. [U06–U08](PROLOGUE_2.0.md) sú súkromné statické návrhy na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-02-f077b640`. Skontrolované zmenšené zábery, tri zdrojové obrazy v PDF, počty pre 0, 12 a 14 označených riadkov a výsledok U08 v dvoch vykresľovacích jadrách. V oboch je 12 žltých a 2 modré bunky. Pohyb, strih, hudba a test na zariadení prídu neskôr. Bez nasadenia.

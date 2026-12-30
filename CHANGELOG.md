@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.9 · Sada animácií Elixir
+
+Celá sada Ember R1 je schválená. Pribudla samostatná [ukážka A3.9](docs/A3_9_ELIXIR.md) so všetkými schopnosťami Elixir. Vidno prenos prebytku liečenia do štítu, rozdelenie dávky, obe reakcie séra, uloženie kvapky do ďalšieho ťahu aj trojfázovú ulti. Hra, zvuky a uložené súboje ostávajú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
 
 Schválených prvých päť obrazov G1.1. Doplnené [návrhy U06–U08](PROLOGUE_2.0.md) s priznaním Ember a reakciami kolegýň. V náhľade U08 samostatná tabuľka zachováva rovnakých dvanásť zvýraznených položiek ako v U05. Bez zásahu do hry, strihu alebo hudby.

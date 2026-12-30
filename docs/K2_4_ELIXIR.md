@@ -64,12 +64,14 @@ Pri výmene Prenosu môže tím bez Aegis stratiť spoľahlivý zdroj štítu. V
 
 ## Stav a pôvod
 
+30. 12. 2026 · Vyššie zostáva pôvodný návrh K2.4. V [aktuálnom výbere K2.12d](K2_12D_LADENIE.md) nahradila Delená dávka Doplnenie hodnôt a Dvojité sérum nahradilo Katalyzátor. [A3.9](A3_9_ELIXIR.md) zahŕňa tiež pasívnu Druhú dávku a ulti Núdzová obnova. Všetky zábery predstavujú skúšku po záchrane Elixir.
+
 | Karta | Ilustrácia | Interná skúška | Vizuálny súhlas | A3 | Klient |
 |---|---|---|---|---|---|
-| Prenos zostatku | hotová | prešla | schválené | námet | čaká |
-| Doplnenie hodnôt | hotová | prešla | schválené | námet | čaká |
-| Katalyzátor | hotová | prešla | schválené | námet | čaká |
-| Automatická obnova | hotová | prešla | schválené | námet | čaká |
+| Prenos zostatku | hotová | prešla | schválené | [A3.9 R1 na posúdenie](A3_9_ELIXIR.md) | čaká |
+| Delená dávka | hotová | prešla | schválené | [A3.9 R1 na posúdenie](A3_9_ELIXIR.md) | čaká |
+| Dvojité sérum | hotová | prešla | schválené | [A3.9 R1 na posúdenie](A3_9_ELIXIR.md) | čaká |
+| Automatická obnova | hotová | prešla | schválené | [A3.9 R1 na posúdenie](A3_9_ELIXIR.md) | čaká |
 
 [Atlas](visuals/elixir-k24.webp) je pôvodný generovaný návrh projektu podľa štylistiky [Aegis](visuals/aegis-k22.webp). Bez nových externých assetov. Zdrojový PNG 1536 × 1024, SHA-256 `6bb9213578175d2cf8cbefa8ee5fb2a3218170d0772e2473c070933d74c7237d`. FFmpeg, WebP kvalita 96 bez zmeny rozmerov. Čítať po riadkoch. Rámy a texty sú v spoločnej šablóne. Kľúče l, t, x, E sú iba interné. Historické súboje ponechať pri pôvodných pravidlách a ID.
 

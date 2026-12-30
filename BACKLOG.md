@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.9 · Sada animácií Elixir
+
+- [x] Pripraviť [ukážky Elixir R1](docs/A3_9_ELIXIR.md) pre obe úrovne štyroch kariet, pasívku a ulti. Skontrolovať zvoleného príjemcu, zostatok na štít, horenie a prechod do ďalšieho ťahu.
+- [ ] Získať vizuálne schválenie pre Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, Druhú dávku a Núdzovú obnovu. Po schválení preveriť pokrytie 16 kariet a štyroch ulti.
+- [ ] Pri samostatnom zapojení po záchrane Elixir overiť voľbu v prológu, zostavy, zhodu mien, cien a cieľov s pravidlami, štíty aj pasívku pri páde spojenca. Preveriť uloženie, oba vykresľovače, obmedzený pohyb, dotyky aj výkon na telefóne.
+
 ## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
 
 - [x] Zaznamenať schválenie U01–U05 a pripraviť náhľady U06–U08 vrátane kontroly počtu buniek v U08.
@@ -13,7 +19,7 @@
 ## 2026-12-30 – A3.8 · Sada animácií Ember
 
 - [x] Pripraviť [spoločnú ukážku Ember R1](docs/A3_8_EMBER.md) s oboma úrovňami kariet, pasívnou schopnosťou a ulti. Oddeliť zapálenie od spotreby dávky, ukázať odplatu za tri úplné bloky a rozlíšiť Krycí oheň s ochranou aj bez nej.
-- [ ] Získať vizuálne schválenie pre Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a Kolaps serverovne. Po schválení pokračovať návrhom Prenosu zostatku pre Elixir.
+- [x] Používateľ schválil Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a Kolaps serverovne v sade Ember R1.
 - [ ] Pri samostatnom zapojení Ember zosúladiť gesto s číslami, kapacitou horenia, blokmi a odplatou. Overiť ďalšie zostavy, spotrebu viacerých dávok, poslednú energiu pri Nadčase, ciele po vyradení spojenca, oba režimy vykresľovania, obmedzený pohyb, dotyky aj výkon na telefóne.
 
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov

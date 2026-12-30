@@ -65,10 +65,10 @@ Pri sile 4 je lacná Iskra s jednou dávkou veľmi výhodná oproti dvom dávkam
 
 | Karta | Ilustrácia | Interná skúška | Vizuálny súhlas | A3 | Klient |
 |---|---|---|---|---|---|
-| Chybná formula | hotová | prešla | schválené | [A3.8 R1 na posúdenie](A3_8_EMBER.md) | čaká |
-| Prehriatie | hotová | prešla | schválené | [A3.8 R1 na posúdenie](A3_8_EMBER.md) | čaká |
-| Tepelná poistka | hotová | prešla | schválené | [A3.8 R1 na posúdenie](A3_8_EMBER.md) | čaká |
-| Krycí oheň | hotová | prešla | schválené | [A3.8 R1 na posúdenie](A3_8_EMBER.md) | čaká |
+| Chybná formula | hotová | prešla | schválené | [A3.8 R1 schválená](A3_8_EMBER.md) | čaká |
+| Prehriatie | hotová | prešla | schválené | [A3.8 R1 schválená](A3_8_EMBER.md) | čaká |
+| Tepelná poistka | hotová | prešla | schválené | [A3.8 R1 schválená](A3_8_EMBER.md) | čaká |
+| Krycí oheň | hotová | prešla | schválené | [A3.8 R1 schválená](A3_8_EMBER.md) | čaká |
 
 [Atlas](visuals/ember-k23.webp) je pôvodný generovaný návrh projektu podľa štylistiky [Aegis](visuals/aegis-k22.webp). Žiadne nové externé assety. Zdrojový PNG 1536 × 1024, SHA-256 `864b5b9dd3fcf8b7d2dbbd44615c4bfec777474deb5f282b0c317b006f99db09`. FFmpeg, WebP kvalita 96 bez zmeny rozmerov. Čítať po riadkoch. Rámy a texty sú v spoločnej šablóne. Výstupy Chronosa a Aegis sú zhodné po bajtoch s pôvodnými. Overených 2 592 kombinácií náhľadu a zahrania, navyše poradie, kapacita ohňa, odplata, ulti a prerušenie. Zmenšený návrh skontrolovaný mimo klienta. Telefón a reálni hráči ešte neboli súčasťou skúšky.
 

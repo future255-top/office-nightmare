@@ -2,13 +2,13 @@
 
 ## Postup po v14.5
 
-Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. [Celá sada Aegis](docs/A3_7_AEGIS.md) je schválená. [Animácie Ember](docs/A3_8_EMBER.md) čakajú na vizuálne posúdenie. Ďalšou hrdinkou je Elixir. Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
+Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. [Celá sada Aegis](docs/A3_7_AEGIS.md) je schválená. Používateľ schválil aj [animácie Ember](docs/A3_8_EMBER.md). Na vizuálne posúdenie sú pripravené [ukážky Elixir](docs/A3_9_ELIXIR.md). Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
 
 ### Poradie vývoja
 
 | Krok | Blok | Čo pripravíme a overíme |
 |---|---|---|
-| 1 | Animácie hrdinov · A3 | Po Chronosovi dokončiť postupne Aegis, Ember a Elixir. Podrobné poradie kariet je nižšie. |
+| 1 | Animácie hrdinov · A3 | Posúdiť animácie Elixir, skontrolovať pokrytie celej štvorice a po schválení postupne zapájať jednotlivé sady. |
 | 2 | Animácie bossov · A4 | Doladiť útoky z jednotlivých hláv Hydry, ochranu a prerušenie. Overiť finálny vzhľad Keepera, arénu, pózy, fázy a načasovanie útokov. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie. |
 | 3 | Víťazstvo a odmeny · A5 | Prepojiť porážku bossa, víťazstvo a odmeny R2.2 bez zmeny mierky postáv. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. |
 | 4 | Zvuk · A5 | Zladiť zvuky, hlasy a hudbu s pohybom, zásahmi, pauzou a návratom do menu. |
@@ -24,8 +24,8 @@ Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrate
 ### Animácie hrdinov v kroku 1
 
 - **Aegis.** Schválené sú štyri karty, Pamäť kryštálu a ulti Nedobytný archív. Zastupovanie II je zatiaľ iba v simulácii. Pri zapojení overiť aj iné zostavy a prechod do ďalšieho ťahu.
-- **Ember.** Posúdiť Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a ulti Kolaps serverovne. Krycí oheň II je iba v skúšobnej ukážke. Pri zapojení overiť súhru s ostatnými kartami.
-- **Elixir.** Pripraviť Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, ulti Núdzová obnova a odozvu Druhej dávky. Skontrolovať pokrytie všetkých 16 kariet prvých štyroch hrdinov vrátane vylepšení. Elixir je prvá skúška štvrtej postavy. V kampani sa jej záchrana po Hydre viaže na hráčovu voľbu v prológu č. 2.
+- **Ember.** Schválené sú štyri karty, Žeravé jadro a ulti Kolaps serverovne. Krycí oheň II je iba v skúšobnej ukážke. Pri zapojení overiť súhru s ostatnými kartami.
+- **Elixir.** Posúdiť Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, ulti Núdzová obnova a odozvu Druhej dávky v troch zostavách. Automatická obnova II je v simulácii. Skontrolovať pokrytie všetkých 16 kariet prvých štyroch hrdinov vrátane vylepšení. Elixir je prvá skúška štvrtej postavy. V kampani sa jej záchrana po Hydre viaže na hráčovu voľbu v prológu č. 2.
 
 Rozšírenia I7 ako výbava, ďalšie režimy náročnosti, kombá a štatistiky ostávajú na samostatné rozhodnutie. Tento plán nemení pravidlá hry ani neschvaľuje nové nasadenie.
 

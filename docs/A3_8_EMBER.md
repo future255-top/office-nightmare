@@ -1,6 +1,6 @@
 # A3.8 · Animácie Ember
 
-30. 12. 2026 · Celá [sada Aegis](A3_7_AEGIS.md) je schválená. Štyri karty, pasívna schopnosť a ulti Ember sú pripravené na vizuálne posúdenie. Záloha pred prácou je na vetve `backup/v2-before-ember-set-f799732c`. Ukážka používa kresbu bojiska v14.5, pôvodné postavy a [pravidlá boja](../v2/live/combat.mjs). V kampani sa nič nemení.
+30. 12. 2026 · Celá [sada Aegis](A3_7_AEGIS.md) je schválená. V ďalšom kroku používateľ schválil aj všetky štyri karty, pasívnu schopnosť a ulti Ember R1. Nadväzuje [ukážka Elixir](A3_9_ELIXIR.md). Záloha pred prácou je na vetve `backup/v2-before-ember-set-f799732c`. Ukážka používa kresbu bojiska v14.5, pôvodné postavy a [pravidlá boja](../v2/live/combat.mjs). V kampani sa nič nemení.
 
 ## Zábery v hlavnom videu
 
