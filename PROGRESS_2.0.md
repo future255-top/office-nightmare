@@ -10,7 +10,7 @@ U08E a U16E ukazujú hovoriacu Ember. S07, S10 a S12 časujú repliky podľa vid
 
 [A4.2 a postup na zopakovanie](v2/lab/a42/README.md) · záloha `backup/v2-before-a42-reactions-ec7ff6aa`. Hydru A4.1 používateľ schválil. V A4.2 sú pripravené dve videá a slučka posledného zásahu Chronosa. Zábery oddelene ukazujú aj úspešnú a prerušenú obnovu po záchrane Elixir.
 
-Opravené prechodné zobrazenie kariet pri vyradení medzi zásahom, odplatou a rozdaním. Overených 156 testov, pôvodná kontrola A4.1 a v A4.2 celkovo 1 656 časových krokov, 4 968 siluet a 140 vykreslení. Nezmenili sa pravidlá, uloženie ani nasadená v15.0. Návrh A4.2 čaká na schválenie. Ďalej A4.3 pre vzhľad a arénu Keepera. Pri integrácii preveriť náhradné vykreslenie, zmenu ruky a výkon na Galaxy A36.
+Opravené prechodné zobrazenie kariet pri vyradení medzi zásahom, odplatou a rozdaním. Overených 156 testov, pôvodná kontrola A4.1 a v A4.2 celkovo 1 656 časových krokov, 4 968 siluet a 140 vykreslení. Nezmenili sa pravidlá, uloženie ani nasadená v15.0. Používateľ následne schválil vizuál A4.2. Záloha pred zápisom schválenia je `backup/v2-before-a42-approval-21fe5ec2`. Priamy útok a smrteľné horenie v skúške v15.0 skončili pri 0 HP a pokračovali odmenou. Horenie zastavilo útok Hydry. Samotné zrútenie ešte nemá animáciu. Ďalej A4.3 pre vzhľad a arénu Keepera. Pri integrácii preveriť náhradné vykreslenie, zmenu ruky a výkon na Galaxy A36.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 

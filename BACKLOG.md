@@ -11,7 +11,8 @@
 
 - [x] Zaznamenať schválenie Excel Hydry A4.1 a pripraviť [ukážku A4.2](v2/lab/a42/README.md) pre štyroch hrdinov vrátane horenia, odplaty, odrazu a liečenia.
 - [x] Opraviť v zdrojovom kóde zobrazenie kariet pri 0 HP. Overiť dvojité vyradenie počas odplaty a vyradenie Elixir počas Automatickej obnovy.
-- [ ] Posúdiť A4.2, najmä prechod zo stoja na koleno a čitateľnosť oboch dávok obnovy. Nasleduje A4.3 pre finálny vzhľad Deadline Keepera a jeho arénu.
+- [x] Používateľ schválil reakcie hrdinov A4.2. Nasleduje A4.3 pre finálny vzhľad Deadline Keepera a jeho arénu.
+- [ ] A4 a A5 · Pripraviť na posúdenie animáciu pádu Excel Hydry pri strate posledného HP. Nadviazať na [víťazný obraz R2.2](docs/visuals/vitazstvo-R2.2.png). Overiť priamy zásah, horenie, odplatu a odraz. Pád má prebehnúť raz, bez ďalšieho útoku či duplicitnej odmeny.
 - [ ] Pri najbližšom schválenom nasadení zahrnúť opravu kariet, preveriť vyradenie aj po obnove hry, náhradné snímky bez plátna, obmedzený pohyb a výkon na telefóne.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1

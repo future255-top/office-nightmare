@@ -1,6 +1,6 @@
 # A4.2 · Reakcie hrdinov na konci ťahu R1
 
-Samostatná ukážka z 30. 12. 2026 nad schválenou [Hydrou A4.1](../a41/README.md) a pravidlami [v15.0](../../../docs/PWA_V15.md). Vizuál A4.2 čaká na posúdenie. Zverejnená hra, kampaň, zvuk a príbeh zostávajú bez zmeny.
+Samostatná ukážka z 30. 12. 2026 nad schválenou [Hydrou A4.1](../a41/README.md) a pravidlami [v15.0](../../../docs/PWA_V15.md). Používateľ schválil vizuál A4.2 dňa 30. 12. 2026. Zverejnená hra, kampaň, zvuk a príbeh zostávajú bez zmeny.
 
 ## Osem záberov
 
@@ -28,7 +28,7 @@ Samostatná ukážka z 30. 12. 2026 nad schválenou [Hydrou A4.1](../a41/README.
 
 Pri vyradení v ôsmom ťahu ukážka narazila na kontrolu 9 kariet oproti očakávaným 6. Medzi zásahom a novým rozdaním už boli HP nulové, no ruka, balík a odklad ešte obsahovali karty vyradeného hrdinu. [Zobrazenie udalostí](../../live/cues.mjs) teraz pri zásahu a počas odplaty odfiltruje jeho karty z kópie pôvodného stavu. Kontrola konzistencie rúk ostáva aktívna. Poradie kariet preživších, skutočné rozdanie a uložený stav sa nemenia. [Dva regresné testy](../../tests/live-party.test.js) pokrývajú dvojité vyradenie s odplatou a vymenenú kartu Elixir.
 
-Oprava je zatiaľ iba v zdrojovom kóde. Po schválení treba pri integrácii prepojiť vrstvy s prehrávačom aj náhradným zobrazením bez plátna. Na telefóne preveriť zásah, zmenu ruky, pokračovanie po vyradení, návrat z pozadia a výkon. Exportované video nemeria FPS zariadenia.
+Oprava je zatiaľ iba v zdrojovom kóde. Pri integrácii treba prepojiť vrstvy s prehrávačom aj náhradným zobrazením bez plátna. Na telefóne preveriť zásah, zmenu ruky, pokračovanie po vyradení, návrat z pozadia a výkon. Exportované video nemeria FPS zariadenia.
 
 ## Overenie a zopakovanie
 

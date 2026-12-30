@@ -2,7 +2,11 @@
 
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
-[Excel Hydra A4.1](../v2/lab/a41/README.md) je schválená. [Reakcie A4.2](../v2/lab/a42/README.md) sú samostatným návrhom. Na zásah nadväzuje strata zvyšných HP, zhasnutie osobného kúzla, pokľaknutie a zotrvanie na mieste. Ďalšie útoky mieria iba na živých. Odplata z úplného bloku a odraz z pohltených bodov majú odlišný vzhľad. Druhú dávku obnovy podmieňuje výsledok ťahu. Pre A4.3 zostáva finálny vzhľad Keepera a aréna. Súkromná v15.0 ostáva bez zmeny.
+[Excel Hydra A4.1](../v2/lab/a41/README.md) je schválená. [Reakcie A4.2](../v2/lab/a42/README.md) sú tiež schválené. Na zásah nadväzuje strata zvyšných HP, zhasnutie osobného kúzla, pokľaknutie a zotrvanie na mieste. Ďalšie útoky mieria iba na živých. Odplata z úplného bloku a odraz z pohltených bodov majú odlišný vzhľad. Druhú dávku obnovy podmieňuje výsledok ťahu. Pre A4.3 zostáva finálny vzhľad Keepera a aréna. Súkromná v15.0 ostáva bez zmeny.
+
+### Porážka Hydry v A4 a A5
+
+Staršia [póza porazenej Hydry](../v2/src/art/bosses/hydra-defeat.webp) je jeden obrázok. V15.0 po skončení poslednej akcie [vyhodnotí výsledok](../v2/live/controller.mjs) a zobrazí [víťaznú scénu R2.2](visuals/vitazstvo-R2.2.png), kde Hydra už leží. A4.1 pokrýva aj zastavenie útoku pri smrteľnom horení. A4.2 zobrazuje reakciu na zranenie a pády hrdinov. Plynulé zrútenie Hydry medzi zásahom a víťazstvom ešte treba navrhnúť a schváliť.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
