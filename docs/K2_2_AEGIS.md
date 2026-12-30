@@ -64,7 +64,7 @@ Odporúčanie je ponechať 11 pri získaní. Výmena za Záložnú kópiu uľah�
 
 | Karta | Ilustrácia | Pravidlá v simulácii | Vizuálne schválenie | Animácia A3 | Klient |
 |---|---|---|---|---|---|
-| Validácia dát | hotová | prešli | schválené | námet | čaká |
+| Validácia dát | hotová | prešli | schválené | [A3.6 R1 na posúdenie](A3_6_VALIDACIA_DAT.md) | vlastná animácia čaká |
 | Kontrola duplicít | hotová | prešli | schválené | námet | čaká |
 | Záložná kópia | hotová | prešli | schválené | námet | čaká |
 | Zastupovanie | hotová | prešli | schválené | námet | čaká |

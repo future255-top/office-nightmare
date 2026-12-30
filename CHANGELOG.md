@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.6 · Aegis a Validácia dát
+
+Pribudla [samostatná ukážka animácie](docs/A3_6_VALIDACIA_DAT.md). Zo štrnástich dielikov kryštálu sa pri chránenom hrdinovi poskladá štít so zelenou značkou. Vylepšená karta má druhú svetelnú hranu. Ukážka čaká na schválenie. Hra, zvuky a uložené pozície ostali bez zmien.
+
 ## 2026-12-30 – Vizuál obrazoviek a príbehové scény
 
 [Plán vývoja](ROADMAP_2.0.md#poradie-vývoja) a backlog obsahujú nové kroky [5A](BACKLOG.md#vizuál-všetkých-obrazoviek) a [8A](BACKLOG.md#príbehové-scény-v-kampani). Prvý pokrýva vizuálnu kontrolu a úpravu všetkých obrazoviek pred prvou kompletnou verziou. Druhý rozvíja dej pri porážkach bossov a záchranách hrdinov pred finálnym ladením. Zmenila sa iba dokumentácia.

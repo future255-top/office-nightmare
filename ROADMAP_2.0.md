@@ -2,7 +2,7 @@
 
 ## Postup po v14.5
 
-Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. Najbližší výstup je samostatná ukážka **Aegis – Validácia dát**. Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
+Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. [Aegis – Validácia dát R1](docs/A3_6_VALIDACIA_DAT.md) čaká na vizuálne posúdenie. Po schválení nasleduje Úder štítom. Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
 
 ### Poradie vývoja
 

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.6 · Aegis a Validácia dát
+
+Pred prácou vznikla záloha `backup/v2-before-aegis-validacia-b9d23b5b`. [Ukážka R1, výsledky a reprodukcia](docs/A3_6_VALIDACIA_DAT.md) obsahuje samostatné skúšky oboch úrovní na živých cieľoch. Prešlo 1 344 platných a 3 948 odmietnutých pokusov, kontroly pohybu, 148 testov klienta a dekódovanie videa aj GIF. Na vizuálne posúdenie ostáva pohyb, skladanie štítu a čitateľnosť zelenej značky. Po schválení je na rade Úder štítom. Zapojenie do v14.5 a meranie na telefóne sa nevykonali.
+
 ## 2026-12-30 – Vizuál obrazoviek a príbehové scény
 
 [Poradie vývoja](ROADMAP_2.0.md#poradie-vývoja) zodpovedá desiatim krokom z prehľadu pre hráča. Označenia technických blokov A3 až A6, I5 a I6 ostávajú zachované.

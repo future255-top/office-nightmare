@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.6 · Aegis a Validácia dát
+
+[Samostatná ukážka R1](docs/A3_6_VALIDACIA_DAT.md) zobrazuje ochranu Chronosa, samotnej Aegis a Ember vrátane druhého stupňa a spomaleného detailu. Čaká na vizuálne posúdenie. Súkromná verzia v14.5 zostáva bez zmien.
+
 ## 2026-12-30 – Vizuál obrazoviek a príbehové scény
 
 V [pláne](ROADMAP_2.0.md#postup-po-v145) pribudli dva otvorené bloky. Pred prvou kompletnou verziou prejdeme v kroku 5A všetky obrazovky, počnúc sekciami Hrdinovia a Mapa. Po rozšírení kampane v kroku 8A doplníme príbehové scény. Verzia v14.5 ostáva bez zmien.
