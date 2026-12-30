@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
+
+- Prológ 02 R4 je schválený. V scenári Chronos po otázke „Len jedno?“ odpovie „Áno.“ podľa schváleného strihu.
+- [Plán výroby](docs/8A_PLAN_SCEN.md) rozlišuje vyradenie z boja a osud postavy v deji. Obsahuje návrhy pre desať bossov, prípravu nových predlôh pred strihom a kontrolu tempa, logiky, obrazu aj zvuku pred odovzdaním.
+
 ## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
 
 - [Súkromná HTML hra v17.0](docs/PWA_V17.md) prechádza od porazenej Hydry rovno k výberu bonusu. Okno zostavy aj medzikrok v skúšobných súbojoch boli odstránené. Koncový výsledok je v priestore kariet. Ukazovateľ výkonu je vpravo hore.

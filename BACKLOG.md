@@ -1,5 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
+
+- [x] Zapísať schválenie 02 R4, priebeh porážky, prípravu predlôh, filmové tempo a samostatnú kontrolu kvality do [plánu scén](docs/8A_PLAN_SCEN.md). Rozpísať návrhy pre všetkých desať bossov.
+- [ ] Pri výrobe 03 nadviazať na schválený pohľad z 02. Najprv pripraviť chýbajúce uhly a fázy, porovnať ležiacu Hydru so záverom boja a overiť výdych, rozpad, kľúč a údaj 3 → 4. Po vlastnej kontrole odovzdať celý diel pred bojom aj po ňom v ZIPe na posúdenie.
+
 ## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
 
 - [x] Odobrať voľbu zostavy po Hydre, ponechať výber jednej odmeny a ošetriť staršie uloženie pred zrušeným oknom. Zachovať ukazovateľ výkonu vpravo hore.
@@ -10,7 +15,7 @@
 
 - [x] [Rozdeliť príbeh na 19 častí](docs/8A_PLAN_SCEN.md), overiť hudbu a podklady. Pripraviť samostatný návrh 02 R3 s celým filmom a interaktívnym výberom v ZIPe.
 - [x] Spracovať pripomienky k 02 R3 a odovzdať celý návrh R4. Po otázke Aegis nechať Chronosa priamo odpovedať a Hydru odhaliť pomalšie podľa predlohy.
-- [ ] Počkať na posúdenie R4. Pri ďalších pripomienkach odovzdať kompletnú revíziu 02. Až po schválení začať 03 s Hydrou pred súbojom aj po ňom.
+- [x] Používateľ schválil celú časť 02 Prvá záchrana R4 vrátane Chronosovej odpovede a odhalenia Hydry.
 - [ ] V 04 zafixovať pôdorys pre 05 a 17. Pre 05 až 14 postupne doplniť a schváliť výzor bossov 3 až 9 a pred 16 pripraviť fyzickú podobu Architekta. Každý ďalší diel podlieha samostatnému posúdeniu.
 - [ ] Až pri integrácii overiť všetky odomknutia, lokálne prehrávanie a nulové sťahovanie scén počas boja vrátane kontroly na fyzickom Androide.
 

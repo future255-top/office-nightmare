@@ -1,12 +1,18 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – 8A · Filmové scény a kontrola kvality
+
+**V boji rozhoduje 0 HP o vyradení postavy. O jej ďalšom osude rozhoduje dej.** Pád môže znamenať omráčenie, vyčerpanie alebo poškodenie. Porazený boss sa môže ozvať, niečo urobiť, prežiť alebo zomrieť až v nasledujúcej scéne. Nadviazať na skutočnú polohu, zranenia a zostávajúce schopnosti postavy. Už zobrazený pád ani definitívny zánik neopakovať. Pri hrdinoch zachovať pravidlá zotavenia a následky príbehových zranení.
+
+Pri výrobe každej časti dodržať [plán scén](docs/8A_PLAN_SCEN.md#ako-postupovať-pri-každej-časti). Pred strihom si samostatne pripraviť chýbajúce predlohy postáv, bossov, prostredí a fáz pohybu. Dopriať divákovi čas prečítať repliku, prezrieť si obraz a vnímať reakciu aj doznievanie hudby. Dĺžku záberu určuje dej. Za kontrolu kvality zodpovedá autor spracovania. Nájdené chyby logiky, obrazu, animácie, textu a zvuku opraviť z vlastnej iniciatívy a opravu pred odovzdaním znova skontrolovať.
+
 ## 2026-12-30 – A4.10 · Rozsah schválenia a tempo súbojov
 
 Schválenie sa týka predloženej zmeny. Ďalšie okná, povinné voľby a nové obrazovky potrebujú vlastné schválenie. Po páde Hydry otvoriť priamo schválenú odmenu v spodnom páse. Výber trojice pred ňou sa nesmie vrátiť. V testovacích verziách zachovať meranie FPS a ms vpravo hore.
 
 Pre obe strany dodržať [časovanie v17](docs/PWA_V17.md) so svižným vypustením a zásahom, dlhšou prípravou a dozvukom. Pri pridávaní ďalších schopností používať rovnaké časovanie ako pri existujúcich a uplatniť ho len raz. Overiť aj prechody, porážky, prerušenie a návrat do hry.
 
-## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
+## 2026-12-30 – 8A · Plán 19 častí a schvaľovanie
 
 Príbeh sa pripravuje podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md). Pred každou časťou overiť schválené predlohy, logiku záberov, prítomnosť hovoriaceho a nadväznosť efektov. Hudbu prednostne vyberať z dodaných skladieb Scotta Buckleyho. Pridať iba striedme ruchy. Každú celú časť vrátane úprav odovzdať v samostatnom ZIPe s videom. Ak má obsahovať voľbu, priložiť aj funkčný náhľad. Pred výrobou ďalšej časti počkať na schválenie. Viac častí naraz len pri výslovnej požiadavke. Schválenie filmu nezapína scény v hre.
 
@@ -26,7 +32,7 @@ V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba *
 
 Overiť všetkých sedem rôznych identifikátorov zachránených postáv v aktuálnej kampani. Číslo bossa, počet miest v zostave, voľba kryštálu ani odomknutie všetkých postáv dostupných v prototype nestačia. Pravidlo sa týka rozprávania. Nemení výber záchrany, odomykanie, bojové schopnosti ani civilný úvod pred zajatím.
 
-Po schválení prológu V4 R4 platí pre ďalšiu príbehovú prácu [celý scenár kampane a dialógy 8A](docs/8A_SCENAR_KAMPANE.md). Najnovší samostatný náhľad prológu č. 2 je [R4](docs/8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4) mimo hry a čaká na schválenie. Pri geste musí byť pohyb zreteľne vidieť. Ak to podklad neumožňuje, zvoliť jasnú repliku v zábere hovoriaceho. Pre ďalšie pohľady na bossa zachovať jeho schválenú anatómiu a materiály. Návrh 8A.1 „Si prvá“ je vyradený. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) má prednosť pred staršími námetmi.
+Po schválení prológu V4 R4 platí pre ďalšiu príbehovú prácu [celý scenár kampane a dialógy 8A](docs/8A_SCENAR_KAMPANE.md). Prológ č. 2 [Prvá záchrana R4](docs/8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4) je schválený ako samostatný film a interaktívny náhľad mimo hry. Pri geste musí byť pohyb zreteľne vidieť. Ak to podklad neumožňuje, zvoliť jasnú repliku v zábere hovoriaceho. Pre ďalšie pohľady na bossa zachovať jeho schválenú anatómiu a materiály. Návrh 8A.1 „Si prvá“ je vyradený. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) má prednosť pred staršími námetmi.
 
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 

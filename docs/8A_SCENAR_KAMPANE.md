@@ -4,14 +4,14 @@
 
 Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. Platí poradie scén, replík a odhalení uvedené nižšie. Pri prepísaných scénach platí najnovšie schválené znenie. Texty pri menách patria postavám, citované hlásenia patria na obrazovku. Dejové poznámky sú pre tvorcov.
 
-**Stav v hre.** [Prvý prológ V4 R4](../PROLOGUE_2.0.md) zostáva bez zmien. Pri druhom prológu je tu schválené nové znenie. [Hrateľná verzia R2](../prologue-prototypes/story02/README.md) má ešte pôvodné repliky. Tento zápis je scenár celej plánovanej kampane. Nič z neho sa týmto krokom nezapína v hre.
+**Stav v hre.** [Prvý prológ V4 R4](../PROLOGUE_2.0.md) zostáva bez zmien. Druhý prológ [Prvá záchrana R4](8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4) je schválený ako samostatný film a interaktívny náhľad. [Hrateľná verzia R2](../prologue-prototypes/story02/README.md) má ešte pôvodné repliky. Tento zápis je scenár celej plánovanej kampane. Nič z neho sa týmto krokom nezapína v hre.
 
 ## Prehľad scén
 
 | Scéna | Kedy ju vidíme a čo posunie ďalej | Dĺžka |
 |---|---|---:|
 | [Prológ č. 1](#prológ-č-1) | Ráno, zajatie, schopnosti, sedem tepov, prísaha a menu | 5:02,250 |
-| [Prológ č. 2](#prológ-č-2) | Nová hra, jeden zo siedmich kryštálov a spoločná cesta k Hydre | 0:55 |
+| [Prológ č. 2](#prológ-č-2) | Nová hra, jeden zo siedmich kryštálov a spoločná cesta k Hydre | 1:36 vo filme |
 | [1. The Excel Hydra](#1-the-excel-hydra) | Pred prvou záchranou a po nej. Počítadlo sa zvýši | 0:55 |
 | [2. The Deadline Keeper](#2-the-deadline-keeper) | Čas na rozhodnutie. Po výhre prvý pohľad na dvere | 1:15 |
 | [3. The Inbox Overlord](#3-the-inbox-overlord) | Hlásenie o úraze. Po výhre druhá kamera | 1:10 |
@@ -30,7 +30,7 @@ Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. 
 | [Porážka Architekta](#porážka-architekta) | Po poslednom útoku. Zmena jedného slova a spoločné rozhodnutie | 2:00 |
 | [Epilóg](#epilóg) | O desať minút neskôr. Croissant, monitor, trinásta kalkulácia a posledné dvere | 2:00 |
 
-Presnú dĺžku má hotový prvý prológ. Ostatné časy sú pôvodný pracovný odhad, spolu približne 29 minút bez súbojov, voľby hráča a titulkov. Po rozšírení dialógov treba čas znovu zmerať. Divák musí stihnúť prečítať repliku aj pozrieť si scénu. Výber kryštálu je bez časového limitu.
+Časy oboch prológov zodpovedajú schváleným filmom. V druhom je zahrnutá sedemsekundová ukážka voľby. V interaktívnom náhľade môže hráč vyberať bez časového limitu. Dĺžky ďalších častí sú odhady. Pri strihu dopriať čas čítaniu aj sledovaniu obrazu, tichu a reakciám postáv.
 
 ## Čo vie Architekt
 
@@ -48,6 +48,7 @@ Architekt sa dokáže naučiť bojovú taktiku a opraviť každý detail ilúzie
 - Pred scénou **Opäť desiati** a pri každom pokračovaní overiť sedem rôznych zachránených identít v tejto kampani. Sú to Elixir, Oracle, Hex, Aurora, Volt, Nexus a Nox. Samotné číslo bossa, vybraný kryštál, počet členov zostavy či všetky postavy dostupné v prototype nestačia. Pri neúplnom alebo neznámom stave platí trojica a scény vyžadujúce plnú desiatku sa nespustia.
 - Stretnutia pred bojom, po ňom a medzi fázami sú príbehové scény. Zostavu do kartového boja vyberá hráč. Ak sa niekedy replika presunie priamo do boja, hovoriaci musí byť skutočne prítomný. Príbehová pomoc celej skupiny vo finále neurčuje kombináciu kariet ani konkrétne bojové animácie.
 - [Kuchynka](K2_9_KUCHYNKA.md) patrí iba za 3., 6. a 9. víťazstvo. Ostáva jediná herná voľba medzi uzdravením družiny a vylepšením jednej karty na II. Ostatné dilemy prežívajú postavy v deji. Prehratie, preskočenie ani obnovenie scény nesmie opakovať odmenu alebo záchranu.
+- Pri 0 HP je postava vyradená z boja. Môže prežiť, zostať omráčená alebo zomrieť až po súboji. Ak ešte hovorí alebo koná, musí byť zrejmé, čo jej stav dovoľuje. [Návrhy pre všetkých desať bossov](8A_PLAN_SCEN.md#čo-sa-stane-po-porážke) nadväzujú na posledný obraz boja.
 
 ## Prológ č. 1
 
@@ -268,9 +269,7 @@ Sedem svetelných ciest sa zbieha do jediného zeleného bodu.
 
 **Aegis** „Len jedno?“
 
-Chronos prikývne.
-
-**Chronos** „Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.“
+**Chronos** „Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.“
 
 Ember si dlho prezerá kryštály.
 
@@ -340,7 +339,11 @@ Tri hlavy sa narovnajú.
 
 ### Po súboji · Počítadlo
 
-Hydra sa rozpadá na zelené geometrické úlomky. Chronos prepojí kľúč so zvoleným kryštálom. Otvorí sa jedno väzenie. Herné oznámenie ukáže skutočnú prvú záchranu. V príbehovej scéne zostáva trojica.
+*Návrh prechodu z boja do časti 03.* Hydra už leží na zemi. Všetky tri hlavy zostali tam, kde dopadli. Kamera klesne k papuli strednej hlavy. Posledný výdych odfúkne drobné zelené úlomky po podlahe. Na chvíľu počuť len ich šuchot.
+
+Od prasknutého znaku na hrudi sa trhliny rozšíria cez pancier. Hydra sa rozpadne na zelené geometrické úlomky. Medzi nimi zostane zlatý kľúč. Nechať hráča objaviť ho skôr, než po ňom Chronos siahne.
+
+Chronos prepojí kľúč so zvoleným kryštálom. Otvorí sa jedno väzenie. Herné oznámenie ukáže skutočnú prvú záchranu. V príbehovej scéne zostáva trojica.
 
 Na poškodenom monitore sa zmení údaj.
 

@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
+
+Schválené sú oba prológy vrátane [Prvej záchrany R4](docs/8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4). Pri ďalšej výrobe nasleduje 03 s Hydrou. Plán obsahuje osudy bossov po boji a postup kontroly kvality. Tento krok upravuje iba dokumentáciu.
+
 ## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
 
 V [súkromnej HTML hre v17.0](docs/PWA_V17.md) sa po páde Hydry vyberá rovno bonus. Bojové animácie štyroch hrdinov aj dvoch bossov trvajú dvojnásobok času v16.0. Kolaps serverovne používa vopred pripravené časti a šetrí prekresľovanie kariet. Overené v Chrome a automatickými testami. Ďalej preveriť plynulosť na fyzickom telefóne a potom pokračovať A5. Príbeh R4 má vlastné schvaľovanie.

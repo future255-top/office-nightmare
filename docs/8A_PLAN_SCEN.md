@@ -6,15 +6,15 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 **Stav**
 
-01 je schválená vo verzii V4 R4. Pre 02 vznikla po pripomienkach k R3 nová samostatná verzia R4 na posúdenie. Ďalšou časťou po súhlase bude 03. Časti 03 až 19 sú plán. Hra aj jej nasadenie ostávajú bez zmeny.
+Schválené sú časti 01 vo verzii V4 R4 a 02 Prvá záchrana R4. Ďalšia v poradí je 03 s Hydrou. Časti 03 až 19 sú plánované. Schválenie R4 nemení hru ani jej nasadenie.
 
 ## Obraz, pohyb a zvuk
 
 | Časť | Scenár | Podklady alebo fáza | Čo musí byť vidieť | Pohyb a zvuk |
 |---|---|---|---|---|
 | 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | V4 R4 schválené | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
-| 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 na posúdenie | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
-| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | Predlohy sú | Po schválení 02 nadviazať zhodným uhlom troch hláv, farbou očí a svetlom na šupinách. Rozšíriť záber na smaragdovú kanceláriu. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
+| 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 schválené | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
+| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | Predlohy sú | Nadviazať na koniec 02 zhodným uhlom troch hláv, farbou očí a svetlom na šupinách. Rozšíriť záber na smaragdovú kanceláriu. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
 | 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | Predlohy sú | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |
 | 05 | [3. The Inbox Overlord](8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) | Nový vzhľad | Návrh Overlorda medzi monitormi. Hlásenie pozná len úraz. Po boji druhá kamera ukáže príčinu návratu. | Reťaz sa napne, prepálený článok zrastie. Na navijak smeruje oheň. Zvuk v zázname tlmiť. |
 | 06 | [Kuchynka č. 1](8A_SCENAR_KAMPANE.md#kuchynka-č-1) | Nové zábery | Po 3. výhre. Aegis ošetruje Ember zápästie, Chronos pri okne. Tu určiť polohu stola, okna a dverí pre 10 a 15. | Nechať dohrať ticho pred „Nie.“ Bez hudobnej bodky zmierenia. |
@@ -34,12 +34,38 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 ## Ako postupovať pri každej časti
 
-1. **Pred výrobou** prečítať príslušný oddiel scenára, posledný schválený záber a prvý záber ďalšej časti. Zoznam potrebných obrázkov rozdeliť na existujúce predlohy, nové uhly a chýbajúce návrhy. Pri novom bossovi najprv ustáliť siluetu, mierku a prostredie. Pracovné skúšky patria do danej časti.
-2. **Pri strihu** viesť pre každý záber čas, obraz, hovoriaceho, text, pohyb, zvuk a prechod. Replika musí zostať pri viditeľnom hovoriacom, s výnimkou samostatných hlásení na displeji. Použiť polygonálne písmo a farby z 01. Ak treba pozorovať gesto, údaj či výraz tváre, pridať čas aj po dočítaní. Odhady dĺžky v scenári sa môžu predĺžiť.
-3. **Pri kontrole** porovnať znenie so scenárom. Overiť počet ľudí, tváre, ruky a rekvizity, stranu jazvy, uhol kamery, pohyb svetla, zvuk a čitateľnosť na mobile. Skontrolovať aj krátky úsek cez každý strih. Snímky bez zvukov musia byť zrozumiteľné. Zaznamenať, či išlo o prehliadač alebo skutočný telefón.
-4. **Odovzdať celý diel** v očíslovanom ZIPe s kompletným MP4 vrátane hudby. Pri voľbe pribaliť aj samostatný interaktívny náhľad. Pri bežnom bossovi obsahuje film dej pred aj po súboji s rozpoznateľným predelom. Pre budúcu hru uchovať oba úseky oddelene. Samotný kartový boj vedie hra. Pri neskoršom zapojení nadviazať na koniec existujúcej animácie porážky bossa, aby sa jeho pád neprehral dvakrát. Finále je rozdelené podľa fáz na 16, 17 a 18.
-5. **Po odovzdaní zastaviť výrobu** až do pripomienok alebo schválenia. Revízia nahradí celý diel s vyšším číslom R. Viac dielov naraz len pri výslovnej požiadavke a na každý samostatný ZIP so samostatným stavom. Schválenie príbehu ani schválenie ZIPu samo osebe nespúšťa nasadenie.
-6. **Uložiť podklady na ďalšiu prácu.** V súkromí zachovať zdroje, časovanie, použitý úsek skladby, pôvod ilustrácií a posledný záber. V ZIPe pre 02 sú zdroje v priečinku `Zdroje` spolu so zoznamom skladieb a predlôh. Vo verejnom repozitári viesť plán, stav, overenia a odkaz na scenár. Nezverejňovať súkromné fotografie, mená, hudbu ani produkčné archívy.
+1. **Najprv overiť dej.** Prečítať schválené repliky a určiť, čo hráč v tej chvíli vie. Pozrieť posledný záber predchádzajúcej časti a pri boji aj skutočný koniec animácie porážky. Určiť, kto je prítomný, čo sa mení a na ktorý obraz má nadviazať ďalšia scéna.
+2. **Pripraviť predlohy pred skladaním.** Rozpísať zábery a porovnať ich s dostupnými obrázkami. Chýbajúce si vytvoriť vopred podľa schválených vzorov. Podľa potreby pripraviť nový uhol bossa, poškodený pancier, výraz tváre, pohľad cez dvere z opačnej strany, čisté pozadie či detail rekvizity. Pri animácii overiť aspoň rozhodujúce polohy pohybu a prechod medzi nimi. Najprv porovnať susedné obrazy vedľa seba. Ak nesedí poloha, anatómia alebo svetlo, opraviť predlohu pred strihom.
+3. **Viesť scénu filmovým tempom.** Ku každému záberu zapísať čas, obraz, hovoriaceho, text, pohyb, zvuk a prechod. Repliku umiestniť k viditeľnému hovoriacemu v polygonálnom písme a farbách z 01. Hlásenia patria na displej. Čas na čítanie posudzovať od zobrazenia posledného slova. Keď sa v rovnakom okamihu ukazuje dôležitý detail, dať mu vlastný priestor. Pred odhalením sa môže ozvať dych, po bolestivej replike môže kamera zostať pri tvári aj po zmiznutí textu. Strihať podľa významu, pohybu a hudobnej frázy. Dlhší záber môže stáť na tichu, svetle alebo drobnom geste. Odhady v scenári sú orientačné.
+4. **Samostatne skontrolovať a opraviť výsledok.** Prehrať celý diel bežnou rýchlosťou s hudbou. Prvýkrát ho sledovať ako divák a overiť, či sa dá naraz čítať aj vnímať dej. Potom skontrolovať prechody vrátane úsekov pred a po boji. Overiť príčinu a následok, vedomosti a dostupnosť postáv, smer pohľadov, ruky, jazvy, rekvizity, mierku, svetlo a pokračovanie pohybu. Bez zvuku musí byť jasné, kto hovorí a čo sa stalo. So zvukom skontrolovať nástup, hlasitosť, ticho a doznenie. Každú zistenú nelogickosť alebo chybu spracovania opraviť bez čakania na pripomienku hráča. Znova prehrať opravený úsek aj s okolím a skontrolovať celý export. Overiť čitateľnosť na mobilných rozmeroch, voľby a ZIP. Rozlíšiť test prehliadača od skúšky na telefóne.
+5. **Odovzdať celý diel** v očíslovanom ZIPe s kompletným MP4 vrátane hudby. Pri voľbe pribaliť aj samostatný interaktívny náhľad. Pri bežnom bossovi obsahuje film dej pred aj po súboji s rozpoznateľným predelom. Pre budúcu hru uchovať oba úseky oddelene. Samotný kartový boj vedie hra. Pri neskoršom zapojení nadviazať na koniec existujúcej animácie porážky bossa, aby sa jeho pád neprehral dvakrát. Finále je rozdelené podľa fáz na 16, 17 a 18.
+6. **Po odovzdaní zastaviť výrobu** až do pripomienok alebo schválenia. Revízia nahradí celý diel s vyšším číslom R. Viac dielov naraz len pri výslovnej požiadavke a na každý samostatný ZIP so samostatným stavom. Schválenie príbehu ani schválenie ZIPu samo osebe nespúšťa nasadenie.
+7. **Uložiť podklady na ďalšiu prácu.** V súkromí zachovať zdroje, časovanie, použitý úsek skladby, pôvod ilustrácií a posledný záber. V ZIPe pre 02 sú zdroje v priečinku `Zdroje` spolu so zoznamom skladieb a predlôh. Vo verejnom repozitári viesť plán, stav, overenia a odkaz na scenár. Nezverejňovať súkromné fotografie, mená, hudbu ani produkčné archívy.
+
+## Čo sa stane po porážke
+
+Nula HP ukončí účasť postavy v súboji. Bojová animácia ukáže, prečo už nedokáže bojovať. V príbehovej scéne môže omráčená postava precitnúť, zranená prehovoriť, poškodený stroj ešte vykonať posledný úkon alebo smrteľne zranený protivník naposledy vydýchnuť. Ak postava definitívne zanikla už v boji, pokračovať následkom. Prípadný záznam alebo zachovaná projekcia musí mať v príbehu jasný pôvod.
+
+Pri každom stretnutí pred výrobou porovnať posledný obraz boja s prvým obrazom filmu. Zapísať polohu a poškodenie tela, stav očí, zdroja energie a rekvizít, čo ešte postava dokáže a čo z toho má hráč pochopiť. Ak má smrť nastať až vo filme, v boji ponechať priestor pre posledný prejav života. Každá porážka má jeden pád a najviac jeden definitívny koniec. Postava môže aj prežiť. Pri hrdinoch rešpektovať zotavenie po súboji a dostupnosť v ďalšom deji.
+
+### Návrh pre desať stretnutí
+
+Nasledujúce prechody sú režijné návrhy. Zachovávajú schválené odhalenia aj repliky. Pred výrobou každého dielu ich porovnať s aktuálnou bojovou animáciou.
+
+| Časť a protivník | Čo ostane po boji | Na čo nadviaže kamera |
+|---|---|---|
+| 03 · Excel Hydra | Všetky tri hlavy ležia na podlahe, krídla klesli a znak na hrudi je prasknutý. | Chvíľu počuť iba dozvuk arény. Pri papuli strednej hlavy sa po podlahe rozleje posledný výdych. Telo sa rozpadne na zelené úlomky. Na ich mieste zostane zlatý kľúč. Nasleduje zvolený kryštál a údaj 3 → 4. |
+| 04 · Deadline Keeper | Ručičky sa zastavili a silueta už zhasla. | Po poslednom tiknutí sa v zasadačke začnú rozpadať veľké hodiny. Vlna vyženie trojicu k dverám. Navijak zostane skrytý až do 05. |
+| 05 · Inbox Overlord | Zranený Overlord ostane pri zhasínajúcich monitoroch. | Na jedinom funkčnom monitore sa prehrá druhý uhol. Môže ho mlčky sledovať spolu s hráčom. Až teraz je zrejmé, prečo Aegis v hlásení chýba. |
+| 07 · Dashboard Colossus | Ochranné kryštály už nedržia pokope. | Cez prázdne miesto po kryštáloch uvidíme údaj o neobmedzenej izolácii. Dať čas na jeho prečítanie pred návratom Architektovej projekcie. |
+| 08 · Správca dopytov | Poškodený Správca prestane upravovať podmienky. | Pokúsi sa ešte raz vymazať záznam. Ruka mu klesne a pôvodný príkaz ostane čitateľný. Zachovať rovnakú sadzbu pre 18. |
+| 09 · SAS Necromancer | Obnovené ráno sa začne vytrácať. | V odraze monitora sa vráti poškodená kancelária. Za ilúziou zostane archív simulácií. Po odkrytí údajov hovorí Architekt. |
+| 11 · Meeting Puppeteer | Prsty povolia a vlákna stratia napätie. | Po pretrhnutí vlákien zostane desať prázdnych stoličiek. V tichu sa odkryje skutočné hlasovanie. Zachránení vstúpia do deja najskôr v 12 po kontrole odomknutí. |
+| 13 · Grand Auditor | Porazený Auditor môže zostať pri zatvorenej knihe a vnímať dianie. | Hex otvorí svoju knihu. Auditor vidí prvú nulu. Až po otočení strany a odhalení druhej nuly sklopí zrak. |
+| 14 · Hallucination Engine | Mechanizmus prestal udržiavať osobné svety, niektoré projekcie ešte dobiehajú. | Pozornosť prejde na skutočnú Ember. Nechať jej čas zmeniť odpoveď. Posledné projekcie odpojí Volt až po rozhovore. |
+| 18 · Architekt | Hrdinovia prelomia ochranu jadra. Architekt ešte dokáže hovoriť a vydať príkaz. | Po vypustení slova „ľudské“ sa pravidlo vzťahuje aj naňho. Telo sa rozpadne, malá projekcia vedie posledný rozhovor. Architektovi zostane poradná úloha. |
+
+Pri neskoršom zapojení do hry odlíšiť obrazové rozprávanie od pridelenia odmeny. Preskočenie alebo obnovenie scény nesmie druhýkrát prideliť kľúč, záchranu ani bonus. [Aktuálna verzia v17](PWA_V17.md) po páde Hydry otvára priamo pás odmien. Tento plán nemení rozhranie.
 
 ## Podklady, ktoré už máme
 
@@ -61,9 +87,9 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 ## Záznam 02 · Prvá záchrana R4
 
-Samostatný súkromný ZIP obsahuje celý film a offline HTML. MP4 má 1 min 36 s, 1280 × 720, 24 snímok za sekundu a stereofónny zvuk. Pri ukážke vo videu je označená Aurora. Všetkých sedem volieb má v interaktívnom náhľade rovnaké postavenie. Výber ostáva iba v otvorenom náhľade. V R4 po otázke „Len jedno?“ od 0:40 zostáva Chronos v jednom zábere. Odpovie „Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.“ Slovo „Áno.“ nahrádza prikývnutie z predlohy. Záber na dlaň s vybraným svetlom sa objaví až po voľbe. Tento variant je na posúdenie.
+Samostatný súkromný ZIP obsahuje celý film a offline HTML. MP4 má 1 min 36 s, 1280 × 720, 24 snímok za sekundu a stereofónny zvuk. Pri ukážke vo videu je označená Aurora. Všetkých sedem volieb má v interaktívnom náhľade rovnaké postavenie. Výber ostáva iba v otvorenom náhľade. V R4 po otázke „Len jedno?“ od 0:40 zostáva Chronos v jednom zábere. Odpovie „Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.“ Slovo „Áno.“ nahrádza prikývnutie z predlohy. Záber na dlaň s vybraným svetlom sa objaví až po voľbe. Tento strih je schválený.
 
-Nový čelný pohľad vychádza zo schváleného vzhľadu Hydry a nočnej arény. Tri krky vedú k jednému telu. Zachovať fazetové rohy, šupiny a tabuľkový znak na hrudi. Súkromný ZIP obsahuje aj plnú predlohu v priečinku Zdroje/Predlohy. Na záber z R4 nadväzovať až po jeho schválení.
+Nový čelný pohľad vychádza zo schváleného vzhľadu Hydry a nočnej arény. Tri krky vedú k jednému telu. Zachovať fazetové rohy, šupiny a tabuľkový znak na hrudi. Súkromný ZIP obsahuje aj plnú predlohu v priečinku Zdroje/Predlohy. Schválený čelný pohľad použiť pri otvorení časti 03.
 
 | Film | Obsah | Zvuk |
 |---|---|---|

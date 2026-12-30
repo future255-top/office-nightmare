@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – 8A · Osud bossa po boji
+
+Bojová animácia každého bossa ukáže, ako príde o schopnosť bojovať. V [scéne po porážke](docs/8A_PLAN_SCEN.md#čo-sa-stane-po-porážke) môže zostať zjavne poranený alebo poškodený, ešte reagovať, viesť rozhovor alebo až vtedy zomrieť. Pri návrhu pózy určiť, čo má zostať možné na konci animácie. Ak sa postava už úplne rozpadla alebo zmizla, nadviazať následkami alebo použiť dejovo odôvodnený záznam. Zachovať jeden výsledok boja, jeden pád a jednu odmenu.
+
 ## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
 
 [V16.0](docs/PWA_V16.md) spája živé kúzla so všetkými tromi avízami oboch bossov. Excel Hydra sa zloží s hlavami spojenými s telom. Deadline Keeper má samostatnú zasadačku, druhú fázu a porážku so zastavením hodín. O výsledku rozhoduje súboj. Pre jednu porážku sa prehrá iba jeden záver, aj keď kúzlo obsahuje viac zásahov. Ďalších bossov rozširovať rovnakým spôsobom.

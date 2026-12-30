@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
+
+Záloha pred úpravou `backup/v2-before-8a-aftermath-5356aa5e`. Schválenú 02 R4 sme zosúladili so scenárom podľa súkromného ZIPu. V [pláne](docs/8A_PLAN_SCEN.md#čo-sa-stane-po-porážke) sú návrhy pre všetkých desať bossov. Pád Hydry je v boji, posledný výdych a rozpad sú návrhom pre 03. Keeper už pri porážke zhasína. Architektovi zostáva po strate právomocí poradná úloha.
+
+Porovnané so stavom [bojov](v2/live/encounter.mjs), [pádom Hydry](v2/lab/a42b/README.md) a [porážkou Keepera](v2/lab/a47/transition.mjs). Kontrola zahŕňa súlad replík s 02 R4, poradie 19 častí a odkazy. Hra, časovanie, uloženia aj odmeny ostávajú bez zmeny. Časť 03 sme zatiaľ nevyrábali.
+
 ## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
 
 Pred úpravami vznikla vetva `backup/v2-before-v17-tempo-e7d7968e`. Pred zápisom sa pripojil nezávislý záznam o príbehu R4 a pribudla záloha `backup/v2-before-v17-merge-c3375948`. [Súkromná v17.0](docs/PWA_V17.md) je nasadená vo vydaní `v17.0-3c017b40aa87cc` z revízie `12e8a5acb832`. V kampani sa po Hydre vyberá bonus bez okna zostavy. Záchrana, odmeny aj už uložené partie majú otestované prechody. Príbehový návrh R4 sa nenasadil.
