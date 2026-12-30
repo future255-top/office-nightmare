@@ -118,7 +118,7 @@ export function display(make,Path,art){
    drawRow(v,set,snapshot(a,s),{focus:key?a.active(key):'',amount:1})
   }
   if(key){
-   const label=target==='team'?'Ťukni na tím':target==='ally'?'Vyber spojenca':'Ťukni na bossa'
+   const label=ui.next?'V poradí':target==='team'?'Ťukni na tím':target==='ally'?'Vyber spojenca':'Ťukni na bossa'
    let hint=byKey.get(a.active(key)).name
    if(a.active(key)==='B')hint+='  +'+(s.watchTurn===s.turn&&s.atLoan===s.loan?Math.min(5,s.direct):0)
    block(v,1359,575,281,96,label,hint)
@@ -128,10 +128,12 @@ export function display(make,Path,art){
  return function draw(g,ui,time,t){
   const {run,fx:a,reduced}=ui
   const {state:s,hp,ward}=visibleState(run,a,t)
-  const stamp=JSON.stringify([ui.seq,s===run.s,hp,ward,ui.key,ui.ult,ui.info,run.reward])
-  if(stamp!==last){v.save();hud(ui,s,hp,ward);v.restore();last=stamp}
+  const stamp=JSON.stringify([ui.seq,ui.next,s===run.s,hp,ward,ui.key,ui.ult,ui.info,run.reward])
+  const changed=stamp!==last
+  if(changed){v.save();hud(ui,s,hp,ward);v.restore();last=stamp}
   if(!run.reward)actors(g,s,a,t,time,reduced,ui.key?goal(ui.ctx.a,ui.key):'')
   g.drawImage(plate,0,0)
   if(a?.id==='r'&&a.paths&&!reduced)streams(g,a,t)
+  return changed||!!a||!!run.reward
  }
 }

@@ -5,24 +5,23 @@ import {visibleState,targets,tracks,clipKeys} from '../live/presentation.mjs'
 import {player,playbackClock} from '../live/frames.mjs'
 
 test('Normal and direct fight links prefer live effects. Only basic opts in to frames.',()=>{
- for(const path of ['boj.html','boj-142.html','boj-143.html','hra-143.html','?boj=1']){
+ for(const path of ['boj.html','boj-142.html','boj-143.html','hra-143.html','boj-144.html','hra-144.html','?boj=1']){
   const q=new URL(path,'https://game.invalid/').searchParams
-  assert.equal(initialMode(q,true),'transfer')
-  assert.equal(initialMode(q,false),'direct')
+  assert.equal(initialMode(q),'buffer')
  }
- assert.equal(initialMode(new URLSearchParams('direct'),true),'direct')
- assert.equal(initialMode(new URLSearchParams('basic'),true),'frames')
+ assert.equal(initialMode(new URLSearchParams('direct')),'direct')
+ assert.equal(initialMode(new URLSearchParams('basic')),'frames')
 })
 
-test('Try a new canvas after transfer failure, then isolated frames after two black surfaces',async()=>{
- for(const last of ['transfer','direct','frames']){
+test('Try all live paths before switching to images when the surface is black',async()=>{
+ for(const last of ['buffer','transfer','direct','frames']){
   const seen=[],dropped=[]
-  const result=await presentWithFallback('transfer',mode=>{
+  const result=await presentWithFallback('buffer',mode=>{
    seen.push(mode)
    if(mode!==last)throw Error('black')
   },(e,m)=>dropped.push(m))
   assert.equal(result,last)
-  assert.deepEqual(seen,['transfer','direct','frames'].slice(0,seen.indexOf(last)+1))
+  assert.deepEqual(seen,['buffer','transfer','direct','frames'].slice(0,seen.indexOf(last)+1))
   assert.deepEqual(dropped,seen.slice(0,-1))
  }
  await assert.rejects(presentWithFallback('frames',()=>{throw Error('art')},assert.fail),/art/)
@@ -105,4 +104,30 @@ test('Canvas-free playback advances at the clip rate even when rAF stalls and ca
  assert.equal(pending.get(3).delay,undefined)
  clock.stop()
  assert.equal(pending.size,0)
+})
+
+test('A stalled live frame advances once and its delayed callback cannot replay a turn',()=>{
+ const pending=new Map(),ticks=[]
+ let id=0
+ function queue(fn,delay){pending.set(++id,{fn,delay});return id}
+ const host={requestAnimationFrame:queue,cancelAnimationFrame:id=>pending.delete(id),
+  setTimeout:queue,clearTimeout:id=>pending.delete(id),performance:{now:()=>101}}
+ const clock=playbackClock((t,late)=>ticks.push([t,late]),host)
+ clock.schedule(0,0,true)
+ const stalled=pending.get(1).fn
+ assert.equal(pending.get(2).delay,34)
+ pending.get(2).fn()
+ clock.schedule(0,0,true,88)
+ assert.equal(pending.get(4).delay,21)
+ const oldTimer=pending.get(4).fn
+ stalled()
+ assert.equal(pending.size,2)
+ pending.get(3).fn()
+ oldTimer()
+ assert.deepEqual(ticks,[[101,true],[101,false]])
+ assert.equal(pending.size,0)
+ clock.schedule(0,0,true)
+ const stopped=pending.get(6).fn
+ clock.stop();stopped()
+ assert.equal(ticks.length,2)
 })

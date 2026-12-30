@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5g · Prvé ťuknutie a stabilita bojiska vo v14.4
+
+- [x] Zachytiť výber viditeľnej karty na prvý dotyk počas predchádzajúceho kúzla. Ošetriť pohyb prsta, zmenu rozloženia ruky a zdvojený klik.
+- [x] Zobrazovať až hotovú snímku, zachovať rozmer plátna pri kolísaní výšky okna a preveriť pokojové animácie oboch bossov.
+- [x] Zachovať plynutie času kúzla, keď prehliadač oneskorene žiada ďalšiu snímku a pridať voľbu bez pohybu medzi akciami, ktorá zachová efekty kúziel.
+- [ ] Overiť na fyzickom Androide v Chrome aj z ikony PWA, či počas nečinnosti vymizlo periodické prebliknutie, a dokončiť skúšku bez siete.
+
 ## 2026-12-30 – A3.5f · Oprava animácií kúziel v PWA v14.3
 
 - [x] Vrátiť živé kúzla pri priamom vstupe a doplniť chýbajúcu vrstvu Absolútnej hodnoty R2.

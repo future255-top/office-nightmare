@@ -51,13 +51,13 @@ export function checkFrame(g){
  throw Error('Bojisko sa nevykreslilo.')
 }
 
-// A transfer is irreversible. Only advance to frames after trying a fresh,
-// ordinary DOM canvas. Old direct links no longer opt out of animation.
-export function initialMode(query,canTransfer){
+// Prefer an opaque, buffered DOM canvas. Retain the previous two live
+// renderers for devices that fail the first frame or lose a drawing surface.
+export function initialMode(query){
  if(query.has('basic'))return 'frames'
- return canTransfer&&!query.has('direct')?'transfer':'direct'
+ return query.has('direct')?'direct':'buffer'
 }
-export const nextMode=mode=>mode==='transfer'?'direct':'frames'
+export const nextMode=mode=>mode==='buffer'?'transfer':mode==='transfer'?'direct':'frames'
 export async function presentWithFallback(mode,attempt,discard){
  for(;;){
   try{await attempt(mode);return mode}

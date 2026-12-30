@@ -1,5 +1,23 @@
 # Office Nightmares · PWA v14
 
+## 2026-12-30 – A3.5g · Prvé ťuknutie a stabilita bojiska vo v14.4
+
+Počas animácie možno jedným ťuknutím vybrať ďalšiu viditeľnú kartu. Po označení platného cieľa počká jedno kúzlo v poradí. Pri spustení sa znovu skontroluje karta, energia a cieľ. Malý posun prsta nemení kartu a následný klik prehliadača nezruší výber. Hra pripravuje obraz mimo viditeľného plátna a v pokoji aktualizuje len časť s pohybom. Plné kúzla, pravidlá a uloženie v14 zostali zachované.
+
+### Ovládanie a zobrazenie
+
+- `/hra-144.html` otvorí menu a `/boj-144.html` otvorí súboj. Obe adresy používajú pôvodný profil v14. Označenie **V poradí** znamená, že je vybraná aj karta, aj cieľ. Výber sa dá zrušiť ťuknutím na tú istú kartu alebo nahradiť inou. Samotný výber karty nič nespotrebuje. Do uloženia sa zapisuje iba vykonaná akcia.
+- Východiskové vykresľovanie používa dve nepriehľadné plátna. Pri zmene veľkosti okna sa upraví mierka cez CSS. Rozmery kresliacej plochy zostanú počas boja rovnaké. Po zlyhaní sa skúšajú pôvodné živé režimy a napokon animované snímky. Vstupy `?direct=1` a `?basic=1` ostávajú dostupné.
+- `/boj-144.html?still=1` zastaví nepretržité prekresľovanie počas čakania na ťah. Dotyky, výber cieľa a plné animácie kúziel ostanú aktívne. Voľba sa neukladá do kampane.
+- Pri veľmi pomalej odozve `requestAnimationFrame` môže viditeľný súboj použiť časovač. Prvý z oboch zdrojov zruší druhý. Pauza a skrytá karta neposúvajú čas kúzla. Pri zapojení časovača uvádza test rýchlosť aktualizácie hry v krokoch za sekundu.
+
+### Kontroly
+
+- Pri dvoch rýchlo potvrdených kartách za sebou zostala v simulácii dotykov vo v14.3 Hydra na 72 HP s tromi bodmi energie. Vo v14.4 prešli oba útoky a stav sa zmenil z 80 na 72 a potom na 69 HP. Energia postupne klesla zo 4 na 3 a na 2. Kontrola používala samostatné skúšobné uloženie.
+- Kontrola `live/check-idle.mjs` zachytila 361 snímok jedného cyklu pri každom z dvoch bossov. Horná a dolná časť rozhrania zostali stabilné a pohyb postáv pokračoval. Pri rozlíšení 853 × 393 v Chrome sa za 12 sekúnd zozbieralo 170 vzoriek so 169 zmenami obrazu. Vzorky neukázali žiadny čierny ani svetlý záblesk. Počas testu sa dvakrát zmenila šírka okna, vnútorný rozmer plátna zostal stabilný. Celoplošný výpadok na fyzickom telefóne nebol v tomto prostredí overiteľný.
+- Prešlo 142 testov, 173 780 prechodov v 46 278 stavoch, 1 200 kontrol obrazového režimu, 2 304 kontrol časovania a kontrola 14 976 zoslaní. Všetkých 191 položiek vydania prešlo kontrolou dostupnosti v simulovanej offline pamäti. Pôvodná grafika, zvuk, prológ aj 42 súborov kúziel zostali bezo zmeny.
+- Záloha pôvodného kódu je na vetve `backup/v2-before-tap-fix-143-64581554`. Archív súkromných súborov pred úpravou pochádza z revízie `5167c438c541`. Súkromné vydanie č. 7 z revízie `ce180b50eb44` má identifikátor `v14.4-16049e0ee99717`. Verejný playtest 1.x sa nemenil.
+
 ## 2026-12-30 – A3.5f · Oprava animácií kúziel v PWA v14.3
 
 Súkromná PWA v14.3 znovu používa živé efekty aj pri priamom vstupe do súboja. Pri chybe prenosu vyskúša nové bežné plátno. Ak zlyhá aj to, prehrá priehľadné snímky kúziel z bojových animácií. Absolútnej hodnote sa vrátil znak |−x|, výstrel a pasívny zásah. V pauze medzi akciami možno zapnúť animácie aj pri systémovom obmedzení pohybu. Pravidlá, profil v14, prológ a zvuky ostali zachované.
@@ -81,6 +99,7 @@ node live/build.mjs /cesta/k/sukromnej/PWA/dist
 node live/check.mjs /cesta/k/sukromnej/PWA/dist
 node live/tiers.mjs
 node live/check-images.mjs
+node live/check-idle.mjs /cesta/k/sukromnej/PWA/dist
 node live/check-spells.mjs /cesta/k/sukromnej/PWA/dist
 npm test
 ```

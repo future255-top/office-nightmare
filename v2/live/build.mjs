@@ -43,7 +43,7 @@ const storyPath=resolve(dest,'story02/index.html')
 writeFileSync(storyPath,readFileSync(storyPath,'utf8')
  .replace(/const g=sheet\.getContext\('2d'\);(?!if\(!g\)return;)/,"const g=sheet.getContext('2d');if(!g)return;")
  .replace(/function effects\(t,z=1\)\{(?!if\(!c\)return;)/,'function effects(t,z=1){if(!c)return;'))
-const files=['hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
+const files=['hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
 const manifest=existsSync(resolve(dest,'manifest.webmanifest'))
 for(const path of files){
  const page=readFileSync(resolve(core,'playtest.html'),'utf8')
@@ -58,6 +58,6 @@ const hash=createHash('sha256')
 const worker=readFileSync('src/offline-worker.js','utf8')
 hash.update(worker)
 for(const file of files.sort())hash.update(file+'\0').update(readFileSync(resolve(dest,file)))
-const release='v14.3-'+hash.digest('hex').slice(0,14)
+const release='v14.4-'+hash.digest('hex').slice(0,14)
 writeFileSync(resolve(dest,'sw.js'),worker.replace('__RELEASE__',JSON.stringify(release)).replace('__FILES__',JSON.stringify(files)))
 console.log(release,files.length)

@@ -105,7 +105,7 @@ export function imageBoard(root,art,book){
    text(795,209,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'14.3  ·  Snímky  Ⅱ',22)
+  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'14.4  ·  Snímky  Ⅱ',22)
   if(target==='boss')text(489,357,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
@@ -130,7 +130,7 @@ export function imageBoard(root,art,book){
   }else if(!over(s)){
    for(const slot of layout(s.hand))card(a.active(slot.key),slot.x,slot.y-(key===slot.key?16:0),Number(a.up(slot.key)),key===slot.key,a.cost(slot.key)>s.e)
   }
-  if(key)text(1357,577,285,95,byKey.get(a.active(key)).name+'\n'+(target==='boss'?'Ťukni na bossa':target==='team'?'Ťukni na tím':'Vyber spojenca'),21)
+  if(key)text(1357,577,285,95,byKey.get(a.active(key)).name+'\n'+(view.next?'V poradí':target==='boss'?'Ťukni na bossa':target==='team'?'Ťukni na tím':'Vyber spojenca'),21)
   else if(s.loan)text(1371,606,254,64,'Ďalší ťah  −1 ⚡',23)
   if(view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
  }
@@ -183,7 +183,7 @@ export function imageBoard(root,art,book){
   const next=run.reward?2:run.s.b
   if(mode!==next)field(next)
   const {state:s,hp,ward}=visibleState(run,fx,t)
-  const key=JSON.stringify([view.seq,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,view.reduced])
+  const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,view.reduced])
   if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
   effects(fx,t,view.reduced)
  }

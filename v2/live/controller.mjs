@@ -1,8 +1,9 @@
 import roster from "../src/art/menu/roster-r3.png"
 import {askGame,storyFrame} from '../src/story-menu.js'
-import {action,cards,dealt,finish,context,advance,prize,over,usable,goal,names,heroes,byKey} from './combat.mjs'
+import {action,cards,dealt,finish,context,advance,prize,over,names,heroes,byKey} from './combat.mjs'
 import {display,W,H} from './display.mjs'
-import {layout} from '../../docs/simulations/k25-hand.mjs'
+import {bindBoard,handTap,takePending} from './input.mjs'
+import {bufferedScreen} from './screen.mjs'
 import {at,swap} from '../../docs/simulations/k27-panel.mjs'
 import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 import {route,start} from '../../docs/simulations/k29-map.mjs'
@@ -28,23 +29,23 @@ export function install({packed,book,audio,full,story,restore}){
  cards()
  const menu=$('#front-menu'),home=$('.menu-home'),cont=$('[data-menu=continue]')
  const wrap=el('section',menu,null,'live14');wrap.hidden=true
- let canvas,surface,g,images
+ let canvas,surface,g,images,buffer
  function lost(event){
-  if(event.target!==surface||!active||busy)return
+  if((event.target!==surface&&event.target!==canvas)||!active||busy)return
   recover(new Error('Prehliadač prerušil vykresľovanie.'))
  }
  function newCanvas(){
-  if(canvas){observer.unobserve(canvas);canvas.remove()}
-  images=draw=null;canvas=el('canvas',wrap);surface=canvas;g=null
+  canvas?.remove()
+  images=buffer=draw=null;canvas=el('canvas',wrap);surface=canvas;g=null
   canvas.setAttribute('aria-label','Bojisko • zvoľ kartu a jej cieľ')
-  canvas.onclick=onTap
+  bindBoard(canvas,readBoard,onTap)
   canvas.addEventListener('contextlost',lost)
-  observer.observe(canvas)
  }
- let fps='v14.3'
+ let fps='v14.4'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
  const q=new URLSearchParams(location.search)
+ const still=q.has('still')
  const motionKey='office-nightmares:14:motion'
  const preference=matchMedia('(prefers-reduced-motion: reduce)')
  let choice=null,mode
@@ -56,20 +57,27 @@ export function install({packed,book,audio,full,story,restore}){
   ui.reduced=reduced();ui.seq++;close()
  }
  let draw,active=false,busy=false,storeOK=true,auto=null,temporary=false
+ let assisted=false,late=false
  let totalTime=0,track=0,last=0,stamps=[],displayAt=0,tickAt=0,summary='',worst=new Map()
  let ui={seq:0,key:null,ult:null,info:null,fx:null,reduced:false}
- const stopped=()=>!panel.hidden||document.hidden||matchMedia('(orientation:portrait)').matches||!!document.querySelector('dialog[open]')
+ const portrait=matchMedia('(orientation:portrait)')
+ const stopped=()=>!panel.hidden||document.hidden||portrait.matches||!!document.querySelector('dialog[open]')
  const clock=playbackClock(loop)
- const schedule=()=>clock.schedule(images&&!document.hidden&&panel.hidden?book.fps:0,track)
- const buttonLabel='Súboj  ·  v14.3'
+ const resting=()=>still&&!auto&&!ui.fx
+ const schedule=()=>{
+  if(resting()){clock.stop();return}
+  const watch=!stopped()
+  clock.schedule(images&&watch?book.fps:0,track,watch&&!images,last)
+ }
+ const buttonLabel='Súboj  ·  v14.4'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v14.3')
+  cont.setAttribute('aria-label','Pokračovať v hre v14.4')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.3':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.4':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
@@ -96,42 +104,41 @@ export function install({packed,book,audio,full,story,restore}){
   if(images){images(ui,track);return}
   if(!draw||!g)return
   g.save()
-  try{g.scale(surface.width/W,surface.height/H);draw(g,ui,totalTime,track)
+  let complete
+  try{g.scale(surface.width/W,surface.height/H);complete=draw(g,ui,totalTime,track)
    if(!ui.run.reward){
     g.fillStyle='#061730e8';g.fillRect(25,92,245,40)
     g.lineWidth=1.6;g.strokeStyle='#c38d44';g.strokeRect(25,92,245,40)
     g.fillStyle='#daeeff';g.font='600 22px system-ui';g.textAlign='center';g.textBaseline='middle'
-    g.fillText(ui.reduced?'Bez pohybu  Ⅱ':fps,148,112,226)
+    g.fillText(ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v14.4  ·  Pokoj  Ⅱ':fps,148,112,226)
    }
   }
   finally{g.restore()}
+  buffer?.submit(complete)
  }
- function size(){
-  if(images)return
-  const size=Math.round(Math.max(960,Math.min(1120,canvas.clientWidth*Math.min(devicePixelRatio,1.4))))
-  if(size!==surface.width){surface.width=size;surface.height=Math.round(size*H/W)}
-  last=0
- }
- const observer=new ResizeObserver(()=>{
-  if(!active||images)return
-  try{size();paint()}catch(e){recover(e)}
- })
  newCanvas()
- mode=initialMode(q,!!canvas.transferControlToOffscreen)
- async function present(transfer){
-  // The host is visible before a surface is acquired. A transfer is
-  // irreversible, so use a fresh DOM element on any failure.
-  size()
+ mode=initialMode(q)
+ async function present(candidate){
+  // CSS fits the viewport without reallocating or clearing either bitmap
+  // when mobile browser controls change the visible height.
   if(!g){
-   if(transfer){
-    surface=canvas.transferControlToOffscreen()
+   const w=Math.round(Math.max(960,Math.min(1120,canvas.clientWidth*Math.min(devicePixelRatio,1.4))))
+   canvas.width=w;canvas.height=Math.round(w*H/W)
+   if(candidate==='buffer'){
+    buffer=bufferedScreen(canvas,()=>document.createElement('canvas'))
+    g=buffer.draw;surface=g.canvas
     surface.addEventListener('contextlost',lost)
+   }else{
+    if(candidate==='transfer'){
+     surface=canvas.transferControlToOffscreen()
+     surface.addEventListener('contextlost',lost)
+    }
+    g=surface.getContext('2d',{alpha:false,willReadFrequently:true})
    }
-   g=surface.getContext('2d',{alpha:surface!==canvas,willReadFrequently:true})
   }
   if(!g)throw Error('Chýba podpora grafiky Canvas 2D.')
-  paint();checkFrame(g)
-  if(surface===canvas)return
+  paint();checkFrame(buffer?.view||g)
+  if(buffer||surface===canvas)return
   // Reading the drawing context alone cannot tell whether Chrome has
   // delivered the pixels to its placeholder. Check the actual element once.
   const probe=document.createElement('canvas')
@@ -150,22 +157,23 @@ export function install({packed,book,audio,full,story,restore}){
   mode=await presentWithFallback(mode,async candidate=>{
    if(candidate==='frames'){
     if(!images){
-     observer.unobserve(canvas);canvas.remove()
-     g=surface=draw=null
+     canvas.remove()
+     g=surface=draw=buffer=null
      canvas=el('div',wrap)
      canvas.setAttribute('role','img')
      canvas.setAttribute('aria-label','Bojisko • animované snímky')
-     canvas.onclick=onTap
+     bindBoard(canvas,readBoard,onTap)
      images=imageBoard(canvas,await battleImages(Image,artwork.images),book)
     }
     paint()
     return
    }
+   if(candidate==='transfer'&&!canvas.transferControlToOffscreen)throw Error('Prenos nie je dostupný.')
    if(!draw){
     art??=battleImages()
     draw=display(make,globalThis.Path2D,{...await art,packed})
    }
-   await present(candidate==='transfer')
+   await present(candidate)
   },(error,failed)=>{
    console.warn('Vykreslenie '+failed,error.message)
    newCanvas()
@@ -185,7 +193,7 @@ export function install({packed,book,audio,full,story,restore}){
   finally{busy=false}
  }
  function resetStats(){
-  last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.3  ·  FPS'
+  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.4  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -197,19 +205,20 @@ export function install({packed,book,audio,full,story,restore}){
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v14.3   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+' FPS  ·  '+Math.round(Math.max(...part))+' ms'
+  fps='v14.4   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
+  late=false
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
  function report(){
   if(!stamps.length)return 'Zbieram snímky…'
   const sorted=[...stamps].sort((a,b)=>a-b),avg=1000*sorted.length/sorted.reduce((n,x)=>n+x,0)
-  const label=images?' krokov/s   ·   95 % krokov do ':' FPS v priemere   ·   95 % snímok do '
+  const label=images||assisted?' krokov/s   ·   95 % krokov do ':' FPS v priemere   ·   95 % snímok do '
   return Math.round(avg)+label+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v14.3',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v14.4',summary)
   const names={a:'Absolútna hodnota',r:'Požičaný čas',u:'Súčet hodnôt',B:'Časová ozvena','!1':'Veľká uzávierka'}
-  el('p',box,images?'Najdlhší interval medzi krokmi animácie':'Najdlhší interval medzi snímkami')
+  el('p',box,images||assisted?'Najdlhší interval medzi krokmi animácie':'Najdlhší interval medzi snímkami')
   for(const [id,title] of Object.entries(names))el('div',box,title+'   ·   '+Math.round(worst.get(id)||0)+' ms')
   el('p',box,(images?'Animované snímky · 24 snímok/s':'Rozlíšenie '+surface.width+' × '+surface.height)+'  ·  bez zápisu do kampane')
   btn(box,'Opakovať',benchmark);btn(box,'Hrať',()=>resume(true));btn(box,'Menu',hide)
@@ -245,7 +254,7 @@ export function install({packed,book,audio,full,story,restore}){
    fail(e,()=>{newCanvas();launch(run,temp,test)})
   }finally{busy=false}
  }
- function loop(now){
+ function loop(now,delayed=false){
   if(!active)return
   try{
    if(stopped()||images?.waiting()){last=0}
@@ -254,10 +263,12 @@ export function install({packed,book,audio,full,story,restore}){
     const elapsed=Math.min(dt,135)/1000
     totalTime+=elapsed
     if(!ui.run.reward&&!over(ui.run.s)||ui.fx){
+     if(delayed)assisted=late=true
      stats(dt,now);track+=elapsed
      if(ui.fx&&track>=ui.fx.duration){
       ui.fx=null;track=0;ui.seq++;finish(ui.run);keep()
       if(over(ui.run.s)&&!ui.run.reward)terminal()
+      else takePending(ui,cast)
      }
      if(auto&&!ui.fx&&track>(auto.length===testSteps.length?.72:.15)){
       const step=auto.shift()
@@ -276,9 +287,9 @@ export function install({packed,book,audio,full,story,restore}){
   if(ui.fx)return false
   const f=action(ui.ctx,ui.run.s,k,aim)
   if(!f)return false
-  ui.fx=f;ui.run.s=f.after;ui.seq++;ui.key=null;ui.ult=null;ui.info=null;track=0
+  ui.fx=f;ui.next=null;ui.run.s=f.after;ui.seq++;ui.key=null;ui.ult=null;ui.info=null;track=0
   ui.reduced=reduced()
-  if(images)last=0
+  if(images||still&&!auto)last=0
   if(ui.reduced)f.duration=.14
   // Save the resolved state once. Rendering never reapplies a card on reload.
   finishIfNeeded()
@@ -300,14 +311,14 @@ export function install({packed,book,audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v14.3',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v14.4',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
   btn(box,'Znova merať',benchmark)
   if(!auto&&!ui.fx&&!ui.run.reward){
    btn(box,ui.reduced?'Zapnúť animácie':'Obmedziť pohyb',setMotion)
    btn(box,images?'Živé efekty':'Animované snímky',()=>{
-    mode=images?initialMode(new URLSearchParams(),!!HTMLCanvasElement.prototype.transferControlToOffscreen):'frames'
+    mode=images?initialMode(new URLSearchParams()):'frames'
     newCanvas();launch(ui.run,temporary)
    })
   }
@@ -339,7 +350,7 @@ export function install({packed,book,audio,full,story,restore}){
   }
   ui.run.reward=next;keep()
  }
- function press(x,y){
+ function press(x,y,slot){
   if(y>80&&y<150&&x<285&&!ui.run.reward){pause();return}
   if(!ui.run.reward&&y<85&&x>=1452){
    if(x<1521)full()
@@ -347,10 +358,13 @@ export function install({packed,book,audio,full,story,restore}){
    else pause()
    return
   }
-  if(ui.fx||auto)return
+  if(auto)return
   if(ui.run.reward)return reward(x,y)
   const {s}=ui.run,{a}=ui.ctx
   if(over(s))return
+  if(ui.ult===null&&slot!==undefined)return handTap(ui,slot,x,y,cast)
+  if(ui.fx&&ui.key)return handTap(ui,slot,x,y,cast)
+  if(ui.fx)return
   const m=gauge(a,s)
   ui.info=null
   if(y>=555&&y<703&&x<295){
@@ -372,28 +386,20 @@ export function install({packed,book,audio,full,story,restore}){
     ui.info=[y<841?'Balík':'Odklad',pile.map(k=>byKey.get(a.active(k)).name).sort().join(' · ')||'Prázdny']
     return
    }
-   const j=layout(s.hand).findIndex(p=>Math.abs(p.x-x)<77)
-   const k=s.hand[j]
-   ui.key=k&&ui.key!==k&&usable(ui.ctx,s,k)?k:null
-   if(k&&!usable(ui.ctx,s,k))ui.info=['Chýba energia','Potrebuješ '+a.cost(k)+' energie.']
    return
   }
+  if(ui.key)return handTap(ui,slot,x,y,cast)
   const i=x<620?0:x<1037?1:2
-  if(ui.key){
-   const target=goal(a,ui.key)
-   if(target==='boss'&&y<426&&y>75&&x>350&&x<1343)cast(ui.key)
-   else if(target!=='boss'&&y>312&&x>270&&x<1420&&(target==='team'||s.life[i]))cast(ui.key,i)
-   else ui.key=null
-   return
-  }
   if(x>1150&&y<84){ui.info=['Nasledujúci ťah',a.intent(s).fortify?'Štít zastaví útok, ak ho neprerušíš.':'Po skončení ťahu boss zaútočí na označený cieľ.'];return}
   if(y>=318&&x>282&&x<1427)ui.info=[names[i]+'  ·  '+heroes[i].passive,heroes[i].trigger.join(' ')]
  }
- function onTap(e){
-  if(!active||busy||stopped())return
-  const r=canvas.getBoundingClientRect()
-  try{press((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}catch(e){fail(e);return}
-  if(active)try{paint()}catch(e){recover(e)}
+ function readBoard(){
+  if(active&&!busy&&!stopped())return {ui,t:track}
+ }
+ function onTap(x,y,slot){
+  const wake=resting()
+  try{press(x,y,slot)}catch(e){fail(e);return}
+  if(active)try{paint();if(wake&&ui.fx)schedule()}catch(e){recover(e)}
  }
  function menuPage(type){
   wrap.hidden=false;home.inert=true;canvas.hidden=true
@@ -472,5 +478,5 @@ export function install({packed,book,audio,full,story,restore}){
  },true)
  refresh();requestAnimationFrame(refresh)
  if(q.get('test')==='fps')benchmark()
- else if(q.has('boj')||/\/boj(?:-14[23])?\.html$/.test(location.pathname))resume(true)
+ else if(q.has('boj')||/\/boj(?:-14[234])?\.html$/.test(location.pathname))resume(true)
 }
