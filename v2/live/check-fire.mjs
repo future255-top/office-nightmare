@@ -18,7 +18,7 @@ cards()
 const art={packed:JSON.parse(readFileSync(resolve(dir,'rig-142.json')))}
 for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles}))art[id]=await loadImage(resolve(dir,path))
 art.down=[art.down0,art.down1,art.down2,art.down3]
-if(existsSync(resolve(dir,'parts-18.png')))art.tiles=await loadImage(resolve(dir,'parts-18.png'))
+for(const name of ['parts-19.png','parts-18.png'])if(existsSync(resolve(dir,name))){art.tiles=await loadImage(resolve(dir,name));break}
 if(existsSync(resolve(dir,'glow-18.webp')))art.glows=await loadImage(resolve(dir,'glow-18.webp'))
 if(existsSync(resolve(dir,sheet)))art.fire=await loadImage(resolve(dir,sheet))
 const g=make(1116,628).getContext('2d'),draw=display(make,Path2D,art)

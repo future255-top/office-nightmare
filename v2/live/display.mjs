@@ -1,3 +1,6 @@
+import {explain,paintGuide} from './guide.mjs'
+import {healthFrame,columns,vitality,bossInsignia} from './health.mjs'
+import {ribbon} from '../../docs/simulations/k27-cards.mjs'
 import {register} from './ambient.mjs'
 import {groupFor,feetAt} from './space.mjs'
 import {encounter} from './encounter.mjs'
@@ -24,21 +27,24 @@ export function media(sheet){
  function tiles(row){
   const cards=new Map(sets.flatMap(s=>s.cards).map(({key},i)=>{
    const lines=cardLines(key,row)
+   const compact=row===2&&sheet.height===4*394
+   const source=compact?Number(byKey.get(key).starter):row
    return [key,{paint(g,x,y,w,h){
     g.save()
     g.translate(x,y);g.scale(w/336,h/473)
-    g.drawImage(sheet,i%8*280,(Math.floor(i/8)+row*2)*394,280,394,0,0,336,473)
+    g.drawImage(sheet,i%8*280,(Math.floor(i/8)+source*2)*394,280,394,0,0,336,473)
+    if(compact&&!source)ribbon(g,'new')
     paintLabels(g,lines)
     g.restore()
    }}]
   }))
   return cards
  }
- const set={medium:tiles(0),upgraded:tiles(1),offers:tiles(2)}
+ const set={unified:sheet.height===4*394,medium:tiles(0),upgraded:tiles(1),offers:tiles(2)}
  set.final=set.upgraded
  return set
 }
-const X=[426,820,1244],ink='#061327'
+const ink='#061327'
 function block(g,x,y,w,h,top,bottom){
  g.save();const {vert,text}=painter(g,'ruby')
  slab(g,x,y,w,h,13,vert(y,h,'#142d4b','#061427','#0a1a2e'))
@@ -47,17 +53,7 @@ function block(g,x,y,w,h,top,bottom){
  g.restore()
 }
 function bars(g,hp,max,ids=[0,1,2]){
- const {poly,vert,text}=painter(g,'ruby')
- for(const [i,x] of X.entries()){
-  g.save();g.translate(x,648)
-  poly([[-113,0],[-100,-14],[100,-14],[113,0],[100,14],[-100,14]],'#130e1b')
-  g.clip()
-  const colors=[['#a5eaff','#00a4fa','#064282','#004e91'],['#ff8971','#eb113d','#7d0318','#ad0110'],['#fff394','#ff9811','#a55306','#d57904'],['#b2ffb6','#17d785','#075944','#039673']]
-  g.fillStyle=vert(-14,28,...colors[ids[i]]);g.fillRect(-114,-14,228*hp[i]/max[i],28)
-  g.shadowColor='#080210';g.shadowBlur=4
-  text(hp[i]+' / '+max[i],0,1,26,'#fff5c9',153)
-  g.restore()
- }
+ for(const [i,x] of columns.entries())vitality(g,x,648,hp[i],max[i],ids[i])
 }
 function captions(g,ids){
  const {poly,oct,vert,text}=painter(g,'ruby')
@@ -82,14 +78,9 @@ function boss(g,s,a,hp,ward){
  g.fillRect(61,14,146,45);g.fillRect(250,14,144,45);g.fillRect(669,0,335,32)
  text('LEVEL '+(s.b+1),132,39,32,'#ffe699',141)
  text('ŤAH '+s.turn,309,39,32,'#ffe699',133)
- text(s.b?(s.late?'Deadline Keeper  ·  II':'Deadline Keeper'):'EXCEL HYDRA',836,17,30,s.late?'#ff9861':'#ffe699',320)
  g.restore()
- g.save()
- poly([[510,53],[523,40],[1137,40],[1149,53],[1136,66],[523,66]],'#171427')
- g.clip();g.fillStyle=vert(40,26,'#5cff4e','#09c82e','#017b17','#026d0e','#043609','#1ace14')
- g.fillRect(510,40,640*hp/max,26);g.shadowColor='#020517';g.shadowBlur=5
- for(let j=0;j<2;j++)text(hp+' / '+max,833,54,27,'#fff5b9',144)
- g.restore()
+ bossInsignia(g,s)
+ vitality(g,829.5,53,hp,max,4)
  if(ward)block(g,1047,0,107,37,'◆ '+ward)
  const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
  const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
@@ -122,13 +113,22 @@ export function display(make,Path,art,layers){
  const l=prepared(art)
  const full=!!((art.tiles||art.keeper)&&art.down&&art.room)
  const cut=full&&badges()
- const face=dialImage(make),actors=full?encounter(make,Path,art,l,face,layers?.terrain):art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
+ const face=dialImage(make),actors=full?encounter(make,Path,art,l,face,layers?.terrain,layers?.band):art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
  const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
  v.scale(plate.width/W,plate.height/H)
  let last=null
  const header=(s,a,hp,ward)=>{
   v.drawImage(art.floor,0,0,W,79,0,0,W,79)
   boss(v,s,a,hp,ward)
+ }
+ // A lifted card reaches above the tray into the boss-specific floor.
+ // Both full and clipped redraws must use the same floor at that seam.
+ function backdrop(s){
+  l.hud(v)
+  if(full&&s.b){
+   v.drawImage(art.room,0,507,W,114,0,586,W,114)
+   v.save();v.clip(cut);v.drawImage(art.floor,0,0);v.restore()
+  }
  }
  function hud(ui,s,hp,ward){
   const {ctx:{a},key,ult,run}=ui
@@ -146,11 +146,7 @@ export function display(make,Path,art,layers){
    }
    return
   }
-  l.hud(v)
-  if(full&&s.b){
-   v.drawImage(art.room,0,507,W,114,0,586,W,114)
-   v.save();v.clip(cut);v.drawImage(art.floor,0,0);v.restore()
-  }
+  backdrop(s)
   captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
   const target=selectionTarget(ui)
   guardUI(v,sort(s.sh),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
@@ -163,20 +159,55 @@ export function display(make,Path,art,layers){
    drawTray(v,art.ulti,opts,pos[ult]??-1,1,s.b?'Keeper':'Hydra',target)
    v.restore()
   }else if(!over(s)||full&&ui.fx?.killAt!=null&&!ui.fx.strike){
+   v.save();v.beginPath();v.rect(0,685,1375,248);v.clip()
    drawRow(v,set,snapshot(a,s),{focus:key?a.active(key):'',amount:1})
+   v.restore()
   }
   if(full&&over(s)){
    // The template contains placeholder counters. Never show a fresh hand
    // or an active end-turn button during a terminal animation.
    v.save();v.fillStyle='#020c1bc2';v.fillRect(0,705,W,233);v.restore()
   }
-  if(key){
-   const label=ui.next?'V poradí':target==='team'?'Ťukni na tím':target==='ally'?'Vyber spojenca':'Ťukni na bossa'
-   let hint=byKey.get(a.active(key)).name
-   if(a.active(key)==='B')hint+='  +'+(s.watchTurn===s.turn&&s.atLoan===s.loan?Math.min(5,s.direct):0)
-   block(v,1359,575,281,96,label,hint)
-  }else if(s.loan)block(v,1385,606,234,64,'Ďalší ťah  −1 ⚡')
-  if(ui.info&&!ui.fx)block(v,459,86,754,75,...ui.info)
+  if(s.loan)block(v,1385,606,234,64,'Ďalší ťah  −1 ⚡')
+  const tip=explain(ui)
+  if(tip)paintGuide(v,tip)
+  else if(ui.info&&!ui.fx)block(v,459,86,754,75,...ui.info)
+ }
+ // Card focus is local. Rebuild only the hand and its explanation. The
+ // target pedestals, HUD bars and header stay valid between similar choices.
+ function refocus(ui,s){
+  const {a}=ui.ctx
+  v.clearRect(1343,158,316,279)
+  const tip=explain(ui)
+  if(tip)paintGuide(v,tip)
+  if(ui.key===last.key)return
+  v.save()
+  v.beginPath();v.rect(278,685,1097,248);v.clip()
+  backdrop(s)
+  drawRow(v,set,snapshot(a,s),{focus:ui.key?a.active(ui.key):'',amount:1,onlyHand:true})
+  v.restore()
+ }
+ let previousPulse=null
+ function animate(ui,s,hp,t){
+  const current=ui.run.reward?null:healthFrame(ui.fx,t,ui.reduced)
+  if(!current&&!previousPulse)return false
+  const {a}=ui.ctx
+  const bossBar=g=>vitality(g,829.5,53,hp,s.b?136:80,4,current?.[3])
+  const partyBars=g=>{
+   for(let i=0;i<3;i++)if(current?.[i]||(!layers?.health&&previousPulse?.[i])){
+    const j=groupFor(ui.ctx).pos[i]
+    vitality(g,columns[j],648,s.life[i],a.life[i],a.slots[i],current?.[i])
+   }
+  }
+  if(layers?.health){
+   layers.health[1](!!current?.[3],bossBar)
+   layers.health[0](!!(current?.[0]||current?.[1]||current?.[2]),partyBars)
+  }else if(!ui.run.reward){
+   if(current?.[3]||previousPulse?.[3])bossBar(v)
+   partyBars(v)
+  }
+  previousPulse=current
+  return true
  }
  function draw(g,ui,time,t){
   register(g,art.glows,ui.eco,art.tiles)
@@ -197,8 +228,16 @@ export function display(make,Path,art,layers){
   const changed=invalid||last.s!==s&&!partial
   const hit=!changed&&(partial||hp!==last.hp||ward!==last.ward)
   if(changed){
-   v.save();hud(ui,s,hp,ward);v.restore()
-   last={s,hp,ward,fx:a,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
+   const friends=['team','ally'].includes(selectionTarget(ui))
+   const local=last&&last.s===s&&last.ctx===ui.ctx&&last.field===ui.ctx.field&&
+    !run.reward&&!last.reward&&ui.ult===null&&last.ult===null&&last.friends===friends&&
+    (!info||info[2])&&(!last.info||last.info[2])&&last.hp===hp&&last.ward===ward&&
+    !ui.ctx.field&&!over(s)&&!s.loan&&last.fx===a
+   v.save()
+   if(local)refocus(ui,s)
+   else hud(ui,s,hp,ward)
+   v.restore()
+   last={s,hp,ward,fx:a,friends,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
   }else if(hit){
    v.save();v.beginPath();v.rect(0,0,W,79)
    if(partial&&!same(last.s.fire,s.fire)){
@@ -208,6 +247,7 @@ export function display(make,Path,art,layers){
    v.clip();header(s,ui.ctx.a,hp,ward);v.restore()
    last.s=s;last.hp=hp;last.ward=ward
   }
+  const pulse=animate(ui,s,hp,t)
   // Fixed small overlays are an optimisation for the default camera only.
   const movable=!!a?.field
   if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers&&!movable,ui.ctx)
@@ -221,8 +261,8 @@ export function display(make,Path,art,layers){
   }
   g.drawImage(plate,0,0)
   if(loan)streams(g,a,t)
-  return changed||hit||!!a||!!run.reward
+  return changed||hit||pulse||!!a||!!run.reward
  }
- draw.warm=(run,first)=>warmHand(make,face,run,undefined,full||art.elixir?actors:null,first,art)
+ draw.warm=(run,first,completed,single)=>warmHand(make,face,run,undefined,full||art.elixir?actors:null,first,art,completed,single)
  return draw
 }

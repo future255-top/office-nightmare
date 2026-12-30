@@ -1,6 +1,7 @@
 // Bake the exact A0–A2 cutouts at build time instead of allocating masks on the phone.
 import {createRequire} from 'node:module'
 import {writeFileSync} from 'node:fs'
+import {unifiedTray,detail} from './finish-art.mjs'
 import {prepare} from '../lab/a2/layers.js'
 import {cast} from '../lab/a2/cast.js'
 import {stage} from './effects.mjs'
@@ -18,9 +19,9 @@ export async function bake(dir){
  const l=prepare({make,Path:Path2D,art,office})
  const save=(name,c,q=98)=>writeFileSync(dir+'/'+name+'.webp',c.toBuffer('image/webp',q))
  const floor=make(W,H),v=floor.getContext('2d')
- l.ground(v);l.hud(v);backdrop(v,7,0)
+ l.ground(v);l.hud(v);unifiedTray(v,make,backdrop)
  for(const [i,x] of [327,707,1132].entries())seal(v,i,x,605,21,0)
- save('floor-142',floor)
+ save('floor-19',floor)
  // Capture only sources used by the actor rig, including Chronos's auxiliary joints.
  const meta={},tiles=[]
  function capture(fn){
@@ -40,7 +41,8 @@ export async function bake(dir){
  if(y+h+2>2048)throw Error('Oversized actor atlas')
  const sheet=make(1536,y+h+2),g=sheet.getContext('2d')
  for(const {img,tile} of tiles)g.drawImage(img,tile[4],tile[5])
- writeFileSync(dir+'/rig-142.png',sheet.toBuffer('image/png'))
+ detail(sheet)
+ writeFileSync(dir+'/rig-19.png',sheet.toBuffer('image/png'))
 
  // Independent image layers also work when all canvas APIs are unavailable.
  const p=pose({id:'idle',duration:0},0,1.6),sprites=make(1648,1110),s=sprites.getContext('2d')
@@ -64,11 +66,12 @@ export async function bake(dir){
  // One relocatable pedestal in the unused margin of the sprite sheet.
  s.save();s.beginPath();s.rect(1240,0,408,386);s.clip()
  s.translate(1444,-300);pedestal(s,0,'27,181,255');s.restore()
- save('figures-16',sprites)
+ detail(sprites)
+ save('figures-19',sprites)
  v.save();v.beginPath();v.rect(0,79,W,507);v.clip()
  v.drawImage(office,0,0)
  v.restore()
- save('floor-16',floor)
+ save('floor-image-19',floor)
  const cards=await loadImage(dir+'/cards-15.webp')
  const small=make(8*224,6*315)
  small.getContext('2d').drawImage(cards,0,0,small.width,small.height)

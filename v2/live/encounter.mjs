@@ -58,9 +58,9 @@ function renderReply(art,runtime,fx,clock,ctx){
 }
 // One set of reusable masks, articulated bodies and small ornament plates.
 // Creating another card or changing the party does not allocate another set.
-export function encounter(make,Path,art,l,face,terrain){
+export function encounter(make,Path,art,l,face,terrain,band){
  const hall=registered(art),cache=new Map()
- const floor=floorPainter(terrain,art,bases)
+ const floor=floorPainter(terrain,art,bases,band)
  const body=bodies(hall.layers,hall.media)
  const runtime={...hall,boss:clockwork(art.keeper,true,true,art),heroes:body,floor,
   volley:board(art,{heroes:body,floor}),

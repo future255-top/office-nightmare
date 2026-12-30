@@ -71,10 +71,13 @@ export function handTap(ui,slot,x,y,cast){
   ui.info=null
   ui.key=slot&&slot!==ui.key&&usable(ctx,s,slot)?slot:null
   if(slot&&s.hand.includes(slot)&&ctx.a.cost(slot)>s.e)
-   ui.info=['Chýba energia','Potrebuješ '+ctx.a.cost(slot)+' energie.']
+   ui.info=['Chýba energia','Potrebuješ '+ctx.a.cost(slot)+' energie.',slot]
   return true
  }
  if(!ui.key||y>=693)return false
+ // The guide overlaps the edge of the rightmost ally's generous touch area.
+ // Reading or touching it must never commit a paid action behind the text.
+ if(x>=1344&&x<=1659&&y>=160&&y<=422)return true
  const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y,ctx)
  if(aim===null){ui.key=ui.next=null;return true}
  if(ui.fx)ui.next={key,aim}

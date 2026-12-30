@@ -35,8 +35,8 @@ export function boardReserve(load=fullBoard){
  return {get,prepare:()=>get().catch(()=>null)}
 }
 export const artwork={
- canvas:{office:'office.webp',arena:'arena.webp',elixir:'elixir.webp',floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-15.webp',victory:'victory.webp',ulti:'ulti.webp'},
- images:{floor:'floor-16.webp',figures:'figures-16.webp',cards:'deck-15.webp',victory:'victory.webp'}
+ canvas:{office:'office.webp',arena:'arena.webp',elixir:'elixir.webp',floor:'floor-19.webp',rig:'rig-19.png',cards:'cards-19.webp',victory:'victory.webp',ulti:'ulti.webp'},
+ images:{floor:'floor-image-19.webp',figures:'figures-19.webp',cards:'deck-15.webp',victory:'victory.webp'}
 }
 export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=15000){
  const images={}

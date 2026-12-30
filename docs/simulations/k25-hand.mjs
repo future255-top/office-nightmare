@@ -40,16 +40,19 @@ export function layout(keys){
  assert(keys.length<=7&&new Set(keys).size===keys.length)
  return keys.map((key,i)=>({key,x:W/2+(i-(keys.length-1)/2)*(width+11),y:base}))
 }
-export function backdrop(g,n,alpha=1){
+export function backdrop(g,n,alpha=1,mode='middle'){
  const {vert,line,horiz,diamond,haze}=painter(g,'ruby')
  g.save()
- g.beginPath();g.rect(278,top-1,1097,207);g.clip()
+ const whole=mode==='whole'
+ g.beginPath();g.rect(whole?0:278,top-1,whole?W:1097,207);g.clip()
+ if(mode!=='ornaments'){
  g.fillStyle=vert(top,207,'#001326','#031931','#061b31','#03182c','#001121')
- g.fillRect(278,top-1,1097,207)
+ g.fillRect(0,top-1,W,207)
  haze(W/2,814,540,'#25406970')
- for(let x=45;x<1560;x+=65){
+ for(let x=45-4*65;x<W+245;x+=65){
   line([[x,top-3],[x+202,top+208]],'#9cc9fa07',1)
   line([[x,top-3],[x-202,top+208]],'#9cc9fa07',1)
+ }
  }
  g.globalAlpha=alpha
  const extent=(n*(width+11)-11)/2
@@ -146,8 +149,8 @@ export function guardUI(g,sh,lights=[0,0,0],feet){
   g.restore()
  }
 }
-export function drawRow(g,set,state,{slots=layout(state.keys),focus='',amount=0,ornaments=1}={}){
- backdrop(g,slots.length,ornaments);counters(g,state)
+export function drawRow(g,set,state,{slots=layout(state.keys),focus='',amount=0,ornaments=1,onlyHand=false}={}){
+ backdrop(g,slots.length,ornaments,set.unified?'ornaments':'middle');if(!onlyHand)counters(g,state)
  for(const slot of slots){
   const media=state.upgraded.includes(slot.key)?set.upgraded:set.medium
   drawCard(g,media,slot,state.energy,slot.key===focus?amount:0)

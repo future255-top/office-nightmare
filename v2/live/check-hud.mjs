@@ -6,9 +6,10 @@ import {resolve} from 'node:path'
 import {cards,context,dealt,action} from './combat.mjs'
 import {trial} from './practice.mjs'
 import {timeline} from './encounter.mjs'
-import {artwork} from './boot.mjs'
+import {artwork,bossFiles} from './boot.mjs'
+import {testHydra,testKeeper} from './replay.mjs'
 import {display,W,H} from './display.mjs'
-import {battleLayers} from './layers.mjs'
+import {battleLayers,projectStage,stageBand} from './layers.mjs'
 const {createCanvas,Path2D,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 const dir=resolve(process.argv[2]||'dist-pwa','combat14')
 const art={packed:JSON.parse(readFileSync(resolve(dir,'rig-142.json')))}
@@ -52,6 +53,13 @@ frame(.614)
 assert(hand.equals(stripe(812,256)))
 assert(!boss.equals(stripe(0,88)))
 assert(visible('damage145'))
+assert(visible('hpBoss19'))
+const settled=stripe(0,88)
+frame(.74)
+assert(settled.equals(stripe(0,88)))
+assert(visible('hpBoss19'))
+frame(1.14)
+assert(!visible('hpBoss19'))
 ui.fx=action(ctx,initial,'r');run.s=ui.fx.after
 frame(1.37)
 assert(!visible('damage145'))
@@ -67,6 +75,12 @@ assert(stripe(135,28).some(n=>n!==0))
 ui.info=null;frame(0)
 assert(stripe(150,300).every(n=>n===0))
 assert.deepEqual([layers.hud.width,layers.hud.height],[1920,1080])
+const attack=timeline(action(ctx,initial,'end'))
+ui.fx=attack;run.s=attack.after
+frame(attack.impact+.03)
+assert(visible('hpParty19'))
+frame(attack.until)
+assert(!visible('hpParty19'))
 const fire=trial(2,'ult')
 ui.run=fire.run;ui.ctx=context(ui.run)
 ui.fx=timeline(action(ui.ctx,ui.run.s,fire.slot));ui.run.s=ui.fx.after
@@ -84,4 +98,54 @@ frame(2.86)
 assert(!stripe(94,57).equals(one))
 assert(stripe(812,256).equals(paid))
 assert.equal(redraws,0)
-console.log({warm,handStableAtImpact:true,damageCleared:true,loanCleared:true,fireTrayRedraws:redraws})
+// A lifted card reaches the last 15 pixels of the meeting room. A local
+// hand repaint must never put the Hydra floor there, even for one frame.
+hud.clearRect=clear
+for(const [k,path] of Object.entries(bossFiles))art[k]=await loadImage(resolve(dir,path))
+art.down=[art.down0,art.down1,art.down2,art.down3]
+let switches=0
+for(const battle of [testHydra(),testKeeper()]){
+ const panel=make(W,H),v=panel.getContext('2d')
+ const paint=display(make,Path2D,art,{hud:panel,terrain:make(984,554),damage(){},loan(){}})
+ const input={run:battle,ctx:context(battle),key:null,info:null,ult:null,fx:null,reduced:false}
+ const next=()=>{g.save();paint(g,input,1.6,0);g.restore()}
+ next()
+ for(const key of [...battle.s.hand,null]){
+  input.key=key;next()
+  const partial=Buffer.from(v.getImageData(0,0,W,H).data)
+  input.ctx=context(battle);next()
+  assert(partial.equals(Buffer.from(v.getImageData(0,0,W,H).data)),`stale HUD after changing card to ${key} on board ${battle.s.b}`)
+  switches++
+ }
+}
+// Validate both planes at the actual presentation density. The vertical
+// origin shifts by an integer. Filtering may round a few edge samples.
+const band=stageBand(675),width=1200
+function sampleStage(crop){
+ const plane=make(width,crop?.rows??band.height),ctx=plane.getContext('2d')
+ const terrain=make(width,plane.height),ground=terrain.getContext('2d')
+ const draw=display(make,Path2D,art,{hud:make(W,H),terrain,band:crop,damage(){},loan(){}})
+ projectStage(ctx,crop)
+ return input=>{
+  ctx.save();draw(ctx,input,1.6,.64);ctx.restore()
+  return [ctx,ground].map(g=>g.getImageData(0,crop?0:band.top,width,band.rows).data)
+ }
+}
+const original=sampleStage(),cropped=sampleStage(band)
+let comparisons=0,delta=0
+for(const run of [testHydra(),testKeeper()]){
+ const ctx=context(run)
+ for(const op of [null,'end']){
+  const fx=op?timeline(action(ctx,run.s,op)):null
+  const input={run:fx?{...run,s:fx.after}:run,ctx,key:null,info:null,ult:null,fx,reduced:false}
+  const a=original(input),b=cropped(input)
+  for(const [i,pixels] of a.entries()){
+   let count=0
+   for(let j=0;j<pixels.length;j++)if(Math.abs(pixels[j]-b[i][j])>6)count++
+   delta=Math.max(delta,count/pixels.length)
+   assert(count<pixels.length*.001,`shifted stage ${run.s.b} ${op} plane ${i} count ${count}`)
+   comparisons++
+  }
+ }
+}
+console.log({warm,handStableAtImpact:true,damageCleared:true,loanCleared:true,fireTrayRedraws:redraws,switches,comparisons,delta})

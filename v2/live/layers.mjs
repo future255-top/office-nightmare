@@ -6,6 +6,23 @@ export function hudSize(bounds,dpr){
  return {width:Math.max(1,Math.round((bounds.width||W)*ratio)),
   height:Math.max(1,Math.round((bounds.height||H)*ratio))}
 }
+// The opaque HUD covers the sky above y=79 and the tray from y=586.
+// Keep a small gutter and integer raster origins for filtering. Both canvases
+// still occupy the full touch rectangle, including the cards and controls.
+export function stageBand(height){
+ const top=Math.floor(72*height/H),end=Math.ceil(594*height/H)
+ return {height,top,rows:end-top}
+}
+function cropStage(canvas,band){
+ canvas.height=band.rows
+ const fraction=n=>n/band.height*56.25+'%'
+ Object.assign(canvas.style,{boxSizing:'border-box',paddingTop:fraction(band.top),
+  paddingBottom:fraction(band.height-band.top-band.rows)})
+}
+export function projectStage(g,band){
+ if(band)g.translate(0,-band.top)
+ g.scale(g.canvas.width/W,(band?.height??g.canvas.height)/H)
+}
 export function battleLayers(root,front,make,lost,dpr,separate=false){
  const {width,height}=hudSize(front.getBoundingClientRect(),dpr)
  const group=document.createElement('div')
@@ -18,9 +35,11 @@ export function battleLayers(root,front,make,lost,dpr,separate=false){
   group.append(node)
   return node
  }
- let terrain
+ let terrain,band
  if(separate){
-  terrain=make(front.width,front.height)
+  band=stageBand(front.height)
+  terrain=make(front.width,band.rows)
+  cropStage(front,band);cropStage(terrain,band)
   terrain.className='terrain18'
   terrain.setAttribute('aria-hidden','true')
   terrain.addEventListener('contextlost',lost)
@@ -54,6 +73,12 @@ export function battleLayers(root,front,make,lost,dpr,separate=false){
  }
  const damage=area('damage145',444,98,964,343,width/W)
  const loan=area('loan145',0,0,1100,866,Math.min(width,1120)/W)
+ // The HUD already has the final values. An impact only has to composite
+ // a thin strip for 460 ms, even on a phone with a 2304 px text surface.
+ const health=[
+  area('hpParty19',304,629,1060,38,width/W),
+  area('hpBoss19',502,35,656,36,width/W)
+ ]
  root.append(group)
- return {group,terrain,hud,label,damage,loan}
+ return {group,terrain,band,hud,label,damage,loan,health}
 }

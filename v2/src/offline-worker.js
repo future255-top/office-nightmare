@@ -7,7 +7,7 @@ const namespace='office-nightmares-v2::'+scope+'::';
 const cacheName=namespace+release;
 const urls=new Set(files.map(path=>new URL(path,scope).href));
 const root=new URL(scope);
-const entries=new Map(['hra-18.html','boj-18.html','story02/pick-18.html','hra-17.html','boj-17.html','hra-16.html','boj-16.html','hra-15.html','boj-15.html','hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html','story02/index.html'].filter(path=>files.includes(path)).map(path=>[new URL(path,scope).pathname,new URL(path,scope).href]));
+const entries=new Map(['hra-19.html','boj-19.html','hra-18.html','boj-18.html','story02/pick-18.html','hra-17.html','boj-17.html','hra-16.html','boj-16.html','hra-15.html','boj-15.html','hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html','story02/index.html'].filter(path=>files.includes(path)).map(path=>[new URL(path,scope).pathname,new URL(path,scope).href]));
 entries.set(root.pathname,new URL('index.html',scope).href);
 
 function acceptable(response,url){

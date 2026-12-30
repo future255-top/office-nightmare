@@ -14,17 +14,22 @@ import {artwork} from './boot.mjs'
 import {W,H,display} from './display.mjs'
 const {createCanvas:make,loadImage,Path2D}=createRequire(import.meta.url)('@napi-rs/canvas')
 const dir=resolve(process.argv[2]||'dist-pwa','combat14'),save=process.argv[3]
-// Separate native raster contexts per hero. A long deferred drawing
-// surface can retain all previous frames even after the JS state is gone.
-const only=Number(process.argv[4])
-if(!Number.isInteger(only)){
+// Bound native raster memory. A long deferred drawing surface can retain
+// previous frames even after the JS state is gone. Elixir alone has three
+// healing layouts plus the reward matrix. Isolate those native contexts.
+const only=Number(process.argv[4]),subset=Number(process.argv[5])
+if(!Number.isInteger(only)||only===3&&!Number.isInteger(subset)){
  const totals={frames:0,casts:0,presses:0,teams:0,unique:0}
- for(let hero=0;hero<4;hero++){
-  const result=JSON.parse(execFileSync(process.execPath,[process.argv[1],resolve(dir,'..'),save||'',String(hero)],{encoding:'utf8'}))
+ const jobs=only===3?[[3,3],[3,2],[3,1]]:[[0],[1],[2],[3]]
+ for(const job of jobs){
+  const result=JSON.parse(execFileSync(process.execPath,[process.argv[1],resolve(dir,'..'),save||'',...job.map(String)],{encoding:'utf8'}))
+  // Team 3 exercises the full set. Reordered subsets repeat the same keys.
+  if(only===3&&job[1]!==3)result.unique=0
   for(const k of Object.keys(totals))totals[k]+=result[k]
  }
- assert.equal(totals.unique,36)
- console.log('PASS',totals)
+ assert.equal(totals.unique,only===3?9:36)
+ if(only===3)console.log(JSON.stringify(totals))
+ else console.log('PASS',totals)
  process.exit(0)
 }
 if(save)mkdirSync(save,{recursive:true})
@@ -104,7 +109,7 @@ function tryCast(a,k,rank,team,hot=false){
  casts++
 }
 for(const [team,hero] of [[0,1],[0,0],[0,2],[3,3],[2,3],[1,3],[1,1],[1,2],[2,0],[2,2],[3,0],[3,1]]){
- if(hero!==only)continue
+ if(hero!==only||Number.isInteger(subset)&&team!==subset)continue
  for(const k of [...practices[hero],'ult','passive']){
   if(team===1||team===2||team===3&&hero!==3){
    if(!['ult','v','C','a','r','A','x','t','B'].includes(k))continue
@@ -116,11 +121,11 @@ for(const [team,hero] of [[0,1],[0,0],[0,2],[3,3],[2,3],[1,3],[1,1],[1,2],[2,0],
  }
 }
 for(const [i,ids] of practices.entries()){
- if(i!==only)continue
+ if(i!==only||only===3&&subset!==3)continue
  for(const id of ids)for(const rank of [1,2])assert(seen.has(id+rank))
  assert(seen.has('!'+i+'1'))
 }
-if(only===3)for(let mask=1;mask<8;mask++){
+if(only===3&&subset===3)for(let mask=1;mask<8;mask++){
  const r=dealt(1714,'Elixir')
  r.s.life=r.s.life.map((hp,i)=>mask&(1<<i)?hp:0)
  r.s.boss=0;finish(r)

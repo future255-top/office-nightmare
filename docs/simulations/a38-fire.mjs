@@ -72,26 +72,33 @@ export function flicker(g,o,w,h,t,n=19,speed=1,sheet=null,baking=false){
  }
  g.restore()
 }
+// A trail has 25 samples regardless of the caster. Its five nested colours
+// share the same centreline and normals. Never retain the current origin.
+const trail=new Float64Array(25*4)
+const widths=[2.24,1.32,.82,.428,.14]
+const tints=['#ae14023d','#e72902a4','#f95804e8','#ffba18f3','#ffe675']
 export function strip(g,F,progress,width,t,span=.43,white=false){
  const lo=Math.max(0,progress-span),hi=Math.min(1,progress)
  if(lo>=hi||width<=0)return
- const pairs=[]
+ const pairs=trail
  for(let i=0;i<=24;i++){
   const f=i/24,u=lo+(hi-lo)*f,p=F(u)
   const [x,y]=F(u-.001),[a,b]=F(u+.001)
   const n=Math.atan2(b-y,a-x)+PI/2
   const ramp=Math.max(.006,Math.sin(f*1.69)**1.89)
   const flick=.86+.091*sin(u*55-t*23)+.071*sin(u*31-t*33)
-  pairs.push({p,n,r:ramp*width*flick})
+  const j=i*4,r=ramp*width*flick
+  pairs[j]=p[0];pairs[j+1]=p[1]
+  pairs[j+2]=cos(n)*r;pairs[j+3]=sin(n)*r
  }
  g.save();g.globalCompositeOperation='lighter'
- for(const [w,col] of [[2.24,'#ae14023d'],[1.32,'#e72902a4'],[.82,'#f95804e8'],[.428,'#ffba18f3'],[.14,white?'#fffad9':'#ffe675']]){
-  const L=[],R=[]
-  for(const {p,n,r} of pairs){
-   L.push(add(p,point(n,r*w)))
-   R.push(add(p,point(n,-r*w)))
-  }
-  path(g,[...L,...R.reverse()],col)
+ for(let layer=0;layer<5;layer++){
+  const w=widths[layer]
+  g.beginPath()
+  g.moveTo(pairs[0]+pairs[2]*w,pairs[1]+pairs[3]*w)
+  for(let j=4;j<=96;j+=4)g.lineTo(pairs[j]+pairs[j+2]*w,pairs[j+1]+pairs[j+3]*w)
+  for(let j=96;j>=0;j-=4)g.lineTo(pairs[j]-pairs[j+2]*w,pairs[j+1]-pairs[j+3]*w)
+  g.closePath();g.fillStyle=layer===4&&white?'#fffad9':tints[layer];g.fill()
  }
  g.restore()
 }
@@ -108,6 +115,11 @@ export function arrow(g,o,r,d,wide=false){
  stroke(g,[up,point,down],'#fffabf',.03)
  g.restore()
 }
+const fragmentSeeds=[],debris=[]
+function seed(i){
+ const f=N(i+617),d=2.4*i+N(i+34)*.341
+ return {f,d,x:cos(d),y:sin(d),radius:.343+.841*N(i+70)}
+}
 export function spurt(g,o,dt,r,count=31,span=.52){
  if(dt<0||dt>span)return
  if(economical(g)&&count>18)count=Math.ceil(count*.61)
@@ -117,19 +129,18 @@ export function spurt(g,o,dt,r,count=31,span=.52){
  shine(g,zero,r*(.42+.5*k),k)
  // Keep all individual trajectories, with one filled path per colour.
  const scale=r*(1-(1-v)**3),fall=r*.365*v*v,len=1.17+k*4.9
- const fragments=[]
  for(let i=0;i<count;i++){
-  const f=N(i+617),d=2.4*i+N(i+34)*.341
-  const distance=scale*(.343+.841*N(i+70)),rotation=d+v*(f-.5)*2
-  const size=Math.max(1,r*.029)*(.4+f*1.44)
-  fragments.push({x:distance*cos(d),y:distance*sin(d)*.899+fall,
-   dx:size*cos(rotation),dy:size*sin(rotation)})
+  const z=fragmentSeeds[i]??=seed(i),part=debris[i]??={}
+  const distance=scale*z.radius,rotation=z.d+v*(z.f-.5)*2
+  const size=Math.max(1,r*.029)*(.4+z.f*1.44)
+  part.x=distance*z.x;part.y=distance*z.y*.899+fall
+  part.dx=size*cos(rotation);part.dy=size*sin(rotation)
  }
  for(let layer=0;layer<4;layer++){
   g.beginPath()
   for(let i=0;i<count;i++){
    if(layer<2?i%2!==layer:2+Number(i%4===0)!==layer)continue
-   const {x,y,dx,dy}=fragments[i]
+   const {x,y,dx,dy}=debris[i]
    const back=layer<2?len:len*.648
    g.moveTo(x+len*.65*dx,y+len*.65*dy)
    g.lineTo(x-dy,y+dx)

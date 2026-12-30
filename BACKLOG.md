@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
+
+- [x] [OPT.7](docs/PWA_V19.md) Doostriť hrdinov a bossov pri zostavení. Pri nádychu Ember udržať lem mikiny na páse.
+- [x] V pravom okraji bojiska vysvetliť účinok, čísla a podmienky zvolenej karty vrátane druhého stupňa a nedostatku energie. Bez nového okna.
+- [x] Plynule meniť zdravie postáv pri zásahu a liečení. Zjednotiť spodný pás a upraviť názov Hydry aj Keepera.
+- [x] Spracovať len viditeľnú časť animovanej scény, obmedziť prekreslenie pri zmene výberu a pripravovať ďalšie kúzla počas nečinnosti. Preveriť prekrytie nad kartami v oboch arénach.
+- [ ] Porovnať v18 a v19 na tom istom telefóne. Skontrolovať písmo v popise, ostrosť bossov, pás Ember pri nádychu, ukazovatele pri viacnásobnom zásahu, výber pri pravom okraji, prvé aj opakované ulti a návrat po snímke obrazovky.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
 
 - [x] V úvode [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) ponechať jeden súvislý záber na Hydru a trojicu až po Ember.

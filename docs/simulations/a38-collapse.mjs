@@ -144,6 +144,7 @@ function grid(g,o,b,t,[x0,y0]=[1232,572]){
   const x=q[0]+sign*(223+20*j),y=463+12*j
   const P=[[x,q[1]+7],[x+36*sign,y-27],[x+132*sign,y-27],[x+217*sign,y],[x+281*sign,y]]
   g.save();g.globalAlpha*=S(k,.461+j*.078,.993)
+  if(!g.globalAlpha){g.restore();continue}
   line(g,P,red,1.04)
   arc(g,...P[4],6,3,'#ffc429',1.87)
   sparkle(g,P[4],6+3*sin(j+9*t),2)
@@ -152,6 +153,11 @@ function grid(g,o,b,t,[x0,y0]=[1232,572]){
  emberRing(g,x0-2,y0-10,164,1,t)
  g.restore()
 }
+const fissures=Array.from({length:17},(_,j)=>{
+ const dir=j*2.4
+ return {radius:142+343*N(j+77),tip:point(dir-1,22),
+  nodes:Array.from({length:8},(_,m)=>point(dir+N(j*16+m)*.177,m/7))}
+})
 function collapse(g,b,t,dt,sheet,flow){
  if(dt<0||dt>.78)return
  const k=1-S(dt,.058,.614),u=1-(1-clamp(dt/.711))**3
@@ -160,14 +166,10 @@ function collapse(g,b,t,dt,sheet,flow){
  const cracks=[],edges=[]
  // Fractures propagate along the ground plane, away from the contact.
  if(k>.001)for(let j=0;j<17;j++){
-  const dir=j*2.4,r=(142+343*N(j+77))*u
-  const P=Array.from({length:8},(_,m)=>{
-   const a=dir+N(j*16+m)*.177
-   const [x,y]=point(a,r*m/7)
-   return add(down,[x,.255*y])
-  })
+  const {radius,nodes,tip}=fissures[j],r=radius*u
+  const P=nodes.map(([x,y])=>[down[0]+x*r,down[1]+.255*y*r])
   cracks.push(P)
-  for(const i of [2,5])edges.push([P[i],add(P[i],point(dir-1,22))])
+  for(const i of [2,5])edges.push([P[i],add(P[i],tip)])
  }
  circuits(g,cracks,red,4.24);circuits(g,edges,flame,1.421)
  emberRing(g,down[0],down[1],662*u,k,t)

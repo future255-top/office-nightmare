@@ -30,8 +30,13 @@ export function cast(layers){
    place(c,E.back,e.left,p.left,p.lu)
    oval(c,...p.elbowL,10,9,'#510b23')
    place(c,E.fist,e.elbowL,p.elbowL,p.ll)
-   oval(c,1232,446,26,6,'#241625')
-   place(c,E.shirt,e.waist,p.waist,p.lean)
+   // The hem stays on the pelvis. Let the fabric stretch between the
+   // anchored waist and the moving shoulders, keeping the collar registered.
+   const [x,y]=e.waist,angle=p.lean,s=Math.sin(angle),k=Math.cos(angle)
+   const neckY=e.neck[1]-y
+   c.save();c.translate(x,y)
+   c.transform(1,0,-s+(p.waist[0]-x)/neckY,k+(p.waist[1]-y)/neckY,0,0)
+   c.translate(-x,-y);E.shirt(c);c.restore()
    oval(c,...p.right,8,7,'#761731')
    place(c,E.high,e.right,p.right,p.ru)
    oval(c,...p.elbowR,11,8,'#55172a')

@@ -35,6 +35,11 @@ for(const [n,set] of sets.entries()){
   i++
  }
 }
+// The third row is the reward preview. Reuse rank I/II and add the
+// NEW ribbon to the four non-starters only when displaying the reward.
+const compact=createCanvas(sheet.width,4*394)
+compact.getContext('2d').drawImage(sheet,0,0)
+save('cards-19',compact,96)
 save('cards-15',sheet,96)
 if(process.argv[3]==='--cards-only')process.exit(0)
 for(const [name,file] of [['arena','bojisko-R2.1'],['victory','vitazstvo-R2.2']]){

@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
+
+V [súkromnej HTML hre v19.0](docs/PWA_V19.md) si hráč po ťuknutí na kartu prečíta jej účinok a podmienky vpravo. Vidí postupný úbytok aj obnovu zdravia. Hrdinovia a bossovia majú ostrejšiu kresbu, Ember drží pri dýchaní pás a spodný panel aj menovky bossov majú jednotnú úpravu. Zmenšená je plocha pohyblivých vrstiev. Ostáva meranie po snímke obrazovky na telefóne.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
 
 Vo filme [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) zostáva od úvodu po prvý strih na Ember jediná ilustrácia Hydry s trojicou. Na novej mape sa po otvorení väzenia pridá štvrté svetlo k trom. Film trvá 2 minúty a 42 sekúnd. Časť 03 čaká na schválenie. Hra aj obidva schválené prológy ostali bez zmeny.

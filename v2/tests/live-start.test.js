@@ -26,11 +26,11 @@ test('A missing image rejects, then a fresh request can succeed without decode()
  class Image{
   set src(value){
    this.naturalHeight=this.naturalWidth=32
-   queueMicrotask(()=>broken&&value.endsWith('cards-15.webp')?this.onerror():this.onload())
+   queueMicrotask(()=>broken&&value.endsWith(artwork.canvas.cards)?this.onerror():this.onload())
   }
   removeAttribute(){}
  }
- await assert.rejects(battleImages(Image),/cards-15/)
+ await assert.rejects(battleImages(Image),e=>e.message.includes(artwork.canvas.cards))
  broken=false
  const art=await battleImages(Image)
  assert.deepEqual(Object.keys(art).sort(),Object.keys(artwork.canvas).sort())

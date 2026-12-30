@@ -1,3 +1,5 @@
+import {explain} from './guide.mjs'
+import {healthFrame} from './health.mjs'
 import {groupFor,feetAt,liftAt,profile,bossShift,home} from './space.mjs'
 import {imageLabels} from './lettering.mjs'
 // The same campaign and hit boxes, displayed entirely by native image elements.
@@ -69,8 +71,11 @@ export function imageBoard(root,art,book){
   if(selected)n.classList.add('bright142')
   if(locked)n.classList.add('locked142')
  }
+ const bars=[]
+ let moving=false
  function bar(x,y,w,h,hp,max,color){
   const n=text(x,y,w,h,hp+' / '+max,26,'bar142')
+  bars.push({n,hp,max})
   n.style.setProperty('--fill',pct(hp,max));n.style.setProperty('--hp',color)
  }
  function prizes(r){
@@ -104,7 +109,7 @@ export function imageBoard(root,art,book){
  }
  function hud(view,s,hp,ward){
   const {run,key,ult,ctx:{a}}=view,r=run.reward
-  ui.replaceChildren()
+  ui.replaceChildren();bars.length=0;moving=false
   const life=r?(r.prize?r.healed:r.before):s.life
   xs.forEach((x,i)=>{
    const id=a.slots[i]
@@ -125,7 +130,8 @@ export function imageBoard(root,art,book){
   const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
   const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
   text(325,13,65,48,s.turn,32,'ink142')
-  if(s.b){text(51,12,168,50,'LEVEL 2',32,'ink142');text(609,0,452,34,s.late?'Deadline Keeper  ·  II':'Deadline Keeper',31,'ink142')}
+  if(s.b)text(51,12,168,50,'LEVEL 2',32,'ink142')
+  text(624,0,414,34,s.b?(s.late?'Deadline Keeper II':'Deadline Keeper'):'Excel Hydra',29,'title19')
   bar(513,41,632,25,hp,s.b?136:80,'#11b94b')
   text(1258,11,178,54,!hp?(s.b?'PORAZENÝ':'PORAZENÁ'):title+'\n'+detail,20,'intent142')
   if(ward){
@@ -133,7 +139,7 @@ export function imageBoard(root,art,book){
    text(795+dx,209+dy,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'18.0  ·  Snímky  Ⅱ',19)
+  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'19.0  ·  Snímky  Ⅱ',19)
   if(target==='boss')text(489+dx,357+dy,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
@@ -158,9 +164,10 @@ export function imageBoard(root,art,book){
   }else if(!over(s)){
    for(const slot of layout(s.hand))card(a.active(slot.key),slot.x,slot.y-(key===slot.key?16:0),Number(a.up(slot.key)),key===slot.key,a.cost(slot.key)>s.e)
   }
-  if(key)text(1357,577,285,95,byKey.get(a.active(key)).name+'\n'+(view.next?'V poradí':target==='boss'?'Ťukni na bossa':target==='team'?'Ťukni na tím':'Vyber spojenca'),21)
-  else if(s.loan)text(1371,606,254,64,'Ďalší ťah  −1 ⚡',23)
-  if(view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
+  const tip=explain(view)
+  if(tip)text(1346,165,310,252,[tip.name,...tip.lines,tip.prompt].join('\n'),22,'guide19')
+  if(s.loan)text(1371,606,254,64,'Ďalší ťah  −1 ⚡',23)
+  if(!tip&&view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
  }
  function simple(a){
   const enemy=a.owner<0,ultimate=a.code?.startsWith('!')
@@ -236,6 +243,15 @@ export function imageBoard(root,art,book){
   }
   const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,s.sh,s.life,s.e,s.fire,view.reduced])
   if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
+  const pulse=healthFrame(fx,t,view.reduced)
+  if(!run.reward&&(moving||pulse)){
+   bars.forEach(({n,hp,max},i)=>{
+    const value=pulse?.[i]?.value??hp
+    n.style.setProperty('--fill',pct(value,max))
+    n.textContent=Math.round(value)+' / '+max
+   })
+   moving=!!pulse
+  }
   if(counter&&!view.reduced&&!run.reward&&fps&&fps!==counter.textContent)counter.textContent=fps
   effects(fx,t,view.reduced)
  }

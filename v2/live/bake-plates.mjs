@@ -1,4 +1,5 @@
 import {make,loadImage} from '../lab/a41/scene.mjs'
+import {detail} from './finish-art.mjs'
 import {segments,rims} from '../lab/a43/keeper.mjs'
 import {legArt} from '../lab/a43/scene.mjs'
 import {split} from '../../docs/simulations/a39-actor.mjs'
@@ -13,6 +14,7 @@ export async function bakePlates(dir){
  const read=name=>loadImage(resolve(dir,name+'.webp'))
  const pieces=[]
  function cut(name,image){
+  if(!name.startsWith('rim-'))detail(image)
   const w=image.width,h=image.height
   const pixels=image.getContext('2d').getImageData(0,0,w,h).data
   let left=w,top=h,right=0,bottom=0

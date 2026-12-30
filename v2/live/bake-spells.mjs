@@ -81,7 +81,7 @@ if(process.argv[2]==='--batch'&&process.argv[1]===fileURLToPath(import.meta.url)
  process.stdout.write(JSON.stringify(await bakeBatch(process.argv[3],JSON.parse(raw),Number(process.argv[4]))))
 }
 async function bakeBatch(dir,packed,first){
- const art={packed,rig:await loadImage(dir+'/rig-142.png'),arena:await loadImage(dir+'/arena.webp'),
+ const art={packed,rig:await loadImage(dir+'/rig-19.png'),arena:await loadImage(dir+'/arena.webp'),
   elixir:await loadImage(dir+'/elixir.webp')}
  const draw=partyStage(make,prepared(art),art,dialImage(make),true)
  const clips={}

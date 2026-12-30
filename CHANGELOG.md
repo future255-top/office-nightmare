@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
+
+- [Verzia 19.0](docs/PWA_V19.md) pridáva vysvetlenie vybranej karty na pravom okraji bojiska. Zohľadní aj poslednú energiu, horenie a štít. Na vysvetlenie sa dá ťuknúť bez minutia energie.
+- Zdravie bossov aj hrdinov sa pri zásahu a liečení mení postupne. Hrdinovia a bossovia majú ostrejšie obrysy. Mikina Ember zostáva v páse spojená s nohavicami. Spodný pás má jednotný podklad a názvy bossov zlaté písmo s farebnými kryštálmi.
+- Pohyblivá časť bojiska sa kreslí len v priestore medzi hornou a spodnou lištou s malým presahom. Hra opakovane používa podklady kariet a výpočty pre oheň a dážď. Ďalšie kúzla pripravuje počas voľných chvíľ.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
 
 - [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) sa začína záberom na trojicu pred Hydrou. Kamera pri prvých troch replikách plynulo prejde medzi hlavami. Prvý strih je v čase 0:21,25.

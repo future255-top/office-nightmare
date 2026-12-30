@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
+
+Záloha pred úpravou je `backup/v2-before-v19-bfabce34`. Zachovaný je aj súbežný postup na filme 8A z `6982d961`. [Vydanie v19.0](docs/PWA_V19.md) nadväzuje na v18.0. Uložená hra, trvanie kúziel, cielenie na bossa, priama odmena a údaj FPS vpravo hore ostávajú. Rozpis 16 kariet na oboch úrovniach je súčasťou existujúceho bojiska.
+
+Prešlo 188 automatizovaných testov, 12 porovnaní výberu, 8 porovnaní viditeľnej časti vrstiev a kontrola podlahy pri oboch bossoch. V Chrome prebehli oba boje aj cielený test Ember. Nasleduje porovnanie s v18 na fyzickom Androide, najmä počas prvého kúzla, pri snímke obrazovky a po návrate z pozadia.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
 
 Pred zmenami vznikla záloha `backup/v2-before-8a-film03-dd09e732`. Nový súkromný archív `Office_Nightmares_03_Excel_Hydra_R2.zip` obsahuje celý film [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2), porovnanie s predlohami a zdroje so siedmimi možnosťami záchrany. SHA-256 archívu je `75c1cbffb43a332db4d43419909a1eae4eb091cbcd68fe86868a06a6b7323068`. R1 zostáva samostatnou zálohou.
