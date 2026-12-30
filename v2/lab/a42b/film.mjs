@@ -1,7 +1,7 @@
 import {once} from 'node:events'
 import {make} from '../a41/scene.mjs'
 import {W,H} from '../../live/display.mjs'
-import {example,frames,start,land,wingLand} from './motion.mjs'
+import {example,frames,start,chestAt,timeAt} from './motion.mjs'
 import {setup} from './scene.mjs'
 import {glint,stroke,path,linear,S,rgb} from '../../../docs/simulations/a37-jewels.mjs'
 
@@ -30,9 +30,9 @@ function chapter(g,t){
  g.strokeText('SMRŤ EXCEL HYDRY',720,46,418)
  g.fillStyle=tone;g.fillText('SMRŤ EXCEL HYDRY',720,46,418)
  g.font='bold 21px "DejaVu Sans",sans-serif';g.fillStyle='#ffeab0'
- g.fillText('A4.2b',139,51);g.fillText('0,5×',1300,51)
- const names=['Posledný zásah','Prasknutie znaku','Pád troch hláv','Zrútenie krídel','Víťazstvo']
- const steps=[start,.241,land[0]-.67,land[1]+.015,3.184,4.95]
+ g.fillText('A4.2b   ·   R2',139,51);g.fillText('0,5×',1300,51)
+ const names=['Posledný zásah','Prasknutie znaku','Podlomenie nôh','Dopad tela','Víťazstvo']
+ const steps=[start,.241,.875,chestAt,3.184,4.95]
  const idx=Math.min(4,steps.findLastIndex(u=>t>=u)),x=i=>184+i*268
  stroke(g,[[86,93],[1354,93]],'#6c643f',2.2)
  const tip=idx===4?1354:x(idx)+268*S(t,steps[idx],steps[idx+1])
@@ -56,7 +56,7 @@ const take=example(),draw=await setup(process.argv[2])
 const stage=make(W,H),v=stage.getContext('2d')
 const c=make(W,H+184),g=c.getContext('2d')
 for(let i=0;i<frames;i++){
- const t=start+i/60
+ const t=timeAt(i)
  v.reset();draw(v,take,t);g.drawImage(stage,0,0);chapter(g,t)
  if(!process.stdout.write(c.data()))await once(process.stdout,'drain')
 }

@@ -1,8 +1,8 @@
 # Animácie súbojov 2.0 – pracovný plán
 
-## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
-[Časovanie a skúšky A4.2b](../v2/lab/a42b/README.md) sú pripravené na posúdenie. Pri strate posledného HP nasleduje spätný náraz a praskanie znaku. Ľavá, pravá a stredná hlava dopadnú po 1,39, 1,87 a 2,38 s. Krídla povolia až po nich. Po 3,75 s je pripravený celý výber odmeny R2.2. Oslava ostáva v mierke bojiska.
+[Pád Hydry R2](../v2/lab/a42b/README.md) čaká na posúdenie. Samostatné dráhy hláv z R1 pôsobili ako odtrhnutie. V R2 ohyb postupuje od pliec k zátylku. Prasknutie znaku predchádza strate opory predných láb. Po dopade hrudníka v čase 1,914 s dosadnú hlavy v čase 2,090, 2,164 a 2,250 s a krídla v čase 2,342 a 2,411 s. Stredný krk pri predklone prekrýva pravý ramenný pancier. Začiatok oslavy ostáva na 2,76 s a celý výber odmeny na 3,75 s. Kamera aj mierka bojiska zostávajú pevné.
 
 V A5 nadviazať iba raz na prvý zásah s výsledkom 0 HP. Pri smrteľnom horení pred útokom nevysielať výdych. Pri odplate alebo odraze počkať na zásah Hydry. V režime obmedzeného pohybu prejsť na výsledok hneď. Zatiaľ overené v samostatnej ukážke, nasadená verzia je stále v15.0.
 

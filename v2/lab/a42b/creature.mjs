@@ -1,12 +1,11 @@
 import {jaw} from '../a41/jaws.mjs'
 import {eyes} from '../a2/tracks.js'
 import {pt} from '../a01/cuts.js'
-import {spin} from '../a01/pose.js'
-import {S,W,add,inter,path,stroke,linear,cos,sin,PI,aura} from '../../../docs/simulations/a37-jewels.mjs'
-import {rest} from './motion.mjs'
-import {mask,crown,fallen,back,torso,necks,limbs} from './plates.mjs'
+import {S,inter,path,stroke,linear,PI,aura} from '../../../docs/simulations/a37-jewels.mjs'
+import {rest,chestAt} from './motion.mjs'
+import {mask,crown,fallen,back,torso,necks,limbs,mantle,collars,mandible} from './plates.mjs'
 import {rupture,shadow,slam,sparks} from './energy.mjs'
-
+import {neck,arm,chest} from './scales.mjs'
 const center=[0,0]
 export function fade(g,k,paint){
  if(k<=0)return
@@ -15,76 +14,7 @@ export function fade(g,k,paint){
 const at=(g,src,dst,angle,paint)=>{
  g.save();g.translate(...dst);g.rotate(angle);g.translate(-src[0],-src[1]);paint(g);g.restore()
 }
-// Segmented throat, from the shoulder to the moving nape. Bend both
-// tangents, then offset along the local normal for each ring of scales.
-function throat(g,k,c){
- const i=k.i,middle=i===1,dir=i===0?-1:1
- const a=inter(add(c.crest,[[-85,-35],[-9,-33],[48,-35]][i]),
-  [[796,305],[900,294],[978,321]][i],S(k.q,.24,1))
- const b=add(k.eye,spin([i===1?-31:-23*dir,i===1?10:4],center,k.angle))
- const rise=1-S(k.q,.035,.68)
- const u=add(a,[dir*(midArc(i,rise)),-64*rise+(1-rise)*(middle?22:14)])
- const v=add(b,[-dir*(middle?23:35),rise*(middle?-8:1)+(1-rise)*13])
- function point(t){
-  const x=inter(a,u,t),y=inter(u,v,t),z=inter(v,b,t)
-  return inter(inter(x,y,t),inter(y,z,t),t)
- }
- const prev=[]
- for(let j=0;j<=10;j++){
-  const t=j/10,o=point(t),l=point(t-.003),r=point(t+.003)
-  const angle=Math.atan2(r[1]-l[1],r[0]-l[0])+dir*PI/2
-  const w=(middle?35:32)-12*t+1.6*sin(PI*t)
-  const ring=[-1,-.82,-.38,-.16,.11,.44,.72,1].map((scale,z)=>{
-   const x=w*scale,y=(z===3||z===6?3:0)+(-.4+(j%2))*.93
-   return add(o,[cos(angle)*x+sin(angle)*y,sin(angle)*x-cos(angle)*y])
-  })
-  if(j){
-   const palette=['#466989','#153c5c','#052339','#123e39','#a8c342','#c9df57','#56721b']
-   const shade=['#abc9bf','#23618a','#05192a','#105356','#829e27','#bbd852','#344d19']
-   for(let z=0;z<7;z++){
-    const p=prev[z],q=prev[z+1],b=ring[z+1],a=ring[z]
-    path(g,[p,a,b,q],palette[z],palette[z],.74)
-    path(g,[q,b,a],shade[z])
-   }
-   stroke(g,[ring[4],ring[5],ring[6],ring[7]],'#223508c4',1.45)
-   stroke(g,[prev[0],ring[0]],'#a1d9f9',1.4)
-   if(j===3||j===6||j===9){
-    const tip=add(ring[0],[-dir*14,-12])
-    path(g,[prev[2],ring[1],tip,prev[0]],'#126548')
-    path(g,[prev[0],ring[0],tip],'#91f683')
-    stroke(g,[tip,ring[0]],'#e5ffc5',1.35)
-   }
-  }
-  prev.splice(0,8,...ring)
- }
-}
-function midArc(i,rise){return i===1?24-67*rise:41-18*rise}
-function face(g,k,clip,layer){
- const i=k.i
- at(g,eyes[i],k.eye,k.angle,ctx=>{
-  const draw=h=>jaw(h,i,layer,k.open)
-  // Same eyes, horns and articulated jaw from take A4.1.
-  if(k.bridge<1)fade(ctx,1-k.bridge,draw)
-  if(k.bridge>0)clip(ctx,crown[i],draw)
-  ctx.translate(...eyes[i]);ctx.rotate([-.56,.41,.62][i])
-  const dark=Math.max(k.dim,k.blink)
-  if(dark>0){
-   ctx.save();ctx.beginPath();ctx.ellipse(0,0,7.2,5.5,0,0,PI*2);ctx.clip()
-   ctx.fillStyle='#061322';ctx.fillRect(-8,-6,16,dark*12)
-   ctx.fillStyle='#264354';ctx.fillRect(-8,-6+dark*10,16,1.3);ctx.restore()
-  }
-  ctx.globalCompositeOperation='lighter'
-  aura(ctx,center,22,'109,255,37',(.36+k.open*.38)*(1-dark))
- })
-}
-function joint(g,c){
- const [x,y]=c.crest
- // The upper arms overlap the shoulder sockets as the elbows give way.
- path(g,[[662,370],[704,301],[x-122,y-29],[x+59,y-24],[1026,318],[1046,355],[974,349],[916,342],[849,363],[764,338],[726,341]],'#061d27')
- path(g,[[716,307],[x-114,y-22],[x-60,y+28],[769,340]],'#0c3c39')
- path(g,[[915,288],[953,269],[1004,289],[1037,342],[972,323]],'#0c3b39')
- path(g,[[750,309],[787,284],[782,327]],'#32665a')
-}
+
 function support(g){
  // Keep the final upper-arm and head occlusions dark behind the heroes.
  path(g,[[564,358],[698,302],[759,292],[831,257],[974,295],[1111,348],[1103,361],[975,364],[807,376],[610,369]],linear(g,734,262,0,116,'#123b4c','#0b3937','#031224','#000913'))
@@ -95,9 +25,10 @@ function support(g){
  path(g,[[788,312],[813,298],[783,340],[748,358],[752,335]],linear(g,767,307,3,44,'#1c4826','#7c9c24','#283917'))
  path(g,[[795,329],[842,300],[853,347],[818,364]],'#0a2737')
 }
-export function creature(l,victory,Path){
+export function creature(l,victory,Path,lit=true){
  const d=l.dragon,live=[d.neckL,d.neckC,d.neckR],clip=mask(Path)
  const plate=(g,p)=>clip(g,p,k=>k.drawImage(victory,0,0))
+
  function wing(g,w){
   const {i,fold:f,hinge,angle,dt}=w
   const source=i?d.wingR:d.wingL
@@ -118,82 +49,128 @@ export function creature(l,victory,Path){
    }
   })
   if(w.switch)fade(g,w.switch,k=>{
-   k.translate(0,-w.lift-19*(1-w.switch))
+   k.translate(0,-9*(1-w.switch))
    if(!i)path(k,[[454,328],[501,301],[516,321],[491,322]],'#072328')
    if(i)path(k,[[1146,327],[1185,317],[1194,354],[1161,347]],'#08232a')
    plate(k,back[i])
   })
-  if(dt>0)slam(g,i?1170:500,348,dt,.52)
+  if(dt>0)slam(g,i?1170:500,348,dt,.36)
+ }
+
+ function mouth(g,k){
+  if(!k.bite)return jaw(g,k.i,live[k.i],k.open)
+  // Rotate just the lower jaw towards the upper row of teeth. Paint the
+  // inside of the closing mouth, so the neck behind it stays continuous.
+  const hinge=[895,141],a=-.943*k.bite
+  const gap=new Path('M793 67 H962 V215 H793 Z M887 139 L903 138 L933 137 L940 143 L948 187 L916 190 L882 163 L867 150 L878 144Z')
+  g.save();g.clip(gap,'evenodd');live[1](g);g.restore()
+  path(g,[hinge,[932,137],[926,143+23*(1-k.bite)],[910,145+17*(1-k.bite)],[896,147]],linear(g,900,138,0,28,'#03141a','#036024','#22431a'))
+  at(g,hinge,hinge,a,b=>clip(b,mandible,live[1]))
+  path(g,[[861,134],[876,133],[897,139],[892,147],[882,151],[868,144]],linear(g,872,133,2,18,'#092836','#0b1626','#172934'))
+  path(g,[[868,137],[896,139],[887,149],[878,146]],'#605f13')
+  path(g,[[882,141],[896,139],[892,145],[884,146]],'#d6d946')
+  stroke(g,[[866,135],[885,135],[893,138]],'#224261',1.25)
  }
  function skull(g,k){
-  const {i,dt,bounce}=k
-  if(k.rest<1)fade(g,1-S(k.rest,.68,1),h=>face(h,k,clip,live[i]))
-  if(k.rest>0){
-   const q=rest[i],p=add(k.eye,[(i===0?1:-1)*bounce*.28,0])
-   fade(g,k.rest,h=>at(h,q,p,(i===0?1:-1)*bounce*.008+(i===1?.49:-.02)*(1-S(dt,-.18,.004)),b=>plate(b,fallen[i])))
-  }
-  slam(g,rest[i][0]+(i===0?-14:15),[384,392,382][i],dt,i===1?1.12:.87)
- }
- function throatLayer(g,k,c){
-  const mix=S(k.dt,-.041,.051)
-  const p=k.i
-  if(k.bridge&&mix<1)fade(g,k.bridge*(1-mix),h=>throat(h,k,c))
-  if(mix)fade(g,mix,h=>{
-   if(p===2){
-    path(h,[[925,315],[955,293],[981,292],[1017,315],[1051,344],[1041,363],[967,348]],linear(h,979,298,-3,49,'#112739','#1a5063','#092630','#061921'))
-    path(h,[[950,316],[988,311],[1017,321],[1051,344],[1046,356],[965,342]],linear(h,954,315,-5,31,'#334615','#95ad28','#c3d349','#384712'))
-    path(h,[[941,310],[965,289],[1000,301],[1039,324],[1010,318],[985,312]],'#103744')
-    path(h,[[948,311],[974,300],[1008,309],[1030,322],[981,309]],'#215571')
-    stroke(h,[[969,305],[986,310],[1018,314]],'#75b2b3',1.25)
-    for(let j=0;j<4;j++)stroke(h,[[968+14*j,312+2*j],[960+14*j,324+4*j],[962+14*j,342+3*j]],'#27380e',2)
+  const i=k.i
+  // Both drawings of the jaw share the very same eye AND nape. The
+  // head rotation to close the mouth is over before contact with the floor.
+  if(k.shut<1)fade(g,1-S(k.shut,.27,.87),z=>at(z,eyes[i],k.eye,k.angle,ctx=>{
+   const draw=h=>mouth(h,k)
+   if(k.blend<1)fade(ctx,1-k.blend,draw)
+   clip(ctx,crown[i],draw)
+   ctx.translate(...eyes[i]);ctx.rotate([-.56,.41,.62][i])
+   const dark=Math.max(k.dim,k.blink)
+   if(dark>0){
+    ctx.save();ctx.beginPath();ctx.ellipse(0,0,7.2,5.5,0,0,PI*2);ctx.clip()
+    ctx.fillStyle='#061322';ctx.fillRect(-8,-6,16,dark*12)
+    ctx.fillStyle='#264354';ctx.fillRect(-8,-6+dark*10,16,1.3);ctx.restore()
    }
-   plate(h,necks[p])
-  })
- }
- return function dragon(g,c,t){
-  shadow(g,c,t)
-  if(t<2.32)fade(g,1-S(t,1.52,2.32),k=>at(k,[693,305],[693,305],c.tail,d.tail))
-  for(const w of c.wings)wing(g,w)
-  const spread=S(t,1.97,2.38)
-  if(spread)fade(g,spread,support)
-
-  if(c.body<1)fade(g,1-c.body,k=>{
-   joint(k,c)
-   for(const i of [0,1]){
-    const slide=S(t,i?1.31:.887,i?2.16:1.689)
-    const v=S(slide,.749,.839),side=i?1:-1
-    const base=i?[987,330]:[725,323],tip=i?[1052,386]:[674,386]
-    if(slide){
-     const x=base[0],y=base[1],u=tip[0]+side*93*slide
-     path(k,[[x-side*64,y],[x,y-45],[u+side*22,360],[u,372],[x-side*34,349]],linear(k,x,y-46,0,93,'#245767','#0f3437','#02132a'))
-    }
-    const dest=add(tip,[side*slide*(i?86:119),-22*slide])
-    if(v<1)fade(k,1-v,b=>at(b,tip,dest,side*slide*(-.31),h=>clip(h,i?'M1006 295L985 332L956 332L994 353L987 386L980 406H1160V260Z':'M572 247H753L742 334L728 408H571Z',d.legs)))
-    if(v>0)fade(k,v,h=>plate(h,limbs[i]))
-   }
-  })
-  if(c.body)fade(g,c.body,k=>{for(const p of limbs)plate(k,p)})
-  // From rear to front. The long snouts clear the shoulders before their
-  // next segment comes down. A landed head is never lifted with the chest.
-  for(const i of [1,0,2]){
-   const k=c.heads[i]
-   if(i!==1||!k.front)throatLayer(g,k,c)
-   if(!k.front)skull(g,k)
-  }
-  if(c.body<1)fade(g,1-S(c.body,.26,.88),k=>at(k,pt.crest,c.crest,c.tilt,b=>{
-   d.chest(b);rupture(b,t,c)
+   ctx.globalCompositeOperation='lighter'
+   if(lit)aura(ctx,center,22,'109,255,37',(.36+k.open*.38)*(1-dark))
   }))
-  if(c.body)fade(g,S(c.body,.03,.68),k=>{
-   plate(k,torso)
-   aura(k,[867,246],83,'0,20,20',.92*(1-S(t,2.77,3.54)))
+  if(k.shut>0)fade(g,S(k.shut,0,.62),h=>at(h,rest[i],k.eye,k.faceAngle,b=>plate(b,fallen[i])))
+ }
+ function head(g,k){
+  neck(g,k)
+  skull(g,k)
+ }
+ function foreleg(g,a){
+  const {i,slide,paw}=a
+  const src=i?[1047,385]:[672,386]
+  arm(g,a)
+  const shape=i?'M1031 363L1056 358L1101 358L1111 405H980V365Z':'M620 363L672 358L704 366L734 370V409H615Z'
+  const sweep=i?-.065:.086
+  at(g,src,paw,slide*sweep,b=>clip(b,shape,d.legs))
+ }
+ function plateMail(g,c,t){
+  const pitch=c.pitch
+  const onPlate=draw=>at(g,pt.crest,c.crest,c.tilt,b=>{
+   // The upright breast armour recedes as its top edge rolls toward us.
+   b.translate(901,278);b.scale(1-.075*pitch,1-.207*pitch);b.translate(-901,-278)
+   draw(b)
   })
-  for(const i of [0,2,1]){
-   const k=c.heads[i]
-   if(k.front){
-    if(i===1)throatLayer(g,k,c)
-    skull(g,k)
-   }
-  }
+  onPlate(b=>{
+   const s=S(t,1.574,1.738)
+   // Keep the two shoulder glyphs in their own local frames until they
+   // coincide with the painted collars. Neither glyph is drawn twice.
+   if(s<1)fade(b,1-S(s,.56,1),k=>{
+    for(const [i,shape] of ['M688 210H847L850 275L819 313L768 364L697 329Z','M947 215H1017L1015 331L978 344L940 315L945 284Z'].entries()){
+     const from=i?[975,257]:[810,259]
+     const to=i?[978,288]:[824,286]
+     const u=S(t,.865,1.643)
+     at(k,from,inter(from,to,u),i?.18*u:.26*u,h=>clip(h,shape,d.chest))
+    }
+   })
+   if(s)fade(b,S(s,.1,.76),k=>{
+    k.translate(901,278)
+    k.scale(1/(1-.075*pitch),1/(1-.207*pitch))
+    k.rotate(-c.tilt);k.translate(-868,-246)
+    plate(k,collars)
+   })
+  })
+  // The central neck passes in front of the right collar, with its
+  // socket behind the crest even as the head crosses the shoulder.
+  neck(g,c.heads[1])
+  onPlate(b=>{
+   clip(b,'M846 235L868 247L917 247L949 235L942 270L959 269L942 302L925 312L904 334L873 313L853 303L837 271L855 278Z',d.chest)
+   if(lit)rupture(b,t,c)
+  })
+ }
+ function body(g,c,t){
+  chest(g,c)
+  for(const a of c.arms)foreleg(g,a)
+  if(t<.86)fade(g,1-S(t,.3,.86),k=>{
+   clip(k,'M618 406L622 356L715 238L752 259L747 329L766 360L755 406ZM970 406V337L1007 292L1128 341V406Z',d.legs)
+  })
+  const weight=S(t,1.611,1.901)
+  if(weight)fade(g,weight,k=>at(k,[868,246],c.crest,0,b=>plate(b,mantle)))
+  // Front armour and skulls never change depth order during the fall.
+  for(const i of [0,2])neck(g,c.heads[i])
+  plateMail(g,c,t)
+  for(const i of [0,2,1])skull(g,c.heads[i])
+ }
+ function floor(g,c,t){
+  // The head and neck silhouettes have already reached these exact
+  // landmarks. Keep at least one of the two silhouettes fully opaque.
+  support(g)
+  for(const p of [...limbs,torso,...necks,...fallen])plate(g,p)
+  if(lit)aura(g,[867,246],83,'0,20,20',.87*(1-S(t,2.77,3.54)))
+ }
+ function anatomy(g,c,t){
+  if(c.body<1)fade(g,1-S(c.body,.62,1),k=>body(k,c,t))
+  if(c.body)fade(g,S(c.body,0,.62),b=>floor(b,c,t))
+ }
+ function dragon(g,c,t){
+  shadow(g,c,t)
+  if(t<2.32)fade(g,1-S(t,1.24,2.18),k=>at(k,[693,305],[693-30*c.bend,305+19*c.bend],c.tail,d.tail))
+  for(const w of c.wings)wing(g,w)
+  anatomy(g,c,t)
+  // Single impulse travelling out from the chest. No head bounces.
+  slam(g,844,386,t-chestAt,1.24)
   sparks(g,c,t)
  }
+ dragon.anatomy=anatomy
+ dragon.branch=head
+ return dragon
 }

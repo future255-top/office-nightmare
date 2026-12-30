@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
+
+- [Pád Hydry R2](v2/lab/a42b/README.md) vychádza z pohybu pliec, lakťov a hrudníka. Každú hlavu vedie krk zo 16 článkov. Po dosadnutí sa hlavy už neodrážajú.
+- Stredný krk prechádza pred pravým ramenným pancierom. Pri dosadnutí zostávajú laby aj hlavy spojené s trupom až po záverečnú kresbu.
+- Pribudla [kontrola spojitosti a dĺžok článkov](v2/lab/a42b/verify.mjs). Úprava je zatiaľ len v samostatnej ukážke.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
 
 - Pribudla [samostatná ukážka](v2/lab/a42b/README.md) posledného zásahu, prasknutia znaku, pádu troch hláv, krídel a oslavy úvodnej trojice. Kresba vychádza z R2.1 a R2.2.

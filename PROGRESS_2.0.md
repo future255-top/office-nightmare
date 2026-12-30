@@ -1,12 +1,20 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
+
+[Časovanie, skúšky a export R2](v2/lab/a42b/README.md) · záloha pred úpravou `backup/v2-before-a42b-hydra-r2-0079484b`. V R1 pôsobili hlavy pri dopade oddelene. V R2 každá hlava sleduje koniec ohýbajúceho sa krku. Hrudník dosadne po 1,914 s. Hlavy sa položia medzi 2,09 a 2,25 s bez odskoku. Pri spomalení ešte vidno výmenu kresieb pri zatváraní papúľ, na krídlach a pancieri.
+
+Prešlo 156 testov klienta, skúšky A4.1 a A4.2 aj štyri konce súboja A4.2b. Na 225 snímkach prešlo 675 kontrol jednotlivých krkov a 225 kontrol celej siluety trupu s hlavami a labami. Záver sa pred kompresiou zhoduje s výberom odmeny R2.2. Obe videá aj GIF prešli úplným dekódovaním. Všetkých 348 snímok každého videa je skontrolovaných v zmenšenom prehľade.
+
+Ďalší krok je vizuálne posúdenie R2. Zvuk, živá v15.0 a príbeh ostali bez zmien. Testovanie na Galaxy A36 ostáva otvorené.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
 
-[Samostatný návrh, časy dopadov, kontrola a export](v2/lab/a42b/README.md) · záloha pred prácou `backup/v2-before-a42b-hydra-597a8a90`. Schválený bol zámer. Vizuál R1 čaká na posúdenie.
+[Samostatný návrh, časy dopadov, kontrola a export](v2/lab/a42b/README.md) · záloha pred prácou `backup/v2-before-a42b-hydra-597a8a90`. Schválený bol zámer. Vizuál R1 bol vrátený na prepracovanie pádu.
 
 V rozdaní 47 Chronos zoberie Hydre 7 HP. Od zásahu po odmeny uplynie 3,75 s. Kamera ostáva na mieste. Rozdania 1, 22 a 660 overili okamih smrteľného horenia, odplaty a odrazu. Kontrola sleduje jednu odmenu aj pri preskočení snímok a okamžité zobrazenie pri obmedzenom pohybe. Prešlo 156 testov klienta. Úspešné boli aj kontroly A4.1 a A4.2 aj 348 krokov novej časovej osi. Posledná snímka pred kompresiou je zhodná s aktuálnym výberom odmeny. Celok 5,8 s, spomalený detail 11,6 s a GIF prešli dekódovaním. Bez nasadenia, zvuku či zmien príbehu.
 
-Ďalej posúdiť R1, potom A4.3. Pri integrácii A4/A5 overiť rôzne posledné karty, vyradených spojencov, záchranu, obnovu po prerušení a výkon na Galaxy A36.
+Pred A4.3 sa k pádu vracia R2. Pri integrácii A4/A5 overiť rôzne posledné karty, vyradených spojencov, záchranu, obnovu po prerušení a výkon na Galaxy A36.
 
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 

@@ -1,8 +1,14 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
+
+V [upravenom páde Hydry](v2/lab/a42b/README.md) sa najskôr podlomia predné nohy. Po dosadnutí hrudníka sa s krátkym oneskorením položia všetky tri hlavy. Krky sa ohýbajú od pliec až po zátylok. Spojitá silueta je overená na všetkých 225 snímkach pádu. Prechod do výberu odmeny ostáva na 3,75 s.
+
+R2 čaká na vizuálne posúdenie. Po schválení pokračovať návrhom A4.3 pre Deadline Keepera. Súkromná v15.0 aj prológ zostávajú nezmenené.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
 
-[Ukážka pádu Hydry](v2/lab/a42b/README.md) je pripravená na posúdenie. Po poslednom zásahu popraská znak na hrudi, postupne dopadnú tri hlavy a krídla. Po 3,75 s sa zobrazí výber odmeny R2.2. Prešli skúšky priameho zásahu, horenia, odplaty a odrazu. Súkromná v15.0 aj prológ zostávajú nezmenené.
+[Ukážka pádu Hydry](v2/lab/a42b/README.md) bola nahradená verziou R2. V pôvodnej ukážke po poslednom zásahu popraská znak na hrudi, postupne dopadnú tri hlavy a krídla. Po 3,75 s sa zobrazí výber odmeny R2.2. Prešli skúšky priameho zásahu, horenia, odplaty a odrazu. Súkromná v15.0 aj prológ zostávajú nezmenené.
 
 Po schválení pokračovať návrhom A4.3 pre Deadline Keepera a jeho arénu. Prepojenie so živým súbojom a meranie na telefóne zostávajú otvorené.
 

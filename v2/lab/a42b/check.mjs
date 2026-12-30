@@ -6,9 +6,11 @@ import {sample} from '../a2/tracks.js'
 import {make,Path2D} from '../a41/scene.mjs'
 import {resources} from '../a42/scene.mjs'
 import {replay} from '../a41/motion.mjs'
-import {ending,example,lethal,collapse,land,wingLand,rest,duration,frames,start} from './motion.mjs'
+import {ending,example,lethal,collapse,land,wingLand,rest,duration,frames,timeAt} from './motion.mjs'
 import {board} from './scene.mjs'
 import {champions} from './cheer.mjs'
+import {inspector} from './verify.mjs'
+import {launch} from '../../live/effects.mjs'
 
 cards()
 const take=example()
@@ -67,16 +69,18 @@ const art=await resources(process.argv[2]),draw=board(art),canvas=make(W,H),g=ca
 const win=make(W,H),finishTake=finish(structuredClone(take.run))
 display(make,Path2D,art)(win.getContext('2d'),{run:finishTake,ctx:take.ctx,key:null,ult:null,fx:null},1.6,0)
 const saved=structuredClone(take.run)
-const group=champions(prepared(art),art,Path2D)
+const group=champions(prepared(art),art,Path2D),inspect=inspector(art)
 const pose=make(1080,330).getContext('2d')
 let last,peak=0,painted=0,arms=0,watch=Infinity
 const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 for(let n=0;n<frames;n++){
- const t=start+n/60
+ const t=timeAt(n)
  if(t>=0&&t<duration){
-  const rig=sample(t+2.4),c=collapse(rig.hydra,t)
+  const age=t+take.cut.at
+  const rig=age<take.a.duration?launch(take.a,age,t+2.4):sample(t+2.4),c=collapse(rig.hydra,t)
+  inspect.check(c,t)
   for(const [i,h] of c.heads.entries()){
-   assert(h.eye[1]>99&&h.eye[1]<=rest[i][1])
+   assert(h.eye[1]>99&&h.eye[1]<=rest[i][1]+1e-6)
    if(last)peak=Math.max(peak,dist(last.heads[i].eye,h.eye))
    if(t>land[i]+.25)assert(dist(h.eye,rest[i])<.001)
    if(t>land[i])assert.equal(h.open,0)
@@ -109,7 +113,7 @@ for(let n=0;n<frames;n++){
 }
 for(const [i,t] of land.entries()){
  const h=collapse(sample(2.4+t).hydra,t).heads[i]
- assert.equal(h.rest,1);assert(dist(h.eye,rest[i])<1e-6)
+ assert.equal(h.lay,1);assert(dist(h.eye,rest[i])<1e-6)
 }
 assert(peak<10.5,'head travel '+peak)
 for(const [t,reduced] of [[0,true],[duration,false],[99,false]]){
@@ -117,4 +121,5 @@ for(const [t,reduced] of [[0,true],[duration,false],[99,false]]){
  assert(Buffer.from(canvas.data()).equals(Buffer.from(win.data())))
 }
 assert.deepEqual(take.run,saved)
-console.log({frames,painted,arms,watch,peak,finalMatches:true})
+assert.equal(inspect.measurements.poses,duration*60)
+console.log({frames,painted,arms,watch,peak,...inspect.measurements,finalMatches:true})

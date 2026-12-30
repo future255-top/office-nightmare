@@ -62,9 +62,9 @@ export function shadow(g,c,t){
  g.save();g.translate(846,379);g.scale(1,.125)
  aura(g,origin,393,'0,4,19',.92);g.restore()
  for(const k of c.heads){
-  const [x,y]=rest[k.i]
+  const x=k.eye[0],y=rest[k.i][1]
   g.save();g.translate(x,y+24);g.scale(1,.14)
-  aura(g,origin,106,'0,3,14',k.s*.96)
+  aura(g,origin,108,'0,3,14',k.s*.96)
   g.restore()
  }
  g.save();g.globalCompositeOperation='lighter'
