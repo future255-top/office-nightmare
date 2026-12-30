@@ -22,6 +22,9 @@ export function segments(art,casting){
  // Keep the fold at the joint and the raised edge on the forearm.
  return Object.fromEntries(Object.entries(masks(casting)).map(([name,d])=>{
   const c=make(half,half),g=c.getContext('2d')
+  // Release the clip and scale before filtering the extracted pixels.
+  // Some canvas backends transform putImageData as well.
+  g.save()
   g.imageSmoothingQuality='high';g.scale(.5,.5)
   if(name!=='fixed')g.clip(new Path2D(d))
   // Continue the gold seam behind the suspended watch as it swings.
@@ -31,7 +34,7 @@ export function segments(art,casting){
    path(g,[[181,981],[210,915],[223,938],[179,994]],'#bc6820')
    g.clip(new Path2D(d))
   }
-  g.drawImage(art,0,0)
+  g.drawImage(art,0,0);g.restore()
   return [name,c]
  }))
 }

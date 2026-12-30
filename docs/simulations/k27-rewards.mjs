@@ -20,8 +20,7 @@ export function victory(seed=13){
  assert(result.win)
  return {seed,won:result.win,hp:result.life}
 }
-// The winners stay on the podium. A live rescue may supply more eligible
-// recipients than active slots. Simulations with fixed parties stay unchanged.
+// A substitute in the next battle need not be eligible for this victory.
 export const recipients=s=>s.options?.ids??active(s)
 export function open({seed,won,hp},team=0,saved=null){
  assert(won&&Number.isInteger(seed)&&seed>0)
@@ -31,11 +30,13 @@ export function open({seed,won,hp},team=0,saved=null){
 }
 export const entryHP=s=>active(s).map(h=>s.healed[h])
 export function pages(s){
- if(s.filter!==null)return [byHero(s.filter)]
- // Each page offers one NEW and three upgrades, one per hero.
- const team=parties[s.options?.base??s.team]
+ const eligible=recipients(s)
+ if(s.filter!==null&&eligible.includes(s.filter))return [byHero(s.filter)]
+ // With fewer than three eligible recipients give each a full page.
+ if(eligible.length<3)return eligible.map(byHero)
+ const team=eligible.slice(0,3)
  const [left,centre,right]=team
- const extra=recipients(s).filter(id=>!team.includes(id))
+ const extra=eligible.slice(3)
  return [centre,left,right].map((h,i)=>[
   slotsFor(centre)[i],newFor(h),slotsFor(left)[i],slotsFor(right)[(i+1)%3]
  ]).concat(extra.map(byHero))
@@ -46,7 +47,7 @@ export function candidates(s){
   warning:key==='l'&&!active(s).includes(0)}))
 }
 export function preview(s){
- if(s.prize||!s.selected)return null
+ if(s.prize||!s.selected||!recipients(s).includes(owner(s.selected)))return null
  const card=byKey.get(s.selected)
  if(card.starter)return {prize:'+'+card.key,id:card.id,cost:card.cost,level:2,
   from:card.value,to:card.upgraded,oldCost:card.cost,removed:null,warning:false}
@@ -71,7 +72,7 @@ export function act(s,type,key){
    return n===1?s:{...s,...empty,page:(s.page+key+n)%n}
   }
   case 'select':
-   assert(!s.replacing&&pages(s)[s.page].includes(key))
+   assert(!s.replacing&&pages(s)[s.page].includes(key)&&recipients(s).includes(owner(key)))
    return {...s,...empty,selected:key,team:s.options?.teams[owner(key)]??s.team}
   case 'replace':
    assert(!s.replacing&&s.selected&&!byKey.get(s.selected).starter)

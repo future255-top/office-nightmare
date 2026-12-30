@@ -1,4 +1,4 @@
-import {explain,paintGuide} from './guide.mjs'
+import {explain,paintGuide,offerGuide} from './guide.mjs'
 import {healthFrame,columns,vitality,bossInsignia} from './health.mjs'
 import {ribbon} from '../../docs/simulations/k27-cards.mjs'
 import {register} from './ambient.mjs'
@@ -140,6 +140,8 @@ export function display(make,Path,art,layers){
    v.drawImage(art.victory,0,0)
    bars(v,r.prize?r.healed:r.before,a.life)
    panel(v,set,r)
+   paintGuide(v,offerGuide(r))
+   if(r.replacing&&r.out)paintGuide(v,offerGuide(r,true),17)
    if(r.before.includes(0)){
     const info=nextTeam(r)
     block(v,355,442,958,67,'Núdzová pomoc',info.party.map(i=>{const n=info.give[i];return names[i]+" "+info.pool[i].hp+"/"+(info.pool[i].wound?Math.ceil(info.pool[i].max*.75):info.pool[i].max)+(n?" (−"+n+")": info.pool[i].wound?" (zranenie)":"")}).join('   ·   '))

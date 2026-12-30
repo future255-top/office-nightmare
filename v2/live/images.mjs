@@ -1,4 +1,4 @@
-import {explain} from './guide.mjs'
+import {explain,offerGuide} from './guide.mjs'
 import {healthFrame} from './health.mjs'
 import {groupFor,feetAt,liftAt,profile,bossShift,home} from './space.mjs'
 import {imageLabels} from './lettering.mjs'
@@ -107,6 +107,9 @@ export function imageBoard(root,art,book){
   text(1293,730,324,74,value?.name||'Vyber kartu',27,'plain142')
   text(1303,812,304,76,value&&!value.starter?'Vymeniť kartu':'Potvrdiť odmenu',25,value?'gold142':'tab142')
  }
+ function guide(tip,x=1346){
+  if(tip)text(x,165,310,252,[tip.cost+'  ·  '+tip.name,...tip.lines,tip.prompt].join('\n'),21,'guide19')
+ }
  function hud(view,s,hp,ward){
   const {run,key,ult,ctx:{a}}=view,r=run.reward
   ui.replaceChildren();bars.length=0;moving=false
@@ -120,6 +123,8 @@ export function imageBoard(root,art,book){
   })
   if(r){
    prizes(r)
+   guide(offerGuide(r))
+   if(r.replacing&&r.out)guide(offerGuide(r,true),17)
    if(r.before.includes(0)){
     const info=nextTeam(r)
     text(357,483,974,64,'Núdzová pomoc  ·  '+info.party.map(i=>names[i]+' '+info.pool[i].hp+' HP').join('   ·   '),25)
@@ -139,8 +144,8 @@ export function imageBoard(root,art,book){
    text(795+dx,209+dy,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'19.0  ·  Snímky  Ⅱ',19)
-  if(target==='boss')text(489+dx,357+dy,685,65,'',12,'ring142 foe142')
+  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'20.0  ·  Snímky  Ⅱ',19)
+  if(target==='boss')text(489+dx,357+dy,685,65,'',12,s.b?'ring142 foe142':'ring142 foe142 emerald20')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
    if(s.life[i]&&target&&target!=='boss')text(feetAt(group,i)[0]-146,551+liftAt(group,i),292,36,'',12,'ring142')
@@ -165,7 +170,7 @@ export function imageBoard(root,art,book){
    for(const slot of layout(s.hand))card(a.active(slot.key),slot.x,slot.y-(key===slot.key?16:0),Number(a.up(slot.key)),key===slot.key,a.cost(slot.key)>s.e)
   }
   const tip=explain(view)
-  if(tip)text(1346,165,310,252,[tip.name,...tip.lines,tip.prompt].join('\n'),22,'guide19')
+  guide(tip)
   if(s.loan)text(1371,606,254,64,'Ďalší ťah  −1 ⚡',23)
   if(!tip&&view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
  }

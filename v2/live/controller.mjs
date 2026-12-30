@@ -5,6 +5,7 @@ import {trial,practices} from './practice.mjs'
 import {display,W,H} from './display.mjs'
 import {memberAt,bindBoard,handTap,takePending,ultiTap} from './input.mjs'
 import {battleLayers,projectStage} from './layers.mjs'
+import {groupFor} from './space.mjs'
 import {bufferedScreen} from './screen.mjs'
 import {at,swap} from '../../docs/simulations/k27-panel.mjs'
 import {route,start} from '../../docs/simulations/k29-map.mjs'
@@ -13,7 +14,7 @@ import {imageBoard} from './images.mjs'
 import {pacing} from './pacing.mjs'
 import {playbackClock} from './frames.mjs'
 import {timeline} from './encounter.mjs'
-import {hydraSteps,keeperSteps,testHydra,testKeeper,rewardForTest,phaseTrial,finalHit,sampleId} from './replay.mjs'
+import {hydraSteps,keeperSteps,testHydra,testKeeper,rewardForTest,rewardTrial,blockTrial,phaseTrial,finalHit,sampleId} from './replay.mjs'
 import {boardReserve,fullBoard,checkFrame,exitStory,within,initialMode,nextMode,presentWithFallback} from './boot.mjs'
 const $=q=>document.querySelector(q),storage='office-nightmares:14:campaign'
 const el=(tag,parent,label,cls='')=>{
@@ -48,7 +49,7 @@ export function install({packed,book,audio,full,story,restore}){
   bindBoard(canvas,readBoard,onTap)
   canvas.addEventListener('contextlost',lost)
  }
- let fps='v19.0'
+ let fps='v20.0'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
  let lesson=null
@@ -56,6 +57,28 @@ export function install({packed,book,audio,full,story,restore}){
  controls.hidden=true
  btn(controls,'Kúzla',()=>chooseSpell(lesson.hero,lesson.hot,lesson.team))
  btn(controls,'Znova',repeat)
+ // One native control shared by both renderers. No panel, game pause,
+ // target change or per-frame layout work when inspecting a passive.
+ const passives=el('aside',wrap,null,'passives20')
+ const toggle=btn(passives,'Pasívky',()=>setDetails(details.hidden))
+ const details=el('div',passives,null,'passiveList20')
+ details.id='passiveList20'
+ toggle.setAttribute('aria-controls',details.id)
+ function setDetails(open){
+  if(open){
+   details.replaceChildren()
+   for(const i of groupFor(ui.ctx).order){
+    const hero=heroes[ui.ctx.a.slots[i]]
+    const row=el('div',details)
+    const title=el('strong',row,hero.name+'  ·  '+hero.passive)
+    title.style.color=hero.color
+    el('span',row,hero.trigger.join(' '))
+   }
+  }
+  toggle.setAttribute('aria-expanded',String(open))
+  details.hidden=!open
+ }
+ passives.hidden=true;setDetails(false)
  const q=new URLSearchParams(location.search)
  const still=q.has('still')
  const motionKey='office-nightmares:14:motion'
@@ -81,21 +104,22 @@ export function install({packed,book,audio,full,story,restore}){
   const watch=!stopped()
   clock.schedule(images&&watch?book.fps:0,age,watch&&!images?pace.timeout:false,last)
  }
- const buttonLabel='Súboj  ·  v19.0'
+ const buttonLabel='Súboj  ·  v20.0'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
  btn(home,'Kúzla',()=>chooseSpell(),'menu-music train15')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v19.0')
+  cont.setAttribute('aria-label','Pokračovať v hre v20.0')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v19.0':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v20.0':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
  }
  function show(title,message){
+  setDetails(false)
   controls.hidden=true;panel.classList.remove('outcome');box.className='';panel.hidden=false;box.replaceChildren();el('h2',box,title)
   if(message)el('p',box,message)
  }
@@ -122,7 +146,7 @@ export function install({packed,book,audio,full,story,restore}){
   g.save()
   let complete
   try{projectStage(g,layers?.band);complete=draw(g,ui,totalTime,track)
-   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v19.0  ·  Pokoj  Ⅱ':fps
+   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v20.0  ·  Pokoj  Ⅱ':fps
    if(layers)layers.label(ui.run.reward?'':label)
    else if(!ui.run.reward){
     g.fillStyle='#061730e8';g.fillRect(1402,92,245,40)
@@ -237,7 +261,7 @@ export function install({packed,book,audio,full,story,restore}){
  }
  function resetStats(){
   pace.reset(true)
-  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v19.0  ·  FPS'
+  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v20.0  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -250,7 +274,7 @@ export function install({packed,book,audio,full,story,restore}){
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v19.0   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late||images?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
+  fps='v20.0   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late||images?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
   late=false
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
@@ -261,7 +285,7 @@ export function install({packed,book,audio,full,story,restore}){
   return Math.round(avg)+label+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v19.0',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v20.0',summary)
   const names={cast:'Karty',ult:'Ulti',hydra:'Hydra',collapse:'Pád Hydry',pressure:'Tlak termínu',
    overtime:'Nadčas',signature:'Podpis',phase:'Premena',defeat:'Pád Keepera'}
   const results=el('section',box,null,'results16')
@@ -316,6 +340,8 @@ export function install({packed,book,audio,full,story,restore}){
  }
  function reset(run){
   ui={run,ctx:context(run),key:null,info:null,fx:null,seq:ui.seq+1,ult:null,reduced:reduced()}
+  setDetails(false)
+  passives.hidden=!!(auto||run.reward||over(run.s))
   if(run===lesson?.run&&!lesson.started){ui.key=lesson.key;ui.ult=lesson.ult}
   track=age=0
  }
@@ -416,6 +442,7 @@ export function install({packed,book,audio,full,story,restore}){
    lesson.played=true;f.demonstrate=true
   }
   if(lesson)lesson.started=true
+  if(over(f.after))passives.hidden=true
   ui.fx=f;ui.next=null;ui.run.s=f.after;ui.seq++;ui.key=null;ui.ult=null;ui.info=null;track=age=0
   last=performance.now()
   // Save the resolved state once. Rendering never reapplies a card on reload.
@@ -442,7 +469,7 @@ export function install({packed,book,audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v19.0',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v20.0',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
   if(lesson)btn(box,'Znova',repeat)
@@ -520,6 +547,11 @@ export function install({packed,book,audio,full,story,restore}){
   if(active&&!busy&&!stopped())return {ui,t:track}
  }
  function onTap(x,y,slot){
+  if(!details.hidden){
+   setDetails(false)
+   // An outside tap on the stage only dismisses the descriptions.
+   if(y>=85&&y<555)return
+  }
   const wake=resting()||ui.reduced||ui.run.reward
   try{press(x,y,slot)}catch(e){fail(e);return}
   if(active)try{paint();if(wake||ui.fx)schedule()}catch(e){recover(e)}
@@ -603,7 +635,8 @@ export function install({packed,book,audio,full,story,restore}){
  document.addEventListener('keydown',e=>{
   if(busy||wrap.hidden||e.key!=='Escape'||document.querySelector('dialog[open]'))return
   e.stopImmediatePropagation()
-  if(!active)hide()
+  if(!details.hidden)setDetails(false)
+  else if(!active)hide()
   else if(panel.hidden)pause()
   else if(!summary&&(!over(ui.run.s)||ui.fx||ui.run.reward||lesson))close()
  },true)
@@ -613,12 +646,14 @@ export function install({packed,book,audio,full,story,restore}){
  else if(q.get('test')==='pad-hydry')launch(finalHit(false),true)
  else if(q.get('test')==='pad-keepera')launch(finalHit(true),true)
  else if(q.get('test')==='fps')benchmark()
+ else if(q.get('test')==='odmena')launch(rewardTrial(),true)
+ else if(q.get('test')==='poistka')launch(blockTrial(),true)
  else if(q.get('test')==='keeper')launch(testKeeper(),true)
  else if(q.get('test')==='faza')launch(phaseTrial(),true)
  else if(q.get('test')==='hydra')launch(testHydra(),true)
  else if(q.get('test')==='kuzla')chooseSpell()
  else if(q.get('test')==='chronos')explore(1,'ult')
- else if(q.has('boj')||/\/boj(?:-14[2345]|-15|-16|-17|-18|-19)?\.html$/.test(location.pathname))resume(true)
+ else if(q.has('boj')||/\/boj(?:-14[2345]|-15|-16|-17|-18|-19|-20)?\.html$/.test(location.pathname))resume(true)
  else if(!navigator.connection?.saveData){
   if(window.requestIdleCallback)window.requestIdleCallback(prepareBoard,{timeout:1600})
   else window.setTimeout(prepareBoard,360)

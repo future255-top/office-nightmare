@@ -1,4 +1,4 @@
-import {feetAt,artId} from './space.mjs'
+import {home,artId} from './space.mjs'
 import {economical} from './ambient.mjs'
 import {projectStage} from './layers.mjs'
 import {roomLight} from '../lab/a43/room.mjs'
@@ -9,7 +9,10 @@ import {land} from '../lab/a42/descent.mjs'
 // Live collapse is the only point when an individual pedestal must move.
 export function floorPainter(plane,art,bases,band){
  const surface=plane?.getContext('2d')
- let last,lastLight
+ // Numeric footprint reused between frames, including a changed order,
+ // skin, translated anchor or newly fallen ally. No string keys per tick.
+ const feet=new Float64Array(12)
+ let last=-1,lastLight
  return (g,b,group,elapsed,time)=>{
   // Warm-up, offline painters and recovery paths use their own target.
   const background=surface&&g.canvas.width===plane.width&&g.canvas.height===plane.height
@@ -18,16 +21,25 @@ export function floorPainter(plane,art,bases,band){
   const light=b?Math.floor(time*hz+.00001)/hz:0
   let relight=false
   if(background){
-   const key=[b,...group.order.flatMap(i=>[artId(group,i),...feetAt(group,i),+(elapsed[i]>land+.085)])].join('/')
-   const moving=elapsed.some(t=>t>.065&&t<=land+.085)
-   if(key===last&&!moving){
+   let same=b===last,moving=false,clear=true
+   for(let j=0;j<group.order.length;j++){
+    const i=group.order[j],anchor=group.field?.party?.[i],k=4*j
+    const id=artId(group,i),x=anchor?.[0]??home[group.defaultPos?.[i]??group.pos[i]],y=anchor?.[1]??572
+    const down=+(elapsed[i]>land+.085)
+    if(elapsed[i]>.065&&!down)moving=true
+    if(y<=528)clear=false
+    if(feet[k]===id&&feet[k+1]===x&&feet[k+2]===y&&feet[k+3]===down)continue
+    same=false
+    feet[k]=id;feet[k+1]=x;feet[k+2]=y;feet[k+3]=down
+   }
+   if(same&&!moving){
     if(light===lastLight)return
     // Keeper's rain, lamps, floor ring and motes end above the pedestals.
     // Free placement and collapsing heroes always get the full composition.
-    relight=b&&group.order.every(i=>feetAt(group,i)[1]>528)
+    relight=b&&clear
    }
    lastLight=light
-   last=moving?null:key
+   last=moving?-1:b
    v.save();projectStage(v,band)
    v.beginPath();v.rect(0,78,1672,relight?405:509);v.clip()
   }

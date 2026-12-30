@@ -50,18 +50,18 @@ export function chooseTeam(r,team){
  next.healed=nextTeam(next).pool.slice(0,3).map(h=>h.hp)
  return next
 }
-// Preserve the winning team whenever possible. A fallen hero sits out
-// first. If the recipient needs a slot, rest the lowest relative HP.
+// Use the roster from before the rescue for the reward. A newly
+// rescued substitute can still cover an injured hero in the next fight.
 function directReward(r){
  if(!r.unlocked)return chooseTeam(r,0)
  const pool=recovered(r).pool
  const score=i=>parties[i].reduce((s,h)=>s+(h===3?0:r.before[h]/pool[h].max),0)
  const legal=lineups(r).sort((a,b)=>score(b)-score(a)||a-b)
  const base=legal.includes(0)?0:legal[0]
- const ids=pool.map((_,i)=>i).filter(h=>legal.some(i=>parties[i].includes(h)))
+ const ids=initial.filter(h=>legal.some(i=>parties[i].includes(h)))
  const teams={}
  for(const h of ids)teams[h]=parties[base].includes(h)?base:legal.find(i=>parties[i].includes(h))
- return {...chooseTeam(r,base),options:{base,ids,teams}}
+ return {...chooseTeam(r,base),options:{base,ids,teams,preRescue:true}}
 }
 export function finish(run){
  if(run.s.boss||run.s.b||run.reward?.prize)return run
@@ -69,9 +69,25 @@ export function finish(run){
   const r=prize.open({seed:run.seed,won:true,hp:run.s.life})
   if(run.rescue==='Elixir')r.unlocked=true
   run.reward=directReward(r)
- }else if(run.reward.choosing){
-  // v15/v16 saved while waiting for the removed squad picker.
-  run.reward=directReward(run.reward)
+ }else if(run.reward.choosing||run.reward.unlocked&&!run.reward.options?.preRescue){
+  // Migrate only unclaimed rewards. Keep a valid focus or exchange even
+  // when its page moved. An old recruit-only page returns to page one.
+  const old=run.reward,ids=old.selected&&prize.owner(old.selected)
+  let r=directReward(old)
+  const allowed=prize.recipients(r)
+  if(allowed.includes(old.filter))r=prize.act(r,'filter',old.filter)
+  const pages=prize.pages(r)
+  if(allowed.includes(ids)){
+   const page=pages.findIndex(row=>row.includes(old.selected))
+   if(page>=0){
+    r=prize.act({...r,page},'select',old.selected)
+    if(old.replacing&&!byKey.get(old.selected).starter){
+     r=prize.act(r,'replace')
+     if(prize.candidates(r).some(c=>!c.locked&&c.key===old.out))r=prize.act(r,'remove',old.out)
+    }
+   }
+  }else if(!old.selected&&pages[old.page])r.page=old.page
+  run.reward=r
  }
  return run
 }

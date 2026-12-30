@@ -14,6 +14,9 @@ function play(run,steps){
  for(const op of steps)run.s=action(ctx,run.s,op).after
  return run
 }
+// Unsaved entry points reached exclusively through normal turns.
+export function rewardTrial(){return finish(play(testHydra(),hydraSteps))}
+export function blockTrial(){return play(dealt(9),['end'])}
 export function testKeeper(team=1){
  return rewardForTest(play(testHydra(),hydraSteps),team)
 }

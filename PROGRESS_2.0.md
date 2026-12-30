@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
+
+Nasadená je [v20.0](docs/PWA_V20.md) na súkromnej ceste `/hra-20.html`. Záloha pôvodnej hry je `backup/v2-before-v20-89c72220`. Nezávislé schválenie prechodov 8A zachováva aj `backup/v2-before-v20-merge-b05e98d2`. Filmové prechody ostávajú pozastavené.
+
+Prešlo 195 testov, kontrola piatich dielov Keepera, obe arény, obe porážky, 15 054 zoslaní a 256 položiek offline. Cez `/boj-20.html?test=poistka` sa potvrdilo 80 → 65 HP Hydry bez ujmy tímu. Odmenu bez čerstvej posily a porovnanie kariet možno otvoriť cez `/boj-20.html?test=odmena`. Pred A5 preveriť telefón, prvú ulti, prechod z odmeny a návrat po snímke.
+
 ## 2026-12-30 – 8A · Schválené prechody v kampani
 
 Schválené sú [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani). Nasadenie ostáva pozastavené. Záloha pred zápisom je `backup/v2-before-8a-rescue-plan-89c72220`. Na posúdenie je [predstavenie zachránenej postavy](docs/8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy). Pri kontrole v19 sa prvá voľba prenáša do uloženia. Boj po Hydre zatiaľ osobitne spracúva len Elixir. Zostávajúcich šesť sád ani predstavenia sa týmto krokom do klienta nepridávajú.

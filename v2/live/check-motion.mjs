@@ -17,7 +17,7 @@ for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles,fire:sheet
 const old=process.argv.includes('--compare')
 if(!old){
  art.glows=await loadImage(resolve(dir,'glow-18.webp'))
- art.tiles=await loadImage(resolve(dir,'parts-19.png'))
+ art.tiles=await loadImage(resolve(dir,'parts-20.png'))
  for(const name of ['arena','elixir','keeper'])delete art[name]
 }
 art.down=[art.down0,art.down1,art.down2,art.down3]

@@ -72,6 +72,19 @@
 .live14 .tools15{position:absolute;z-index:2;left:1.2%;top:9.55%;display:flex;gap:.45cqw}
 .live14 .tools15 button{width:9cqw;height:4.15cqw;font-size:1.32cqw}
 .live14 [hidden]{display:none!important}
+.live14 .passives20{position:absolute;z-index:2;left:1.2%;top:9.55%;text-align:left;touch-action:manipulation;user-select:none;pointer-events:none}
+.live14 .panel14:not([hidden])~.passives20{display:none}
+.live14 .tools15:not([hidden])~.passives20{top:17.65%}
+.live14 .passives20 button{display:flex;align-items:center;justify-content:center;gap:.45cqw;width:11cqw;height:3.75cqw;padding:0;letter-spacing:.045em;font-size:1.32cqw;pointer-events:auto}
+.live14 .passives20 button::before{content:'i';border:.1cqw solid currentColor;width:1.35cqw;height:1.35cqw;border-radius:50%;font:bold italic 1.15cqw/1.35cqw Georgia,serif;text-transform:none;text-align:center}
+.live14 .passives20 button[aria-expanded=true]{background-image:var(--r6-hot)}
+.live14 .passives20 button[aria-expanded=true]::before{content:'×';font-style:normal}
+.live14 .passiveList20{margin-top:.45cqw;width:27.5cqw;background:linear-gradient(135deg,#102c47fa,#030b1bfc);border:.11cqw solid #f1c368;box-shadow:0 0 0 .2cqw #071121,0 0 0 .27cqw #8a5f24,0 .4cqw 1cqw #0009;border-radius:.65cqw;padding:.15cqw 1.1cqw;color:#edf6ff;font:600 1.26cqw/1.28 system-ui,sans-serif;pointer-events:auto}
+.live14 .passiveList20 div{padding:.75cqw 0}
+.live14 .passiveList20 div+div{border-top:.08cqw solid #d5ab5966}
+.live14 .passiveList20 strong{display:block;font:bold 1.48cqw/1.25 Georgia,serif;margin-bottom:.17cqw}
+.image142 .foe142.emerald20{border:.2cqw double #caffb1;outline:.12cqw solid #3bff86;outline-offset:.25cqw;box-shadow:0 0 .76cqw .22cqw #14d754,inset 0 0 .7cqw #14e865}
+.image142 .emerald20::before{content:'';position:absolute;inset:10% 3%;border:.14cqw dashed #76ffa4;border-radius:50%}
 .panel14>section.lessons15{width:79%;padding:1.4cqw 2.2cqw;background:radial-gradient(ellipse at 50% 0,#173653,#07172cfb 57%,#040c1c);max-height:96%}
 .lessons15 p{margin:.5cqw 0 1.4cqw;color:#c5d6e8;font-size:1.43cqw}
 .lessons15 :is(nav,.powers15,.choices15,footer){display:flex;align-items:center;gap:1cqw;margin-top:1.25cqw}

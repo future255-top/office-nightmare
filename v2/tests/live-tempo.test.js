@@ -86,7 +86,7 @@ test('Every eligible recipient and card can advance straight to Keeper. One clai
   const r=finish(run).reward
   assert(!r.choosing)
   const legal=lineups(r)
-  const ids=new Set(legal.flatMap(team=>prize.active({team})))
+  const ids=new Set(legal.flatMap(team=>prize.active({team})).filter(id=>id<3))
   assert.deepEqual(new Set(prize.recipients(r)),ids)
   const pages=prize.pages(r)
   assert.equal(pages.length,ids.size)
@@ -100,7 +100,7 @@ test('Every eligible recipient and card can advance straight to Keeper. One clai
    assert.deepEqual(prize.pages(choice),pages)
    assert(legal.includes(choice.team))
    assert(prize.active(choice).includes(prize.owner(key)))
-   if(mask===7)assert.equal(choice.team,prize.owner(key)===3?3:0)
+   if(mask===7)assert.equal(choice.team,0)
    if(!byKey.get(key).starter){
     choice=prize.act(choice,'replace')
     choice=prize.act(choice,'remove',prize.candidates(choice).find(c=>!c.locked).key)

@@ -1,5 +1,6 @@
 // A3.10. One shared battle renderer for all four parties. Only the visible
 // order changes. Each pose and projectile is anchored to its own caster.
+import {targetPlate} from './target.mjs'
 import {cast} from '../lab/a2/cast.js'
 import {sample} from '../lab/a2/tracks.js'
 import {reflections,lights} from '../lab/a2/currents.js'
@@ -174,6 +175,7 @@ function channel(g,p,a,t,face,fore){
 }
 export function partyStage(make,l,art,face,isolated=false){
  const original=cast(l),party=actors(l,art),floors=new Map()
+ const aimRing=isolated?null:targetPlate(make)
  function ground(g,group){
   if(group.caster<0&&!group.custom){l.ground(g);return}
   // Never cache a bitmap per coordinate or per team. Only the small set
@@ -214,8 +216,11 @@ export function partyStage(make,l,art,face,isolated=false){
    g.save();if(!scene?.keeper)g.translate(...delta)
    if(!scene?.keeper&&focus==='boss'){
     const [x,y]=p.hydra.crest
-    arc(g,x,y+108,s.b?184:354,39,'#ffd651',7)
-    arc(g,x,y+108,s.b?184:354,39,'#fffada',2)
+    if(!s.b)g.drawImage(aimRing,Math.round(x)-412,Math.round(y)+34)
+    else{
+     arc(g,x,y+108,184,39,'#ffd651',7)
+     arc(g,x,y+108,184,39,'#fffada',2)
+    }
    }
    if(scene?.keeper)scene.keeper(g,p)
    else if(scene?.dragon)scene.dragon(g,p)

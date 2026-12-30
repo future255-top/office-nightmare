@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
+
+V [súkromnej hre v20.0](docs/PWA_V20.md) má Deadline Keeper opäť celý trup a tvár. Pri zacielení Hydry sa rozsvieti zelený kruh. Výber ulti a odmeny ukáže účinok. Pri výmene možno porovnať obe karty. Pasívky vľavo hore vysvetlia schopnosti aktuálnej trojice. Čerstvo zachránená postava bude môcť dostať kartu až pri ďalšej príležitosti. Zostáva skúška plynulosti na telefóne.
+
 ## 2026-12-30 – 8A · Schválené prechody v kampani
 
 Používateľ schválil [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) bez povinného návratu do menu. Samostatný návrh na [predstavenie zachránenej postavy](docs/8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy) čaká na posúdenie. Hra aj schválené filmy ostávajú bez zmeny.

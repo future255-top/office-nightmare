@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {make,Path2D,loadImage} from '../lab/a41/scene.mjs'
-import {plateSheet} from './plates.mjs'
+import {segments} from '../lab/a43/keeper.mjs'
+import {plateSheet,plate} from './plates.mjs'
 import {glowSheet} from './ambient.mjs'
 import {sheet} from './fire-plates.mjs'
 import {artwork,bossFiles} from './boot.mjs'
@@ -16,6 +17,18 @@ const root=process.argv[2]+'/combat14/',dest=process.argv[3]
 cards()
 const art={packed:JSON.parse(readFileSync(root+'rig-142.json'))}
 for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles,fire:sheet,glows:glowSheet,tiles:plateSheet}))art[id]=await loadImage(root+path)
+// The image filter can tune RGB, but every cutout must retain the
+// approved silhouette. Compare in original coordinates after packing.
+for(const [id,piece] of Object.entries(segments(art.keeper,true))){
+ const {width:w,height:h}=piece
+ const baked=make(w,h).getContext('2d')
+ plate(art,'boss-'+id,baked)
+ const src=piece.getContext('2d').getImageData(0,0,w,h).data
+ const dst=baked.getImageData(0,0,w,h).data
+ let changed=0
+ for(let k=3;k<src.length;k+=4)if(src[k]!==dst[k])changed++
+ assert.equal(changed,0,'Keeper silhouette changed in '+id)
+}
 for(const key of ['arena','elixir','keeper'])delete art[key]
 art.down=[art.down0,art.down1,art.down2,art.down3]
 const w=1116,h=628

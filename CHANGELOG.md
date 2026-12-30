@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
+
+- [V20.0](docs/PWA_V20.md) opravuje chýbajúcu časť Keepera. Hydra má pri výbere cieľa zelený kruh s mriežkou a brúsenými značkami.
+- Pri odmenách a ulti sa zobrazuje detail účinku. Pri výmene vidno obe karty. Tepelná poistka ukáže očakávaný bonus. Tlačidlo Pasívky vysvetlí schopnosti aktuálnej trojice.
+- Nová posila je pri tej istej výhre vyradená z odmien vrátane filtrov. Rozpracovaná ponuka sa prispôsobí po obnovení hry. Už potvrdené voľby ostanú zachované.
+- Hra opakovane používa podklady pri označení cieľa a údaje o polohe postáv. Počas kúziel kontroluje príležitosť na prednačítanie menej často.
+
 ## 2026-12-30 – 8A · Schválené prechody v kampani
 
 - Schválené sú [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) s krátkym titulkom pri prvom nástupe bossa, nadväznosťou pádu na scénu a odmenou po záchrane.

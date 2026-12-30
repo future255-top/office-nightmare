@@ -1,5 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
+
+- [x] [OPT.8](docs/PWA_V20.md) Opraviť telo Keepera po doostrení, overiť výrezy a dať Hydre pri zacielení zelený kruh.
+- [x] Zobraziť účinok novej karty, vylepšenia aj ulti. Pri výmene porovnať obe karty. Vysvetliť plný blok pri Tepelnej poistke a ukázať pasívky aktuálnej trojice.
+- [x] Z ponuky aj filtrov po Hydre vylúčiť čerstvo zachránenú hrdinku. Zachovať núdzové zastúpenie a už potvrdené odmeny.
+- [x] Obmedziť prípravu efektov počas zosielania a opakované výpočty podlahy.
+- [ ] V ďalších súbojoch kampane uplatniť rovnaké pravidlo oprávnenia na odmenu podľa stavu pred poslednou záchranou.
+- [ ] Na telefóne preveriť v20 pri prvom a opakovanom zoslaní, po snímke obrazovky a pri návrate z inej aplikácie. Skontrolovať aj druhú fázu Keepera.
+
 ## 2026-12-30 – 8A · Schválené prechody v kampani
 
 - [x] Zaznamenať schválené [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani). Implementáciu a nasadenie ponechať pozastavené.

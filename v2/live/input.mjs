@@ -29,6 +29,7 @@ function aimAt(target,s,x,y,ctx){
  return s.life[slot]?slot:null
 }
 
+const onGuide=(x,y)=>x>=1344&&x<=1659&&y>=160&&y<=422
 export function ultiTap(ui,x,y,cast){
  if(ui.fx||ui.run.reward)return
  const {ctx:{a},run:{s}}=ui
@@ -47,7 +48,7 @@ export function ultiTap(ui,x,y,cast){
   if(m.choices.includes(slot))ui.ult=slot
   return
  }
- if(!m.choices.includes(ui.ult))return
+ if(!m.choices.includes(ui.ult)||onGuide(x,y))return
  const key='!'+ui.ult
  if(aimAt(goal(a,key),s,x,y,ui.ctx)!==null)cast(key)
 }
@@ -77,7 +78,7 @@ export function handTap(ui,slot,x,y,cast){
  if(!ui.key||y>=693)return false
  // The guide overlaps the edge of the rightmost ally's generous touch area.
  // Reading or touching it must never commit a paid action behind the text.
- if(x>=1344&&x<=1659&&y>=160&&y<=422)return true
+ if(onGuide(x,y))return true
  const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y,ctx)
  if(aim===null){ui.key=ui.next=null;return true}
  if(ui.fx)ui.next={key,aim}

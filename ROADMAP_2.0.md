@@ -2,7 +2,7 @@
 
 ## Postup po v14.5
 
-Aktuálny stav k 30. 12. 2026 je v [súkromnej v19.0](docs/PWA_V19.md). Obe strany majú dlhšie bojové animácie. Po Hydre nasleduje priamo odmena. V boji je rozpis kariet, plynulá zmena zdravia a druhá úprava výkonu. Pred A5 preveriť plynulosť a návrat po snímke na telefóne.
+Aktuálny stav k 30. 12. 2026 je v [súkromnej v20.0](docs/PWA_V20.md). Obe strany majú dlhšie bojové animácie. Rozpis zahŕňa karty, ulti a odmeny. Tlačidlo Pasívky vysvetľuje schopnosti tímu. Priama odmena po Hydre vychádza z hrdinov odomknutých pred záchranou. Opravené sú výrezy Keepera a príprava bojiska. Pred A5 preveriť plynulosť a návrat po snímke na telefóne.
 
 ### Poradie vývoja
 

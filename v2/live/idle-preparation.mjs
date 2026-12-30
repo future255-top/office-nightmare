@@ -9,14 +9,24 @@ export function remaining(run,completed){
 }
 
 export function prepareIdle(host,isReady,queue,paint){
- let id,done=false
- const stop=()=>{done=true;if(id!=null)host.cancelIdleCallback?.(id)}
+ let id,retry,done=false
+ const stop=()=>{
+  done=true
+  if(id!=null)host.cancelIdleCallback?.(id)
+  if(retry!=null)host.clearTimeout?.(retry)
+ }
  const schedule=()=>{if(!done&&queue.length&&host.requestIdleCallback)id=host.requestIdleCallback(work)}
  function work(deadline){
   id=null
   if(done)return
   const allowed=isReady()
   if(allowed==='stop'){stop();return}
+  // During a long cast or an OS interruption avoid waking up on every
+  // idle slice. Always ask for fresh idle time after this quiet period.
+  if(!allowed&&host.setTimeout){
+   retry=host.setTimeout(()=>{retry=null;schedule()},180)
+   return
+  }
   if(allowed&&deadline.timeRemaining()>=7){
    const key=queue.shift()
    try{paint(key)}catch{/* A live cast can always initialise itself. */}
