@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
+
+Pre vetvu 2.0 je pripravený [plán 19 častí](docs/8A_PLAN_SCEN.md). Prvý prológ V4 R4 zostáva schválený. Druhý prológ Prvá záchrana R3 je súkromný návrh na posúdenie. Počkať na spätnú väzbu pred 03. Hra 1.x aj 2.0 ostáva bez zásahu.
+
 ## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
 
 [Hrateľná v16.0](docs/PWA_V16.md) je nasadená na pôvodnej súkromnej adrese. Aegis, Chronos, Ember a Elixir majú svoje sady kúziel. Excel Hydra a Deadline Keeper majú po tri útoky a vlastné porážky. Keeper má aj druhú fázu. Nový vstup `boj-16.html?test=arena` umožňuje overiť súboje, premenu, posledné zásahy, kúzla i výkon bez prepísania postupu. Teraz overiť na reálnom telefóne a potom pokračovať A5. Pôvodný verejný playtest 1.x sa nemenil.

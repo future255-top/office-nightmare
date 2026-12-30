@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
+
+- Kampaň má [19 častí s odkazmi na scenár](docs/8A_PLAN_SCEN.md). Pridaný zoznam dostupných predlôh, nadväznosti a postup schvaľovania každého ZIPu.
+- Samostatný súkromný návrh 02 R3 používa novú verziu dialógov, mapu siedmich väzení, fialový úlomok a voľbu bez časového limitu. V hre ostáva doterajšia verzia.
+
 ## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
 
 - Nasadená [súkromná v16.0](docs/PWA_V16.md). Živý boj používa pohyby Hydry a Keepera, zásahy, blokovanie, odrazy, vyradenie hrdinov, premenu a obe porážky. Časovanie útočného pera nezasahuje do výpočtu poškodenia.

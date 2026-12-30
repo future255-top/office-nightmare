@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
+
+Záloha `backup/v2-before-8a-story-parts-51474bfe`. [Plán 19 častí](docs/8A_PLAN_SCEN.md) prepája presné scény s predlohami, pohybom, hudbou a podmienkami obsadenia. Overené civilné aj magické podoby 10 hrdinov, Hydra, Keeper a projekcia Architekta. Od 05 postupne doplniť sedem bossov a finálnu podobu Architekta. Skontrolovaných 46 rôznych skladieb.
+
+Súkromný ZIP 02 R3 má celé MP4 (89 s, 2 136 snímok, 720p), interaktívny náhľad a zdroje. Overená zhoda 11 replík so scenárom, úplné dekódovanie videa a zvuku, integrita archívu, opätovné zostavenie HTML z podkladov, sedem možností v offline Chromium aj celý priebeh vrátane hudobnej slučky. Fyzický mobil zostáva neoverený. R3 čaká na posúdenie. Ďalší príbehový krok po súhlase je 03 s Hydrou. Bez zmeny klienta, uložení a distribúcie.
+
 ## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
 
 Používateľ schválil Posledný podpis, dokončenie Keepera aj nasadenie. Záloha `backup/v2-before-a49-live-2fdbb473`. Vydanie `v16.0-631cca4dc98664` bolo úspešne nasadené do pôvodnej súkromnej PWA z jej zdroja `b805d8a817c4c29c08ad0c20ce2441770ad101a7`. Verzia PWA pred zásahom mala zdroj `a5a37dad9872fb9e5adacb3c2b91c205c2e7f253`. Bez zmeny prístupov, verejného playtestu, hudby, príbehu a formátu kampane. [Skúšobné vstupy, meranie a opakovanie testov](docs/PWA_V16.md).

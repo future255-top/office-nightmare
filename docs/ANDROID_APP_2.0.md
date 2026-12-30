@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – Android aplikácia
 
+## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
+
+V [pláne príbehu](8A_PLAN_SCEN.md) sa počíta s lokálnou dostupnosťou všetkých videí pred prvým bojom. Pri APK pripraviť obsah pri inštalácii alebo jednorazovo pred začiatkom kampane. Zapisovať na úložisko, v pamäti držať iba prehrávaný úsek. Pred spustením overiť úplnosť a verziu balíka. Pri prerušení doťahovať chýbajúce súbory mimo boja. Počas súboja sa scény nesťahujú ani nedekódujú. Po skončení scény uvoľniť prehrávač. Približne 500 MB je zatiaľ orientačný cieľ, výsledok zmerať na finálnych strihoch. Overiť offline spustenie, nadviazanie po prerušení, snímkové časy a pamäť na telefóne. Zatiaľ bez zmien distribúcie alebo klienta.
+
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
 [PWA v14](PWA_V14.md) zachováva pôvodnú doménu, manifest, ikony a bezpečné okraje. Aktualizuje sa web a inštalácia cez Chrome. APK zostáva v pôvodnom stave.

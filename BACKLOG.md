@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
+
+- [x] [Rozdeliť príbeh na 19 častí](docs/8A_PLAN_SCEN.md), overiť hudbu a podklady. Pripraviť samostatný návrh 02 R3 s celým filmom a interaktívnym výberom v ZIPe.
+- [ ] Získať pripomienky alebo schválenie 02. Ak budú potrebné úpravy, poslať novú revíziu celej časti. Po schválení pripraviť 03 s Hydrou pred súbojom aj po ňom.
+- [ ] V 04 zafixovať pôdorys pre 05 a 17. Pre 05 až 14 postupne doplniť a schváliť výzor bossov 3 až 9 a pred 16 pripraviť fyzickú podobu Architekta. Každý ďalší diel podlieha samostatnému posúdeniu.
+- [ ] Až pri integrácii overiť všetky odomknutia, lokálne prehrávanie a nulové sťahovanie scén počas boja vrátane kontroly na fyzickom Androide.
+
 ## 2026-12-30 – A4.9 · Dva súboje v súkromnej PWA v16.0
 
 - [x] V [súkromnej v16.0](docs/PWA_V16.md) sprístupniť oba súboje, všetky štyri trojice a samostatné skúšky animácií. Po poslednom zásahu prehrať porážku pred odmenou či výsledkom.
@@ -192,7 +199,7 @@
 
 ## Príbehové scény v kampani
 
-**Krok 8A · [Scenár kampane a všetky repliky](docs/8A_SCENAR_KAMPANE.md) schválené 30. 12. 2026.** Spracovanie scén v hre prichádza po rozšírení kampane, pred finálnym ladením. Teraz je uložený text. [Pravidlá obsadenia](PROLOGUE_2.0.md#príbehové-scény-v-kampani) platia aj pri obnovení uloženej hry.
+**Krok 8A · [Scenár kampane a všetky repliky](docs/8A_SCENAR_KAMPANE.md) schválené 30. 12. 2026.** Spracovanie scén v hre prichádza po rozšírení kampane, pred finálnym ladením. Samostatné náhľady vznikajú podľa [plánu výroby](docs/8A_PLAN_SCEN.md). [Pravidlá obsadenia](PROLOGUE_2.0.md#príbehové-scény-v-kampani) platia aj pri obnovení uloženej hry.
 
 - [x] Zaznamenať hlavnú líniu kampane v časti [Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani). Architekt sa ako súčasť stroja považuje za neomylného. PZP sa z úvodného vtipu vracia v epilógu pri trinástej kalkulácii.
 - [x] [Chronosova odpoveď Architektovi](PROLOGUE_2.0.md#príbehové-scény-v-kampani) patrí do záverečnej konfrontácie. Schválené znenie aj krátka pauza pred „Ty nie.“
@@ -201,7 +208,7 @@
 - [x] Prejsť dej od prológov po finále. Pri rozhodnutiach hrdinov sledovať, čo Architekt vyhodnotí ako chybu a ako na to zareaguje. Pri každej navrhnutej scéne zapísať, čo ju spustí, kto je prítomný, čo nové sa hráč dozvie a ako to ovplyvní ďalšiu cestu.
 - [x] Po uzavretí prológu rozobrať scény pred súbojmi a po nich pri všetkých desiatich bossoch.
 - [x] Zaznamenať schválené znenie oboch prológov, všetkých stretnutí, kuchyniek, odhalení, dialógov a epilógu. [Nové repliky Prvej záchrany](docs/8A_SCENAR_KAMPANE.md#prológ-č-2) sú v scenári, v hre ostáva R2.
-- [ ] Po častiach pripraviť a schváliť obrazové návrhy, overiť čitateľnosť a časovanie. Spracovanie scén a ich prepojenie s hrou zostáva odložené.
+- [ ] Po častiach pripraviť a schváliť obrazové návrhy, overiť čitateľnosť a časovanie. Prepojenie scén s hrou zostáva odložené.
 - [ ] Overiť všetky voľby prvej záchrany, poradie ďalších záchran, preskočenie scény, prerušenie a pokračovanie. Zachovať rovnaký výsledok pri prehratí aj preskočení, bez dvojitej odmeny či opakovanej záchrany.
 
 ## Prednačítanie súboja
