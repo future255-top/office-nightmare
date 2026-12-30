@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
+
+- K [obrazu V4 R2](PROLOGUE_2.0.md) pribudla stereofónna stopa od úvodu po titul. Päť z deviatich nahrávok pochádza z nového balíka. Dialógy sú naďalej v obraze.
+- Hudba ustupuje pri pointe „Ročne.“, odpojení počítača a po zániku projekcie. Kúzla využívajú šesť starších ruchov Aegis, Chronosa a Ember. Údery srdca vychádzajú z časovania siedmich svetiel vo fialovom úlomku.
+- Súkromný ZIP obsahuje jediný MP4. Zdroje, časovanie a merania sú v samostatnej zálohe. Overená zhodnosť obrazu a opätovné zostavenie videa. Živá verzia a menu ostali bez zmeny.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
 - [Pád Hydry R2](v2/lab/a42b/README.md) vychádza z pohybu pliec, lakťov a hrudníka. Každú hlavu vedie krk zo 16 článkov. Po dosadnutí sa hlavy už neodrážajú.

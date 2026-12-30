@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
+
+- [x] Doplniť hudbu k celému [prológu V4 R3](PROLOGUE_2.0.md) z nových aj starších nahrávok. Zachovať obraz R2 a časovanie textov.
+- [x] Zosúladiť ruchy s odpojením, projekciou Architekta, kúzlami trojice a svetlami v úlomku. Overiť stereo, mono, úplné dekódovanie z rozbaleného archívu aj obnovu zo zdrojov.
+- [ ] Posúdiť R3 na telefóne vrátane čitateľnosti replík, dynamiky hudby a tlkotu. Pred prípadným verejným vydaním overiť podmienky použitia nahrávok a výsledné uvedenie autorov.
+- [ ] Po uzavretí prológu sa vrátiť ku scénam pred a po súbojoch. Do odomknutia celej zostavy vedie dialóg s bossom iba Chronos, Aegis alebo Ember.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
 - [x] Odstrániť dojem, že Hydre odpadnú hlavy. V [samostatnej ukážke R2](v2/lab/a42b/README.md) podlomiť predné nohy, preniesť pohyb pliec po krkoch a nechať hlavy dosadnúť bez odskoku. Nadviazať na [víťazný obraz R2.2](docs/visuals/vitazstvo-R2.2.png).
@@ -12,7 +19,7 @@
 - [x] V [R2](PROLOGUE_2.0.md) zobraziť Ember pri vysvetlení PZP aj odpovedi Nox. Pri Architektovi zosúladiť čas replík s viditeľnosťou projekcie.
 - [x] Odstrániť zmenu záberu počas výboja. Zachovať fialový úlomok aj v poslednom celku.
 - [x] Prepracovať Emberinu reakciu a dialógy S11 a S13. Zálohovať zdroj a overiť rozbalený ZIP s videom.
-- [ ] Posúdiť R2 ako celok vrátane U18–U19, nových replík, plynulosti výboja a čitateľnosti na telefóne. Po uzavretí obrazu nadviazať zvukom. Scény pri súbojoch počkajú na dokončenie prológu.
+- [x] Na žiadosť používateľa použiť obraz R2 pre zvukovú verziu G1.8. Čitateľnosť na zariadení zostáva v kontrole R3.
 
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 

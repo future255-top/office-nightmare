@@ -1,8 +1,40 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
+
+**Aktuálny film na posúdenie je R3.** Obraz, dĺžky záberov a všetky repliky vychádzajú z R2. Od prvého záberu U01 až po titul S14 hrá jedna súvislá zvuková stopa. Repliky zostali animované v slovenčine bez dabingu. R3 nemení hudbu hlavného menu, Prológ č. 2, poradie záchrany ani živú hru.
+
+### Hudba a dramatické body
+
+Všetkých deväť nahrávok je z dodaných archívov. Autor hudby podľa pôvodných metadát je Scott Buckley. Adresu autora a zoznam použitých úryvkov nesie aj výsledný MP4. Čas označuje začiatok miešania danej skladby, ktorý môže predchádzať strihu.
+
+| Nástup | Skladba | Súvis s obrazom |
+|---|---|---|
+| 00:00,073 | Amberlight | Klavír a ruchy pracovného dňa. Krátke stíšenie pred „Ročne.“ |
+| 01:02,800 | Incantation | Odlesk v okuliaroch. Pri vytiahnutí zástrčky v 01:18,290 utíchne aj kancelária. |
+| 01:25,440 | Eyes In The Void | Opätovné zapnutie monitora a narušenie priestoru. |
+| 01:43,508 | The Fall (Monomyth) | Zajatie siedmich kolegov a márny pokus dosiahnuť na ruku. |
+| 02:08,840 | The Summoning | Vznik projekcie a dôraz na „Vy ste chyba!“ v 02:21,862. |
+| 02:28,650 | Uprising | Náraz do štítu v 02:37,737, Chronosov zásah a jediný súvislý oheň. Posledný úder pri rozpade projekcie v 03:13,689. |
+| 03:16,670 | Phoenix (for Strings) | Po doznení útoku nastúpia sláčiky. Pri otázke Ember ustúpia tlkotu. |
+| 03:37,010 | Simulacra | Prepis kancelárie a návrat Architekta. |
+| 03:54,930 | Starfire | Prísaha trojice a nástup nápisu v 04:17,960. |
+
+Z balíka `zvuky2.zip` pochádzajú Incantation, Eyes In The Void, Phoenix (for Strings), Simulacra a Starfire. Zvyšné štyri sú z `prolog hudba.zip`. Výrezy a zdroje, ich pôvodné kontrolné súčty a obálky hlasitosti sú v súkromnom archíve. Šesť existujúcich herných ruchov dopĺňajú tri nové nahrávky pre kanceláriu, kúzla a stroj. V S11 určuje časovanie tlkotu rovnaká funkcia ako pulzy svetiel v `r3/hope.js`. Jeden tep je v popredí, šesť ďalších sa pridáva tichšie.
+
+### Súkromné výstupy a overenie
+
+- `Office_Nightmares_Prolog_V4_R3_Video.zip` · jediná položka je MP4 · SHA-256 `311539d69174ce2546dc48b53f5b3af576537ba444b6acad7009ae5cc9f8a5bb`
+- `Office_Nightmares_Prolog_V4_R3.mp4` · SHA-256 `2fa6a5f0ef7ec2ecd0e588b3bffe9d9d908515cd64f4db386006a89e6336fc65`
+- `Office_Nightmares_Prolog_V4_R3_Zdroj.zip` · zdroj obrazu R2, výrezy hudby, ruchy, strih, skripty, merania a návod · SHA-256 `aae208786298ea625fce76cc94d29bf11339c7985833397be97d3f7098bd1328`
+
+Obraz H.264, 1280 × 720, 24 snímok za sekundu. Všetkých 6 352 snímok zostalo bez zmeny. SHA-256 obrazovej stopy je v R2 aj R3 `d09c495c77ed61b6f929f9387d92b303ec7098431c4a9a6c71b1f5981e1cd0c8`. Obidve stopy trvajú 04:24,667. Zvuk má 12 704 000 vzoriek na kanál, AAC-LC stereo, 48 kHz, cieľ 256 kb/s. Namerané −16,6 LUFS, rozsah 7,6 LU a špička −1,9 dBTP.
+
+Oba archívy prešli kontrolou a rozbalením. Celý MP4 sa dekódoval bez chýb. Kontrola časových značiek aj dvanástich porovnaní zvuku pred a po kódovaní prešla bez posunu. Overená bola aj mono verzia a posluch s obmedzenými basmi. Spustením `bash build.sh` s videom R3 ako zdrojom pôvodnej obrazovej stopy vznikol po obnove zvuku bitovo zhodný MP4. Opätovné vykreslenie obrazu nebolo pri tomto teste potrebné. Na posúdenie zostáva prehrávanie na fyzickom telefóne. Súkromné médiá sa do repozitára neukladajú.
+
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 
-**Na posúdenie je R2 od U01 po záverečný titul.** Pre ďalší strih má tento rozpis prednosť pred R1. Časy sú od začiatku nového MP4, zaokrúhlené na milisekundy. Úpravy U08 a U16 aj nové dialógy čakajú na posúdenie.
+**Obraz R2 od U01 po záverečný titul je podkladom pre R3.** Tento rozpis má prednosť pred R1. Časy sú od začiatku MP4, zaokrúhlené na milisekundy.
 
 | Čas v R2 | Obraz a replika |
 |---|---|

@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
+
+[Celý prológ V4 R3](PROLOGUE_2.0.md) je pripravený na posúdenie od prvého záberu kancelárie po záverečný titul. Obraz R2 zostal zhodný. K deviatim skladbám pribudli ruchy kancelárie, poruchy, zvuky kúziel a tlkot v úlomku. Rozbalený film prešiel úplnou kontrolou obrazu a zvuku. Na reálnom telefóne zostáva overiť posluch. Nasadenie hry a hudba v menu sa nezmenili.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
 V [upravenom páde Hydry](v2/lab/a42b/README.md) sa najskôr podlomia predné nohy. Po dosadnutí hrudníka sa s krátkym oneskorením položia všetky tri hlavy. Krky sa ohýbajú od pliec až po zátylok. Spojitá silueta je overená na všetkých 225 snímkach pádu. Prechod do výberu odmeny ostáva na 3,75 s.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
+
+[Súkromný strih R3, časovanie zvuku a obnova](PROLOGUE_2.0.md) · záloha pred prácou `backup/v2-before-prologue-v4-g1-08-597a8a90`, záloha s aktuálnym stavom A4.2b pred zápisom `backup/v2-before-prologue-v4-g1-08-5330f153`. R2 je východiskom zvukovej verzie, R3 čaká na posúdenie. Po rozbalení oboch archívov sa podarilo znovu vytvoriť bitovo zhodný MP4 z pôvodnej obrazovej stopy a zdrojov zvuku. Kontrola celého súboru, všetkých časových značiek a 12 miest po prevode do AAC prešla. Fyzický telefón ani integrácia do hry neboli súčasťou testu.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
 [Časovanie, skúšky a export R2](v2/lab/a42b/README.md) · záloha pred úpravou `backup/v2-before-a42b-hydra-r2-0079484b`. V R1 pôsobili hlavy pri dopade oddelene. V R2 každá hlava sleduje koniec ohýbajúceho sa krku. Hrudník dosadne po 1,914 s. Hlavy sa položia medzi 2,09 a 2,25 s bez odskoku. Pri spomalení ešte vidno výmenu kresieb pri zatváraní papúľ, na krídlach a pancieri.
