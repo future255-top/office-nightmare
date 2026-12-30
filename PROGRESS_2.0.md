@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Prvá záchrana R4
+
+Záloha pred zápisom `backup/v2-before-8a-02-r4-e7d7968e`. [Súkromný návrh 02 R4](docs/8A_PLAN_SCEN.md) obsahuje celý film (96 s, 2 304 snímok pri 24 snímkach za sekundu), interaktívny náhľad, nový čelný obraz Hydry a zdroje. Namiesto krátkeho prestrihu pri 0:40 je replika „Áno.“ Posledný záber sme predĺžili z 5,75 s na 12,75 s a podľa neho upravili hudbu a dych.
+
+Overené dekódovanie celého MP4, rovnaké trvanie obrazu a zvuku, 11 replík podľa scenára R4, všetkých sedem volieb a celý priebeh v offline Chromium vrátane hudobnej slučky. Po rozbalení ZIPu sa podarilo obnoviť zhodné HTML aj kontrolné snímky oboch úprav. Na fyzickom telefóne sa netestovalo. Verzia čaká na schválenie. Žiadne nasadenie ani zásah do klienta.
+
 ## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
 
 Záloha `backup/v2-before-8a-story-parts-51474bfe`. [Plán 19 častí](docs/8A_PLAN_SCEN.md) prepája presné scény s predlohami, pohybom, hudbou a podmienkami obsadenia. Overené civilné aj magické podoby 10 hrdinov, Hydra, Keeper a projekcia Architekta. Od 05 postupne doplniť sedem bossov a finálnu podobu Architekta. Skontrolovaných 46 rôznych skladieb.

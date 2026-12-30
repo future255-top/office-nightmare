@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Prvá záchrana R4
+
+[Prvá záchrana R4](docs/8A_PLAN_SCEN.md) je samostatný návrh na posúdenie. Chronos odpovie priamo a nový záber Hydry trvá 12,75 s. Ďalšiu časť začať až po schválení. Bez nasadenia do hry.
+
 ## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
 
 Pre vetvu 2.0 je pripravený [plán 19 častí](docs/8A_PLAN_SCEN.md). Prvý prológ V4 R4 zostáva schválený. Druhý prológ Prvá záchrana R3 je súkromný návrh na posúdenie. Počkať na spätnú väzbu pred 03. Hra 1.x aj 2.0 ostáva bez zásahu.

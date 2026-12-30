@@ -3,7 +3,8 @@
 ## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
 
 - [x] [Rozdeliť príbeh na 19 častí](docs/8A_PLAN_SCEN.md), overiť hudbu a podklady. Pripraviť samostatný návrh 02 R3 s celým filmom a interaktívnym výberom v ZIPe.
-- [ ] Získať pripomienky alebo schválenie 02. Ak budú potrebné úpravy, poslať novú revíziu celej časti. Po schválení pripraviť 03 s Hydrou pred súbojom aj po ňom.
+- [x] Spracovať pripomienky k 02 R3 a odovzdať celý návrh R4. Po otázke Aegis nechať Chronosa priamo odpovedať a Hydru odhaliť pomalšie podľa predlohy.
+- [ ] Počkať na posúdenie R4. Pri ďalších pripomienkach odovzdať kompletnú revíziu 02. Až po schválení začať 03 s Hydrou pred súbojom aj po ňom.
 - [ ] V 04 zafixovať pôdorys pre 05 a 17. Pre 05 až 14 postupne doplniť a schváliť výzor bossov 3 až 9 a pred 16 pripraviť fyzickú podobu Architekta. Každý ďalší diel podlieha samostatnému posúdeniu.
 - [ ] Až pri integrácii overiť všetky odomknutia, lokálne prehrávanie a nulové sťahovanie scén počas boja vrátane kontroly na fyzickom Androide.
 

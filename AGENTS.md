@@ -20,7 +20,7 @@ V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba *
 
 Overiť všetkých sedem rôznych identifikátorov zachránených postáv v aktuálnej kampani. Číslo bossa, počet miest v zostave, voľba kryštálu ani odomknutie všetkých postáv dostupných v prototype nestačia. Pravidlo sa týka rozprávania. Nemení výber záchrany, odomykanie, bojové schopnosti ani civilný úvod pred zajatím.
 
-Po schválení prológu V4 R4 platí pre ďalšiu príbehovú prácu [celý scenár kampane a dialógy 8A](docs/8A_SCENAR_KAMPANE.md). Nové znenie prológu č. 2 má aj samostatný náhľad R3 mimo hry. Návrh 8A.1 „Si prvá“ je vyradený. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) má prednosť pred staršími námetmi.
+Po schválení prológu V4 R4 platí pre ďalšiu príbehovú prácu [celý scenár kampane a dialógy 8A](docs/8A_SCENAR_KAMPANE.md). Najnovší samostatný náhľad prológu č. 2 je [R4](docs/8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4) mimo hry a čaká na schválenie. Pri geste musí byť pohyb zreteľne vidieť. Ak to podklad neumožňuje, zvoliť jasnú repliku v zábere hovoriaceho. Pre ďalšie pohľady na bossa zachovať jeho schválenú anatómiu a materiály. Návrh 8A.1 „Si prvá“ je vyradený. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) má prednosť pred staršími námetmi.
 
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 

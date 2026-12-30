@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – 8A · Prvá záchrana R4
+
+- V samostatnom náhľade 02 Chronos odpovedá textom po otázke Aegis. Záber na dlaň ostáva pri siedmich svetlách po potvrdení výberu.
+- Nový čelný pohľad Hydry podľa jej predlohy, pomalšie rozsvecovanie šiestich očí, postupný nástup svetla a dlhší strih dodanej hudby. [Časovanie R4](docs/8A_PLAN_SCEN.md) platí pre náhľad mimo hry.
+
 ## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
 
 - Kampaň má [19 častí s odkazmi na scenár](docs/8A_PLAN_SCEN.md). Pridaný zoznam dostupných predlôh, nadväznosti a postup schvaľovania každého ZIPu.

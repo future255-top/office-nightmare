@@ -6,15 +6,15 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 **Stav**
 
-01 je schválená vo verzii V4 R4. Pre 02 vznikol samostatný návrh R3, ktorý čaká na pripomienky alebo schválenie. Ďalšou časťou po súhlase bude 03. Časti 03 až 19 sú plán. Hra aj jej nasadenie ostávajú bez zmeny.
+01 je schválená vo verzii V4 R4. Pre 02 vznikla po pripomienkach k R3 nová samostatná verzia R4 na posúdenie. Ďalšou časťou po súhlase bude 03. Časti 03 až 19 sú plán. Hra aj jej nasadenie ostávajú bez zmeny.
 
 ## Obraz, pohyb a zvuk
 
 | Časť | Scenár | Podklady alebo fáza | Čo musí byť vidieť | Pohyb a zvuk |
 |---|---|---|---|---|
 | 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | V4 R4 schválené | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
-| 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R3 na posúdenie | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
-| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | Predlohy sú | Zo šiestich očí odhaliť tri hlavy v smaragdovej kancelárii. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
+| 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 na posúdenie | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
+| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | Predlohy sú | Po schválení 02 nadviazať zhodným uhlom troch hláv, farbou očí a svetlom na šupinách. Rozšíriť záber na smaragdovú kanceláriu. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
 | 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | Predlohy sú | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |
 | 05 | [3. The Inbox Overlord](8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) | Nový vzhľad | Návrh Overlorda medzi monitormi. Hlásenie pozná len úraz. Po boji druhá kamera ukáže príčinu návratu. | Reťaz sa napne, prepálený článok zrastie. Na navijak smeruje oheň. Zvuk v zázname tlmiť. |
 | 06 | [Kuchynka č. 1](8A_SCENAR_KAMPANE.md#kuchynka-č-1) | Nové zábery | Po 3. výhre. Aegis ošetruje Ember zápästie, Chronos pri okne. Tu určiť polohu stola, okna a dverí pre 10 a 15. | Nechať dohrať ticho pred „Nie.“ Bez hudobnej bodky zmierenia. |
@@ -59,15 +59,18 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 - **Pointa.** Architekt dokáže pozmeniť taktiku, ale pri totožnej situácii s úplným záznamom znovu označí návrat človeka za omyl. Chronos sa z vlastného rozhodnutia poučí. PZP uzatvára vtip z rána až v epilógu.
 - **Zvuk.** Vlastný ruch len vtedy, keď pomáha prečítať dej alebo zmenu nálady. Vynechať pridané otváranie a zatváranie dverí, zásuvku, úder pri slove „Chyba!“ a trblietavé cinkanie. Rešpektovať schválený mix 01.
 
-## Záznam 02 · Prvá záchrana R3
+## Záznam 02 · Prvá záchrana R4
 
-Samostatný súkromný ZIP obsahuje celý film a offline HTML. MP4 má 1 min 29 s, 1280 × 720, 24 snímok za sekundu a stereofónny zvuk. Pri ukážke vo videu je označená Aurora. Všetkých sedem volieb má v interaktívnom náhľade rovnaké postavenie. Výber ostáva iba v otvorenom náhľade. Záber na sklonenú hlavu vyjadruje Chronosovu odpoveď strihom. Čelná silueta Hydry v tme je návrh pre túto scénu.
+Samostatný súkromný ZIP obsahuje celý film a offline HTML. MP4 má 1 min 36 s, 1280 × 720, 24 snímok za sekundu a stereofónny zvuk. Pri ukážke vo videu je označená Aurora. Všetkých sedem volieb má v interaktívnom náhľade rovnaké postavenie. Výber ostáva iba v otvorenom náhľade. V R4 po otázke „Len jedno?“ od 0:40 zostáva Chronos v jednom zábere. Odpovie „Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.“ Slovo „Áno.“ nahrádza prikývnutie z predlohy. Záber na dlaň s vybraným svetlom sa objaví až po voľbe. Tento variant je na posúdenie.
+
+Nový čelný pohľad vychádza zo schváleného vzhľadu Hydry a nočnej arény. Tri krky vedú k jednému telu. Zachovať fazetové rohy, šupiny a tabuľkový znak na hrudi. Súkromný ZIP obsahuje aj plnú predlohu v priečinku Zdroje/Predlohy. Na záber z R4 nadväzovať až po jeho schválení.
 
 | Film | Obsah | Zvuk |
 |---|---|---|
 | 0:00 – 0:55 | Trojica, úlomok, mapa väzení, sedem trás a rozhodnutie | Scott Buckley, In This Moment. Jemný tep v úvode. |
 | 0:55 – 1:02 | V MP4 ukážková voľba. V HTML sa čaká bez limitu na potvrdenie. | Scott Buckley, The Long Dark. Pre HTML samostatná 20-sekundová slučka. |
-| 1:02 – 1:29 | Jedno zvýraznené svetlo a ďalších šesť, dlaň, portál a tri páry očí | The Long Dark, tlmený tep a krátky nádych. |
+| 1:02 – 1:23,25 | Jedno zvýraznené svetlo a ďalších šesť, dlaň a portál | The Long Dark a tlmený tep. |
+| 1:23,25 – 1:36 | V jednom zábere sa rozsvietia tri páry očí zľava, sprava a napokon v strede. Svetlo postupne odhalí hlavy, krky a pancier. | Pokračovanie The Long Dark bez zmeny tempa. Tlmený dych a doznenie. |
 
 Overenie v Chromium bez siete zahŕňa celý priebeh, všetkých sedem volieb, pauzu, zvuk, preskočenie a návrat k výberu. Prehliadač simuloval mobilné rozmery. Fyzický telefón a začlenenie do hry sú samostatné kroky. Pôvodný [prototyp R2](../prologue-prototypes/story02/README.md) zostáva bez zmeny.
 
