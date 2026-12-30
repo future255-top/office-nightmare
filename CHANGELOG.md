@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
+
+Používateľ schválil U06–U08. Pripravená [trojica návrhov U09–U11](PROLOGUE_2.0.md) s odovzdaním croissantu a rozdielnymi reakciami na odpoveď Ember. Bez zmeny hry, hudby a pôvodného prológu.
+
 ## 2026-12-30 – A3.9 · Sada animácií Elixir
 
 Celá sada Ember R1 je schválená. Pribudla samostatná [ukážka A3.9](docs/A3_9_ELIXIR.md) so všetkými schopnosťami Elixir. Vidno prenos prebytku liečenia do štítu, rozdelenie dávky, obe reakcie séra, uloženie kvapky do ďalšieho ťahu aj trojfázovú ulti. Hra, zvuky a uložené súboje ostávajú bez zmeny.

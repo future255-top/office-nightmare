@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
+
+- [x] Zaznamenať schválenie U06–U08 a pripraviť náhľady U09–U11 s Elixir, Ember a Aegis.
+- [ ] Posúdiť U09–U11. Po schválení nadviazať poradou od U12 podľa G0.2 C s Volt, Aurorou, Nexus a Nox. Zmenu počtu záujemcov z 12 na 1 vložiť na displej nad Nexus v samostatnej vrstve.
+- [ ] Pri zajatí Elixir použiť polohu rúk z U09 ako predlohu pre okamih, keď ich rozdelí kryštál.
+
 ## 2026-12-30 – A3.9 · Sada animácií Elixir
 
 - [x] Pripraviť [ukážky Elixir R1](docs/A3_9_ELIXIR.md) pre obe úrovne štyroch kariet, pasívku a ulti. Skontrolovať zvoleného príjemcu, zostatok na štít, horenie a prechod do ďalšieho ťahu.
@@ -9,7 +15,7 @@
 ## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
 
 - [x] Zaznamenať schválenie U01–U05 a pripraviť náhľady U06–U08 vrátane kontroly počtu buniek v U08.
-- [ ] Posúdiť U06–U08 vrátane vrstvy tabuľky na tretej strane PDF. Po schválení pokračovať U09–U11 s Elixir, polovicou croissantu a úsporou troch eur ročne.
+- [x] Schválené U06–U08 vrátane vrstvy tabuľky na tretej strane PDF. Návrhy U09–U11 sú v G1.3.
 
 ## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
 

@@ -1,8 +1,22 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
+
+**Používateľ schválil U06–U08 vrátane opravenej tabuľky v U08.** Ďalšie tri obrazy čakajú na posúdenie v súkromnom prehľade `Office_Nightmares_V4_U09-U11.pdf`. Repliky a pauza sú pracovný návrh pre strih.
+
+| Záber | Akcia a repliky | SHA-256 súkromného PNG |
+|---|---|---|
+| U09 R1 | Elixir podopiera obrúsok ľavou dlaňou, pravou drží menšiu polovicu. „Dáš si polku?“ Aegis sa pravou rukou dotkne rohu obrúska. „Jasné, vďaka.“ | `d225697f2f3b95cb9308a64d8db1f762b3fe617382f63f73a3465967bc29a5d5` |
+| U10 R1 | Elixir sa skloní k Ember. „A koľko si ušetrila?“ Ember „Tri eurá.“ Elixir „Mesačne?“ Po krátkej pauze Ember „Ročne.“ Posledné slovo nechať v tomto detaile. | `1b1339f9c08575e86df0116500dd7955d3c2c551bb631cc8105e5e124e6505f4` |
+| U11 R1 | Až po odpovedi prestrih na celú trojicu. Aegis sa rozosmeje, v pravej ruke už drží obrúsok s pečivom. Hodinky má na ľavom zápästí. Elixir tlmí smiech voľnou ľavou rukou. Ember sa s malým úsmevom vráti k notebooku. Bez ďalšej repliky. | `914ada861d97a2f51057b4c391f009dd20510b47bec25754080133aaa09bf17d` |
+
+Pri zajatí Elixir zopakovať kompozíciu U09. Ruka Elixir smeruje zľava k ruke Aegis sprava, v mieste ich spojenia ich vtedy rozdelí kryštál. Ďalšia scéna po U11 je porada podľa G0.2 C s údajom 12 → 1 v samostatnej vrstve.
+
+U09 a U10 majú 1672 × 941 px, U11 má 1671 × 941 px. Pri porovnaní U11 s G0.2 B je odhadovaný posun v piatich kontrolovaných častiach scény najviac jeden pixel vodorovne. Pri strihu proporčne zjednotiť rámovanie. Overená zhoda vložených obrazov na troch stranách so zdrojmi. SHA-256 PDF pred uložením do knižnice je `300e8cfb6f597c8386519ad8ef04d1f5274d47498014ade41b3e78af48d86d77`.
+
 ## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
 
-**U01–U05 sú schválené.** Na posúdenie sú tri obrazy v súkromnom prehľade `Office_Nightmares_V4_U06-U08.pdf`. Pre U08 platí tretia strana so zapnutou vrstvou tabuľky. Repliky sú podkladom na neskoršie časovanie.
+**U01–U05 sú schválené.** Schválené sú tri obrazy v súkromnom prehľade `Office_Nightmares_V4_U06-U08.pdf`. Pre U08 platí tretia strana so zapnutou vrstvou tabuľky. Repliky sú podkladom na neskoršie časovanie.
 
 | Záber | Akcia a pracovná replika | SHA-256 zdrojového PNG |
 |---|---|---|

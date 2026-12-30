@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
+
+U06–U08 sú schválené aj s opravenou tabuľkou. [U09–U11](PROLOGUE_2.0.md) ukazujú, ako sa Elixir rozdelí s Aegis o raňajky a dozvie sa, koľko Ember ušetrila. Tri statické zábery čakajú na posúdenie. Hra aj video V3 sú bez zmeny.
+
 ## 2026-12-30 – A3.9 · Sada animácií Elixir
 
 Používateľ schválil [celú sadu Ember R1](docs/A3_8_EMBER.md). Samostatná [ukážka A3.9](docs/A3_9_ELIXIR.md) predstavuje štyri karty Elixir na oboch úrovniach, Druhú dávku a Núdzovú obnovu. Elixir čaká na vizuálne posúdenie. Súkromná v14.5 zostáva bez zmeny.
