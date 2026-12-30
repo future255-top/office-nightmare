@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
+
+[Prológ V4 R2](PROLOGUE_2.0.md) je pripravený na posúdenie ako súkromné video v ZIPe. Ember má pri oboch odpovediach vlastný záber. Výboj je súvislý a Chronos drží v oboch záverečných záberoch fialový úlomok. Nové sú reakcie po útoku a prísaha trojice. Celý export po rozbalení prešiel dekódovaním. Zostáva posúdiť tempo a čitateľnosť na telefóne. Hra aj práca na A4.2 ostávajú bez zmien.
+
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
 Používateľ schválil [Excel Hydru A4.1](v2/lab/a41/README.md). [Osem záberov A4.2](v2/lab/a42/README.md) ukazuje horenie, blok, dve odlišné odpovede na útok, vyradenie všetkých štyroch hrdinov a oba výsledky Automatickej obnovy. V zdroji je opravené zobrazenie kariet pri vyradení. Prešlo 156 testov klienta. Na posúdenie je vizuál A4.2. Súkromný playtest zostáva na v15.0.

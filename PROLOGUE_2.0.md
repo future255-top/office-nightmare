@@ -1,5 +1,46 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
+
+**Na posúdenie je R2 od U01 po záverečný titul.** Pre ďalší strih má tento rozpis prednosť pred R1. Časy sú od začiatku nového MP4, zaokrúhlené na milisekundy. Úpravy U08 a U16 aj nové dialógy čakajú na posúdenie.
+
+| Čas v R2 | Obraz a replika |
+|---|---|
+| 00:25,583 | U08E. Ember zostáva v obraze počas celého vysvetlenia dvanástich kalkulácií. Po „lacnejšie“ od 00:30,917 samostatná reakcia Hex a Oracle bez slov. |
+| 00:58,167 | U16. Otázku položí Nox pri dverách. |
+| 01:00,292 | U16E. V protizábere odpovie Ember „Ešte porovnávam!“ Od 01:02,292 nasleduje skupinová reakcia U17. |
+| 01:07,167 | S04. Chronos si všimne proces. |
+| 02:11,667 | S07. Architekt prehovorí, keď už vidno jeho tvár. „Vy ste chyba!“ a „Oprava.“ ostávajú. |
+| 03:05,667 | S10. Jeden záber od dlane až po rozpad projekcie, bez výmeny perspektívy v 03:10,667. Architekt dopovie „Neočakávaná odchýlka. Bude odstránená.“ pred zánikom postavy. |
+| 03:15,667 | S11. Sedem samostatne pulzujúcich svetiel vo fialovom úlomku. |
+| 03:37,667 | S12. Pred začiatkom repliky v zasadačke vidno znovu sformovaného Architekta. |
+| 03:55,667 | S13. Prísaha. V detaile aj v celku má Chronos rovnaký fialový úlomok so siedmimi svetlami. Červené čísla patria ku kúzlu. |
+| 04:16,667 | S14. Titul, koniec v 04:24,667. |
+
+### S11 · Po zániku projekcie
+
+- Ember – „Keď oheň zhasol, čakala som, že sa niekto ozve.“
+- Aegis – „Stále vidím, ako ku mne naťahuje ruku. Bola tak blízko…“
+- Chronos – „Počkajte. Tie svetlá… Každé pulzuje inak.“
+- Ember – „To sú ich srdcia?“
+- Chronos – „Sedem rôznych tepov. Všetci žijú.“
+
+### S13 · Prísaha
+
+- Aegis – „Udržím štít, kým neprejde aj posledný z nich.“
+- Ember – „Ak cesta k nim vedie peklom, pôjdem prvá.“
+- Chronos – „Ráno sme sem prišli desiati. Desiati odtiaľto aj odídeme.“
+
+Vtip o PZP zostáva v úvode. Po zajatí hovoria na strane hrdinov iba traja pôvodní hrdinovia. Spomienka Aegis odkazuje na scénu zajatia v S06. Poradie záchrany zostáva otvorené. Schválená odpoveď o učení sa z chýb je vyhradená pre finále hry. Bez zásahu do Prológu č. 2, zvuku a živej verzie.
+
+### Súkromné súbory a kontrola
+
+- `Office_Nightmares_Prolog_V4_R2_Video.zip` · jediná položka je MP4 · SHA-256 `50dc78326ec767b201553e37a42b111fd36d5649cb450d316f28fe04ca701120`
+- `Office_Nightmares_Prolog_V4_R2.mp4` · 1280 × 720, H.264, 24 fps, bez zvuku · SHA-256 `cee315da28505cf6bcbb127455572e0a88b3e830f184c0c62afc873386300496`
+- `Office_Nightmares_Prolog_V4_R2_Zdroj.zip` · podklady R1 a štyri nové ilustrácie vytvorené pre R2, zdrojový kód, kontrola a obnova · SHA-256 `495187c6d3cd378b5438c77feba022804c83fced4af4f051edf27a284b89df0e`
+
+Po rozbalení sa video zhodovalo s exportom bajt po bajte. Kontrola overila 6 352 snímok vrátane časových značiek, dekódovanie celého videa a rozpis replík. Na mieste pôvodného strihu klesol priemerný absolútny rozdiel jasu dvoch susedných snímok z 37,86 na 2,02 pri zmenšení na 320 × 180 v odtieňoch sivej. Vizuálne skontrolovaných 42 náhľadov MP4 v rozmere 844 × 390. Overené súčty 87 súborov zdroja a vykreslenie náhľadov po rozbalení. Test na fyzickom telefóne a schválenie R2 ostávajú otvorené. Oba archívy aj obrazy uchovať súkromne.
+
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
 
 **Na posúdenie je celý obrazový strih od U01 po titul S14.** Trvá 4 minúty a 15,917 sekundy. U01–U17 sú schválené, U18 a U19 sú použité na skúšku nadväznosti. Schválenie nových záberov ani zostrihu sa nepredpokladá. Najprv uzavrieť obraz, dialógy a ich časovanie, až potom pripraviť hudbu a zvukové efekty. Staršie časové okná zvukovej stopy V1 zostávajú referenciou pre V3.

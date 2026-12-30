@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
+
+- Doplnené dva protizábery Ember a posun reakcií kolegýň až za jej odpovede. Repliky Architekta sa viažu na viditeľnú projekciu.
+- Jeden desaťsekundový záber nahrádza dve odlišné kompozície výboja. Oheň, náraz a rozpad projekcie zdieľajú tú istú perspektívu.
+- Prepísané dialógy po zásahu a záverečná prísaha. Detail a celok zjednotené na fialový úlomok so siedmimi svetlami.
+- [Súkromný R2](PROLOGUE_2.0.md) má 4 minúty a 24,667 sekundy. Video aj zdroj sú v samostatných archívoch. Hra zostáva nezmenená.
+
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
 - Používateľ schválil [animácie Excel Hydry R1](v2/lab/a41/README.md).

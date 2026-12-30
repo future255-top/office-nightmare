@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
+
+- [x] V [R2](PROLOGUE_2.0.md) zobraziť Ember pri vysvetlení PZP aj odpovedi Nox. Pri Architektovi zosúladiť čas replík s viditeľnosťou projekcie.
+- [x] Odstrániť zmenu záberu počas výboja. Zachovať fialový úlomok aj v poslednom celku.
+- [x] Prepracovať Emberinu reakciu a dialógy S11 a S13. Zálohovať zdroj a overiť rozbalený ZIP s videom.
+- [ ] Posúdiť R2 ako celok vrátane U18–U19, nových replík, plynulosti výboja a čitateľnosti na telefóne. Po uzavretí obrazu nadviazať zvukom. Scény pri súbojoch počkajú na dokončenie prológu.
+
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
 - [x] Zaznamenať schválenie Excel Hydry A4.1 a pripraviť [ukážku A4.2](v2/lab/a42/README.md) pre štyroch hrdinov vrátane horenia, odplaty, odrazu a liečenia.

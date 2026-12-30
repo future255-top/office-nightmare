@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
+
+[Strih R2, nové dialógy a súkromné archívy](PROLOGUE_2.0.md) · záloha pred prácou `backup/v2-before-prologue-v4-g1-07-ec7ff6aa`, aktuálny stav pred zápisom `backup/v2-g1-07-merge-b311e335`. R1 zostáva samostatnou súkromnou zálohou.
+
+U08E a U16E ukazujú hovoriacu Ember. S07, S10 a S12 časujú repliky podľa viditeľnosti Architekta. S10 používa jednu kameru počas 240 snímok. S11 a S13 nadväzujú cez sedem tepov vo fialovom úlomku. MP4 má 6 352 snímok pri 24 fps. Overené dekódovanie, časovanie, zmena jasu medzi snímkami výboja, 42 zmenšených náhľadov, oba ZIPy a 87 súčtov zdroja. Vykreslené aj náhľady z rozbalenej zálohy. Bez nasadenia a bez zvuku. Posúdenie R2 a test na zariadení sú otvorené.
+
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
 [A4.2 a postup na zopakovanie](v2/lab/a42/README.md) · záloha `backup/v2-before-a42-reactions-ec7ff6aa`. Hydru A4.1 používateľ schválil. V A4.2 sú pripravené dve videá a slučka posledného zásahu Chronosa. Zábery oddelene ukazujú aj úspešnú a prerušenú obnovu po záchrane Elixir.
