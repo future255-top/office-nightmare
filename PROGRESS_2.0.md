@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
+
+Schválená je [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) z archívu `Office_Nightmares_03_Excel_Hydra_R2.zip`. Záloha pred zápisom je `backup/v2-before-8a-03-approval-e0f27026`. Štvorsekundový predel vo filme označuje miesto pre hrateľný boj. Ďalšia plánovaná časť je 04 s Deadline Keeperom.
+
+Samostatný [návrh prechodov](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) rieši prechod od pádu Hydry cez záchranu k odmene a nadviazanie na hodiny v zasadačke. Kým nebude schválený, v teste ostáva priamy prechod z pádu na odmenu podľa A4.10. Overené sú väzby na schválený strih 03, pravidlá odmien a kuchynky. Herný prechod sa neimplementoval ani netestoval.
+
 ## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
 
 Záloha pred úpravou je `backup/v2-before-v19-bfabce34`. Zachovaný je aj súbežný postup na filme 8A z `6982d961`. [Vydanie v19.0](docs/PWA_V19.md) nadväzuje na v18.0. Uložená hra, trvanie kúziel, cielenie na bossa, priama odmena a údaj FPS vpravo hore ostávajú. Rozpis 16 kariet na oboch úrovniach je súčasťou existujúceho bojiska.

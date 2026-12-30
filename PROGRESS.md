@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
+
+Používateľ schválil film [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2). Schválené sú časti 01 až 03. Na posúdenie je samostatný [návrh prechodov](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) medzi scénami, súbojmi a odmenami. Hra aj nasadenie ostali bez zmeny.
+
 ## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
 
 V [súkromnej HTML hre v19.0](docs/PWA_V19.md) si hráč po ťuknutí na kartu prečíta jej účinok a podmienky vpravo. Vidí postupný úbytok aj obnovu zdravia. Hrdinovia a bossovia majú ostrejšiu kresbu, Ember drží pri dýchaní pás a spodný panel aj menovky bossov majú jednotnú úpravu. Zmenšená je plocha pohyblivých vrstiev. Ostáva meranie po snímke obrazovky na telefóne.

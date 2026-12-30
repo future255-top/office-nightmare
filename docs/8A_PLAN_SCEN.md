@@ -6,7 +6,7 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 **Stav**
 
-Schválené sú časti 01 vo verzii V4 R4 a 02 Prvá záchrana R4. [Časť 03 s Hydrou](#záznam-03--excel-hydra-r2) čaká na posúdenie vo verzii R2. Časti 04 až 19 sú plánované. Hra a jej nasadenie ostávajú bez zmeny.
+Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#záznam-03--excel-hydra-r2). Časti 04 až 19 sú plánované. Hra a jej nasadenie ostávajú bez zmeny.
 
 ## Obraz, pohyb a zvuk
 
@@ -14,7 +14,7 @@ Schválené sú časti 01 vo verzii V4 R4 a 02 Prvá záchrana R4. [Časť 03 s 
 |---|---|---|---|---|
 | 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | V4 R4 schválené | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
 | 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 schválené | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
-| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | R2 na posúdenie | Otvoriť celkom trojice pred Hydrou. Prvé tri repliky prebehnú v jednom zábere. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
+| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | R2 schválené | Začať celkovým záberom na trojicu pred Hydrou. Prvé tri repliky prebehnú v jednom zábere. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
 | 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | Predlohy sú | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |
 | 05 | [3. The Inbox Overlord](8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) | Nový vzhľad | Návrh Overlorda medzi monitormi. Hlásenie pozná len úraz. Po boji druhá kamera ukáže príčinu návratu. | Reťaz sa napne, prepálený článok zrastie. Na navijak smeruje oheň. Zvuk v zázname tlmiť. |
 | 06 | [Kuchynka č. 1](8A_SCENAR_KAMPANE.md#kuchynka-č-1) | Nové zábery | Po 3. výhre. Aegis ošetruje Ember zápästie, Chronos pri okne. Tu určiť polohu stola, okna a dverí pre 10 a 15. | Nechať dohrať ticho pred „Nie.“ Bez hudobnej bodky zmierenia. |
@@ -117,18 +117,28 @@ Prvý strih bol nahradený verziou [R2](#záznam-03--excel-hydra-r2). Súkromný
 
 Všetky tri skladby sú z dodaných nahrávok Scotta Buckleyho. Osemnásť skupín textu zachováva šestnásť schválených replík. Prvý výber je vo filme rovnakým príkladom ako v 02 R4. Parameter `SLOT03` riadi zvýraznené svetlo v črepe aj otvorenú trasu na mape. Overené sú snímky všetkých siedmich možností. Pri zapojení do hry musí voľbu určovať stav kampane. S Hydrou hovoria Aegis a Chronos. Ember sa ozve až pri monitore.
 
-Pri kontrole prebehlo prehratie celej časovej osi, porovnanie postáv, opakovaný export a rozbalenie ZIPu. V súkromných zdrojoch `src/split.sh` vyberie 2 196 snímok pred bojom a 1 596 snímok po ňom bez zmeny obrazu. V 04 nadviazať na zasadačku až po schválení 03.
+Pri kontrole prebehlo prehratie celej časovej osi, porovnanie postáv, opakovaný export a rozbalenie ZIPu. V súkromných zdrojoch `src/split.sh` vyberie 2 196 snímok pred bojom a 1 596 snímok po ňom bez zmeny obrazu. Na tento strih nadviazala verzia R2.
 
 ## Záznam 03 · Excel Hydra R2
 
-Na posúdenie je celý film v súkromnom ZIPe `Office_Nightmares_03_Excel_Hydra_R2.zip`. Repliky, hudba, ruchy a časy ostávajú podľa R1. Menia sa dva úseky.
+Používateľ schválil celý film v súkromnom ZIPe `Office_Nightmares_03_Excel_Hydra_R2.zip`. Repliky, hudba, ruchy a časy ostávajú podľa R1. Menia sa dva úseky.
 
 | Úsek | Obraz |
 |---|---|
 | 0:00 – 0:21,25 | Prvých 510 snímok používa jednu ilustráciu trojice pred Hydrou. Kamera sa približuje a prechádza od ľavej hlavy cez strednú k pravej. Svetlo zvýrazní oči tej hlavy, ktorá rozpráva. Prvý strih patrí reakcii Ember. |
 | 2:12,25 – 2:16,375 | Na stole vidno sedem miestností nočnej kancelárie. V jednej zostali črepy. V ostatných šiestich stoja kryštály. Zo zvoleného väzenia sa po zlatej chodbe vráti svetlo k trom v strede. Po 99 snímkach nasleduje monitor. |
 
-Zdrojová ilustrácia mapy je v `Zdroje/art/offices.webp`. Pri ďalších šiestich voľbách sa použijú aj dva výrezy z `offices_alt.webp`. Vo filme je vždy otvorené iba jedno väzenie. Rovnaký parameter `SLOT03` riadi zvýraznenie na črepe aj otvorenú miestnosť. Kontrola zahŕňa sedem možností, porovnanie postáv, časovanie, zvuk a opakovaný export. Pri budúcom zapojení určí výber stav kampane. Obe schválené časti 01 a 02 ostávajú bez zmeny. Na 04 nadviazať až po schválení 03.
+Zdrojová ilustrácia mapy je v `Zdroje/art/offices.webp`. Pri ďalších šiestich voľbách sa použijú aj dva výrezy z `offices_alt.webp`. Vo filme je vždy otvorené iba jedno väzenie. Rovnaký parameter `SLOT03` riadi zvýraznenie na črepe aj otvorenú miestnosť. Kontrola zahŕňa sedem možností, porovnanie postáv, časovanie, zvuk a opakovaný export. Pri budúcom zapojení určí výber stav kampane. Obe schválené časti 01 a 02 ostávajú bez zmeny. Ďalšia časť 04 nadviaže na zasadačku s hodinami.
+
+## Návrh prechodov v kampani
+
+**Na posúdenie.** Schválenie filmu 03 sa týka strihu. Tento návrh mení poradie po víťazstve iba pre budúcu príbehovú kampaň. V teste [A4.10](PWA_V17.md) ostáva po páde priamo pás odmien.
+
+1. Po voľbe Nová hra vedie príbeh hráča od výberu prvého kryštálu až k Hydre. Medzi scénami sa nevyžaduje potvrdenie. Mapa je dostupná z pauzy.
+2. Po verdikte Hydry sa na približne 1,5 sekundy objaví krátky zlatý titulok „Súboj s Hydrou“ s linkami a kosoštvorcami na stlmenej aréne. Prichádzajú karty a ukazovatele zdravia. Hráč dostane prvý ťah, keď je rozhranie pripravené. Štvorsekundový predel z pracovného videa sa do hry nepridáva. Titulok patrí iba k prvému vstupu do boja s daným bossom.
+3. Dokončiť pád, nechať doznieť náraz a skryť bojové rozhranie. Na ležiacu Hydru nadviaže posledný výdych z časti 03. Bez opakovania pádu, tabule víťazstva či kliknutia. Kľúč a štvrté svetlo predchádzajú ponuke kariet zachránenej postavy.
+4. Po reakcii na počítadlo sa pri záverečnom zábere zasadačky objaví pôvodný spodný pás [odmien](K2_7_ODMENY.md). Má ukázať aj portrét a meno podľa skutočnej záchrany. Zachovať zostavu, ak môže pokračovať. Zmenu umožniť na tom istom mieste, pred potvrdením ukázať prípadné povinné náhrady. Potvrdením odmeny sa dej pohne ďalej. Tikot hodín nadviaže na úvod časti 04. Po 3., 6. a 9. výhre bežnú odmenu nahrádza jediná voľba v [kuchynke](K2_9_KUCHYNKA.md). Po finále nasleduje záver a epilóg.
+5. Uložiť výsledok po boji a priebežne zaznamenať scénu, záchranu aj rozhodnutia. Pri preskočení odovzdať hráčovi najbližší povinný krok. Po prerušení nadviazať na uložený bod. Neopakovať záchranu ani potvrdenú odmenu. Po prehre možnosť Znova spustí rovno boj. Pri prehrávaní v kampani používať lokálne úseky podľa plánu pre Android.
 
 ## Neskoršie začlenenie
 

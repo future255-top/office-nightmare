@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
+
+- Schválený je film [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) s jediným úvodným záberom a ilustrovanou mapou.
+- Pribudol [návrh prechodov](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) pre kampaň. Načasovanie titulku a zaradenie scény pred odmenu čakajú na posúdenie. Herný klient aj videá zostali bez zmeny.
+
 ## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
 
 - [Verzia 19.0](docs/PWA_V19.md) pridáva vysvetlenie vybranej karty na pravom okraji bojiska. Zohľadní aj poslednú energiu, horenie a štít. Na vysvetlenie sa dá ťuknúť bez minutia energie.

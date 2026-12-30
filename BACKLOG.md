@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
+
+- [x] Zaznamenať schválenie filmu [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2).
+- [ ] Posúdiť [návrh prechodov](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) vrátane poradia záchrany a odmeny. Pred prípadným nasadením samostatne overiť plynulosť, opakovanie boja, preskočenie a návrat na telefóne.
+- [ ] Ďalšia filmová časť je 04 s Deadline Keeperom. Dodržať spoločnú časovú os dverí pre 04, 05 a 17.
+
 ## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0
 
 - [x] [OPT.7](docs/PWA_V19.md) Doostriť hrdinov a bossov pri zostavení. Pri nádychu Ember udržať lem mikiny na páse.
@@ -12,7 +18,7 @@
 
 - [x] V úvode [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) ponechať jeden súvislý záber na Hydru a trojicu až po Ember.
 - [x] Nahradiť kreslenie mapy v kóde hotovou ilustráciou. Pridať jemný pohyb svetla po správnej trase a skontrolovať všetkých sedem volieb.
-- [ ] Počkať na posúdenie 03 R2. Po schválení pripraviť 04 s Deadline Keeperom podľa spoločnej časovej osi dverí pre 04, 05 a 17. Nasadenie riešiť osobitne.
+- [x] Získať rozhodnutie o 03 R2. Film bol schválený.
 
 ## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
 
