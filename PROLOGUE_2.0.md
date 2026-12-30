@@ -1,8 +1,43 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
+
+**Používateľ schválil U09–U11.** V súkromnom prehľade `Office_Nightmares_V4_U12-U17.pdf` čaká na posúdenie šesť záberov. V U12 a U17 platí náhľad so zapnutou vrstvou pre displej. Dialógy sú určené pre budúci strih.
+
+| Záber | Akcia a replika | SHA-256 zdrojového PNG |
+|---|---|---|
+| U12 R1 | Nexus obnoví report. Aurora sa pozrie na displej s údajom 12 → 1. Volt má pero v pravej ruke, Nox sedí vpravo. | `cfe305d2ab0b7da7868011ebe976aac5d7084a0fe4a211f8e836647a608e11e6` |
+| U13 R1 | Aurora sa od displeja otočí doľava k Volt. „Počkať, kam mi zmizlo jedenásť ľudí?“ | `88667c78c97c3c8d3ae97b893acade473e20cf2111c87216e6be4cdc1a2b51e7` |
+| U14 R1 | Volt zdvihne zrak doprava k Aurore a otvorí ľavú dlaň. „Už to sedí. Predtým to rátalo kalkulácie. Teraz ľudí.“ | `dfdf5878cf01028a8b959ca6f0eb90cf488a2d938f5479aaa4b7685b380beab9` |
+| U15 R1 | Nexus zdvihne zrak od notebooku. „Dobre. A máme z toho aspoň jednu zmluvu?“ Nox sa oprie o stoličku a začne vstávať. | `8ad74befbf93b0c48665d1aa244c03c58e4c11b2ffd248a0bcebb0b543bfe899` |
+| U16 R2 | Nox obišla stôl z bližšej strany. Na kľučke má ľavú ruku. „Ember, berieš to?“ Ember z kancelárie mimo záberu „Ešte porovnávam!“ | `b92369afc437c40f4f206c35c04dfaa1ea3e61ff2dd6802d6131c37c0d8c25f9` |
+| U17 R1 | Volt sa rozosmeje, Nexus sa usmeje, Aurora si povzdychne. Nox bez úsmevu privrie dvere. Pri prázdnej stoličke vpravo zostane jej hrnček. | `05cd078b14be473825f11921767e7719698cc5cfadaea955fd814640f03cccf1` |
+
+U16 R2 nahrádza verziu s pravou rukou na kľučke. U14 má 1671 × 941 px, ostatné 1672 × 941 px. Pri kompozícii zachovať pomer strán. Zobrazenie na displeji používa rovnakú vrstvu SVG v oboch celkoch. Od ľavého horného rohu v pôvodných pixeloch umiestniť v U12 na (1044, 210) so šírkou 324 px a v U17 na (1084, 209) so šírkou 314 px. Výšku prepočítať podľa pomeru 324 ∶ 118. Náhľad používa trojnásobnú hustotu rastra.
+
+<details>
+<summary>Zdroj vrstvy displeja</summary>
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="118" viewBox="0 0 324 118">
+  <defs><filter id="f" x="-4%" y="-8%" width="108%" height="116%"><feGaussianBlur stdDeviation=".46"/></filter></defs>
+  <g transform="translate(0 11) skewY(-1.85)" font-family="Inter,sans-serif" font-weight="700" filter="url(#f)">
+    <path d="M25 21H83M241 21H299" stroke="#82899f" stroke-width="1.25" opacity=".8"/>
+    <text x="162" y="27" text-anchor="middle" fill="#c6d1e4" font-size="17" letter-spacing="2">KAMPAŇ PZP</text>
+    <text x="35" y="99" fill="#f3bd7c" font-size="79">12</text>
+    <path d="M149 70h58m-18-17l18 17-18 17" stroke="#c6d1e4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="237" y="99" fill="#c1e1fa" font-size="79">1</text>
+  </g>
+</svg>
+```
+
+</details>
+
+Kontrola zdrojov prešla pre všetkých šesť strán vrátane poradia a záložiek. Poppler vykreslil náhľady so šírkou 640 px, MuPDF potvrdil rozsah údajov vnútri obrazoviek. SHA-256 PDF `b6420f1ba9c33c241b68eea7356ba4176911586c1826bc6df7dd6a4bf19c3a83`. Po schválení nadviazať U18–U19 pri Chronosovom stole.
+
 ## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
 
-**Používateľ schválil U06–U08 vrátane opravenej tabuľky v U08.** Ďalšie tri obrazy čakajú na posúdenie v súkromnom prehľade `Office_Nightmares_V4_U09-U11.pdf`. Repliky a pauza sú pracovný návrh pre strih.
+**Používateľ schválil U06–U08 vrátane opravenej tabuľky v U08.** Schválené sú aj tri obrazy v súkromnom prehľade `Office_Nightmares_V4_U09-U11.pdf`. Repliky a pauza sú pracovný návrh pre strih.
 
 | Záber | Akcia a repliky | SHA-256 súkromného PNG |
 |---|---|---|

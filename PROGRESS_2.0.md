@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
+
+Používateľ schválil U09–U11. Šesť statických [návrhov zo zasadačky](PROLOGUE_2.0.md) čaká na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-04-43998053`. Skontrolované pohľady, ruky a predmety pri strihoch, čitateľnosť 12 → 1 v oboch celkoch, zhodnosť vložených obrazov so zdrojmi a správne poradie strán PDF. Časovanie, hudba, pohyb a skúška na telefóne zostávajú otvorené. Bez nasadenia.
+
 ## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
 
 Schválené U06–U08 vrátane dvanástich zvýraznení na tretej strane prehľadu. [G1.3](PROLOGUE_2.0.md) má tri samostatné ilustrácie U09–U11 na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-03-400261d5`. Skontrolovaná nadväznosť rúk a rekvizít, výrazy v malom náhľade, poloha pevných prvkov U11 oproti G0.2 B a zhoda strán PDF so zdrojmi. Bez pohybu, zvuku či nasadenia. Časovanie, titulky a skúška na telefóne zostávajú otvorené.

@@ -1,9 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
+
+- [x] Zaznamenať schválenie U09–U11 a pripraviť náhľady porady U12–U17 s jednotnou vrstvou displeja a opravenou rukou Nox v U16.
+- [ ] Posúdiť U12–U17. Po schválení uzavrieť obrazové návrhy úvodu G1 dvojicou U18–U19 s Chronosom pri počítači. Pri návrate k jeho stolu dodržať G0.2 A a U01.
+
 ## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
 
 - [x] Zaznamenať schválenie U06–U08 a pripraviť náhľady U09–U11 s Elixir, Ember a Aegis.
-- [ ] Posúdiť U09–U11. Po schválení nadviazať poradou od U12 podľa G0.2 C s Volt, Aurorou, Nexus a Nox. Zmenu počtu záujemcov z 12 na 1 vložiť na displej nad Nexus v samostatnej vrstve.
+- [x] Schválené U09–U11. Porada od U12 vrátane vrstvy 12 → 1 je v G1.4.
 - [ ] Pri zajatí Elixir použiť polohu rúk z U09 ako predlohu pre okamih, keď ich rozdelí kryštál.
 
 ## 2026-12-30 – A3.9 · Sada animácií Elixir

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
+
+Zaznamenané schválenie U09–U11. Doplnené [návrhy porady U12–U17](PROLOGUE_2.0.md), samostatná vrstva 12 → 1 pre obidva celky a oprava ruky Nox na kľučke v U16 R2. Hra, strih aj hudba ostávajú nezmenené.
+
 ## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
 
 Používateľ schválil U06–U08. Pripravená [trojica návrhov U09–U11](PROLOGUE_2.0.md) s odovzdaním croissantu a rozdielnymi reakciami na odpoveď Ember. Bez zmeny hry, hudby a pôvodného prológu.
