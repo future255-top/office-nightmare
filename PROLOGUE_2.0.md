@@ -1,8 +1,26 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
+
+**Schválené sú oba interiéry G0.1 R1.** Tri zábery s postavami G0.2 sú návrhy na posúdenie pred výrobou úvodu G1. Vychádzajú zo schválených civilných postáv a záberov V3. V3 zostáva bezo zmeny.
+
+| Záber na schválenie | Postavenie a nadväznosť |
+|---|---|
+| A · Kancelária R2 | Chronos vľavo pri okne píše na klávesnici, pri jeho stoličke je sako. Hex je otočená od dvojice monitorov smerom doprava. Oracle s hrnčekom v ľavej ruke stojí v uličke pri previsnutej rastline. Na pravom okraji sedí Ember pri termoske. Za sklom už vidno poradu, v poradí zo záberu C. Skoršiu skúšku s prázdnou zasadačkou nahrádza R2. |
+| B · Croissant R1 | Protipohľad pri stole s termoskou. Ember vľavo pri notebooku, Elixir stojí uprostred a ľavou rukou podáva polovicu croissantu na obrúsku. Sediaca Aegis na pravej strane sa za ním načahuje pravou rukou. Hodinky má vľavo. Pri zajatí Elixir zopakovať kompozíciu rúk, tentoraz ich rozdelí kryštál. Smiech až po replike „Ročne.“ |
+| C · Porada R1 | Zľava Volt pri zápisníku a zelenej taške vysvetľuje rozdiel, Aurora stojí opretá o stoličku, Nexus počúva za notebookom, Nox vpravo reaguje zdržanlivo. Pri odchode Nox obíde bližší okraj stola k dverám. Priestor na údaj 12 → 1 je v hornej časti displeja nad Nexus. Vložiť samostatne v G1. |
+
+Súkromné PNG prešli kontrolou dekódovania a vizuálnym porovnaním v plnej veľkosti aj v zmenšenom náhľade do 640 × 360 px. Rozdiel jedného pixelu v šírke pri A zohľadniť pri kompozícii do spoločného rámu 16∶9. Dialógy v obraze, pohyb, zvuk, strih aj skúška na telefóne zostávajú otvorené.
+
+| Záber | Rozmery | SHA-256 |
+|---|---|---|
+| A R2 | 1671 × 941 | `14b955a5cc08681cbed412ea0a9d4ba1af088b01dfdd1cbf563fc35f70c031e9` |
+| B R1 | 1672 × 941 | `bc5c2f9eadec60ef26e91d52d50e2b5726c2a93c7278a32e7f3de30ed2e8f447` |
+| C R1 | 1672 × 941 | `24a0a4ead071211248e063c6ec610ba8c4b558ba510a64bac2e2260490124fee` |
+
 ## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
 
-Schválený je plán V4 vrátane úvodného príbehu o kampani na PZP. **Obe súkromné obrazové predlohy R1 čakajú na posúdenie.** Video V3 aj prológ č. 2 ostávajú bez zmeny. Časy pôvodného strihu sú orientačné pre V4. Nová hudba príde po schválení obrazu a načasovania dialógov.
+Schválený je plán V4 vrátane úvodného príbehu o kampani na PZP. **Používateľ schválil obe súkromné obrazové predlohy R1.** Video V3 aj prológ č. 2 ostávajú bez zmeny. Časy pôvodného strihu sú orientačné pre V4. Nová hudba príde po schválení obrazu a načasovania dialógov.
 
 | Pohľad | Čo zachovať pri nadväzujúcich záberoch |
 |---|---|

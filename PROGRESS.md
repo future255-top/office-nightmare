@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
+
+Oba interiéry G0.1 sú schválené. [Tri zábery G0.2](PROLOGUE_2.0.md) predstavujú desať hrdinov v kancelárii a zasadačke. Na posúdenie je kancelária R2 s poradou v pozadí, croissant R1 a porada R1. Bez zmien v hre alebo vo videu.
+
 ## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
 
 Schválený plán [prológu V4](PROLOGUE_2.0.md). Prvé dve samostatné predlohy kancelárie a zasadačky čakajú na posúdenie. Pôvodný prológ V3, súkromná hra a rozpracované animácie Aegis ostávajú bez zmeny.

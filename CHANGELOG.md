@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
+
+Schválené oba interiéry G0.1. Doplnené [návrhy rozmiestnenia postáv G0.2](PROLOGUE_2.0.md). V druhom variante širokého záberu už za sklom prebieha porada a napravo sedí Ember. Návrhy čakajú na posúdenie. Hra, video V3 a zvuk ostávajú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
 
 Zaznamenaný plán [prológu V4](PROLOGUE_2.0.md) a dve súkromné predlohy interiérov bez postáv na schválenie. Bez zmien prehrávania, hudby či nasadenia.

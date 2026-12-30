@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
+
+Záloha `backup/v2-before-prologue-v4-g02-5eb706e1`. Po schválení G0.1 vznikli [tri návrhy G0.2](PROLOGUE_2.0.md). Pri kontrole nadväznosti nahradila prvý záber kancelárie verzia R2 s Ember pri pravom stole a s obsadenou zasadačkou. Overené dekódovanie, rozmiestnenie a náhľad do 640 × 360 px. Po posúdení trojice nadviazať prvou scénou G1. Žiadne nasadenie ani zásah do súbežnej práce na boji.
+
 ## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
 
 Záloha pred zápisom `backup/v2-before-prologue-v4-g0-f799732c`. [Prológ V4](PROLOGUE_2.0.md) má schválený scenár úvodu. Obe súkromné PNG prostredí R1 sa dekódovali pri 1672 × 941 px. Vizuálne porovnané so schváleným V3 aj navzájom. Čakáme na schválenie oboch predlôh. Do hry ani videa sa nezasahovalo.
