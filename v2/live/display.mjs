@@ -1,3 +1,5 @@
+import {formation} from './cues.mjs'
+import {partyStage} from './party.mjs'
 import {cardLines,paintLabels} from './lettering.mjs'
 import {visibleState} from './presentation.mjs'
 import {numerals} from '../../docs/simulations/a33-scene.mjs'
@@ -41,27 +43,27 @@ function block(g,x,y,w,h,top,bottom){
  if(bottom)text(bottom,x+w/2,y+h*.72,21,'#eaf6ff',w-19,false)
  g.restore()
 }
-function bars(g,hp,max){
+function bars(g,hp,max,ids=[0,1,2]){
  const {poly,vert,text}=painter(g,'ruby')
  for(const [i,x] of X.entries()){
   g.save();g.translate(x,648)
   poly([[-113,0],[-100,-14],[100,-14],[113,0],[100,14],[-100,14]],'#130e1b')
   g.clip()
-  const colors=[['#a5eaff','#00a4fa','#064282','#004e91'],['#ff8971','#eb113d','#7d0318','#ad0110'],['#fff394','#ff9811','#a55306','#d57904']]
-  g.fillStyle=vert(-14,28,...colors[i]);g.fillRect(-114,-14,228*hp[i]/max[i],28)
+  const colors=[['#a5eaff','#00a4fa','#064282','#004e91'],['#ff8971','#eb113d','#7d0318','#ad0110'],['#fff394','#ff9811','#a55306','#d57904'],['#b2ffb6','#17d785','#075944','#039673']]
+  g.fillStyle=vert(-14,28,...colors[ids[i]]);g.fillRect(-114,-14,228*hp[i]/max[i],28)
   g.shadowColor='#080210';g.shadowBlur=4
   text(hp[i]+' / '+max[i],0,1,26,'#fff5c9',153)
   g.restore()
  }
 }
-function captions(g){
+function captions(g,ids){
  const {poly,oct,vert,text}=painter(g,'ruby')
  // Reuse the gold frames and replace only their printed interiors.
  g.save()
  for(const [i,x] of [426,818,1241].entries()){
   const w=[69,84,76][i]
   poly([[x-w,608],[x-w+14,593],[x+w-14,593],[x+w,608],[x+w-14,624],[x-w+14,624]],vert(593,31,'#03172b','#06111f','#030914'))
-  text(names[i],x,609,29,'#ffe692',w*2-32)
+  text(names[ids[i]],x,609,29,'#ffe692',w*2-32)
  }
  oct(1406,770,181,81,16,vert(770,81,'#9b4806','#421600','#210c02','#3e1700','#974006'))
  g.shadowColor='#210900';g.shadowBlur=3
@@ -87,7 +89,7 @@ function boss(g,s,a,hp,ward){
  g.restore()
  if(ward)block(g,1047,0,107,37,'◆ '+ward)
  const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
- const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[s.signer]:v.force+' → '+(v.target.length>1?'všetci':names[v.target[0]])
+ const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
  g.save();poly([[1257,11],[1421,11],[1439,28],[1439,51],[1421,65],[1257,65]],vert(11,54,'#280910','#170510','#22090d'))
  text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165);g.restore()
  if(s.fire.length)block(g,978,83,166,43,'Oheň  '+s.fire.join(' + '))
@@ -104,7 +106,7 @@ export function prepared({floor,rig,packed}){
 }
 export function display(make,Path,art,layers){
  const l=prepared(art)
- const face=dialImage(make),actors=stage(make,l,cast(l),face),set=media(art.cards)
+ const face=dialImage(make),actors=art.elixir?partyStage(make,l,art,face):stage(make,l,cast(l),face),set=media(art.cards)
  const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
  v.scale(plate.width/W,plate.height/H)
  let last=null
@@ -115,27 +117,29 @@ export function display(make,Path,art,layers){
  function hud(ui,s,hp,ward){
   const {ctx:{a},key,ult,run}=ui
   const r=run.reward
+  const {order,pos}=ui.ctx.group??=formation(a.slots)
+  const ids=order.map(i=>a.slots[i]),sort=v=>order.map(i=>v[i])
   v.clearRect(0,0,W,H)
   if(r){
    v.drawImage(art.victory,0,0)
    bars(v,r.prize?r.healed:r.before,a.life)
    panel(v,set,r)
-   if(r.before.includes(0)){
+   if(!r.choosing&&r.before.includes(0)){
     const info=nextTeam(r)
-    block(v,355,442,958,67,'Núdzová pomoc',info.give.map((n,i)=>names[i]+" "+info.pool[i].hp+"/"+(info.pool[i].wound?Math.ceil(info.pool[i].max*.75):info.pool[i].max)+(n?" (−"+n+")":" (zranenie)")).join('   ·   '))
+    block(v,355,442,958,67,'Núdzová pomoc',info.party.map(i=>{const n=info.give[i];return names[i]+" "+info.pool[i].hp+"/"+(info.pool[i].wound?Math.ceil(info.pool[i].max*.75):info.pool[i].max)+(n?" (−"+n+")": info.pool[i].wound?" (zranenie)":"")}).join('   ·   '))
    }
    return
   }
-  l.hud(v);captions(v);boss(v,s,a,hp,ward);bars(v,s.life,a.life)
+  l.hud(v);captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
   const target=selectionTarget(ui)
-  guardUI(v,s.sh,s.life.map(n=>n&&['team','ally'].includes(target)?1:0))
+  guardUI(v,sort(s.sh),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0))
   const m=gauge(a,s)
   meter(v,{...m,open:ult!==null},55,579,1.3)
-  for(const [i,x] of [327,707,1132].entries())seal(v,i,x,605,21,i===ult?1:0)
+  for(const [i,x] of [327,707,1132].entries())seal(v,ids[i],x,605,21,order[i]===ult?1:0)
   if(ult!==null&&m.mode==='ready'){
-   const opts=m.choices.map(i=>preview(a,s,i))
+   const opts=m.choices.map(i=>({...preview(a,s,i),i:pos[i]}))
    v.save();v.translate(39,711);v.beginPath();v.rect(0,0,1594,210);v.clip()
-   drawTray(v,art.ulti,opts,ult,1,s.b?'Keeper':'Hydra',target)
+   drawTray(v,art.ulti,opts,pos[ult]??-1,1,s.b?'Keeper':'Hydra',target)
    v.restore()
   }else if(!over(s)){
    drawRow(v,set,snapshot(a,s),{focus:key?a.active(key):'',amount:1})
@@ -167,7 +171,7 @@ export function display(make,Path,art,layers){
    header(s,ui.ctx.a,hp,ward);v.restore()
    last.hp=hp;last.ward=ward
   }
-  if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers)
+  if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers,ui.ctx)
   const loan=a?.id==='r'&&a.paths&&!reduced
   if(layers){
    const numbers=!!a&&!reduced&&a.hits.some(h=>t>=h.at&&t<h.at+.74)
@@ -179,6 +183,6 @@ export function display(make,Path,art,layers){
   if(loan)streams(g,a,t)
   return changed||hit||!!a||!!run.reward
  }
- draw.warm=run=>warmHand(make,face,run)
+ draw.warm=(run,first)=>warmHand(make,face,run,undefined,art.elixir?actors:null,first)
  return draw
 }

@@ -1,17 +1,19 @@
 // Transparent, reusable frames for browsers that cannot present any 2D
 // canvas. No backdrop, enemy, companions, HUD or combat values are baked in.
 import {createRequire} from 'node:module'
+import {fileURLToPath} from 'node:url'
+import {execFileSync} from 'node:child_process'
 import {writeFileSync} from 'node:fs'
-import {cast} from '../lab/a2/cast.js'
-import {lights} from '../lab/a2/currents.js'
+import {partyStage} from './party.mjs'
+import {practices,trial} from './practice.mjs'
 import {streams} from '../../docs/simulations/a32-spell.mjs'
 import {echoBeam} from '../../docs/simulations/a33-sum.mjs'
-import {action,rules} from './combat.mjs'
+import {action,rules,context} from './combat.mjs'
 import {prepared} from './display.mjs'
-import {launch,impact,magic,auxiliary,dialImage} from './effects.mjs'
-import {clipKeys} from './presentation.mjs'
+import {launch,impact,dialImage} from './effects.mjs'
+import {tracks} from './presentation.mjs'
 const {createCanvas:make,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
-const fps=24,scale=.5,edge=2048
+const fps=24,scale=.25,edge=2048
 // Tight bounds keep a travelling projectile from allocating a screen-sized tile.
 function trim(g){
  const {width:w,height:h}=g.canvas
@@ -23,12 +25,12 @@ function trim(g){
  return r<0?null:[x,y,r-x+1,b-y+1]
 }
 function atlas(dir,name,duration,paint){
- const frame=make(836,471),g=frame.getContext('2d')
+ const frame=make(Math.ceil(1672*scale),Math.ceil(941*scale)),g=frame.getContext('2d')
  const sheet=make(edge,edge),v=sheet.getContext('2d')
  const files=[],frames=[]
  let u=2,v0=2,row=0
  function flush(){
-  const file='spells-143/'+name+'-'+files.length+'.webp'
+  const file='spells-15/'+name+'-'+files.length+'.webp'
   const out=make(edge,v0+row+2)
   out.getContext('2d').drawImage(sheet,0,0)
   writeFileSync(dir+'/'+file,out.toBuffer('image/webp',86))
@@ -59,38 +61,44 @@ function example(k,prize='',overrides={}){
  }
  throw Error('Missing fixture: '+k)
 }
-export async function bakeSpells(dir,packed){
- const layers=prepared({packed,rig:await loadImage(dir+'/rig-142.png')})
- const {guard,man,mage}=cast(layers),face=dialImage(make)
+// The rasteriser holds native pixel buffers until its event loop unwinds.
+// Batch the build so the mobile fallback can also be generated on small CI hosts.
+const batch=14
+export function bakeSpells(dir,packed){
+ const clips={}
+ const total=new Set(Array.from(samples(),([,f])=>tracks(f)[0].key)).size
+ for(let first=0;first<total;first+=batch){
+  const out=execFileSync(process.execPath,[fileURLToPath(import.meta.url),'--batch',dir,String(first)],
+   {input:JSON.stringify(packed),encoding:'utf8'})
+  Object.assign(clips,JSON.parse(out))
+ }
+ return {fps,scale,clips}
+}
+if(process.argv[2]==='--batch'&&process.argv[1]===fileURLToPath(import.meta.url)){
+ let raw=''
+ for await(const data of process.stdin)raw+=data
+ process.stdout.write(JSON.stringify(await bakeBatch(process.argv[3],JSON.parse(raw),Number(process.argv[4]))))
+}
+async function bakeBatch(dir,packed,first){
+ const art={packed,rig:await loadImage(dir+'/rig-142.png'),arena:await loadImage(dir+'/arena.webp'),
+  elixir:await loadImage(dir+'/elixir.webp')}
+ const draw=partyStage(make,prepared(art),art,dialImage(make),true)
  const clips={}
  function add(name,duration,draw){
   clips[name]=atlas(dir,name,duration,draw)
  }
- function caster(a){
-  const [key]=clipKeys(a)
+ const seen=new Set()
+ for(const [ctx,a] of samples()){
+  const [{key}]=tracks(a)
+  if(seen.has(key))continue
+  seen.add(key)
+  if(seen.size<=first||seen.size>first+batch)continue
   add(key,a.duration,(g,t)=>{
-   const p=launch(a,t,1.6+t)
-   g.save();g.beginPath();g.rect(0,79,1672,507);g.clip()
-   if(a.owner===1){
-    impact(g,p,a,t)
-    man(g,p.chronos)
-    magic(g,p,a,t,face)
-   }else{
-    const ice=a.owner===0
-    for(const foot of layers.feet.slice(a.owner,a.owner+2))foot(g)
-    if(ice)guard(g,p.aegis);else mage(g,p.ember)
-   }
-   if(t<=.06||t>=a.duration-.18)lights(g,p,[0,1,2].map(i=>i===a.owner))
-   g.restore()
+   draw(g,a.before,a,t,1.6+t,false,null,true,ctx)
    if(a.id==='r')streams(g,a,t)
   })
  }
- for(const rank of [1,2]){
-  for(const e of [1,4])caster(example('a',rank===2?'+a':'',{e}))
-  for(const k of ['r','u'])caster(example(k,rank===2?'+'+k:''))
- }
- for(const direct of [0,1,2,3,4,5])caster(example('u','*u',{direct}))
- for(const marks of [0,1,5])caster(example('!1','',{marks}))
+ if(first)return clips
  // Secondary hits are independent overlays. They play only when present
  // on the resolved action, including a lethal hit which cancels the rest.
  const a=example('u','',{e:2,fire:[4],burn:1})
@@ -104,15 +112,26 @@ export async function bakeSpells(dir,packed){
    impact(g,p,f,t);echoBeam(g,p,f,t)
   })
  }
- // A caster's movement and each trajectory are separate. A dead or
- // unselected hero can never receive another player's shield animation.
- for(const k of ['d','p','!0','!2']){
-  const f=example(k),[name]=clipKeys(f)
-  caster(f)
-  const dest=k==='!0'?[0,1,2]:k==='!2'?[-1]:[-1,0,1,2]
-  for(const i of dest)add(name+'-to-'+(i<0?'boss':i),f.at+.33,(g,t)=>{
-   auxiliary(g,launch(f,t,1.6+t),f,t,[i])
-  })
+ return clips
+}
+
+// Reuse the live spell at build time. Store separate poses only where the
+// caster moves, and separate destinations only for actual targeted effects.
+export function* samples(){
+ for(const [hero,team] of [[0,0],[1,0],[2,0],[3,3],[1,1],[2,1]]){
+  for(const id of [...practices[hero],'ult']){
+   const aims=['l','t','v','C','E'].includes(id)?[0,1,2]:[0]
+   const cases={C:[0,1],x:[-1,0,1,2,3],a:[1,4],B:[0,1,2,3,4,5],ult:hero===1?[0,1,5]:[0]}
+   for(const rank of id==='ult'||id==='B'?[1]:[1,2])for(const opt of cases[id]||[0]){
+    const {run,slot}=trial(hero,id,rank,id==='x'&&opt===3,team),ctx=context(run),s=run.s
+    if(id==='x'&&opt!==3)s.life=ctx.a.life.map((hp,i)=>i===opt?hp-6:hp)
+    if(id==='a')s.e=opt
+    if(id==='u'){s.burn=0;s.fire=[]}
+    if(id==='B')s.direct=opt
+    if(id==='ult'&&hero===1)s.marks=opt
+    if(id==='C'&&!opt){s.t=0;s.target=[0]}
+    for(const i of aims)yield [ctx,action(ctx,s,slot,i)]
+   }
+  }
  }
- return {fps,scale,clips}
 }

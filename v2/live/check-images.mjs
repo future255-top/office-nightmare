@@ -57,4 +57,10 @@ for(let seed=1;seed<=20;seed++){
   assert.equal(frame(advance({...r,reward:t})),5)
  }
 }
+import {samples} from './bake-spells.mjs'
+for(const [ctx,fx] of samples()){
+ const run={team:[0,1,2,3].find(i=>prize.active({team:i}).join()===ctx.a.slots.join()),s:fx.after}
+ frame(run,{ctx,fx})
+ frame(run,{ctx,ult:fx.owner})
+}
 console.log('Native image state checks',seq)

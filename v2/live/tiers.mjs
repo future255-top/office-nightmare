@@ -23,4 +23,4 @@ for(const left of companions)for(const right of companions){
   }
  }
 }
-console.log(cases,'timing checks with interchangeable identity labels. Only the starting formation has live artwork.')
+console.log(cases,'timing checks with interchangeable identity labels. All four formations use the same timing.')

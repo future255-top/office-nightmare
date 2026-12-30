@@ -26,14 +26,15 @@ test('A missing image rejects, then a fresh request can succeed without decode()
  class Image{
   set src(value){
    this.naturalHeight=this.naturalWidth=32
-   queueMicrotask(()=>broken&&value.endsWith('cards-145.webp')?this.onerror():this.onload())
+   queueMicrotask(()=>broken&&value.endsWith('cards-15.webp')?this.onerror():this.onload())
   }
   removeAttribute(){}
  }
- await assert.rejects(battleImages(Image),/cards-145/)
+ await assert.rejects(battleImages(Image),/cards-15/)
  broken=false
  const art=await battleImages(Image)
- assert.equal(Object.keys(art).length,5)
+ assert.deepEqual(Object.keys(art).sort(),Object.keys(artwork.canvas).sort())
+ assert(art.office&&art.arena&&art.elixir)
  assert(art.floor&&art.rig&&art.victory&&art.ulti&&art.cards)
 })
 test('A non-responding resource cannot block the game indefinitely',async()=>{
@@ -76,6 +77,6 @@ test('The independent image mode can load when the original card atlas and rig c
  }
  const art=await battleImages(Image,artwork.images)
  assert(art.figures&&art.floor&&art.cards&&art.victory)
- assert(!paths.some(path=>/rig-|cards-145|ulti/.test(path)))
+ assert(!paths.some(path=>/rig-|cards-15|ulti/.test(path)))
  assert.equal(paths.length,4)
 })

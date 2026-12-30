@@ -1,6 +1,8 @@
 import roster from "../src/art/menu/roster-r3.png"
 import {askGame,storyFrame} from '../src/story-menu.js'
-import {action,cards,dealt,finish,context,advance,prize,over,names,heroes,byKey} from './combat.mjs'
+import {action,cards,dealt,finish,context,advance,chooseTeam,lineups,prize,over,names,heroes,byKey} from './combat.mjs'
+import {formation} from './cues.mjs'
+import {trial,practices} from './practice.mjs'
 import {display,W,H} from './display.mjs'
 import {bindBoard,handTap,takePending,ultiTap} from './input.mjs'
 import {battleLayers} from './layers.mjs'
@@ -42,9 +44,14 @@ export function install({packed,book,audio,full,story,restore}){
   bindBoard(canvas,readBoard,onTap)
   canvas.addEventListener('contextlost',lost)
  }
- let fps='v14.5'
+ let fps='v15.0'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
+ let lesson=null
+ const controls=el('div',wrap,null,'tools15')
+ controls.hidden=true
+ btn(controls,'Kúzla',()=>chooseSpell(lesson.hero,lesson.hot,lesson.team))
+ btn(controls,'Znova',repeat)
  const q=new URLSearchParams(location.search)
  const still=q.has('still')
  const motionKey='office-nightmares:14:motion'
@@ -70,26 +77,27 @@ export function install({packed,book,audio,full,story,restore}){
   const watch=!stopped()
   clock.schedule(images&&watch?book.fps:0,track,watch&&!images,last)
  }
- const buttonLabel='Súboj  ·  v14.5'
+ const buttonLabel='Súboj  ·  v15.0'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
+ btn(home,'Kúzla',()=>chooseSpell(),'menu-music train15')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v14.5')
+  cont.setAttribute('aria-label','Pokračovať v hre v15.0')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.5':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v15.0':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
  }
  function show(title,message){
-  panel.hidden=false;box.replaceChildren();el('h2',box,title)
+  controls.hidden=true;box.className='';panel.hidden=false;box.replaceChildren();el('h2',box,title)
   if(message)el('p',box,message)
  }
- function close(){panel.hidden=true;last=0;displayAt=0;paint();if(active)schedule()}
+ function close(){panel.hidden=true;controls.hidden=!lesson;last=0;displayAt=0;paint();if(active)schedule()}
  function hide(){
-  active=false;auto=null;wrap.hidden=true;home.inert=false;canvas.hidden=false
+  active=false;auto=null;lesson=null;controls.hidden=true;wrap.hidden=true;home.inert=false;canvas.hidden=false
   clock.stop();panel.hidden=true
   sound(()=>audio.setScene('menu'));refresh()
  }
@@ -107,7 +115,7 @@ export function install({packed,book,audio,full,story,restore}){
   g.save()
   let complete
   try{g.scale(surface.width/W,surface.height/H);complete=draw(g,ui,totalTime,track)
-   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v14.5  ·  Pokoj  Ⅱ':fps
+   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v15.0  ·  Pokoj  Ⅱ':fps
    if(layers)layers.label(ui.run.reward?'':label)
    else if(!ui.run.reward){
     g.fillStyle='#061730e8';g.fillRect(25,92,245,40)
@@ -200,7 +208,7 @@ export function install({packed,book,audio,full,story,restore}){
   finally{busy=false}
  }
  function resetStats(){
-  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.5  ·  FPS'
+  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v15.0  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -213,7 +221,7 @@ export function install({packed,book,audio,full,story,restore}){
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v14.5   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
+  fps='v15.0   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
   late=false
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
@@ -224,15 +232,70 @@ export function install({packed,book,audio,full,story,restore}){
   return Math.round(avg)+label+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v14.5',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v15.0',summary)
   const names={a:'Absolútna hodnota',r:'Požičaný čas',u:'Súčet hodnôt',B:'Časová ozvena','!1':'Veľká uzávierka'}
   el('p',box,images||assisted?'Najdlhší interval medzi krokmi animácie':'Najdlhší interval medzi snímkami')
   for(const [id,title] of Object.entries(names))el('div',box,title+'   ·   '+Math.round(worst.get(id)||0)+' ms')
   el('p',box,(images?'Animované snímky · 24 snímok/s':'Rozlíšenie '+surface.width+' × '+surface.height)+'  ·  bez zápisu do kampane')
   btn(box,'Opakovať',benchmark);btn(box,'Hrať',()=>resume(true));btn(box,'Menu',hide)
  }
+ function explore(hero,spell,rank=1,hot=false,team=hero===3?3:0){
+  if(busy)return
+  lesson=trial(hero,spell,rank,hot,team)
+  launch(lesson.run,true)
+ }
+ function repeat(){
+  const {hero,spell,rank,hot,team}=lesson
+  explore(hero,spell,rank,hot,team)
+ }
+ function chooseSpell(hero=1,hot=false,team=hero===3?3:0){
+  if(busy)return
+  active=false;auto=null;clock.stop();wrap.hidden=false;home.inert=true;canvas.hidden=true
+  show('Skúška kúziel','Kúzlo je vybrané vopred. Ťukni na bossa alebo spojenca. Postup v kampani sa nezmení.')
+  box.className='lessons15'
+  const tabs=el('nav',box)
+  for(const [id,title] of names.entries()){
+   const tab=btn(tabs,title,()=>chooseSpell(id))
+   tab.style.color=heroes[id].color
+   tab.setAttribute('aria-pressed',String(id===hero))
+  }
+  const fire=(k,rank=1)=>()=>explore(hero,k,rank,hot,team)
+  const grid=el('div',box,null,'choices15')
+  for(const k of practices[hero]){
+   const cell=el('div',grid)
+   const {name}=byKey.get(k)
+   el('strong',cell,name)
+   for(const [i,n] of ['I','II'].entries())
+    btn(cell,n,fire(k,i+1)).setAttribute('aria-label',name+' '+n)
+  }
+  const h=heroes[hero],powers=el('div',box,null,'powers15')
+  btn(powers,'Pasívna  ·  '+h.passive,fire('passive'))
+  btn(powers,'Ulti  ·  '+h.title,fire('ult'),'ultimate15')
+  const foot=el('footer',box)
+  btn(foot,'Hlavné menu',hide)
+  if(hero===3){
+   btn(foot,'Nahrádza  ·  '+names[team-1],()=>chooseSpell(3,hot,team%3+1))
+   btn(foot,hot?'Sérum  ·  Horenie':'Sérum  ·  Bez ohňa',()=>chooseSpell(3,!hot,team))
+  }
+  if(reduced())btn(foot,'Zapnúť animácie',()=>{
+   choice='full'
+   try{localStorage.setItem(motionKey,choice)}catch{}
+   chooseSpell(hero,hot,team)
+  })
+ }
+ function chooseLineup(){
+  const r=ui.run.reward
+  show('Elixir je zachránená','Vyber trojicu do ďalšieho súboja. Podľa nej dostaneš na výber karty.')
+  box.className='lineup15'
+  for(const team of lineups(r)){
+   const next=chooseTeam(r,team)
+   const label=[...prize.active(next)].sort().map(id=>names[id]).join('  ·  ')
+   btn(box,label,()=>{ui.run.reward=next;ui.seq++;keep();close()})
+  }
+ }
  function reset(run){
   ui={run,ctx:context(run),key:null,info:null,fx:null,seq:ui.seq+1,ult:null,reduced:reduced()}
+  if(run===lesson?.run&&!lesson.started){ui.key=lesson.key;ui.ult=lesson.ult}
   track=0
  }
  function benchmark(){launch(dealt(),true,true)}
@@ -245,19 +308,21 @@ export function install({packed,book,audio,full,story,restore}){
   if(busy)return
   busy=true;active=false;clock.stop()
   wrap.hidden=false;home.inert=true;canvas.hidden=false
-  temporary=temp;auto=test?[...testSteps]:null
+  if(!run.training)lesson=null
+  temporary=temp||!!run.training;auto=test?[...testSteps]:null
   totalTime=0
   show('Office Nightmares','Pripravujem bojisko…')
   sound(()=>audio.unlock())
   try{
    reset(run);resetStats()
    await mount()
-   if(!primed&&draw&&!ui.reduced&&!run.reward&&!over(run.s)){
+   if((!primed||lesson?.ult!=null)&&draw&&!ui.reduced&&!run.reward&&!over(run.s)){
     primed=true
-    try{draw.warm(run)}catch(e){console.warn('Príprava prvého kúzla',e.message)}
+    try{draw.warm(run,lesson?.slot)}catch(e){console.warn('Príprava prvého kúzla',e.message)}
    }
    active=true
-   panel.hidden=true;keep()
+   panel.hidden=true;controls.hidden=!lesson;keep()
+   if(run.reward?.choosing)chooseLineup()
    schedule()
    sound(()=>audio.setScene('battle'))
    if(over(run.s)&&!run.reward)terminal()
@@ -278,8 +343,13 @@ export function install({packed,book,audio,full,story,restore}){
      if(delayed)assisted=late=true
      stats(dt,now);track+=elapsed
      if(ui.fx&&track>=ui.fx.duration){
-      ui.fx=null;track=0;ui.seq++;finish(ui.run);keep()
-      if(over(ui.run.s)&&!ui.run.reward)terminal()
+      const response=ui.fx.demonstrate
+      ui.fx=null;track=0;ui.seq++
+      if(!lesson)finish(ui.run)
+      keep()
+      if(ui.run.reward?.choosing)chooseLineup()
+      else if(over(ui.run.s)&&!ui.run.reward)terminal()
+      else if(response&&!ui.next&&!ui.key)cast('end')
       else takePending(ui,cast)
      }
      if(auto&&!ui.fx&&track>(auto.length===testSteps.length?.72:.15)){
@@ -299,6 +369,10 @@ export function install({packed,book,audio,full,story,restore}){
   if(ui.fx)return false
   const f=action(ui.ctx,ui.run.s,k,aim)
   if(!f)return false
+  if(lesson?.passive&&lesson.hero!==1&&k===lesson.slot&&!lesson.played){
+   lesson.played=true;f.demonstrate=true
+  }
+  if(lesson)lesson.started=true
   ui.fx=f;ui.next=null;ui.run.s=f.after;ui.seq++;ui.key=null;ui.ult=null;ui.info=null;track=0
   ui.reduced=reduced()
   if(images||still&&!auto)last=0
@@ -314,6 +388,7 @@ export function install({packed,book,audio,full,story,restore}){
   }else keep()
  }
  function terminal(){
+  if(lesson)return chooseSpell(lesson.hero,lesson.hot,lesson.team)
   const win=!ui.run.s.boss
   show(win?'Víťazstvo':'Porážka',win?'Obaja bossovia sú porazení.':'Zostava padla. Skús inú taktiku.')
   if(!win)btn(box,'Zopakovať súboj',()=>{
@@ -323,10 +398,11 @@ export function install({packed,book,audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v14.5',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v15.0',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
-  btn(box,'Znova merať',benchmark)
+  if(lesson)btn(box,'Znova',repeat)
+  else btn(box,'Znova merať',benchmark)
   if(!auto&&!ui.fx&&!ui.run.reward){
    btn(box,ui.reduced?'Zapnúť animácie':'Obmedziť pohyb',setMotion)
    btn(box,images?'Živé efekty':'Animované snímky',()=>{
@@ -353,7 +429,10 @@ export function install({packed,book,audio,full,story,restore}){
    }
    if(x>1228&&y>778&&r.out)doIt('confirm')
   }else{
-   if(x<437&&y>829)doIt('filter',[0,1,2,null][r.filter==null?0:r.filter+1])
+   if(x<437&&y>829){
+    const filters=[...prize.active(r),null]
+    doIt('filter',filters[(filters.indexOf(r.filter)+1)%filters.length])
+   }
    if(x>435&&x<526)doIt('page',-1)
    if(x>1199&&x<1299)doIt('page',1)
    const j=at.findIndex(z=>Math.abs(x-z)<79)
@@ -389,7 +468,7 @@ export function install({packed,book,audio,full,story,restore}){
    return
   }
   if(ui.key)return handTap(ui,slot,x,y,cast)
-  const i=x<620?0:x<1037?1:2
+  const i=a.slots[formation(a.slots).order[x<620?0:x<1037?1:2]]
   if(x>1150&&y<84){ui.info=['Nasledujúci ťah',a.intent(s).fortify?'Štít zastaví útok, ak ho neprerušíš.':'Po skončení ťahu boss zaútočí na označený cieľ.'];return}
   if(y>=318&&x>282&&x<1427)ui.info=[names[i]+'  ·  '+heroes[i].passive,heroes[i].trigger.join(' ')]
  }
@@ -414,6 +493,7 @@ export function install({packed,book,audio,full,story,restore}){
     el('h3',cell,names[i]);el('div',cell,heroes[i].passive)
    }
    if(saved?.rescue)el('p',box,'Prvá záchrana  ·  '+saved.rescue)
+   if(saved?.rescue==='Elixir'&&(saved.reward||saved.s.b))el('p',box,'Elixir  ·  '+heroes[3].passive+'  ·  '+heroes[3].title)
   }else if(type==='map'){
    const won=saved?saved.s.b+Number(!saved.s.boss):0
    el('p',box,'Postup  ·  '+won+' / 2 dostupných bossov')
@@ -426,7 +506,7 @@ export function install({packed,book,audio,full,story,restore}){
   }else{
    el('p',box,'Vyber kartu a potom cieľ. Každý ťah máš päť kariet a štyri energie. Ulti stojí dve energie a môžeš ju použiť raz za súboj. Po výbere ulti ťukni na bossa pri útoku alebo na živého spojenca pri ochrane tímu.')
    const list=el('div',box,null,'list14')
-   for(const i of [0,1,2]){
+   for(const i of [0,1,2,3]){
     const section=el('section',list)
     el('h3',section,names[i])
     el('p',section,heroes[i].trigger.join(' '))
@@ -439,7 +519,7 @@ export function install({packed,book,audio,full,story,restore}){
  async function fresh(){
   if(busy)return
   busy=true
-  if(read()&&!await askGame('Doterajší postup vo verzii 14 sa vymaže.','Nová hra')){busy=false;return}
+  if(read()&&!await askGame('Doterajší postup v kampani sa vymaže.','Nová hra')){busy=false;return}
   home.inert=true;wrap.hidden=false;canvas.hidden=true
   show('Prvá záchrana','Načítavam prológ…')
   const chapter=storyFrame()
@@ -482,5 +562,7 @@ export function install({packed,book,audio,full,story,restore}){
  },true)
  refresh();requestAnimationFrame(refresh)
  if(q.get('test')==='fps')benchmark()
- else if(q.has('boj')||/\/boj(?:-14[2345])?\.html$/.test(location.pathname))resume(true)
+ else if(q.get('test')==='kuzla')chooseSpell()
+ else if(q.get('test')==='chronos')explore(1,'ult')
+ else if(q.has('boj')||/\/boj(?:-14[2345]|-15)?\.html$/.test(location.pathname))resume(true)
 }

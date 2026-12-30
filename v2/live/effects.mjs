@@ -1,3 +1,4 @@
+import {zodiac,toll} from './meridian.mjs'
 import {targets} from './presentation.mjs'
 import {spell as absoluteSpell} from '../../docs/simulations/a31-spell.mjs'
 import {sample} from '../lab/a2/tracks.js'
@@ -83,7 +84,7 @@ export function auxiliary(g,p,a,t,recipients=targets(a)){
   else if(before.life[i])burst(g,src,pos[i],t,at,ice?'#16aeff':color,id==='!0')
  }
 }
-function keeper(g,p,time,face){
+export function keeper(g,p,time,face){
  const [x,y]=p.hydra.crest
  g.save();g.translate(x,y-38);g.scale(.92,.92)
  g.shadowColor='#ad47ff';g.shadowBlur=22
@@ -113,7 +114,7 @@ export function impact(g,p,a,t){
   case 'a':absolute.light(g,p,t,a.rank);absolute.rupture(g,p,t,a.rank);break
   case 'u':fire.brands(g,p,a,t);fire.impact(g,p,a,t);break
   case 'B':glass.rupture(g,p,a,t);break
-  case '!1':ultimate.fracture(g,p,a,t);break
+  case '!1':if(a.wide)toll(g,p,a,t);ultimate.fracture(g,p,a,t);break
  }
 }
 export function magic(g,p,a,t,face){
@@ -130,7 +131,7 @@ export function magic(g,p,a,t,face){
    break
   case 'u':bind(g,p,a,t);echoBeam(g,p,a,t);break
   case 'B':glass.castEcho(g,p,a,t);echoBeam(g,p,a,t);break
-  case '!1':ultimate.invoke(g,p,a,t);break
+  case '!1':if(a.wide)zodiac(g,p,a,t);ultimate.invoke(g,p,a,t);break
   default:auxiliary(g,p,a,t)
  }
 }

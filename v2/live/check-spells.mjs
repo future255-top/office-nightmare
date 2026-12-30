@@ -5,19 +5,19 @@ import {createRequire} from 'node:module'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {copyFileSync,mkdtempSync,mkdirSync,readFileSync,rmSync} from 'node:fs'
-import {bakeSpells} from './bake-spells.mjs'
+import {bakeSpells,samples} from './bake-spells.mjs'
 import {action,rules} from './combat.mjs'
 import {tracks} from './presentation.mjs'
 const {createCanvas,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 const dest=resolve(process.argv[2]||'dist-pwa')
 const path=f=>join(dest,'combat14',f)
 const temp=mkdtempSync(join(tmpdir(),'office-spell-check-'))
-const worker=readFileSync(join(dest,'sw.js'),'utf8')
 let tiles=0,pages=0,casts=0
 try{
- mkdirSync(join(temp,'spells-143'))
- copyFileSync(path('rig-142.png'),join(temp,'rig-142.png'))
+ mkdirSync(join(temp,'spells-15'))
+ for(const f of ['rig-142.png','arena.webp','elixir.webp'])copyFileSync(path(f),join(temp,f))
  const book=await bakeSpells(temp,JSON.parse(readFileSync(path('rig-142.json'))))
+ const worker=readFileSync(join(dest,'sw.js'),'utf8')
  const ctx=createCanvas(2048,2048).getContext('2d')
  for(const [key,clip] of Object.entries(book.clips)){
   assert(clip.files.length>0&&clip.frames.some(Boolean),key)
@@ -55,6 +55,7 @@ try{
   assert(book.clips[layers[0].key].frames.every(Boolean),fx.id)
   casts++
  }
+ for(const [,fx] of samples())verify(fx)
  for(const prize of ['','+a','+r','+u','*a','*r','*u','*v','*g','+d','*p','*w','*h']){
   const battle=rules(prize)
   for(const t of [0,1])for(let seed=1;seed<=12;seed++){

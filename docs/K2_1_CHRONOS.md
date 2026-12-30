@@ -63,10 +63,10 @@ Schválená sila je 2 × 8 pri získaní. Hodnota 2 × 9 z K1.5 patrí do II. Pr
 
 | Karta | Návrh a vlastná ilustrácia | Interná skúška | Vizuálne schválenie | Animácia A3 | Integrácia |
 |---|---|---|---|---|---|
-| Absolútna hodnota | pripravené | prešla | schválené | námet | čaká |
-| Náhodná vzorka | pripravené | prešla | schválené | námet | čaká |
-| Súčet hodnôt | pripravené | prešla | schválené | [A3.3 schválené](A3_3_SUCET_HODNOT.md) | čaká |
-| Maticový súčin | pripravené | prešla | schválené | námet | čaká |
+| Absolútna hodnota | pripravené | prešla | schválené | [schválené](A3_1_R2.md) | [v15.0](PWA_V15.md) |
+| Požičaný čas | pripravené | prešla | schválené | [schválené](A3_2_POZICANY_CAS.md) | [v15.0](PWA_V15.md) |
+| Súčet hodnôt | pripravené | prešla | schválené | [schválené](A3_3_SUCET_HODNOT.md) | [v15.0](PWA_V15.md) |
+| Časová ozvena | pripravené | prešla | schválené | [schválené](A3_4_CASOVA_OZVENA.md) | [v15.0](PWA_V15.md) |
 
 Všetky ID, ceny, ciele, príznak štartovnej karty a väzby na ilustrácie rešpektujú existujúci katalóg. V simulácii sa používajú krátke kľúče a, r, u, B. Nesmú sa ukladať ako nové ID. Pri neskoršom prenose zohľadniť verziu pravidiel rozbehnutého súboja a prehrávania. Archívne výsledky sa nesmú spätne prepočítať. K1.5 až K1.6.1 majú nezmenené predvolené hodnoty.
 

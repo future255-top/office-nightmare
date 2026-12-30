@@ -45,7 +45,9 @@ test('Support bursts track the actual living recipients, including covering fire
  const f={id:'v',owner:0,aim:2,before}
  assert.deepEqual(targets(f),[2])
  assert.deepEqual(targets({...f,id:'A'}),[0])
- assert.deepEqual(clipKeys({...f,id:'!0'}),['aegis-ult','aegis-ult-to-0','aegis-ult-to-2'])
+ assert.deepEqual(targets({...f,id:'!0'}),[0,2])
+ assert.deepEqual(clipKeys({...f,id:'!0'}),['cast-ult0'])
+ assert.deepEqual(clipKeys({...f,rank:2,pos:[2,0,1]}),['cast-v-2-1'])
  assert.deepEqual(targets({...f,id:'C',after:before}),[-1])
  assert.deepEqual(targets({...f,id:'C',after:{sh:[0,0,4]}}),[-1,2])
 })
@@ -64,7 +66,7 @@ test('Chronos uses distinct spells, tiers and resolved secondary hits only',()=>
 test('A slow image holds the current pose. Repeated timestamps pause without drifting.',async t=>{
  const nodes=[],root={append:n=>nodes.push(n)},hero={style:{}}
  const old=globalThis.document
- globalThis.document={createElement:()=>({style:{},setAttribute(){}})}
+ globalThis.document={createElement:()=>({style:{},setAttribute(){},replaceChildren(n){this.image=n}})}
  t.after(()=>{if(old)globalThis.document=old;else delete globalThis.document})
  const book={fps:24,scale:.5,clips:{loan1:{files:['a','b'],frames:[
   [0,309,140,110,152,2,2],[1,311,145,120,143,12,8]
@@ -72,15 +74,17 @@ test('A slow image holds the current pose. Repeated timestamps pause without dri
  const {promise,resolve}=Promise.withResolvers()
  const clip=player(book,{id:'r',rank:1},root,hero,()=>promise)
  clip.show(0);assert(clip.waiting());assert.equal(nodes.length,0)
- const img={src:'a',naturalWidth:2048,naturalHeight:500}
+ const img={src:'a',style:{},naturalWidth:2048,naturalHeight:500}
  resolve({a:img,b:{...img,src:'b'}});await clip.ready
  clip.show(0);assert(!clip.waiting())
  assert.equal(hero.style.visibility,'hidden')
+ assert.equal(nodes[0].image,img)
  const first={...nodes[0].style}
  clip.show(0);assert.deepEqual(nodes[0].style,first)
  clip.show(1/24)
  assert.equal(nodes.length,1)
- assert.equal(nodes[0].style.backgroundImage,'url("b")')
+ assert.equal(nodes[0].image.src,'b')
+ assert.equal(nodes[0].image.style.left,'-10%')
  assert(!/NaN|Infinity/.test(JSON.stringify(nodes)))
  clip.show(1);assert.equal(hero.style.visibility,'')
 })

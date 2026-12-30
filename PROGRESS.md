@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
+
+Schválená bola aj sada Elixir R1. V [súkromnej v15.0](docs/PWA_V15.md) sú zapojené všetky štyri sady a výraznejšia Veľká uzávierka R2. V menu otvor Kúzla alebo priamo `/boj-15.html?test=chronos`. Skúška je oddelená od uloženého súboja. Pred odmenou po záchrane Elixir sa dá vybrať zostava.
+
+Ďalej vyhodnotiť ostrý test v telefóne, najmä prvé spustenie, Znova a návrat po snímke obrazovky. Nasledujúci vývojový blok je A4 pre bossov. Samostatná práca na prológu V4 pokračuje podľa vlastných záznamov.
+
 ## 2026-12-30 – 8A · Architekt a ľudská chyba
 
 V [pláne príbehu](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je zaznamenaný konflikt medzi Architektom a hrdinami, ktorí chcú zachrániť svojich kolegov. PZP zostáva v úvode V4. U18–U19 čakajú na posúdenie.

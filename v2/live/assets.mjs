@@ -21,7 +21,7 @@ for(const [n,set] of sets.entries()){
  for(const original of set.cards){
   const key=original.key,c=byKey.get(key)
   for(const mode of [0,1,2]){
-   const rank=1+Number(c.starter&&mode!==0)
+   const rank=1+Number(mode===1||c.starter&&mode===2)
    let art=atlas, tile=c.tile
    const special={r:badgeArt,B:cardArt,d:bashArt}[key]
    if(special){art=createCanvas(768,512);special(art.getContext('2d'),rank);tile=0}
@@ -35,7 +35,7 @@ for(const [n,set] of sets.entries()){
   i++
  }
 }
-save('cards-145',sheet,96)
+save('cards-15',sheet,96)
 if(process.argv[3]==='--cards-only')process.exit(0)
 for(const [name,file] of [['arena','bojisko-R2.1'],['victory','vitazstvo-R2.2']]){
  const pic=await loadImage('../visuals/'+file+'.png'),c=createCanvas(pic.width,pic.height)

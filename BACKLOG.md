@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
+
+- [x] Porovnať všetky štyri ulti v rovnakej mierke, zvýrazniť Veľkú uzávierku a ponechať čas zásahu, silu aj cenu.
+- [x] Po schválení Elixir nasadiť animácie štvorice v [súkromnej v15.0](docs/PWA_V15.md). Pridať opakovateľnú skúšku a zachovať uloženú kampaň.
+- [ ] Vyhodnotiť vzhľad R2 na telefóne a porovnať prvé a opakované zoslanie pri všetkých štyroch ulti, FPS po snímke obrazovky a správanie po návrate do hry.
+- [ ] Overiť celú cestu cez prológ, výhru, výmenu člena a odmenu na fyzickom telefóne aj v nainštalovanej PWA. Preveriť náhradné snímky pri padlom spojencovi.
+
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 - [x] Zaznamenať schválenie U12–U17 s U16 R2 a pripraviť U18–U19 a súhrnný prehľad U01–U19.
@@ -19,8 +26,8 @@
 ## 2026-12-30 – A3.9 · Sada animácií Elixir
 
 - [x] Pripraviť [ukážky Elixir R1](docs/A3_9_ELIXIR.md) pre obe úrovne štyroch kariet, pasívku a ulti. Skontrolovať zvoleného príjemcu, zostatok na štít, horenie a prechod do ďalšieho ťahu.
-- [ ] Získať vizuálne schválenie pre Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, Druhú dávku a Núdzovú obnovu. Po schválení preveriť pokrytie 16 kariet a štyroch ulti.
-- [ ] Pri samostatnom zapojení po záchrane Elixir overiť voľbu v prológu, zostavy, zhodu mien, cien a cieľov s pravidlami, štíty aj pasívku pri páde spojenca. Preveriť uloženie, oba vykresľovače, obmedzený pohyb, dotyky aj výkon na telefóne.
+- [x] Používateľ schválil Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, Druhú dávku a Núdzovú obnovu. Pokrytie štvorice je v A3.10.
+- [x] Zapojenie Elixir vrátane voľby zostavy, liečenia a odmeny je v A3.10. Skúška na fyzickom telefóne zostáva otvorená vyššie.
 
 ## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
 
@@ -36,7 +43,7 @@
 
 - [x] Pripraviť [spoločnú ukážku Ember R1](docs/A3_8_EMBER.md) s oboma úrovňami kariet, pasívnou schopnosťou a ulti. Oddeliť zapálenie od spotreby dávky, ukázať odplatu za tri úplné bloky a rozlíšiť Krycí oheň s ochranou aj bez nej.
 - [x] Používateľ schválil Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a Kolaps serverovne v sade Ember R1.
-- [ ] Pri samostatnom zapojení Ember zosúladiť gesto s číslami, kapacitou horenia, blokmi a odplatou. Overiť ďalšie zostavy, spotrebu viacerých dávok, poslednú energiu pri Nadčase, ciele po vyradení spojenca, oba režimy vykresľovania, obmedzený pohyb, dotyky aj výkon na telefóne.
+- [x] Zapojenie Ember vrátane horenia a reakcie na blok je v A3.10. Skúška na fyzickom telefóne zostáva otvorená vyššie.
 
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
 
@@ -56,13 +63,13 @@
 
 - [x] Na žiadosť používateľa pripraviť [spoločnú ukážku](docs/A3_7_AEGIS.md) zostávajúcich animácií Aegis. Ukázať obe úrovne kariet, skutočné prevzatie útoku na spojenca, pasívnu schopnosť a odraz pri ulti. Zastupovanie II označiť ako skúšku.
 - [x] Používateľ schválil Úder štítom, Záložnú kópiu, Zastupovanie, Pamäť kryštálu a Nedobytný archív v sade Aegis R1.
-- [ ] Pri samostatnom zapojení Aegis zosúladiť stav štítov, zásah, zmenu cieľa, začiatok ťahu a odraz. Overiť iné zostavy, vyradenie hrdinu, oba režimy vykresľovania, obmedzený pohyb, dotyky aj výkon na telefóne.
+- [x] Zapojenie Aegis vrátane prevzatia útoku a odrazu je v A3.10. Skúška na fyzickom telefóne zostáva otvorená vyššie.
 
 ## 2026-12-30 – A3.6 · Aegis a Validácia dát
 
 - [x] Pripraviť [samostatnú animáciu R1](docs/A3_6_VALIDACIA_DAT.md) pre ochranu seba aj spojencov. Skontrolovať obe úrovne, ukotvenie na dlani, správny cieľ, návrat do postoja a obmedzený pohyb.
 - [x] Používateľ schválil Validáciu dát R1. Úder štítom je súčasťou A3.7.
-- [ ] Pri samostatnom zapojení nahradiť všeobecný efekt karty `v`, zosúladiť pripísanie štítu so zelenou značkou a overiť oba režimy animácií, nové zostavy a výkon na telefóne.
+- [x] Zapojenie Validácie dát s cieľom podľa aktuálnej zostavy je v A3.10. Skúška na fyzickom telefóne zostáva otvorená vyššie.
 
 ## Vizuál všetkých obrazoviek
 

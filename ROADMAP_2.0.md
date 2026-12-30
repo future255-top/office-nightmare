@@ -2,13 +2,13 @@
 
 ## Postup po v14.5
 
-Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. [Celá sada Aegis](docs/A3_7_AEGIS.md) je schválená. Používateľ schválil aj [animácie Ember](docs/A3_8_EMBER.md). Na vizuálne posúdenie sú pripravené [ukážky Elixir](docs/A3_9_ELIXIR.md). Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
+Aktuálny stav k 30. 12. 2026 je v [súkromnej v15.0](docs/PWA_V15.md). Všetky štyri sady sú dostupné v súbojoch aj v skúške Kúzla. Pravidlá a poradie ďalších blokov zostávajú zachované.
 
 ### Poradie vývoja
 
 | Krok | Blok | Čo pripravíme a overíme |
 |---|---|---|
-| 1 | Animácie hrdinov · A3 | Posúdiť animácie Elixir, skontrolovať pokrytie celej štvorice a po schválení postupne zapájať jednotlivé sady. |
+| 1 | Animácie hrdinov · A3 | [A3.10](docs/PWA_V15.md) je nasadený. Získať spätnú väzbu z telefónu na R2 a všetky štyri sady. |
 | 2 | Animácie bossov · A4 | Doladiť útoky z jednotlivých hláv Hydry, ochranu a prerušenie. Overiť finálny vzhľad Keepera, arénu, pózy, fázy a načasovanie útokov. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie. |
 | 3 | Víťazstvo a odmeny · A5 | Prepojiť porážku bossa, víťazstvo a odmeny R2.2 bez zmeny mierky postáv. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. |
 | 4 | Zvuk · A5 | Zladiť zvuky, hlasy a hudbu s pohybom, zásahmi, pauzou a návratom do menu. |

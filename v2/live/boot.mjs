@@ -6,8 +6,8 @@ export function within(promise,ms,message){
 }
 
 export const artwork={
- canvas:{floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-145.webp',victory:'victory.webp',ulti:'ulti.webp'},
- images:{floor:'floor-142.webp',figures:'figures-142.webp',cards:'deck-145.webp',victory:'victory.webp'}
+ canvas:{office:'office.webp',arena:'arena.webp',elixir:'elixir.webp',floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-15.webp',victory:'victory.webp',ulti:'ulti.webp'},
+ images:{floor:'floor-15.webp',figures:'figures-15.webp',cards:'deck-15.webp',victory:'victory.webp'}
 }
 export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=15000){
  const images={}

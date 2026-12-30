@@ -11,3 +11,5 @@ check.equal=check.strictEqual=(x,y)=>check(x===y)
 check.deepEqual=check.deepStrictEqual=(x,y)=>check(JSON.stringify(x)===JSON.stringify(y))
 check.ok=check
 export default check
+export const resolve=()=>{throw Error('Offline path only')}
+export const readFileSync=()=>{throw Error('Offline assets only')}

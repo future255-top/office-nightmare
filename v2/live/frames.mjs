@@ -48,15 +48,14 @@ export function player(book,fx,root,hero,fetchSheets=load){
    const [page,x,y,w,h,u,v]=frame
    const image=sheets[layer.files[page]]
    const {naturalWidth:sw,naturalHeight:sh}=image
+   // Display the very same decoded image. A second CSS URL request can
+   // briefly hide a caster on a cold cache or at a sheet boundary.
    if(page!==layer.page){
-    node.style.backgroundImage='url("'+image.src+'")'
+    node.replaceChildren(image)
     layer.page=page
    }
-   // Percentages follow the same two independent axes as the battlefield.
-   // Sheets have two pixels of transparent padding around each tile.
-   Object.assign(node.style,{left:xUnit(x),top:yUnit(y),width:xUnit(w),height:yUnit(h),
-    backgroundSize:pct(sw,w)+' '+pct(sh,h),
-    backgroundPosition:pct(u,sw-w)+' '+pct(v,sh-h)})
+   Object.assign(node.style,{left:xUnit(x),top:yUnit(y),width:xUnit(w),height:yUnit(h)})
+   Object.assign(image.style,{width:pct(sw,w),height:pct(sh,h),left:pct(-u,w),top:pct(-v,h)})
   }
   hero.style.visibility=moving?'hidden':''
  }

@@ -6,16 +6,16 @@ import {quad,crystal,trail,ruby,honey} from './a33-sum.mjs'
 import {core,flank,jewel} from './a35-seal.mjs'
 import {pose,release,hit,rest} from './a35-action.mjs'
 const {cos,sin,PI}=Math
-export function centre(m,t){
- return [(m.hand[0]+m.farHand[0])/2+7,278-65*S(t,.46,1.27)+4*S(t,1.8,release)]
+export function centre(m,t,a){
+ return [(m.hand[0]+m.farHand[0])/2+7-(a?.shift||0)*S(t,.45,1.46),278+(a?.wide?16:0)-65*S(t,.46,1.27)+4*S(t,1.8,release)]
 }
 export function sizeAt(a,t){
  const growth=S(t,.625,1.305)*(1+.014*sin(PI*S(t,1.03,1.48)))
  const lock=1-.23*S(t,1.91,2.092)+.25*S(t,2.092,release)
- return growth*lock*(.79+.058*(a.power??a.contributors.length))
+ return growth*lock*(a.wide?1.38:1)*(.79+.058*(a.power??a.contributors.length))
 }
 export function flight(a,p,t){
- const start=centre(pose(a,release,p.t+release-t).chronos,release)
+ const start=centre(pose(a,release,p.t+release-t).chronos,release,a)
  const end=p.hydra.crest
  return u=>quad(start,add(start,[167,-33]),end,u)
 }
@@ -109,7 +109,7 @@ function pull(g,p,a,t,o,size){
 }
 export function invoke(g,p,a,t){
  if(t<=0||t>=hit+.043)return
- const m=p.chronos,o=centre(m,t),size=sizeAt(a,t)
+ const m=p.chronos,o=centre(m,t,a),size=sizeAt(a,t)
  const hinge=add(m.base,[19,3]),crest=spin(add(hinge,[7,25]),hinge,m.swing)
  const lit=W(t,0,.14,release,release+.29)
  g.save();g.globalCompositeOperation='lighter'
@@ -153,7 +153,7 @@ export function invoke(g,p,a,t){
   g.restore()
  }
  const rot=-.56*(1-S(t,.63,1.53))+tau*u
- const scale=size*(1-.67*u)*(1-S(t,hit-.021,hit+.036))
+ const scale=size*(1-(a.wide?.37:.67)*u)*(1-S(t,hit-.021,hit+.036))
  core(g,centreNow,t,a,scale,rot)
 }
 // One radial fracture event anchored to the moving crest. Rendered behind the team.

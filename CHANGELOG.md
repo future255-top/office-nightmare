@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
+
+- Do [súkromnej v15.0](docs/PWA_V15.md) pribudli vlastné animácie celej štvorice. Veľká uzávierka R2 má väčšiu pečať a zlaté prstence pri zachovaní jediného zásahu aj ceny.
+- Kúzla umožňujú skúšať konkrétnu schopnosť aj s jej cieľom bez zápisu do kampane. Znova obnoví ten istý príklad.
+- Po záchrane Elixir sa dá vybrať trojica do ďalšieho boja. Zobrazenie, dotyky, odmena a reakcie rešpektujú skutočnú zostavu. Prednačítaná snímka sa v záložnom režime použije priamo.
+- Prešlo 154 testov klienta. Mobilné meranie na reálnom zariadení zostáva otvorené.
+
 ## 2026-12-30 – 8A · Architekt a ľudská chyba
 
 Spresnená motivácia Architekta v [pláne kampane](PROLOGUE_2.0.md#príbehové-scény-v-kampani) a v kroku 8A. Schválené dialógy, zábery a hra ostávajú bez zmeny.

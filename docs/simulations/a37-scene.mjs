@@ -80,7 +80,7 @@ function marks(g,a,p,t,red){
  if(a.strike.reflected)number(g,'−'+a.strike.reflected,1080,271,t-a.back,.701,1,red)
  if(a.next.remembered)number(g,'+1',568,358,t-a.memory-.322,.705,0,red)
 }
-function decorate(g,p,a,t){
+export function decorate(g,p,a,t){
  const o=source(p)
  const k=a.id==='!0'?gate(t,.01,.46,4.59,5.21):a.id==='A'?gate(t,0,.3,1.81,2.4):gate(t,.002,.249,.665,1.249)
  if(k){
@@ -92,7 +92,7 @@ function decorate(g,p,a,t){
  if(a.id==='!0'){inscription(g,p,a,t);returnFire(g,p,a,t)}
  afterimage(g,a,p,t)
 }
-function rune(g,p,a,t){
+export function rune(g,p,a,t){
  const o=source(p),id=a.id
  const peak=id==='!0'?.876:id==='g'?.19:.227
  const k=gate(t,0,peak*.81,peak+.027,1.72*peak)

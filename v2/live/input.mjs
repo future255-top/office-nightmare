@@ -1,12 +1,13 @@
+import {formation} from './cues.mjs'
 import {layout,W,H} from '../../docs/simulations/k25-hand.mjs'
 import {goal,over,usable} from './combat.mjs'
 import {visibleState} from './presentation.mjs'
 import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 
 // Cards and ultimates use the same arena coordinates in every renderer.
-function aimAt(target,s,x,y){
+function aimAt(target,s,x,y,a){
  if(target==='boss')return y>75&&y<426&&x>350&&x<1343?0:null
- const i=x<620?0:x<1037?1:2
+ const i=formation(a.slots).order[x<620?0:x<1037?1:2]
  return y>312&&y<693&&x>270&&x<1420&&s.life[i]?i:null
 }
 
@@ -24,12 +25,13 @@ export function ultiTap(ui,x,y,cast){
  if(y>=693){
   if(x<240){ui.ult=null;return}
   const i=x<624?0:x<1032?1:x<1410?2:-1
-  if(m.choices.includes(i))ui.ult=i
+  const slot=formation(a.slots).order[i]
+  if(m.choices.includes(slot))ui.ult=slot
   return
  }
  if(!m.choices.includes(ui.ult))return
  const key='!'+ui.ult
- if(aimAt(goal(a,key),s,x,y)!==null)cast(key)
+ if(aimAt(goal(a,key),s,x,y,a)!==null)cast(key)
 }
 
 // Resolve by the hand actually on screen. Loan and turn-end keep the old
@@ -55,7 +57,7 @@ export function handTap(ui,slot,x,y,cast){
   return true
  }
  if(!ui.key||y>=693)return false
- const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y)
+ const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y,ctx.a)
  if(aim===null){ui.key=ui.next=null;return true}
  if(ui.fx)ui.next={key,aim}
  else cast(key,aim)

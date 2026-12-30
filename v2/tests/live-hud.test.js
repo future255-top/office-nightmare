@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {cards,byKey} from '../live/combat.mjs'
 import {hudSize} from '../live/layers.mjs'
 import {cardLines,paintLabels,imageLabels} from '../live/lettering.mjs'
-import {battleImages} from '../live/boot.mjs'
+import {artwork,battleImages} from '../live/boot.mjs'
 cards()
 test('HUD follows physical pixels independently of the 960–1120 px animated surface',()=>{
  assert.deepEqual(hudSize({width:768,height:432},2.5),{width:1920,height:1080})
@@ -22,7 +22,7 @@ test('Every name, value and energy cost is typeset at output resolution in both 
   assert.equal(texts[0],String(c.cost))
   assert.equal(texts.slice(1,1+c.name.split(' ').length).join(' '),c.name)
   if(row===2&&c.starter)assert(texts.at(-2).includes('→'))
-  else assert.equal(texts.slice(1+c.name.split(' ').length).join('|'),row===1&&c.starter?c.rankII:c.face)
+  else assert.equal(texts.slice(1+c.name.split(' ').length).join('|'),row===1?c.rankII:c.face)
   const log=[],dom=element()
   paintLabels({save(){},restore(){},fillText(s,x,y,max){
    assert(x-max/2>0&&x+max/2<336&&y<430);log.push(s)
@@ -40,6 +40,6 @@ test('Cold-start images decode before use, while WebViews may reject decode()',a
   async decode(){decoded.push(this.value);if(this.value.includes('cards'))throw Error('WebView')}
  }
  const art=await battleImages(Image)
- assert.equal(decoded.length,5)
+ assert.deepEqual(decoded.sort(),Object.values(artwork.canvas).map(f=>"./combat14/"+f).sort())
  assert(art.rig&&art.cards)
 })

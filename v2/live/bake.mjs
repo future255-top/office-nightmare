@@ -6,8 +6,10 @@ import {cast} from '../lab/a2/cast.js'
 import {stage} from './effects.mjs'
 import {backdrop} from '../../docs/simulations/k25-hand.mjs'
 import {seal} from '../../docs/simulations/k26-design.mjs'
-import {sample} from '../lab/a2/tracks.js'
-import {lights} from '../lab/a2/currents.js'
+import {actors,pedestal} from '../../docs/simulations/a39-actor.mjs'
+import {pose} from '../../docs/simulations/a39-actions.mjs'
+import {palm} from '../../docs/simulations/a39-spells.mjs'
+import {formation} from './cues.mjs'
 const {createCanvas:make,Path2D,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 
 export async function bake(dir){
@@ -41,7 +43,7 @@ export async function bake(dir){
  writeFileSync(dir+'/rig-142.png',sheet.toBuffer('image/png'))
 
  // Independent image layers also work when all canvas APIs are unavailable.
- const p=sample(1.6),sprites=make(1240,1110),s=sprites.getContext('2d')
+ const p=pose({id:'idle',duration:0},0,1.6),sprites=make(1648,1110),s=sprites.getContext('2d')
  const field=stage(make,{...l,ground(){},feet:[]},{...actor,guard(){},man(){},mage(){}})
  for(const b of [0,1]){
   s.save();s.beginPath();s.rect(0,b*386,1240,386);s.clip()
@@ -49,18 +51,25 @@ export async function bake(dir){
   field(s,{b,life:[0,0,0]},null,0,1.6,true,'')
   s.restore()
  }
- for(const [i,fn] of [actor.guard,actor.man,actor.mage].entries()){
-  s.save();s.beginPath();s.rect(i*412,772,412,338);s.clip()
-  s.translate(i*412-[219,614,1037][i],772-248)
-  if(i!==1)for(const foot of l.feet.slice(i,i+2))foot(s)
-  fn(s,[p.aegis,p.chronos,p.ember][i])
-  lights(s,p,[i===0,i===1,i===2])
+ const party=actors(l,{arena:art,elixir:await loadImage(dir+'/elixir.webp')})
+ for(const id of [0,1,2,3]){
+  const i=Math.min(id,2),group=formation(id===3?[0,1,3]:[0,1,2])
+  s.save();s.beginPath();s.rect(id*412,772,412,338);s.clip()
+  s.translate(id*412+206-[433,816,1232][i],772-248)
+  party.draw(s,p,group,i)
+  party.items(s,p,group,{life:[0,1,2].map(j=>i===j)})
+  if(id===3)palm(s,p,{id:'idle',hit:-1},-1,true)
   s.restore()
  }
- save('figures-142',sprites)
- const cards=await loadImage(dir+'/cards-145.webp')
+ save('figures-15',sprites)
+ v.save();v.beginPath();v.rect(0,79,W,507);v.clip()
+ v.drawImage(office,0,0)
+ for(const x of [433,816,1232])pedestal(v,x,'27,181,255')
+ v.restore()
+ save('floor-15',floor)
+ const cards=await loadImage(dir+'/cards-15.webp')
  const small=make(8*224,6*315)
  small.getContext('2d').drawImage(cards,0,0,small.width,small.height)
- save('deck-145',small,96)
+ save('deck-15',small,96)
  return meta
 }

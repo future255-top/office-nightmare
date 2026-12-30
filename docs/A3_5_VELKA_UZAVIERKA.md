@@ -1,5 +1,7 @@
 # A3.5 · Chronos a Veľká uzávierka
 
+[V súkromnej v15.0](PWA_V15.md) je na skúšku Veľká uzávierka R2. Nižšie je pôvodná schválená ukážka.
+
 30. 12. 2026 · **Používateľ schválil animáciu.** Nadväzuje na schválenú [Časovú ozvenu](A3_4_CASOVA_OZVENA.md). Samostatná simulácia používa [výber ulti K2.6](K2_6_ULTI.md). Hra, APK, súkromná webová verzia, zvuky a uložené kampane ostávajú bez zmeny.
 
 ## I · Nabíjanie

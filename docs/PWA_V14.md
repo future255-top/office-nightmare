@@ -1,5 +1,7 @@
 # Office Nightmares · PWA v14
 
+Aktuálny súkromný playtest je [v15.0](PWA_V15.md). Nižšie je história v14.
+
 ## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
 
 Útočnú ulti Chronosa a Ember potvrdíš ťuknutím na bossa. Pri ochrane Aegis ťukni na živého spojenca. Bočné tlačidlo nahradil pokyn k cieľu. Karty, mená, lišty a čísla zásahov sa v hlavnom režime kreslia oddelene od pohyblivej scény. Hra pri načítaní pripraví efekty z úvodnej ruky a po skrytí zastaví hodiny súboja. Cena ulti, priebeh ťahu, profil v14 a plné animácie zostali zachované.

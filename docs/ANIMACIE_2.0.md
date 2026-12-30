@@ -1,5 +1,9 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
+
+[Stav sád, časovanie, skúšanie a hranice záložného prehrávania](PWA_V15.md). Schválené sú aj ukážky Elixir R1. R2 Veľkej uzávierky je nasadená na otestovanie. Schopnosť používa vlastnú pózu a bod cieľa. Počet spojencov určuje silu.
+
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
 **Pravidlo pre celú hru.** Poradie kariet a kombinácie hrdinov môžu meniť účinok. Každé kúzlo vrátane ulti musí fungovať samostatne pri ľubovoľnej zostave aj pri páde spojenca. Efekt vychádza z vlastnej animovanej pózy, prostredia alebo skutočného cieľa. Pre bonus sa odovzdá číselná úroveň. Nezlučovať samostatné kúzla spojencov, nepožičiavať si ich farebné lúče, gestá či grafiku. Cielenú podporu viazať na aktuálneho príjemcu. Zdroj, gesto a odozvu prispôsobiť postave a fyzike konkrétnej karty. Toto pravidlo nahrádza staršie pokyny o prepájaní kúziel v A3.5b.

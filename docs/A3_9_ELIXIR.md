@@ -1,6 +1,6 @@
 # A3.9 · Animácie Elixir
 
-30. 12. 2026 · Používateľ schválil [celú sadu Ember R1](A3_8_EMBER.md). Animácie Elixir R1 čakajú na posúdenie. Záloha pôvodnej verzie je na vetve `backup/v2-before-elixir-set-119526bf`. Súkromná PWA v14.5, voľba záchrany, zvuk aj uložené súboje ostávajú bez zmeny.
+30. 12. 2026 · Používateľ schválil [celú sadu Ember R1](A3_8_EMBER.md). Používateľ následne schválil aj všetky animácie Elixir R1. Zapojenie do súbojov je v [A3.10](PWA_V15.md). Záloha pôvodnej verzie je na vetve `backup/v2-before-elixir-set-119526bf`. Súkromná PWA v14.5, voľba záchrany, zvuk aj uložené súboje ostávajú bez zmeny.
 
 ## Jedenásť ukážok proti Deadline Keeperovi
 

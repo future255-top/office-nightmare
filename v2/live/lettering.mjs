@@ -15,7 +15,7 @@ export function cardLines(key,row){
  const offer=row===2&&c.starter
  const fmt=v=>key==='h'?'2×'+v:v
  const description=offer?[fmt(c.value)+' → '+fmt(c.upgraded),labels[key]]:
-  (row===1&&c.starter?c.rankII:c.face).split('|')
+  (row===1?c.rankII:c.face).split('|')
  description.forEach((s,j)=>line(s,168,description.length===1?382:360+42*j,
   description.length===1?43:j?36:offer?44:39,274,'#271102',bodyFont))
  return lines

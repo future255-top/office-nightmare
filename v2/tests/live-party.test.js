@@ -1,0 +1,128 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {action,cards,dealt,finish,context,lineups,chooseTeam,advance,prize,selectionTarget} from '../live/combat.mjs'
+import {formation} from '../live/cues.mjs'
+import {trial,practices} from '../live/practice.mjs'
+import {tracks,visibleState} from '../live/presentation.mjs'
+import {handTap,ultiTap} from '../live/input.mjs'
+cards()
+function fixture(...args){
+ const z=trial(...args)
+ const ctx=context(z.run)
+ return {...z,ctx,s:z.run.s}
+}
+
+test('All 40 isolated choices show the requested hero, rank and target without consuming the hand',()=>{
+ const campaign=dealt(915,'Elixir')
+ const stored=JSON.stringify(campaign)
+ let count=0
+ for(const [h,spells] of practices.entries())for(const k of [...spells,'passive','ult']){
+  for(const n of spells.includes(k)?[1,2]:[1]){
+   const z=fixture(h,k,n)
+   const saved=JSON.stringify(z.run)
+   const {slot,ctx,s}=z
+   assert(z.run.training&&s.charge===6)
+   const fx=action(ctx,s,slot,1)
+   assert.equal(fx.hero,h)
+   assert.equal(fx.rank,n)
+   if(spells.includes(k))assert.equal(fx.id,k)
+   assert(['ally','team','boss'].includes(selectionTarget(z)))
+   assert.equal(JSON.stringify(z.run),saved)
+   assert.equal(visibleState({s:fx.after},fx,fx.duration).state,fx.after)
+   count++
+  }
+ }
+ assert.equal(count,40)
+ assert.equal(JSON.stringify(campaign),stored)
+})
+
+test('All positions map to the real unit even when Elixir replaces the first or second slot',()=>{
+ for(const team of [1,2,3]){
+  const z=fixture(3,'l',1,false,team)
+  const {order}=formation(z.ctx.a.slots)
+  for(const [j,x] of [433,816,1232].entries()){
+   let target=null
+   handTap({...z},undefined,x,402,(key,i)=>{target=i})
+   assert.equal(target,order[j])
+   const y=fixture(3,'ult',1,false,team)
+   let presses=0
+   ultiTap(y,860,212,()=>presses++)
+   assert.equal(presses,0)
+   ultiTap(y,x,409,()=>presses++)
+   assert.equal(presses,1)
+  }
+  const dead=order[1]
+  z.s.life[dead]=0
+  assert.equal(action(z.ctx,z.s,z.slot,dead),null)
+  handTap(z,undefined,816,402,()=>assert.fail('fallen ally'))
+ }
+})
+
+test('Chronos R2 has one impact, three power levels and the same two-energy cost',()=>{
+ for(const team of [0,1,3]){
+  for(const [marks,damage] of [[0,14],[1,18],[4,18],[5,22]]){
+   const {s,ctx,slot}=fixture(1,'ult',1,false,team)
+   s.marks=marks;s.ward=11
+   const fx=action(ctx,s,slot)
+   assert.equal(fx.raw,damage)
+   assert.equal(fx.hits.length,1)
+   assert.equal(fx.hits[0].at,2.48)
+   assert.equal(s.e-fx.after.e,2)
+   assert.equal(fx.after.boss,s.boss-damage+11)
+   assert.equal(visibleState({s:fx.after},fx,2.479).hp,s.boss)
+   assert.equal(visibleState({s:fx.after},fx,2.48).hp,fx.after.boss)
+   assert.equal(action(ctx,fx.after,slot),null)
+  }
+ }
+})
+
+test('Elixir serum finds the current patient after the passive has already fired',()=>{
+ for(const team of [1,2,3])for(const i of [0,1,2]){
+  const {ctx,s,slot}=fixture(3,'x',1,false,team)
+  s.mended=(i+1)%3;s.recover[s.mended]=1
+  s.life=ctx.a.life.map((hp,j)=>j===i?hp-5:hp)
+  const f=action(ctx,s,slot)
+  assert.equal(f.patient,i)
+  assert.equal(f.delta[i],2)
+  assert.deepEqual(f.after.recover,s.recover)
+  assert.equal(visibleState({s:f.after},f,.45).state.life[i],s.life[i])
+  assert.equal(visibleState({s:f.after},f,.7).state.life[i],s.life[i]+2)
+  assert.equal(tracks(f)[0].key,'cast-x-1'+['-heal0','-heal1',''][f.pos[i]])
+ }
+})
+
+test('Burn can finish combat before a counterattack or a delayed dose',()=>{
+ const {s,ctx}=fixture(3,'E')
+ s.boss=1;s.fire=[4];s.burn=1;s.recover[0]=4
+ const end=action(ctx,s,'end')
+ assert(end.lethal)
+ assert.deepEqual(end.after.life,s.life)
+ assert.deepEqual(end.gains,[0,0,0])
+ assert.equal(visibleState({s:end.after},end,end.duration).state,end.after)
+})
+
+test('Saving the choice of Elixir and a new card preserves the real Keeper line-up on retry',()=>{
+ for(const team of [1,2,3]){
+  const run=dealt(446,'Elixir')
+  run.s.boss=0
+  finish(run)
+  const pending=JSON.parse(JSON.stringify(run))
+  assert(pending.reward.choosing)
+  assert.deepEqual(lineups(pending.reward),[0,1,2,3])
+  let r=prize.act(chooseTeam(pending.reward,team),'filter',3)
+  r=prize.act(prize.act(r,'select','E'),'replace')
+  const k=prize.candidates(r).find(v=>!v.locked).key
+  pending.reward=prize.act(prize.act(r,'remove',k),'confirm')
+  const game=JSON.parse(JSON.stringify(advance(pending)))
+  const ctx=context(game)
+  assert.equal(ctx.a.active(k),'E')
+  assert.equal(ctx.a.slots[ctx.a.owner(k)],3)
+  assert.equal(ctx.a.up(k),false)
+  assert.deepEqual(game.entry,game.s)
+  assert.deepEqual(ctx.a.slots,prize.active(pending.reward))
+ }
+ const old=dealt(446)
+ old.s.boss=0;finish(old)
+ assert.deepEqual(lineups(old.reward),[0])
+ assert.throws(()=>chooseTeam(old.reward,3))
+})

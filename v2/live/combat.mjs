@@ -1,8 +1,9 @@
+import {cue} from './cues.mjs'
+import {parties,over} from '../../docs/simulations/k15-rules.mjs'
 // One ruleset for practice, real turns and the next fight. No animation touches a save.
 import {game,light} from '../../docs/simulations/k212c-spells.mjs'
-import {over} from '../../docs/simulations/k15-rules.mjs'
 import {keeperSeed} from '../../docs/simulations/k16-match.mjs'
-import {roster,victory,lock,limit} from '../../docs/simulations/k29-injury.mjs'
+import {roster,victory,lock,limit,available} from '../../docs/simulations/k29-injury.mjs'
 import * as prize from '../../docs/simulations/k27-rewards.mjs'
 import {byKey} from '../../docs/simulations/k25-collection.mjs'
 import {heroes} from '../../docs/simulations/k26-ulti.mjs'
@@ -11,34 +12,50 @@ export const names=heroes.map(x=>x.name)
 const initial=[0,1,2]
 const settings={echoCap:5,serumShift:1,bashBonus:3,aimCover:true,
  emberReaction(a,s,i,j){if(a.intent(s).target.length<2)return false;s.sh[j]+=4;return true}}
-export function rules(prize=''){
- const ctx=game(0,prize?'normal':'hydra',prize,false,light,settings)
- return ctx
+export function rules(prize='',team=0,trialII=false){
+ return game(team,team||prize?'normal':'hydra',prize,trialII,light,settings)
 }
 export function dealt(seed=9485,rescue=null){
  const ctx=rules()
  return {seed,rescue,prize:'',s:ctx.begin(seed),reward:null}
 }
 export function context(run){
- const ctx=rules(run.prize)
+ const ctx=rules(run.prize,run.team||0,!!run.trialII)
+ if(run.trialII){const up=ctx.a.up;ctx.a.up=k=>up(k)||!byKey.get(ctx.a.active(k)).starter}
  if(run.max)run.max.forEach((v,i)=>ctx.a.life[i]=v)
  return ctx
 }
 export function advance(run){
  const r=run.reward
  if(!r?.prize||run.prize)throw Error('Chýba odmena')
- const ctx=rules(r.prize),team=nextTeam(r),max=team.pool.map(limit)
+ const ctx=rules(r.prize,r.team),team=nextTeam(r),max=team.party.map(i=>limit(team.pool[i]))
  max.forEach((v,i)=>ctx.a.life[i]=v)
- const s={...ctx.a.begin(1,keeperSeed(run.seed),team.pool.map(h=>h.hp)),loan:0}
- return {...run,s,prize:r.prize,max,reward:null,entry:structuredClone(s)}
+ const s={...ctx.a.begin(1,keeperSeed(run.seed),team.party.map(i=>team.pool[i].hp)),loan:0}
+ return {...run,s,team:r.team,prize:r.prize,max,reward:null,entry:structuredClone(s)}
+}
+function recovered(r){
+ return victory(1,roster(),initial,r.before,r.unlocked?[34]:[])
+}
+export function lineups(r){
+ const pool=recovered(r)
+ return parties.map((ids,i)=>i).filter(i=>(!i||r.unlocked)&&available(pool,parties[i]))
 }
 export function nextTeam(r){
- return lock(victory(1,roster(),initial,r.before),initial,r.prize?.startsWith('*')?'NEW':'II',4)
+ return lock(recovered(r),parties[r.team||0],r.prize?.startsWith('*')?'NEW':'II',4)
+}
+export function chooseTeam(r,team){
+ if(r.prize||!lineups(r).includes(team))throw Error('Nedostupná zostava')
+ const next={...r,team,choosing:false,selected:null,out:null,filter:null,page:0,replacing:false}
+ next.healed=nextTeam(next).pool.slice(0,3).map(h=>h.hp)
+ return next
 }
 export function finish(run){
  if(!run.s.boss&&!run.s.b&&!run.reward){
   const r=prize.open({seed:run.seed,won:true,hp:run.s.life})
-  r.healed=nextTeam(r).pool.map(h=>h.hp)
+  if(run.rescue==='Elixir'){
+   r.unlocked=true;r.choosing=true
+   r.healed=recovered(r).pool.slice(0,3).map(h=>h.hp)
+  }else r.healed=nextTeam(r).pool.map(h=>h.hp)
   run.reward=r
  }
  return run
@@ -64,7 +81,7 @@ export function action(ctx,s,k,aim=0){
  const {a}=ctx
  if(!usable(ctx,s,k)||(!k.startsWith('!')&&k!=='end'&&a.targeted(k)&&!s.life[aim]))return null
  const before=s,x=structuredClone(s),ending=k==='end',ult=k[0]==='!'
- const id=ending?k:ult?k:a.active(k)
+ const id=ending?k:ult?'!'+a.slots[+k[1]]:a.active(k)
  const owner=ending?-1:ult?+k[1]:a.owner(k)
  const rank=!ending&&!ult&&a.up(k)?2:1, power=id==='!1'?a.allies(s):0
  const bonus=id==='B'&&s.watchTurn===s.turn&&s.atLoan===s.loan?Math.min(5,s.direct||0):0
@@ -90,9 +107,9 @@ export function action(ctx,s,k,aim=0){
  if(hp===0&&hits.length)hits.at(-1).ward=x.ward
  const echo=hits.find(v=>v.kind==='echo')?.at??null
  const duration=Math.max((echo||0)+.59,({a:1.17,u:doses.length?2.08:1.65,B:1.93,r:2.26,'!1':3.2,'!2':2.05,'!0':2.05,end:1.32}[id]??1.07))
- return {id,owner,aim,rank,raw,power,bonus,at,hits,duration,doses,core,echo,passive:echo!=null,
+ return cue({id,owner,aim,rank,raw,power,bonus,at,hits,duration,doses,core,echo,passive:echo!=null,
   hp:s.boss,ward:s.ward,turn:s.turn,life:s.life,resolved:{hp:x.boss,ward:x.ward},before,after:x,intent,
-  refund:rank+1}
+  refund:rank+1},ctx)
 }
 export const rewrites={
  r:['Požičaný čas',1,'Získaj 2 energie|Ďalší ťah −1','Získaj 3 energie|Ďalší ťah −1',2,3],

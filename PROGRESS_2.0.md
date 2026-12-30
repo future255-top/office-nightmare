@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
+
+[Integrácia, ovládanie a presný stav testov](docs/PWA_V15.md) · záloha `backup/v2-before-all-spells-7fb9c729` · vydanie `v15.0-af08fb603a9b13`.
+
+V súkromnej PWA sú štyri karty, pasívna schopnosť a ulti každého zo štyroch hrdinov. Kúzla ponúkajú aj skúšobné stupne II. Elixir v kampani vyžaduje výber v prológu a výhru nad Hydrou. Na kontrolu ostáva Veľká uzávierka R2 a plynulosť na fyzickom telefóne. Potom nadviazať blokom A4. Výroba obrázkov prológu V4 je oddelená.
+
 ## 2026-12-30 – 8A · Architekt a ľudská chyba
 
 [Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je hlavná línia kampane. Overená nadväznosť na S07, S10 a prísahu v S13. Príbehovka č. 3 po Excel Hydre zostáva na návrh podľa hráčovej voľby v prológu č. 2. U18–U19 čakajú na posúdenie. Záloha `backup/v2-before-8a-architekt-900dc7a0`. Zmena iba v dokumentácii.

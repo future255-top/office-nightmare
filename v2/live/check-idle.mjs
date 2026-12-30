@@ -1,3 +1,4 @@
+import {artwork} from './boot.mjs'
 // Exercise a complete idle animation cycle through the same two opaque
 // surfaces as the game. Compare motion and stationary UI separately.
 import assert from 'node:assert/strict'
@@ -11,13 +12,14 @@ import {duration} from '../lab/a2/tracks.js'
 const {createCanvas,Path2D,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 const dir=resolve(process.argv[2]||'dist-pwa','combat14')
 const get=file=>loadImage(resolve(dir,file))
-const art={rig:await get('rig-142.png'),floor:await get('floor-142.webp'),cards:await get('cards-145.webp'),
+const art={
  packed:JSON.parse(readFileSync(resolve(dir,'rig-142.json')))}
+for(const [k,path] of Object.entries(artwork.canvas))art[k]=await get(path)
 cards()
 const w=960,h=540
-for(const prize of ['','*u']){
+for(const [prize,team] of [['',0],['*u',0],['+l',1]]){
  const run=dealt(3)
- run.prize=prize
+ run.prize=prize;run.team=team
  const ctx=context(run)
  run.s=ctx.begin(3)
  assert.equal(run.s.b,Number(!!prize))

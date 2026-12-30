@@ -15,7 +15,7 @@ import {meltdown} from './a38-collapse.mjs'
 const {createCanvas:make,Path2D,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 
 const spells={w:fracture,h:overheat,p:fuse,C:cover,'!2':meltdown}
-function coals(g,p,a,t){
+export function coals(g,p,a,t){
  const b=focus(a,p),at=sockets(p,a)
  const dt=t-a.tick
  const ready=Number.isFinite(dt)
@@ -100,7 +100,7 @@ function marks(g,a,p,t,red){
   number(g,'−'+a.strike.echo,x,y,t-a.counter,.795,0,red)
  }
 }
-function decorate(g,p,a,t){
+export function decorate(g,p,a,t){
  const b=focus(a,p),o=source(p)
  const ult=a.id==='!2'
  const k=ult?gate(t,.01,.593,2.52,3.669):gate(t,.006,.197,a.finish+.04,a.finish+.72)

@@ -2,6 +2,10 @@
 // The action has already been paid for. Neither renderer may resolve it again.
 export function visibleState(run,fx,t){
  if(!fx)return {state:run.s,hp:run.s.boss,ward:run.s.ward}
+ if(fx.events){
+  const state=fx.events.findLast(e=>e[0]<=t)?.[1]??fx.before
+  return {state,hp:state.boss,ward:state.ward}
+ }
  const due=fx.id==='r'?fx.at+(fx.refund-1)*.126+.052*(fx.rank-1):fx.id==='end'?fx.at:0
  const state=t<due?fx.before:run.s
  const hit=fx.hits.findLast(h=>t>=h.at)
@@ -13,7 +17,8 @@ export function targets(fx){
  const {id,aim,intent,before,after}=fx
  if(id==='end')return intent.fortify?[]:intent.target
  if(id==='g'||id==='!0')return [0,1,2].filter(i=>before.life[i])
- if(id==='v')return [aim]
+ if(id==='t'||id==='!3')return [0,1,2].filter(i=>before.life[i])
+ if(id==='l'||id==='E'||id==='v')return [aim]
  if(id==='A')return [0]
  if(id==='C'&&after.sh[aim]>before.sh[aim])return [-1,aim]
  return [-1]
@@ -29,13 +34,17 @@ export function clipKeys(fx){
   case '!1':return ['seal'+power]
   case 'end':return [] // The enemy's attack depends on its current position and intent.
  }
- const source=fx.owner===0?'aegis':'ember'
- const name=source+(id.startsWith('!')?'-ult':'')
- return [name,...targets(fx).map(i=>name+'-to-'+(i<0?'boss':i))]
+ const aim=fx.pos?.[fx.aim]??fx.aim
+ const pick=['v','l','E','t'].includes(id)?'-'+aim:
+  id==='C'?'-'+(targets(fx).length===2?aim:'solo'):
+  id==='x'?(fx.burning?'-fire':fx.patient<0?'-full':fx.pos[fx.patient]===2?'':'-heal'+fx.pos[fx.patient]):''
+ const name=id.startsWith('!')?'ult'+id[1]:id+'-'+rank
+ return ['cast-'+name+pick]
 }
 
 export function tracks(fx){
- const result=clipKeys(fx).map(key=>({key,start:0}))
+ const moved=fx.shift||fx.hero===2&&fx.pos[fx.owner]===1
+ const result=clipKeys(fx).map(key=>({key:key+(moved?'-left':''),start:0}))
  if(fx.id==='u'||fx.id==='B'){
   for(const hit of fx.hits)if(hit.kind==='echo'||hit.kind==='fire'){
    result.push({key:hit.kind,start:hit.at-.31})

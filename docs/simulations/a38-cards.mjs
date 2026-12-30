@@ -137,7 +137,7 @@ export function fuse(g,p,a,t){
   const full=a.block[i]>0&&a.block[i]===a.strike.forces[i]
   const start=p.hydra.heads[i].jaw
   const v=S(c,-.344,0),cut=S(c,.01,.198),f=q=>curve(start,x,q,17*d,9)
-  if(c>-.55&&c<.198){
+  if(!a.strike.quiet&&c>-.55&&c<.198){
    g.save();g.globalAlpha*=W(c,-.55,-.31,.043,.198)
    if(v>cut){
     const u=f(v)

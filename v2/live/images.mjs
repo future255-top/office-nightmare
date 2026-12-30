@@ -1,3 +1,4 @@
+import {formation} from './cues.mjs'
 import {imageLabels} from './lettering.mjs'
 // The same campaign and hit boxes, displayed entirely by native image elements.
 // No canvas, GPU readback, pixel probing or offscreen surfaces in this module.
@@ -10,12 +11,12 @@ import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 import {prize,byKey,heroes,names,selectionTarget,over,nextTeam} from './combat.mjs'
 
 const order=sets.flatMap(s=>s.cards.map(c=>c.key))
-const xs=[426,820,1244],palms=[[501,405],[898,402],[1143,424]],ink=['#38e6ff','#ff563b','#ffad25']
+const centres=[433,816,1232],ink=['#38e6ff','#ff563b','#ffad25','#49ffad']
 const pct=(v,base)=>100*v/base+'%'
 export function imageBoard(root,art,book){
  root.className='image142'
  let stamp='',mode=null
- let team,ui,glow
+ let team,ui,glow,group,xs
  function place(parent,cls,x,y,w,h,str,pt=27){
   const n=document.createElement('div')
   n.className=cls
@@ -30,12 +31,16 @@ export function imageBoard(root,art,book){
   n.append(im)
   return n
  }
- function field(next){
+ function field(next,view){
   mode=next;root.replaceChildren()
-  image(root,mode===2?'victory':'floor',0,0,1672,941)
-  if(mode!==2){
-   image(root,'figures',216,79,1240,386,0,mode*386,1240,386)
-   team=[219,614,1037].map((x,i)=>image(root,'figures',x,248,412,338,i*412,772,412,338))
+  const b=view.run.s.b
+  group=formation(view.ctx.a.slots)
+  xs=group.pos.map(i=>centres[i])
+  image(root,view.run.reward?'victory':'floor',0,0,1672,941)
+  team=[]
+  if(!view.run.reward){
+   image(root,'figures',216,79,1240,386,0,b*386,1240,386)
+   team=group.slots.map((id,i)=>image(root,'figures',xs[i]-206,248,412,338,id*412,772,412,338))
   }
   ui=place(root,'hud142',0,0,1672,941)
   glow=place(root,'spells142',0,0,1672,941)
@@ -86,10 +91,16 @@ export function imageBoard(root,art,book){
   const {run,key,ult,ctx:{a}}=view,r=run.reward
   ui.replaceChildren()
   const life=r?(r.prize?r.healed:r.before):s.life
-  xs.forEach((x,i)=>bar(x-111,634,222,28,life[i],a.life[i],['#1598ef','#d32136','#ee8a17'][i]))
+  xs.forEach((x,i)=>{
+   const id=a.slots[i]
+   bar(x-111,634,222,28,life[i],a.life[i],['#1598ef','#d32136','#ee8a17','#009064'][id])
+   if(!r&&group.caster>=0){
+    text([300,680,1104][group.pos[i]],586,236,42,names[id],27).style.color=heroes[id].color
+   }
+  })
   if(r){
    prizes(r)
-   if(r.before.includes(0)){
+   if(!r.choosing&&r.before.includes(0)){
     const info=nextTeam(r)
     text(357,483,974,64,'Núdzová pomoc  ·  '+info.pool.slice(0,3).map((p,i)=>names[i]+' '+p.hp+' HP').join('   ·   '),25)
    }
@@ -97,7 +108,7 @@ export function imageBoard(root,art,book){
   }
   const v=a.intent(s),target=selectionTarget(view)
   const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
-  const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[s.signer]:v.force+' → '+(v.target.length>1?'všetci':names[v.target[0]])
+  const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
   text(325,13,65,48,s.turn,32,'ink142')
   if(s.b){text(51,12,168,50,'LEVEL 2',32,'ink142');text(609,0,452,34,'Deadline Keeper',31,'ink142')}
   bar(513,41,632,25,hp,s.b?136:80,'#11b94b')
@@ -107,11 +118,11 @@ export function imageBoard(root,art,book){
    text(795,209,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'14.5  ·  Snímky  Ⅱ',22)
+  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'15.0  ·  Snímky  Ⅱ',22)
   if(target==='boss')text(489,357,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
-   if(s.life[i]&&target&&target!=='boss')text(xs[i]-146,552,292,55,'',12,'ring142')
+   if(s.life[i]&&target&&target!=='boss')text(xs[i]-146,551,292,36,'',12,'ring142')
    if(s.sh[i])text(xs[i]+119,620,64,53,s.sh[i],24,'guard142')
   })
   const m=gauge(a,s)
@@ -124,8 +135,8 @@ export function imageBoard(root,art,book){
    text(30,712,1611,204,'',24,'tray142')
    text(42,767,190,85,'Späť',27)
    for(let i=0;i<3;i++){
-    const h=heroes[i],avail=m.choices.includes(i)
-    const n=text(246+i*391,726,377,175,h.title+'\n'+(avail?h.effect.join(' '):'Nedostupná'),23,i===ult?'gold142':'tab142')
+    const h=heroes[a.slots[i]],avail=m.choices.includes(i)
+    const n=text(246+group.pos[i]*391,726,377,175,h.title+'\n'+(avail?h.effect.join(' '):'Nedostupná'),23,i===ult?'gold142':'tab142')
     if(!avail)n.classList.add('locked142')
    }
    text(1420,749,192,132,!target?'Vyber\nhrdinu':target==='boss'?'Ťukni\nna bossa':'Ťukni\nna tím',27,'plain142')
@@ -137,9 +148,9 @@ export function imageBoard(root,art,book){
   if(view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
  }
  function simple(a){
-  const enemy=a.id==='end',ultimate=a.id[0]==='!',tone=enemy?'#78ff20':ink[a.owner]
-  const src=enemy?[839,191]:palms[a.owner]
-  const dest=a.id==='r'?[1]:targets(a)
+  const enemy=a.id==='end',ultimate=a.id[0]==='!',tone=enemy?'#78ff20':ink[a.hero]
+  const src=enemy?[839,191]:[xs[a.owner]+[68,82,-89,-96][a.hero],406]
+  const dest=a.id==='r'?[a.owner]:targets(a)
   function burst(x,y,r,delay,time,css){
    const el=place(glow,css,x-r,y-r,2*r,2*r)
    el.style.color=tone
@@ -163,8 +174,24 @@ export function imageBoard(root,art,book){
    for(const member of team||[])member.style.visibility=''
    action=fx;movie=null
    if(!fx||reduce)return
-   if(book&&fx.owner>=0)movie=player(book,fx,glow,team[fx.owner])
+   const partial=['!0','!3','t','g'].includes(fx.id)&&fx.before.life.includes(0)
+   if(book&&fx.owner>=0&&!partial)movie=player(book,fx,glow,team[fx.owner])
    else simple(fx)
+   function label(i,value,at,shield=false){
+    if(!value)return
+    const n=place(glow,'damage142',xs[i]-82+(shield?79:0),shield?325:265,164,92,
+     (shield?'◆ ':'')+(value>0?'+':'−')+Math.abs(value))
+    n.style.color=shield?'#a1eeff':value>0?'#99ffaf':'#ffc9a6'
+    n.style.setProperty('--start143',at+'s')
+    n.style.animationDuration='.65s'
+   }
+   for(const i of [0,1,2]){
+    label(i,fx.delta?.[i],fx.mendAt??fx.at)
+    label(i,fx.gain?.[i],fx.shieldAt??fx.finish,true)
+    label(i,fx.gains?.[i],fx.release)
+    label(i,-fx.loss?.[i],fx.impact)
+   }
+   if(fx.remember)label(fx.slots.indexOf(0),1,fx.release,true)
    for(const {at,block,lost,kind} of fx.hits){
     const x=kind==='fire'?623:kind==='echo'?1027:1210
     for(const [amount,shield] of [[lost,false],[block,true]])if(amount){
@@ -178,14 +205,14 @@ export function imageBoard(root,art,book){
   if(movie?.failed()){movie=null;simple(fx)}
   movie?.show(t)
   // Browser animation time must stop with the game, including while loading.
-  if(fx&&!reduce&&(!movie||fx.hits.length))glow.style.setProperty('--time143',-t+'s')
+  if(fx&&!reduce)glow.style.setProperty('--time143',-t+'s')
  }
  function paint(view,t){
   const {run,fx}=view
-  const next=run.reward?2:run.s.b
-  if(mode!==next)field(next)
+  const next=run.reward?'reward':run.s.b+'-'+(run.team||0)
+  if(mode!==next)field(next,view)
   const {state:s,hp,ward}=visibleState(run,fx,t)
-  const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,view.reduced])
+  const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,s.sh,s.life,s.e,s.fire,view.reduced])
   if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
   effects(fx,t,view.reduced)
  }
