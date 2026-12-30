@@ -81,6 +81,10 @@ function response(f,ctx){
  const lethal=!lit.boss
  if(lethal)events.push([tick,x])
  else{
+  // resolve() leaves the original shields in place until the next deal.
+  // Its display-only copy must retain the post-impact balance, even when
+  // the hit and the end of the response have the same timestamp.
+  resolved.sh=struck.sh
   events.push([impact,struck],[back,resolved])
   if(strike.echo||strike.reflected)hits.push({at:back,kind:'direct',hp:resolved.boss,ward:resolved.ward,
    lost:lit.boss-resolved.boss,block:b.ward-resolved.ward})

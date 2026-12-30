@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.4 · Tlak termínu R1
+
+- [x] Pripraviť [Tlak termínu R1](v2/lab/a44/README.md) s dopadom na správne miesto pri rôznych zostavách. Zobraziť zásah, prelomenie, odraz aj silnejší zásah v druhej fáze.
+- [x] Opraviť návrat pôvodného čísla štítu po zásahu. Pridať skúšky zostatku 0 a 1.
+- [ ] Posúdiť gesto, rýchlosť letu ciferníka, čitateľnosť bloku a silnejší úder na Ember.
+- [ ] A4.5 · Po schválení pripraviť Nadčas B. Pri zostatku energie zasiahnuť jedného živého hrdinu a pri nule všetkých živých.
+- [ ] Pri integrácii overiť aj náhradné zobrazenie, návrat do hry, výkon a ovládanie na telefóne.
+
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
 - [x] Uzavrieť [prvý prológ V4 R4](PROLOGUE_2.0.md) podľa schválenia používateľa. Overiť a zaznamenať optimalizovaný export 720p aj pôvodné súkromné zálohy.
@@ -18,8 +26,8 @@
 
 - [x] Pripraviť [pózu Keepera a zasadačku R1](v2/lab/a43/README.md) s celým bojiskom aj samostatným detailom. Zachovať úchop hodiniek, spoločný čas a pevnú polohu nôh.
 - [x] V štyroch zostavách preveriť viditeľnosť oboch ciferníkov, tváre a kúzliacej dlane aj výber cieľa útočnou kartou. Overiť obmedzený pohyb.
-- [ ] Posúdiť mierku Keepera, postoj, hodiny a ich čitateľnosť v zasadačke.
-- [ ] A4.4 · Po schválení R1 pripraviť Tlak termínu. Zosúladiť gesto, výber živého hrdinu a dopad s reakciami A4.2.
+- [x] Používateľ schválil postoj Keepera, hodiny aj zasadačku R1.
+- [x] A4.4 · Pripraviť ukážku Tlaku termínu. Zosúladiť gesto, výber živého hrdinu a dopad s reakciami A4.2.
 - [ ] Ďalej pripraviť obe vetvy Nadčasu, Posledný podpis, zmenu fázy, zásah a porážku. Pri integrácii presmerovať kúzla na hruď Keepera, overiť náhradné zobrazenie aj reálny telefón.
 
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3

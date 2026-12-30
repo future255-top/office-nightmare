@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.4 · Tlak termínu R1
+
+- Po schválení Keepera a zasadačky vznikli štyri zábery [Tlaku termínu](v2/lab/a44/README.md). Zásah za 15 alebo 18 bodov sa viaže na polohu hrdinu a stav štítu. Pri odraze sa energia vráti do hodín na Keeperovej hrudi.
+- Rozhranie po zásahu zobrazí zvyšok štítu aj pri odraze alebo pri úplnom vyčerpaní štítu. Opravu pokrývajú [dva nové testy](v2/tests/live-party.test.js).
+- Ukážka je bez zvuku. Nasadená v15.0 aj prológ zostávajú bez zmeny.
+
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
 - Zaznamenané schválenie [prológu V4 R4](PROLOGUE_2.0.md) a výber 25,2 MB exportu H.264 pre neskoršiu integráciu. Kontrolné súčty odlišujú herný súbor od pôvodného exportu.

@@ -1,8 +1,12 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – A4.4 · Tlak termínu R1
+
+[Prvý útok Keepera](v2/lab/a44/README.md) má pripravenú samostatnú ukážku. Úder na jedného hrdinu má silu 15, v druhej fáze 18. Červený stred ciferníka odlišuje silnejší zásah. Fázu určí oznámenie na začiatku ťahu podľa [K1.6.1](docs/K1_6_1_KEEPER.md). Návrh čaká na posúdenie. Ďalším útokom v poradí je Nadčas B.
+
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
-[Nová bojová póza a zasadačka](v2/lab/a43/README.md) vychádzajú zo schválených predlôh Keepera. V pravej ruke drží vreckové hodinky. Ľavú dlaň má voľnú na kúzlenie. Ciferník na hrudi slúži ako cieľ hráčových útokov v návrhu. Vzhľad R1 čaká na posúdenie. Pravidlá K1.6.1 aj dočasné zobrazenie v nasadenej hre zostávajú bez zmeny.
+[Nová bojová póza a zasadačka](v2/lab/a43/README.md) vychádzajú zo schválených predlôh Keepera. V pravej ruke drží vreckové hodinky. Ľavú dlaň má voľnú na kúzlenie. Ciferník na hrudi slúži ako cieľ hráčových útokov v návrhu. Používateľ schválil vzhľad R1. Pravidlá K1.6.1 aj dočasné zobrazenie v nasadenej hre zostávajú bez zmeny.
 
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 

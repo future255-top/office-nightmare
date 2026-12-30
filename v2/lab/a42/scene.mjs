@@ -34,7 +34,7 @@ export async function resources(dir){
  art.down=await Promise.all(ids.map(id=>loadImage(fileURLToPath(new URL('../../src/art/heroes/'+id+'-fallen.webp',import.meta.url)))))
  return art
 }
-function base(g,x,id,t){
+export function base(g,x,id,t){
  const v=S(t,.065,land+.085)
  if(v<1){
   g.save();g.globalAlpha*=1-v;pedestal(g,x,hue[id]);g.restore()
@@ -87,7 +87,7 @@ export function bodies(l,art){
  }
  return {draw,items:party.items}
 }
-function regeneration(g,p,a,t){
+export function regeneration(g,p,a,t){
  const dt=t-a.release
  for(const [i,n] of a.before.recover.entries()){
   if(!n||(!a.before.life[i]))continue

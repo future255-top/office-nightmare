@@ -17,12 +17,12 @@ export function paths(a,plan){
  }
  return list
 }
-export function returns(g,a,p,plan,t){
+export function returns(g,a,p,plan,t,contact){
  const d=t-a.back
  if(!(a.strike.echo||a.strike.reflected)||t<a.impact||d>.59)return
- const target=p.hydra.crest
+ const target=contact?.core??p.hydra.crest
  for(const {r,ember} of paths(a,plan)){
-  const from=destination(p,r).shield
+  const from=contact?.shield??destination(p,r).shield
   const u=S(t,a.impact+.065,a.back)
   const k=W(t,a.impact,a.impact+.12,a.back-.018,a.back+.08)
   const side=r.lane-1

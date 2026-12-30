@@ -36,7 +36,7 @@ const badges=new Path2D([
    'M'+left+' 608l17 -21H'+(right-17)+'L'+right+' 608l-17 20H'+(left+17)+'Z'+
    'M'+(seal-21)+' 596l11 -12h20l11 12v18l-11 12h-20l-11 -12Z'
  })].join(' '))
-function interfaceLayer(art,take,key){
+export function interfaceLayer(art,take,key){
  const hud=make(W,H),v=hud.getContext('2d')
  const paint=display(make,Path2D,art,{hud,damage(){},loan(){}})
  const buf=make(32,18).getContext('2d')
@@ -47,12 +47,16 @@ function interfaceLayer(art,take,key){
  g.drawImage(hud,0,700,W,H-700,0,700,W,H-700)
  g.save();g.clip(badges);g.drawImage(hud,0,0);g.restore()
  if(key)g.drawImage(hud,1359,575,281,96,1359,575,281,96)
+ else if(take.run.s.loan){
+  g.save();g.clip(new Path2D('M1398 606H1606L1619 619V657L1606 670H1398L1385 657V619Z'))
+  g.drawImage(hud,0,0);g.restore()
+ }
  return out
 }
 // The original hip tiles include a triangle of the blue Open Space floor
 // between each pair of trouser legs. Use the same registered artwork with
 // a single silhouette all the way from belt to soles in the new room.
-function party(art){
+export function registered(art){
  const layers=prepared(art)
  const shape=[
   'M408 442Q432 434 457 446L497 486L518 544L510 549Q535 556 534 568L533 573Q504 578 477 577L478 561L466 560L460 534L461 510L433 476L391 538L393 540L382 552L373 547Q377 553 374 565L372 568Q353 573 334 568Q334 547 347 540L348 533L354 516L361 512L383 486L397 460Z',
@@ -65,11 +69,12 @@ function party(art){
   layers.feet[j*2]=g=>g.drawImage(legs,x,434,226,149,x,434,226,149)
   layers.feet[j*2+1]=()=>{}
  }
- return actors(layers,{...art,arena:legs})
+ return {layers,media:{...art,arena:legs}}
 }
 export function stage(art,take=entry(),key=null){
  const {run,group}=take
- const heroes=party(art),boss=clockwork(art.keeper)
+ const {layers,media}=registered(art)
+ const heroes=actors(layers,media),boss=clockwork(art.keeper)
  const overlay=interfaceLayer(art,take,key)
  const plane=make(W,H),b=plane.getContext('2d')
  b.drawImage(art.room,0,79)

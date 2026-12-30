@@ -1,0 +1,91 @@
+import {guardUI} from '../../../docs/simulations/k25-hand.mjs'
+import {W as width,H} from '../../live/display.mjs'
+import {visibleState} from '../../live/presentation.mjs'
+import {interfaceLayer,registered} from '../a43/scene.mjs'
+import {clockwork} from '../a43/keeper.mjs'
+import {roomLight} from '../a43/room.mjs'
+import {frame,age} from '../a42/motion.mjs'
+import {base,bodies,regeneration} from '../a42/scene.mjs'
+import {fragments,settle,returns} from '../a42/effects.mjs'
+import {numeral} from '../a41/impact.mjs'
+import {place} from '../../../docs/simulations/a39-actions.mjs'
+import {palm} from '../../../docs/simulations/a39-spells.mjs'
+import {coals} from '../../../docs/simulations/a38-scene.mjs'
+import {afterimage} from '../../../docs/simulations/a37-scene.mjs'
+import {W,add,rgb} from '../../../docs/simulations/a37-jewels.mjs'
+import {gesture,track} from './motion.mjs'
+import {pressureDial} from './dial.mjs'
+import {guard,strike,pool} from './impact.mjs'
+
+export function stage(art,take){
+ const {a,plan,ctx,run,clock}=take
+ const boss=clockwork(art.keeper,true),{layers,media}=registered(art)
+ const heroes=bodies(layers,media)
+ const r=plan.rays[0],route=track(a,plan,clock),late=plan.late
+ const x=r&&place(a,r.slot)
+ const hud=new Map()
+ function overlay(s){
+  if(!hud.has(s)){
+   const layer=interfaceLayer(art,{ctx,run:{...run,s}},null)
+   // These badges are outside the gold HP frames copied from A4.3.
+   guardUI(layer.getContext('2d'),a.order.map(i=>s.sh[i]))
+   hud.set(s,layer)
+  }
+  return hud.get(s)
+ }
+ return function paint(g,t,reduced=false){
+  const time=reduced?1.6:clock+t
+  const d=t-a.impact,{state:s}=visibleState(run,a,t)
+  const p=frame(a,plan,t,time,reduced)
+  const elapsed=a.slots.map((_,i)=>age(a,i,t,reduced))
+  const active=!!r&&!reduced
+  g.save()
+  // Cover subpixel seams at both HUD boundaries at fractional scales.
+  g.fillStyle='#061327';g.fillRect(0,0,width,H)
+  g.drawImage(art.room,0,79)
+  roomLight(g,time)
+  g.save();g.beginPath();g.rect(0,79,width,507);g.clip()
+  for(const i of a.order)base(g,place(a,i),a.slots[i],elapsed[i])
+  if(active){
+   g.fillStyle=rgb('12,3,17',.286*W(d,-.72,-.422,-.01,.465))
+   g.fillRect(0,79,width,507)
+   pool(g,x,d,late,false)
+  }
+  const k=boss(g,time,false,reduced?null:gesture(a,plan,t))
+  if(!reduced&&a.tick){
+   // coals() measures from the crest of the old stand-in. Register this
+   // shared fire effect at the actor's chest without moving the actor.
+   coals(g,{...p,hydra:{...p.hydra,crest:add(k.core,[0,38])}},{...a,burn:[]},t)
+   numeral(g,639,260,t-a.tick,'−'+a.strike.tick,1)
+  }
+  if(active){
+   guard(g,r,route,d)
+   pressureDial(g,k,time,route,d,late)
+   returns(g,a,p,plan,t,{core:k.core,shield:route.hit.shield})
+  }
+  for(const i of a.order)heroes.draw(g,p,a,i,elapsed[i])
+  const life=s.life.map(n=>n>0)
+  heroes.items(g,p,a,{life})
+  if(life[a.caster])palm(g,p,{id:'idle',hit:-1},-1,reduced)
+  if(active){
+   pool(g,x,d,late,true)
+   strike(g,r,route,d,late)
+   if(r.falls){fragments(g,a.slots[r.slot],route.spell,d);settle(g,x,a.slots[r.slot],d)}
+   if(r.loss)numeral(g,x+[132,r.stop?140:-163,132][r.lane],r.lane===1?389:348,d,'−'+r.loss,1)
+   if(r.stop)numeral(g,x+[-128,-156,127][r.lane],r.lane===1?395:298,d,'Blok '+r.stop)
+   if(a.strike.echo||a.strike.reflected){
+    const reply=a.hits.find(h=>h.kind==='direct')
+    if(reply?.lost)numeral(g,667,212,t-a.back,'−'+reply.lost,1)
+   }
+   if(a.remember){
+    afterimage(g,{...a,next:a.after},p,t)
+    numeral(g,553,353,t-a.release,'+1')
+   }
+   if(a.before.recover.some(Boolean))regeneration(g,p,a,t)
+  }
+  g.restore()
+  g.drawImage(overlay(s),0,0,width,H)
+  g.restore()
+  return {k,p,s,route}
+ }
+}

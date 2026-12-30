@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.4 · Tlak termínu R1
+
+Používateľ schválil Keepera a zasadačku A4.3 R1. V [ukážke Tlaku termínu](v2/lab/a44/README.md) vyšle Keeper z ľavej dlane ciferník. Ručička zasiahne Elixir, prelomí štít Aegis alebo sa odrazí od štítu Chronosa. Štvrtý záber ukazuje silnejší úder na Ember v druhej fáze. Každý záber vychádza zo samostatného priebehu súboja.
+
+Opravené je aj zobrazovanie zostatku štítu po zásahu a počas odrazu. Prešlo 158 testov. Ukážka čaká na posúdenie, v15.0 na telefóne zostáva bez zmien. Po schválení pokračovať A4.5 · Nadčas B.
+
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
 Používateľ schválil [prvý prológ V4 R4](PROLOGUE_2.0.md). Pre hru je vybraný súkromný MP4 v 720p s veľkosťou 25,2 MB. Pôvodný export a zdrojové súbory ostávajú v zálohe. Ďalšou príbehovou témou sú dialógy pred súbojmi a po nich. Hra, menu a Prológ č. 2 sú bez zmeny.
@@ -10,9 +16,9 @@ Používateľ schválil [prvý prológ V4 R4](PROLOGUE_2.0.md). Pre hru je vybra
 
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
-Po schválení pádu Hydry R2 je na posúdenie [Deadline Keeper v jantárovej zasadačke](v2/lab/a43/README.md). Ukážka zobrazuje začiatok druhého súboja po záchrane Elixir. Vreckové hodinky sa kývajú v pravej ruke a tikajú súčasne s hodinami na hrudi. Tvár, obe hodiny aj ľavú dlaň vidno pri všetkých štyroch zostavách.
+Používateľ schválil [Deadline Keepera v jantárovej zasadačke](v2/lab/a43/README.md). Ukážka zobrazuje začiatok druhého súboja po záchrane Elixir. Vreckové hodinky sa kývajú v pravej ruke a tikajú súčasne s hodinami na hrudi. Tvár, obe hodiny aj ľavú dlaň vidno pri všetkých štyroch zostavách.
 
-Po schválení vzhľadu nasleduje A4.4 · Tlak termínu. Útoky, zvuk, nasadená v15.0 aj prológ sú bez zmien.
+Tento návrh zachytáva postoj pred útokom. Zvuk, nasadená v15.0 aj prológ zostali bez zmien.
 
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 

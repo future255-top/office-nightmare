@@ -1,6 +1,6 @@
 # A4.3 · Deadline Keeper v zasadačke R1
 
-Samostatná výtvarná ukážka z 30. 12. 2026 čaká na posúdenie. Zobrazuje prvý ťah druhého súboja a pokojový postoj Keepera. [Schválená porážka Hydry R2](../a42b/README.md) uzatvára predchádzajúci súboj. V [súkromnej v15.0](../../../docs/PWA_V15.md) sa naďalej zobrazuje fialový ciferník. Nový vzhľad ani pohyb nie sú nasadené.
+Používateľ schválil samostatnú výtvarnú ukážku z 30. 12. 2026. Zobrazuje prvý ťah druhého súboja a pokojový postoj Keepera. [Schválená porážka Hydry R2](../a42b/README.md) uzatvára predchádzajúci súboj. V [súkromnej v15.0](../../../docs/PWA_V15.md) sa naďalej zobrazuje fialový ciferník. Nový vzhľad ani pohyb nie sú nasadené.
 
 ![Celé bojisko druhého súboja v R1](battle.webp)
 
@@ -42,4 +42,4 @@ bash export.sh "$OUT/combat14" "$OUT/keeper"
 
 [Export](export.sh) používa [spoločný záznam](film.mjs) pre dve osemsekundové videá pri 60 snímkach za sekundu. Celé bojisko má 1 600 × 900 bodov, samostatný detail 1 440 × 810 bodov. Snímka bojiska má 1 672 × 941 bodov. GIF opakuje prvých šesť sekúnd detailu a pri opakovaní sa ručičky vrátia na začiatok. Obe videá aj GIF prešli úplným dekódovaním. Prehľad všetkých 960 snímok videí prešiel vizuálnou kontrolou.
 
-Po schválení vzhľadu začať v A4.4 prípravou a smerovaním Tlaku termínu. Pre hráčove útoky použiť pohyblivý bod `core` na hrudi, pri kúzlení ľavou rukou vychádzať z `palm`. Dnešné súradnice zástupného ciferníka v klientovi sa líšia. Osobitne vyriešiť zásah, Nadčas podľa energie, Posledný podpis, prechod do druhej fázy, porážku a napojenie na ostávajúce efekty. Zachovať [schválené hodnoty](../../../docs/K1_6_1_KEEPER.md). Pri integrácii overiť aj náhradné zobrazenie bez plátna, ukladanie a Android.
+Prvé gesto a smerovanie Tlaku termínu zachytáva [A4.4](../a44/README.md). Pre hráčove útoky použiť pohyblivý bod `core` na hrudi, pri kúzlení ľavou rukou vychádzať z `palm`. Dnešné súradnice zástupného ciferníka v klientovi sa líšia. Osobitne vyriešiť zásah, Nadčas podľa energie, Posledný podpis, prechod do druhej fázy, porážku a napojenie na ostávajúce efekty. Zachovať [schválené hodnoty](../../../docs/K1_6_1_KEEPER.md). Pri integrácii overiť aj náhradné zobrazenie bez plátna, ukladanie a Android.

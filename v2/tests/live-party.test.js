@@ -166,3 +166,29 @@ test('Saving the choice of Elixir and a new card preserves the real Keeper line-
  assert.deepEqual(lineups(old.reward),[0])
  assert.throws(()=>chooseTeam(old.reward,3))
 })
+
+for(const reflected of [false,true]){
+ test('Tlak termínu keeps the spent shield off the HUD '+(reflected?'through reflection':'at a simultaneous hit'),()=>{
+  const ctx=context({team:3,prize:'+a'})
+  const s=ctx.begin(1)
+  const target=ctx.a.intent(s).target[0]
+  s.sh=[8,8,8]
+  if(reflected)s.sh[target]=16
+  s.reflect=reflected
+  const saved=structuredClone(s),fx=action(ctx,s,'end')
+  const at=t=>visibleState({s:fx.after},fx,t).state
+  assert.equal(fx.strike.force,15)
+  assert.equal(fx.strike.reflected,reflected?7:0)
+  assert.equal(fx.loss[target],reflected?0:7)
+  assert.equal(fx.back>fx.impact,reflected)
+  assert.deepEqual(at(fx.impact-.001).sh,saved.sh)
+  const left=saved.sh.map((n,i)=>i===target?(reflected?1:0):n)
+  for(const t of [fx.impact,fx.back,fx.turn-.001])assert.deepEqual(at(t).sh,left)
+  assert.deepEqual(at(fx.turn).sh,[0,0,0])
+  assert.deepEqual(at(fx.release).sh,fx.after.sh)
+  assert.deepEqual(s,saved)
+  const expected=structuredClone(s)
+  ctx.advance(expected,[])
+  assert.deepEqual(fx.after,expected)
+ })
+}

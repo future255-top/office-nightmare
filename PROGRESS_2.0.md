@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.4 · Tlak termínu R1
+
+[Priebeh, testy a export A4.4](v2/lab/a44/README.md) · záloha pred prácou `backup/v2-before-a44-pressure-180c4113`, po pridaní prológu R4 `backup/v2-before-a44-pressure-1cf8f0f3`, pred zápisom vrátane G1.10 `backup/v2-before-a44-pressure-206f9de3`. Používateľ schválil A4.3 R1. Štyri ukážky z druhého súboja overujú priamy zásah, prelomenie štítu, úplný blok s odrazom a vyradenie v druhej fáze. Oprava v [časovaní rozhrania](v2/live/cues.mjs) zachováva zostatok štítu po dopade až do rozdania. Výpočet poškodenia ostáva rovnaký.
+
+Prešlo 158 testov klienta vrátane dvoch nových skúšok štítu, kontroly rozhrania a zostáv aj opakované skúšky A4.1 až A4.3. Kontrola A4.4 porovnala 1 476 póz Keepera, 2 214 siluet hrdinov, 8 bodov kontaktu a 90 vykreslení bojiska. Obe videá aj GIF prešli dekódovaním. Samostatná ukážka čaká na posúdenie. Nasadenie, výkon na Galaxy A36 a zvuk zostávajú otvorené. Po schválení nasleduje A4.5 · Nadčas B.
+
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
 [Schválenie R4 a identifikácia exportu pre hru](PROLOGUE_2.0.md) · záloha pred zápisom `backup/v2-before-prologue-r4-approval-1cf8f0f3`. Overený archív, zhoda rozbaleného MP4, 7 254 snímok, spoločná dĺžka 302,250 s a úplné dekódovanie oboch stôp. Skontrolované aj kontrolné súčty pôvodného exportu a zdrojov. Prvý prológ je obsahovo uzavretý. Integrácia a test v hre zostávajú samostatné. Bez nasadenia.
@@ -14,7 +20,7 @@
 
 Prešlo 156 testov klienta a opakovaná kontrola A4.2b. Na 480 snímkach boli overené spojenie tela s rukami a hodinkami, poloha nôh a pohyb ručičiek. V štyroch zostavách prešlo 64 porovnaní záberov a 256 simulovaných výberov cieľa. Prešiel aj režim obmedzeného pohybu, kontrola stavu a dekódovanie oboch videí aj GIFu.
 
-R1 čaká na posúdenie. Po schválení pripraviť Tlak termínu. Nasadená v15.0 ostáva nezmenená. Výkon a dotyky na Galaxy A36 ešte treba overiť pri integrácii.
+Používateľ schválil vzhľad R1. Prvý útok je v A4.4. Nasadená v15.0 ostáva nezmenená. Výkon a dotyky na Galaxy A36 ešte treba overiť pri integrácii.
 
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 

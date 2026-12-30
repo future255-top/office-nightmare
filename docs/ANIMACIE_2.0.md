@@ -1,10 +1,16 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.4 · Tlak termínu R1
+
+[Tlak termínu R1](../v2/lab/a44/README.md) čaká na posúdenie. Ciferník sa po 0,266 s oddelí od ľavej dlane a po krivke preletí nad cieľ. Od začiatku gesta po zásah uplynie 0,720 s. Hrot ručičky sa zastaví na štíte alebo na pleci. Pri prelomení preskočí zvyšok energie na hrdinu. Pri úplnom bloku sa lúče rozptýlia, pri aktívnom odraze sa vrátia na pohyblivý bod `core`. V druhej fáze sa ciferník zväčší a jeho stred sčervenie.
+
+Pri obmedzenom pohybe vynechať let aj častice. Pri smrteľnom horení vynechať aj gesto. Kamera na bojisku zostáva pevná. Pohybuje sa len v spomalenom detaile. Po schválení pokračovať A4.5 · Nadčas B.
+
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
-[Samostatná ukážka A4.3](../v2/lab/a43/README.md) čaká na posúdenie. V pokojovej póze zostávajú chodidlá ukotvené. Vreckové hodinky sa otáčajú okolo závesu v pravej ruke a ukazujú rovnaký čas ako ciferník na hrudi. Prstence sledujú ľavú dlaň. V režime obmedzeného pohybu sa zastavia aj ozubené kolesá a dážď.
+Používateľ schválil [ukážku A4.3](../v2/lab/a43/README.md). V pokojovej póze zostávajú chodidlá ukotvené. Vreckové hodinky sa otáčajú okolo závesu v pravej ruke a ukazujú rovnaký čas ako ciferník na hrudi. Prstence sledujú ľavú dlaň. V režime obmedzeného pohybu sa zastavia aj ozubené kolesá a dážď.
 
-Po schválení vzhľadu v A4.4 pripraviť Tlak termínu proti živému cieľu. Bod `palm` určuje zdroj kúzla z dlane a `core` určuje cieľ pre zásahy do hrude. Pri nasadení upraviť pôvodné súradnice dočasného ciferníka. Zatiaľ bez zmeny klienta.
+Bod `palm` určuje zdroj kúzla z dlane a `core` určuje cieľ pre zásahy do hrude. Pri nasadení upraviť pôvodné súradnice dočasného ciferníka. Zatiaľ bez zmeny klienta.
 
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
