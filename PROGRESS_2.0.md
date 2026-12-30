@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
+
+Pred výrobou bola vytvorená záloha `backup/v2-before-8a-film03-d6f28059`. Pred zápisom bola znovu overená vetva s OPT v18.0 a zálohovaná ako `backup/v2-before-8a-film03-bfabce34`. Súkromný archív `Office_Nightmares_03_Excel_Hydra_R1.zip` obsahuje [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1), porovnanie postáv, zdroje, časovanie a postup oddelenia predelu. SHA-256 archívu je `ac62a769327e6c274cce7803a20844d3f3d24da4412a67875002bf62d5e49a2b`.
+
+Kontrola pokryla zhodu 16 replík so scenárom, sedem nastavení svetla a trasy, celé dekódovanie pri rýchlosti 1× a 3 888 snímok. Pri opakovanom exporte v samostatnom priečinku vznikol zhodný súbor MP4. V oboch oddelených úsekoch sa zhodujú všetky obrazové snímky. Po rozbalení ZIPu sa zhodlo 65 kontrolných súčtov. Overenie sa týka samostatnej ukážky. Skúška na fyzickom telefóne a začlenenie do hry sú samostatné kroky. Počkať na vyjadrenie k 03 pred prípravou 04.
+
 ## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
 
 Záloha pred úpravou je `backup/v2-before-opt-v18-d6f28059` a súkromné vydanie v17.0 má revíziu `12e8a5acb832`. [Vydanie v18.0](docs/PWA_V18.md) zahŕňa OPT.1 až OPT.6, spoločný podklad arény, výber kryštálov a aktualizáciu súborov na hranie bez siete. Zachované sú časy v17, pravidlá cieľov, jedna odmena a meranie vpravo hore.

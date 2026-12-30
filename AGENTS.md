@@ -4,6 +4,8 @@
 
 **V boji rozhoduje 0 HP o vyradení postavy. O jej ďalšom osude rozhoduje dej.** Pád môže znamenať omráčenie, vyčerpanie alebo poškodenie. Porazený boss sa môže ozvať, niečo urobiť, prežiť alebo zomrieť až v nasledujúcej scéne. Nadviazať na skutočnú polohu, zranenia a zostávajúce schopnosti postavy. Už zobrazený pád ani definitívny zánik neopakovať. Pri hrdinoch zachovať pravidlá zotavenia a následky príbehových zranení.
 
+**Vzhľad postáv porovnávať vždy priamo s pôvodnými schválenými predlohami.** Pri každom novom uhle postaviť vedľa seba pôvodný portrét, celú postavu, nový záber a susedné zábery v strihu. Skontrolovať aj postavy v pozadí a zozadu. Porovnať proporcie, tvár, vlasy, oči, okuliare, bradu, strih aj farbu oblečenia, obuv, šperky, hodinky a drobné stopy poškodenia. Odchýlky opraviť pred skladaním. Držať sa polygonálnej kresby prológov. Filmovú atmosféru vytvárať najmä tempom, kompozíciou, pauzami a hudbou. Pracovať striedmo so svetlom, hĺbkou ostrosti a textúrou tvárí. [Podrobnosti a vzory](docs/8A_PLAN_SCEN.md#kontinuita-naprieč-časťami).
+
 Pri výrobe každej časti dodržať [plán scén](docs/8A_PLAN_SCEN.md#ako-postupovať-pri-každej-časti). Pred strihom si samostatne pripraviť chýbajúce predlohy postáv, bossov, prostredí a fáz pohybu. Dopriať divákovi čas prečítať repliku, prezrieť si obraz a vnímať reakciu aj doznievanie hudby. Dĺžku záberu určuje dej. Za kontrolu kvality zodpovedá autor spracovania. Nájdené chyby logiky, obrazu, animácie, textu a zvuku opraviť z vlastnej iniciatívy a opravu pred odovzdaním znova skontrolovať.
 
 ## 2026-12-30 – A4.10 · Rozsah schválenia a tempo súbojov

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
+
+- [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1) obsahuje rozhovor s tromi hlavami, následky porážky, prvý kľúč a zmenu údaja na monitore z 3 na 4. Štvorsekundový predel je súčasťou pracovného filmu.
+- Aegis má pôvodný rolák a široké nohavice. Chronos si zachováva tvár, okuliare, strih brady a mierku kára na košeli. Pri monitore počas prvej repliky hovorí iba Ember. Porovnanie vzhľadu s pôvodnými ilustráciami platí pre všetky ďalšie časti.
+- Film, obrázky, hudba a zdroje zostávajú v súkromnom ZIPe. Hra sa nemenila.
+
 ## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
 
 - [Verzia 18.0](docs/PWA_V18.md) využíva voľné chvíle v menu a prológu na prípravu grafiky. Menej práce pri kreslení postáv, ohňa a svetiel. Cieľ v pokoji je 30 FPS, pri akcii do 60 FPS. Pri záťaži sa obmedzia doplnkové efekty. Po dlhej prestávke sa snímky nedobiehajú naraz.

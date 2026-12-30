@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
+
+- [x] Skontrolovať tváre, oblečenie, doplnky, siluety a polygonálnu kresbu podľa pôvodných ilustrácií. Opraviť Aegis, Chronosa a nadväznosť skupinových záberov. Uchovať porovnanie v súkromnom ZIPe.
+- [x] Overiť [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1) podľa scenára, obrazu po porážke, siedmich možností záchrany a hudobných nástupov. Overiť oddelenie oboch častí bez predelu.
+- [ ] Počkať na schválenie 03 R1 alebo pripomienky. Po schválení pripraviť 04 s Deadline Keeperom podľa spoločnej časovej osi dverí pre 04, 05 a 17. Nasadenie riešiť osobitne.
+
 ## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
 
 - [x] [OPT.1 až OPT.6](docs/PWA_V18.md) Zmerať starú a novú verziu, odstrániť kópiu obrazu, vopred pripraviť podklady, rozdeliť vrstvy, ošetriť dlhé prestávky a prispôsobiť efekty pri záťaži.
@@ -10,7 +16,7 @@
 ## 2026-12-30 – 8A · Schválenie Prvej záchrany R4 a scény po boji
 
 - [x] Zapísať schválenie 02 R4, priebeh porážky, prípravu predlôh, filmové tempo a samostatnú kontrolu kvality do [plánu scén](docs/8A_PLAN_SCEN.md). Rozpísať návrhy pre všetkých desať bossov.
-- [ ] Pri výrobe 03 nadviazať na schválený pohľad z 02. Najprv pripraviť chýbajúce uhly a fázy, porovnať ležiacu Hydru so záverom boja a overiť výdych, rozpad, kľúč a údaj 3 → 4. Po vlastnej kontrole odovzdať celý diel pred bojom aj po ňom v ZIPe na posúdenie.
+- [x] Pri výrobe 03 nadviazať na schválený pohľad z 02. Najprv pripraviť chýbajúce uhly a fázy, porovnať ležiacu Hydru so záverom boja a overiť výdych, rozpad, kľúč a údaj 3 → 4. Po vlastnej kontrole odovzdať celý diel pred bojom aj po ňom v ZIPe na posúdenie.
 
 ## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
 

@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
+
+Samostatný súkromný film [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1) spája scény pred súbojom a po ňom. Trvá 2 minúty a 42 sekúnd. V ZIPe je aj porovnanie troch hrdinov s pôvodnými ilustráciami. Overené sú repliky, prehrávanie, oddelenie oboch častí a opakovaný export. Film čaká na schválenie. Hra aj jej nasadenie ostali bez zmeny.
+
 ## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
 
 V [súkromnej HTML hre v18.0](docs/PWA_V18.md) sa grafika prvého boja pripravuje už v menu a prológu. Podlaha pri Hydre ostáva rovnaká pri zmene ťahu. Výber záchrany zvýrazní iba kryštál a menovku. Overené v prehliadači vrátane prechodu cez odmenu ku Keeperovi. Ostáva odozva na fyzickom telefóne najmä po snímke obrazovky.
