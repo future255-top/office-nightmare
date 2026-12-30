@@ -1,9 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A · Schválené prechody v kampani
+
+- [x] Zaznamenať schválené [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani). Implementáciu a nasadenie ponechať pozastavené.
+- [ ] Posúdiť [predstavenie zachránenej postavy](docs/8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy) s jedným výstupom z kryštálu, pasívkou, základnými kartami, úrovňou II, novou kartou a ulti. Prvý vhodný príklad je Elixir.
+- [ ] Pred zapojením potvrdiť pevné poradie pre zvyšných šesť záchran. Overiť voľbu, opätovný vstup, prerušenie, preskočenie, zhodu s odmenami, kuchynku a kontinuitu na telefóne.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
 
 - [x] Zaznamenať schválenie filmu [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2).
-- [ ] Posúdiť [návrh prechodov](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) vrátane poradia záchrany a odmeny. Pred prípadným nasadením samostatne overiť plynulosť, opakovanie boja, preskočenie a návrat na telefóne.
+- [x] Používateľ schválil poradie záchrany a odmeny pre budúcu príbehovú kampaň.
 - [ ] Ďalšia filmová časť je 04 s Deadline Keeperom. Dodržať spoločnú časovú os dverí pre 04, 05 a 17.
 
 ## 2026-12-30 – OPT.7 · Čitateľnosť a plynulosť bojiska vo v19.0

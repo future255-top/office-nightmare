@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – 8A · Schválené prechody v kampani
+
+- Schválené sú [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) s krátkym titulkom pri prvom nástupe bossa, nadväznosťou pádu na scénu a odmenou po záchrane.
+- Pribudol návrh na [predstavenie zachránenej postavy](docs/8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy) vrátane čitateľného prehľadu schopností. Zatiaľ iba dokumentácia.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
 
 - Schválený je film [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) s jediným úvodným záberom a ilustrovanou mapou.

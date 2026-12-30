@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Schválené prechody v kampani
+
+Schválené sú [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani). Nasadenie ostáva pozastavené. Záloha pred zápisom je `backup/v2-before-8a-rescue-plan-89c72220`. Na posúdenie je [predstavenie zachránenej postavy](docs/8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy). Pri kontrole v19 sa prvá voľba prenáša do uloženia. Boj po Hydre zatiaľ osobitne spracúva len Elixir. Zostávajúcich šesť sád ani predstavenia sa týmto krokom do klienta nepridávajú.
+
+Samostatný model poradia preveril každú zo siedmich prvých volieb proti všetkým 5 040 možným základným poradiam. V 35 280 kombináciách prešlo 246 960 krokov záchrany bez duplicít. Pri každom kroku sa porovnal návrat z uloženého stavu, opakované spracovanie výhry a výsledok preskočenia. Pri výhrach 8 až 10 už záchrana nevznikla. Skúška používala zástupné odkazy na scény a sady schopností. Skutočné médiá, uloženia v klientovi a zariadenie sa netestovali.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
 
 Schválená je [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) z archívu `Office_Nightmares_03_Excel_Hydra_R2.zip`. Záloha pred zápisom je `backup/v2-before-8a-03-approval-e0f27026`. Štvorsekundový predel vo filme označuje miesto pre hrateľný boj. Ďalšia plánovaná časť je 04 s Deadline Keeperom.

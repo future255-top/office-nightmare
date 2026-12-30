@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Schválené prechody v kampani
+
+Používateľ schválil [prechody v kampani](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) bez povinného návratu do menu. Samostatný návrh na [predstavenie zachránenej postavy](docs/8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy) čaká na posúdenie. Hra aj schválené filmy ostávajú bez zmeny.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R2 schválená
 
 Používateľ schválil film [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2). Schválené sú časti 01 až 03. Na posúdenie je samostatný [návrh prechodov](docs/8A_PLAN_SCEN.md#návrh-prechodov-v-kampani) medzi scénami, súbojmi a odmenami. Hra aj nasadenie ostali bez zmeny.
