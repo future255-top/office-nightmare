@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
+
+- [x] Vytvoriť súvislý [pracovný strih R1](PROLOGUE_2.0.md) bez zvuku a overiť prechod U17 → U18 → U19 → S04 na zmenšenom náhľade. Zálohovať zdroj.
+- [ ] Posúdiť U18–U19 v kontexte celého obrazu. Na telefóne overiť tempo vtipu, smer pohľadu Chronosa, čitateľnosť otázky po zobrazení procesu, ruky pri zajatí a prejav Architekta. Zmeny strihu dokončiť pred hudbou.
+- [ ] Po uzavretí obrazu zladiť hudbu a efekty so strihom. Dokončiť prológ pred návratom k scénam so súbojmi.
+
 ## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
 
 - [x] Porovnať všetky štyri ulti v rovnakej mierke, zvýrazniť Veľkú uzávierku a ponechať čas zásahu, silu aj cenu.
@@ -10,7 +16,7 @@
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 - [x] Zaznamenať schválenie U12–U17 s U16 R2 a pripraviť U18–U19 a súhrnný prehľad U01–U19.
-- [ ] Posúdiť U18–U19. Po schválení preveriť strih U17 → U18 → U19 → S04 bez hudby. Skontrolovať, či je zmena výrazu čitateľná na telefóne a či odlesk nadväzuje na prvý riadok procesu. Hudbu časovať po uzavretí strihu.
+- [ ] U18–U19 posúdiť vo verzii G1.6. Pokračovanie a kontroly sú vedené v G1.6.
 
 ## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
 

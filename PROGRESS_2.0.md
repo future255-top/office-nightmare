@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
+
+Záloha pred zostrihom `backup/v2-before-prologue-v4-g1-06-d4595797`. [G1.6](PROLOGUE_2.0.md) spája U01–U19 a S04–S14. Video a obnoviteľný zdroj uložené súkromne. Prešli kontrola 19 vstupných obrázkov, 6 142 snímok s pravidelnými časovými značkami, úplné dekódovanie a kontrola 86 súborov archívu. Skontrolovaných 22 náhľadov v rozmere 844 × 390. Lokálny Chromium sa nespustil pre chýbajúci spustiteľný súbor. Overenie na telefóne zostáva otvorené. Zostrih a U18–U19 čakajú na posúdenie. Hudbu riešiť až po uzavretí obrazu. Scény pri bossoch sú odložené. Bez nasadenia.
+
 ## 2026-12-30 – Obsadenie príbehových scén
 
 Vyradený návrh 8A.1 vrátane všetkých obmien. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) chráni dej pred predčasnou účasťou zachránených. Skontrolované znenie voči prológu, voľbe v príbehovke č. 2 a plánu 8A. Záloha `backup/v2-before-g1-6-6e548bb6`. Ide o scenáristické pravidlo. Prehrávač ani hrateľná verzia sa nemenili. Ďalej prológ V4.

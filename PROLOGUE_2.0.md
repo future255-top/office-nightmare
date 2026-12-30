@@ -1,5 +1,32 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
+
+**Na posúdenie je celý obrazový strih od U01 po titul S14.** Trvá 4 minúty a 15,917 sekundy. U01–U17 sú schválené, U18 a U19 sú použité na skúšku nadväznosti. Schválenie nových záberov ani zostrihu sa nepredpokladá. Najprv uzavrieť obraz, dialógy a ich časovanie, až potom pripraviť hudbu a zvukové efekty. Staršie časové okná zvukovej stopy V1 zostávajú referenciou pre V3.
+
+| Čas vo V4 R1 | Kontrolný bod |
+|---|---|
+| 00:00,000 | U01. Ranná kancelária, Oracle a Hex. V U08 je nad pôvodnou tabuľkou vrstva s 12 vyznačenými bunkami. |
+| 00:30,500 | U09. Odovzdanie croissantu. V U10 je pauza 0,63 s medzi „Mesačne?“ a „Ročne.“ Smiech skupiny až v U11. |
+| 00:43,000 | U12. Zasadačka, na displeji v U12 aj U17 je 12 → 1. Nox pri dverách používa U16 R2. |
+| 01:00,542 | U17. Reakcia na odpoveď Ember. |
+| 01:02,417 | U18. Chronos sa obzrie. |
+| 01:03,917 | U19. Detail okuliarov, úsmev sa vytratí. Svetlo zvýrazní modrú čiarku na skle. |
+| 01:05,417 | S04. Nadväznosť na čas 49,5 s vo V3. Na monitore nabehne proces a až potom Chronos položí otázku. |
+| 01:42,917 | S06. Zajatie. Nadväznosť na ruky v U09, trinástu sekundu tejto scény sprevádza priblíženie ku kryštálu. |
+| 02:09,917 | S07. Architekt. Pevnejší rytmus nápisov a svetlo po hranách písmen. Zachované „Vy ste chyba!“ a „Oprava.“ |
+| 02:41,417 | Vysvetlenie schopností po štíte Aegis. Potom Chronos a Ember. |
+| 03:13,917 | S11. Sedem svetiel a nádej na záchranu. |
+| 03:32,917 | S12. Kancelársky komplex a Architekt. |
+| 03:50,917 | S13 a S14. Prísaha trojice a titul. Koniec pred menu. |
+
+Zdroje a obnova sú v súkromnom archíve. Obsahuje 19 pôvodných obrázkov, vrstvy monitorov, časovanie, typografiu, pôvodné výtvarné podklady pre S04–S14 a skripty na zhotovenie a kontrolu videa. Zachovať ho mimo verejného repozitára.
+
+- `Office_Nightmares_Prolog_V4_R1.mp4` · H.264, 1280 × 720, 24 fps, bez zvuku · SHA-256 `0125de0ff00a82663bf191f9f7defcc031d048315baf0e95fe7cf3897673f409`
+- `Office_Nightmares_Prolog_V4_R1_Zdroj.zip` · SHA-256 `f06930afd4caf755668719a3192af76136486147d8f653684750f790bca870db`
+
+Celý súbor má 6 142 snímok. Overené dekódovanie, plynulá postupnosť časových značiek, 19 vstupných súčtov, 86 súborov po rozbalení archívu a opätovné vykreslenie náhľadov úvodu. Vizuálne skontrolovaných 22 časov z výsledného MP4 v náhľade 844 × 390. Prehrávanie v mobilnom Chrome a na fyzickom zariadení ešte nebolo overené. Prológ č. 2 naďalej patrí až za voľbu Nová hra.
+
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 **Používateľ schválil U12–U17 vrátane U16 R2.** Schválený rozsah úvodu je U01–U17. Posledné dva statické návrhy čakajú na posúdenie. Oba majú 1672 × 941 px a sú bez repliky.

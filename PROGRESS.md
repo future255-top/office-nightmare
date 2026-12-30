@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
+
+Celý [prológ V4 R1](PROLOGUE_2.0.md) je pripravený na posúdenie vrátane U18–U19 a prechodu na S04. Pracovný strih bez zvuku má približne 4:16. Nasleduje posúdenie obrazu a načasovania. Hra aj prológ č. 2 ostali bez zmien.
+
 ## 2026-12-30 – Obsadenie príbehových scén
 
 [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) nahrádza návrh 8A.1. Najbližšou úlohou je strih prológu V4 od U01 cez U19 k S04 a nadväzujúcim scénam. Scény pri bossoch sú odložené.

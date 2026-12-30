@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
+
+Pribudol [celý obrazový strih](PROLOGUE_2.0.md) s 19 zábermi kancelárie, načasovanými dialógmi, odleskom v okuliaroch Chronosa, priblížením k rukám pri zajatí a výraznejšími replikami Architekta. R1 je bez zvuku. Hra a predošlá verzia V3 ostali bez zmien.
+
 ## 2026-12-30 – Obsadenie príbehových scén
 
 Do odomknutia celej desiatky hovoria s bossmi iba Chronos, Aegis a Ember. Návrh „Si prvá“ je vyradený. Prioritu má dokončenie prológu V4.
