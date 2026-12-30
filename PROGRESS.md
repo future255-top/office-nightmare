@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.7 · Sada animácií Aegis
+
+Používateľ schválil [Validáciu dát R1](docs/A3_6_VALIDACIA_DAT.md). Samostatná [ukážka A3.7](docs/A3_7_AEGIS.md) obsahuje aj Úder štítom, Záložnú kópiu, Zastupovanie, Pamäť kryštálu a Nedobytný archív. Nové animácie čakajú na posúdenie. Súkromná v14.5 ostáva bez zmeny.
+
 ## 2026-12-30 – A3.6 · Aegis a Validácia dát
 
 [Samostatná ukážka R1](docs/A3_6_VALIDACIA_DAT.md) zobrazuje ochranu Chronosa, samotnej Aegis a Ember vrátane druhého stupňa a spomaleného detailu. Čaká na vizuálne posúdenie. Súkromná verzia v14.5 zostáva bez zmien.

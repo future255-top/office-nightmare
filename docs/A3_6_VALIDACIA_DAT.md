@@ -1,6 +1,6 @@
 # A3.6 · Aegis a Validácia dát
 
-30. 12. 2026 · Samostatná ukážka R1 na vizuálne posúdenie. Vychádza z [karty K2.2](K2_2_AEGIS.md), póz A2 a bojiska v14.5. V hre ostáva doterajší efekt. Táto ukážka nemení kampaň, zvuky ani herné pravidlá.
+30. 12. 2026 · Používateľ schválil samostatnú ukážku R1. Nadväzuje na ňu [celá sada Aegis](A3_7_AEGIS.md). Vychádza z [karty K2.2](K2_2_AEGIS.md), póz A2 a bojiska v14.5. V hre ostáva doterajší efekt. Táto ukážka nemení kampaň, zvuky ani herné pravidlá.
 
 ## Od kryštálu po štít
 

@@ -1,9 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.7 · Sada animácií Aegis
+
+- [x] Na žiadosť používateľa pripraviť [spoločnú ukážku](docs/A3_7_AEGIS.md) zostávajúcich animácií Aegis. Ukázať obe úrovne kariet, skutočné prevzatie útoku na spojenca, pasívnu schopnosť a odraz pri ulti. Zastupovanie II označiť ako skúšku.
+- [ ] Získať vizuálne schválenie pre Úder štítom, Záložnú kópiu, Zastupovanie, Pamäť kryštálu a Nedobytný archív. Po schválení pokračovať návrhom Chybnej formuly pre Ember.
+- [ ] Pri samostatnom zapojení Aegis zosúladiť stav štítov, zásah, zmenu cieľa, začiatok ťahu a odraz. Overiť iné zostavy, vyradenie hrdinu, oba režimy vykresľovania, obmedzený pohyb, dotyky aj výkon na telefóne.
+
 ## 2026-12-30 – A3.6 · Aegis a Validácia dát
 
 - [x] Pripraviť [samostatnú animáciu R1](docs/A3_6_VALIDACIA_DAT.md) pre ochranu seba aj spojencov. Skontrolovať obe úrovne, ukotvenie na dlani, správny cieľ, návrat do postoja a obmedzený pohyb.
-- [ ] Získať spätnú väzbu k animácii. Po schválení pokračovať Úderom štítom.
+- [x] Používateľ schválil Validáciu dát R1. Úder štítom je súčasťou A3.7.
 - [ ] Pri samostatnom zapojení nahradiť všeobecný efekt karty `v`, zosúladiť pripísanie štítu so zelenou značkou a overiť oba režimy animácií, nové zostavy a výkon na telefóne.
 
 ## Vizuál všetkých obrazoviek

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.7 · Sada animácií Aegis
+
+Pred prácou vznikla záloha `backup/v2-before-aegis-set-bf27c159`. Validácia dát R1 je schválená. [Ukážka celej sady](docs/A3_7_AEGIS.md) obsahuje porovnanie útoku so štítom a bez neho, kupoly, prevzatie útoku, pasívnu schopnosť a odraz ulti. Zastupovanie II je samostatná skúška. Prešlo 1 188 platných a 2 340 odmietnutých pokusov, 96 kontrol odrazu, 9 839 kontrol póz a 148 testov klienta. Ďalej posúdiť novú päticu animácií. Po schválení nadviazať Chybnou formulou pre Ember. Zapojenie do živého boja a meranie na telefóne ostávajú otvorené.
+
 ## 2026-12-30 – A3.6 · Aegis a Validácia dát
 
 Pred prácou vznikla záloha `backup/v2-before-aegis-validacia-b9d23b5b`. [Ukážka R1, výsledky a reprodukcia](docs/A3_6_VALIDACIA_DAT.md) obsahuje samostatné skúšky oboch úrovní na živých cieľoch. Prešlo 1 344 platných a 3 948 odmietnutých pokusov, kontroly pohybu, 148 testov klienta a dekódovanie videa aj GIF. Na vizuálne posúdenie ostáva pohyb, skladanie štítu a čitateľnosť zelenej značky. Po schválení je na rade Úder štítom. Zapojenie do v14.5 a meranie na telefóne sa nevykonali.

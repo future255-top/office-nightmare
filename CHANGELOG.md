@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.7 · Sada animácií Aegis
+
+Používateľ schválil Validáciu dát R1. Pribudla samostatná [ukážka A3.7](docs/A3_7_AEGIS.md) s oboma úrovňami kariet, prevzatím strely od Keepera, odrazom Trojitého výdychu Hydry a návratom úlomkov do dlane Aegis. Nové animácie čakajú na vizuálne posúdenie. Hra, zvuky a uložené súboje ostávajú bez zmeny.
+
 ## 2026-12-30 – A3.6 · Aegis a Validácia dát
 
 Pribudla [samostatná ukážka animácie](docs/A3_6_VALIDACIA_DAT.md). Zo štrnástich dielikov kryštálu sa pri chránenom hrdinovi poskladá štít so zelenou značkou. Vylepšená karta má druhú svetelnú hranu. Ukážka čaká na schválenie. Hra, zvuky a uložené pozície ostali bez zmien.

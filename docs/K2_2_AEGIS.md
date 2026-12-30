@@ -62,12 +62,14 @@ Odporúčanie je ponechať 11 pri získaní. Výmena za Záložnú kópiu uľah�
 
 ## Stav a reprodukcia
 
+30. 12. 2026 · Vyššie je zachovaný pôvodný návrh K2.2. V aktuálnom balíku nahradil Kontrolu duplicít [Úder štítom](K2_12D_LADENIE.md). V stĺpci klient sledujeme zapojenie vlastných animácií. [A3.7](A3_7_AEGIS.md) zahŕňa aj Pamäť kryštálu a Nedobytný archív.
+
 | Karta | Ilustrácia | Pravidlá v simulácii | Vizuálne schválenie | Animácia A3 | Klient |
 |---|---|---|---|---|---|
-| Validácia dát | hotová | prešli | schválené | [A3.6 R1 na posúdenie](A3_6_VALIDACIA_DAT.md) | vlastná animácia čaká |
-| Kontrola duplicít | hotová | prešli | schválené | námet | čaká |
-| Záložná kópia | hotová | prešli | schválené | námet | čaká |
-| Zastupovanie | hotová | prešli | schválené | námet | čaká |
+| Validácia dát | hotová | prešli | schválené | [A3.6 R1 schválená](A3_6_VALIDACIA_DAT.md) | vlastná animácia čaká |
+| Úder štítom | hotová | prešli | schválené | [A3.7 R1 na posúdenie](A3_7_AEGIS.md) | čaká |
+| Záložná kópia | hotová | prešli | schválené | [A3.7 R1 na posúdenie](A3_7_AEGIS.md) | čaká |
+| Zastupovanie | hotová | prešli | schválené | [A3.7 R1 na posúdenie](A3_7_AEGIS.md) | čaká |
 
 [Štyri ilustrácie](visuals/aegis-k22.webp) sú pôvodný generovaný návrh pre projekt podľa [schválenej grafiky Chronosa](visuals/chronos-k21.webp). Bez importu externých assetov. Zdrojový atlas PNG 1536 × 1024 má SHA-256 `47324bf008564aba87ab024aeff11c79c9ecfbdac6d1935361f672cf0510e04f`. Konverzia FFmpeg na WebP s kvalitou 96 bez zmeny veľkosti. Čítať po riadkoch v poradí tabuľky. Rámy a texty vykresľuje spoločná šablóna. Chronosov výstup PNG je po úprave zhodný po bajtoch. Zachovať existujúce ID v uloženiach. Simulačné kľúče v, d, g, A patria iba do testov.
 
