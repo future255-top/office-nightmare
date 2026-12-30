@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
+
+- [x] Schválený plán [prológu V4](PROLOGUE_2.0.md) a úvod s kampaňou na PZP. Pripraviť a ukázať obe predlohy prostredia R1.
+- [ ] G0.1 · Posúdiť kanceláriu a zasadačku jednotlivo a spolu. Potom dokončiť G0 vrátane pozícií a referencií hrdinov.
+- [ ] G1 · Úvod U01–U19 po scénach. Priestor pre všetkých desať, najmä pre sedem budúcich zajatcov. Reakcie podľa situácie.
+- [ ] G2–G14 · Kontinuita pracovísk, zajatia, priestoru a rúk pri útokoch, podlahy a ohňa Ember, následkov boja, úlomku a záverečných póz.
+- [ ] Nadväznosť obrazu, animácie, dialógy a strih. Po schválení strihu presne zosúladiť novú hudbu a ruchy s obrazom. Nasadenie riešiť samostatne.
+
 ## 2026-12-30 – A3.7 · Sada animácií Aegis
 
 - [x] Na žiadosť používateľa pripraviť [spoločnú ukážku](docs/A3_7_AEGIS.md) zostávajúcich animácií Aegis. Ukázať obe úrovne kariet, skutočné prevzatie útoku na spojenca, pasívnu schopnosť a odraz pri ulti. Zastupovanie II označiť ako skúšku.

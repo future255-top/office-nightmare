@@ -1,5 +1,22 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
+
+Schválený je plán V4 vrátane úvodného príbehu o kampani na PZP. **Obe súkromné obrazové predlohy R1 čakajú na posúdenie.** Video V3 aj prológ č. 2 ostávajú bez zmeny. Časy pôvodného strihu sú orientačné pre V4. Nová hudba príde po schválení obrazu a načasovania dialógov.
+
+| Pohľad | Čo zachovať pri nadväzujúcich záberoch |
+|---|---|
+| G0.1A · Kancelária | Naľavo okná s výhľadom na Most SNP a hrad, pri nich pracovisko Chronosa s dvoma monitormi, hrnčekom a sakom. Hex má v popredí dva monitory, knihy vľavo a previsnutú rastlinu vpravo. Ulička vedie k presklenej zasadačke. |
+| G0.1B · Zasadačka | Pri dverách je vidieť cez ľavú sklenenú priečku do kancelárie. Na lamelovej stene zostáva tmavá obrazovka, vpravo hore hodiny okolo 10.10, vľavo vysoká rastlina. Na stole tri hrnčeky, zápisník s perom a otvorený notebook. Zelená taška Volt na ľavej stoličke. |
+| Oba zábery | Matný sivomodrý koberec, jemné zimné svetlo zľava, teplé podlhovasté svietidlá a svetlé drevo. Pri útokoch zachovať materiál podlahy. Čas a rekvizity zladiť aj v zábere so zajatím štvorice. |
+
+Úvod V4 dá priestor všetkým desiatim, najmä siedmim budúcim zajatcom. Oracle a Hex odhalia 12 kalkulácií pre jedinú ŠPZ. Ember pri porovnávaní ušetrí tri eurá ročne. Elixir podá Aegis polovicu croissantu. Pohyb rúk sa zopakuje pri zajatí Elixir. V zasadačke Aurora, Volt, Nexus a Nox riešia zmenu počtu záujemcov z 12 na 1. Údaje pribudnú na obrazovku v samostatnej vrstve. Reakcie a smiech prispôsobiť postave a situácii. Chronos si všimne proces. Po posúdení prostredí pokračovať v G0 rozmiestnením postáv a kontrolou vizuálnych referencií pred U01–U19.
+
+Obe PNG bez postáv sa úspešne dekódovali pri 1672 × 941 px. Kontrola vzhľadu oproti schválenému V3 a vzájomného umiestnenia zasadačky, displeja, hodín a rastliny prebehla na statických záberoch. Zdrojové obrazy zostávajú v súkromných súboroch. SHA-256 pre výber správnej verzie pri ďalšej práci
+
+- G0.1A `6be2ad421db87ac46ac87c6edd05db7a696e7eb2f2e0d28d6b0d38202c825118`
+- G0.1B `cdb6805ee79c31334b781c74030e1dfb6844bc6e3166e1e82da2846ea0da5f17`
+
 ## Príbehové scény v kampani
 
 [Krok 8A](BACKLOG.md#príbehové-scény-v-kampani) je plánovaný po rozšírení kampane a pred záverečným ladením. Pri tvorbe jednotlivých súbojov zaznamenať, kde môže príbeh pokračovať. Konkrétne scény a dialógy budú predmetom samostatného schvaľovania.

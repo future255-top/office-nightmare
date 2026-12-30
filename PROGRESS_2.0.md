@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
+
+Záloha pred zápisom `backup/v2-before-prologue-v4-g0-f799732c`. [Prológ V4](PROLOGUE_2.0.md) má schválený scenár úvodu. Obe súkromné PNG prostredí R1 sa dekódovali pri 1672 × 941 px. Vizuálne porovnané so schváleným V3 aj navzájom. Čakáme na schválenie oboch predlôh. Do hry ani videa sa nezasahovalo.
+
 ## 2026-12-30 – A3.7 · Sada animácií Aegis
 
 Pred prácou vznikla záloha `backup/v2-before-aegis-set-bf27c159`. Validácia dát R1 je schválená. [Ukážka celej sady](docs/A3_7_AEGIS.md) obsahuje porovnanie útoku so štítom a bez neho, kupoly, prevzatie útoku, pasívnu schopnosť a odraz ulti. Zastupovanie II je samostatná skúška. Prešlo 1 188 platných a 2 340 odmietnutých pokusov, 96 kontrol odrazu, 9 839 kontrol póz a 148 testov klienta. Ďalej posúdiť novú päticu animácií. Po schválení nadviazať Chybnou formulou pre Ember. Zapojenie do živého boja a meranie na telefóne ostávajú otvorené.

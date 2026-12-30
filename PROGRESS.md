@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
+
+Schválený plán [prológu V4](PROLOGUE_2.0.md). Prvé dve samostatné predlohy kancelárie a zasadačky čakajú na posúdenie. Pôvodný prológ V3, súkromná hra a rozpracované animácie Aegis ostávajú bez zmeny.
+
 ## 2026-12-30 – A3.7 · Sada animácií Aegis
 
 Používateľ schválil [Validáciu dát R1](docs/A3_6_VALIDACIA_DAT.md). Samostatná [ukážka A3.7](docs/A3_7_AEGIS.md) obsahuje aj Úder štítom, Záložnú kópiu, Zastupovanie, Pamäť kryštálu a Nedobytný archív. Nové animácie čakajú na posúdenie. Súkromná v14.5 ostáva bez zmeny.
