@@ -36,7 +36,7 @@ export function guard(g,p,a,t,red=false){
  if(!a.ward)return
  const left=state(a,t).ward
  const shatter=a.hits.find(k=>!k.ward||!k.hp)?.at??Infinity
- const flashAt=red?0:Math.max(...a.hits.map(k=>k.block?W(t,k.at-.06,k.at,k.at+.034,k.at+.262):0))
+ const flashAt=red?0:Math.max(0,...a.hits.map(k=>k.block?W(t,k.at-.06,k.at,k.at+.034,k.at+.262):0))
  const visible=red?Number(left>0&&state(a,t).hp>0):shatter===Infinity?1:1-S(t,shatter,shatter+.23)
  if(visible<=0||!Number.isFinite(visible))return
  g.save();g.translate(...p.hydra.crest)

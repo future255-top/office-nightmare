@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.5f · Oprava animácií kúziel v PWA v14.3
+
+Súkromná PWA v14.3 znovu používa živé efekty aj pri priamom vstupe do súboja. Pri chybe prenosu vyskúša nové bežné plátno. Ak zlyhá aj to, prehrá priehľadné snímky kúziel z bojových animácií. Absolútnej hodnote sa vrátil znak |−x|, výstrel a pasívny zásah. V pauze medzi akciami možno zapnúť animácie aj pri systémovom obmedzení pohybu. Pravidlá, profil v14, prológ a zvuky ostali zachované.
+
+[Vstupy a overenie](docs/PWA_V14.md) zahŕňajú prechod z prológu pri chybe obrazu, oba režimy pri dvoch bossoch, 134 automatických testov a 14 976 skúšobných zoslaní nad 35 sekvenciami. Na fyzickom Androide zostáva overiť plynulosť a štart bez siete.
+
 ## 2026-12-30 – A3.5e · Nezávislé zobrazenie súboja vo v14.2
 
 Pri hlásení „Bojisko sa nevykreslilo“ po prológu sa hra automaticky prepne na obrázky hrdinov, bossa a kariet. Tento režim funguje bez Canvas, používa rovnaké pravidlá a uložený postup v14. Kúzla majú jednoduchšie efekty. Plné efekty sa dajú znova zapnúť cez pauzu medzi akciami. [Vstupy a testy](docs/PWA_V14.md).

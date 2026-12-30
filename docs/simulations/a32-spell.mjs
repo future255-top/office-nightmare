@@ -163,9 +163,9 @@ export function ritual(g,p,t,rank,face){
  g.restore()
 }
 export const terminal=[136,751]
-export function route(a,i){
+export function route(a,i,startTime=1.4){
  const born=when(i,a.rank)
- const from=origin(pose(born+1.4,born,a.rank).chronos,born)
+ const from=origin(pose(born+startTime,born,a.rank).chronos,born)
  const j=i-a.rank*.5
  // One uninterrupted cubic, high over Aegis. Each arc ends on the energy gem.
  const b=[534-75*j,110+55*j],c=[55-50*j,228+96*j]

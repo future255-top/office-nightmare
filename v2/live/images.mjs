@@ -1,5 +1,7 @@
 // The same campaign and hit boxes, displayed entirely by native image elements.
 // No canvas, GPU readback, pixel probing or offscreen surfaces in this module.
+import {visibleState,targets} from './presentation.mjs'
+import {player} from './frames.mjs'
 import {layout} from '../../docs/simulations/k25-hand.mjs'
 import {sets} from '../../docs/simulations/k25-collection.mjs'
 import {at,swap} from '../../docs/simulations/k27-panel.mjs'
@@ -9,7 +11,7 @@ import {prize,byKey,heroes,names,goal,over,nextTeam} from './combat.mjs'
 const order=sets.flatMap(s=>s.cards.map(c=>c.key))
 const xs=[426,820,1244],palms=[[501,405],[898,402],[1143,424]],ink=['#38e6ff','#ff563b','#ffad25']
 const pct=(v,base)=>100*v/base+'%'
-export function imageBoard(root,art){
+export function imageBoard(root,art,book){
  root.className='image142'
  let stamp='',mode=null
  let team,ui,glow
@@ -103,7 +105,7 @@ export function imageBoard(root,art){
    text(795,209,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  text(23,92,249,42,'14.2  ·  Obrázky  Ⅱ',22)
+  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'14.3  ·  Snímky  Ⅱ',22)
   if(target==='boss')text(489,357,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
@@ -132,39 +134,59 @@ export function imageBoard(root,art){
   else if(s.loan)text(1371,606,254,64,'Ďalší ťah  −1 ⚡',23)
   if(view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
  }
- function spells(a,t,reduce){
-  glow.replaceChildren()
-  if(!a||reduce)return
+ function simple(a){
   const enemy=a.id==='end',ultimate=a.id[0]==='!',tone=enemy?'#78ff20':ink[a.owner]
   const src=enemy?[839,191]:palms[a.owner]
-  const dest=enemy?a.intent.fortify?[-1]:a.intent.target:['g','!0'].includes(a.id)?[0,1,2]:a.id==='v'?[a.aim]:a.id==='A'?[0]:a.id==='r'?[1]:[-1]
+  const dest=a.id==='r'?[1]:targets(a)
   function burst(x,y,r,delay,time,css){
    const el=place(glow,css,x-r,y-r,2*r,2*r)
    el.style.color=tone
-   el.style.animationDelay=(delay-t)+'s'
+   el.style.setProperty('--start143',delay+'s')
    el.style.animationDuration=time+'s'
    return el
   }
   burst(src[0],src[1],ultimate?94:51,0,a.at,'charge142')
   for(const i of dest){
-   const x=i<0?840:xs[i],y=i<0?263:428
+   const x=i<0?902:xs[i],y=i<0?279:428
    const fx=burst(src[0],src[1],ultimate?33:18,a.at*.52,a.at*.48,'shot142')
    fx.style.setProperty('--dx',(x-src[0])/16.72+'cqw')
    fx.style.setProperty('--dy',(y-src[1])/16.72+'cqw')
    burst(x,y,ultimate?159:94,a.at-.04,.48,'impact142')
   }
-  for(const {at,lost} of a.hits)if(lost)burst(865,205,64,at,.64,'damage142').textContent='−'+lost
  }
- let action=null
- return (view,t)=>{
+ let action=null,movie=null
+ function effects(fx,t,reduce){
+  if(action!==fx){
+   glow.replaceChildren()
+   for(const member of team||[])member.style.visibility=''
+   action=fx;movie=null
+   if(!fx||reduce)return
+   if(book&&fx.owner>=0)movie=player(book,fx,glow,team[fx.owner])
+   else simple(fx)
+   for(const {at,block,lost,kind} of fx.hits){
+    const x=kind==='fire'?623:kind==='echo'?1027:1210
+    for(const [amount,shield] of [[lost,false],[block,true]])if(amount){
+     const n=place(glow,'damage142',x-82,205+(shield&&lost?55:0),164,96,(shield?'◆ ':'')+'−'+amount)
+     n.style.color=shield?'#82ffbb':'#fff8df'
+     n.style.setProperty('--start143',at+'s')
+     n.style.animationDuration='.64s'
+    }
+   }
+  }
+  if(movie?.failed()){movie=null;simple(fx)}
+  movie?.show(t)
+  // Browser animation time must stop with the game, including while loading.
+  if(fx&&!reduce&&(!movie||fx.hits.length))glow.style.setProperty('--time143',-t+'s')
+ }
+ function paint(view,t){
   const {run,fx}=view
   const next=run.reward?2:run.s.b
   if(mode!==next)field(next)
-  const s=fx&&t<fx.at?fx.before:run.s
-  const hit=fx?.hits.filter(h=>t>=h.at).at(-1)
-  const hp=hit?.hp??s.boss,ward=hit?.ward??s.ward
-  const key=JSON.stringify([view.seq,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward])
+  const {state:s,hp,ward}=visibleState(run,fx,t)
+  const key=JSON.stringify([view.seq,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,view.reduced])
   if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
-  if(action!==fx){action=fx;spells(fx,t,view.reduced)}
+  effects(fx,t,view.reduced)
  }
+ paint.waiting=()=>!!movie?.waiting()
+ return paint
 }

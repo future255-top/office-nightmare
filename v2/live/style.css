@@ -19,7 +19,7 @@
 .face14{width:100%;height:20cqw;background-size:509% auto;background-repeat:no-repeat;background-position-y:35%}
 .live14 canvas{transform:translateZ(0);contain:strict;isolation:isolate}
 .menu-home[inert]{display:none}
-.image142{position:absolute;inset:0;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;container-type:inline-size}
+.image142{position:absolute;isolation:isolate;inset:0;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;container-type:inline-size}
 .image142 *{position:absolute;pointer-events:none;display:grid;place-items:center;white-space:pre-line;text-align:center;line-height:1.04;color:#ffe8a7;font-family:Georgia,serif;font-weight:bold;text-shadow:0 .09em .12em #000}
 .image142 .crop142{display:block;overflow:hidden}
 .image142 .crop142 img{display:block;max-width:none;max-height:none}
@@ -48,3 +48,6 @@
 .image142 .hud142>:not(.foe142){z-index:2}
 .image142 .spells142{z-index:3}
 .image142 .ward142{z-index:0;color:#a6ffd1;border:.17cqw solid #87ffb4;box-shadow:0 0 .85cqw #14ff7d,inset 0 0 1cqw #11ff7a;background:radial-gradient(ellipse,#33ee6b08,#2ae06a48);border-radius:35% 35% 50% 50%}
+.image142 .spells142>*{animation-play-state:paused;animation-delay:calc(var(--start143,0s) + var(--time143,0s))}
+.image142 .frame143{display:none;background-repeat:no-repeat;pointer-events:none}
+.image142 .damage142{z-index:1}

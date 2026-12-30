@@ -1,4 +1,9 @@
-export function make(width,height){if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(Math.ceil(width),Math.ceil(height));const c=Object.assign(document.createElement("canvas"),{width:Math.ceil(width),height:Math.ceil(height)});c.getContext("2d",{willReadFrequently:true});return c}
+// HUD, dial and card layers must also work if OffscreenCanvas is broken.
+export function make(width,height){
+ const c=Object.assign(document.createElement('canvas'),{width:Math.ceil(width),height:Math.ceil(height)})
+ if(!c.getContext('2d',{willReadFrequently:true}))throw Error('Chýba vrstva plátna.')
+ return c
+}
 export const createRequire=()=>()=>({createCanvas:make,Path2D:globalThis.Path2D})
 export const writeFileSync=()=>{throw Error('Offline renderer only')}
 function check(v,msg='Neplatný stav súboja'){if(!v)throw Error(msg)}

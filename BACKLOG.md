@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5f · Oprava animácií kúziel v PWA v14.3
+
+- [x] Vrátiť živé kúzla pri priamom vstupe a doplniť chýbajúcu vrstvu Absolútnej hodnoty R2.
+- [x] Pri výpadku Canvasu prehrať snímky hrdinu a kúzla podľa cieľa a priebehu ťahu. Zachovať možnosť vypnúť pohyb aj opäť zapnúť animácie.
+- [x] Overiť prechod cez prológ v Chrome so simulovanou chybou prvého obrazu, zásahy, energiu a obsah offline balíka.
+- [ ] Na fyzickom Androide overiť v14.3 z Chrome aj z ikony PWA vrátane prvého zoslania, celoobrazovkového režimu a štartu po odpojení siete. Táto skúška nadväzuje na otvorený bod v14.2.
+
 ## 2026-12-30 – A3.5e · Nezávislé zobrazenie súboja vo v14.2
 
 - [x] Po zlyhaní prvého obrazu spustiť súboj bez Canvas a pridať priamy vstup cez `/boj-142.html`. Overené aj pri simulácii chyby z v14.1.

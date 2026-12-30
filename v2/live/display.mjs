@@ -1,3 +1,4 @@
+import {visibleState} from './presentation.mjs'
 import {streams} from '../../docs/simulations/a32-spell.mjs'
 import {cast} from '../lab/a2/cast.js'
 import {stage} from './effects.mjs'
@@ -126,10 +127,7 @@ export function display(make,Path,art){
  }
  return function draw(g,ui,time,t){
   const {run,fx:a,reduced}=ui
-  const after=a&&t>=(a.id==='r'?1.505+(a.refund-1)*.126+.052*(a.rank-1):a.id==='end'?a.at:0)
-  const s=a&&!after?a.before:run.s
-  const visible=a?.hits.filter(h=>t>=h.at).at(-1)
-  const hp=visible?.hp??a?.hp??s.boss,ward=a&&t<a.at?a.ward:visible?.ward??s.ward
+  const {state:s,hp,ward}=visibleState(run,a,t)
   const stamp=JSON.stringify([ui.seq,s===run.s,hp,ward,ui.key,ui.ult,ui.info,run.reward])
   if(stamp!==last){v.save();hud(ui,s,hp,ward);v.restore();last=stamp}
   if(!run.reward)actors(g,s,a,t,time,reduced,ui.key?goal(ui.ctx.a,ui.key):'')

@@ -48,7 +48,7 @@ test('A black, transparent or lost drawing surface fails the opening frame check
  assert.throws(()=>checkFrame(g),/prerušil/)
 })
 test('The worker can serve the prologue iframe and both entry links offline',async()=>{
- const paths=['hra-142.html','boj-142.html','index.html','story02/index.html','boj.html','hra-141.html']
+ const paths=['hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','story02/index.html','boj.html','hra-141.html']
  const scope='https://game.invalid/preview/'
  const worker=readFileSync(new URL('../src/offline-worker.js',import.meta.url),'utf8')
  const events={}

@@ -1,3 +1,5 @@
+import {targets} from './presentation.mjs'
+import {spell as absoluteSpell} from '../../docs/simulations/a31-spell.mjs'
 import {sample} from '../lab/a2/tracks.js'
 import {spin,smooth as S} from '../lab/a01/pose.js'
 import {lights,reflections} from '../lab/a2/currents.js'
@@ -14,7 +16,7 @@ import * as glass from '../../docs/simulations/a34-spell.mjs'
 import {pose as seal} from '../../docs/simulations/a35-action.mjs'
 import * as ultimate from '../../docs/simulations/a35-spell.mjs'
 
-const launch=(a,t,time)=>{
+export const launch=(a,t,time)=>{
  switch(a?.id){
   case 'a':return absolute.force(time,t,a.rank,a.passive,false)
   case 'r':return loan.pose(time,t,a.rank)
@@ -65,19 +67,21 @@ function burst(g,start,end,t,at,color,large=false){
  }
  g.restore();g.restore()
 }
-function auxiliary(g,p,a,t){
- const {id,owner,aim,at,before,intent}=a
+export function auxiliary(g,p,a,t,recipients=targets(a)){
+ const {id,owner,at,before}=a
  if(id==='end'){
-  if(!intent.fortify)for(const i of intent.target){
-   const head=p.hydra.heads[intent.target.length===1?1:i]
+  for(const i of recipients){
+   const head=p.hydra.heads[recipients.length===1?1:i]
    burst(g,before.b?p.hydra.crest:head.jaw,pos[i],t,at,before.b?'#de71ff':'#83f61e',true)
   }
   return
  }
  const ice=owner===0,src=ice?p.aegis.palmR:p.ember.palmL
- const targets=id==='g'||id==='!0'?[0,1,2]:id==='A'?[0]:id==='v'?[aim]:[]
- if(!targets.length)burst(g,src,p.hydra.crest,t,at,ice?'#30cfff':'#ff450d',id==='!2')
- for(const i of targets)if(before.life[i])burst(g,src,pos[i],t,at,'#16aeff',id==='!0')
+ for(const i of recipients){
+  const color=ice?'#30cfff':'#ff450d'
+  if(i<0)burst(g,src,p.hydra.crest,t,at,color,id==='!2')
+  else if(before.life[i])burst(g,src,pos[i],t,at,ice?'#16aeff':color,id==='!0')
+ }
 }
 function keeper(g,p,time,face){
  const [x,y]=p.hydra.crest
@@ -98,10 +102,40 @@ function keeper(g,p,time,face){
  }
  arc(g,0,0,10,'#ffc758');g.restore()
 }
-export function stage(make,l,cast){
+export function dialImage(make){
  const face=make(664,664),d=face.getContext('2d')
  if(!d)throw Error('Grafické vrstvy nie sú dostupné.')
  d.scale(4,4);d.translate(83,83);dial(d)
+ return face
+}
+export function impact(g,p,a,t){
+ switch(a.id){
+  case 'a':absolute.light(g,p,t,a.rank);absolute.rupture(g,p,t,a.rank);break
+  case 'u':fire.brands(g,p,a,t);fire.impact(g,p,a,t);break
+  case 'B':glass.rupture(g,p,a,t);break
+  case '!1':ultimate.fracture(g,p,a,t);break
+ }
+}
+export function magic(g,p,a,t,face){
+ switch(a.id){
+  case 'a':
+   // A3.1 R2 adds force and debris to the original pillars, shot and passive.
+   // The base layer runs on the pose clock, not on wall-clock seconds.
+   absolute.charge(g,p,t,a.rank)
+   absoluteSpell(g,p,absolute.phase(t),a,false)
+   break
+  case 'r':
+   watch.ritual(g,p,t,a.rank,face)
+   if(!a.paths)a.paths=Array.from({length:a.refund},(_,i)=>watch.route(a,i,p.t-t))
+   break
+  case 'u':bind(g,p,a,t);echoBeam(g,p,a,t);break
+  case 'B':glass.castEcho(g,p,a,t);echoBeam(g,p,a,t);break
+  case '!1':ultimate.invoke(g,p,a,t);break
+  default:auxiliary(g,p,a,t)
+ }
+}
+export function stage(make,l,cast){
+ const face=dialImage(make)
  return (g,s,a,t,time,reduced,focus)=>{
   const p=reduced?sample(1.6):launch(a,t,time)
   const id=a?.id
@@ -115,12 +149,12 @@ export function stage(make,l,cast){
   else cast.dragon(g,p.hydra,p.t)
   if(!reduced)reflections(g,p)
   for(const foot of l.feet)foot(g)
-  if(!reduced){
-   if(id==='a'){absolute.light(g,p,t,a.rank);absolute.rupture(g,p,t,a.rank)}
+  if(a&&!reduced){
    if(id==='r')watch.shadow(g,p,t,a.rank)
-   if(id==='u'){fire.lighting(g,p,a,t);fire.brands(g,p,a,t);fire.impact(g,p,a,t)}
-   if(id==='B'){glass.darken(g,p,a,t);glass.rupture(g,p,a,t)}
-   if(id==='!1'){ultimate.shade(g,a,p,t);ultimate.fracture(g,p,a,t)}
+   if(id==='u')fire.lighting(g,p,a,t)
+   if(id==='B')glass.darken(g,p,a,t)
+   if(id==='!1')ultimate.shade(g,a,p,t)
+   impact(g,p,a,t)
   }
   if(s.ward||a?.ward)fire.guard(g,p,a?.ward?a:{ward:s.ward,hp:s.boss,hits:[]},t,reduced)
   for(const [i,name] of ['aegis','chronos','ember'].entries()){
@@ -135,18 +169,9 @@ export function stage(make,l,cast){
   }
   lights(g,p,s.life.map((hp,i)=>hp>0&&(reduced||a?.owner!==i||t<=.06||t>=a.duration-.18)))
   if(a&&!reduced){
-   if(id==='a')absolute.charge(g,p,t,a.rank)
-   else if(id==='r')watch.ritual(g,p,t,a.rank,face)
-   else if(id==='u'){bind(g,p,a,t);echoBeam(g,p,a,t)}
-   else if(id==='B'){glass.castEcho(g,p,a,t);echoBeam(g,p,a,t)}
-   else if(id==='!1')ultimate.invoke(g,p,a,t)
-   else auxiliary(g,p,a,t)
+   magic(g,p,a,t,face)
    numerals(g,a,t)
   }
   g.restore()
-  if(a&&!reduced&&id==='r'){
-   if(!a.paths)a.paths=Array.from({length:a.refund},(_,i)=>watch.route(a,i))
-   
-  }
  }
 }

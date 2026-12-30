@@ -8,7 +8,8 @@ import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 import {route,start} from '../../docs/simulations/k29-map.mjs'
 import {make} from './platform.mjs'
 import {imageBoard} from './images.mjs'
-import {artwork,battleImages,checkFrame,exitStory,within} from './boot.mjs'
+import {playbackClock} from './frames.mjs'
+import {artwork,battleImages,checkFrame,exitStory,within,initialMode,nextMode,presentWithFallback} from './boot.mjs'
 const $=q=>document.querySelector(q),storage='office-nightmares:14:campaign'
 const el=(tag,parent,label,cls='')=>{
  const n=document.createElement(tag);if(cls)n.className=cls
@@ -22,7 +23,7 @@ const read=()=>{try{const r=JSON.parse(localStorage.getItem(storage));if(r?.s&&r
 function sound(fn){
  try{return fn()}catch(e){console.warn('Zvuk nie je dostupný',e)}
 }
-export function install({packed,audio,full,story,restore}){
+export function install({packed,book,audio,full,story,restore}){
  if(new URLSearchParams(location.search).has('classic'))return
  cards()
  const menu=$('#front-menu'),home=$('.menu-home'),cont=$('[data-menu=continue]')
@@ -30,35 +31,45 @@ export function install({packed,audio,full,story,restore}){
  let canvas,surface,g,images
  function lost(event){
   if(event.target!==surface||!active||busy)return
-  const run=ui.run,temp=temporary
-  basic=true;draw=null;launch(finish(run),temp)
+  recover(new Error('Prehliadač prerušil vykresľovanie.'))
  }
  function newCanvas(){
   if(canvas){observer.unobserve(canvas);canvas.remove()}
-  images=null;canvas=el('canvas',wrap);surface=canvas;g=null
+  images=draw=null;canvas=el('canvas',wrap);surface=canvas;g=null
   canvas.setAttribute('aria-label','Bojisko • zvoľ kartu a jej cieľ')
   canvas.onclick=onTap
   canvas.addEventListener('contextlost',lost)
   observer.observe(canvas)
  }
- let fps='v14.2'
+ let fps='v14.3'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
  const q=new URLSearchParams(location.search)
- let basic=/\/boj(?:-142)?\.html$/.test(location.pathname)||q.has('basic')
- let draw,active=false,busy=false,storeOK=true,auto=null,request=0,temporary=false
+ const motionKey='office-nightmares:14:motion'
+ const preference=matchMedia('(prefers-reduced-motion: reduce)')
+ let choice=null,mode
+ try{choice=localStorage.getItem(motionKey)}catch{}
+ const reduced=()=>!auto&&(choice==='reduce'||choice!=='full'&&preference.matches)
+ function setMotion(){
+  choice=ui.reduced?'full':'reduce'
+  try{localStorage.setItem(motionKey,choice)}catch{}
+  ui.reduced=reduced();ui.seq++;close()
+ }
+ let draw,active=false,busy=false,storeOK=true,auto=null,temporary=false
  let totalTime=0,track=0,last=0,stamps=[],displayAt=0,tickAt=0,summary='',worst=new Map()
  let ui={seq:0,key:null,ult:null,info:null,fx:null,reduced:false}
  const stopped=()=>!panel.hidden||document.hidden||matchMedia('(orientation:portrait)').matches||!!document.querySelector('dialog[open]')
- const buttonLabel='Súboj  ·  v14.2'
+ const clock=playbackClock(loop)
+ const schedule=()=>clock.schedule(images&&!document.hidden&&panel.hidden?book.fps:0,track)
+ const buttonLabel='Súboj  ·  v14.3'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v14.2')
+  cont.setAttribute('aria-label','Pokračovať v hre v14.3')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.2':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.3':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
@@ -67,14 +78,14 @@ export function install({packed,audio,full,story,restore}){
   panel.hidden=false;box.replaceChildren();el('h2',box,title)
   if(message)el('p',box,message)
  }
- function close(){panel.hidden=true;last=0;displayAt=0;paint()}
+ function close(){panel.hidden=true;last=0;displayAt=0;paint();if(active)schedule()}
  function hide(){
   active=false;auto=null;wrap.hidden=true;home.inert=false;canvas.hidden=false
-  cancelAnimationFrame(request);request=0;panel.hidden=true
+  clock.stop();panel.hidden=true
   sound(()=>audio.setScene('menu'));refresh()
  }
  function fail(e,retry){
-  console.error(e);auto=null;busy=false;active=false;cancelAnimationFrame(request)
+  console.error(e);auto=null;busy=false;active=false;clock.stop()
   wrap.hidden=false;home.inert=true
   show('Súboj sa zastavil',String(e.message||e).slice(0,125))
   if(retry)btn(box,'Skúsiť znova',retry)
@@ -90,7 +101,7 @@ export function install({packed,audio,full,story,restore}){
     g.fillStyle='#061730e8';g.fillRect(25,92,245,40)
     g.lineWidth=1.6;g.strokeStyle='#c38d44';g.strokeRect(25,92,245,40)
     g.fillStyle='#daeeff';g.font='600 22px system-ui';g.textAlign='center';g.textBaseline='middle'
-    g.fillText(fps,148,112,226)
+    g.fillText(ui.reduced?'Bez pohybu  Ⅱ':fps,148,112,226)
    }
   }
   finally{g.restore()}
@@ -103,19 +114,20 @@ export function install({packed,audio,full,story,restore}){
  }
  const observer=new ResizeObserver(()=>{
   if(!active||images)return
-  try{size();paint()}catch(e){fail(e)}
+  try{size();paint()}catch(e){recover(e)}
  })
  newCanvas()
- async function present(){
+ mode=initialMode(q,!!canvas.transferControlToOffscreen)
+ async function present(transfer){
   // The host is visible before a surface is acquired. A transfer is
   // irreversible, so use a fresh DOM element on any failure.
   size()
   if(!g){
-   if(!basic&&canvas.transferControlToOffscreen){
+   if(transfer){
     surface=canvas.transferControlToOffscreen()
     surface.addEventListener('contextlost',lost)
    }
-   g=surface.getContext('2d',{alpha:surface!==canvas,willReadFrequently:surface!==canvas})
+   g=surface.getContext('2d',{alpha:surface!==canvas,willReadFrequently:true})
   }
   if(!g)throw Error('Chýba podpora grafiky Canvas 2D.')
   paint();checkFrame(g)
@@ -133,8 +145,47 @@ export function install({packed,audio,full,story,restore}){
   }while(performance.now()<deadline)
   throw Error('Prenos snímky zlyhal.')
  }
+ async function mount(){
+  let art
+  mode=await presentWithFallback(mode,async candidate=>{
+   if(candidate==='frames'){
+    if(!images){
+     observer.unobserve(canvas);canvas.remove()
+     g=surface=draw=null
+     canvas=el('div',wrap)
+     canvas.setAttribute('role','img')
+     canvas.setAttribute('aria-label','Bojisko • animované snímky')
+     canvas.onclick=onTap
+     images=imageBoard(canvas,await battleImages(Image,artwork.images),book)
+    }
+    paint()
+    return
+   }
+   if(!draw){
+    art??=battleImages()
+    draw=display(make,globalThis.Path2D,{...await art,packed})
+   }
+   await present(candidate==='transfer')
+  },(error,failed)=>{
+   console.warn('Vykreslenie '+failed,error.message)
+   newCanvas()
+  })
+ }
+ // A graphics reset can happen mid-cast. Remount the presentation only.
+ // Preserve the clock, selected card, paid action, benchmark and pause.
+ async function recover(error){
+  if(images||!active){fail(error);return}
+  if(busy)return
+  busy=true;active=false;clock.stop()
+  mode=nextMode(mode)
+  try{
+   newCanvas();await mount()
+   last=0;active=true;schedule()
+  }catch(e){fail(e)}
+  finally{busy=false}
+ }
  function resetStats(){
-  last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.2  ·  FPS'
+  last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.3  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -146,24 +197,25 @@ export function install({packed,audio,full,story,restore}){
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v14.2   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+' FPS  ·  '+Math.round(Math.max(...part))+' ms'
+  fps='v14.3   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+' FPS  ·  '+Math.round(Math.max(...part))+' ms'
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
  function report(){
   if(!stamps.length)return 'Zbieram snímky…'
   const sorted=[...stamps].sort((a,b)=>a-b),avg=1000*sorted.length/sorted.reduce((n,x)=>n+x,0)
-  return Math.round(avg)+' FPS v priemere   ·   95 % snímok do '+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
+  const label=images?' krokov/s   ·   95 % krokov do ':' FPS v priemere   ·   95 % snímok do '
+  return Math.round(avg)+label+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v14.2',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v14.3',summary)
   const names={a:'Absolútna hodnota',r:'Požičaný čas',u:'Súčet hodnôt',B:'Časová ozvena','!1':'Veľká uzávierka'}
-  el('p',box,'Najdlhší interval medzi snímkami')
+  el('p',box,images?'Najdlhší interval medzi krokmi animácie':'Najdlhší interval medzi snímkami')
   for(const [id,title] of Object.entries(names))el('div',box,title+'   ·   '+Math.round(worst.get(id)||0)+' ms')
-  el('p',box,(images?'Obrazový režim · zjednodušené efekty':'Rozlíšenie '+surface.width+' × '+surface.height)+'  ·  bez zápisu do kampane')
+  el('p',box,(images?'Animované snímky · 24 snímok/s':'Rozlíšenie '+surface.width+' × '+surface.height)+'  ·  bez zápisu do kampane')
   btn(box,'Opakovať',benchmark);btn(box,'Hrať',()=>resume(true));btn(box,'Menu',hide)
  }
  function reset(run){
-  ui={run,ctx:context(run),key:null,info:null,fx:null,seq:ui.seq+1,ult:null,reduced:false}
+  ui={run,ctx:context(run),key:null,info:null,fx:null,seq:ui.seq+1,ult:null,reduced:reduced()}
   track=0
  }
  function benchmark(){launch(dealt(),true,true)}
@@ -174,7 +226,7 @@ export function install({packed,audio,full,story,restore}){
  }
  async function launch(run,temp=false,test=false){
   if(busy)return
-  busy=true;active=false;cancelAnimationFrame(request)
+  busy=true;active=false;clock.stop()
   wrap.hidden=false;home.inert=true;canvas.hidden=false
   temporary=temp;auto=test?[...testSteps]:null
   totalTime=0
@@ -182,32 +234,10 @@ export function install({packed,audio,full,story,restore}){
   sound(()=>audio.unlock())
   try{
    reset(run);resetStats()
-   if(!basic){
-    try{
-     if(!draw)draw=display(make,Path2D,{...await battleImages(),packed})
-     await present()
-    }catch(error){
-     console.warn('Prechod na obrázky',error.message)
-     basic=true
-    }
-   }
-   if(basic){
-    if(!images){
-     // Release the whole failed renderer. Do not retry its pixel checks or
-     // share its offscreen layers with a second presentation canvas.
-     observer.unobserve(canvas);canvas.remove()
-     g=surface=draw=null
-     canvas=el('div',wrap)
-     canvas.setAttribute('role','img')
-     canvas.setAttribute('aria-label','Bojisko • obrazový režim')
-     canvas.onclick=onTap
-     images=imageBoard(canvas,await battleImages(Image,artwork.images))
-    }
-    paint()
-   }
+   await mount()
    active=true
    panel.hidden=true;keep()
-   request=requestAnimationFrame(loop)
+   schedule()
    sound(()=>audio.setScene('battle'))
    if(over(run.s)&&!run.reward)terminal()
   }catch(e){
@@ -218,7 +248,7 @@ export function install({packed,audio,full,story,restore}){
  function loop(now){
   if(!active)return
   try{
-   if(stopped()){last=0}
+   if(stopped()||images?.waiting()){last=0}
    else{
     const dt=last?Math.max(0,now-last):0;last=now
     const elapsed=Math.min(dt,135)/1000
@@ -236,10 +266,10 @@ export function install({packed,audio,full,story,restore}){
        const r=dealt(3);r.prize='*u';r.s=context(r).begin(3);reset(r)
       }else if(!cast(step))throw Error('Neplatný krok testu '+step)
      }
-     paint()
+     try{paint()}catch(e){recover(e);return}
     }
    }
-   request=requestAnimationFrame(loop)
+   schedule()
   }catch(e){fail(e)}
  }
  function cast(k,aim=0){
@@ -247,7 +277,9 @@ export function install({packed,audio,full,story,restore}){
   const f=action(ui.ctx,ui.run.s,k,aim)
   if(!f)return false
   ui.fx=f;ui.run.s=f.after;ui.seq++;ui.key=null;ui.ult=null;ui.info=null;track=0
-  if(!auto&&matchMedia('(prefers-reduced-motion: reduce)').matches){ui.reduced=true;f.duration=.14}
+  ui.reduced=reduced()
+  if(images)last=0
+  if(ui.reduced)f.duration=.14
   // Save the resolved state once. Rendering never reapplies a card on reload.
   finishIfNeeded()
   return true
@@ -268,13 +300,17 @@ export function install({packed,audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v14.2',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v14.3',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
   btn(box,'Znova merať',benchmark)
-  if(!auto&&!ui.fx&&!ui.run.reward)btn(box,images?'Plné efekty':'Obrazový režim',()=>{
-   basic=!images;newCanvas();draw=null;launch(ui.run,temporary)
-  })
+  if(!auto&&!ui.fx&&!ui.run.reward){
+   btn(box,ui.reduced?'Zapnúť animácie':'Obmedziť pohyb',setMotion)
+   btn(box,images?'Živé efekty':'Animované snímky',()=>{
+    mode=images?initialMode(new URLSearchParams(),!!HTMLCanvasElement.prototype.transferControlToOffscreen):'frames'
+    newCanvas();launch(ui.run,temporary)
+   })
+  }
  }
  function reward(x,y){
   const r=ui.run.reward
@@ -356,9 +392,10 @@ export function install({packed,audio,full,story,restore}){
  function onTap(e){
   if(!active||busy||stopped())return
   const r=canvas.getBoundingClientRect()
-  try{press((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);paint()}catch(e){fail(e)}
+  try{press((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}catch(e){fail(e);return}
+  if(active)try{paint()}catch(e){recover(e)}
  }
- function book(type){
+ function menuPage(type){
   wrap.hidden=false;home.inert=true;canvas.hidden=true
   show(({map:'Mapa',heroes:'Hrdinovia',guide:'Karty a pravidlá'})[type])
   const saved=read()
@@ -422,9 +459,9 @@ export function install({packed,audio,full,story,restore}){
   e.stopPropagation()
   if(id==='continue')resume()
   else if(id==='new')fresh().catch(fail)
-  else book(id)
+  else menuPage(id)
  },true)
- document.addEventListener('visibilitychange',()=>last=0)
+ document.addEventListener('visibilitychange',()=>{last=0;if(active)schedule()})
  window.addEventListener('pageshow',()=>requestAnimationFrame(refresh))
  document.addEventListener('keydown',e=>{
   if(busy||wrap.hidden||e.key!=='Escape'||document.querySelector('dialog[open]'))return
@@ -435,5 +472,5 @@ export function install({packed,audio,full,story,restore}){
  },true)
  refresh();requestAnimationFrame(refresh)
  if(q.get('test')==='fps')benchmark()
- else if(q.has('boj')||/\/boj(?:-142)?\.html$/.test(location.pathname))resume(true)
+ else if(q.has('boj')||/\/boj(?:-14[23])?\.html$/.test(location.pathname))resume(true)
 }

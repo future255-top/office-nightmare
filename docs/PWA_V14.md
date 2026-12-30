@@ -1,5 +1,31 @@
 # Office Nightmares · PWA v14
 
+## 2026-12-30 – A3.5f · Oprava animácií kúziel v PWA v14.3
+
+Súkromná PWA v14.3 znovu používa živé efekty aj pri priamom vstupe do súboja. Pri chybe prenosu vyskúša nové bežné plátno. Ak zlyhá aj to, prehrá priehľadné snímky kúziel z bojových animácií. Absolútnej hodnote sa vrátil znak |−x|, výstrel a pasívny zásah. V pauze medzi akciami možno zapnúť animácie aj pri systémovom obmedzení pohybu. Pravidlá, profil v14, prológ a zvuky ostali zachované.
+
+### Vstupy a ovládanie
+
+- `/hra-143.html` otvorí menu. **Nová hra** spustí prológ č. 2, **Pokračovať** zachová postup.
+- `/boj-143.html` otvorí rozhraný súboj alebo prvý boj. Aj staršie priame odkazy po aktualizácii používajú automatický výber vykresľovania.
+- `?direct=1` preskočí prenos na OffscreenCanvas. `?basic=1` vyžiada snímky bez plátna. Na meranie bez zápisu do kampane slúžia `?test=fps` a `?test=fps&basic=1`.
+- **Pauza** medzi akciami ponúka prepínanie medzi živými efektmi a animovanými snímkami. Pri označení **Bez pohybu** slúži tlačidlo **Zapnúť animácie**. Hra si voľbu pamätá oddelene od kampane.
+- Ak stará aplikácia stále ukazuje v14.2, zavrieť jej okno aj otvorené karty hry a znovu otvoriť novú adresu online. Uloženie sa nemusí mazať.
+
+### Zobrazenie a rozsah
+
+- Pri zlyhaní prenosu sa hra pokúsi o plné vykreslenie na novom plátne. Pri výpadku grafiky uprostred ťahu sa mení iba zobrazenie. Karta sa nevyhodnotí znova.
+- Zostavenie pripraví 35 priehľadných sekvencií z rovnakých póz a efektov ako živý boj. Hra si vyžiada iba potrebné vrstvy pre práve zosielané kúzlo a počas ich načítania podrží čas akcie. Časovač prehrávania je zarovnaný na 24 snímok za sekundu. Vyhýba sa spomaleniu pri zriedkavých volaniach requestAnimationFrame na statickej stránke.
+- V režime snímok sú prostredie a boss jednoduchšie. Pri útoku bossa alebo nedostupnom súbore kúzla ostáva náhradný efekt. Aegis a Ember využívajú svoje doterajšie pohyby a efekty vrátane správneho príjemcu štítu. Samostatné nové animácie A3 týchto dvoch hrdinov zostávajú v pláne.
+
+### Vydanie a výsledky
+
+- Záloha v14.2 je na vetve `backup/v2-before-spell-fix-142-8294f889`. Pred zmenou vznikol aj archív súkromných zdrojov vrátane grafiky a audia z revízie `63c556158889`.
+- Súkromné vydanie č. 6 z revízie `5167c438c541` má identifikátor `v14.3-19a5ab8feaee7f`. Kontrola obsahu a simulácia inštalácie a čítania bez siete prešli pre 189 položiek vrátane 42 súborov kúziel. Prístup má iba vlastník. Verejný playtest 1.x sa nemenil.
+- Prešlo 134 testov, 173 780 prechodov v 46 278 stavoch, 1 200 kontrol obrazového režimu, 2 304 kontrol časovania a kontrolné skripty A3.1 R2 až A3.5. Opakované zostavenie overilo zhodu 42 súborov, výrezy 1 331 snímok a výber vrstiev pri 14 976 zoslaniach.
+- Chrome v náhľade 853 × 393 prešiel z Novej hry cez prológ, výber Nox a Do boja aj pri simulácii čierneho výstupu oboch plátien. Požičaný čas zmenil energiu zo 4 na 5 a nastavil dlh na ďalší ťah. Pri samostatnom výpadku prenosu fungovalo priame plátno.
+- V poslednom meraní v Chrome pri 1120 × 630 dosiahla živá verzia priemer 48 FPS. 95 % intervalov bolo do 33 ms, najdlhší z piatich sledovaných bol 283 ms pri ulti. Záložný prehrávač dosiahol 24 krokov/s a 95 % intervalov do 44 ms. Ide o kroky prehrávača, fyzická obnovovacia frekvencia displeja sa nemerala. Fyzický Android a spustenie nainštalovanej aplikácie bez siete zostávajú neoverené.
+
 ## 2026-12-30 – A3.5e · Nezávislé zobrazenie súboja vo v14.2
 
 Pri hlásení „Bojisko sa nevykreslilo“ po prológu sa hra automaticky prepne na obrázky hrdinov, bossa a kariet. Tento režim funguje bez Canvas, používa rovnaké pravidlá a uložený postup v14. Kúzla majú jednoduchšie efekty. Plné efekty sa dajú znova zapnúť cez pauzu medzi akciami.
@@ -54,6 +80,8 @@ Použiť Node 24, `npm ci` vo v2 a dostupné `@napi-rs/canvas` 0.1.100, Liberati
 node live/build.mjs /cesta/k/sukromnej/PWA/dist
 node live/check.mjs /cesta/k/sukromnej/PWA/dist
 node live/tiers.mjs
+node live/check-images.mjs
+node live/check-spells.mjs /cesta/k/sukromnej/PWA/dist
 npm test
 ```
 

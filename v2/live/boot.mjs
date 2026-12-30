@@ -9,7 +9,7 @@ export const artwork={
  canvas:{floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-141.webp',victory:'victory.webp',ulti:'ulti.webp'},
  images:{floor:'floor-142.webp',figures:'figures-142.webp',cards:'deck-142.webp',victory:'victory.webp'}
 }
-export async function battleImages(ImageCtor=Image,files=artwork.canvas){
+export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=15000){
  const images={}
  await Promise.all(Object.entries(files).map(async ([name,file])=>{
   const img=new ImageCtor()
@@ -17,7 +17,7 @@ export async function battleImages(ImageCtor=Image,files=artwork.canvas){
    await within(new Promise((resolve,reject)=>{
     img.onload=resolve;img.onerror=reject
     img.src='./combat14/'+file
-   }),15000,'timeout')
+   }),timeout,'timeout')
    if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
    images[name]=img
   }catch{
@@ -49,4 +49,22 @@ export function checkFrame(g){
   for(let i=0;i<data.length;i+=4)if(data[i+3]&&Math.max(data[i],data[i+1],data[i+2])>48)return
  }
  throw Error('Bojisko sa nevykreslilo.')
+}
+
+// A transfer is irreversible. Only advance to frames after trying a fresh,
+// ordinary DOM canvas. Old direct links no longer opt out of animation.
+export function initialMode(query,canTransfer){
+ if(query.has('basic'))return 'frames'
+ return canTransfer&&!query.has('direct')?'transfer':'direct'
+}
+export const nextMode=mode=>mode==='transfer'?'direct':'frames'
+export async function presentWithFallback(mode,attempt,discard){
+ for(;;){
+  try{await attempt(mode);return mode}
+  catch(e){
+   if(mode==='frames')throw e
+   discard(e,mode)
+   mode=nextMode(mode)
+  }
+ }
 }
