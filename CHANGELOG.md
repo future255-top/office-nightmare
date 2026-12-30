@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
+
+- [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) sa začína záberom na trojicu pred Hydrou. Kamera pri prvých troch replikách plynulo prejde medzi hlavami. Prvý strih je v čase 0:21,25.
+- Po záchrane vidno ilustrovanú mapu nočnej kancelárie so šiestimi kryštálmi a jednou otvorenou miestnosťou. Štvrté svetlo prejde po zlatej chodbe k ostatným trom.
+- Znenie a načasovanie dialógov, zvuk aj dĺžka filmu zostali rovnaké. Zmena sa týka iba súkromného náhľadu 03.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
 
 - [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1) obsahuje rozhovor s tromi hlavami, následky porážky, prvý kľúč a zmenu údaja na monitore z 3 na 4. Štvorsekundový predel je súčasťou pracovného filmu.

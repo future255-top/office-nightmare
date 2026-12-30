@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
+
+Pred zmenami vznikla záloha `backup/v2-before-8a-film03-dd09e732`. Nový súkromný archív `Office_Nightmares_03_Excel_Hydra_R2.zip` obsahuje celý film [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2), porovnanie s predlohami a zdroje so siedmimi možnosťami záchrany. SHA-256 archívu je `75c1cbffb43a332db4d43419909a1eae4eb091cbcd68fe86868a06a6b7323068`. R1 zostáva samostatnou zálohou.
+
+Overených je 3 888 snímok, 25 záberov vrátane predelu, 16 replík podľa scenára a zhoda zvuku s R1. V samostatnom priečinku vznikol z priložených zdrojov zhodný MP4. Po oddelení zostalo 2 196 snímok pred bojom a 1 596 po ňom. Všetky sa zhodujú so zodpovedajúcimi snímkami v celom filme. Kontrola sa týka samostatného videa. Hra sa nemenila.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
 
 Pred výrobou bola vytvorená záloha `backup/v2-before-8a-film03-d6f28059`. Pred zápisom bola znovu overená vetva s OPT v18.0 a zálohovaná ako `backup/v2-before-8a-film03-bfabce34`. Súkromný archív `Office_Nightmares_03_Excel_Hydra_R1.zip` obsahuje [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1), porovnanie postáv, zdroje, časovanie a postup oddelenia predelu. SHA-256 archívu je `ac62a769327e6c274cce7803a20844d3f3d24da4412a67875002bf62d5e49a2b`.

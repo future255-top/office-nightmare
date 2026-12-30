@@ -1,10 +1,16 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
+
+- [x] V úvode [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) ponechať jeden súvislý záber na Hydru a trojicu až po Ember.
+- [x] Nahradiť kreslenie mapy v kóde hotovou ilustráciou. Pridať jemný pohyb svetla po správnej trase a skontrolovať všetkých sedem volieb.
+- [ ] Počkať na posúdenie 03 R2. Po schválení pripraviť 04 s Deadline Keeperom podľa spoločnej časovej osi dverí pre 04, 05 a 17. Nasadenie riešiť osobitne.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
 
 - [x] Skontrolovať tváre, oblečenie, doplnky, siluety a polygonálnu kresbu podľa pôvodných ilustrácií. Opraviť Aegis, Chronosa a nadväznosť skupinových záberov. Uchovať porovnanie v súkromnom ZIPe.
 - [x] Overiť [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1) podľa scenára, obrazu po porážke, siedmich možností záchrany a hudobných nástupov. Overiť oddelenie oboch častí bez predelu.
-- [ ] Počkať na schválenie 03 R1 alebo pripomienky. Po schválení pripraviť 04 s Deadline Keeperom podľa spoločnej časovej osi dverí pre 04, 05 a 17. Nasadenie riešiť osobitne.
+- [x] Zapracovať pripomienky k opakovanému záberu Hydry a k mape v 03 R2.
 
 ## 2026-12-30 – OPT · Výkon bojiska a prvá záchrana vo v18.0
 

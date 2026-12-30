@@ -6,7 +6,7 @@ Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Klik
 
 **Stav**
 
-Schválené sú časti 01 vo verzii V4 R4 a 02 Prvá záchrana R4. [Časť 03 s Hydrou](#záznam-03--excel-hydra-r1) čaká na posúdenie vo verzii R1. Časti 04 až 19 sú plánované. Hra a jej nasadenie ostávajú bez zmeny.
+Schválené sú časti 01 vo verzii V4 R4 a 02 Prvá záchrana R4. [Časť 03 s Hydrou](#záznam-03--excel-hydra-r2) čaká na posúdenie vo verzii R2. Časti 04 až 19 sú plánované. Hra a jej nasadenie ostávajú bez zmeny.
 
 ## Obraz, pohyb a zvuk
 
@@ -14,7 +14,7 @@ Schválené sú časti 01 vo verzii V4 R4 a 02 Prvá záchrana R4. [Časť 03 s 
 |---|---|---|---|---|
 | 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | V4 R4 schválené | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
 | 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 schválené | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
-| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | R1 na posúdenie | Nadviazať na koniec 02 zhodným uhlom troch hláv, farbou očí a svetlom na šupinách. Rozšíriť záber na smaragdovú kanceláriu. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
+| 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | R2 na posúdenie | Otvoriť celkom trojice pred Hydrou. Prvé tri repliky prebehnú v jednom zábere. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
 | 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | Predlohy sú | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |
 | 05 | [3. The Inbox Overlord](8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) | Nový vzhľad | Návrh Overlorda medzi monitormi. Hlásenie pozná len úraz. Po boji druhá kamera ukáže príčinu návratu. | Reťaz sa napne, prepálený článok zrastie. Na navijak smeruje oheň. Zvuk v zázname tlmiť. |
 | 06 | [Kuchynka č. 1](8A_SCENAR_KAMPANE.md#kuchynka-č-1) | Nové zábery | Po 3. výhre. Aegis ošetruje Ember zápästie, Chronos pri okne. Tu určiť polohu stola, okna a dverí pre 10 a 15. | Nechať dohrať ticho pred „Nie.“ Bez hudobnej bodky zmierenia. |
@@ -79,6 +79,8 @@ Pri neskoršom zapojení do hry odlíšiť obrazové rozprávanie od pridelenia 
 
 ## Kontinuita naprieč časťami
 
+- **Mapy v príbehu.** Najprv pripraviť maľovanú ilustráciu prostredia v schválenom polygonálnom štýle. Pohyb obmedziť na svetlo, ktoré vedie hráčov pohľad, a jemný posun kamery. Miestnosti a trasy kresliť priamo do ilustrácie. Skontrolovať súlad s voľbou hráča aj pri malom zobrazení.
+
 - **Tvár a kresba.** Pri každej postave vychádzať z pôvodnej schválenej ilustrácie. V rovnakom meradle porovnať tvár, profil aj celé telo v novom zábere s originálom. Skontrolovať aj odrazy, pohľady zozadu a ďalších ľudí pri hovoriacom. Zachovať siluetu, vek, polohu očí a líniu sánky. Uhlové plochy, mäkké prechody tieňov a mieru detailu pleti prevziať z prológov. Náladu podporiť časom na reakciu a hudbou. Vyhýbať sa prehnanému protisvetlu a fotorealistickým textúram. V detaile a celku overiť aj oblečenie, manžety a poškodenie po boji.
 - **Pôvodné vzory trojice.** V súkromnom ZIPe 03 nájsť priečinok `Zdroje/Predlohy` s podkladmi z 02 R4. Aegis má nízky tmavý cop, strieborné kruhy, polmesiac, hodinky, sivý rolák s vyhrnutými rukávmi, široké krémové nohavice s rovným spodným okrajom a svetlé tenisky. Chronos má hnedé vlasy, upravenú hranatú bradu, tmavé obdĺžnikové okuliare a bordovú károvanú košeľu. Kontrolovať aj veľkosť kára. Ember má blond mikádo, bordový sveter, červený šál so strapcami, tmavé nohavice s manžetami a hnedé šnurovacie členkové topánky. Pracovné zábery z 03 slúžia na kontrolu strihu.
 - **Postavy a voľba.** Od zajatia v 01 po koniec 11 môžu v príbehu vystupovať zo strany hrdinov iba Chronos, Aegis a Ember. Platí to aj pre kamery, spomienky a rozhovory s každým bossom. Výberový portrét a oznámenie skutočnej záchrany sú rozhranie. Prvý kľúč prichádza po Hydre. Pri ďalších záchranách preskočiť už odomknutých. Pred 12 a pri pokračovaní skontrolovať všetkých sedem rôznych zachránených identít v aktuálnej kampani aj odomknutie desiatky. Pri neznámom stave skupinovú scénu odložiť. Číslo bossa ani samotný počet nestačia. V živom súboji overiť aj účasť hovoriaceho.
@@ -91,7 +93,7 @@ Pri neskoršom zapojení do hry odlíšiť obrazové rozprávanie od pridelenia 
 
 Samostatný súkromný ZIP obsahuje celý film a offline HTML. MP4 má 1 min 36 s, 1280 × 720, 24 snímok za sekundu a stereofónny zvuk. Pri ukážke vo videu je označená Aurora. Všetkých sedem volieb má v interaktívnom náhľade rovnaké postavenie. Výber ostáva iba v otvorenom náhľade. V R4 po otázke „Len jedno?“ od 0:40 zostáva Chronos v jednom zábere. Odpovie „Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.“ Slovo „Áno.“ nahrádza prikývnutie z predlohy. Záber na dlaň s vybraným svetlom sa objaví až po voľbe. Tento strih je schválený.
 
-Nový čelný pohľad vychádza zo schváleného vzhľadu Hydry a nočnej arény. Tri krky vedú k jednému telu. Zachovať fazetové rohy, šupiny a tabuľkový znak na hrudi. Súkromný ZIP obsahuje aj plnú predlohu v priečinku Zdroje/Predlohy. Schválený čelný pohľad použiť pri otvorení časti 03.
+Nový čelný pohľad vychádza zo schváleného vzhľadu Hydry a nočnej arény. Tri krky vedú k jednému telu. Zachovať fazetové rohy, šupiny a tabuľkový znak na hrudi. Súkromný ZIP obsahuje aj plnú predlohu v priečinku Zdroje/Predlohy. Od verzie 03 R2 sa čelný pohľad z konca 02 v úvode 03 neopakuje. Využije sa až v detaile pri otázke „Podľa schopností?“.
 
 | Film | Obsah | Zvuk |
 |---|---|---|
@@ -104,7 +106,7 @@ Overenie v Chromium bez siete zahŕňa celý priebeh, všetkých sedem volieb, p
 
 ## Záznam 03 · Excel Hydra R1
 
-Súkromný film na posúdenie trvá 2 min 42 s. Obraz má 1280 × 720 pri 24 snímkach za sekundu. Zvuk je stereo AAC 48 kHz. V ZIPe je celý film v MP4, hárok Porovnanie_postav.jpg a zdroje. Pri replike o sto rokoch sa používa pôvodná ilustrácia Chronosa s fialovým črepom. Začiatok nadväzuje na čelný pohľad Hydry v 02 R4. Pri prechode na celok zostávajú oči strednej hlavy v rovnakej výške.
+Prvý strih bol nahradený verziou [R2](#záznam-03--excel-hydra-r2). Súkromný film R1 trvá 2 min 42 s. Obraz má 1280 × 720 pri 24 snímkach za sekundu. Zvuk je stereo AAC 48 kHz. V ZIPe je celý film v MP4, hárok Porovnanie_postav.jpg a zdroje. Pri replike o sto rokoch sa používa pôvodná ilustrácia Chronosa s fialovým črepom. Začiatok nadväzuje na čelný pohľad Hydry v 02 R4. Pri prechode na celok zostávajú oči strednej hlavy v rovnakej výške.
 
 | Úsek | Obraz | Hudba a zvuk |
 |---|---|---|
@@ -116,6 +118,17 @@ Súkromný film na posúdenie trvá 2 min 42 s. Obraz má 1280 × 720 pri 24 sn�
 Všetky tri skladby sú z dodaných nahrávok Scotta Buckleyho. Osemnásť skupín textu zachováva šestnásť schválených replík. Prvý výber je vo filme rovnakým príkladom ako v 02 R4. Parameter `SLOT03` riadi zvýraznené svetlo v črepe aj otvorenú trasu na mape. Overené sú snímky všetkých siedmich možností. Pri zapojení do hry musí voľbu určovať stav kampane. S Hydrou hovoria Aegis a Chronos. Ember sa ozve až pri monitore.
 
 Pri kontrole prebehlo prehratie celej časovej osi, porovnanie postáv, opakovaný export a rozbalenie ZIPu. V súkromných zdrojoch `src/split.sh` vyberie 2 196 snímok pred bojom a 1 596 snímok po ňom bez zmeny obrazu. V 04 nadviazať na zasadačku až po schválení 03.
+
+## Záznam 03 · Excel Hydra R2
+
+Na posúdenie je celý film v súkromnom ZIPe `Office_Nightmares_03_Excel_Hydra_R2.zip`. Repliky, hudba, ruchy a časy ostávajú podľa R1. Menia sa dva úseky.
+
+| Úsek | Obraz |
+|---|---|
+| 0:00 – 0:21,25 | Prvých 510 snímok používa jednu ilustráciu trojice pred Hydrou. Kamera sa približuje a prechádza od ľavej hlavy cez strednú k pravej. Svetlo zvýrazní oči tej hlavy, ktorá rozpráva. Prvý strih patrí reakcii Ember. |
+| 2:12,25 – 2:16,375 | Na stole vidno sedem miestností nočnej kancelárie. V jednej zostali črepy. V ostatných šiestich stoja kryštály. Zo zvoleného väzenia sa po zlatej chodbe vráti svetlo k trom v strede. Po 99 snímkach nasleduje monitor. |
+
+Zdrojová ilustrácia mapy je v `Zdroje/art/offices.webp`. Pri ďalších šiestich voľbách sa použijú aj dva výrezy z `offices_alt.webp`. Vo filme je vždy otvorené iba jedno väzenie. Rovnaký parameter `SLOT03` riadi zvýraznenie na črepe aj otvorenú miestnosť. Kontrola zahŕňa sedem možností, porovnanie postáv, časovanie, zvuk a opakovaný export. Pri budúcom zapojení určí výber stav kampane. Obe schválené časti 01 a 02 ostávajú bez zmeny. Na 04 nadviazať až po schválení 03.
 
 ## Neskoršie začlenenie
 

@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Excel Hydra 03 R2 na posúdenie
+
+Vo filme [Excel Hydra 03 R2](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r2) zostáva od úvodu po prvý strih na Ember jediná ilustrácia Hydry s trojicou. Na novej mape sa po otvorení väzenia pridá štvrté svetlo k trom. Film trvá 2 minúty a 42 sekúnd. Časť 03 čaká na schválenie. Hra aj obidva schválené prológy ostali bez zmeny.
+
 ## 2026-12-30 – 8A · Excel Hydra 03 R1 na posúdenie
 
 Samostatný súkromný film [Excel Hydra 03 R1](docs/8A_PLAN_SCEN.md#záznam-03--excel-hydra-r1) spája scény pred súbojom a po ňom. Trvá 2 minúty a 42 sekúnd. V ZIPe je aj porovnanie troch hrdinov s pôvodnými ilustráciami. Overené sú repliky, prehrávanie, oddelenie oboch častí a opakovaný export. Film čaká na schválenie. Hra aj jej nasadenie ostali bez zmeny.
