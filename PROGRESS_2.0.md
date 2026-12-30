@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
+
+[Kontrola, spôsob použitia a skúšky](docs/A45B_ANIMACIE.md) · záloha pred prácou `backup/v2-before-a45b-animation-548022f0`. Hráč si vyžiadal opakovane použiteľné animácie a ľubovoľné miesto vzniku pred A4.6. Pokyn platí pre obe strany aj všetky ďalšie bloky.
+
+V `v2/live` sa oddeľuje výber efektu od identity a poloha od poradia v zostave. Živé vykresľovanie, dotyk a náhradné snímky berú do úvahy oba rozmery. Ukážky Hydry a Keepera čítajú skutočných príjemcov. Pád Hydry preberá poslednú akciu zo súboja a zachováva napojenie krkov. Testy zahŕňajú aj presunuté telo, zdroj mimo postavy a výmenu pôvodcu pri všetkých 20 motívoch.
+
+Ostáva fyzický telefón po dohodnutom nasadení. Ďalší tvorivý krok je posúdenie Nadčasu B R1. A4.6 · Posledný podpis sa začne po schválení. Tento blok nemení uloženú kampaň, pravidlá boja, vydanú v15.0 ani schvaľovanie výtvarných návrhov.
+
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 [Nadčas B, priebeh, testy a export](v2/lab/a45/README.md) · záloha pred prácou `backup/v2-before-a45-overtime-a5b35e23`. Používateľ schválil A4.4 R1. Päť samostatných ukážok zachytáva oba stavy energie, zásahy v oboch fázach, tri úplné bloky s jedným odrazom za 7 a dvojicu hrdinov po páde Ember. Spomalený detail otvára priame porovnanie dvoch zakončení rovnakého ťahu.

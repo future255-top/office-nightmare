@@ -5,7 +5,7 @@ import {cards,dealt,context,action,finish,prize,advance} from './combat.mjs'
 import {artwork} from './boot.mjs'
 cards()
 class Element{
- constructor(){this.style={setProperty(){}};this.classList={add(){}};this.nodes=[]}
+ constructor(){this.style={setProperty(key,value){this[key]=value}};this.classList={add(){}};this.nodes=[]}
  append(node){this.nodes.push(node)}
  replaceChildren(){this.nodes=[]}
  cloneNode(){return new Element()}
@@ -63,4 +63,25 @@ for(const [ctx,fx] of samples()){
  frame(run,{ctx,fx})
  frame(run,{ctx,ult:fx.owner})
 }
+// No sheet should be needed to draw a new emitter or a free target.
+const run=dealt(3),ctx=context(run)
+ctx.field={party:[[1170,526],[410,464],[785,502]],boss:[628,216],source:[94,148],target:[1400,218]}
+ctx.animations={a:{motif:'projectile'}}
+const slot=run.s.hand[0]
+ctx.animations[ctx.a.active(slot)]={motif:'projectile'}
+const fx=action(ctx,run.s,slot,1)
+frame({...run,s:fx.after},{fx,ctx})
+const nodes=root.walk(),plane=nodes.find(el=>el.className==='plane')
+const shot=nodes.find(el=>el.className==='shot142')
+const near=(x,y)=>assert(Math.abs(x-y)<1e-6)
+near(parseFloat(shot.style['--dx'])*16.72,1400-94)
+near(parseFloat(shot.style['--dy'])*16.72,218-148)
+assert.equal(plane.nodes.length,7)
+for(const [i,el] of plane.nodes.slice(-3).entries()){
+ const [x,y]=ctx.field.party[i]
+ near(parseFloat(el.style.left)*16.72+206,x)
+ near(parseFloat(el.style.top)*9.41+403,y)
+}
+frame({...run,s:fx.after},{ctx,reduced:true})
+assert(!root.walk().some(el=>el.className==='shot142'))
 console.log('Native image state checks',seq)

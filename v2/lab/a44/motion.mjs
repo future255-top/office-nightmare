@@ -1,3 +1,4 @@
+import {victims} from '../../live/space.mjs'
 // A4.4. No battle state is advanced while sampling the animation.
 // Timings are relative to the single impact cue emitted by v15.
 import {action} from '../../live/combat.mjs'
@@ -28,15 +29,8 @@ export function replay(team,steps,planFor=pressure){
  return {ctx,run:{...run,s:a.after},a,plan:planFor(a)}
 }
 export function pressure(a){
- if(a.id!=='end'||a.before.b!==1||a.before.t!==0)throw Error('Expected Tlak termínu')
- const rays=[]
- if(!a.lethal){
-  const slot=a.strike.target[0]
-  if(a.strike.target.length!==1||!a.before.life[slot])throw Error('Missing living recipient')
-  const stop=a.stop[slot],loss=a.loss[slot]
-  if(a.strike.forces[slot])rays.push({slot,lane:a.pos[slot],stop,loss,full:stop>0&&!loss,
-   broken:stop>0&&loss>0,falls:!a.after.life[slot]})
- }
+ if(!a.strike||a.before.b!==1||a.before.t!==0)throw Error('Expected Tlak termínu')
+ const rays=victims(a)
  return {rays,fortify:false,late:a.before.late}
 }
 export function example(index){
@@ -79,7 +73,7 @@ export function contact(p,a,r){
  const {head}=sockets(p,a,r.slot)
  const shield=add(head,[[40,18,-34][r.lane],-76-(r.lane===1?17:0)])
  const shoulder=add(head,[[17,10,-16][r.lane],14])
- return {shield,shoulder,end:r.stop?shield:shoulder}
+ return {shield,shoulder,end:a.field?.target??(r.stop?shield:shoulder)}
 }
 // Freeze release and contact in world space, not in the local coordinates
 // of the hand. Skipping frames cannot move either end or fire another hit.
@@ -88,8 +82,8 @@ export function track(a,plan,origin){
  if(!r)return null
  const at=a.impact,time=origin+at
  const point=frame(a,plan,at,time)
- const joint=pose(time+launch,gesture(a,plan,at+launch))
- const from=emitter(joint,time+launch)
+ const joint=pose(time+launch,gesture(a,plan,at+launch),a.field)
+ const from=a.field?.source??emitter(joint,time+launch)
  const hit=contact(point,a,r),end=hit.end
  // In the centre lane, stay to the right of the Keeper's face and chest.
  const pivot=add(end,[[r.stop?-114:36,312,r.stop?106:-6][r.lane],r.lane===1?(r.stop?-56:-162):r.stop?-108:-188])
@@ -98,12 +92,12 @@ export function track(a,plan,origin){
   const q=inter(from,pivot,u)
   return add(q,[Math.sin(PI*u)*[15,47,19][r.lane],Math.sin(PI*u)*[98,16,-14][r.lane]])
  }
- return {from,pivot,skew,hit,path,spell:sockets(point,a,r.slot).spell}
+ return {from,pivot,skew,hit,path,source:a.field?.source,spell:sockets(point,a,r.slot).spell}
 }
 export function fly(k,time,route,d,late){
  const charge=S(d,-.72,launch)
  const transit=S(d,launch,lock),stretch=S(d,drive,0)
- const c=d<launch?emitter(k,time):route.path(transit)
+ const c=d<launch?(route.source??emitter(k,time)):route.path(transit)
  const radius=(42+8*charge+(late?43:32)*transit)*(1-.105*stretch)
  const angle=route.skew-(1-S(d,-.327,drive))*.86
  const tip=add(c,[radius*.73*Math.cos(angle),radius*.73*sin(angle)])

@@ -7,8 +7,8 @@ import {example} from '../a42b/motion.mjs'
 import {finish,chooseTeam,prize,advance,context} from '../../live/combat.mjs'
 import {actors,pedestal} from '../../../docs/simulations/a39-actor.mjs'
 import {pose,place} from '../../../docs/simulations/a39-actions.mjs'
-import {palm} from '../../../docs/simulations/a39-spells.mjs'
-import {formation} from '../../live/cues.mjs'
+import {formation,groupFor,liftAt,artId} from '../../live/space.mjs'
+import {handLight} from '../a42/scene.mjs'
 import {clockwork} from './keeper.mjs'
 import {roomLight} from './room.mjs'
 
@@ -72,24 +72,28 @@ export function registered(art){
  return {layers,media:{...art,arena:legs}}
 }
 export function stage(art,take=entry(),key=null){
- const {run,group}=take
+ const {run}=take,group=groupFor(take.ctx)
  const {layers,media}=registered(art)
  const heroes=actors(layers,media),boss=clockwork(art.keeper)
  const overlay=interfaceLayer(art,take,key)
  const plane=make(W,H),b=plane.getContext('2d')
  b.drawImage(art.room,0,79)
- for(const i of group.order)pedestal(b,place(group,i),hues[group.slots[i]])
+ for(const i of group.order){
+  b.save();b.translate(0,liftAt(group,i))
+  pedestal(b,place(group,i),hues[artId(group,i)])
+  b.restore()
+ }
  function frame(g,t,red=false,solo=false){
   const u=red?1.6:t
   g.save()
   g.drawImage(solo?art.room:plane,0,solo?79:0)
   roomLight(g,u)
-  const k=boss(g,u,!!key)
+  const k=boss(g,u,!!key,null,group.field)
   if(!solo){
    const p=pose({id:'idle',duration:0},0,u)
    for(const i of group.order)heroes.draw(g,p,group,i)
    heroes.items(g,p,group,run.s)
-   if(group.caster>=0)palm(g,p,{id:'idle',hit:-1},-1,red)
+   handLight(g,p,group,run.s.life,red)
    g.drawImage(overlay,0,0)
   }
   g.restore()

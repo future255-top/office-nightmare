@@ -1,3 +1,4 @@
+import {bossShift} from '../../v2/live/space.mjs'
 import {createRequire} from 'node:module'
 import {prepare} from '../../v2/lab/a2/layers.js'
 import {cast} from '../../v2/lab/a2/cast.js'
@@ -75,7 +76,7 @@ export function numerals(g,a,t){
    const n=block?k.block:k.lost
    if(!n)continue
    const x=[1210,623,1027][i],y=[262,255,324][i]-51*(1-(1-d/.74)**3)+(block&&k.lost?53:0)
-   g.save();g.globalAlpha=W(d,0,.046,.46,.74);g.translate(x,y)
+   g.save();g.globalAlpha=W(d,0,.046,.46,.74);g.translate(...bossShift(a));g.translate(x,y)
    const size=1+.205*sinAmt(d)
    g.scale(size,size)
    const r=[49,54,36][i]

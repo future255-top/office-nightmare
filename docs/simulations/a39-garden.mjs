@@ -1,3 +1,4 @@
+import {liftAt,teamPoint} from '../../v2/live/space.mjs'
 import {source,place,target} from './a39-actions.mjs'
 import {S,windowAt as W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI,
  zero,rgb,glint,line,arc,curve,ribbon,burst,mint,sea,lime,ice,sun,leaf,pollen,drop,
@@ -6,7 +7,7 @@ import {S,windowAt as W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,ta
 const both=[-1,1]
 export function garden(g,a,p,t){
  if(t<=0||t>=a.duration)return
- const h=source(p),center=[836,214+7*cos(4.21*t)]
+ const h=source(p),center=teamPoint(a,[836,214+7*cos(4.21*t)])
  const charge=W(t,.081,.873,1.976,2.526)
  const hold=W(t,.537,1.558,2.022,2.284)
  const expand=S(t,1.817,2.449),r=hold*(80+7*sin(4*t)+22*expand)
@@ -107,7 +108,7 @@ export function garden(g,a,p,t){
   const life=W(t,2.387,2.584,2.88,3.682)
   if(life>0){
    const x=place(a,i)
-   g.save();g.globalAlpha*=life
+   g.save();g.translate(0,liftAt(a,i));g.globalAlpha*=life
    for(const side of both){
     const flow=z=>[x+side*(64+92*sin(PI*z)),562-z*276]
     stream(g,flow,S(t,2.393,2.872)+S(t,2.872,3.636),13,side===1?mint:lime,.981,t*10)
@@ -141,17 +142,17 @@ export function receive(g,a,p,t){
  for(const i of a.order){
   const n=late?a.next.gains[i]:a.delta[i],guard=late?0:a.guard[i]
   if(!n&&!guard)continue
-  const d=target(a,p,i),x=place(a,i)
+  const d=target(a,p,i),x=place(a,i),dy=liftAt(a,i)
   const intensity=ult?1.35:late?.806:a.aim===i?1.124:.95
   const k=W(dt,-.119,.092,ult?.489:.204,ult?1.22:.794)
   if(n){
-   pool(g,[x,565],(55+86*S(dt,-.11,.217))*intensity,t,k,a.rank)
+   pool(g,[x,565+dy],(55+86*S(dt,-.11,.217))*intensity,t,k,a.rank)
    burst(g,d,dt,120*intensity,ult?37:16,lime,ult?.623:.442)
    shine(g,d,139*intensity,mint,k*.51)
-   pollen(g,[x,547],t*1.647,ult?23:19,321,103,k)
+   pollen(g,[x,547+dy],t*1.647,ult?23:19,321,103,k)
    const u=S(dt,0,.583)
    for(let j=0;j<3;j++){
-    const c=[x+(j-1)*87,489+34*cos(3*j)-u*(139+28*j)]
+    const c=[x+(j-1)*87,489+dy+34*cos(3*j)-u*(139+28*j)]
     if(k>.01){
      g.save();g.globalAlpha*=k
      cross(g,c,(18+6*cos(t*6+j))*intensity)

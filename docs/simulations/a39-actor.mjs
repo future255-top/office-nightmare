@@ -1,9 +1,10 @@
+import {artId,shiftAt} from '../../v2/live/space.mjs'
 // Independent articulated pieces traced on the original transparent Elixir
 // combat sprite. The boots and legs always use the same world transform.
 import {createRequire} from 'node:module'
 import {cast} from '../../v2/lab/a2/cast.js'
 import {lights} from '../../v2/lab/a2/currents.js'
-import {scale,project,body,offset,place,source} from './a39-actions.mjs'
+import {scale,project,body} from './a39-actions.mjs'
 import {aura,arc,tau,path,linear} from './a37-jewels.mjs'
 const {createCanvas:make,Path2D}=createRequire(import.meta.url)('@napi-rs/canvas')
 
@@ -59,9 +60,10 @@ export function actors(l,art){
   const p=new Path2D(d)
   return g=>{g.save();g.clip(p);g.drawImage(art.arena,0,0);g.restore()}
  })
- function draw(g,p,a,i){
-  const id=a.slots[i]
-  g.save();g.translate(offset(a,i),0)
+ function draw(g,p,a,i,localY=false){
+  const id=artId(a,i)
+  const [dx,dy]=shiftAt(a,i)
+  g.save();g.translate(dx,localY?0:dy)
   if(id===3)elixir(g,p.elixir)
   else{
    if(id!==1){
@@ -73,8 +75,8 @@ export function actors(l,art){
   g.restore()
  }
  function items(g,p,a,s){
-  for(const [i,id] of a.slots.entries())if(id!==3&&s.life[i]){
-   g.save();g.translate(offset(a,i),0);lights(g,p,[0,1,2].map(k=>k===id));g.restore()
+  for(const [i,id] of (a.rigs??a.slots).entries())if(id!==3&&s.life[i]){
+   g.save();g.translate(...shiftAt(a,i));lights(g,p,[0,1,2].map(k=>k===id));g.restore()
   }
  }
  return {draw,items}

@@ -1,3 +1,4 @@
+import {anchors,artId,feetAt,liftAt,joints,bossShift,worldBoss} from '../../live/space.mjs'
 // Offline preview. The HUD, post-rescue spell and battle logic come from
 // v15. Only this end-of-turn stage is replaced for review.
 import {readFileSync} from 'node:fs'
@@ -34,6 +35,23 @@ export async function resources(dir){
  art.down=await Promise.all(ids.map(id=>loadImage(fileURLToPath(new URL('../../src/art/heroes/'+id+'-fallen.webp',import.meta.url)))))
  return art
 }
+export function atFloor(g,a,i,draw){
+ g.save();g.translate(0,liftAt(a,i));draw();g.restore()
+}
+export function bases(g,a,elapsed){
+ for(const i of a.order)atFloor(g,a,i,()=>base(g,place(a,i),artId(a,i),elapsed[i]))
+}
+export function handLight(g,p,a,life,red){
+ if(life[a.caster]){
+  const source=joints(p,a,a.caster).light
+  palm(g,{...p,points:{source}},{id:'idle',hit:-1},-1,red)
+ }
+}
+export function memory(g,p,a,t){
+ const points=anchors(p,a,a.rememberSlot)
+ afterimage(g,{...a,next:a.after},{...p,points},t)
+ numeral(g,...add(points.base,[120,-219]),t-a.release,'+1')
+}
 export function base(g,x,id,t){
  const v=S(t,.065,land+.085)
  if(v<1){
@@ -58,15 +76,16 @@ export function bodies(l,art){
  const floor=art.down.map((image,i)=>kneeling(make,Path2D,image,i))
  const dim=make(284,312),v=dim.getContext('2d')
  function draw(g,p,a,i,d){
-  const id=a.slots[i],x=place(a,i)
+  const id=artId(a,i),x=place(a,i)
+  g.save();g.translate(0,liftAt(a,i))
   if(d<cut){
    if(d>.1)flinch(p[ids[id]],id,d)
-   bend(g,x,id,d,b=>party.draw(b,p,a,i),b=>{
+   bend(g,x,id,d,b=>party.draw(b,p,a,i,true),b=>{
     b.save()
     if(id===3){
      b.beginPath()
      for(const [dx,y] of [[-144,294],[150,294],[150,472],[63,482],[22,481],[8,464],[-43,457],[-146,451]])b.lineTo(x+dx,y)
-     b.clip();party.draw(b,p,a,i)
+     b.clip();party.draw(b,p,a,i,true)
     }else{
      b.translate(offset(a,i),0)
      if(id===1){
@@ -75,7 +94,7 @@ export function bodies(l,art){
      ;[torso.guard,torso.man,torso.mage][id](b,p[ids[id]])
     }
     b.restore()
-   },b=>party.draw(b,neutral,a,i))
+   },b=>party.draw(b,neutral,a,i,true))
   }else if(d>=land){
    // An opaque, cooler silhouette keeps the floor from showing through.
    v.reset();v.translate(0,-290);floor[id](v,142,d);v.resetTransform()
@@ -84,6 +103,7 @@ export function bodies(l,art){
    v.fillRect(0,0,dim.width,dim.height)
    g.drawImage(dim,x-142,290)
   }else floor[id](g,x,d)
+  g.restore()
  }
  return {draw,items:party.items}
 }
@@ -116,7 +136,7 @@ function rescue(g,p,a,plan,d,t){
  // For an unblocked strike put the contact at the moving shoulder instead.
  const recipients={...p}
  for(const {slot,lane,stop} of plan.rays)if(!stop){
-  const id=a.slots[slot],key=ids[id],unit=id===3?herbScale:1
+  const id=artId(a,slot),key=ids[id],unit=id===3?herbScale:1
   const head=add(p[key].head,[[-7,6,9][lane]/unit,102/unit])
   recipients[key]={...p[key],head}
  }
@@ -124,7 +144,7 @@ function rescue(g,p,a,plan,d,t){
  for(const r of plan.rays)if(r.stop){
   const i=r.lane,head=sockets(p,a,r.slot).head
   const destination=target(a,p,r.slot)
-  const q={...p,[ids[i]]:{head:[destination[0]-[47,15,-42][i],head[1]-14]}}
+  const q={...p,contact:[destination[0]-[47,15,-42][i],head[1]-14]}
   deflect(g,q,r,d)
  }
 }
@@ -142,7 +162,7 @@ export function board(art){
     fx:u<0?null:lead,reduced:red},time,u)
    g.drawImage(hud,0,0);last=null;return
   }
-  const p=frame(a,plan,t,time,red)
+  const local=frame(a,plan,t,time,red),delta=bossShift(a),p=worldBoss(local,delta)
   const d=t-a.impact,{state:s}=visibleState(run,a,t)
   if(s!==last){
    buffer.save();buffer.scale(32/W,18/H)
@@ -158,9 +178,9 @@ export function board(art){
   const elapsed=a.slots.map((_,i)=>age(a,i,t,red))
   g.save();g.beginPath();g.rect(0,79,W,507);g.clip()
   g.drawImage(art.office,0,0)
-  for(const i of a.order)base(g,place(a,i),a.slots[i],elapsed[i])
+  bases(g,a,elapsed)
   if(s.b)keeper(g,p,p.t,face)
-  else dragon.dragon(g,p.hydra,p.t)
+  else{g.save();g.translate(...delta);dragon.dragon(g,local.hydra,p.t);g.restore()}
   if(!red&&!a.lethal)darken(g,d,plan.fortify)
   shield(g,p,a,red?{fortify:false}:plan,red?0:t,s)
   if(!red){
@@ -174,19 +194,16 @@ export function board(art){
   for(const i of a.order)party.draw(g,p,a,i,elapsed[i])
   const life=s.life.map(n=>n>0)
   party.items(g,p,a,{life})
-  if(life[a.caster])palm(g,p,{id:'idle',hit:-1},-1,red)
+  handLight(g,p,a,life,red)
   if(!red){
    for(const r of plan.rays){
-    const i=r.slot,id=a.slots[i],x=place(a,i)
+    const i=r.slot,id=artId(a,i),[x,y]=feetAt(a,i)
     if(!s.b)flashHit(g,p,r,d)
-    if(r.falls){fragments(g,id,take.emit[i],d);settle(g,x,id,d)}
-    if(r.loss)numeral(g,x+[125,-103,-117][r.lane],333,d,'−'+r.loss,1)
-    if(r.stop)numeral(g,x+[6,-5,9][r.lane],237,d,'Blok '+r.stop)
+    if(r.falls){fragments(g,id,take.emit[i],d);atFloor(g,a,i,()=>settle(g,x,id,d))}
+    if(r.loss)numeral(g,x+[125,-103,-117][r.lane],y-239,d,'−'+r.loss,1)
+    if(r.stop)numeral(g,x+[6,-5,9][r.lane],y-335,d,'Blok '+r.stop)
    }
-   if(a.remember){
-    afterimage(g,{...a,next:a.after},p,t)
-    numeral(g,553,353,t-a.release,'+1')
-   }
+   if(a.remember)memory(g,p,a,t)
    if(a.before.recover.some(Boolean))regeneration(g,p,a,t)
    numerals(g,a,t)
   }

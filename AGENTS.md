@@ -1,5 +1,11 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A4.5b · Spoločné pravidlá všetkých bojových animácií
+
+- Pri desiatich hrdinoch používame spoločné pohyby a efekty pre obe strany. Karta, ulti, pasívka aj útok bossa určujú účinok a môžu si vybrať existujúci vizuálny štýl. Vykresľovanie pracuje s typom pohybu, silou, skutočným zdrojom a zoznamom cieľov. Nevytvárať animácie pre konkrétne ID karty, meno postavy, dvojicu, zostavu ani miesto. Rovnaké pravidlo platí pre zásah, blok, návrat, pád a smrť bez ohľadu na posledný úder.
+- Hrdina, boss aj samotný efekt sa môžu objaviť na ľubovoľnom bode bojiska v oboch osiach. Kotvy dlane, úst, predmetu, jadra, hlavy a chodidiel sa merajú lokálne na ilustrácii a prevádzajú cez aktuálnu polohu a pózu. Povoliť aj samostatný bod v priestore. Voľný projektil po vypustení uchová miesto štartu. Pripojená reťaz alebo lúč sleduje pohyblivú kotvu. Poloha na obrazovke neurčuje identitu ani príjemcu zásahu.
+- Zachovať schválené ilustrácie, fyziku tela a tematické detaily ako vymeniteľné podklady. Nová karta používa existujúci efekt, nová postava dodá vlastné podklady a kotvy iba raz. Overiť iného pôvodcu, iný cieľ, posun v X aj Y, preskupenie a vyradeného spojenca. Platí aj pre náhradné zobrazenie bez Canvasu a pre ďalšie bloky vrátane A4.6. [Rozhranie a rozsah kontroly](docs/A45B_ANIMACIE.md) majú prednosť pred staršími pokynmi k jednotlivým kúzlam.
+
 ## 2026-12-30 – Obsadenie príbehových scén
 
 V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba **Chronos, Aegis a Ember**, kým uložený stav nepotvrdí odomknutie všetkých desiatich. Dovtedy s akýmkoľvek bossom hovorí iba niekto z tejto trojice. Ak je dialóg priamo v boji, rešpektovať aj skutočnú prítomnosť hovoriaceho. Zachránené postavy môžu dostať dejovú úlohu až po potvrdení celej desiatky. Pri neznámom stave platí základná trojica.
@@ -10,14 +16,14 @@ Najprv dokončiť celý prológ V4. K scénam pred a po súbojoch sa vrátiť a�
 
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
-**Pravidlo pre celú hru.** Poradie kariet a kombinácie hrdinov môžu meniť účinok. Každé kúzlo vrátane ulti musí fungovať samostatne pri ľubovoľnej zostave aj pri páde spojenca. Efekt vychádza z vlastnej animovanej pózy, prostredia alebo skutočného cieľa. Pre bonus sa odovzdá číselná úroveň. Nezlučovať samostatné kúzla spojencov, nepožičiavať si ich farebné lúče, gestá či grafiku. Cielenú podporu viazať na aktuálneho príjemcu. Zdroj, gesto a odozvu prispôsobiť postave a fyzike konkrétnej karty. Toto pravidlo nahrádza staršie pokyny o prepájaní kúziel v A3.5b.
+**Pravidlo pre celú hru.** Poradie kariet a kombinácie hrdinov môžu meniť účinok. Každé kúzlo vrátane ulti musí fungovať samostatne pri ľubovoľnej zostave aj pri páde spojenca. Efekt vychádza z vlastnej animovanej pózy, prostredia alebo skutočného cieľa. Pre bonus sa odovzdá číselná úroveň. Nezlučovať samostatné kúzla spojencov, nepožičiavať si ich farebné lúče, gestá či grafiku. Cielenú podporu viazať na aktuálneho príjemcu. Gesto a odozvu vyberať podľa typu pohybu a fyziky efektu. Toto pravidlo nahrádza staršie pokyny o prepájaní kúziel v A3.5b.
 
 Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.
 
 
 ## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
 
-Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Kúzla nad hlavou nepreberať ako všeobecnú šablónu. Pri každej schopnosti vybrať zdroj, smer pohybu, gesto a odozvu podľa postavy a účinku. V tímových kúzlach vyhľadať účastníkov podľa ID, zdroj sledovať v pohybujúcej sa póze. Ďalej Aegis a Validácia dát. Zatiaľ bez nasadenia.
+Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Kúzla nad hlavou nepreberať ako všeobecnú šablónu. Pri každej schopnosti vybrať zdroj, smer pohybu, gesto a odozvu podľa postavy a účinku. Príjemcov odovzdá súboj. Zdroj čítať z pózy alebo z bodu na bojisku podľa A4.5b. Ďalej Aegis a Validácia dát. Zatiaľ bez nasadenia.
 
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
@@ -91,7 +97,7 @@ Súboje, náročnosť a kombinácie testovať interne. Používateľovi neposiel
 Pred každým blokom a podblokom povedz používateľovi, ktorý model a akú úroveň rozmýšľania odporúčaš na danú prácu. Výber robí používateľ. Pre A0 a A1 odporúčanie Astra 6.3 s veľmi vysokým rozmýšľaním.
 
 ## 2026-12-29 – Ukážka A0 a A1
-[Samostatná skúšobná scéna](v2/lab/a01) je schválená vrátane animácie Chronosa a Hydry. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) zaraďuje K1 a K2 pred A3. Každá karta má mať vlastnú rozpoznateľnú animáciu pri zahraní. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Stav nových sád K2 sa vedie po jednotlivých hrdinoch. V K1 a K2 vychádzať z úloh hrdinov a posudzovať aj úplne nové návrhy. Schválený vizuál R2.1, odmeny R2.2 aj pauza nasadenia zostávajú v platnosti.
+[Samostatná skúšobná scéna](v2/lab/a01) je schválená vrátane animácie Chronosa a Hydry. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) zaraďuje K1 a K2 pred A3. Každá karta má čitateľne ukázať účinok cez zdieľaný pohyb podľa A4.5b. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Stav nových sád K2 sa vedie po jednotlivých hrdinoch. V K1 a K2 vychádzať z úloh hrdinov a posudzovať aj úplne nové návrhy. Schválený vizuál R2.1, odmeny R2.2 aj pauza nasadenia zostávajú v platnosti.
 
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.

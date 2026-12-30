@@ -43,8 +43,8 @@ export function buckler(g,o,size,yaw,roll,rank=1,charge=false){
  g.restore()
 }
 export function bash(g,p,a,t){
- const o=source(p),b=a.before.b?add(p.hydra.crest,[0,-38]):p.hydra.crest
- const light=W(t,0,.168,.323,.535),powered=a.before.sh[0]>0
+ const o=source(p),b=p.points?.boss??(a.before.b?add(p.hydra.crest,[0,-38]):p.hydra.crest)
+ const light=W(t,0,.168,.323,.535),powered=a.before.sh[a.owner??0]>0
  const v=S(t,.23,a.at),tang=Math.atan2(b[1]-o[1],b[0]-o[0])
  const F=q=>curve(o,b,q,0,-66)
  if(t<.64){
@@ -85,18 +85,20 @@ export function copies(g,p,a,t){
  const o=source(p),G=targets(p)
  for(const [i,dest] of G.entries()){
   if(!a.gain[i])continue
-  const start=.141+i*.016,u=S(t,start,.49+i*.023),lx=feet[i],j=i-1
+  const start=.141+i*.016,u=S(t,start,.49+i*.023),j=i-1
+  const [x0,fy]=p.points?.feet[i]??[feet[i],572]
+  const lx=x0-(p.points&&i?2:0)
   const k=W(t,.388,.598,.956,1.355)
   const F=q=>curve(o,dest,q,[63,0,0][i],-[30,76,108][i])
   const h=F(u)
   if(k>0){
-   const f=1-(1-S(t,.39,.69))**3,w=(i?156:148)*f,cap=564-dest[1]
-   if(w>12)dome(g,[lx,564],w,cap*(.78+.22*f),t,k,a.rank)
-   floor(g,lx,563,w,k,t*.37,a.rank)
+   const f=1-(1-S(t,.39,.69))**3,w=(i?156:148)*f,cap=fy-8-dest[1]
+   if(w>12)dome(g,[lx,fy-8],w,cap*(.78+.22*f),t,k,a.rank)
+   floor(g,lx,fy-9,w,k,t*.37,a.rank)
    g.save();g.globalCompositeOperation='lighter';g.globalAlpha*=k
    for(let j=0;j<20;j++){
     const step=(N(j+22)+t*.91)%1
-    const x=lx+cos(j*2.4)*w*.9,y=554-step*cap*.74
+    const x=lx+cos(j*2.4)*w*.9,y=fy-18-step*cap*.74
     flash(g,[x,y],(.85+N(j)*3.1)*sin(step*PI),'#d0ffff')
    }
    g.restore()
@@ -114,10 +116,10 @@ export function copies(g,p,a,t){
   burst(g,dest,t-.56,67,13,ice,.446)
  }
 }
-export const wardPoint=(p,t)=>[551-23*W(t,1.72,1.795,1.825,2.1),371]
+export const wardPoint=(p,t)=>add(p.points?.base??[433,572],[118-23*W(t,1.72,1.795,1.825,2.1),-201])
 export function intercept(g,p,a,t){
- const o=source(p),keeper=add(p.hydra.crest,[0,-38]),origin=targets(p)[a.intent.target[0]]
- const id=a.intent.target[0],diverts=a.intent.target.length===1&&id!==0
+ const o=source(p),keeper=p.points?.boss??add(p.hydra.crest,[0,-38]),origin=targets(p)[a.intent.target[0]]
+ const id=a.intent.target[0],diverts=a.intent.target.length===1&&id!==(p.points?.owner??0)
  const lock=S(t,.233,.519),ward=wardPoint(p,t)
  const impact=W(t,a.last-.019,a.last+.052,a.last+.081,a.last+.334)
  const tilt=.197+.319*S(t,.112,.513)+.073*W(t,1.26,1.603,1.681,1.974)-.218*impact
@@ -139,7 +141,8 @@ export function intercept(g,p,a,t){
   g.restore()
  }
  if(k<=0)return
- floor(g,feet[0],559,147,k,t*.41,a.rank)
+ const [gx,gy]=p.points?.base??[feet[0],572]
+ floor(g,gx,gy-13,147,k,t*.41,a.rank)
  if(diverts&&t<.691)ribbon(g,q=>curve(origin,ward,q,0,-66),lock+.47*S(t,.516,.694),4.6,gold)
  const pulse=1+impact*.06
  const size=140*k*pulse
@@ -177,7 +180,7 @@ export function intercept(g,p,a,t){
  }
  const dt=t-a.last
  if(dt>=0&&dt<.433){
-  const f=u=>curve(ward,[764,113],u,13,32)
+  const f=u=>curve(ward,add(keeper,[-137,-127]),u,13,32)
   ribbon(g,f,dt*3.86,7,gold,.476)
   burst(g,ward,dt,137,28,gold,.403)
  }

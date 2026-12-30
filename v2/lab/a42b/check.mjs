@@ -69,6 +69,17 @@ const art=await resources(process.argv[2]),draw=board(art),canvas=make(W,H),g=ca
 const win=make(W,H),finishTake=finish(structuredClone(take.run))
 display(make,Path2D,art)(win.getContext('2d'),{run:finishTake,ctx:take.ctx,key:null,ult:null,fx:null},1.6,0)
 const saved=structuredClone(take.run)
+// Exercise the actual renderer for every terminal cause, including the
+// turn-end paths that have no attacking hero.
+for(const [{a,run,ctx}] of examples){
+ const snap=structuredClone(run)
+ const replay={a,run,ctx,cut:ending(run,a)}
+ for(const t of [0,.117,.431,1.416]){
+  g.reset();draw(g,replay,t)
+  assert.equal(g.getImageData(836,277,1,1).data[3],255)
+ }
+ assert.deepEqual(run,snap)
+}
 const group=champions(prepared(art),art,Path2D),inspect=inspector(art)
 const pose=make(1080,330).getContext('2d')
 let last,peak=0,painted=0,arms=0,watch=Infinity
@@ -88,7 +99,7 @@ for(let n=0;n<frames;n++){
   for(const w of c.wings)if(t>wingLand[w.i])assert.equal(w.switch,1)
   last=c
   if(t>2.42&&t<3.36){
-   pose.reset();pose.translate(-300,-266);group(pose,rig,t)
+   pose.reset();pose.translate(-300,-266);group(pose,rig,t,take.a,take.a.after.life)
    // The pendant must survive the transition, even when both fists close.
    const pixels=pose.getImageData(500,163,60,55).data
    let count=0

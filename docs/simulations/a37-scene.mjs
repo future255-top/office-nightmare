@@ -21,7 +21,7 @@ export function afterimage(g,a,p,t){
  const dt=t-a.memory
  if(dt<-.22||dt>1.025)return
  const o=source(p)
- const start=a.id==='A'?wardPoint(p,t):[feet[0]+54,286]
+ const start=a.id==='A'?wardPoint(p,t):add(p.points?.base??[feet[0],572],[54,-286])
  const u=S(dt,-.17,.322)
  const k=gate(dt,-.185,.045,.36,.78)
  if(k){

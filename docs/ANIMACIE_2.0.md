@@ -1,5 +1,11 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
+
+[Pravidlá A4.5b](A45B_ANIMACIE.md) platia pre všetkých desať plánovaných hrdinov, všetky karty a bossov. Nový pôvodca alebo cieľ, iná dvojica či miesto v tíme nepodmieňujú vznik ďalšej animácie. Pri nových ilustráciách určiť lokálne kotvy iba raz. V každej scéne ich previesť do aktuálnej polohy v osiach X aj Y. Umožniť aj samostatný bod v priestore. Správanie po vypustení určuje druh efektu.
+
+Toto rozhodnutie nahrádza staršiu požiadavku jedinečnej sekvencie pre každú kartu. Doterajšie výtvarné návrhy ostávajú v knižnici. Nadčas čaká na posúdenie.
+
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 [Nadčas B R1](../v2/lab/a45/README.md) čaká na posúdenie. Zdrojom je pohyblivý bod `watch` v pravej ruke. Po 0,228 s z neho vyrazia retiazky. Všetky závažia dopadnú 0,720 s od začiatku gesta. Očko každého kyvadla drží aj pri zmene smeru. Vzdialenejšie retiazky sú za štítmi. Každý odraz vychádza z miesta vlastného bloku a smeruje na `core`. Celková strata HP sa zobrazí raz.
@@ -59,7 +65,7 @@ Východisko 039a2ee9 na v2-3d. Canvas 2D v illustrated-renderer.js prekresľuje 
 2. A1 – Chronos a Hydra. Pripraviť slučku dýchania, obojručný útok, kontakt s hrudným znakom, reakciu a návrat. Blender pre priestorové pózy, oporu nôh a trajektórie. Ručne skontrolované kreslené medzifázy v pôvodnom štýle. Prehrať normálne, spomalene aj po snímkach. Pred rozšírením schváliť ukážku.
 3. A2 – Pokojový pohyb tímu a bossa. Nezávislé rytmy dýchania, šatka, pohyb rúk, oddelené krky, oči a krídla. Stabilná kamera a ukazovatele. Pozastaviť mimo záberu, v pauze a pri skrytej karte prehliadača.
 4. K1 a K2 – [rozdelenie kariet a návrh každej schopnosti](#karty-vsetkych-hrdinov). Pred A3 preveriť v [K2.12](K2_12_KONTROLA_KARIET.md) prínos karty aj podobnosť s ostatnými hrdinami a schváliť príslušnú sadu.
-5. A3 – Vlastná animácia každej karty. Zámer, príprava, vypustenie, let, dopad a návrat. Chronos používa obe ruky a matematické obrazce, Aegis kryštál a lomené plochy štítu, Ember plameň a žeravé úlomky. Elixir po odomknutí. Ultimátky majú tri kľúčové pózy spojené medzifázami, východiskové trvanie 3,2 s.
+5. A3 – Spoločné pohyby podľa účinku. Zámer, príprava, vypustenie, let, dopad a návrat. Chronos používa obe ruky a matematické obrazce, Aegis kryštál a lomené plochy štítu, Ember plameň a žeravé úlomky. Elixir po odomknutí. Ultimátky majú tri kľúčové pózy spojené medzifázami, východiskové trvanie 3,2 s.
 6. A4 – Hydra útočí z konkrétnej papule, pri plošnom útoku zasiahne správne ciele. Odlišné reakcie na plný blok, čiastočný prienik, zásah, prelomenie štítu, liečenie, priebežný efekt a vyradenie. Skontrolovať aj zelený štít a prerušovanie akcií.
 7. A5 – Porážka bossa, víťazstvo a odmeny R2.2 bez zmeny mierky alebo polohy hrdinov. Pôvodná hodnota → zelená nová hodnota, NEW len na novej karte. Zachovať filtrovanie, listovanie a jedno potvrdenie.
 8. A6 – Testy v prehliadači aj na Samsungu A36. Cieľ 60 snímok/s, pri záťaži najprv obmedziť sekundárne častice. Skontrolovať pamäť, dlhé zápasy, pauzu, návrat, znížený pohyb a rôzne pomery strán. Až po schválení preniesť systém na ďalších bossov a postavy.
@@ -94,18 +100,16 @@ Pracovať po jednom hrdinovi. Pri existujúcich kartách odporučiť ponechanie,
 
 - Stabilné ID, hrdina, slovenský názov, úloha v balíku, získanie a cena energie.
 - Platný cieľ, poradie účinkov, hodnoty, trvanie, interakcie so štítmi a ďalšími kartami. Pri vylepšení uviesť presný rozdiel pred a po.
-- Vlastná ilustrácia a stručný opis animácie. Kto ju spúšťa, odkiaľ vychádza, ako sa pohybuje, kedy sa účinok prejaví a ako sa postava vráti do postoja.
+- Vlastná ilustrácia a výber spoločného efektu. Kto ju spúšťa, odkiaľ vychádza, ako sa pohybuje, kedy sa účinok prejaví a ako sa postava vráti do postoja.
 - Spolu so zostavou tímu preveriť využiteľnosť, cenu, tempo a kombinácie. Stav návrhu, schválenia, animácie, integrácie a testov sledovať osobitne pre každé ID.
 
-### A3 – Jedna karta, jedna rozpoznateľná animácia
+### A3 – Pohyby a efekty podľa účinku
 
-Pre každé kúzlo určiť miesto vzniku, pohyb, kontakt a odozvu. Tvorba nad hlavou patrí k vybraným kúzlam Chronosa. Ďalšie postavy používajú podľa účinku napríklad dlaň, predmet, podlahu alebo priestor pri cieli. Pri tímových väzbách čítať aktuálny bod konkrétnej postavy. [Pravidlá a príklady](A3_5B_ZOSTAVY.md) platia pre všetky budúce ukážky.
+Karty s rovnakou fyzikou môžu použiť tú istú sekvenciu. Rozlišujeme druh účinku, zdroj, smer, intenzitu a čas zásahu. Karta si zachová vlastný názov a ilustráciu. Pri ďalšom použití existujúceho pohybu netreba vyrábať ďalšie snímky. To isté platí pre bossov a ich reakcie.
 
-Rozlíšiť aj karty s rovnakým typom efektu. Zdieľať možno pokojový postoj, kontaktné body a technické vrstvy. Samotné prefarbenie, iná hodnota alebo rovnaký útok pre celého hrdinu nestačí. Karta musí mať vlastný priebeh čitateľný aj so skrytým názvom. Platí to aj pre štíty, liečenie, zmenu stavu, ťahanie kariet a odmenové karty. V K2 rozhodnúť, ako animácia ukáže vylepšenie konkrétnej karty.
-
-1. Pre každé schválené ID pripraviť samostatnú ukážku. Schválená A1 určuje kvalitu pohybu, načasovania a efektu. Tri štartovné animácie Chronosa sú schválené. K štartovnej sade patrí aj Požičaný čas. Odmenou za výhru je Časová ozvena. Pri karte bez útoku smerovať pohyb k skutočnému príjemcovi účinku, napríklad z balíka do ruky pri ťahaní.
-2. Po vizuálnom schválení napojiť animáciu na ID karty a udalosti súboja. Skontrolovať načasovanie každého účinku, správne ciele a návrat do pokoja. Opakovaná kópia rovnakej karty používa tú istú animáciu.
-3. Pre každú sadu porovnať zoznam kariet s animáciami. Test musí odhaliť chýbajúcu väzbu, rovnakú sekvenciu pre dve rôzne karty aj všeobecnú náhradu. Vizuálne porovnať podobné kúzla. Overiť základné aj vylepšené karty, znížený pohyb a zhodu herného výsledku pri zapnutých aj vypnutých animáciách. Pred vydaním musí kontrolou prejsť celý hrateľný katalóg.
+1. Pre nový druh pohybu ukázať jednu reprezentatívnu ukážku v kvalite A1. Pri zmene zostavy má gesto vychádzať z aktuálnej pózy alebo zvoleného bodu na ploche. Ťahaná karta putuje z balíka do ruky.
+2. Pravidlá hry určia príjemcov, mieru bloku, zranenia, liečenia a vyradenie. Pre efekt zvoliť existujúci motív a odovzdať body vzniku a kontaktu. Jedno vyhodnotenie účinku platí aj pri vynechanej snímke.
+3. Kontrolovať chýbajúce zdroje, chybných príjemcov, pretrhnuté spoje a nechcené prepojenia na zostavu. Zhodná sekvencia na rôznych kartách je prípustná. Preveriť obe úrovne, znížený pohyb a rovnaký výsledok so zapnutými aj vypnutými efektmi.
 
 ## Kontrola kvality
 

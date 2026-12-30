@@ -1,3 +1,4 @@
+import {liftAt,teamPoint} from '../../v2/live/space.mjs'
 import {source,boss,place,target} from './a39-actions.mjs'
 import {S,windowAt as W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI,
  zero,rgb,glint,line,arc,curve,ribbon,burst,mint,sea,lime,ice,sun,leaf,pollen,drop,cell,flask,
@@ -47,11 +48,11 @@ export function transfer(g,a,p,t){
 export function share(g,a,p,t){
  if(t<=0||t>1.3)return
  const h=source(p),v=S(t,.023,.24)
- const root=curve(h,[838,203],v,-15,-67)
+ const hub=teamPoint(a,[838,203]),root=curve(h,hub,v,-15,-67)
  const k=W(t,0,.114,.231,.361)
  ribbon(g,z=>curve(h,root,z,36,-32),1+S(t,.213,.351),9,mint,1)
  drop(g,root,k*42,t,true,0,a.rank)
- burst(g,[838,203],t-.224,114,19,mint,.36)
+ burst(g,hub,t-.224,114,19,mint,.36)
  for(const i of a.order){
   if(!a.before.life[i])continue
   const d=target(a,p,i),main=i===a.aim,side=a.pos[i]-1
@@ -142,7 +143,7 @@ export function serum(g,a,p,t){
 }
 // A suspended bead near the recipient holds the delayed heal. If both effects
 // mature together, the clock and the passive orbit the same marker.
-export const reserve=(a,i)=>[place(a,i)+(a.pos[i]===2?-134:132),493]
+export const reserve=(a,i)=>[place(a,i)+(a.pos[i]===2?-134:132),493+liftAt(a,i)]
 function dial(g,c,r,t,done,thin){
  if(r<1)return
  shine(g,c,r*1.7,sea,.56)

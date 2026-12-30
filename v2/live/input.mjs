@@ -1,14 +1,32 @@
-import {formation} from './cues.mjs'
+import {groupFor,feetAt,bossShift} from './space.mjs'
 import {layout,W,H} from '../../docs/simulations/k25-hand.mjs'
 import {goal,over,usable} from './combat.mjs'
 import {visibleState} from './presentation.mjs'
 import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 
 // Cards and ultimates use the same arena coordinates in every renderer.
-function aimAt(target,s,x,y,a){
- if(target==='boss')return y>75&&y<426&&x>350&&x<1343?0:null
- const i=formation(a.slots).order[x<620?0:x<1037?1:2]
- return y>312&&y<693&&x>270&&x<1420&&s.life[i]?i:null
+export function memberAt(ctx,x,y){
+ const group=groupFor(ctx)
+ // The HUD remains in fixed columns. In the actual arena pick the closest
+ // body, including a member who has fallen (never hit a neighbour through it).
+ if(!group.field?.party||y>=586)
+  return y>312&&y<693&&x>270&&x<1420?group.order[x<620?0:x<1037?1:2]:null
+ let best=Infinity,slot=null
+ for(const i of group.order){
+  const [u,v]=feetAt(group,i)
+  if(Math.abs(x-u)>168||y<v-268||y>v+28)continue
+  const d=(x-u)**2+(y-v+112)**2
+  if(d<best){best=d;slot=i}
+ }
+ return slot
+}
+function aimAt(target,s,x,y,ctx){
+ if(target==='boss'){
+  const [dx,dy]=bossShift(ctx,s.b)
+  return y>=79&&y<586&&y-dy>75&&y-dy<426&&x-dx>350&&x-dx<1343?0:null
+ }
+ const slot=memberAt(ctx,x,y)
+ return s.life[slot]?slot:null
 }
 
 export function ultiTap(ui,x,y,cast){
@@ -25,13 +43,13 @@ export function ultiTap(ui,x,y,cast){
  if(y>=693){
   if(x<240){ui.ult=null;return}
   const i=x<624?0:x<1032?1:x<1410?2:-1
-  const slot=formation(a.slots).order[i]
+  const slot=groupFor(ui.ctx).order[i]
   if(m.choices.includes(slot))ui.ult=slot
   return
  }
  if(!m.choices.includes(ui.ult))return
  const key='!'+ui.ult
- if(aimAt(goal(a,key),s,x,y,a)!==null)cast(key)
+ if(aimAt(goal(a,key),s,x,y,ui.ctx)!==null)cast(key)
 }
 
 // Resolve by the hand actually on screen. Loan and turn-end keep the old
@@ -57,7 +75,7 @@ export function handTap(ui,slot,x,y,cast){
   return true
  }
  if(!ui.key||y>=693)return false
- const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y,ctx.a)
+ const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y,ctx)
  if(aim===null){ui.key=ui.next=null;return true}
  if(ui.fx)ui.next={key,aim}
  else cast(key,aim)

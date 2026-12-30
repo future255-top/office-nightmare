@@ -1,17 +1,16 @@
+import {artId,liftAt} from '../../live/space.mjs'
 import {guardUI} from '../../../docs/simulations/k25-hand.mjs'
 import {W as width,H} from '../../live/display.mjs'
 import {visibleState} from '../../live/presentation.mjs'
 import {interfaceLayer,registered} from '../a43/scene.mjs'
-import {clockwork} from '../a43/keeper.mjs'
+import {clockwork,displacement} from '../a43/keeper.mjs'
 import {roomLight} from '../a43/room.mjs'
 import {frame,age} from '../a42/motion.mjs'
-import {base,bodies,regeneration} from '../a42/scene.mjs'
+import {bases,bodies,regeneration,atFloor,memory,handLight} from '../a42/scene.mjs'
 import {fragments,settle,returns} from '../a42/effects.mjs'
 import {numeral} from '../a41/impact.mjs'
 import {place} from '../../../docs/simulations/a39-actions.mjs'
-import {palm} from '../../../docs/simulations/a39-spells.mjs'
 import {coals} from '../../../docs/simulations/a38-scene.mjs'
-import {afterimage} from '../../../docs/simulations/a37-scene.mjs'
 import {W,add,rgb} from '../../../docs/simulations/a37-jewels.mjs'
 import {gesture,track} from './motion.mjs'
 import {pressureDial} from './dial.mjs'
@@ -31,7 +30,8 @@ export function response(art,take,move,routes,cast){
  const {a,plan,ctx,run,clock}=take
  const boss=clockwork(art.keeper,true),{layers,media}=registered(art)
  const heroes=bodies(layers,media)
- const markers=plan.rays.map((r,j)=>({r,x:place(a,r.slot),route:routes[j]}))
+ const markers=plan.rays.map((r,j)=>({r,x:place(a,r.slot),dy:liftAt(a,r.slot),route:routes[j]}))
+ const [bx,by]=displacement(a.field)
  const shields=Object.fromEntries(markers.map(({r,route})=>[r.slot,route.hit.shield]))
  const late=plan.late
  const hud=new Map()
@@ -56,18 +56,18 @@ export function response(art,take,move,routes,cast){
   g.drawImage(art.room,0,79)
   roomLight(g,time)
   g.save();g.beginPath();g.rect(0,79,width,507);g.clip()
-  for(const i of a.order)base(g,place(a,i),a.slots[i],elapsed[i])
+  bases(g,a,elapsed)
   if(active){
    g.fillStyle=rgb('12,3,17',.286*W(d,-.72,-.422,-.01,.465))
    g.fillRect(0,79,width,507)
-   for(const {x} of markers)pool(g,x,d,late,false)
+   for(const {r,x} of markers)atFloor(g,a,r.slot,()=>pool(g,x,d,late,false))
   }
-  const k=boss(g,time,false,reduced?null:move(a,plan,t))
+  const k=boss(g,time,false,reduced?null:move(a,plan,t),a.field)
   if(!reduced&&a.tick){
    // coals() measures from the crest of the old stand-in. Register this
    // shared fire effect at the actor's chest without moving the actor.
    coals(g,{...p,hydra:{...p.hydra,crest:add(k.core,[0,38])}},{...a,burn:[]},t)
-   numeral(g,639,260,t-a.tick,'−'+a.strike.tick,1)
+   numeral(g,639+bx,260+by,t-a.tick,'−'+a.strike.tick,1)
   }
   if(active){
    cast(g,k,time,d,()=>{
@@ -78,27 +78,28 @@ export function response(art,take,move,routes,cast){
   for(const i of a.order)heroes.draw(g,p,a,i,elapsed[i])
   const life=s.life.map(n=>n>0)
   heroes.items(g,p,a,{life})
-  if(life[a.caster])palm(g,p,{id:'idle',hit:-1},-1,reduced)
+  handLight(g,p,a,life,reduced)
   if(active){
-   for(const {x,r,route} of markers){
-    pool(g,x,d,late,true)
+   for(const {x,r,route,dy} of markers){
+    atFloor(g,a,r.slot,()=>pool(g,x,d,late,true))
     strike(g,r,route,d,late)
-    if(r.falls){fragments(g,a.slots[r.slot],route.spell,d);settle(g,x,a.slots[r.slot],d)}
+    if(r.falls){
+     const id=artId(a,r.slot)
+     fragments(g,id,route.spell,d)
+     atFloor(g,a,r.slot,()=>settle(g,x,id,d))
+    }
     if(r.loss){
      const left=plan.spread&&r.lane===0
      const dx=left?-133:[132,r.stop?140:-163,132][r.lane]
-     numeral(g,x+dx,left&&r.stop?415:r.lane===1?389:348,d,'−'+r.loss,1)
+     numeral(g,x+dx,dy+(left&&r.stop?415:r.lane===1?389:348),d,'−'+r.loss,1)
     }
-    if(r.stop)numeral(g,x+[-128,-156,127][r.lane],r.lane===1?395:298,d,'Blok '+r.stop)
+    if(r.stop)numeral(g,x+[-128,-156,127][r.lane],dy+(r.lane===1?395:298),d,'Blok '+r.stop)
    }
    if(a.strike.echo||a.strike.reflected){
     const reply=a.hits.find(h=>h.kind==='direct')
-    if(reply?.lost)numeral(g,667,212,t-a.back,'−'+reply.lost,1)
+    if(reply?.lost)numeral(g,667+bx,212+by,t-a.back,'−'+reply.lost,1)
    }
-   if(a.remember){
-    afterimage(g,{...a,next:a.after},p,t)
-    numeral(g,553,353,t-a.release,'+1')
-   }
+   if(a.remember)memory(g,p,a,t)
    if(a.before.recover.some(Boolean))regeneration(g,p,a,t)
   }
   g.restore()

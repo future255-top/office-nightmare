@@ -3,10 +3,10 @@
 import {display,prepared,W,H} from '../../live/display.mjs'
 import {make,Path2D} from '../a41/scene.mjs'
 import {resources} from '../a42/scene.mjs'
-import {impact,magic,launch} from '../../live/effects.mjs'
-import {sample} from '../a2/tracks.js'
+import {dialImage} from '../../live/effects.mjs'
+import {partyStage} from '../../live/party.mjs'
+import {bossShift} from '../../live/space.mjs'
 import {reflections,lights} from '../a2/currents.js'
-import {numerals} from '../../../docs/simulations/a33-scene.mjs'
 import {S,W as gate,glint,linear,aura,rgb,path,stroke} from '../../../docs/simulations/a37-jewels.mjs'
 import {collapse,duration} from './motion.mjs'
 import {creature,fade} from './creature.mjs'
@@ -75,6 +75,7 @@ export function board(art){
  const hud=make(W,H),buffer=make(32,18).getContext('2d')
  const paint=display(make,Path2D,art,{hud,damage(){},loan(){}})
  const l=prepared(art),actors=champions(l,art,Path2D),dragon=creature(l,art.victory,Path2D)
+ const stage=partyStage(make,l,art,dialImage(make))
  let cache,win,paid
  return (g,take,t,reduced=false)=>{
   const {run,a,cut,ctx}=take
@@ -98,19 +99,21 @@ export function board(art){
    return
   }
   buffer.save();buffer.scale(32/W,18/H);paint(buffer,state,time,age);buffer.restore()
-  const p=attacking?launch(a,age,time):sample(time)
-  const c=collapse(p.hydra,t),lit=1-S(t,2.38,2.76)
+  // The actual action owns the pose, hand, remaining spell and passive hits.
+  // Only the dragon layer is replaced by its local, connected R2 anatomy.
+  const lit=1-S(t,2.38,2.76)
+  const {life}=a.after
+  stage(g,a.after,attacking?a:null,age,time,false,null,false,ctx,{
+   illumination:lit,
+   dragon(g,p){
+    dragon(g,collapse(p.hydra,t),t)
+    if(!a.custom&&!a.field?.boss)fade(g,lit,b=>reflections(b,p))
+   },
+   actors(g,p){rings(g,t,a,life);actors(g,p,t,a,life)},
+   lights(g,p,active){fade(g,lit,b=>lights(b,p,active))}
+  })
   g.save();g.beginPath();g.rect(0,79,W,507);g.clip()
-  l.ground(g)
-  dragon(g,c,t)
-  fade(g,lit,b=>reflections(b,p))
-  if(attacking)impact(g,p,a,age)
-  rings(g,t)
-  actors(g,p,t)
-  fade(g,lit,b=>lights(b,p,[true,!attacking||age>=a.duration-.18,true]))
-  if(attacking)magic(g,p,a,age)
-  if(age<a.at+.74)numerals(g,a,age)
-  embers(g,t)
+  g.translate(...bossShift(a));embers(g,t)
   g.restore()
   combatUI(g,hud,paid,t)
   reveal(g,win,t)

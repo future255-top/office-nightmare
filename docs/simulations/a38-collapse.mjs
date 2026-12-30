@@ -89,22 +89,22 @@ export function tower(g,i,t,b){
  }
  g.restore()
 }
-function grid(g,o,b,t){
+function grid(g,o,b,t,[x0,y0]=[1232,572]){
  const show=W(t,.17,.876,2.394,2.781)
  if(!show)return
  const k=S(t,.151,1.161),q=add(b,[-49,106])
  g.save();g.globalAlpha*=show
  // A trace grows out of the hand to the hub. Three lanes per tower,
  // projected onto the floor, fade separately from the blast.
- const root=[1163,495]
+ const root=[x0-69,y0-77]
  const F=u=>curve(o,root,u,31,0)
  const fall=S(t,.158,.51)
  strip(g,F,fall+.43*S(t,.41,.822),6.2,t,.63)
  for(const d of [-1,0,1])for(let n=0;n<3;n++){
   const lane=(n-1)*11
   const stop=q[0]+d*201+lane*2
-  const y=514+15*d+lane*.655,start=root[0]+lane
-  const pts=[[start,495],[start-77,y],[stop+126,y],[stop+66,y-25],[stop+27,y-25],[stop,q[1]+17]]
+  const y=y0-58+15*d+lane*.655,start=root[0]+lane
+  const pts=[[start,root[1]],[start-77,y],[stop+126,y],[stop+66,y-25],[stop+27,y-25],[stop,q[1]+17]]
   const u=clamp(1.47*k-.038*(d+1)-n*.049)
   for(let i=0;i<5;i++){
    const h=clamp(u*5-i)
@@ -128,7 +128,7 @@ function grid(g,o,b,t){
   sparkle(g,P[4],6+3*sin(j+9*t),2)
   g.restore()
  }
- emberRing(g,1230,562,164,1,t)
+ emberRing(g,x0-2,y0-10,164,1,t)
  g.restore()
 }
 function collapse(g,b,t,dt){
@@ -175,7 +175,7 @@ function collapse(g,b,t,dt){
 export function meltdown(g,p,a,t){
  const o=source(p),b=focus(a,p),dt=t-a.hit
  if(t>3.64)return
- grid(g,o,b,t)
+ grid(g,o,b,t,p.points?.base)
  const v=S(t,1.248,2.423),drag=W(t,.783,1.611,2.388,2.739)
  const orbit=(sign,u)=>{
   const theta=u*4.53+sign*PI/2+t*3.71

@@ -1,3 +1,4 @@
+import {feetAt,joints,project as projectPoint,shiftAt} from '../../v2/live/space.mjs'
 // A3.9. Only post-rescue trials against the Keeper. Preserve the rules' ordering
 // for targeting and regeneration even when the visual formation is different.
 import {action,cards,byKey,heroes} from '../../v2/live/combat.mjs'
@@ -86,17 +87,15 @@ export const state=(a,t)=>a.events.findLast(e=>e[0]<=t)[1]
 // Native coordinates in elixir-idle.webp, in the same R2.1 camera as A2.
 export const body={hip:[239,279],neck:[205,149],shoulder:[176,181],elbow:[131,258],palm:[53,235],strap:[291,297]}
 export const scale=.414
-const lift=([x,y])=>[1232+(x-239)*scale,574+(y-604)*scale]
+const lift=projectPoint
 export const project=lift
 const carry=(v,from,to,angle)=>spin(add(to,[v[0]-from[0],v[1]-from[1]]),to,angle)
-export const source=p=>add(lift(p.elixir.palm),[-6,-21.5+1.5*Math.sin(3.14*p.t)])
-export const boss=p=>add(p.hydra.crest,[0,-38])
-export const place=(a,i)=>feet[a.pos[i]]
-export const offset=(a,i)=>place(a,i)-[433,816,1232,1232][a.slots[i]]
+export const source=p=>p.points?.source??add(lift(p.elixir.palm),[-6,-21.5+1.5*Math.sin(3.14*p.t)])
+export const boss=p=>p.points?.boss??add(p.hydra.crest,[0,-38])
+export const place=(a,i)=>feetAt(a,i)[0]
+export const offset=(a,i)=>shiftAt(a,i)[0]
 export function target(a,p,i){
- const id=a.slots[i]
- const [x,y]=id===3?lift(p.elixir.head):[p.aegis.head,p.chronos.head,p.ember.head][id]
- return [x+offset(a,i)+[24,3,-23][a.pos[i]],y-85]
+ return add(joints(p,a,i).head,[[24,3,-23][a.pos[i]],-85])
 }
 export function pose(a,t,time,red=false){
  const p=sample(red?1.6:time),u=red?0:t

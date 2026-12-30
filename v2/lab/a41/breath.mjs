@@ -1,3 +1,4 @@
+import {joints} from '../../live/space.mjs'
 // Triple breath expands towards each target. Formula Error drills through
 // one lane. Both sample the moving socket, never the first index in a list.
 import {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,sin,cos,PI,zero,
@@ -23,10 +24,10 @@ export function darken(g,d,k){
 }
 export function reflection(g,p,r,d){
  const {shine}=flight(d,r)
- const x=p[['aegis','chronos','ember'][r.lane]].head[0],k=W(d,-.134,.014,.126,.42)
+ const {head:[x],feet:[,y]}=joints(p,p.group,r.slot),k=W(d,-.134,.014,.126,.42)
  if(!k&&!shine)return
  g.save();g.globalCompositeOperation='lighter'
- g.translate(x,529);g.scale(1,.31)
+ g.translate(x,y-43);g.scale(1,.31)
  const c=r.full?ice:acid
  aura(g,zero,212,c,k*.59)
  for(let j=0;j<20;j++){
@@ -147,7 +148,8 @@ function plume(g,l,a,b,d,index){
  g.restore()
 }
 export function breath(g,p,r,d){
- const h=p.hydra.heads[r.lane],{end}=destination(p,r)
+ const mouth=p.hydra.heads[r.lane],{end}=destination(p,r)
+ const h=p.group.field?.source?{...mouth,jaw:p.group.field.source}:mouth
  const {charge,shine,start:a,front:b}=flight(d,r)
  if(!charge&&!(b>a)&&d>0)return
  inhale(g,h,d,r)

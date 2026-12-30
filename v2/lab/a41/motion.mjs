@@ -1,3 +1,5 @@
+import {artId,joints as anchors,victims} from '../../live/space.mjs'
+import {pose as medicine} from '../../../docs/simulations/a39-actions.mjs'
 // A4.1. All times are seconds from the v15 end-turn action. A clip has
 // no local damage calculator. Even the burn preceding the breath is a cue.
 import {action,cards,dealt,context} from '../../live/combat.mjs'
@@ -33,20 +35,13 @@ export function example(index){
  return {...replay(seed,steps),id,index,title,note}
 }
 export function plan(a){
- if(a.id!=='end'||a.before.b)throw Error('Expected the end of a Hydra turn')
+ if(!a.strike||a.before.b)throw Error('Expected the end of a Hydra turn')
  const {strike,before}=a
  // Use the state immediately after resolve, before the next deal clears interrupted.
  const settled=a.events.findLast(([at])=>at<=a.back)?.[1]
  const fortify=!a.lethal&&strike.fortify
  const interrupted=fortify&&settled.interrupted===true
- const rays=[]
- if(!a.lethal&&!fortify)for(const slot of strike.target){
-  const lane=a.pos[slot]
-  if(!before.life[slot]||!strike.forces[slot])continue
-  const stop=a.stop[slot],loss=a.loss[slot]
-  rays.push({slot,lane,stop,loss,full:stop>0&&!loss,broken:stop>0&&loss>0,
-   spread:before.t===1,falls:!settled.life[slot]})
- }
+ const rays=victims(a).map(r=>({...r,spread:before.t===1,falls:!settled.life[r.slot]}))
  return {rays,fortify,interrupted,settled,progress:before.before-before.boss+strike.tick}
 }
 export const body=['aegis','chronos','ember']
@@ -63,13 +58,16 @@ export function world(h,q){
  return spin(add(q,[h.dst[0]-h.src[0],h.dst[1]-h.src[1]]),h.dst,h.angle)
 }
 export function destination(p,r){
- const i=r.lane,[x,y]=p[body[i]].head
+ const i=r.lane
+ const [x,y]=p.contact??anchors(p,p.group,r.slot).head
  const shield=[x+[47,15,-42][i],y-71]
  const shoulder=[x+[16,9,-14][i],y+19]
- return {shield,shoulder,end:r.stop?shield:shoulder}
+ return {shield,shoulder,end:p.group.field?.target??(r.stop?shield:shoulder)}
 }
 export function pose(a,plan,t,time){
- const p=a.remember?onMemory({...a,next:a.after},t,time):sample(time)
+ const p=a.remember&&artId(a,a.rememberSlot)===0?onMemory({...a,next:a.after},t,time):sample(time)
+ p.group=a
+ if(a.caster>=0)p.elixir=medicine({id:'idle',duration:0},0,time).elixir
  const d=t-a.impact,H=p.hydra
  if(a.lethal||t<0||t>=a.duration)return p
  const k=plan.fortify
@@ -108,12 +106,14 @@ export function pose(a,plan,t,time){
  // Feet stay at their native pivots. Shoulders, elbows, props, hair and
  // scarf pivot together at the belt. The second motion trails the impulse.
  for(const r of plan.rays){
-  const i=r.lane,m=p[body[i]],at=r.broken?.064:0
+  const i=artId(a,r.slot),m=p[body[i]],at=r.broken?.064:0
+  // Projected sprites use the same local reaction as other boss attacks.
+  if(!m)continue
   const push=W(d,at,at+.077,at+.103,at+.301),settle=W(d,at+.157,at+.32,at+.334,at+.574)
   const brace=W(d,-.272,-.09,-.015,.145)*(r.stop?1:.22)
   const k=(r.full?.31:r.broken?.8:1)*(push-.23*settle)-.3*brace
   const pivot=i===1?m.belt:m.waist
-  const tilt=[-.138,.072,.135][i]*k
+  const tilt=[-.138,.072,.135][r.lane]*k
   const shift=[0,(i===1?5:3.3)*k]
   const carry=q=>add(spin(q,pivot,tilt),shift)
   const keys=i===1?['base','head','shoulder','elbow','hand','other','farElbow','farHand']:

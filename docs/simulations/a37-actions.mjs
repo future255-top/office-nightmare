@@ -60,9 +60,9 @@ export function state(a,t){
 }
 export const feet=[433,814,1230]
 export function targets(p){
- return [p.aegis.head,p.chronos.head,p.ember.head].map(([x,y],i)=>[x+[0,5,0][i],y-97])
+ return (p.points?.heads??[p.aegis.head,p.chronos.head,p.ember.head]).map(([x,y],i)=>[x+[0,5,0][i],y-97])
 }
-export const source=p=>add(p.aegis.palmR,[0,-26.5-.8*Math.sin(p.t*Math.PI*2/3+.5)])
+export const source=p=>p.points?.source??add(p.aegis.palmR,[0,-26.5-.8*Math.sin(p.t*Math.PI*2/3+.5)])
 const pivot=(from,point,to,r)=>spin(add(to,[point[0]-from[0],point[1]-from[1]]),to,r)
 function upper(m,lean,drop,raise,curl,left,tilt,tail){
  m.waist=add(m.waist,[lean*14,drop]);m.lean+=lean

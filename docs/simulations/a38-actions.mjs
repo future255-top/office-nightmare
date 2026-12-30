@@ -71,9 +71,9 @@ export function examples(){
  ]
 }
 export const state=(a,t)=>a.events.findLast(e=>e[0]<=t)[1]
-export const source=p=>add(p.ember.palmL,[-11,-16])
-export const focus=(a,p)=>add(p.hydra.crest,[0,a.before.b?-38:0])
-export const shoulders=p=>[p.aegis.head,p.chronos.head,p.ember.head].map(([x,y],i)=>[x+[39,0,-38][i],y-80])
+export const source=p=>p.points?.source??add(p.ember.palmL,[-11,-16])
+export const focus=(a,p)=>p.points?.boss??add(p.hydra.crest,[0,a.before.b?-38:0])
+export const shoulders=p=>(p.points?.heads??[p.aegis.head,p.chronos.head,p.ember.head]).map(([x,y],i)=>[x+[39,0,-38][i],y-80])
 export const footX=[433,814,1230]
 export function sockets(p,a){
  const b=focus(a,p)

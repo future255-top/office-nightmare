@@ -1,4 +1,4 @@
-import {formation} from './cues.mjs'
+import {groupFor,feetAt} from './space.mjs'
 import {partyStage} from './party.mjs'
 import {cardLines,paintLabels} from './lettering.mjs'
 import {visibleState} from './presentation.mjs'
@@ -117,7 +117,7 @@ export function display(make,Path,art,layers){
  function hud(ui,s,hp,ward){
   const {ctx:{a},key,ult,run}=ui
   const r=run.reward
-  const {order,pos}=ui.ctx.group??=formation(a.slots)
+  const group=groupFor(ui.ctx),{order,pos}=group
   const ids=order.map(i=>a.slots[i]),sort=v=>order.map(i=>v[i])
   v.clearRect(0,0,W,H)
   if(r){
@@ -132,7 +132,7 @@ export function display(make,Path,art,layers){
   }
   l.hud(v);captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
   const target=selectionTarget(ui)
-  guardUI(v,sort(s.sh),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0))
+  guardUI(v,sort(s.sh),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
   const m=gauge(a,s)
   meter(v,{...m,open:ult!==null},55,579,1.3)
   for(const [i,x] of [327,707,1132].entries())seal(v,ids[i],x,605,21,order[i]===ult?1:0)
@@ -161,22 +161,25 @@ export function display(make,Path,art,layers){
   // visible when that spell ends, even if the underlying hand is unchanged.
   const info=a?null:ui.info
   const changed=!last||last.s!==s||last.next!==ui.next||last.key!==ui.key||
-   last.ult!==ui.ult||last.info!==info||last.reward!==run.reward||last.ctx!==ui.ctx
+   last.ult!==ui.ult||last.info!==info||last.reward!==run.reward||last.ctx!==ui.ctx||last.field!==ui.ctx.field
   const hit=!changed&&(hp!==last.hp||ward!==last.ward)
   if(changed){
    v.save();hud(ui,s,hp,ward);v.restore()
-   last={s,hp,ward,ctx:ui.ctx,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
+   last={s,hp,ward,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
   }else if(hit){
    v.save();v.beginPath();v.rect(0,0,W,79);v.clip()
    header(s,ui.ctx.a,hp,ward);v.restore()
    last.hp=hp;last.ward=ward
   }
-  if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers,ui.ctx)
-  const loan=a?.id==='r'&&a.paths&&!reduced
+  // Fixed small overlays are an optimisation for the default camera only.
+  const movable=!!a?.field
+  if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers&&!movable,ui.ctx)
+  const loan=a?.motif==='loan'&&a.paths&&!reduced
   if(layers){
-   const numbers=!!a&&!reduced&&a.hits.some(h=>t>=h.at&&t<h.at+.74)
+   const numbers=!!a&&!movable&&!reduced&&a.hits.some(h=>t>=h.at&&t<h.at+.74)
    layers.damage(numbers,ctx=>numerals(ctx,a,t))
-   layers.loan(!!loan,ctx=>streams(ctx,a,t))
+   layers.loan(!!loan&&!movable,ctx=>streams(ctx,a,t))
+   if(loan&&movable)streams(g,a,t)
    return false
   }
   g.drawImage(plate,0,0)

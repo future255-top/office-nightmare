@@ -29,7 +29,7 @@ const joint=(start,end,origin,angle)=>spin(add(origin,[end[0]-start[0],end[1]-st
 export function pose(a,t,time,red=false){
  const p=sample(red?1.6:time)
  if(red||t<=0||t>=rest)return p
- const own=a.aim===0,m=p.aegis
+ const own=a.aim===(a.owner??0),m=p.aegis
  const draw=W(t,0,.117,.117,.225), reach=W(t,.096,.264,.337,.715)
  const recoil=W(t,.259,.356,.36,.509), settle=W(t,.43,.607,.607,rest)
  const flick=W(t,.057,.151,.151,.289)
@@ -53,10 +53,11 @@ export function pose(a,t,time,red=false){
  return p
 }
 export function geometry(p,a){
- const head=[p.aegis.head,p.chronos.head,p.ember.head][a.aim]
+ const head=p.points?.heads[a.aim]??[p.aegis.head,p.chronos.head,p.ember.head][a.aim]
  const sign=[1,0,-1][a.aim]
  // The far face of the shield is between the recipient and the boss.
  const center=add(head,[sign*34, -72])
- const source=add(p.aegis.palmR,[0,-26.5-.8*Math.sin(p.t*2*Math.PI/3+.5)])
- return {source,center,sign,ground:[433,814,1230][a.aim]}
+ const source=p.points?.source??add(p.aegis.palmR,[0,-26.5-.8*Math.sin(p.t*2*Math.PI/3+.5)])
+ const [ground,y]=p.points?.feet[a.aim]??[[433,814,1230][a.aim],572]
+ return {source,center,sign,ground,y}
 }

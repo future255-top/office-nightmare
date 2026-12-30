@@ -9,7 +9,7 @@ Aktuálny stav k 30. 12. 2026 je v [súkromnej v15.0](docs/PWA_V15.md). Všetky 
 | Krok | Blok | Čo pripravíme a overíme |
 |---|---|---|
 | 1 | Animácie hrdinov · A3 | [A3.10](docs/PWA_V15.md) je nasadený a schválený vrátane Veľkej uzávierky R2. Na telefóne ostáva meranie výkonu. |
-| 2 | Animácie bossov · A4 | [Hydra A4.1](v2/lab/a41/README.md) je schválená. [Reakcie hrdinov A4.2](v2/lab/a42/README.md) sú schválené. Schválený je aj [pád Hydry A4.2b R2](v2/lab/a42b/README.md). Používateľ schválil [Keepera a zasadačku A4.3 R1](v2/lab/a43/README.md). [Tlak termínu A4.4 R1](v2/lab/a44/README.md) je schválený. Posúdiť [Nadčas B A4.5 R1](v2/lab/a45/README.md). Po schválení pripraviť A4.6 · Posledný podpis, potom zmenu fázy a porážku Keepera. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie. |
+| 2 | Animácie bossov · A4 | [Hydra A4.1](v2/lab/a41/README.md) je schválená. [Reakcie hrdinov A4.2](v2/lab/a42/README.md) sú schválené. Schválený je aj [pád Hydry A4.2b R2](v2/lab/a42b/README.md). Používateľ schválil [Keepera a zasadačku A4.3 R1](v2/lab/a43/README.md). [Tlak termínu A4.4 R1](v2/lab/a44/README.md) je schválený. Pri každom ďalšom návrhu použiť [spoločné pohyby a aktuálne kotvy A4.5b](docs/A45B_ANIMACIE.md). Posúdiť [Nadčas B A4.5 R1](v2/lab/a45/README.md). Po schválení pripraviť A4.6 · Posledný podpis, potom zmenu fázy a porážku Keepera. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie. |
 | 3 | Víťazstvo a odmeny · A5 | Po schválení zapojiť prechod A4.2b do hry a prepojiť pády bossov s víťazstvom a odmenami R2.2 bez zmeny mierky postáv. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. |
 | 4 | Zvuk · A5 | Zladiť zvuky, hlasy a hudbu s pohybom, zásahmi, pauzou a návratom do menu. |
 | 5 | Výkon a načítavanie · A6 | Po dokončení týchto animácií a zvukov vyskúšať [prednačítanie súboja](BACKLOG.md#prednačítanie-súboja) najprv na úvodnej trojici proti Hydre. Porovnať s východiskom na rovnakom zariadení. Potom preveriť Keepera, ďalšie zostavy, slabšie zariadenie, dlhé hranie, režim s obmedzeným pohybom a návrat z pozadia. Cieľom je plynulých 60 FPS pri zachovaní čitateľnosti a odozvy. |
@@ -31,7 +31,7 @@ Rozšírenia I7 ako výbava, ďalšie režimy náročnosti, kombá a štatistiky
 
 ### Ako budeme postupovať pri každej zmene
 
-Pri každej karte najprv ukázať samostatnú [animáciu](docs/ANIMACIE_2.0.md). Zachovať vlastné gesto a skutočný cieľ aj pri inej zostave alebo páde spojenca. Po schválení vzhľadu a zálohe zapojiť efekt do existujúcej hry. Otestovať obe úrovne, dotyky, zhodu účinku s animáciou aj bez nej a výkon. Po každom podbloku uložiť výsledky, otvorené body a commit na GitHub. Nasadenie súkromnej verzie riešiť osobitne po dohode.
+Nový [typ efektu](docs/ANIMACIE_2.0.md) ukázať raz. Pri ďalších kartách a bossových útokoch ho znovu použiť podľa významu účinku. Zdroj, cieľ aj reakcia musia fungovať pri zmenenom rozostavení a po vyradení spojenca. Po schválení vzhľadu a zálohe zapojiť efekt do existujúcej hry. Otestovať obe úrovne, dotyky, zhodu účinku s animáciou aj bez nej a výkon. Po každom podbloku uložiť výsledky, otvorené body a commit na GitHub. Nasadenie súkromnej verzie riešiť osobitne po dohode.
 
 ## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
 
@@ -94,7 +94,7 @@ K2.7 je schválený. [K2.8](docs/K2_8_KOMBINACIE.md) uzatvára internú kontrolu
 
 ## 2026-12-29 – K2.7 · Odmena po víťazstve
 
-K2.6 je schválený. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. K2.8 preverí súhru kariet, pasívok, ulti a odmien s oboma bossmi. Vlastné animácie kúziel zostávajú v A3, prechod z boja na víťaznú scénu v A5.
+K2.6 je schválený. [K2.7](docs/K2_7_ODMENY.md) čaká na posúdenie. K2.8 preverí súhru kariet, pasívok, ulti a odmien s oboma bossmi. Zdieľané animácie kúziel zostávajú v A3, prechod z boja na víťaznú scénu v A5.
 
 ## 2026-12-29 – K2.6 · Pasívky a ulti
 
@@ -126,7 +126,7 @@ Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie n
 
 ## 2026-12-29 – K1.6 · vyváženie súbojov
 
-[K1.5](docs/K1_5_ULTI_A_ODMENY.md) je schválené. [K1.6](docs/K1_6_VYVAZENIE.md) má výsledky simulácií a samostatný tréning pripravený pre hráčov. Nasleduje vyhodnotenie hrania, výber počtu kariet, liečenia a sily druhého bossa. K2 až po výbere mechaník, každá finálna karta dostane vlastnú rozpoznateľnú animáciu. Pauza nasadenia ostáva v platnosti.
+[K1.5](docs/K1_5_ULTI_A_ODMENY.md) je schválené. [K1.6](docs/K1_6_VYVAZENIE.md) má výsledky simulácií a samostatný tréning pripravený pre hráčov. Nasleduje vyhodnotenie hrania, výber počtu kariet, liečenia a sily druhého bossa. K2 až po výbere mechaník, každá finálna karta používa vhodný spoločný efekt. Pauza nasadenia ostáva v platnosti.
 
 ## 2026-12-29 – K1.5 · pasívky, ultimátky a odmeny
 
@@ -138,12 +138,12 @@ Hráč rozhodol pre 5 kariet. [K1.6.1](docs/K1_6_1_KEEPER.md) presúva ladenie n
 
 ## 2026-12-29 – Schválené A0 a A1, plán kariet pre všetkých hrdinov
 
-Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. V K1 možno nahradiť aj celý testovací katalóg. V A3 dostane každá odlišná hrateľná karta vlastnú animáciu zahrania.
+Používateľ schválil bojisko A0 a ukážku A1 s Chronosom a Excel Hydrou. Samostatná [ukážka A2](v2/lab/a2) je schválená. [K1 – možnosti kartového boja](docs/K1_MOZNOSTI.md) sú podkladom na diskusiu. Najprv vybrať mechaniky kariet, až potom rozhodnúť o veľkosti ruky (4, 5 alebo 6) a balíka. Všetkých 16 kariet zostáva testovacích. Bez nasadenia a zmien zvuku. [Plán kariet a animácií](docs/ANIMACIE_2.0.md#karty-vsetkych-hrdinov) vkladá po A2 bloky K1 a K2. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. V K1 možno nahradiť aj celý testovací katalóg. V A3 vybrať pre každú hrateľnú kartu opakovane použiteľný efekt.
 
 1. **A2** – pokojový pohyb nezávislý od výberu kariet.
 2. **K1** – navrhnúť a odsúhlasiť rozdelenie kariet medzi všetkých 10 hrdinov vrátane štartovných a získateľných kariet.
 3. **K2** – po hrdinoch navrhnúť herné účinky, vylepšenia, vyváženie a priebeh animácie každej karty. Pred výrobou schváliť príslušnú sadu.
-4. **A3** – pripraviť, predložiť a po schválení zapracovať animácie po jednotlivých kartách. Skontrolovať pokrytie každej sady a pred vydaním aj celého katalógu. A4 až A6 zachovávajú pôvodný rozsah.
+4. **A3** – pripraviť, predložiť a po schválení zapracovať animácie po typoch pohybu. Skontrolovať pokrytie každej sady a pred vydaním aj celého katalógu. A4 až A6 zachovávajú pôvodný rozsah.
 
 ## 2026-12-29 – Víťazstvo R2.2 a plán animácií
 [Schválené odmeny R2.2](docs/visuals/vitazstvo-R2.2.png) nadväzujú na bojisko R2.1 bez zmeny mierky. Vylepšenia ukazujú pôvodnú a novú hodnotu, nové karty nesú NEW. [Plán A0 až A6](docs/ANIMACIE_2.0.md) čaká na realizáciu. Iba dokumentácia, zvuky a súkromná verzia 13 bez zmien. Nasadenie pozastavené.

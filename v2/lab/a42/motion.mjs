@@ -3,7 +3,7 @@
 import {action,cards,context} from '../../live/combat.mjs'
 import {replay,pose as attack,world,socket} from '../a41/motion.mjs'
 import {S,W,add} from '../../../docs/simulations/a37-jewels.mjs'
-import {pose as medicine,project,offset,place} from '../../../docs/simulations/a39-actions.mjs'
+import {joints,artId,victims} from '../../live/space.mjs'
 import {spin} from '../a01/pose.js'
 
 export const ids=['aegis','chronos','ember','elixir']
@@ -23,10 +23,7 @@ function postRescue(seed,steps,aim){
  for(const op of steps.split(' ').filter(Boolean))s=action(ctx,s,op==='.'?'end':op,0).after
  const lead=action(ctx,s,'t',aim)
  const a=action(ctx,lead.after,'end')
- const rays=a.strike.target.filter(i=>a.before.life[i]&&a.strike.forces[i]).map(slot=>{
-  const lane=a.pos[slot],stop=a.stop[slot],loss=a.loss[slot]
-  return {slot,lane,stop,loss,full:stop>0&&!loss,broken:stop>0&&loss>0,falls:!a.after.life[slot]}
- })
+ const rays=victims(a)
  return {a,lead,plan:{rays,fortify:false},ctx,run:{...run,s:a.after}}
 }
 export function example(index){
@@ -75,16 +72,15 @@ export function frame(a,plan,t,time,reduced=false){
  // In the rescued party the boss has no Hydra rig. Reuse the breathing
  // and shield memory only. Recoil is indexed by actual hero below.
  const p=attack(a,a.before.b?{rays:[],fortify:false}:plan,u,reduced?1.6:time)
- if(a.caster>=0)p.elixir=medicine({id:'idle',duration:0},0,reduced?1.6:time).elixir
  if(!reduced){
   const d=t-a.impact
   if(!a.before.b){
    if(a.tick)recoil(p,t-a.tick,.59)
    if(a.strike.echo||a.strike.reflected)recoil(p,t-a.back,a.strike.reflected?1:.73)
   }
-  for(const [slot,id] of a.slots.entries()){
+  for(const [slot,id] of a.rigs.entries()){
    const m=p[ids[id]],dir=id<2?1:-1
-   if(a.before.b&&(a.stop[slot]||a.loss[slot])){
+   if((a.before.b||id===3)&&(a.stop[slot]||a.loss[slot])){
     const j=(a.loss[slot]?1:.21)*(W(d,0,.089,.129,.309)-.16*W(d,.175,.332,.352,.53))
     lean(m,id,-dir*.12*j,(id===3?8:3)*j)
     if(id===3){m.hair+=.197*j;m.bag+=.163*j}
@@ -101,9 +97,6 @@ export function frame(a,plan,t,time,reduced=false){
  return p
 }
 export function sockets(p,a,i){
- const id=a.slots[i],m=p[ids[id]],x=place(a,i)
- const h=id===3?project(m.head):m.head
- const hand=[m.palmR,m.hand,m.palmL,id===3?project(m.palm):null][id]
- const dx=offset(a,i)
- return {x,head:add(h,[dx,0]),spell:add(hand,[dx+(id===3?-6:0),[-27,-32,-21,-21][id]])}
+ const id=artId(a,i),{head,hand,feet:[x]}=joints(p,a,i)
+ return {x,head,spell:add(hand,[id===3?-6:0,[-27,-32,-21,-21][id]])}
 }

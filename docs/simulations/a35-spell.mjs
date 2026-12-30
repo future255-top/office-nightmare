@@ -7,7 +7,7 @@ import {core,flank,jewel} from './a35-seal.mjs'
 import {pose,release,hit,rest} from './a35-action.mjs'
 const {cos,sin,PI}=Math
 export function centre(m,t,a){
- return [(m.hand[0]+m.farHand[0])/2+7-(a?.shift||0)*S(t,.45,1.46),278+(a?.wide?16:0)-65*S(t,.46,1.27)+4*S(t,1.8,release)]
+ return [(m.hand[0]+m.farHand[0])/2+7-(a?.field?.party||a?.field?.source?0:(a?.shift||0))*S(t,.45,1.46),278+(a?.wide?16:0)-65*S(t,.46,1.27)+4*S(t,1.8,release)]
 }
 export function sizeAt(a,t){
  const growth=S(t,.625,1.305)*(1+.014*sin(PI*S(t,1.03,1.48)))

@@ -173,7 +173,7 @@ export function pressureDial(g,k,time,route,d,late){
   aura(g,k.core,65,hi,.42)
   for(let i=0;i<20;i++){
    const w=(d*3.47+N(i+57)+4)%1
-   const p=add(k.palm,[sin(5*w+i)*(w*48+4),15-86*w+N(i)*31])
+   const p=add(route.source??k.palm,[sin(5*w+i)*(w*48+4),15-86*w+N(i)*31])
    stroke(g,[p,add(p,[4*sin(w+i),-7])],rgb(hi,sin(w*PI)),2.35)
   }
   g.restore()

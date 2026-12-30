@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
+
+- [x] Zapísať [trvalé pravidlo](docs/A45B_ANIMACIE.md) pre obe strany. Jedna sekvencia môže obslúžiť viac kariet, postáv aj rozostavení. Zachovať pôvodné výtvarné motívy.
+- [x] Oddeliť telo, miesto a účinok v živom vykresľovaní a ukážkach A4.1 až A4.5. Preveriť samostatný bod, posun v oboch osiach, obsadenie inej pozície, odraz, zásah, vyradenie a rôzne príčiny smrti Hydry.
+- [x] Vypustiť samostatné sady snímok pre posunutých kúzelníkov. Preveriť aj náhradné prehrávanie a dotyk.
+- [ ] Pri každom novom hrdinovi a bossovi doplniť jednorazovo jeho kresbu, pózu a lokálne kotvy. Pri každej schopnosti najprv vybrať existujúci pohyb. Zopakovať skúšku so zmeneným zdrojom a cieľom.
+- [ ] Pri najbližšom dohodnutom nasadení vyskúšať na telefóne najmä zmenené pozície, potvrdenie ulti a režim bez Canvasu. Nadčas B R1 stále čaká na posúdenie pred A4.6.
+
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 - [x] Pripraviť [obe podoby Nadčasu R1](v2/lab/a45/README.md) a porovnať dôsledok poslednej karty na tom istom rozdaní.
@@ -423,7 +431,7 @@ Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podb
 - [x] [K1.4 · Štartovný balík](docs/K1_4_STARTOVNY_BALIK.md) pre úvodnú trojicu, skúška celých súbojov, poradia kariet, obrany a Nadčasu v samostatnom tréningu.
 - [ ] K1.4 – potvrdiť karty. Po výbere náhradných kariet preveriť výmenu hrdinu, najmä Aegis. V šiestich päťkartových rukách bez jej kariet stratí trojica pri výdychu aspoň 15 HP bez doberania, prenesených účinkov či dorazenia bossa.
 - [ ] K1.5 – navrhnúť jednu pasívku a jednu ulti na hrdinu, vylepšenia II a odmeny NEW pre vybrané karty.
-- [ ] K1.6 – porovnať 4/5/6 kariet, mieru ohrozenia pri Hydre a trvanie Keepera po prvej odmene. Pridať skúšku s hráčmi. Až po schválení mechaník navrhnúť vlastnú animáciu každej karty.
+- [ ] K1.6 – porovnať 4/5/6 kariet, mieru ohrozenia pri Hydre a trvanie Keepera po prvej odmene. Pridať skúšku s hráčmi. Až po schválení mechaník priradiť kartám opakovane použiteľné efekty.
 
 ## 2026-12-29 – K1.3 · orientačná obťažnosť
 
@@ -448,7 +456,7 @@ Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podb
 - [x] Pripraviť návrh [K1.1 · Kniha kúziel](docs/K1_1_KUZLA.md) vrátane pasívok, jednej ultimátky pre každého hrdinu a príkladov vylepšenia kariet.
 - [x] Zaznamenať požiadavku hráča na logické poradie kariet. Rovnaká ruka má ponúkať rozličné riešenia pri zmene zámeru bossa.
 - [ ] K1 – rozhodnúť o konkrétnych pasívkach, cene a spôsobe nabíjania ulti, vetvení II a odmenách NEW. Potom porovnať 4/5/6 kariet v identických situáciách.
-- [ ] K2 – pri každej karte uviesť samostatný efekt, možné zdroje komba, poradie, načasovanie, náhľad účinku a jedinečnú animáciu. Overiť predvídateľnosť, slučky a rovnováhu. Nasadenie zostáva pozastavené.
+- [ ] K2 – pri každej karte uviesť samostatný efekt, možné zdroje komba, poradie, načasovanie, náhľad účinku a vhodný zdieľaný efekt. Overiť predvídateľnosť, slučky a rovnováhu. Nasadenie zostáva pozastavené.
 
 ## 2026-12-29 – A2 · pokojový pohyb tímu a Hydry
 
@@ -464,7 +472,7 @@ Podrobný [plán](docs/ANDROID_APP_2.0.md). Neprerušovať aktuálne herné podb
 - [x] A0 a A1 – používateľ schválil vizuálny štandard aj skúšobnú animáciu karty Súčet hodnôt.
 - [x] A2 – ukážka miernych pohybov tímu a Hydry v pokoji schválená.
 - [ ] K1 – navrhnúť počet, typy a rozdelenie kariet podľa úloh hrdinov. Všetkých 16 kariet prototypu slúži iba na vyskúšanie hry. Používateľ zatiaľ finálne neschválil ani jednu z nich. Zvážiť aj úplnú náhradu všetkých 16 vrátane karty Súčet hodnôt.
-- [ ] K2 – spracovať a schváliť každú kartu vrátane nákladov, cieľa, účinku, vylepšení, ilustrácie a vlastnej animácie.
+- [ ] K2 – spracovať a schváliť každú kartu vrátane nákladov, cieľa, účinku, vylepšení, ilustrácie a výberu spoločného efektu.
 - [ ] A3 – po kartách pripraviť pohybové ukážky, schváliť a integrovať ich. Overiť, že žiadna hrateľná karta nepoužíva náhradnú všeobecnú animáciu.
 - [ ] A6 – overiť prehrávače A1 a A2 v skutočnom prehliadači a na telefóne.
 
@@ -653,7 +661,7 @@ Najprv reálne funkčné 3D modely, rigy a animácie, až po ich schválení por
 - [ ] 10 Po finálnom bossovi príbehový epilóg, rozhovory hrdinov, kancelársky humor, záverečné štatistiky.
 - [x] 11 Regresný audit načítania obrázkov všetkých šiestich bossov, deviatich hrdinov, 30 WebP, 10 vložených príbehových JPEG a 14 MP3. Náhradné vykreslenie pri chybe atlasu/kontextu, obnoviteľné načítanie zvuku a príbehových obrázkov; 8/8 testov PASS, browser QA troch viewportov vrátane simulovaného výpadku, v1.0. Fyzické zariadenia a širší audit ostávajú v bode 06. (2026-12-27)
 - [ ] 12 Prológ aj epilóg: automatický motion comic, 2.5D parallax, živé postavy, pohyb kamery, plynulé prechody, hudba, dialógové bubliny smerujúce k hovoriacemu, časovanie podľa textu, Pause/Resume/Skip. Prológ 60–90 s, epilóg 45–75 s, 5–8 scén (schválený koncept). Epilóg podľa víťaznej zostavy. Referencie na ďalšie overenie: Gravity Rush 2, E.X. Troopers, Max Payne 2.
-- [ ] 13 Každá dvojica z 10 hrdinov má vlastné kombo (45). Tri hrdinovia tvoria 3 dvojice; používateľ chce 2 použiteľné kombá v boji, návrh výberu dvoch pred bojom zatiaľ nepotvrdený. Rôzne damage, heal, shield, taktické efekty, vlastné animácie a zvuky.
+- [ ] 13 Každá dvojica z 10 hrdinov má vlastné kombo (45). Tri hrdinovia tvoria 3 dvojice; používateľ chce 2 použiteľné kombá v boji, návrh výberu dvoch pred bojom zatiaľ nepotvrdený. Rôzne damage, heal, shield, taktické efekty a zvuky. Aj pri kombinácii použiť spoločné animácie podľa A4.5b.
 - [ ] 14 Desať bossov podľa BOSSES.md; unikátne tematické útoky a stupňovanie mechaník.
 - [ ] 15 Prepočítať HP, damage, energiu, ceny kariet, ekonomiku a levelovanie; simulovať 120 trojčlenných zostáv. Silné útoky avizovať, umožniť obranu a viacero životaschopných zostáv.
 - [ ] 16 Medium náročnejšie; návrh +15 % HP, +20 % damage, +25 % špeciálne útoky oproti súčasnému Medium, overiť simuláciami, nie slepo aplikovať. Easy/Medium/Hard/Nightmare sú navrhované úrovne.

@@ -1,4 +1,5 @@
 import {action,context,over} from './combat.mjs'
+import {motif} from './motifs.mjs'
 import {impact,launch,magic} from './effects.mjs'
 import {numerals} from '../../docs/simulations/a33-scene.mjs'
 import {streams} from '../../docs/simulations/a32-spell.mjs'
@@ -11,10 +12,11 @@ export function warmHand(make,face,run,now=()=>performance.now(),actors=null,fir
  const scratch=make(224,126),g=scratch.getContext('2d')
  g.scale(224/1672,126/941)
  const seen=new Set(),aim=ctx.a.indices(s)[0]
- const keys=s.hand.slice().sort((x,y)=>Number(ctx.a.owner(y)===1)-Number(ctx.a.owner(x)===1))
+ const label=key=>motif({id:key.startsWith('!')?key:ctx.a.active(key)})
+ const keys=s.hand.slice().sort((x,y)=>Number(label(y).family==='time')-Number(label(x).family==='time'))
  if(first)keys.unshift(first)
  for(const key of keys){
-  const kind=key.startsWith('!')?key:(actors||ctx.a.owner(key)===1)?ctx.a.active(key):'burst'
+  const style=label(key),kind=actors||style.family==='time'?style.name:'burst'
   if(seen.has(kind))continue
   if(seen.size&&now()-start>=24)break
   const fx=action(ctx,s,key,aim)
@@ -26,7 +28,7 @@ export function warmHand(make,face,run,now=()=>performance.now(),actors=null,fir
    const p=launch(fx,t,1.6+t)
    impact(g,p,fx,t)
    magic(g,p,fx,t,face)
-   if(fx.id==='r')streams(g,fx,t)
+   if(fx.motif==='loan')streams(g,fx,t)
    numerals(g,fx,t)
    g.restore()
   }

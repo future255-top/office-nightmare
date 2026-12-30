@@ -34,7 +34,18 @@ function segments(art,casting){
   return [name,c]
  }))
 }
-export function pose(t,gesture){
+// Position the entire articulated body by its neutral core. Uniform
+// translation leaves every joint length, mask and local angle intact.
+const pivot=toWorld([707,388])
+export const displacement=field=>field?.boss?[field.boss[0]-pivot[0],field.boss[1]-pivot[1]]:[0,0]
+function placed(k,field){
+ if(!field?.boss)return k
+ const d=displacement(field)
+ for(const key of ['head','core','palm','grip','shoulder','elbow','fist','loop','watch'])k[key]=add(k[key],d)
+ k.feet=k.feet.map(point=>add(point,d))
+ return k
+}
+export function pose(t,gesture,field){
  const phase=t*tau/12
  const breath=sin(phase*3+.4),weight=sin(phase*2)
  // Optional additive joint angles for combat. Rest and cast share the
@@ -46,11 +57,11 @@ export function pose(t,gesture){
  const swing=.083*sin(phase*7-.51)-lean+(gesture?.swing||0)
  const move=p=>add(spin(p,hip,lean),shift)
  const joint=(p,anchor,r)=>toWorld(move(spin(p,anchor,r)))
- return {lean,pitch,shift,open,swing,head:joint([653,128],neck,pitch),
+ return placed({lean,pitch,shift,open,swing,head:joint([653,128],neck,pitch),
   core:toWorld(move([707,388])),palm:joint([1131,322],elbow,open),grip:joint([1105,397],elbow,open),
   shoulder:toWorld(move([874,341])),elbow:toWorld(move(elbow)),
   fist:toWorld(move([165,569])),loop:toWorld(move(bail)),watch:joint([139.5,815],bail,swing),
-  feet:[[220,1230],[1028,1205]].map(toWorld)}
+  feet:[[220,1230],[1028,1205]].map(toWorld)},field)
 }
 function at(g,[x,y],a,draw){
  g.save();g.translate(x,y);g.rotate(a);g.translate(-x,-y);draw();g.restore()
@@ -87,7 +98,8 @@ export function clockwork(art,casting=false){
   })
   g.restore()
  }
- function frame(g,t,marked,gesture){
+ function frame(g,t,marked,gesture,field){
+  g.save();g.translate(...displacement(field))
   const k=pose(t,gesture)
   orrery(g,t)
   if(marked){
@@ -112,8 +124,11 @@ export function clockwork(art,casting=false){
   if(light>0){
    g.save();g.globalAlpha*=light;palmDial(g,k.palm,t);g.restore()
   }
-  return k
+  g.restore()
+  return placed(k,field)
  }
- frame.body=(g,t,gesture)=>draw(g,pose(t,gesture),t)
+ frame.body=(g,t,gesture,field)=>{
+  g.save();g.translate(...displacement(field));draw(g,pose(t,gesture),t);g.restore()
+ }
  return frame
 }

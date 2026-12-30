@@ -25,7 +25,8 @@ export function deflect(g,p,r,d){
  const u=S(d,0,.389),v=1-u
  glint(g,c,59*W(d,-.015,.034,.05,.195),ice)
  if(r.full){
-  const A=Math.atan2(c[1]-p.hydra.heads[r.lane].jaw[1],c[0]-p.hydra.heads[r.lane].jaw[0])
+  const jaw=p.group.field?.source??p.hydra.heads[r.lane].jaw
+  const A=Math.atan2(c[1]-jaw[1],c[0]-jaw[0])
   g.save();g.translate(...c);g.rotate(A);g.globalAlpha*=v
   for(const z of [-1,1]){
    const h=q=>[-(21+91*q)*q,z*(38+111*q)]

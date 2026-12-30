@@ -61,10 +61,12 @@ export async function bake(dir){
   if(id===3)palm(s,p,{id:'idle',hit:-1},-1,true)
   s.restore()
  }
+ // One relocatable pedestal in the unused margin of the sprite sheet.
+ s.save();s.beginPath();s.rect(1240,0,408,386);s.clip()
+ s.translate(1444,-300);pedestal(s,0,'27,181,255');s.restore()
  save('figures-15',sprites)
  v.save();v.beginPath();v.rect(0,79,W,507);v.clip()
  v.drawImage(office,0,0)
- for(const x of [433,816,1232])pedestal(v,x,'27,181,255')
  v.restore()
  save('floor-15',floor)
  const cards=await loadImage(dir+'/cards-15.webp')

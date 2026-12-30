@@ -173,5 +173,5 @@ export function volley(g,art,k,routes,d,late,guards){
    g.restore()
   }
  }
- launcher(g,k,d,late)
+ launcher(g,routes[0]?.source?{...k,watch:routes[0].source}:k,d,late)
 }

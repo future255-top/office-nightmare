@@ -1,8 +1,9 @@
+import {victims,liftAt,minus} from '../../live/space.mjs'
 // A4.5 – Nadčas. Each take replays legal inputs from the rescue after
 // the Hydra. Only the very last card differs in the first two outcomes.
 import {replay,contact} from '../a44/motion.mjs'
 import {frame,sockets} from '../a42/motion.mjs'
-import {pose} from '../a43/keeper.mjs'
+import {pose,displacement} from '../a43/keeper.mjs'
 import {S,W,clamp,add,inter,PI,sin} from '../../../docs/simulations/a37-jewels.mjs'
 
 const beforeLast='. u a'
@@ -16,21 +17,12 @@ export const takes=[
 ]
 export const launch=-.492,fade=.335
 export function overtime(a){
- if(a.id!=='end'||a.before.b!==1||a.before.t!==1)throw Error('Expected Nadčas')
- const {before:b,strike:v}=a
+ if(!a.strike||a.before.b!==1||a.before.t!==1)throw Error('Expected Nadčas')
+ const {before:b}=a
  // Use the actual target list, even for an intercepted attack. One survivor
  // with no energy still faces the lesser group force.
  const spread=b.e===0
- const rays=[]
- if(!a.lethal){
-  for(const slot of v.target){
-   if(!b.life[slot]||rays.some(r=>r.slot===slot))throw Error('Invalid recipient')
-   if(!v.forces[slot])continue
-   const stop=a.stop[slot],loss=a.loss[slot]
-   rays.push({slot,lane:a.pos[slot],stop,loss,full:stop>0&&!loss,
-    broken:stop>0&&loss>0,falls:!a.after.life[slot]})
-  }
- }
+ const rays=victims(a)
  return {spread,rays,fortify:false,late:b.late}
 }
 export function example(index){
@@ -70,19 +62,24 @@ function arcPoint(o,a,b,c,u){
 }
 export function tracks(a,plan,clock){
  const t=a.impact,time=clock+t,p=frame(a,plan,t,time)
- const joint=pose(time,gesture(a,plan,t))
+ const joint=pose(time,gesture(a,plan,t),a.field)
  return plan.rays.map(r=>{
   const hit=contact(p,a,r),end=hit.end,x=end[0]
   // Left: wide hook. Centre: short vertical loop. Right: sweep beneath
   // the chest clock. All three descend from above the heroes' heads.
-  const [u,v]=[
+  const [start,finish]=[
    [[547,136],[x-85,r.stop?119:108]],
    [[634,135],[x-41,r.stop?96:125]],
    [[863,269],[x-46,r.stop?92:101]]
   ][r.lane]
+  // The first tangent belongs to the boss, the last to the recipient.
+  const source=a.field?.source
+  const rest=displacement(a.field)
+  const u=add(start,source?add(rest,minus(source,joint.watch)):rest)
+  const v=add(finish,[0,liftAt(a,r.slot)])
   const skew=Math.atan2(end[1]-v[1],x-v[0])
   const aim=sockets(p,a,r.slot)
-  return {hit,skew,spell:aim.spell,u,v,origin:joint.watch,r,
+  return {hit,skew,spell:aim.spell,u,v,source,origin:source??joint.watch,r,
    scale:(plan.spread?.89:1.13)*(plan.late?1.08:1)}
  })
 }
@@ -94,7 +91,7 @@ export function flight(k,route,d){
  const snap=S(d,-.157,0)
  const progress=.74*travel*(2-travel)+.26*snap
  const detach=S(d,0,.064)
- const root=inter(k.watch,origin,detach)
+ const root=inter(route.source??k.watch,origin,detach)
  function path(z){
   const pt=arcPoint(root,u,v,hit.end,z)
   const sag=sin(PI*z)

@@ -192,6 +192,7 @@ export function cover(g,p,a,t){
  const size=W(t,.517,.703,1.101,1.473)
  const pointOfContact=inter(y,dest,size)
  plate(g,pointOfContact,91*size,t,a.rank,.216*d)
- emberRing(g,footX[i],562,143,size*.83,t)
+ const [fx,fy]=p.points?.feet[i]??[footX[i],572]
+ emberRing(g,fx,fy-10,143,size*.83,t)
  spurt(g,dest,t-a.finish,77,19,.436)
 }

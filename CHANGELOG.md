@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
+
+- [Spoločný systém animácií](docs/A45B_ANIMACIE.md) prijíma aktuálne body na bojisku a vybraný motív. Zdroj, príjemca, animované telo a jeho poradie sa vyhodnocujú oddelene.
+- Opravené zacielenie na seba, poloha obrannej reakcie, ohnivý kruh, podpora, útoky a následky zásahov. Zásah Hydry používa telo skutočného príjemcu. Zdroj oddeleného projektilu ostáva po vypustení na mieste, pripojené kyvadlo sleduje hodinky.
+- Pri náhradnom prehrávaní odpadli osobitné sady pre posun doľava. Testovacie zostavenie má 76 sekvencií na 82 hárkoch oproti pôvodným 108 na 115 hárkoch.
+- Kontroly pokrývajú zmeny identity a polohy, štyri hrateľné postavy, oba typy súbojov a 120 simulovaných trojíc. Iba vývojová vetva, bez zmeny nasadenia.
+
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 - Po schválení Tlaku termínu R1 vznikla samostatná [ukážka Nadčasu B](v2/lab/a45/README.md). Z vreckových hodiniek vyrazia kyvadlá podľa zostatku energie a počtu živých hrdinov. V druhej fáze svietia načerveno.

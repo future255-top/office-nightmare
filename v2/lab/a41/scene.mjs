@@ -1,3 +1,6 @@
+import {anchors,joints,liftAt,feetAt,bossShift,worldBoss} from '../../live/space.mjs'
+import {actors,pedestal} from '../../../docs/simulations/a39-actor.mjs'
+import {palm} from '../../../docs/simulations/a39-spells.mjs'
 // Export-only harness. The authored movement, rays and lattice are separate
 // from this recorder. It reuses the shipped HUD at each discrete rule event.
 import {createRequire} from 'node:module'
@@ -8,7 +11,6 @@ import {cards} from '../../live/combat.mjs'
 import {prepared,display,W,H} from '../../live/display.mjs'
 import {visibleState} from '../../live/presentation.mjs'
 import {reflections,lights} from '../a2/currents.js'
-import {sample} from '../a2/tracks.js'
 import {afterimage} from '../../../docs/simulations/a37-scene.mjs'
 import {coals} from '../../../docs/simulations/a38-scene.mjs'
 import {numerals} from '../../../docs/simulations/a33-scene.mjs'
@@ -37,20 +39,22 @@ function counter(g,a,p,plan,t){
   burst(g,p.hydra.crest,returnAt,134,25,a.strike.reflected?ice:'255,164,34',.44)
  }
  if(a.remember){
-  afterimage(g,{...a,next:a.after},p,t)
-  numeral(g,553,353,t-a.release,'+1')
+  const points=anchors(p,a,a.rememberSlot)
+  afterimage(g,{...a,next:a.after},{...p,points},t)
+  numeral(g,points.base[0]+120,points.base[1]-219,t-a.release,'+1')
  }
 }
 export function board(art){
  cards()
  const layers=prepared(art)
- const player=articulated(layers)
+ const player=articulated(layers),party=actors(layers,art)
  const hud=make(W,H),buffer=make(32,18).getContext('2d')
  const paint=display(make,Path2D,art,{hud,damage(){},loan(){}})
  let last
  return (g,take,t,time,red=false)=>{
   const {a,plan,run,ctx}=take
-  const p=red?sample(1.6):pose(a,plan,t,time)
+  const local=pose(a,plan,red?-1:t,red?1.6:time)
+  const delta=bossShift(a),p=worldBoss(local,delta),custom=a.custom||a.caster>=0
   const d=t-a.impact,{state:s}=visibleState(run,a,t)
   if(s!==last){
    // Ask display for its transparent overlay only. No replacement artwork.
@@ -68,9 +72,16 @@ export function board(art){
    }
   }
   g.save();g.beginPath();g.rect(0,79,W,507);g.clip()
-  layers.ground(g)
-  player.dragon(g,p.hydra,p.t)
-  if(!red)reflections(g,p)
+  if(custom){
+   g.drawImage(art.office,0,0)
+   for(const i of a.order){
+    g.save();g.translate(0,liftAt(a,i))
+    pedestal(g,feetAt(a,i)[0],'27,181,255')
+    g.restore()
+   }
+  }else layers.ground(g)
+  g.save();g.translate(...delta);player.dragon(g,local.hydra,p.t);g.restore()
+  if(!red&&!custom&&!a.field?.boss)reflections(g,p)
   if(!red&&!a.lethal)darken(g,d,plan.fortify)
   shield(g,p,a,red?{fortify:false}:plan,red?0:t,s)
   if(!red){
@@ -81,24 +92,33 @@ export function board(art){
     breath(g,p,r,d)
    }
   }
-  for(const [i,name] of body.entries()){
+  if(custom){
+   for(const i of a.order){
+    g.save()
+    if(!s.life[i])g.globalAlpha*=!red&&a.before.life[i]?1-.73*S(d,.092,.442):.27
+    party.draw(g,p,a,i)
+    g.restore()
+   }
+   party.items(g,p,a,s)
+   if(s.life[a.caster])palm(g,{...p,points:{source:joints(p,a,a.caster).light}},{id:'idle',hit:-1},-1,red)
+  }else for(const [i,name] of body.entries()){
    g.save()
    if(!s.life[i])g.globalAlpha*=!red&&a.before.life[i]?1-.73*S(d,.092,.442):.27
    if(i!==1)for(const foot of layers.feet.slice(i,i+2))foot(g)
    ;[player.guard,player.man,player.mage][i](g,p[name])
    g.restore()
   }
-  lights(g,p,s.life.map(n=>n>0))
+  if(!custom)lights(g,p,s.life.map(n=>n>0))
   if(!red){
    counter(g,a,p,plan,t)
    for(const r of plan.rays){
-    const i=r.lane,x=[425,817,1241][i]
+    const i=r.lane,[foot,y]=feetAt(a,r.slot),x=foot+[-8,1,9][i]
     flashHit(g,p,r,d)
-    if(r.loss)numeral(g,x+[132,-107,-112][i],335,d,'−'+r.loss,1)
-    if(r.stop)numeral(g,x+[6,-5,9][i],237,d,'Blok '+r.stop)
+    if(r.loss)numeral(g,x+[132,-107,-112][i],y-237,d,'−'+r.loss,1)
+    if(r.stop)numeral(g,x+[6,-5,9][i],y-335,d,'Blok '+r.stop)
    }
    numerals(g,a,t)
-   if(plan.fortify&&(plan.interrupted||plan.settled.ward>a.before.ward))numeral(g,plan.interrupted?1169:1112,280,d,
+   if(plan.fortify&&(plan.interrupted||plan.settled.ward>a.before.ward))numeral(g,(plan.interrupted?1169:1112)+delta[0],280+delta[1],d,
       plan.interrupted?'Prerušené':'Štít +'+(plan.settled.ward-a.before.ward),plan.interrupted?3:2)
   }
   g.restore()

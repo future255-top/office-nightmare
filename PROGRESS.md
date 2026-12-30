@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
+
+V zdroji hry aj v skúšobných scénach do A4.5 je [spoločné umiestňovanie a opakované použitie animácií](docs/A45B_ANIMACIE.md). Skutočnú postavu a príjemcu určuje súboj. Pohyb sa dá spustiť z dlane, predmetu, úst, podlahy alebo voľného bodu na bojisku. Pravidlo pre desať plánovaných hrdinov a všetkých bossov je aj v AGENTS.md.
+
+Overené na súčasných štyroch postavách. Skúška 120 trojíc používa testovacie identifikátory. Súkromný playtest zostal na v15.0. Nadčas B R1 čaká na posúdenie, A4.6 sa nezačal.
+
 ## 2026-12-30 – A4.5 · Nadčas B R1
 
 Používateľ schválil Tlak termínu R1. V [ukážke Nadčasu B](v2/lab/a45/README.md) vysiela Keeper z vreckových hodiniek zlaté retiazky s kyvadlami. Dve zakončenia toho istého ťahu ukazujú, ako Úder štítom minie posledný bod energie a zmení jeden zásah na tri. Ďalšie zábery ukazujú odraz z troch štítov, druhú fázu a vynechanie padlej Ember.

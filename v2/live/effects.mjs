@@ -1,3 +1,5 @@
+import {motif} from './motifs.mjs'
+import {artId,profile,joints,plus} from './space.mjs'
 import {zodiac,toll} from './meridian.mjs'
 import {targets} from './presentation.mjs'
 import {spell as absoluteSpell} from '../../docs/simulations/a31-spell.mjs'
@@ -18,16 +20,17 @@ import {pose as seal} from '../../docs/simulations/a35-action.mjs'
 import * as ultimate from '../../docs/simulations/a35-spell.mjs'
 
 export const launch=(a,t,time)=>{
- switch(a?.id){
-  case 'a':return absolute.force(time,t,a.rank,a.passive,false)
-  case 'r':return loan.pose(time,t,a.rank)
-  case 'u':return sum(a,t,time)
-  case 'B':return echo(a,t,time)
-  case '!1':return seal(a,t,time)
+ switch(a&&motif(a).name){
+  case 'pillars':return absolute.force(time,t,a.rank,a.passive,false)
+  case 'loan':return loan.pose(time,t,a.rank)
+  case 'sum':return sum(a,t,time)
+  case 'echo':return echo(a,t,time)
+  case 'seal':return seal(a,t,time)
  }
  const p=sample(time)
  if(a&&a.owner!==-1){
-  const ice=a.owner===0,m=ice?p.aegis:p.ember
+  const rig=artId(a,a.owner),ice=rig===0,m=ice?p.aegis:p.ember
+  if(!ice&&rig!==2)return p
   const lift=(ice?-1:1)*.34*W(t,0,a.at*.53,a.at*.72,a.at+.3)
   if(ice){m.rl+=lift;m.palmR=spin(m.palmR,m.elbowR,lift)}
   else{m.ll+=lift;m.palmL=spin(m.palmL,m.elbowL,lift)}
@@ -43,7 +46,7 @@ function arc(g,x,y,r,fill,n=8){
  }
  g.closePath();g.fillStyle=fill;g.fill()
 }
-function burst(g,start,end,t,at,color,large=false){
+export function projectile(g,start,end,t,at,color,large=false){
  const v=S(t,at*.46,at),k=W(t,0,at*.26,at,at+.32),u=S(t,at,at+.37)
  if(!k)return
  const x=start[0]+(end[0]-start[0])*v,y=start[1]+(end[1]-start[1])*v
@@ -69,19 +72,21 @@ function burst(g,start,end,t,at,color,large=false){
  g.restore();g.restore()
 }
 export function auxiliary(g,p,a,t,recipients=targets(a)){
- const {id,owner,at,before}=a
- if(id==='end'){
+ const {owner,at,before}=a
+ const anchors=p.points
+ if(owner<0){
   for(const i of recipients){
    const head=p.hydra.heads[recipients.length===1?1:i]
-   burst(g,before.b?p.hydra.crest:head.jaw,pos[i],t,at,before.b?'#de71ff':'#83f61e',true)
+   const from=a.field?.source??(before.b?(anchors?.boss??p.hydra.crest):head.jaw)
+   const to=a.field?.target??(anchors?plus(anchors.heads[i],[0,20]):pos[i])
+   projectile(g,from,to,t,at,before.b?'#de71ff':'#83f61e',true)
   }
   return
  }
- const ice=owner===0,src=ice?p.aegis.palmR:p.ember.palmL
+ const src=a.field?.source??anchors?.source??joints(p,a,owner).light
  for(const i of recipients){
-  const color=ice?'#30cfff':'#ff450d'
-  if(i<0)burst(g,src,p.hydra.crest,t,at,color,id==='!2')
-  else if(before.life[i])burst(g,src,pos[i],t,at,ice?'#16aeff':color,id==='!0')
+  const to=a.field?.target??(i<0?p.hydra.crest:plus(joints(p,a,i).head,[0,20]))
+  projectile(g,src,to,t,at,profile(a,owner).ink,a.code?.startsWith('!'))
  }
 }
 export function keeper(g,p,time,face){
@@ -110,35 +115,35 @@ export function dialImage(make){
  return face
 }
 export function impact(g,p,a,t){
- switch(a.id){
-  case 'a':absolute.light(g,p,t,a.rank);absolute.rupture(g,p,t,a.rank);break
-  case 'u':fire.brands(g,p,a,t);fire.impact(g,p,a,t);break
-  case 'B':glass.rupture(g,p,a,t);break
-  case '!1':if(a.wide)toll(g,p,a,t);ultimate.fracture(g,p,a,t);break
+ switch(motif(a).name){
+  case 'pillars':absolute.light(g,p,t,a.rank);absolute.rupture(g,p,t,a.rank);break
+  case 'sum':fire.brands(g,p,a,t);fire.impact(g,p,a,t);break
+  case 'echo':glass.rupture(g,p,a,t);break
+  case 'seal':if(a.wide)toll(g,p,a,t);ultimate.fracture(g,p,a,t);break
  }
 }
 export function magic(g,p,a,t,face){
- switch(a.id){
-  case 'a':
+ switch(motif(a).name){
+  case 'pillars':
    // A3.1 R2 adds force and debris to the original pillars, shot and passive.
    // The base layer runs on the pose clock, not on wall-clock seconds.
    absolute.charge(g,p,t,a.rank)
    absoluteSpell(g,p,absolute.phase(t),a,false)
    break
-  case 'r':
+  case 'loan':
    watch.ritual(g,p,t,a.rank,face)
    if(!a.paths)a.paths=Array.from({length:a.refund},(_,i)=>watch.route(a,i,p.t-t))
    break
-  case 'u':bind(g,p,a,t);echoBeam(g,p,a,t);break
-  case 'B':glass.castEcho(g,p,a,t);echoBeam(g,p,a,t);break
-  case '!1':if(a.wide)zodiac(g,p,a,t);ultimate.invoke(g,p,a,t);break
+  case 'sum':bind(g,p,a,t);echoBeam(g,p,a,t);break
+  case 'echo':glass.castEcho(g,p,a,t);echoBeam(g,p,a,t);break
+  case 'seal':if(a.wide)zodiac(g,p,a,t);ultimate.invoke(g,p,a,t);break
   default:auxiliary(g,p,a,t)
  }
 }
 export function stage(make,l,cast,face=dialImage(make)){
  return (g,s,a,t,time,reduced,focus,externalNumbers=false)=>{
   const p=reduced?sample(1.6):launch(a,t,time)
-  const id=a?.id
+  const style=a&&motif(a).name
   g.save();g.beginPath();g.rect(0,79,1672,507);g.clip()
   l.ground(g)
   if(focus==='boss'){
@@ -150,10 +155,10 @@ export function stage(make,l,cast,face=dialImage(make)){
   if(!reduced)reflections(g,p)
   for(const foot of l.feet)foot(g)
   if(a&&!reduced){
-   if(id==='r')watch.shadow(g,p,t,a.rank)
-   if(id==='u')fire.lighting(g,p,a,t)
-   if(id==='B')glass.darken(g,p,a,t)
-   if(id==='!1')ultimate.shade(g,a,p,t)
+   if(style==='loan')watch.shadow(g,p,t,a.rank)
+   if(style==='sum')fire.lighting(g,p,a,t)
+   if(style==='echo')glass.darken(g,p,a,t)
+   if(style==='seal')ultimate.shade(g,a,p,t)
    impact(g,p,a,t)
   }
   if(s.ward||a?.ward)fire.guard(g,p,a?.ward?a:{ward:s.ward,hp:s.boss,hits:[]},t,reduced)
@@ -161,7 +166,7 @@ export function stage(make,l,cast,face=dialImage(make)){
    const x=pos[i][0]
    g.save()
    if(!s.life[i])g.globalAlpha=.28
-   if(!reduced&&id==='end'&&a.intent.target.includes(i)&&!a.intent.fortify){
+   if(!reduced&&style==='response'&&a.intent.target.includes(i)&&!a.intent.fortify){
     const j=W(t,.70,.79,.80,1.14)
     g.translate(x,465);g.rotate((i===2?.045:-.045)*j);g.translate(-x,-465+4*j)
    }

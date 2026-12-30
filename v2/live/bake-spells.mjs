@@ -5,7 +5,8 @@ import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {writeFileSync} from 'node:fs'
 import {partyStage} from './party.mjs'
-import {practices,trial} from './practice.mjs'
+import {trial} from './practice.mjs'
+import {artworkMotifs} from './motifs.mjs'
 import {streams} from '../../docs/simulations/a32-spell.mjs'
 import {echoBeam} from '../../docs/simulations/a33-sum.mjs'
 import {action,rules,context} from './combat.mjs'
@@ -115,23 +116,24 @@ async function bakeBatch(dir,packed,first){
  return clips
 }
 
-// Reuse the live spell at build time. Store separate poses only where the
-// caster moves, and separate destinations only for actual targeted effects.
+// Reuse the live spell at build time. Record each approved pose in its
+// home position only. The runtime can project it from any other location.
 export function* samples(){
- for(const [hero,team] of [[0,0],[1,0],[2,0],[3,3],[1,1],[2,1]]){
-  for(const id of [...practices[hero],'ult']){
-   const aims=['l','t','v','C','E'].includes(id)?[0,1,2]:[0]
-   const cases={C:[0,1],x:[-1,0,1,2,3],a:[1,4],B:[0,1,2,3,4,5],ult:hero===1?[0,1,5]:[0]}
-   for(const rank of id==='ult'||id==='B'?[1]:[1,2])for(const opt of cases[id]||[0]){
-    const {run,slot}=trial(hero,id,rank,id==='x'&&opt===3,team),ctx=context(run),s=run.s
-    if(id==='x'&&opt!==3)s.life=ctx.a.life.map((hp,i)=>i===opt?hp-6:hp)
-    if(id==='a')s.e=opt
-    if(id==='u'){s.burn=0;s.fire=[]}
-    if(id==='B')s.direct=opt
-    if(id==='ult'&&hero===1)s.marks=opt
-    if(id==='C'&&!opt){s.t=0;s.target=[0]}
-    for(const i of aims)yield [ctx,action(ctx,s,slot,i)]
-   }
+ // These fixtures supply the original drawing data only. Adding another
+ // ability to a deck, or equipping it on another actor, cannot grow the book.
+ for(const {rig:hero,code} of artworkMotifs()){
+  const id=code.startsWith('!')?'ult':code,team=hero===3?3:0
+  const aims=['l','t','v','C','E'].includes(id)?[0,1,2]:[0]
+  const cases={C:[0,1],x:[-1,0,1,2,3],a:[1,4],B:[0,1,2,3,4,5],ult:hero===1?[0,1,5]:[0]}
+  for(const rank of id==='ult'||id==='B'?[1]:[1,2])for(const opt of cases[id]||[0]){
+   const {run,slot}=trial(hero,id,rank,id==='x'&&opt===3,team),ctx=context(run),s=run.s
+   if(id==='x'&&opt!==3)s.life=ctx.a.life.map((hp,i)=>i===opt?hp-6:hp)
+   if(id==='a')s.e=opt
+   if(id==='u'){s.burn=0;s.fire=[]}
+   if(id==='B')s.direct=opt
+   if(id==='ult'&&hero===1)s.marks=opt
+   if(id==='C'&&!opt){s.t=0;s.target=[0]}
+   for(const i of aims)yield [ctx,action(ctx,s,slot,i)]
   }
  }
 }

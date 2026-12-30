@@ -1,3 +1,4 @@
+import {shiftAt,artId,feetAt} from '../../live/space.mjs'
 import {cast} from '../a2/cast.js'
 import {spin} from '../a01/pose.js'
 import {add,S,W,inter,arc,glint,PI,sin,rgb} from '../../../docs/simulations/a37-jewels.mjs'
@@ -66,29 +67,35 @@ export function champions(l,art,Path){
   man:{...l.man,fore:hand(1,l.man.fore,'M832 390H887V451H832Z',[894,428],[865,297],1.54)},
   e:{...l.e,fist:hand(2,l.e.fist,'M1160 405H1206V466H1160Z',[1152,442],[1196,313],-1.455)}
  })
- return (g,p,t)=>{
+ return (g,p,t,group,life)=>{
   closed=S(t,2.755,2.859);far=S(t,2.977,3.072)
   if(t>2.72)lift(p,t)
-  for(const [i,key] of ['aegis','chronos','ember'].entries()){
+  for(const slot of group.order){
+   const i=artId(group,slot),key=['aegis','chronos','ember'][i]
+   g.save();g.translate(...shiftAt(group,slot))
+   if(!life[slot])g.globalAlpha*=.27
    if(i!==1)for(const foot of l.feet.slice(i,i+2))foot(g)
    if(i===1&&far)fade(g,far,b=>{
     b.translate(...p.chronos.farHand);b.translate(-751,-461)
     clip(b,victoryFists[4],k=>k.drawImage(art.victory,0,0))
    })
    ;[player.guard,player.man,player.mage][i](g,p[key])
+   g.restore()
   }
  }
 }
-export function rings(g,t){
- for(const [i,x] of [433,816,1232].entries()){
+export function rings(g,t,group,life){
+ for(const slot of group.order){
+  if(!life[slot])continue
+  const i=group.pos[slot],[x,y]=feetAt(group,slot)
   const u=S(t,2.69+.06*i,3.238+.05*i)
   if(!u)continue
   const a=PI*.5+PI*u
   g.save();g.globalCompositeOperation='lighter'
   for(const [w,c] of [[15,'#fe6c0123'],[7,'#ffb10b84'],[2.62,'#ffebc9']]){
-   arc(g,x,576,136,24,c,w,PI-a,a)
+   arc(g,x,y+4,136,24,c,w,PI-a,a)
   }
-  for(const v of [PI-a,a])glint(g,[x+Math.cos(v)*136,576+sin(v)*24],30,'255,158,12',.79)
+  for(const v of [PI-a,a])glint(g,[x+Math.cos(v)*136,y+4+sin(v)*24],30,'255,158,12',.79)
   g.restore()
  }
 }

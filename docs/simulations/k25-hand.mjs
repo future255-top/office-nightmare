@@ -111,14 +111,14 @@ export function drawCard(g,medium,slot,energy,focus=0,catalogue=byKey){
 }
 // The ring is on the floor, avoiding the feet and the nameplate. A full shield
 // value is displayed only after the play. No rectangle around a target.
-export function guardUI(g,sh,lights=[0,0,0]){
+export function guardUI(g,sh,lights=[0,0,0],feet){
  const {poly,text,vert,haze}=painter(g,'sapphire')
  for(const [i,[x,y,r]] of [[433,578,133],[816,579,141],[1233,578,141]].entries()){
   const power=lights[i]||0
   if(power){
    g.save();g.globalAlpha=power
    for(let j of [-1,1]){
-    g.save();g.translate(x,y);g.scale(j,1)
+    g.save();g.translate(...(feet?.[i]??[x,y]));g.scale(j,1)
     g.lineCap='round'
     const a=g.createLinearGradient(r-38,0,r+14,0)
     a.addColorStop(0,'#00bcff00');a.addColorStop(.62,'#00c6ff');a.addColorStop(1,'#d7ffff')

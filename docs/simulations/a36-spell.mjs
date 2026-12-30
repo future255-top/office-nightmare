@@ -50,7 +50,7 @@ function orbit(g,geo,t){
  const v=S(t,.248,.586),k=W(t,.243,.421,.559,.938)
  if(k<=0)return
  g.save()
- g.translate(x,563);g.globalCompositeOperation='lighter';g.globalAlpha*=k
+ g.translate(x+(geo.sign===1?0:-2),geo.y-9);g.globalCompositeOperation='lighter';g.globalAlpha*=k
  g.save();g.scale(1,.145)
  aura(g,origin,175,ice,.87)
  for(let i=0;i<2;i++){

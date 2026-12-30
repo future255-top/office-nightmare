@@ -1,10 +1,9 @@
 import roster from "../src/art/menu/roster-r3.png"
 import {askGame,storyFrame} from '../src/story-menu.js'
 import {action,cards,dealt,finish,context,advance,chooseTeam,lineups,prize,over,names,heroes,byKey} from './combat.mjs'
-import {formation} from './cues.mjs'
 import {trial,practices} from './practice.mjs'
 import {display,W,H} from './display.mjs'
-import {bindBoard,handTap,takePending,ultiTap} from './input.mjs'
+import {memberAt,bindBoard,handTap,takePending,ultiTap} from './input.mjs'
 import {battleLayers} from './layers.mjs'
 import {bufferedScreen} from './screen.mjs'
 import {at,swap} from '../../docs/simulations/k27-panel.mjs'
@@ -369,7 +368,7 @@ export function install({packed,book,audio,full,story,restore}){
   if(ui.fx)return false
   const f=action(ui.ctx,ui.run.s,k,aim)
   if(!f)return false
-  if(lesson?.passive&&lesson.hero!==1&&k===lesson.slot&&!lesson.played){
+  if(lesson?.passive&&!f.passive&&k===lesson.slot&&!lesson.played){
    lesson.played=true;f.demonstrate=true
   }
   if(lesson)lesson.started=true
@@ -468,9 +467,9 @@ export function install({packed,book,audio,full,story,restore}){
    return
   }
   if(ui.key)return handTap(ui,slot,x,y,cast)
-  const i=a.slots[formation(a.slots).order[x<620?0:x<1037?1:2]]
+  const i=a.slots[memberAt(ui.ctx,x,y)]
   if(x>1150&&y<84){ui.info=['Nasledujúci ťah',a.intent(s).fortify?'Štít zastaví útok, ak ho neprerušíš.':'Po skončení ťahu boss zaútočí na označený cieľ.'];return}
-  if(y>=318&&x>282&&x<1427)ui.info=[names[i]+'  ·  '+heroes[i].passive,heroes[i].trigger.join(' ')]
+  if(i!=null)ui.info=[names[i]+'  ·  '+heroes[i].passive,heroes[i].trigger.join(' ')]
  }
  function readBoard(){
   if(active&&!busy&&!stopped())return {ui,t:track}

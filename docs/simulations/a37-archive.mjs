@@ -1,3 +1,4 @@
+import {teamPoint} from '../../v2/live/space.mjs'
 import {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI,zero,
   blue,ice,gold,lime,rgb,glint,line,arc,gem,curve,ribbon,burst,floor,dome} from './a37-jewels.mjs'
 import {source,feet,targets} from './a37-actions.mjs'
@@ -75,11 +76,11 @@ export function archiveCrest(g,o,s,T,t){
  glint(g,[0,101],37)
  g.restore();g.restore()
 }
-function pull(g,o,t){
+function pull(g,o,t,[x,y]=[feet[0],572]){
  const v=W(t,0,.472,.982,1.52)
  if(!v)return
  g.save();g.globalAlpha*=v
- floor(g,feet[0],562,153,v,t*1.25,2)
+ floor(g,x,y-10,153,v,t*1.25,2)
  // Accretion from the floor and the outer room, not from either other hero.
  for(let i=0;i<62;i++){
   const f=(t*(.86+.56*N(i+2))+N(i+26))%1
@@ -106,8 +107,8 @@ function pull(g,o,t){
  g.restore()
 }
 export function inscription(g,p,a,t){
- const o=source(p),center=[817,239+6*sin(3*t)]
- pull(g,o,t)
+ const o=source(p),center=teamPoint(a,[817,239+6*sin(3*t)])
+ pull(g,o,t,p.points?.base)
  const v=S(t,.71,1.548),up=q=>curve(o,center,q,-24,-74),z=up(v)
  if(t>.71&&t<1.78)ribbon(g,up,v+.51*S(t,1.548,1.78),20,blue,.49)
  const ready=S(t,.977,1.731),unfold=S(t,1.15,2.067)
@@ -119,6 +120,7 @@ export function inscription(g,p,a,t){
  const cover=W(t,2.083,a.at,4.234,4.678)
  if(cover>0){
   const u=1-(1-S(t,2.083,2.561))**2
+  g.save();g.translate(...(a.centre??[0,0]))
   const x=828,h=440,rx=567
   const wy=151+413*u
   dome(g,[x,wy],rx*Math.max(.062,u),h*Math.max(.097,u),t,cover*.88,2,true)
@@ -130,7 +132,7 @@ export function inscription(g,p,a,t){
    path(g,[[x0-13,564],[x0-2,565-size],[x0+2,565-size],[x0+13,564]],light)
    glint(g,[x0,558],21)
   }
-  g.restore()
+  g.restore();g.restore()
  }
  const hold=W(t,.518,.837,2.912,3.54)
  if(hold>0){
@@ -156,7 +158,8 @@ export function inscription(g,p,a,t){
  }
  for(const i of alive){
   const k=W(t,2.23,2.51,4.24,4.71)
-  floor(g,feet[i],563,135,k*.82,t*.27)
+  const [x,y]=p.points?.feet[i]??[feet[i],572]
+  floor(g,x-(p.points&&i?2:0),y-9,135,k*.82,t*.27)
   burst(g,contacts[i],t-a.at,82,16,ice,.556)
  }
  const ripple=S(t,2.162,2.692)
@@ -189,7 +192,7 @@ function breath(g,head,end,t,dt,idx){
 export function returnFire(g,p,a,t){
  const dt=t-a.last,points=targets(p)
  if(dt<-.689||t>a.back+.654)return
- const center=[821,252]
+ const center=add(p.hydra.crest,[-80,-26])
  for(const i of a.strike.target){
   const head=p.hydra.heads[i].jaw
   const dest=add(points[i],[(1-i)*43,11])
