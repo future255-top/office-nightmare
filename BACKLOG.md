@@ -1,9 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
+
+- [x] Zaznamenať schválenie U01–U05 a pripraviť náhľady U06–U08 vrátane kontroly počtu buniek v U08.
+- [ ] Posúdiť U06–U08 vrátane vrstvy tabuľky na tretej strane PDF. Po schválení pokračovať U09–U11 s Elixir, polovicou croissantu a úsporou troch eur ročne.
+
 ## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
 
 - [x] Schválené všetky tri skupiny G0.2. Pripraviť [U01–U05](PROLOGUE_2.0.md) s opravami U04 R2 a U05 R2.
-- [ ] Posúdiť päť obrazov G1.1. Po schválení pokračovať U06–U08 s Ember, Aegis a reakciami Oracle a Hex.
+- [x] Schválené U01–U05. Návrhy U06–U08 sú v G1.2.
 
 ## 2026-12-30 – A3.8 · Sada animácií Ember
 

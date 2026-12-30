@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
+
+Schválených prvých päť obrazov G1.1. Doplnené [návrhy U06–U08](PROLOGUE_2.0.md) s priznaním Ember a reakciami kolegýň. V náhľade U08 samostatná tabuľka zachováva rovnakých dvanásť zvýraznených položiek ako v U05. Bez zásahu do hry, strihu alebo hudby.
+
 ## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
 
 Schválené rozmiestnenie postáv G0.2. Pribudli [prvé obrazové návrhy G1](PROLOGUE_2.0.md) s Oracle a Hex. V U04 R2 sedí poradie Mosta SNP a hradu. U05 R2 má 12 zvýraznených buniek. Súkromný prehľad obsahuje iba päť vybraných záberov. Hra a V3 bez zmien.

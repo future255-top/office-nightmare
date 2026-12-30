@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
+
+Schválené U01–U05. [U06–U08](PROLOGUE_2.0.md) sú súkromné statické návrhy na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-02-f077b640`. Skontrolované zmenšené zábery, tri zdrojové obrazy v PDF, počty pre 0, 12 a 14 označených riadkov a výsledok U08 v dvoch vykresľovacích jadrách. V oboch je 12 žltých a 2 modré bunky. Pohyb, strih, hudba a test na zariadení prídu neskôr. Bez nasadenia.
+
 ## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
 
 Záloha pred G1.1 `backup/v2-before-prologue-v4-g1-01-33aea898`. Používateľ schválil G0.2. [Prvá scéna](PROLOGUE_2.0.md) má päť súkromných obrazov na schválenie. Kontrola piatich strán PDF a zhody obrazových dát prešla. V U05 R2 overených 12 oddelených zvýraznení. Otvorené sú posúdenie obrazov a neskoršie vrstvy dialógov, strih a audio. Hra aj V3 zostávajú nezmenené.

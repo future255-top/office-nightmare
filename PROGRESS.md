@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
+
+Používateľ schválil U01–U05. Tri [návrhy U06–U08](PROLOGUE_2.0.md) s Ember, Aegis, Oracle a Hex čakajú na posúdenie. V U08 je na monitore samostatná vrstva s dvanástimi zvýraznenými bunkami podľa U05. Hra aj video V3 ostávajú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
 
 Tri zábery G0.2 sú schválené. [U01–U05](PROLOGUE_2.0.md) s Oracle a Hex čakajú na posúdenie. Zahrnuté opravy výhľadu z okna a počtu zvýraznených buniek. Bez nasadenia.

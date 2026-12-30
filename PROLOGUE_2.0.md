@@ -1,8 +1,45 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.2 · Červená fabia (U06–U08)
+
+**U01–U05 sú schválené.** Na posúdenie sú tri obrazy v súkromnom prehľade `Office_Nightmares_V4_U06-U08.pdf`. Pre U08 platí tretia strana so zapnutou vrstvou tabuľky. Repliky sú podkladom na neskoršie časovanie.
+
+| Záber | Akcia a pracovná replika | SHA-256 zdrojového PNG |
+|---|---|---|
+| U06 R1 | Ember pri termoske pozrie ponad notebook doľava k Hex. „Nie je to náhodou červená fabia?“ | `94b2d68a5e557dedc30970e888ea295813a4d8b41a2b894b5959d2d2f41307e9` |
+| U07 R1 | Ember sa otočí doprava k Aegis a ukáže na seba. „Tak to som ja.“ Aegis zdvihne pravú dlaň. „Všetkých dvanásť?!“ Elixir prichádza uličkou s croissantom. | `b5b44b912d69a300af43953c03e43ed43140c76e5898be1070c6c4052339fef3` |
+| U08 R1 + tabuľka | Ember mimo obrazu „No čo? Skúšala som, čo môžem vyhodiť, aby to bolo lacnejšie.“ Oracle sa rozosmeje, hrnček drží v ľavej ruke. Hex sa oprie, len sa pousmeje. | `6b9321b0a2a02521be7a2f46bfa8f77ecb8de874b8b72e6c361eb936641f74e6` |
+
+U06 a U07 majú 1672 × 941 px, U08 má 1671 × 941 px. Samotné varianty U08 mali 11, 13 a 11 žltých buniek. Použiť prvý s vrstvou nižšie na ľavom monitore. Vložiť od ľavého horného rohu v bode (562, 421) s rozmermi 172 × 174 px pred spoločným prepočtom rámu. Prehľad používa trojnásobnú hustotu rastra vrstvy. V U09 nadviazať na G0.2 B. Aegis sa začne smiať až po slove „Ročne.“
+
+<details>
+<summary>Zdroj vrstvy tabuľky pre U08</summary>
+
+```js
+// Tabuľka pre ľavý monitor Hex. Rozmery poľa sú v miestnych súradniciach rozhrania.
+export function campaignRows(selected = 12) {
+  const count = 14
+  if (!Number.isInteger(selected) || selected < 0 || selected > count) throw new RangeError('Neplatný počet označených riadkov')
+  const rows = Array.from({length: count}, (_, i) => {
+    const y = 11 + i * 11.1
+    const cells = [[10, 29, '#627098'], [43, 36, '#495376'],
+                   [96, 20, i < selected ? '#e5ad6a' : '#59678c'], [127, 37, '#4b5574']]
+    return '<g data-row="' + (i + 1) + '" transform="translate(' + (-i * 0.28) + ' ' + y + ')">' +
+      cells.map(([x, width, colour]) => '<rect x="' + x + '" width="' + width + '" height="6.9" rx=".65" fill="' + colour + '"/>').join('') + '</g>'
+  }).join('')
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="172" height="174" viewBox="0 0 172 174">' +
+    '<defs><filter id="soft" x="-6%" y="-6%" height="112%" width="112%"><feGaussianBlur stdDeviation="1.52"/></filter><linearGradient id="t" x2="0%" y2="100%"><stop stop-color="#343c57"/><stop offset="1" stop-color="#2b314a"/></linearGradient></defs>' +
+    '<g filter="url(#soft)"><rect x="4" y="6" width="164" height="160" fill="url(#t)"/>' + rows + '</g></svg>'
+}
+```
+
+</details>
+
+Kontrola troch strán potvrdila zhodu vložených ilustrácií so zdrojmi. Poppler aj MuPDF zobrazili v U08 dvanásť zvýraznení v stĺpci so štrnástimi bunkami. SHA-256 súboru PDF pred uložením do knižnice je `d410da59050fd6351e01420dca9b2e845c6fb5d9fb71a485f531e98a56a95f55`.
+
 ## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
 
-Používateľ schválil všetky tri zábery G0.2 (kancelária R2, croissant R1, porada R1). **Na posúdenie je päť samostatných obrazov prvej scény.** Zachovať schválené civilné postavy. Texty sú určené pre neskoršiu vrstvu dialógov.
+Používateľ schválil všetky tri zábery G0.2 (kancelária R2, croissant R1, porada R1). **Používateľ schválil všetkých päť obrazov prvej scény.** Zachovať schválené civilné postavy. Texty sú určené pre neskoršiu vrstvu dialógov.
 
 | Záber | Akcia a pracovná replika | SHA-256 súkromného PNG |
 |---|---|---|
