@@ -1,8 +1,48 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
+
+**Aktuálny film na posúdenie je R4.** Súkromná verzia trvá 05:02,250. Všetkých 21 záberov U01–U19 vrátane dvoch protizáberov Ember a všetkých 25 úvodných replík je dlhších. Obsah a poradie viet sa nemenili. Repliky sú v slovenčine bez dabingu. Príbeh ostáva sústredený na Architekta. Poradie záchrany, Prológ č. 2, menu ani živá verzia sa nezmenili.
+
+### Čas na prečítanie a pohyb v zábere
+
+| Úsek | R3 | R4 |
+|---|---:|---:|
+| Úvod po prvý záber procesu | 67,167 s | 99,333 s |
+| U08E · Ember vysvetľuje PZP | 5,333 s | 8,500 s |
+| U10 · rozhovor o úspore | 7,000 s | 9,667 s |
+| U14 · Volt rozlíši kalkulácie a ľudí | 4,875 s | 7,583 s |
+| Detail výpisu na monitore | 6,000 s | 8,250 s |
+| Prvý celok s Architektom | 5,000 s | 7,250 s |
+
+Architekt sa začne skladať v 02:47,000. Projekcia je úplná približne v 02:48,520. „Nekonečné chyby.“ nastupuje od 02:50,560. Počas pauzy sa naďalej hýbe kamera aj svetlo. Vložených 54 snímok patrí obrazu pred prvou vetou. Čítanie ďalších replík sa neskracuje.
+
+### Strih zvuku
+
+Platí posledné spresnenie používateľa. Zo 133 zvukových udalostí R3 zostalo 122. Vypustených je 11 vrstiev v šiestich skupinách. V susedných záberoch sú skrátené alebo stíšené presahy cinkania. Hudba využíva tých istých deväť nahrávok. Úvod používa dlhšie úseky Amberlight a Incantation. The Summoning má zmenený nástup a dôraz presunutý mimo slova „Chyba!“. Od prvej repliky Architekta je posun oproti R3 37,583 sekundy.
+
+| Pôvodný orientačný čas | Nový orientačný čas | Vynechaný zvuk |
+|---|---|---|
+| 00:58 – 01:03 | 01:26 – 01:33 | Kľučka a dvere zasadačky |
+| 01:18 | 01:54 | Pohyb kábla, zástrčka a dozvuk |
+| 02:22 | 02:59 | Úder a prasknutie pri „Chyba!“ |
+| 02:36 – 02:41 | 03:13 – 03:19 | Cinkanie pri vzniku štítu a na jeho hrane. Hlboký náraz zostáva. |
+| 03:43 | 04:21 | Trblietky v chodbe |
+| 04:08 | 04:46 | Cinkanie pri fialovom úlomku |
+
+Chronosov protiútok, trieštenie, oheň Ember, rozpad projekcie, svetlá aj tlkot zostávajú. Časy pôvodných a nových replík vrátane dĺžky záberov sú v `timing.csv`. V archíve sú aj `score.json`, `effects.csv`, zdroje obrazu, zvuku, časovania, zostavovacie skripty a kontrolné súčty.
+
+### Súkromné súbory a kontrola
+
+- `Office_Nightmares_Prolog_V4_R4_Video.zip` · jediná položka je MP4 · SHA-256 `9000f9f58040a0ccf33481b1c319bf5f038fce55fbab4d613dabcef90d668351`
+- `Office_Nightmares_Prolog_V4_R4.mp4` · SHA-256 `dae3fbcac4acdbed5c1e1521f65e74363c9557cfc9189b3a689a75ff9ad6e3f2`
+- `Office_Nightmares_Prolog_V4_R4_Zdroj.zip` · SHA-256 `79482da20d490490409bb32139fcd687e809398ba8ad860c53ccc26fd9b19865`
+
+H.264, 1280 × 720, 24 snímok za sekundu, 7 254 snímok. AAC-LC stereo, 48 kHz, 14 508 000 vzoriek na kanál. Namerané −16,9 LUFS, rozsah 7,7 LU, špička −1,7 dBTP. Po rozbalení sa celé video dekódovalo bez chyby. Časové značky oboch stôp sú spojité a na 21 kontrolných miestach bol posun zvuku pri exporte nulový. Kontrola pôvodného miesta strihu uprostred ohňa prešla. Obnova zvuku z archívu s obrazovou stopou R4 vytvorila zhodný MP4. Overenie na telefóne a schválenie R4 ostávajú otvorené.
+
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
-**Aktuálny film na posúdenie je R3.** Obraz, dĺžky záberov a všetky repliky vychádzajú z R2. Od prvého záberu U01 až po titul S14 hrá jedna súvislá zvuková stopa. Repliky zostali animované v slovenčine bez dabingu. R3 nemení hudbu hlavného menu, Prológ č. 2, poradie záchrany ani živú hru.
+**Archívna verzia R3 je východiskom pre R4.** Obraz, dĺžky záberov a všetky repliky vychádzajú z R2. Od prvého záberu U01 až po titul S14 hrá jedna súvislá zvuková stopa. Repliky zostali animované v slovenčine bez dabingu. R3 nemení hudbu hlavného menu, Prológ č. 2, poradie záchrany ani živú hru.
 
 ### Hudba a dramatické body
 

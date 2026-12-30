@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
+
+[R4, rozpis úprav a kontrola archívov](PROLOGUE_2.0.md) · záloha pred prácou `backup/v2-before-prologue-v4-g1-09-db090992`, stav pred zápisom `backup/v2-before-prologue-v4-g1-09-180c4113`. Predĺženie U01–U19 pridalo 772 snímok, otázka Chronosa a výpis na monitore 76 a prvé zjavenie Architekta 54. Od Architektovej prvej repliky je posun oproti R3 presne 902 snímok. Úplné dekódovanie rozbaleného MP4 a 21 kontrol synchronizácie prešlo. Obnova z obrazovej stopy R4 a rozbalených zvukových podkladov dala bitovo zhodný MP4. Fyzický telefón ani integrácia do hry neboli súčasťou skúšky.
+
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
 [Bojisko, pohyb, skúšky a export R1](v2/lab/a43/README.md) · záloha pred prácou `backup/v2-before-a43-keeper-db090992`. Používateľ schválil A4.2b R2. Na začiatku druhého súboja má Keeper 136 HP a avizuje Tlak termínu za 15 proti Elixir. R1 zachytáva jeho postoj pred útokom. Návrh využíva schválené predlohy a pravidlá K1.6.1.

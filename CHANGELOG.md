@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
+
+- V [prológu V4 R4](PROLOGUE_2.0.md) sa predĺžilo 21 záberov a všetkých 25 úvodných replík. Chronos má viac času na otázku a čítanie hlásení. Pred prvou replikou Architekta pribudlo 2,25 sekundy animácie.
+- Nový strih hudby rešpektuje pointu „Ročne.“, modrý odlesk, pauzu pri príchode Architekta, náraz na štít, rozpad projekcie a titul. Odstránené sú zvuky dverí, zástrčky, úder aj prasknutie pri „Chyba!“ a trblietky na troch určených miestach.
+- Zostáva 122 ruchov vrátane Chronosovho zásahu a tlkotu. Súkromný ZIP s jediným MP4 a samostatný zdrojový archív prešli kontrolou. Nasadenie hry a hudba menu sa nemenili.
+
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
 - Používateľ schválil [pád Hydry R2](v2/lab/a42b/README.md).

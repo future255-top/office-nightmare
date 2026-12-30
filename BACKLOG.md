@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
+
+- [x] Predĺžiť úvod [R4](PROLOGUE_2.0.md), zabezpečiť čas na čítanie aj na scénu a oddialiť prvé slová Architekta bez zastavenia obrazu.
+- [x] Prestrihnúť deväť dodaných skladieb. Odstrániť dvere, odpojenie, dôraz na slove „Chyba!“ a trblietky pri štíte aj v pôvodných časoch 03:43 a 04:08. Ostatné ruchy ponechať.
+- [x] Overiť časovanie, zachovanie replík, export, dekódovanie a opätovné zostavenie zo súkromnej zálohy.
+- [ ] Posúdiť na telefóne čas na čítanie, pauzu pred replikou Architekta a novú zvukovú stopu. Pred prípadným verejným vydaním overiť podmienky použitia nahrávok a výsledné uvedenie autorov.
+
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
 - [x] Pripraviť [pózu Keepera a zasadačku R1](v2/lab/a43/README.md) s celým bojiskom aj samostatným detailom. Zachovať úchop hodiniek, spoločný čas a pevnú polohu nôh.
@@ -12,7 +19,7 @@
 
 - [x] Doplniť hudbu k celému [prológu V4 R3](PROLOGUE_2.0.md) z nových aj starších nahrávok. Zachovať obraz R2 a časovanie textov.
 - [x] Zosúladiť ruchy s odpojením, projekciou Architekta, kúzlami trojice a svetlami v úlomku. Overiť stereo, mono, úplné dekódovanie z rozbaleného archívu aj obnovu zo zdrojov.
-- [ ] Posúdiť R3 na telefóne vrátane čitateľnosti replík, dynamiky hudby a tlkotu. Pred prípadným verejným vydaním overiť podmienky použitia nahrávok a výsledné uvedenie autorov.
+- [x] Pripomienky používateľa k tempu a zvukom R3 zapracovať v G1.9. Posúdenie na zariadení a kontrolu pred vydaním sledovať pri R4.
 - [ ] Po uzavretí prológu sa vrátiť ku scénam pred a po súbojoch. Do odomknutia celej zostavy vedie dialóg s bossom iba Chronos, Aegis alebo Ember.
 
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2

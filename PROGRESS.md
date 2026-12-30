@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
+
+[Celý prológ V4 R4](PROLOGUE_2.0.md) má 05:02,250. Každá z 25 replík v úvodnej kancelárskej scéne zostáva v obraze dlhšie. Po sformovaní Architekta má divák približne dve sekundy pred jeho prvou vetou. Deväť skladieb má upravený strih. Zo zvukov zmizli iba vyznačené ruchy a ich presahy. V archíve na prehrávanie je jeden MP4. R4 čaká na posúdenie na telefóne. Hra aj menu zostávajú bez zmeny.
+
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
 Po schválení pádu Hydry R2 je na posúdenie [Deadline Keeper v jantárovej zasadačke](v2/lab/a43/README.md). Ukážka zobrazuje začiatok druhého súboja po záchrane Elixir. Vreckové hodinky sa kývajú v pravej ruke a tikajú súčasne s hodinami na hrudi. Tvár, obe hodiny aj ľavú dlaň vidno pri všetkých štyroch zostavách.
