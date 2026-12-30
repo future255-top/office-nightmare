@@ -85,8 +85,10 @@ async function bakeBatch(dir,packed,first){
   elixir:await loadImage(dir+'/elixir.webp')}
  const draw=partyStage(make,prepared(art),art,dialImage(make),true)
  const clips={}
- function add(name,duration,draw){
-  clips[name]=atlas(dir,name,duration,draw)
+ function add(name,duration,draw,family){
+  // Older service workers still intercept their original paths until every
+  // open tab closes. Keep the new fire tiles and their coordinates together.
+  clips[name]=atlas(dir,family==='fire'?name+'-17':name,duration,draw)
  }
  const seen=new Set()
  for(const [ctx,a] of samples()){
@@ -97,7 +99,7 @@ async function bakeBatch(dir,packed,first){
   add(key,a.duration,(g,t)=>{
    draw(g,a.before,a,t,1.6+t,false,null,true,ctx)
    if(a.id==='r')streams(g,a,t)
-  })
+  },a.family)
  }
  if(first)return clips
  // Secondary hits are independent overlays. They play only when present

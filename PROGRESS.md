@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
+
+V [súkromnej HTML hre v17.0](docs/PWA_V17.md) sa po páde Hydry vyberá rovno bonus. Bojové animácie štyroch hrdinov aj dvoch bossov trvajú dvojnásobok času v16.0. Kolaps serverovne používa vopred pripravené časti a šetrí prekresľovanie kariet. Overené v Chrome a automatickými testami. Ďalej preveriť plynulosť na fyzickom telefóne a potom pokračovať A5. Príbeh R4 má vlastné schvaľovanie.
+
 ## 2026-12-30 – 8A · Prvá záchrana R4
 
 [Prvá záchrana R4](docs/8A_PLAN_SCEN.md) je samostatný návrh na posúdenie. Chronos odpovie priamo a nový záber Hydry trvá 12,75 s. Ďalšiu časť začať až po schválení. Bez nasadenia do hry.

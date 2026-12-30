@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {make,Path2D,loadImage} from '../lab/a41/scene.mjs'
+import {sheet} from './fire-plates.mjs'
 import {artwork,bossFiles} from './boot.mjs'
 import {display} from './display.mjs'
 import {context,cards,action,finish,over,lineups} from './combat.mjs'
@@ -12,7 +13,7 @@ import {phase,defeat} from '../lab/a47/transition.mjs'
 const root=process.argv[2]+'/combat14/',dest=process.argv[3]
 cards()
 const art={packed:JSON.parse(readFileSync(root+'rig-142.json'))}
-for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles}))art[id]=await loadImage(root+path)
+for(const [id,path] of Object.entries({...artwork.canvas,...bossFiles,fire:sheet}))art[id]=await loadImage(root+path)
 art.down=[art.down0,art.down1,art.down2,art.down3]
 const w=1116,h=628
 const c=make(w,h),g=c.getContext('2d')
@@ -22,7 +23,10 @@ const seen=new Set()
 function render(ctx,run,fx,t,label,reduced=false){
  const state=JSON.stringify(run)
  g.save();g.scale(w/1672,h/941)
- draw(g,{ctx,run,fx,ult:null,info:null,key:null,reduced},t+1.6,t)
+ const age=fx?.tempo.real(t)??t
+ const sample=fx&&t>=0?fx.tempo.sample(age):t
+ if(fx&&t>=0&&t<=fx.until)assert(Math.abs(t-sample)<.00001)
+ draw(g,{ctx,run,fx,ult:null,info:null,key:null,reduced},age+1.6,sample)
  g.restore()
  assert.equal(JSON.stringify(run),state)
  if(dest&&label)writeFileSync(dest+'/'+label+'.jpg',c.toBuffer('image/jpeg',89))

@@ -119,7 +119,8 @@ function browse(g,v,s,t){
  poly([[375,863],[397,863],[386,875]],'#ffcf35','#fbe369',1.5)
  if(s.filter===null){
   navigation(g,1);navigation(g,-1)
-  for(let i=0;i<3;i++)diamond(219+i*28,908,i===s.page?6:4,i===s.page?gold:'#29334c','#ffd36c')
+  const count=pages(s).length
+  for(let i=0;i<count;i++)diamond(247+(i-(count-1)/2)*28,908,i===s.page?6:4,i===s.page?gold:'#29334c','#ffd36c')
  }
  for(const [j,k] of pages(s)[s.page].entries()){
   tile(g,v.offers.get(k),at[j],s.selected===k?'pick':'',t)

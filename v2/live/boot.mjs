@@ -5,12 +5,18 @@ export function within(promise,ms,message){
  return Promise.race([promise,deadline]).finally(()=>clearTimeout(timer))
 }
 
+import {sheet} from './fire-plates.mjs'
 export const bossFiles={keeper:'keeper16.webp',room:'room16.webp',
  down0:'aegis-fallen.webp',down1:'chronos-fallen.webp',down2:'ember-fallen.webp',down3:'elixir-fallen.webp'}
 export async function fullBoard(frames=false){
  const files=frames?{...artwork.images,room:bossFiles.room,keeper:bossFiles.keeper}:{...artwork.canvas,...bossFiles}
- const art=await battleImages(Image,files)
- if(!frames)art.down=[art.down0,art.down1,art.down2,art.down3]
+ // Loss of an optional sheet must never cost us the entire live renderer.
+ const [art,parts]=await Promise.all([battleImages(Image,files),frames?null:
+  battleImages(Image,{fire:sheet},4500).catch(()=>null)])
+ if(!frames){
+  art.down=[art.down0,art.down1,art.down2,art.down3]
+  if(parts)art.fire=parts.fire
+ }
  return art
 }
 export const artwork={
@@ -29,7 +35,7 @@ export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=
    if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
    // onload can precede pixel decoding. Move this work out of the first
    // attack, but keep WebViews with absent/rejecting decode() usable.
-   if((files===artwork.canvas||files.keeper)&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
+   if((files===artwork.canvas||files.keeper||files.fire)&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
    images[name]=img
   }catch{
    img.removeAttribute('src')

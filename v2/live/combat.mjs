@@ -45,18 +45,33 @@ export function nextTeam(r){
 }
 export function chooseTeam(r,team){
  if(r.prize||!lineups(r).includes(team))throw Error('Nedostupná zostava')
- const next={...r,team,choosing:false,selected:null,out:null,filter:null,page:0,replacing:false}
+ const {options,choosing,...offer}=r
+ const next={...offer,team,selected:null,out:null,filter:null,page:0,replacing:false}
  next.healed=nextTeam(next).pool.slice(0,3).map(h=>h.hp)
  return next
 }
+// Preserve the winning team whenever possible. A fallen hero sits out
+// first. If the recipient needs a slot, rest the lowest relative HP.
+function directReward(r){
+ if(!r.unlocked)return chooseTeam(r,0)
+ const pool=recovered(r).pool
+ const score=i=>parties[i].reduce((s,h)=>s+(h===3?0:r.before[h]/pool[h].max),0)
+ const legal=lineups(r).sort((a,b)=>score(b)-score(a)||a-b)
+ const base=legal.includes(0)?0:legal[0]
+ const ids=pool.map((_,i)=>i).filter(h=>legal.some(i=>parties[i].includes(h)))
+ const teams={}
+ for(const h of ids)teams[h]=parties[base].includes(h)?base:legal.find(i=>parties[i].includes(h))
+ return {...chooseTeam(r,base),options:{base,ids,teams}}
+}
 export function finish(run){
- if(!run.s.boss&&!run.s.b&&!run.reward){
+ if(run.s.boss||run.s.b||run.reward?.prize)return run
+ if(!run.reward){
   const r=prize.open({seed:run.seed,won:true,hp:run.s.life})
-  if(run.rescue==='Elixir'){
-   r.unlocked=true;r.choosing=true
-   r.healed=recovered(r).pool.slice(0,3).map(h=>h.hp)
-  }else r.healed=nextTeam(r).pool.map(h=>h.hp)
-  run.reward=r
+  if(run.rescue==='Elixir')r.unlocked=true
+  run.reward=directReward(r)
+ }else if(run.reward.choosing){
+  // v15/v16 saved while waiting for the removed squad picker.
+  run.reward=directReward(run.reward)
  }
  return run
 }

@@ -6,6 +6,7 @@ import {S,windowAt as W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,ta
 
 const both=[-1,1]
 export function garden(g,a,p,t){
+ const clock=a.flow??t
  if(t<=0||t>=a.duration)return
  const h=source(p),center=teamPoint(a,[836,214+7*cos(4.21*t)])
  const charge=W(t,.081,.873,1.976,2.526)
@@ -19,7 +20,7 @@ export function garden(g,a,p,t){
   g.save();g.globalAlpha*=charge
   shine(g,h,109,lime,.55)
   for(const j of both){
-   const f=z=>add(curve(h,base,z,22,-40),point(z*11+j*PI/2-t*4.38,34*sin(z*PI)))
+   const f=z=>add(curve(h,base,z,22,-40),point(z*11+j*PI/2-clock*4.38,34*sin(z*PI)))
    stream(g,f,1+S(t,1.099,1.897),12,j>0?mint:lime,1,7*t)
   }
   drop(g,base,39*W(t,.132,.49,.803,1.21),t)
@@ -32,7 +33,7 @@ export function garden(g,a,p,t){
  const width=196+255*S(t,.579,1.776)+239*expand
  const layers=[]
  for(const j of both)for(let band=0;band<2;band++){
-  const theta=t*(band?3.77:-3.86)+j*PI/2+band*.455
+  const theta=clock*(band?3.77:-3.86)+j*PI/2+band*.455
   const side=band?1:-1
   const fn=z=>{
    const yaw=theta+(z-1)*3.64*side
@@ -46,13 +47,13 @@ export function garden(g,a,p,t){
  function ring({fn,z,band,j,theta},opacity){
   if(growth<.01||opacity<.001)return
   g.save();g.globalAlpha*=opacity*growth*(.789+.21*z)
-  stream(g,fn,1,band?10:17,band?lime:mint,1,t*18)
+  stream(g,fn,1,band?10:17,band?lime:mint,1,clock*18)
   for(let m=0;m<8;m++){
    const k=1-m*.116,b=fn(k),heading=theta+(k-1)*3.64*(band?1:-1)
    const d=fn(k+.01)
    const angle=Math.atan2(d[1]-b[1],d[0]-b[0])
    const o=add(b,point(angle+(m%2?1.52:-1.6),22+9.3*sin(7*t+m)))
-   leaf(g,o,(8+15*k)*growth,angle+.33*j,heading+t*4,m===3)
+   leaf(g,o,(8+15*k)*growth,angle+.33*j,heading+clock*4,m===3)
    if(m%3===0)glint(g,o,13+7*k,m?lime:sun)
   }
   glint(g,fn(1),32,mint)
@@ -67,8 +68,8 @@ export function garden(g,a,p,t){
    ribbon(g,branch,u+S(t,1.611,2.321),8,lime,.96)
   }
   for(const l of layers)ring(l,1-S(l.z,-.24,.24))
-  pollen(g,[839,420],t*.922,64,317,431)
-  pool(g,add(center,[0,94]),176*growth,t,.93,2)
+  pollen(g,[839,420],clock*.922,64,317,431)
+  pool(g,add(center,[0,94]),176*growth,clock,.93,2)
   g.restore()
  }
  if(hold>0){
@@ -77,9 +78,9 @@ export function garden(g,a,p,t){
   for(const side of both)for(let j=0;j<7;j++){
    const f=j/6,angle=side*(.83+f*.789)+PI/2
    const z=add(center,point(angle,71+51*f+4*sin(9*t+j)))
-   leaf(g,z,30+17*cos(j*.63+.36),angle+.44*side,t*2+j*.96,j===3)
+   leaf(g,z,30+17*cos(j*.63+.36),angle+.44*side,clock*2+j*.96,j===3)
   }
-  drop(g,center,r,t,true,.034*sin(t*4.2),2)
+  drop(g,center,r,clock,true,.034*sin(clock*4.2),2)
   glint(g,add(center,[-r*.49,-r*.45]),42+9*sin(17*t),mint)
   glint(g,add(center,[0,-1.27*r]),42,lime)
   g.restore()
@@ -117,7 +118,7 @@ export function garden(g,a,p,t){
      leaf(g,flow(v),21*sin(v*PI),-PI/2+side*cos(v*PI),t*6+n,n===4)
     }
    }
-   pollen(g,[x,571],t*1.574,29,346,146,.92)
+   pollen(g,[x,571],clock*1.574,29,346,146,.92)
    g.restore()
   }
  }
@@ -149,7 +150,7 @@ export function receive(g,a,p,t){
    pool(g,[x,565+dy],(55+86*S(dt,-.11,.217))*intensity,t,k,a.rank)
    burst(g,d,dt,120*intensity,ult?37:16,lime,ult?.623:.442)
    shine(g,d,139*intensity,mint,k*.51)
-   pollen(g,[x,547+dy],t*1.647,ult?23:19,321,103,k)
+   pollen(g,[x,547+dy],(a.flow??t)*1.647,ult?23:19,321,103,k)
    const u=S(dt,0,.583)
    for(let j=0;j<3;j++){
     const c=[x+(j-1)*87,489+dy+34*cos(3*j)-u*(139+28*j)]

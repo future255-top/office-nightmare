@@ -108,6 +108,15 @@ export function prepared({floor,rig,packed}){
  for(const key of ['dragon','man','a','e'])layers[key]=Object.fromEntries(Object.entries(packed[key]).map(([name,data])=>[name,tile(data)]))
  return layers
 }
+// A paid action can publish several states in a single burst (damage,
+// then each burning stack). Equality here concerns the displayed hand,
+// hero bars and meter, not the identity of the resolved rules object.
+const same=(a,b)=>a===b||a.length===b.length&&a.every((n,i)=>n===b[i])
+function sameTray(a,b){
+ return !over(a)&&!over(b)&&a.e===b.e&&a.loan===b.loan&&a.charge===b.charge&&a.fired===b.fired&&
+  a.pile.length===b.pile.length&&a.discard.length===b.discard.length&&
+  same(a.life,b.life)&&same(a.sh,b.sh)&&same(a.hand,b.hand)
+}
 export function display(make,Path,art,layers){
  const l=prepared(art)
  const full=!!(art.keeper&&art.down&&art.room)
@@ -130,7 +139,7 @@ export function display(make,Path,art,layers){
    v.drawImage(art.victory,0,0)
    bars(v,r.prize?r.healed:r.before,a.life)
    panel(v,set,r)
-   if(!r.choosing&&r.before.includes(0)){
+   if(r.before.includes(0)){
     const info=nextTeam(r)
     block(v,355,442,958,67,'Núdzová pomoc',info.party.map(i=>{const n=info.give[i];return names[i]+" "+info.pool[i].hp+"/"+(info.pool[i].wound?Math.ceil(info.pool[i].max*.75):info.pool[i].max)+(n?" (−"+n+")": info.pool[i].wound?" (zranenie)":"")}).join('   ·   '))
    }
@@ -176,16 +185,23 @@ export function display(make,Path,art,layers){
   // An insufficient-energy notice queued during a spell first becomes
   // visible when that spell ends, even if the underlying hand is unchanged.
   const info=a?null:ui.info
-  const changed=!last||last.s!==s||last.next!==ui.next||last.key!==ui.key||
+  const invalid=!last||last.next!==ui.next||last.key!==ui.key||
    last.ult!==ui.ult||last.info!==info||last.reward!==run.reward||last.ctx!==ui.ctx||last.field!==ui.ctx.field
-  const hit=!changed&&(hp!==last.hp||ward!==last.ward)
+  const partial=!invalid&&last.s!==s&&a&&a===last.fx&&!a.strike&&!ui.key&&ui.ult===null&&
+   !run.reward&&sameTray(last.s,s)
+  const changed=invalid||last.s!==s&&!partial
+  const hit=!changed&&(partial||hp!==last.hp||ward!==last.ward)
   if(changed){
    v.save();hud(ui,s,hp,ward);v.restore()
-   last={s,hp,ward,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
+   last={s,hp,ward,fx:a,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
   }else if(hit){
-   v.save();v.beginPath();v.rect(0,0,W,79);v.clip()
-   header(s,ui.ctx.a,hp,ward);v.restore()
-   last.hp=hp;last.ward=ward
+   v.save();v.beginPath();v.rect(0,0,W,79)
+   if(partial&&!same(last.s.fire,s.fire)){
+    v.clearRect(970,80,183,55)
+    v.rect(970,80,183,55)
+   }
+   v.clip();header(s,ui.ctx.a,hp,ward);v.restore()
+   last.s=s;last.hp=hp;last.ward=ward
   }
   // Fixed small overlays are an optimisation for the default camera only.
   const movable=!!a?.field

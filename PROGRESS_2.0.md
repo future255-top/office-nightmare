@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
+
+Pred úpravami vznikla vetva `backup/v2-before-v17-tempo-e7d7968e`. Pred zápisom sa pripojil nezávislý záznam o príbehu R4 a pribudla záloha `backup/v2-before-v17-merge-c3375948`. [Súkromná v17.0](docs/PWA_V17.md) je nasadená vo vydaní `v17.0-3c017b40aa87cc` z revízie `12e8a5acb832`. V kampani sa po Hydre vyberá bonus bez okna zostavy. Záchrana, odmeny aj už uložené partie majú otestované prechody. Príbehový návrh R4 sa nenasadil.
+
+Overených 170 testov, 39 akcií kontrolného súboja za 145 s čistého času animácií oproti pôvodným 72,5 s a 248 súborov v simulácii bez siete. V Chrome otestované potvrdenie Emberinej ulti cez bossa a prechod od Hydry cez odmenu pre Elixir ku Keeperovi. Ďalej overiť na reálnom Androide aj po zachytení obrazovky.
+
 ## 2026-12-30 – 8A · Prvá záchrana R4
 
 Záloha pred zápisom `backup/v2-before-8a-02-r4-e7d7968e`. [Súkromný návrh 02 R4](docs/8A_PLAN_SCEN.md) obsahuje celý film (96 s, 2 304 snímok pri 24 snímkach za sekundu), interaktívny náhľad, nový čelný obraz Hydry a zdroje. Namiesto krátkeho prestrihu pri 0:40 je replika „Áno.“ Posledný záber sme predĺžili z 5,75 s na 12,75 s a podľa neho upravili hudbu a dych.

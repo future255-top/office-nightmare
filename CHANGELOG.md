@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
+
+- [Súkromná HTML hra v17.0](docs/PWA_V17.md) prechádza od porazenej Hydry rovno k výberu bonusu. Okno zostavy aj medzikrok v skúšobných súbojoch boli odstránené. Koncový výsledok je v priestore kariet. Ukazovateľ výkonu je vpravo hore.
+- Spoločné časovanie predlžuje bojové animácie hrdinov, Hydry aj Keepera na dvojnásobok. Chráni okamih vypustenia a zásahu, odraz, obnovu aj koniec pádu.
+- Kolaps serverovne využíva vopred načítané časti, spoločné vykreslenie častíc rovnakej farby a čiastočnú aktualizáciu rozhrania. Uloženia aj pôvodné audio a grafika ostali zachované.
+
 ## 2026-12-30 – 8A · Prvá záchrana R4
 
 - V samostatnom náhľade 02 Chronos odpovedá textom po otázke Aegis. Záber na dlaň ostáva pri siedmich svetlách po potvrdení výberu.

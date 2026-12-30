@@ -20,7 +20,9 @@ export function victory(seed=13){
  assert(result.win)
  return {seed,won:result.win,hp:result.life}
 }
-// The winning formation stays on the podium. The next party is selected before rewards.
+// The winners stay on the podium. A live rescue may supply more eligible
+// recipients than active slots. Simulations with fixed parties stay unchanged.
+export const recipients=s=>s.options?.ids??active(s)
 export function open({seed,won,hp},team=0,saved=null){
  assert(won&&Number.isInteger(seed)&&seed>0)
  assert(Number.isInteger(team)&&parties[team]&&(team===0||saved==='elixir'))
@@ -31,10 +33,12 @@ export const entryHP=s=>active(s).map(h=>s.healed[h])
 export function pages(s){
  if(s.filter!==null)return [byHero(s.filter)]
  // Each page offers one NEW and three upgrades, one per hero.
- const [left,centre,right]=active(s)
+ const team=parties[s.options?.base??s.team]
+ const [left,centre,right]=team
+ const extra=recipients(s).filter(id=>!team.includes(id))
  return [centre,left,right].map((h,i)=>[
   slotsFor(centre)[i],newFor(h),slotsFor(left)[i],slotsFor(right)[(i+1)%3]
- ])
+ ]).concat(extra.map(byHero))
 }
 export function candidates(s){
  assert(s.replacing&&s.selected&&!byKey.get(s.selected).starter)
@@ -56,10 +60,10 @@ export function preview(s){
 export function act(s,type,key){
  // Pure transitions. A committed choice consumes the only claim for this victory.
  if(s.prize)return s
- const empty={selected:null,replacing:false,out:null}
+ const empty={team:s.options?.base??s.team,selected:null,replacing:false,out:null}
  switch(type){
   case 'filter':
-   assert(!s.replacing&&(key===null||active(s).includes(key)))
+   assert(!s.replacing&&(key===null||recipients(s).includes(key)))
    return {...s,...empty,filter:key,page:0}
   case 'page':{
    assert(!s.replacing&&(key===1||key===-1))
@@ -68,7 +72,7 @@ export function act(s,type,key){
   }
   case 'select':
    assert(!s.replacing&&pages(s)[s.page].includes(key))
-   return {...s,...empty,selected:key}
+   return {...s,...empty,selected:key,team:s.options?.teams[owner(key)]??s.team}
   case 'replace':
    assert(!s.replacing&&s.selected&&!byKey.get(s.selected).starter)
    return {...s,replacing:true}

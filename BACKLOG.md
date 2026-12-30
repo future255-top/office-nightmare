@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.10 · Odmena po Hydre, tempo súbojov a výkon Ember
+
+- [x] Odobrať voľbu zostavy po Hydre, ponechať výber jednej odmeny a ošetriť staršie uloženie pred zrušeným oknom. Zachovať ukazovateľ výkonu vpravo hore.
+- [x] [Predĺžiť všetky bojové akcie oboch strán na dvojnásobok](docs/PWA_V17.md) so svižným kontaktom vrátane premeny a oboch pádov. Predpripraviť grafiku ohňa a odstrániť zbytočné prekresľovanie pri výbuchu.
+- [ ] V Chrome na fyzickom telefóne posúdiť tempo, plynulosť prvého Kolapsu serverovne proti obom bossom a správanie po snímke obrazovky. Pri ďalšom teste si všimnúť aj to, či pravidlo nástupu Elixir po výbere bonusu hráčovi vyhovuje.
+
 ## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
 
 - [x] [Rozdeliť príbeh na 19 častí](docs/8A_PLAN_SCEN.md), overiť hudbu a podklady. Pripraviť samostatný návrh 02 R3 s celým filmom a interaktívnym výberom v ZIPe.

@@ -76,29 +76,29 @@ export function archiveCrest(g,o,s,T,t){
  glint(g,[0,101],37)
  g.restore();g.restore()
 }
-function pull(g,o,t,[x,y]=[feet[0],572]){
+function pull(g,o,t,[x,y]=[feet[0],572],flow=t){
  const v=W(t,0,.472,.982,1.52)
  if(!v)return
  g.save();g.globalAlpha*=v
- floor(g,x,y-10,153,v,t*1.25,2)
+ floor(g,x,y-10,153,v,flow*1.25,2)
  // Accretion from the floor and the outer room, not from either other hero.
  for(let i=0;i<62;i++){
-  const f=(t*(.86+.56*N(i+2))+N(i+26))%1
+  const f=(flow*(.86+.56*N(i+2))+N(i+26))%1
   const side=i%2?-1:1
   const origin=i%3?[o[0]+side*(102+345*N(i+43)),520+43*N(i)]:[o[0]+side*(182+141*N(i)),112+131*N(i+230)]
   const F=q=>curve(origin,o,q,side*52,side*44)
   const x=F(f),a=sin(PI*f)
   if(i%5===0){
    ribbon(g,F,f,1.9,blue,.38)
-   gem(g,x,6.7*a,t*5,i*.74,i%4===0)
+   gem(g,x,6.7*a,flow*5,i*.74,i%4===0)
   }else{
    stroke(g,[F(Math.max(0,f-.078)),x],rgb(ice,a*.797),1.37)
    flash(g,x,a*(2+3*N(3*i)),'#e0ffff')
   }
  }
  for(let i=0;i<3;i++){
-  g.save();g.translate(...o);g.rotate(.75*i-.91+t*.85)
-  const r=(102-10*i)*(1-.32*S(t,.5,1.08)),a=i*2.31+t*6
+  g.save();g.translate(...o);g.rotate(.75*i-.91+flow*.85)
+  const r=(102-10*i)*(1-.32*S(t,.5,1.08)),a=i*2.31+flow*6
   arc(g,0,0,r,r*.44,'#33b4ff9b',2.1)
   arc(g,0,0,r,r*.44,'#e2ffff',2.34,a,a+1.36)
   glint(g,[r*cos(a),r*.44*sin(a)],17)
@@ -108,7 +108,7 @@ function pull(g,o,t,[x,y]=[feet[0],572]){
 }
 export function inscription(g,p,a,t){
  const o=source(p),center=teamPoint(a,[817,239+6*sin(3*t)])
- pull(g,o,t,p.points?.base)
+ pull(g,o,t,p.points?.base,a.flow)
  const v=S(t,.71,1.548),up=q=>curve(o,center,q,-24,-74),z=up(v)
  if(t>.71&&t<1.78)ribbon(g,up,v+.51*S(t,1.548,1.78),20,blue,.49)
  const ready=S(t,.977,1.731),unfold=S(t,1.15,2.067)
@@ -138,7 +138,7 @@ export function inscription(g,p,a,t){
  if(hold>0){
   g.save();g.globalAlpha*=hold
   if(!ready||ready<1)gem(g,z,(12+49*S(t,.5,1.08))*(1-ready),4*t)
-  archiveCrest(g,z,(.918+swell+.058*cast)*ready,unfold,t)
+  archiveCrest(g,z,(.918+swell+.058*cast)*ready,unfold,a.flow??t)
   g.restore()
  }
  const scatter=W(t,1.47,1.936,2.73,3.157)
@@ -151,7 +151,7 @@ export function inscription(g,p,a,t){
    const m=F(cast)
    if(t>2.101&&t<2.71)ribbon(g,F,cast+S(t,2.48,2.71)*.441,10,blue,.44)
    aura(g,m,52,blue,.7)
-   gem(g,m,21+6*(i===1)+5*cast,t*3+i*1.12)
+   gem(g,m,21+6*(i===1)+5*cast,(a.flow??t)*3+i*1.12)
    glint(g,add(m,[0,-23]),17)
   }
   g.restore()

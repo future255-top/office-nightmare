@@ -61,11 +61,12 @@ export function gesture(a,plan,t){
   light:1-W(d,begin,-1.227,.129,.538)
  }
 }
+import {elapsedAt} from '../../live/tempo.mjs'
 export function tracks(a,plan,clock){
  if(!plan.rays.length)return []
- const instant=clock+a.impact
+ const instant=clock+elapsedAt(a,a.impact)
  const p=frame(a,plan,a.impact,instant)
- const from=d=>a.field?.source??pose(instant+d,gesture(a,plan,a.impact+d),a.field).palm
+ const from=d=>a.field?.source??pose(clock+elapsedAt(a,a.impact+d),gesture(a,plan,a.impact+d),a.field).palm
  const end=plan.rays.map(r=>{
   const {head,spell}=sockets(p,a,r.slot)
   return {r,hit:contact(p,a,r),spell,feet:feetAt(a,r.slot),mark:plus(head,[0,-111])}

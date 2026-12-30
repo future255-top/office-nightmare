@@ -4,6 +4,7 @@ import {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI
   zero,rgb,glint,line,arc,curve} from './a37-jewels.mjs'
 export {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI,
   zero,rgb,glint,line,arc,curve}
+import {tongue,ash} from '../../v2/live/fire-plates.mjs'
 export const red='255,29,2',flame='255,81,1',gold='255,164,9',sun='255,222,107'
 export function shine(g,p,r,k=1){
  if(r<.1||k<.002)return
@@ -20,17 +21,18 @@ export function sparkle(g,p,r,aspect=1){
  flash(g,zero,r*.267,'#ffffff')
  g.restore()
 }
-export function fire(g,o,r,t,grade=1,tilt=0){
+export function fire(g,o,r,t,grade=1,tilt=0,sheet=null,baking=false){
  if(r<.36)return
  const hot=grade===2
  g.save();g.translate(...o);g.rotate(tilt);g.scale(r,r)
  g.lineJoin='round'
- shine(g,[0,-.6],1.68)
+ if(!baking)shine(g,[0,-.6],1.68)
+ if(sheet){tongue(g,sheet,t,hot);g.restore();return}
  // Curved fronts with sharp tips. The back tongues lead the illuminated fold.
  for(const j of [0,1,2,3,4]){
   const side=[-1,1,1,-1,1][j],h=[1.43,1.68,2.4,1.61,1.88][j]
   const u=t*6.7+j*2.39,x=[-.46,.48,-.035,-.33,.16][j]
-  const lean=.17*sin(u*.71)+side*(j===2?-.21:.26)
+  const lean=.17*sin(u*(baking?2/3:.71))+side*(j===2?-.21:.26)
   const width=[.42,.47,.59,.409,.362][j]
   const c=[x*.265,.64],P=[x+lean,-h-.209*sin(u)]
   const q=(dx,y)=>[x*.78+side*dx,y]
@@ -54,11 +56,12 @@ export function fire(g,o,r,t,grade=1,tilt=0){
  if(hot)flash(g,[0,.148],.55,'#ffffff')
  g.restore()
 }
-export function flicker(g,o,w,h,t,n=19,speed=1){
+export function flicker(g,o,w,h,t,n=19,speed=1,sheet=null,baking=false){
  if(w<.24||h<1)return
+ if(sheet){ash(g,sheet,o,w,h,t,speed,n);return}
  g.save();g.globalCompositeOperation='lighter'
  for(let i=0;i<n;i++){
-  const a=((N(i+21)+t*speed*(.67+N(31+i)*.86))%1+1)%1
+  const a=((N(i+21)+t*speed*(baking?1:.67+N(31+i)*.86))%1+1)%1
   const p=[o[0]+w*((2*N(i+34)-1)*(.51+a*.66)+.144*sin(i+6*a)),o[1]-h*a]
   const size=(1.34+N(17+i)*3.54)*sin(PI*a)
   const q=add(p,[size*sin(i),-size*2.5])
@@ -110,16 +113,30 @@ export function spurt(g,o,dt,r,count=31,span=.52){
  if(k<.0005)return
  g.save();g.translate(...o);g.globalAlpha*=k
  shine(g,zero,r*(.42+.5*k),k)
+ // Keep all individual trajectories, with one filled path per colour.
+ const scale=r*(1-(1-v)**3),fall=r*.365*v*v,len=1.17+k*4.9
+ const fragments=[]
  for(let i=0;i<count;i++){
   const f=N(i+617),d=2.4*i+N(i+34)*.341
-  const speed=.343+.841*N(i+70)
-  const [x,y]=point(d,r*speed*(1-(1-v)**3))
+  const distance=scale*(.343+.841*N(i+70)),rotation=d+v*(f-.5)*2
   const size=Math.max(1,r*.029)*(.4+f*1.44)
-  const length=size*(1.17+k*4.9)
-  g.save();g.translate(x,y*.899+r*.365*v*v);g.rotate(d+v*(f-.5)*2)
-  path(g,[[length*.65,0],[0,size],[-length,0],[size*.24,-size]],i%2?'#ff7504':'#ffb30c')
-  path(g,[[length*.65,0],[0,size],[-length*.648,0]],i%4?'#ffe361':'#ffffff')
-  g.restore()
+  fragments.push({x:distance*cos(d),y:distance*sin(d)*.899+fall,
+   dx:size*cos(rotation),dy:size*sin(rotation)})
+ }
+ for(let layer=0;layer<4;layer++){
+  g.beginPath()
+  for(let i=0;i<count;i++){
+   if(layer<2?i%2!==layer:2+Number(i%4===0)!==layer)continue
+   const {x,y,dx,dy}=fragments[i]
+   const back=layer<2?len:len*.648
+   g.moveTo(x+len*.65*dx,y+len*.65*dy)
+   g.lineTo(x-dy,y+dx)
+   g.lineTo(x-back*dx,y-back*dy)
+   if(layer<2)g.lineTo(x+.24*dx+dy,y+.24*dy-dx)
+   g.closePath()
+  }
+  g.fillStyle=['#ffb30c','#ff7504','#ffe361','#ffffff'][layer]
+  g.fill()
  }
  g.globalCompositeOperation='lighter'
  aura(g,zero,r*.651,gold,.784*k)

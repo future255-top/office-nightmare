@@ -228,6 +228,7 @@ export function partyStage(make,l,art,face,isolated=false){
    g.restore()
   }
   if(a){
+   v.flow=a.tempo?.real(t)??t
    g.save()
    switch(a.family){
     case 'shield':
@@ -238,7 +239,9 @@ export function partyStage(make,l,art,face,isolated=false){
      }
      break
     case 'time':channel(g,q,v,t,face,false);break
-    case 'fire':ignite(g,q,v,t);break
+    case 'fire':
+     v.sheet=art.fire
+     ignite(g,q,v,t);break
     case 'water':
      if(a.motif==='garden'){
       g.fillStyle='rgba(0,12,23,'+.635*W(t,.027,.91,2.095,3.376)+')';g.fillRect(0,79,1672,507)

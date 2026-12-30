@@ -15,7 +15,7 @@ const pct=(v,base)=>100*v/base+'%'
 export function imageBoard(root,art,book){
  root.className='image142'
  let stamp='',mode=null
- let team,ui,glow,group,xs,dx,dy,enemy
+ let team,ui,glow,group,xs,dx,dy,enemy,counter
  function place(parent,cls,x,y,w,h,str,pt=27){
   const n=document.createElement('div')
   n.className=cls
@@ -115,9 +115,9 @@ export function imageBoard(root,art,book){
   })
   if(r){
    prizes(r)
-   if(!r.choosing&&r.before.includes(0)){
+   if(r.before.includes(0)){
     const info=nextTeam(r)
-    text(357,483,974,64,'Núdzová pomoc  ·  '+info.pool.slice(0,3).map((p,i)=>names[i]+' '+p.hp+' HP').join('   ·   '),25)
+    text(357,483,974,64,'Núdzová pomoc  ·  '+info.party.map(i=>names[i]+' '+info.pool[i].hp+' HP').join('   ·   '),25)
    }
    return
   }
@@ -133,7 +133,7 @@ export function imageBoard(root,art,book){
    text(795+dx,209+dy,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'16.0  ·  Snímky  Ⅱ',22)
+  counter=text(1356,92,292,42,view.reduced?'Bez pohybu  Ⅱ':'17.0  ·  Snímky  Ⅱ',19)
   if(target==='boss')text(489+dx,357+dy,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
@@ -222,7 +222,7 @@ export function imageBoard(root,art,book){
   // Browser animation time must stop with the game, including while loading.
   if(fx&&!reduce)glow.style.setProperty('--time143',-t+'s')
  }
- function paint(view,t){
+ function paint(view,t,fps){
   const {run,fx}=view
   const next=run.reward?'reward':run.s.b+'-'+(run.team||0)
   if(mode!==next||group.field!==(fx??view.ctx).field)field(next,view)
@@ -236,6 +236,7 @@ export function imageBoard(root,art,book){
   }
   const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,s.sh,s.life,s.e,s.fire,view.reduced])
   if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
+  if(counter&&!view.reduced&&!run.reward&&fps&&fps!==counter.textContent)counter.textContent=fps
   effects(fx,t,view.reduced)
  }
  paint.waiting=()=>!!movie?.waiting()

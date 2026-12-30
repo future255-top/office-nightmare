@@ -58,12 +58,12 @@
 .live14 .overlay145{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .live14 canvas[hidden]~.overlay145{display:none}
 .live14 .overlay145 canvas{position:absolute;inset:0;pointer-events:none}
-.live14 .fps145{position:absolute;left:1.5%;top:9.78%;width:14.65%;height:4.25%;background:#061730e8;color:#daeeff;border:.1cqw solid #c38d44;display:grid;place-items:center;white-space:nowrap;z-index:1;font:600 1.24cqw system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.live14 .fps145{position:absolute;right:1.5%;top:9.78%;width:14.65%;height:4.25%;background:#061730e8;color:#daeeff;border:.1cqw solid #c38d44;display:grid;place-items:center;white-space:nowrap;z-index:1;font:600 1.24cqw system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .live14 .fps145:empty{display:none}
 .live14 .long145{width:17.2%;font-size:1.12cqw}
 .menu-home .train15{bottom:calc(7% + 4 * clamp(32px,4.2cqw,66px));right:2%;font-size:clamp(10px,1.2cqw,18px);background-image:var(--r6-idle)}
 .menu-home .train15:hover,.live14 .tools15 button:hover{background-image:var(--r6-hot)}
-.live14 .tools15{position:absolute;z-index:2;right:1.2%;top:9.55%;display:flex;gap:.45cqw}
+.live14 .tools15{position:absolute;z-index:2;left:1.2%;top:9.55%;display:flex;gap:.45cqw}
 .live14 .tools15 button{width:9cqw;height:4.15cqw;font-size:1.32cqw}
 .live14 [hidden]{display:none!important}
 .panel14>section.lessons15{width:79%;padding:1.4cqw 2.2cqw;background:radial-gradient(ellipse at 50% 0,#173653,#07172cfb 57%,#040c1c);max-height:96%}
@@ -78,8 +78,7 @@
 .choices15 button{height:5cqw}
 .lessons15 footer{justify-content:center}
 .lessons15 footer button{width:21cqw;font-size:1.38cqw;height:4.85cqw}
-.lineup15 button{display:block;width:52cqw;margin:1.1cqw auto}
-.panel14 .test16 section{display:grid;grid-template-columns:repeat(3,1fr);gap:.65cqw;margin:1.55cqw auto}
-.panel14 .test16 section button{margin:0;width:100%;height:5.8cqw}
-.panel14 .test16 .measure16{background-image:var(--r6-hot)}
 .live14 .results16{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqh 1.4cqw;font-size:clamp(10px,1.36cqw,20px);color:#fff0bd;line-height:1.55}
+.panel14.outcome{inset:75% 0 0;background:#041329}
+.panel14.outcome>section{width:96%;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:0;box-shadow:none;background:none;border:none}
+.panel14.outcome button{margin:0}

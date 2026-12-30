@@ -1,5 +1,6 @@
 // The same timeline drives the game, reduced motion and the phone replay.
 // Damage is paid once by action(). Only the presentation can outlast the cast.
+import {choreography,elapsedAt} from './tempo.mjs'
 import {groupFor,bossShift} from './space.mjs'
 import {partyStage} from './party.mjs'
 import {plan as breath} from '../lab/a41/motion.mjs'
@@ -24,7 +25,11 @@ import {S,W} from '../../docs/simulations/a37-jewels.mjs'
 const moves=[[pressure,pressureScene],[overtime,overtimeScene],[signature,signatureScene]]
 export function timeline(raw,reduced=false){
  if(!raw)return null
- if(reduced)return {...raw,duration:.14,until:.14}
+ if(reduced){
+  const a={...raw,duration:.14,until:.14}
+  a.tempo=choreography(a,true)
+  return a
+ }
  const a=raw.strike?.special==='signature'?windup(raw):{...raw}
  const {before,after}=a
  a.until=a.duration
@@ -37,6 +42,7 @@ export function timeline(raw,reduced=false){
   a.phaseAt=a.duration
   a.until+=transformTime
  }
+ a.tempo=choreography(a)
  return a
 }
 function renderReply(art,runtime,fx,clock,ctx){
@@ -44,7 +50,7 @@ function renderReply(art,runtime,fx,clock,ctx){
  const take={a,run:{s:a.after},ctx,runtime,clock}
  if(!a.before.b){
   take.plan=breath(a)
-  return (g,t)=>runtime.volley(g,take,t,clock+t)
+  return (g,t)=>runtime.volley(g,take,t,clock+elapsedAt(a,t))
  }
  const [plan,paint]=moves[a.before.t]
  take.plan=plan(a)
@@ -71,7 +77,7 @@ export function encounter(make,Path,art,l,face){
   const falling=t>=a?.killAt,turning=t>=a?.phaseAt
   if(a?.strike&&!falling&&!turning){
    if(previous!==a){
-    reply=renderReply(art,runtime,a,time-t,ctx)
+    reply=renderReply(art,runtime,a,time-elapsedAt(a,t),ctx)
     previous=a
    }
    reply(g,t)

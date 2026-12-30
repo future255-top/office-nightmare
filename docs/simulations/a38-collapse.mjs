@@ -3,7 +3,8 @@ import {S,W,N,add,point,inter,path,stroke,linear,flash,aura,clamp,tau,cos,sin,PI
   zero,line,arc,curve,flame,gold,red,sun,shine,sparkle,fire,flicker,strip,spurt,emberRing} from './a38-fire.mjs'
 import {source,focus,sockets} from './a38-actions.mjs'
 
-function bay(g,p,width,h,turn,roll,heat,seq,t){
+import {drive} from '../../v2/live/fire-plates.mjs'
+export function bay(g,p,width,h,turn,roll,heat,seq,t){
  g.save();g.translate(...p);g.rotate(roll)
  const c=cos(turn),s=sin(turn),side=s>0?-1:1
  const V=(x,y,d)=>{
@@ -48,7 +49,7 @@ function bay(g,p,width,h,turn,roll,heat,seq,t){
  }
  g.restore()
 }
-export function tower(g,i,t,b){
+export function tower(g,i,t,b,sheet,flow=t){
  const d=i-1,seq=[5,6,5][i],s=S(t,.779+.117*Math.abs(d),1.645+Math.abs(d)*.16)
  const dt=t-2.48,k=W(t,.74,1.196,2.64,3.126)
  if(k<.004)return
@@ -56,9 +57,9 @@ export function tower(g,i,t,b){
  const z=1-Math.pow(1-s,2.76)
  const width=i===1?101:86,step=i===1?34:31
  const glow=W(t,1.16,2.214,2.485,2.956)
- const shake=glow*(1-S(t,2.52,2.82))*sin(t*84+i*3)
+ const shake=glow*(1-S(t,2.52,2.82))*sin(flow*84+i*3)
  g.save();g.globalAlpha*=k
- emberRing(g,x,y,122,k,t)
+ emberRing(g,x,y,122,k,flow)
  g.save();g.translate(x,y);g.scale(.831,1.76)
  aura(g,[0,-46],151,red,.42+glow*.52)
  aura(g,[0,16],61,flame,.619)
@@ -76,16 +77,34 @@ export function tower(g,i,t,b){
   const roll=d*(.117+.066*glow)+u*(spin-.5)*10+shake*.027
   const scale=(.57+.43*q)*(1-S(dt,.165+spin*.081,.53+spin*.11))
   if(scale<.044||q<.007)continue
-  bay(g,[px,py],width*scale,step*scale,turn,roll,heat,seq-n,t)
+  if(sheet)drive(g,sheet,[px,py],width*scale,step*scale,turn,roll,heat)
+  else bay(g,[px,py],width*scale,step*scale,turn,roll,heat,seq-n,t)
  }
  if(glow>0){
   g.save();g.globalAlpha*=glow
   for(const sign of [-1,1]){
    const h=38+25*glow
-   fire(g,[x+sign*64,y-9],h*.59,t+sign*i,1,sign*.138)
-   flicker(g,[x+sign*58,y],39,268,t+i,24,1.03)
+   fire(g,[x+sign*64,y-9],h*.59,flow+sign*i,1,sign*.138,sheet)
+   flicker(g,[x+sign*58,y],39,268,flow+i+.19*sign,24,1.03,sheet)
   }
   g.restore()
+ }
+ g.restore()
+}
+// All segments on one circuit have the same pen. Stroke the entire
+// circuit once per glow layer instead of restarting four strokes per edge.
+function circuits(g,paths,colour,width){
+ if(!paths.length)return
+ g.save();g.globalCompositeOperation='lighter'
+ g.beginPath()
+ for(const path of paths){
+  g.moveTo(...path[0])
+  for(let j=1;j<path.length;j++)g.lineTo(...path[j])
+ }
+ for(const [scale,k] of [[6,.095],[2.25,.25],[1,.77],[.47,0]]){
+  g.strokeStyle=k?'rgba('+colour+','+k+')':'#faffffdd'
+  g.lineWidth=width*scale
+  g.stroke()
  }
  g.restore()
 }
@@ -100,6 +119,7 @@ function grid(g,o,b,t,[x0,y0]=[1232,572]){
  const F=u=>curve(o,root,u,31,0)
  const fall=S(t,.158,.51)
  strip(g,F,fall+.43*S(t,.41,.822),6.2,t,.63)
+ const lanes=[[],[]]
  for(const d of [-1,0,1])for(let n=0;n<3;n++){
   const lane=(n-1)*11
   const stop=q[0]+d*201+lane*2
@@ -110,7 +130,7 @@ function grid(g,o,b,t,[x0,y0]=[1232,572]){
    const h=clamp(u*5-i)
    if(h<=0)continue
    const c=inter(pts[i],pts[i+1],h)
-   line(g,[pts[i],c],red,n===1?1.31:.737)
+   lanes[+(n===1)].push([pts[i],c])
    if(h<1)sparkle(g,c,9,1.548)
   }
   if(u===1){
@@ -119,6 +139,7 @@ function grid(g,o,b,t,[x0,y0]=[1232,572]){
    }
   }
  }
+ circuits(g,lanes[0],red,.737);circuits(g,lanes[1],red,1.31)
  for(const sign of [-1,1])for(let j=0;j<4;j++){
   const x=q[0]+sign*(223+20*j),y=463+12*j
   const P=[[x,q[1]+7],[x+36*sign,y-27],[x+132*sign,y-27],[x+217*sign,y],[x+281*sign,y]]
@@ -131,24 +152,26 @@ function grid(g,o,b,t,[x0,y0]=[1232,572]){
  emberRing(g,x0-2,y0-10,164,1,t)
  g.restore()
 }
-function collapse(g,b,t,dt){
- if(dt<0||dt>1.044)return
+function collapse(g,b,t,dt,sheet,flow){
+ if(dt<0||dt>.78)return
  const k=1-S(dt,.058,.614),u=1-(1-clamp(dt/.711))**3
  const down=add(b,[-4,76])
  g.save();g.globalAlpha*=k
+ const cracks=[],edges=[]
  // Fractures propagate along the ground plane, away from the contact.
- for(let j=0;j<17;j++){
+ if(k>.001)for(let j=0;j<17;j++){
   const dir=j*2.4,r=(142+343*N(j+77))*u
   const P=Array.from({length:8},(_,m)=>{
    const a=dir+N(j*16+m)*.177
    const [x,y]=point(a,r*m/7)
    return add(down,[x,.255*y])
   })
-  line(g,P,red,4.24)
-  for(const i of [2,5])line(g,[P[i],add(P[i],point(dir-1,22))],flame,1.421)
+  cracks.push(P)
+  for(const i of [2,5])edges.push([P[i],add(P[i],point(dir-1,22))])
  }
+ circuits(g,cracks,red,4.24);circuits(g,edges,flame,1.421)
  emberRing(g,down[0],down[1],662*u,k,t)
- for(let i=0;i<18;i++){
+ if(k>.001)for(let i=0;i<18;i++){
   const idx=2.4*i+N(i+33)*.424
   const r=(83+N(i+24)*209)*(.43+.71*u)
   const p=point(idx,r)
@@ -158,7 +181,7 @@ function collapse(g,b,t,dt){
  }
  for(let j=0;j<9;j++){
   const x=b[0]+(j-4)*87*u,y=b[1]+63+cos(3*j)*27
-  fire(g,[x,y],(19+31*sin(j*4)**2)*k,t+j*.39,1,(j-4)*.165)
+  fire(g,[x,y],(19+31*sin(j*4)**2)*k,flow+j*.39,1,(j-4)*.165,sheet)
  }
  g.restore()
  g.save();g.globalAlpha*=.73
@@ -174,11 +197,12 @@ function collapse(g,b,t,dt){
 }
 export function meltdown(g,p,a,t){
  const o=source(p),b=focus(a,p),dt=t-a.hit
+ const {sheet,flow=t}=a
  if(t>3.64)return
  grid(g,o,b,t,p.points?.base)
  const v=S(t,1.248,2.423),drag=W(t,.783,1.611,2.388,2.739)
  const orbit=(sign,u)=>{
-  const theta=u*4.53+sign*PI/2+t*3.71
+  const theta=u*4.53+sign*PI/2+flow*3.71
   const r=(465-121*v)*(1-S(t,2.111,2.478))
   return add(b,[r*cos(theta),r*(.257*sin(theta)+.25*sign*cos(theta))])
  }
@@ -187,24 +211,24 @@ export function meltdown(g,p,a,t){
   for(const d of [-1,1])strip(g,q=>orbit(d,q),1,9.3,t,.789)
   g.restore()
  }
- for(const i of [0,2,1])tower(g,i,t,b)
+ for(const i of [0,2,1])tower(g,i,t,b,sheet,flow)
  const hold=W(t,.012,.67,2.38,2.525)
  if(hold>0){
   const u=S(t,1.968,a.hit),r=(21+23*S(t,.285,1.64)+18*S(t,1.964,2.306))*hold
   const F=q=>curve(o,b,q,-9,-64),c=F(u)
   if(u>0&&u<1)strip(g,F,u,28,t,.689,true)
-  const age=t*6
+  const age=flow*6
   for(let i=0;i<4;i++){
    const theta=i*PI/2+age
    const G=q=>add(c,point(theta+(q-1)*3,r*(1.07+.497*(1-q))))
    strip(g,G,1,6.52*hold,t,.861)
    sparkle(g,G(1),15*hold)
   }
-  fire(g,c,r,t,2,-.33*u)
+  fire(g,c,r,flow,2,-.33*u,sheet)
   sparkle(g,c,.662*r)
-  flicker(g,c,r*1.44,123,t,21,1.54)
+  flicker(g,c,r*1.44,123,flow,21,1.54,sheet)
  }
- collapse(g,b,t,dt)
+ collapse(g,b,t,dt,sheet,flow)
  for(const [i,n] of a.burn.entries()){
   const end=i===0?2.676:2.842,from=2.497
   const dest=sockets(p,a)[a.before.fire.length+i]
@@ -212,7 +236,7 @@ export function meltdown(g,p,a,t){
   const F=q=>curve(b,dest,q,(i?1:-1)*85,-91)
   if(t>from&&t<end+.165){
    strip(g,F,z+.49*S(t,end,end+.168),10,t,.471)
-   fire(g,F(z),27*(1-z*.79),t+i)
+   fire(g,F(z),27*(1-z*.79),flow+i,1,0,sheet)
   }
  }
 }

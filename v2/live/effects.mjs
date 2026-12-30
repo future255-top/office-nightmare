@@ -132,7 +132,7 @@ export function magic(g,p,a,t,face){
    break
   case 'loan':
    watch.ritual(g,p,t,a.rank,face)
-   if(!a.paths)a.paths=Array.from({length:a.refund},(_,i)=>watch.route(a,i,p.t-t))
+   if(!a.paths)a.paths=Array.from({length:a.refund},(_,i)=>watch.route(a,i,p.t-(a.tempo?.real(t)??t)))
    break
   case 'sum':bind(g,p,a,t);echoBeam(g,p,a,t);break
   case 'echo':glass.castEcho(g,p,a,t);echoBeam(g,p,a,t);break

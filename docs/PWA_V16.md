@@ -1,5 +1,7 @@
 # A4.9 · Dva súboje v súkromnej PWA v16.0
 
+Aktuálna verzia je [v17.0](PWA_V17.md). Postup s výberom trojice a skúšobným menu uvedený nižšie patrí k staršej verzii.
+
 ## Vstupy do hry
 
 V Chrome na šírku skontrolovať označenie v16.0. Pri aktualizácii nechať hru pripojenú na internet. Staré okná môžu do zatvorenia používať predchádzajúci balík. Netreba odinštalovať aplikáciu ani mazať dáta. Uloženie je miestne, v tom istom profile a na rovnakej adrese ako vo v15.0.

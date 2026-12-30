@@ -8,6 +8,8 @@ import {formation} from './cues.mjs'
 import {visibleState} from './presentation.mjs'
 import {handTap,ultiTap} from './input.mjs'
 import {trial,practices} from './practice.mjs'
+import {timeline} from './encounter.mjs'
+import {sheet} from './fire-plates.mjs'
 import {artwork} from './boot.mjs'
 import {W,H,display} from './display.mjs'
 const {createCanvas:make,loadImage,Path2D}=createRequire(import.meta.url)('@napi-rs/canvas')
@@ -27,14 +29,14 @@ if(!Number.isInteger(only)){
 }
 if(save)mkdirSync(save,{recursive:true})
 const art={packed:JSON.parse(readFileSync(resolve(dir,'rig-142.json')))}
-for(const [k,path] of Object.entries(artwork.canvas))art[k]=await loadImage(resolve(dir,path))
+for(const [k,path] of Object.entries({...artwork.canvas,fire:sheet}))art[k]=await loadImage(resolve(dir,path))
 cards()
 const render=display(make,Path2D,art)
 const canvas=make(1120,630),g=canvas.getContext('2d')
 g.scale(1120/W,630/H)
 let frames=0,casts=0,presses=0,teams=0
 function frame(ui,t,tag){
- g.save();render(g,ui,1.66+t,t);g.restore();frames++
+ g.save();render(g,ui,1.66+(ui.fx?.tempo.real(t)??t),t);g.restore();frames++
  // Force execution on deferred Skia surfaces, including runs without image output.
  assert.equal(g.getImageData(557,247,1,1).data[3],255,tag)
  if(tag&&save)writeFileSync(resolve(save,tag+'.jpg'),canvas.toBuffer('image/jpeg',93))
@@ -61,7 +63,7 @@ function tryCast(a,k,rank,team,hot=false){
  if(target==='ally')assert.equal(selected.aim,i)
  presses++
  frame(ui,-.1,prefix+'-start')
- const f=action(ctx,s,slot,i)
+ const f=timeline(action(ctx,s,slot,i))
  assert.equal(JSON.stringify(run),saved)
  assert.equal(f.hero,a)
  assert.equal(f.id,k==='ult'?'!'+a:k==='passive'?['v','a','h','l'][a]:k)
@@ -87,7 +89,7 @@ function tryCast(a,k,rank,team,hot=false){
  ui.reduced=true;frame(ui,.06);ui.reduced=false
  assert.equal(JSON.stringify(f.after),resolved)
  assert.equal(visibleState(run,f,f.duration).hp,f.after.boss)
- const end=action(ctx,f.after,'end')
+ const end=timeline(action(ctx,f.after,'end'))
  ui.fx=end;run.s=end.after
  if(r.passive){
   if(a===0)assert(end.remember)
@@ -122,7 +124,7 @@ if(only===3)for(let mask=1;mask<8;mask++){
  const r=dealt(1714,'Elixir')
  r.s.life=r.s.life.map((hp,i)=>mask&(1<<i)?hp:0)
  r.s.boss=0;finish(r)
- assert(r.reward.choosing)
+ assert(!r.reward.choosing&&r.reward.options)
  for(const i of lineups(r.reward)){
   const chosen=chooseTeam(r.reward,i)
   for(const [page,list] of prize.pages(chosen).entries())for(const key of list){

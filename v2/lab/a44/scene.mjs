@@ -3,6 +3,7 @@ import {guardUI} from '../../../docs/simulations/k25-hand.mjs'
 import {W as width,H} from '../../live/display.mjs'
 import {visibleState} from '../../live/presentation.mjs'
 import {interfaceLayer,registered} from '../a43/scene.mjs'
+import {elapsedAt} from '../../live/tempo.mjs'
 import {clockwork,displacement} from '../a43/keeper.mjs'
 import {roomLight} from '../a43/room.mjs'
 import {frame,age} from '../a42/motion.mjs'
@@ -47,7 +48,7 @@ export function response(art,take,move,routes,cast,foreground){
   return hud.get(s)
  }
  return function paint(g,t,reduced=false){
-  const time=reduced?1.6:clock+t
+  const time=reduced?1.6:clock+elapsedAt(a,t)
   const d=t-a.impact,{state:s}=visibleState(run,a,t)
   const p=frame(a,plan,t,time,reduced)
   const elapsed=a.slots.map((_,i)=>age(a,i,t,reduced))

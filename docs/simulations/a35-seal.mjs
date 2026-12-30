@@ -82,10 +82,10 @@ function bezel(g,t,r){
  }
  g.restore()
 }
-function orbit(g,d,t,r,front){
+function orbit(g,d,t,r,front,clock=t){
  const tilt=d*(.37+.10*cos(3.1*t))
  const project=(a,k=1)=>spin([r*k*cos(a),r*(.224+.022*sin(3*t))*sin(a)],[0,0],tilt)
- const phase=d*(t*2.7+S(t,1.72,release)*.97)
+ const phase=d*(clock*2.7+S(t,1.72,release)*.97)
  for(let i=0;i<48;i++){
   const a=(front?0:PI)+i*PI/48,b=a+PI/48
   const p=project(a),q=project(b)
@@ -129,10 +129,10 @@ export function core(g,o,t,a,size,ang){
  g.globalCompositeOperation='lighter'
  aura(g,[0,0],178+level*11,ruby,.67)
  g.globalCompositeOperation='source-over'
- for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),false)
+ for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),false,a.flow)
  if(a.power){
   const strength=S(t,.8,1.45)*(1-S(t,release,release+.155))
-  g.save();g.globalAlpha*=strength;g.rotate(-ang-t*1.6)
+  g.save();g.globalAlpha*=strength;g.rotate(-ang-(a.flow??t)*1.6)
   for(let n=0;n<level;n++){
    const r=125+n*14
    g.strokeStyle=n?"#ffffc8":"#ff9348";g.lineWidth=n?2:3
@@ -142,8 +142,8 @@ export function core(g,o,t,a,size,ang){
   g.restore()
  }
  bezel(g,t,.92+level*.04)
- jewel(g,[0,0],49,t,-.2*(1-S(t,.89,1.65)))
- for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),true)
+ jewel(g,[0,0],49,a.flow??t,-.2*(1-S(t,.89,1.65)))
+ for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),true,a.flow)
  for(const link of a.links??[]){
   const left=link.side<0
   const k=S(t,left?1.01:1.22,left?1.24:1.45)*(1-S(t,release-.04,release+.19))

@@ -4,6 +4,8 @@ import {createRequire} from 'node:module'
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {cards,context,dealt,action} from './combat.mjs'
+import {trial} from './practice.mjs'
+import {timeline} from './encounter.mjs'
 import {artwork} from './boot.mjs'
 import {display,W,H} from './display.mjs'
 import {battleLayers} from './layers.mjs'
@@ -65,4 +67,21 @@ assert(stripe(135,28).some(n=>n!==0))
 ui.info=null;frame(0)
 assert(stripe(150,300).every(n=>n===0))
 assert.deepEqual([layers.hud.width,layers.hud.height],[1920,1080])
-console.log({warm,handStableAtImpact:true,damageCleared:true,loanCleared:true})
+const fire=trial(2,'ult')
+ui.run=fire.run;ui.ctx=context(ui.run)
+ui.fx=timeline(action(ui.ctx,ui.run.s,fire.slot));ui.run.s=ui.fx.after
+frame(0)
+const paid=stripe(812,256),initialHp=stripe(0,88)
+let redraws=0
+const clear=hud.clearRect.bind(hud)
+hud.clearRect=(x,y,w,h)=>{if(y+h>703)redraws++;clear(x,y,w,h)}
+frame(ui.fx.at)
+assert(!stripe(0,88).equals(initialHp))
+frame(2.69)
+const one=stripe(94,57)
+assert(one.some(n=>n>0))
+frame(2.86)
+assert(!stripe(94,57).equals(one))
+assert(stripe(812,256).equals(paid))
+assert.equal(redraws,0)
+console.log({warm,handStableAtImpact:true,damageCleared:true,loanCleared:true,fireTrayRedraws:redraws})

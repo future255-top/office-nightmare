@@ -60,8 +60,9 @@ function arcPoint(o,a,b,c,u){
  const v=1-u
  return [0,1].map(i=>v*v*v*o[i]+3*v*v*u*a[i]+3*v*u*u*b[i]+u*u*u*c[i])
 }
+import {elapsedAt} from '../../live/tempo.mjs'
 export function tracks(a,plan,clock){
- const t=a.impact,time=clock+t,p=frame(a,plan,t,time)
+ const t=a.impact,time=clock+elapsedAt(a,t),p=frame(a,plan,t,time)
  const joint=pose(time,gesture(a,plan,t),a.field)
  return plan.rays.map(r=>{
   const hit=contact(p,a,r),end=hit.end,x=end[0]

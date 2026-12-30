@@ -1,5 +1,11 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A4.10 · Rozsah schválenia a tempo súbojov
+
+Schválenie sa týka predloženej zmeny. Ďalšie okná, povinné voľby a nové obrazovky potrebujú vlastné schválenie. Po páde Hydry otvoriť priamo schválenú odmenu v spodnom páse. Výber trojice pred ňou sa nesmie vrátiť. V testovacích verziách zachovať meranie FPS a ms vpravo hore.
+
+Pre obe strany dodržať [časovanie v17](docs/PWA_V17.md) so svižným vypustením a zásahom, dlhšou prípravou a dozvukom. Pri pridávaní ďalších schopností používať rovnaké časovanie ako pri existujúcich a uplatniť ho len raz. Overiť aj prechody, porážky, prerušenie a návrat do hry.
+
 ## 2026-12-30 – 8A · Plán 19 častí a Prvá záchrana R3
 
 Príbeh sa pripravuje podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md). Pred každou časťou overiť schválené predlohy, logiku záberov, prítomnosť hovoriaceho a nadväznosť efektov. Hudbu prednostne vyberať z dodaných skladieb Scotta Buckleyho. Pridať iba striedme ruchy. Každú celú časť vrátane úprav odovzdať v samostatnom ZIPe s videom. Ak má obsahovať voľbu, priložiť aj funkčný náhľad. Pred výrobou ďalšej časti počkať na schválenie. Viac častí naraz len pri výslovnej požiadavke. Schválenie filmu nezapína scény v hre.

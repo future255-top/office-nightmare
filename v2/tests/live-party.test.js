@@ -147,7 +147,7 @@ test('Saving the choice of Elixir and a new card preserves the real Keeper line-
   run.s.boss=0
   finish(run)
   const pending=JSON.parse(JSON.stringify(run))
-  assert(pending.reward.choosing)
+  assert(!pending.reward.choosing&&pending.reward.options)
   assert.deepEqual(lineups(pending.reward),[0,1,2,3])
   let r=prize.act(chooseTeam(pending.reward,team),'filter',3)
   r=prize.act(prize.act(r,'select','E'),'replace')

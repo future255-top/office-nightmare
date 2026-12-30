@@ -77,13 +77,14 @@ export function contact(p,a,r){
 }
 // Freeze release and contact in world space, not in the local coordinates
 // of the hand. Skipping frames cannot move either end or fire another hit.
+import {elapsedAt} from '../../live/tempo.mjs'
 export function track(a,plan,origin){
  const r=plan.rays[0]
  if(!r)return null
- const at=a.impact,time=origin+at
+ const at=a.impact,time=origin+elapsedAt(a,at),released=origin+elapsedAt(a,at+launch)
  const point=frame(a,plan,at,time)
- const joint=pose(time+launch,gesture(a,plan,at+launch),a.field)
- const from=a.field?.source??emitter(joint,time+launch)
+ const joint=pose(released,gesture(a,plan,at+launch),a.field)
+ const from=a.field?.source??emitter(joint,released)
  const hit=contact(point,a,r),end=hit.end
  // In the centre lane, stay to the right of the Keeper's face and chest.
  const pivot=add(end,[[r.stop?-114:36,312,r.stop?106:-6][r.lane],r.lane===1?(r.stop?-56:-162):r.stop?-108:-188])

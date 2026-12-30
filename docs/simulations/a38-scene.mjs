@@ -16,7 +16,7 @@ const {createCanvas:make,Path2D,loadImage}=createRequire(import.meta.url)('@napi
 
 const spells={w:fracture,h:overheat,p:fuse,C:cover,'!2':meltdown}
 export function coals(g,p,a,t){
- const b=focus(a,p),at=sockets(p,a)
+ const b=focus(a,p),at=sockets(p,a),flow=a.flow??t
  const dt=t-a.tick
  const ready=Number.isFinite(dt)
  for(const i of [0,1,2,3]){
@@ -36,9 +36,9 @@ export function coals(g,p,a,t){
   const grade=(a.before.fire[i]??a.burn[index])===5?2:1
   g.save();g.globalAlpha*=k
   shine(g,c,64)
-  emberRing(g,c[0],c[1]+13,38,v,t)
-  fire(g,c,25*v,t+i*1.49,grade,.047*sin(t*8))
-  flicker(g,c,29,81,t+i*.7,13,1.56)
+  emberRing(g,c[0],c[1]+13,38,v,flow)
+  fire(g,c,25*v,flow+i*1.49,grade,.047*sin(flow*8),a.sheet)
+  flicker(g,c,29,81,flow+i*.7,13,1.56,a.sheet)
   g.restore()
  }
  if(!ready)return
@@ -115,9 +115,9 @@ export function decorate(g,p,a,t){
  if(ult&&k){
   g.save();g.globalAlpha*=k
   for(let i=0;i<18;i++){
-   const age=(i*1.351+t*.55)%1,r=.255+.751*N(i)
+   const age=(i*1.351+(a.flow??t)*.55)%1,r=.255+.751*N(i)
    const x=405+N(i+94)*982
-   flicker(g,[x,558],21,196*r,t*1.423+i,4)
+   flicker(g,[x,558],21,196*r,(a.flow??t)*1.423+i*.3819,4,1,a.sheet)
    g.save();g.translate(x,507);g.scale(.127,.97)
    aura(g,[0,0],143,flame,.376*(.35+.65*sin(PI*age)))
    g.restore()

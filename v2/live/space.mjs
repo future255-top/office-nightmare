@@ -71,7 +71,7 @@ export function anchors(p,a,owner=a.owner){
 export function launchPoint(a,t,time,release,poseAt,attached=false){
  if(a.field?.source)return a.field.source
  const u=attached?t:Math.min(t,release)
- const body=poseAt(u,time+(u-t))
+ const body=poseAt(u,time+(a.tempo?a.tempo.real(u)-a.tempo.real(t):u-t))
  return joints(body,a,a.owner).light
 }
 // The count, damage, interception and deaths all come from the resolved
