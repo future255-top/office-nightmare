@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.8 · Sada animácií Ember
+
+Celá sada Aegis R1 je schválená. Pribudla samostatná [ukážka A3.8](docs/A3_8_EMBER.md) so všetkými schopnosťami Ember, od oslabenia bossa po výbuch troch serverových veží. V ukážke sa postupne vykreslia dávky horenia, bonus Žeravého jadra, odplata za úplné bloky a štít Krycieho ohňa pri plošnom útoku. Hra, zvuky a uložené súboje ostávajú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
 
 Schválené oba interiéry G0.1. Doplnené [návrhy rozmiestnenia postáv G0.2](PROLOGUE_2.0.md). V druhom variante širokého záberu už za sklom prebieha porada a napravo sedí Ember. Návrhy čakajú na posúdenie. Hra, video V3 a zvuk ostávajú bez zmeny.

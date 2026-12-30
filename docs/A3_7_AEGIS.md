@@ -1,6 +1,6 @@
 # A3.7 · Animácie Aegis
 
-30. 12. 2026 · Používateľ schválil [Validáciu dát R1](A3_6_VALIDACIA_DAT.md). Ďalšie tri karty, pasívna schopnosť a ulti majú samostatné ukážky R1 na posúdenie. Záloha pred prácou je na vetve `backup/v2-before-aegis-set-bf27c159`. Súkromná PWA v14.5 zostáva bez zmeny.
+30. 12. 2026 · Používateľ schválil [Validáciu dát R1](A3_6_VALIDACIA_DAT.md). V ďalšom kroku schválil aj zostávajúce tri karty, pasívnu schopnosť a ulti v sade R1. Nadväzuje [ukážka Ember](A3_8_EMBER.md). Záloha pred prácou je na vetve `backup/v2-before-aegis-set-bf27c159`. Súkromná PWA v14.5 zostáva bez zmeny.
 
 ## Ako čítať ukážku
 

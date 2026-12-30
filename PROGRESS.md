@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.8 · Sada animácií Ember
+
+Používateľ schválil [celú sadu Aegis](docs/A3_7_AEGIS.md). Samostatná [ukážka A3.8](docs/A3_8_EMBER.md) zahŕňa Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a Kolaps serverovne. Animácie Ember čakajú na posúdenie. Súkromná v14.5 zostáva bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
 
 Oba interiéry G0.1 sú schválené. [Tri zábery G0.2](PROLOGUE_2.0.md) predstavujú desať hrdinov v kancelárii a zasadačke. Na posúdenie je kancelária R2 s poradou v pozadí, croissant R1 a porada R1. Bez zmien v hre alebo vo videu.

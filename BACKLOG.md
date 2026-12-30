@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.8 · Sada animácií Ember
+
+- [x] Pripraviť [spoločnú ukážku Ember R1](docs/A3_8_EMBER.md) s oboma úrovňami kariet, pasívnou schopnosťou a ulti. Oddeliť zapálenie od spotreby dávky, ukázať odplatu za tri úplné bloky a rozlíšiť Krycí oheň s ochranou aj bez nej.
+- [ ] Získať vizuálne schválenie pre Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a Kolaps serverovne. Po schválení pokračovať návrhom Prenosu zostatku pre Elixir.
+- [ ] Pri samostatnom zapojení Ember zosúladiť gesto s číslami, kapacitou horenia, blokmi a odplatou. Overiť ďalšie zostavy, spotrebu viacerých dávok, poslednú energiu pri Nadčase, ciele po vyradení spojenca, oba režimy vykresľovania, obmedzený pohyb, dotyky aj výkon na telefóne.
+
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
 
 - [x] Používateľ schválil kanceláriu a zasadačku G0.1.
@@ -17,7 +23,7 @@
 ## 2026-12-30 – A3.7 · Sada animácií Aegis
 
 - [x] Na žiadosť používateľa pripraviť [spoločnú ukážku](docs/A3_7_AEGIS.md) zostávajúcich animácií Aegis. Ukázať obe úrovne kariet, skutočné prevzatie útoku na spojenca, pasívnu schopnosť a odraz pri ulti. Zastupovanie II označiť ako skúšku.
-- [ ] Získať vizuálne schválenie pre Úder štítom, Záložnú kópiu, Zastupovanie, Pamäť kryštálu a Nedobytný archív. Po schválení pokračovať návrhom Chybnej formuly pre Ember.
+- [x] Používateľ schválil Úder štítom, Záložnú kópiu, Zastupovanie, Pamäť kryštálu a Nedobytný archív v sade Aegis R1.
 - [ ] Pri samostatnom zapojení Aegis zosúladiť stav štítov, zásah, zmenu cieľa, začiatok ťahu a odraz. Overiť iné zostavy, vyradenie hrdinu, oba režimy vykresľovania, obmedzený pohyb, dotyky aj výkon na telefóne.
 
 ## 2026-12-30 – A3.6 · Aegis a Validácia dát

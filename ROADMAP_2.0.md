@@ -2,7 +2,7 @@
 
 ## Postup po v14.5
 
-Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. [Validácia dát R1](docs/A3_6_VALIDACIA_DAT.md) je schválená. [Ostatné animácie Aegis](docs/A3_7_AEGIS.md) čakajú na vizuálne posúdenie. Ďalšou hrdinkou je Ember. Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
+Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrateľná úvodná trojica proti dvom bossom. Chronos má schválené štyri animácie kariet a ulti. [Celá sada Aegis](docs/A3_7_AEGIS.md) je schválená. [Animácie Ember](docs/A3_8_EMBER.md) čakajú na vizuálne posúdenie. Ďalšou hrdinkou je Elixir. Popri ďalších animáciách odmerať východiskový výkon a osobitne návrat k hre po snímke obrazovky.
 
 ### Poradie vývoja
 
@@ -23,8 +23,8 @@ Pracovné poradie k 30. 12. 2026. V [súkromnej v14.5](docs/PWA_V14.md) je hrate
 
 ### Animácie hrdinov v kroku 1
 
-- **Aegis.** Obe úrovne Validácie dát sú schválené. Posúdiť Úder štítom, Záložnú kópiu, Zastupovanie, odozvu Pamäti kryštálu a ulti Nedobytný archív v jednej sade. Zastupovanie II je zatiaľ iba v simulácii. Pri zapojení overiť aj iné zostavy a prechod do ďalšieho ťahu.
-- **Ember.** Odlíšiť oslabenie, horenie, zásah po bloku a ochranu tímu. Nasledujú Chybná formula, Prehriatie, Tepelná poistka, Krycí oheň a ulti Kolaps serverovne. Overiť Žeravé jadro aj súhru s ostatnými kartami.
+- **Aegis.** Schválené sú štyri karty, Pamäť kryštálu a ulti Nedobytný archív. Zastupovanie II je zatiaľ iba v simulácii. Pri zapojení overiť aj iné zostavy a prechod do ďalšieho ťahu.
+- **Ember.** Posúdiť Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a ulti Kolaps serverovne. Krycí oheň II je iba v skúšobnej ukážke. Pri zapojení overiť súhru s ostatnými kartami.
 - **Elixir.** Pripraviť Prenos zostatku, Delenú dávku, Dvojité sérum, Automatickú obnovu, ulti Núdzová obnova a odozvu Druhej dávky. Skontrolovať pokrytie všetkých 16 kariet prvých štyroch hrdinov vrátane vylepšení. Elixir je prvá skúška štvrtej postavy. V kampani sa jej záchrana po Hydre viaže na hráčovu voľbu v prológu č. 2.
 
 Rozšírenia I7 ako výbava, ďalšie režimy náročnosti, kombá a štatistiky ostávajú na samostatné rozhodnutie. Tento plán nemení pravidlá hry ani neschvaľuje nové nasadenie.

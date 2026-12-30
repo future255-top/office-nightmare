@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.8 · Sada animácií Ember
+
+Pred prácou vznikla záloha `backup/v2-before-ember-set-f799732c`. Používateľ schválil sadu Aegis R1. [Ukážka Ember](docs/A3_8_EMBER.md) obsahuje obe úrovne štyroch kariet, pasívnu schopnosť a ulti. Krycí oheň II je samostatná skúška. Prešlo 1 728 platných a 3 648 odmietnutých pokusov, 201 skúšok obrany, 100 skúšok pasívnej schopnosti, 11 518 kontrol póz a 148 testov klienta. Ďalej posúdiť sadu Ember. Po schválení nadviazať Elixir a Prenosom zostatku. Zapojenie animácií do boja a meranie na telefóne zostávajú otvorené.
+
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
 
 Záloha `backup/v2-before-prologue-v4-g02-5eb706e1`. Po schválení G0.1 vznikli [tri návrhy G0.2](PROLOGUE_2.0.md). Pri kontrole nadväznosti nahradila prvý záber kancelárie verzia R2 s Ember pri pravom stole a s obsadenou zasadačkou. Overené dekódovanie, rozmiestnenie a náhľad do 640 × 360 px. Po posúdení trojice nadviazať prvou scénou G1. Žiadne nasadenie ani zásah do súbežnej práce na boji.
