@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
+
+[Nová bojová póza a zasadačka](v2/lab/a43/README.md) vychádzajú zo schválených predlôh Keepera. V pravej ruke drží vreckové hodinky. Ľavú dlaň má voľnú na kúzlenie. Ciferník na hrudi slúži ako cieľ hráčových útokov v návrhu. Vzhľad R1 čaká na posúdenie. Pravidlá K1.6.1 aj dočasné zobrazenie v nasadenej hre zostávajú bez zmeny.
+
 ## 2026-12-29 – K1.6.1 · päť kariet a Keeper
 
 **Schválené pre druhý boj v [K1.6.1](docs/K1_6_1_KEEPER.md) · Deadline Keeper, 136 HP.** Prvá fáza trvá do 69 HP. Pri 68 HP alebo menej sa od najbližšieho avíza zvýši sila každého zásahu o 3. Poradie ostane zachované.

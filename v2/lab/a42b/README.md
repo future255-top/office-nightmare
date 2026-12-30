@@ -1,6 +1,6 @@
 # A4.2b · Smrť Excel Hydry R2
 
-Samostatná ukážka z 30. 12. 2026 na posúdenie. R1 vyvolávala dojem, že hlavy odpadávajú. R2 spája ich pohyb s celým telom a zachováva prechod medzi [bojiskom R2.1](../../../docs/visuals/bojisko-R2.1.png) a [víťazstvom R2.2](../../../docs/visuals/vitazstvo-R2.2.png). [Súkromná v15.0](../../../docs/PWA_V15.md) zostáva bez zmeny. V ukážke nie je zvuk ani nová príbehová scéna.
+Používateľ schválil samostatnú ukážku R2 z 30. 12. 2026. R1 vyvolávala dojem, že hlavy odpadávajú. R2 spája ich pohyb s celým telom a zachováva prechod medzi [bojiskom R2.1](../../../docs/visuals/bojisko-R2.1.png) a [víťazstvom R2.2](../../../docs/visuals/vitazstvo-R2.2.png). [Súkromná v15.0](../../../docs/PWA_V15.md) zostáva bez zmeny. V ukážke nie je zvuk ani nová príbehová scéna.
 
 V šiestom ťahu Chronos zahrá Absolútnu hodnotu. Hydra stratí posledných 7 z 80 HP. Na ruke krátko zostanú štyri karty, energia 2/4 a pri hrdinoch zdravie 14, 21 a 17. Ohlásená Ochrana dát už nepríde. Po páde sa otvorí výber odmeny bez potvrdenej karty.
 
@@ -43,7 +43,7 @@ Nula je prvý zásah, ktorý nechá Hydru na 0 HP. V celom videu nastane v čase
 
 Prešlo 156 testov klienta a opakované kontroly A4.1 a A4.2. Overená časová os 348 snímok, 54 skúšobných vykreslení a 224 polôh rúk počas oslavy. Červený prívesok zostáva viditeľný. Koniec sa zhoduje po pixeloch s obrazom aktuálneho výberu odmeny ešte pred kompresiou videa. Pri obmedzenom pohybe sa zobrazí hneď po poslednom zásahu. Opakované čítanie konca tej istej animácie vráti rovnaký výsledok aj po preskočení snímok. Kontrola nezmenila vstupný priebeh. Obe videá aj GIF prešli úplným dekódovaním. Všetky snímky videí boli skontrolované v zmenšených prehľadoch.
 
-Po schválení nadviazať návrhom A4.3 pre Deadline Keepera. Pri integrácii A4/A5 napojiť prehrávač na rôzne posledné akcie, stav padlých spojencov a prvú záchranu. V živej hre otestovať uzamknutie dotykov, pokračovanie po obnovení, jedinú odmenu, obmedzený pohyb a náhradné zobrazenie bez plátna. Na Galaxy A36 zmerať plynulosť a návrat z pozadia. Snímková frekvencia exportu neudáva výkon na telefóne.
+Na schválenú R2 nadväzuje [A4.3 · Deadline Keeper](../a43/README.md). Pri integrácii A4/A5 napojiť prehrávač na rôzne posledné akcie, stav padlých spojencov a prvú záchranu. V živej hre otestovať uzamknutie dotykov, pokračovanie po obnovení, jedinú odmenu, obmedzený pohyb a náhradné zobrazenie bez plátna. Na Galaxy A36 zmerať plynulosť a návrat z pozadia. Snímková frekvencia exportu neudáva výkon na telefóne.
 
 ## Zopakovanie
 

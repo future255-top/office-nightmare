@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
+
+Po schválení pádu Hydry R2 je na posúdenie [Deadline Keeper v jantárovej zasadačke](v2/lab/a43/README.md). Ukážka zobrazuje začiatok druhého súboja po záchrane Elixir. Vreckové hodinky sa kývajú v pravej ruke a tikajú súčasne s hodinami na hrudi. Tvár, obe hodiny aj ľavú dlaň vidno pri všetkých štyroch zostavách.
+
+Po schválení vzhľadu nasleduje A4.4 · Tlak termínu. Útoky, zvuk, nasadená v15.0 aj prológ sú bez zmien.
+
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
 [Celý prológ V4 R3](PROLOGUE_2.0.md) je pripravený na posúdenie od prvého záberu kancelárie po záverečný titul. Obraz R2 zostal zhodný. K deviatim skladbám pribudli ruchy kancelárie, poruchy, zvuky kúziel a tlkot v úlomku. Rozbalený film prešiel úplnou kontrolou obrazu a zvuku. Na reálnom telefóne zostáva overiť posluch. Nasadenie hry a hudba v menu sa nezmenili.
@@ -8,7 +14,7 @@
 
 V [upravenom páde Hydry](v2/lab/a42b/README.md) sa najskôr podlomia predné nohy. Po dosadnutí hrudníka sa s krátkym oneskorením položia všetky tri hlavy. Krky sa ohýbajú od pliec až po zátylok. Spojitá silueta je overená na všetkých 225 snímkach pádu. Prechod do výberu odmeny ostáva na 3,75 s.
 
-R2 čaká na vizuálne posúdenie. Po schválení pokračovať návrhom A4.3 pre Deadline Keepera. Súkromná v15.0 aj prológ zostávajú nezmenené.
+Používateľ schválil pád Hydry R2 aj pokračovanie na A4.3. Súkromná v15.0 aj prológ zostávajú nezmenené.
 
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
 

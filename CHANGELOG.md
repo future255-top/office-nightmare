@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
+
+- Používateľ schválil [pád Hydry R2](v2/lab/a42b/README.md).
+- [Návrh druhého bojiska](v2/lab/a43/README.md) zobrazuje Keepera s pohyblivým závesom vreckových hodiniek, dvoma zosúladenými ciferníkmi a kúzlom nad ľavou dlaňou. Za oknami zasadačky prší.
+- V ukážke sa medzi nohami Aegis a Ember už nezobrazuje pôvodná modrá podlaha. Herný klient, pravidlá, zvuk a nasadenie ostali bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
 - K [obrazu V4 R2](PROLOGUE_2.0.md) pribudla stereofónna stopa od úvodu po titul. Päť z deviatich nahrávok pochádza z nového balíka. Dialógy sú naďalej v obraze.

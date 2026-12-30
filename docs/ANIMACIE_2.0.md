@@ -1,14 +1,20 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
+
+[Samostatná ukážka A4.3](../v2/lab/a43/README.md) čaká na posúdenie. V pokojovej póze zostávajú chodidlá ukotvené. Vreckové hodinky sa otáčajú okolo závesu v pravej ruke a ukazujú rovnaký čas ako ciferník na hrudi. Prstence sledujú ľavú dlaň. V režime obmedzeného pohybu sa zastavia aj ozubené kolesá a dážď.
+
+Po schválení vzhľadu v A4.4 pripraviť Tlak termínu proti živému cieľu. Bod `palm` určuje zdroj kúzla z dlane a `core` určuje cieľ pre zásahy do hrude. Pri nasadení upraviť pôvodné súradnice dočasného ciferníka. Zatiaľ bez zmeny klienta.
+
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R2
 
-[Pád Hydry R2](../v2/lab/a42b/README.md) čaká na posúdenie. Samostatné dráhy hláv z R1 pôsobili ako odtrhnutie. V R2 ohyb postupuje od pliec k zátylku. Prasknutie znaku predchádza strate opory predných láb. Po dopade hrudníka v čase 1,914 s dosadnú hlavy v čase 2,090, 2,164 a 2,250 s a krídla v čase 2,342 a 2,411 s. Stredný krk pri predklone prekrýva pravý ramenný pancier. Začiatok oslavy ostáva na 2,76 s a celý výber odmeny na 3,75 s. Kamera aj mierka bojiska zostávajú pevné.
+[Pád Hydry R2](../v2/lab/a42b/README.md) je schválený. Samostatné dráhy hláv z R1 pôsobili ako odtrhnutie. V R2 ohyb postupuje od pliec k zátylku. Prasknutie znaku predchádza strate opory predných láb. Po dopade hrudníka v čase 1,914 s dosadnú hlavy v čase 2,090, 2,164 a 2,250 s a krídla v čase 2,342 a 2,411 s. Stredný krk pri predklone prekrýva pravý ramenný pancier. Začiatok oslavy ostáva na 2,76 s a celý výber odmeny na 3,75 s. Kamera aj mierka bojiska zostávajú pevné.
 
 V A5 nadviazať iba raz na prvý zásah s výsledkom 0 HP. Pri smrteľnom horení pred útokom nevysielať výdych. Pri odplate alebo odraze počkať na zásah Hydry. V režime obmedzeného pohybu prejsť na výsledok hneď. Zatiaľ overené v samostatnej ukážke, nasadená verzia je stále v15.0.
 
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
-[Excel Hydra A4.1](../v2/lab/a41/README.md) je schválená. [Reakcie A4.2](../v2/lab/a42/README.md) sú tiež schválené. Na zásah nadväzuje strata zvyšných HP, zhasnutie osobného kúzla, pokľaknutie a zotrvanie na mieste. Ďalšie útoky mieria iba na živých. Odplata z úplného bloku a odraz z pohltených bodov majú odlišný vzhľad. Druhú dávku obnovy podmieňuje výsledok ťahu. Pre A4.3 zostáva finálny vzhľad Keepera a aréna. Súkromná v15.0 ostáva bez zmeny.
+[Excel Hydra A4.1](../v2/lab/a41/README.md) je schválená. [Reakcie A4.2](../v2/lab/a42/README.md) sú tiež schválené. Na zásah nadväzuje strata zvyšných HP, zhasnutie osobného kúzla, pokľaknutie a zotrvanie na mieste. Ďalšie útoky mieria iba na živých. Odplata z úplného bloku a odraz z pohltených bodov majú odlišný vzhľad. Druhú dávku obnovy podmieňuje výsledok ťahu. Na A4.2 nadväzuje pád Hydry a návrh druhého bojiska. Súkromná v15.0 ostáva bez zmeny.
 
 ### Porážka Hydry v A4 a A5
 

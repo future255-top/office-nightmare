@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
+
+[Bojisko, pohyb, skúšky a export R1](v2/lab/a43/README.md) · záloha pred prácou `backup/v2-before-a43-keeper-db090992`. Používateľ schválil A4.2b R2. Na začiatku druhého súboja má Keeper 136 HP a avizuje Tlak termínu za 15 proti Elixir. R1 zachytáva jeho postoj pred útokom. Návrh využíva schválené predlohy a pravidlá K1.6.1.
+
+Prešlo 156 testov klienta a opakovaná kontrola A4.2b. Na 480 snímkach boli overené spojenie tela s rukami a hodinkami, poloha nôh a pohyb ručičiek. V štyroch zostavách prešlo 64 porovnaní záberov a 256 simulovaných výberov cieľa. Prešiel aj režim obmedzeného pohybu, kontrola stavu a dekódovanie oboch videí aj GIFu.
+
+R1 čaká na posúdenie. Po schválení pripraviť Tlak termínu. Nasadená v15.0 ostáva nezmenená. Výkon a dotyky na Galaxy A36 ešte treba overiť pri integrácii.
+
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
 [Súkromný strih R3, časovanie zvuku a obnova](PROLOGUE_2.0.md) · záloha pred prácou `backup/v2-before-prologue-v4-g1-08-597a8a90`, záloha s aktuálnym stavom A4.2b pred zápisom `backup/v2-before-prologue-v4-g1-08-5330f153`. R2 je východiskom zvukovej verzie, R3 čaká na posúdenie. Po rozbalení oboch archívov sa podarilo znovu vytvoriť bitovo zhodný MP4 z pôvodnej obrazovej stopy a zdrojov zvuku. Kontrola celého súboru, všetkých časových značiek a 12 miest po prevode do AAC prešla. Fyzický telefón ani integrácia do hry neboli súčasťou testu.
@@ -10,7 +18,7 @@
 
 Prešlo 156 testov klienta, skúšky A4.1 a A4.2 aj štyri konce súboja A4.2b. Na 225 snímkach prešlo 675 kontrol jednotlivých krkov a 225 kontrol celej siluety trupu s hlavami a labami. Záver sa pred kompresiou zhoduje s výberom odmeny R2.2. Obe videá aj GIF prešli úplným dekódovaním. Všetkých 348 snímok každého videa je skontrolovaných v zmenšenom prehľade.
 
-Ďalší krok je vizuálne posúdenie R2. Zvuk, živá v15.0 a príbeh ostali bez zmien. Testovanie na Galaxy A36 ostáva otvorené.
+Používateľ schválil R2. Zvuk, živá v15.0 a príbeh ostali bez zmien. Testovanie na Galaxy A36 ostáva otvorené.
 
 ## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
 

@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
+
+- [x] Pripraviť [pózu Keepera a zasadačku R1](v2/lab/a43/README.md) s celým bojiskom aj samostatným detailom. Zachovať úchop hodiniek, spoločný čas a pevnú polohu nôh.
+- [x] V štyroch zostavách preveriť viditeľnosť oboch ciferníkov, tváre a kúzliacej dlane aj výber cieľa útočnou kartou. Overiť obmedzený pohyb.
+- [ ] Posúdiť mierku Keepera, postoj, hodiny a ich čitateľnosť v zasadačke.
+- [ ] A4.4 · Po schválení R1 pripraviť Tlak termínu. Zosúladiť gesto, výber živého hrdinu a dopad s reakciami A4.2.
+- [ ] Ďalej pripraviť obe vetvy Nadčasu, Posledný podpis, zmenu fázy, zásah a porážku. Pri integrácii presmerovať kúzla na hruď Keepera, overiť náhradné zobrazenie aj reálny telefón.
+
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
 - [x] Doplniť hudbu k celému [prológu V4 R3](PROLOGUE_2.0.md) z nových aj starších nahrávok. Zachovať obraz R2 a časovanie textov.
@@ -11,7 +19,7 @@
 
 - [x] Odstrániť dojem, že Hydre odpadnú hlavy. V [samostatnej ukážke R2](v2/lab/a42b/README.md) podlomiť predné nohy, preniesť pohyb pliec po krkoch a nechať hlavy dosadnúť bez odskoku. Nadviazať na [víťazný obraz R2.2](docs/visuals/vitazstvo-R2.2.png).
 - [x] Skontrolovať napojenie každej hlavy na krk aj trup na všetkých snímkach pádu. Overiť priamy zásah, horenie, odplatu aj odraz a jedinú odmenu.
-- [ ] Posúdiť R2 v bežnej rýchlosti aj spomalene. Po schválení pokračovať A4.3 pre vzhľad Deadline Keepera a arénu.
+- [x] Používateľ schválil pád Hydry R2 a pokračovanie na A4.3.
 - [ ] A4/A5 · Pri schválenej integrácii prepojiť prechod s prehrávačom a odmenou. Otestovať ďalšie posledné karty, vyradených spojencov, výber zachraňovaného hrdinu, obmedzený pohyb, zamknutie vstupu, návrat z pozadia a jednu odmenu po obnovení. Zmerať výkon na telefóne.
 
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
