@@ -26,7 +26,7 @@
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
 - [x] Uzavrieť [prvý prológ V4 R4](PROLOGUE_2.0.md) podľa schválenia používateľa. Overiť a zaznamenať optimalizovaný export 720p aj pôvodné súkromné zálohy.
-- [ ] V bloku 8A rozobrať prvé scény pred súbojom a po ňom. Kým nie je odomknutých všetkých desať hrdinov, dialóg s bossom vedie iba Chronos, Aegis alebo Ember.
+- [x] Rozobrať prvé scény pred súbojom a po ňom v [schválenom scenári 8A](docs/8A_SCENAR_KAMPANE.md). Pri dialógu s bossom do potvrdenia celej desiatky vystupujú iba Chronos, Aegis a Ember.
 - [ ] Pri samostatnej integrácii overiť na telefóne prehrávanie, preskočenie a návrat do menu bez prekrývania hudby. Prológ č. 2 ponechať pri voľbe Nová hra.
 
 ## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
@@ -170,15 +170,16 @@
 
 ## Príbehové scény v kampani
 
-**Krok 8A · Po rozšírení kampane, pred finálnym ladením.** Doplniť [príbehové scény](PROLOGUE_2.0.md#príbehové-scény-v-kampani), ktoré ukážu následky víťazstiev, rozvinú vzťahy hrdinov a posunú dej smerom k záveru. Výber okamihov určí príbeh.
+**Krok 8A · [Scenár kampane a všetky repliky](docs/8A_SCENAR_KAMPANE.md) schválené 30. 12. 2026.** Spracovanie scén v hre prichádza po rozšírení kampane, pred finálnym ladením. Teraz je uložený text. [Pravidlá obsadenia](PROLOGUE_2.0.md#príbehové-scény-v-kampani) platia aj pri obnovení uloženej hry.
 
-- [x] Zaznamenať hlavnú líniu kampane v časti [Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani). Architekt sa ako súčasť stroja považuje za neomylného. PZP zostáva úvodným vtipom.
+- [x] Zaznamenať hlavnú líniu kampane v časti [Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani). Architekt sa ako súčasť stroja považuje za neomylného. PZP sa z úvodného vtipu vracia v epilógu pri trinástej kalkulácii.
 - [x] [Chronosova odpoveď Architektovi](PROLOGUE_2.0.md#príbehové-scény-v-kampani) patrí do záverečnej konfrontácie. Schválené znenie aj krátka pauza pred „Ty nie.“
 - [x] Vyradiť 8A.1 a zapísať pravidlo obsadenia do pokynov a scenára. [Pravidlo účasti postáv](PROLOGUE_2.0.md#príbehové-scény-v-kampani) platí pri každom bossovi.
 - [ ] Po dokončení prológu overiť pri každom budúcom dialógu, či poznáme stav všetkých odomknutí. Pred úplným odomknutím vystupujú len Chronos, Aegis a Ember. Pri kontrole zahrnúť každú prvú voľbu, chýbajúcu poslednú záchranu a neúplné uloženie.
-- [ ] Prejsť dej od prológov po finále. Pri rozhodnutiach hrdinov sledovať, čo Architekt vyhodnotí ako chybu a ako na to zareaguje. Pri každej navrhnutej scéne zapísať, čo ju spustí, kto je prítomný, čo nové sa hráč dozvie a ako to ovplyvní ďalšiu cestu.
-- [ ] Až po uzavretí prológu rozobrať scény pred súbojmi a po nich.
-- [ ] Po častiach schváliť scenár, dialógy a obrazové návrhy. Potom spracovať scény v štýle prológov a prepojiť ich so stavom kampane.
+- [x] Prejsť dej od prológov po finále. Pri rozhodnutiach hrdinov sledovať, čo Architekt vyhodnotí ako chybu a ako na to zareaguje. Pri každej navrhnutej scéne zapísať, čo ju spustí, kto je prítomný, čo nové sa hráč dozvie a ako to ovplyvní ďalšiu cestu.
+- [x] Po uzavretí prológu rozobrať scény pred súbojmi a po nich pri všetkých desiatich bossoch.
+- [x] Zaznamenať schválené znenie oboch prológov, všetkých stretnutí, kuchyniek, odhalení, dialógov a epilógu. [Nové repliky Prvej záchrany](docs/8A_SCENAR_KAMPANE.md#prológ-č-2) sú v scenári, v hre ostáva R2.
+- [ ] Po častiach pripraviť a schváliť obrazové návrhy, overiť čitateľnosť a časovanie. Spracovanie scén a ich prepojenie s hrou zostáva odložené.
 - [ ] Overiť všetky voľby prvej záchrany, poradie ďalších záchran, preskočenie scény, prerušenie a pokračovanie. Zachovať rovnaký výsledok pri prehratí aj preskočení, bez dvojitej odmeny či opakovanej záchrany.
 
 ## Prednačítanie súboja

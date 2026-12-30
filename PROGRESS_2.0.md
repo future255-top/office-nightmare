@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Schválený scenár kampane
+
+[Scenár kampane](docs/8A_SCENAR_KAMPANE.md) je schválený vrátane replík a úprav. Záloha pred zápisom `backup/v2-before-8a-scenario-443a1abb`. Prológ V4 R4 pokračuje cez menu a Novú hru do upravenej Prvej záchrany. Prvý pohľad na dvere po Keeperovi doplní až druhá kamera po Overlordovi. Pri ďalších dverách dostane Chronos príležitosť zmeniť vlastné rozhodnutie.
+
+Kontrola dokumentácie pokrýva 25 úvodných textových vstupov podľa R4, poradie desiatich bossov podľa BOSSES.md, kuchynky po 3., 6. a 9. výhre, mená hovoriacich pred potvrdením siedmich záchran, finálnu pauzu, zmenu jediného slova v pravidle a odkazy. Toto sú kontroly textu. Herné testy uložení, výberu, prehrávania, preskočenia a pokračovania ostávajú v [8A](BACKLOG.md#príbehové-scény-v-kampani) na neskoršie prepojenie. Žiadny zásah do klienta, R2, médií, súkromných verzií ani nasadenia.
+
 ## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
 
 [Kontrola, spôsob použitia a skúšky](docs/A45B_ANIMACIE.md) · záloha pred prácou `backup/v2-before-a45b-animation-548022f0`. Hráč si vyžiadal opakovane použiteľné animácie a ľubovoľné miesto vzniku pred A4.6. Pokyn platí pre obe strany aj všetky ďalšie bloky.

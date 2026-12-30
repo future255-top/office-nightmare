@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – 8A · Schválený scenár kampane
+
+- Zaznamenané schválenie [scenára od rána po titulky](docs/8A_SCENAR_KAMPANE.md) so všetkými desiatimi stretnutiami, oboma pohľadmi na úraz Ember, dvoma nulami v audite, ilúziami, návratom k dverám a trinástou kalkuláciou PZP.
+- Zosúladené odkazy a stav bloku 8A. Úpravy dialógov vrátane prológu č. 2 sú iba v dokumentácii. Bez nasadenia.
+
 ## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
 
 - [Spoločný systém animácií](docs/A45B_ANIMACIE.md) prijíma aktuálne body na bojisku a vybraný motív. Zdroj, príjemca, animované telo a jeho poradie sa vyhodnocujú oddelene.

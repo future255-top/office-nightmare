@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Schválený scenár kampane
+
+[Celý scenár a repliky](docs/8A_SCENAR_KAMPANE.md) sú schválené po poslednej úprave. Zahŕňajú oba prológy, desať bossov, tri kuchynky, stretnutie celej desiatky, finále a epilóg. Nové znenie Prvej záchrany je v scenári. Hrateľná R2, hra aj nasadenie ostali bez zmien. [Rozsah kontroly](PROGRESS_2.0.md#2026-12-30--8a--schválený-scenár-kampane).
+
 ## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
 
 V zdroji hry aj v skúšobných scénach do A4.5 je [spoločné umiestňovanie a opakované použitie animácií](docs/A45B_ANIMACIE.md). Skutočnú postavu a príjemcu určuje súboj. Pohyb sa dá spustiť z dlane, predmetu, úst, podlahy alebo voľného bodu na bojisku. Pravidlo pre desať plánovaných hrdinov a všetkých bossov je aj v AGENTS.md.

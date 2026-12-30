@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – 8A · Schválený scenár kampane
+
+[Scenár, scény a repliky celej kampane](docs/8A_SCENAR_KAMPANE.md) nadväzujú na schválený strih V4 R4. Po Nová hra platí pre budúce spracovanie [nové znenie Prvej záchrany](docs/8A_SCENAR_KAMPANE.md#prológ-č-2). Staršie rozpisy a prototyp R2 dokumentujú predchádzajúce znenie. Menu, výber zo siedmich kryštálov a odomknutie po Hydre zostávajú zachované. Bez úprav v hre a bez nasadenia.
+
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
 **Používateľ schválil celý prvý prológ V4 R4 vrátane obrazu, dialógov, tempa, hudby a ruchov.** Pre ďalšiu prácu je rozhodujúci strih R4 s dĺžkou 05:02,250. Staršie časové rozpisy sú archívne. Schválený záver ostáva východiskom ďalších príbehových scén.
@@ -314,7 +318,7 @@ V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba *
 
 Overiť všetkých sedem rôznych identifikátorov zachránených postáv v aktuálnej kampani. Číslo bossa, počet miest v zostave, voľba kryštálu ani odomknutie všetkých postáv dostupných v prototype nestačia. Pravidlo sa týka rozprávania. Nemení výber záchrany, odomykanie, bojové schopnosti ani civilný úvod pred zajatím.
 
-**Poradie práce.** Po schválení prvého prológu V4 R4 nadviazať príbehom pred súbojmi a po nich.
+**Stav príbehu.** [Schválený scenár 8A](docs/8A_SCENAR_KAMPANE.md) obsahuje aj prechody medzi súbojmi. Do [Opäť desiati](docs/8A_SCENAR_KAMPANE.md#opäť-desiati) sa vstupuje po overení všetkých siedmich záchran.
 
 **Hlavnú dejovú líniu nesie Architekt.** Ľudia podľa neho robia chyby, kým on ako súčasť stroja sa nemôže mýliť. V S07 preto označí za chybu samotných ľudí. „Vy ste chyba!“ Keď sa ho Chronos opýta, čo je zač, odpovie „Oprava.“
 
@@ -326,9 +330,9 @@ Pre Architekta je zajatie siedmich kolegov súčasťou opravy. Pre Chronosa, Aeg
 
 Schválené 30. 12. 2026 pre záverečnú konfrontáciu s Architektom. Chronos po slove „poučiť“ urobí krátku pauzu. Až potom zaznie a objaví sa „Ty nie.“ Predchádzajúce scény majú hráčovi ukázať, ako Architekt reaguje na omyl. Túto repliku ponechať výhradne na finále.
 
-Kampaň na PZP a dvanásť kalkulácií pre jedno auto patria k úvodnému kancelárskemu vtipu vo V4. Pointa zaznie pri porade. PZP nespúšťa anomáliu ani neurčuje ďalší dej či záver hry.
+Dvanásť kalkulácií PZP na jedno auto je úvodný kancelársky vtip vo V4. [Trinásta kalkulácia](docs/8A_SCENAR_KAMPANE.md#trinásta-kalkulácia) ho uzatvorí v epilógu pred odchodom cez posledné dvere. PZP nespúšťa anomáliu. Hlavná línia zostáva Architekt a ľudská chyba.
 
-[Krok 8A](BACKLOG.md#príbehové-scény-v-kampani) je plánovaný po rozšírení kampane a pred záverečným ladením. Pri tvorbe jednotlivých súbojov zaznamenať, kde môže príbeh pokračovať. Konkrétne scény a dialógy budú predmetom samostatného schvaľovania.
+[Krok 8A](BACKLOG.md#príbehové-scény-v-kampani) má schválený text a dialógy. Vizuálne spracovanie, prepojenie so stavom kampane a testovanie v hre ostávajú na neskôr.
 
 | Príležitosť | Čo má scéna priniesť |
 |---|---|
@@ -392,6 +396,8 @@ Aegis: „Nikoho tu nenecháme.“ Ember: „Ani keby sme museli prejsť peklom.
 OFFICE NIGHTMARES / NIKTO NEZOSTANE ZABUDNUTÝ. Záver soundtracku, plynulý prechod do existujúceho hlavného menu s jeho pôvodnou hudbou. Nezačína boj ani výber zajatca.
 
 ## Príbehovka 02 – až po kliknutí Nová hra
+
+**Archív dialógu.** Nasledujúci text zachytáva doterajšiu verziu. Pre ďalšie spracovanie platí [schválený scenár 8A](docs/8A_SCENAR_KAMPANE.md#prológ-č-2).
 Prológ → hlavné menu → Nová hra → samostatná krátka interaktívna scénka (pracovný čas 30–45 s + čas hráča) → prvý boss Excel Hydra → odomknutie zvoleného štvrtého hrdinu.
 V bezpečnej kancelárskej miestnosti: Aegis „Podarilo sa ti niečo zistiť?“ Chronos „Našiel som ich väzenia. Sú roztrúsené v rôznych častiach systému.“ Ember „Tak otvorme portál.“ Chronos „Nie je to také jednoduché. Každú cestu niečo stráži.“ Portál/cesta výhradne medzi miestnosťami kancelárie.
 Sedem portrétov/kryštálov, Chronos „Ak prelomíme prvú ochrannú vrstvu, získame prístupový kľúč k jednému z väzení.“ Aegis „Koho dokážeme oslobodiť?“ Chronos „Ktoréhokoľvek. Ale iba jedného.“ Ember „Po koho pôjdeme ako prvého?“ Pauza a výber jedného z Elixir, Oracle, Hex, Aurora, Volt, Nexus, Nox. Potvrdenie. Aegis „Dobre. Ostatných zachránime hneď potom.“ Chronos „Otváram cestu.“ Ember „Ideme na to.“
