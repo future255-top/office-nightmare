@@ -1,8 +1,24 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
+
+Používateľ schválil všetky tri zábery G0.2 (kancelária R2, croissant R1, porada R1). **Na posúdenie je päť samostatných obrazov prvej scény.** Zachovať schválené civilné postavy. Texty sú určené pre neskoršiu vrstvu dialógov.
+
+| Záber | Akcia a pracovná replika | SHA-256 súkromného PNG |
+|---|---|---|
+| U01 R1 | Oracle kráča uličkou s hrnčekom v ľavej ruke. Hex pracuje. Chronos sedí pri okne, Ember vpravo, porada už prebieha. | `73260e771e077f5f00e51ce40925fe680b293e68b5aad7fed82aae6d51fee726` |
+| U02 R1 | Oracle „Počuj, kedy si púšťala tú kampaň na PZP?“ Hex sa otočí. „Asi pred desiatimi minútami. Prečo?“ | `839aa6641983cff60d92cdc25aa48e965b3450531d2cdd7f405a09cbe881b538` |
+| U03 R1 | Oracle gestikuluje pravou rukou. „Už máme dvanásť záujemcov.“ | `fc3d371c86483be6b93339d8c2af8bbdf4b4ff8a3b226605c10ffc194240580f` |
+| U04 R2 | Hex „No pekne! Ukáž…“ Pravou rukou ovláda myš. Tabuľka vľavo, graf vpravo. Most SNP je pri pohľade z okna vľavo od hradu. | `12f0e4f431cde97c705d255881db15e2be3cefa55c00f53f00747b13becca120` |
+| U05 R2 | Hex zdvihne pravú ruku od myši, ukáže na tabuľku a pozrie na Oracle. „Počkaj. Prečo majú všetci rovnakú ŠPZ?“ Vyznačených je 12 buniek. | `f05f5f3619240b5c395842c8d0d8bfd4772feb9bf89a90ec4bbe5d463ab8e289` |
+
+U01 má 1670 × 941 px, ostatné 1672 × 941 px. Pri strihu použiť jednotné proporčné rámovanie. Opravené U04 a U05 nahrádzajú prvé varianty s prehodenými dominantami a so 14 zvýrazneniami. Údaje sú ilustračné. Pre presnú nadväznosť pri animácii držať rovnaký obsah monitorov v samostatnej vrstve.
+
+V súkromnom prehľade `Office_Nightmares_V4_U01-U05.pdf` je päť strán v uvedenom poradí. Overená zhoda obrazových dát a 12 zvýraznení v U05. SHA-256 PDF `be96f2bab160ceb98451ce607fba95672ea055cf942e0f008a2497983f58e3d8`. Po schválení nadviazať U06 otázkou Ember „Nie je to náhodou červená fabia?“ Zachovať smer pohľadu od stola pri termoske. Video V3 a zvuk ostávajú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G0.2 · Rozmiestnenie hrdinov
 
-**Schválené sú oba interiéry G0.1 R1.** Tri zábery s postavami G0.2 sú návrhy na posúdenie pred výrobou úvodu G1. Vychádzajú zo schválených civilných postáv a záberov V3. V3 zostáva bezo zmeny.
+**Schválené sú oba interiéry G0.1 R1.** Všetky tri zábery G0.2 používateľ schválil ako predlohy pre úvod G1. Vychádzajú zo schválených civilných postáv a záberov V3. V3 zostáva bezo zmeny.
 
 | Záber na schválenie | Postavenie a nadväznosť |
 |---|---|

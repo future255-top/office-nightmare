@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
+
+Záloha pred G1.1 `backup/v2-before-prologue-v4-g1-01-33aea898`. Používateľ schválil G0.2. [Prvá scéna](PROLOGUE_2.0.md) má päť súkromných obrazov na schválenie. Kontrola piatich strán PDF a zhody obrazových dát prešla. V U05 R2 overených 12 oddelených zvýraznení. Otvorené sú posúdenie obrazov a neskoršie vrstvy dialógov, strih a audio. Hra aj V3 zostávajú nezmenené.
+
 ## 2026-12-30 – A3.8 · Sada animácií Ember
 
 Pred prácou vznikla záloha `backup/v2-before-ember-set-f799732c`. Používateľ schválil sadu Aegis R1. [Ukážka Ember](docs/A3_8_EMBER.md) obsahuje obe úrovne štyroch kariet, pasívnu schopnosť a ulti. Krycí oheň II je samostatná skúška. Prešlo 1 728 platných a 3 648 odmietnutých pokusov, 201 skúšok obrany, 100 skúšok pasívnej schopnosti, 11 518 kontrol póz a 148 testov klienta. Ďalej posúdiť sadu Ember. Po schválení nadviazať Elixir a Prenosom zostatku. Zapojenie animácií do boja a meranie na telefóne zostávajú otvorené.

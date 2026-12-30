@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
+
+Schválené rozmiestnenie postáv G0.2. Pribudli [prvé obrazové návrhy G1](PROLOGUE_2.0.md) s Oracle a Hex. V U04 R2 sedí poradie Mosta SNP a hradu. U05 R2 má 12 zvýraznených buniek. Súkromný prehľad obsahuje iba päť vybraných záberov. Hra a V3 bez zmien.
+
 ## 2026-12-30 – A3.8 · Sada animácií Ember
 
 Celá sada Aegis R1 je schválená. Pribudla samostatná [ukážka A3.8](docs/A3_8_EMBER.md) so všetkými schopnosťami Ember, od oslabenia bossa po výbuch troch serverových veží. V ukážke sa postupne vykreslia dávky horenia, bonus Žeravého jadra, odplata za úplné bloky a štít Krycieho ohňa pri plošnom útoku. Hra, zvuky a uložené súboje ostávajú bez zmeny.

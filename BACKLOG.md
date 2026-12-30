@@ -1,5 +1,10 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
+
+- [x] Schválené všetky tri skupiny G0.2. Pripraviť [U01–U05](PROLOGUE_2.0.md) s opravami U04 R2 a U05 R2.
+- [ ] Posúdiť päť obrazov G1.1. Po schválení pokračovať U06–U08 s Ember, Aegis a reakciami Oracle a Hex.
+
 ## 2026-12-30 – A3.8 · Sada animácií Ember
 
 - [x] Pripraviť [spoločnú ukážku Ember R1](docs/A3_8_EMBER.md) s oboma úrovňami kariet, pasívnou schopnosťou a ulti. Oddeliť zapálenie od spotreby dávky, ukázať odplatu za tri úplné bloky a rozlíšiť Krycí oheň s ochranou aj bez nej.
@@ -10,7 +15,7 @@
 
 - [x] Používateľ schválil kanceláriu a zasadačku G0.1.
 - [x] Pripraviť [tri zábery G0.2](PROLOGUE_2.0.md) a overiť rozmiestnenie desiatich hrdinov a nadväznosť pozadia.
-- [ ] Posúdiť kanceláriu R2, croissant R1 a poradu R1. Po schválení začať G1 prvou scénou U01–U05.
+- [x] Používateľ schválil kanceláriu R2, croissant R1 a poradu R1. Prvá scéna je v G1.1.
 
 ## 2026-12-30 – Prológ V4 · G0.1 · Predlohy interiérov
 

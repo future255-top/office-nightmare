@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.1 · Oracle a Hex (U01–U05)
+
+Tri zábery G0.2 sú schválené. [U01–U05](PROLOGUE_2.0.md) s Oracle a Hex čakajú na posúdenie. Zahrnuté opravy výhľadu z okna a počtu zvýraznených buniek. Bez nasadenia.
+
 ## 2026-12-30 – A3.8 · Sada animácií Ember
 
 Používateľ schválil [celú sadu Aegis](docs/A3_7_AEGIS.md). Samostatná [ukážka A3.8](docs/A3_8_EMBER.md) zahŕňa Chybnú formulu, Prehriatie, Tepelnú poistku, Krycí oheň, Žeravé jadro a Kolaps serverovne. Animácie Ember čakajú na posúdenie. Súkromná v14.5 zostáva bez zmeny.
