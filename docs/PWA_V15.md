@@ -2,6 +2,8 @@
 
 V súkromnej PWA v15.0 sú od 30. 12. 2026 dostupné všetky štyri sady. Používateľ schválil aj [Elixir R1](A3_9_ELIXIR.md) a požiadal o výraznejšiu Veľkú uzávierku a nasadenie na skúšku. Používateľ následne schválil aj v15.0 s Veľkou uzávierkou R2. Meranie výkonu zariadenia ostáva otvorené.
 
+Pri príprave [A4.2](../v2/lab/a42/README.md) sa v zdroji v15.0 zopakovala chyba pri strate posledného HP hrdinu. Rozhranie mohlo kontrolovať deväť kariet v okamihu, keď v boji ostali dvaja hrdinovia so šiestimi kartami. Oprava prechodného stavu je vo vývojovej vetve. Nasadená v15.0 ju zatiaľ neobsahuje.
+
 ## Vstupy na telefóne
 
 Na pôvodnej súkromnej adrese hry otvor v Chrome na šírku jeden z týchto vstupov.

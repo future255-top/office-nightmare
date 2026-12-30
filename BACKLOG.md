@@ -1,10 +1,17 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.2 · Reakcie hrdinov R1
+
+- [x] Zaznamenať schválenie Excel Hydry A4.1 a pripraviť [ukážku A4.2](v2/lab/a42/README.md) pre štyroch hrdinov vrátane horenia, odplaty, odrazu a liečenia.
+- [x] Opraviť v zdrojovom kóde zobrazenie kariet pri 0 HP. Overiť dvojité vyradenie počas odplaty a vyradenie Elixir počas Automatickej obnovy.
+- [ ] Posúdiť A4.2, najmä prechod zo stoja na koleno a čitateľnosť oboch dávok obnovy. Nasleduje A4.3 pre finálny vzhľad Deadline Keepera a jeho arénu.
+- [ ] Pri najbližšom schválenom nasadení zahrnúť opravu kariet, preveriť vyradenie aj po obnove hry, náhradné snímky bez plátna, obmedzený pohyb a výkon na telefóne.
+
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
 - [x] Zaznamenať schválenie v15.0 vrátane Veľkej uzávierky R2.
 - [x] Predložiť [tri akcie Hydry](v2/lab/a41/README.md) v šiestich záberoch. Overiť zásah, prelomenie štítu, úplný blok a rozdiel medzi 17 a 18 bodmi pri Ochrane dát.
-- [ ] Získať hodnotenie Excel Hydry R1. V A4.2 dotiahnuť odozvu pri vyradení hrdinu, priebežných účinkoch, liečení a následných reakciách.
+- [x] Excel Hydra R1 schválená. Nadväzujúci návrh reakcií je v A4.2.
 - [ ] Po schválení pri integrácii preveriť avízo ochrany, odplatu, odraz, úsporný režim a výkon. Ďalej pokračovať podľa A4 s Keeperom.
 
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1

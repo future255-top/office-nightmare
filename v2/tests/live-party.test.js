@@ -5,6 +5,7 @@ import {formation} from '../live/cues.mjs'
 import {trial,practices} from '../live/practice.mjs'
 import {tracks,visibleState} from '../live/presentation.mjs'
 import {handTap,ultiTap} from '../live/input.mjs'
+import {snapshot} from '../../docs/simulations/k25-hand.mjs'
 cards()
 function fixture(...args){
  const z=trial(...args)
@@ -99,6 +100,45 @@ test('Burn can finish combat before a counterattack or a delayed dose',()=>{
  assert.deepEqual(end.after.life,s.life)
  assert.deepEqual(end.gains,[0,0,0])
  assert.equal(visibleState({s:end.after},end,end.duration).state,end.after)
+})
+
+test('Knockouts remove cards at impact without revealing the next hand during a counter',()=>{
+ const run=dealt(2),ctx=context(run)
+ let s=action(ctx,run.s,'end').after
+ s=action(ctx,s,'v',1).after
+ s=action(ctx,s,'p').after
+ s.life=[6,32,8]
+ const original=structuredClone(s)
+ const fx=action(ctx,s,'end')
+ const at=t=>visibleState({s:fx.after},fx,t).state
+ assert(fx.back>fx.impact)
+ assert.deepEqual(at(fx.impact-.001),original)
+ for(const t of [fx.impact,fx.back-.001,fx.back,fx.turn-.001]){
+  const state=at(t)
+  assert.deepEqual(state.life,[0,32,0])
+  snapshot(ctx.a,state)
+  for(const z of ['hand','pile','discard'])
+   assert.deepEqual(state[z],original[z].filter(k=>ctx.a.owner(k)===1))
+ }
+ assert.deepEqual(at(fx.turn).hand,fx.after.hand)
+ assert.deepEqual(s,original)
+ const expected=structuredClone(s)
+ ctx.advance(expected,[])
+ assert.deepEqual(fx.after,expected)
+})
+
+test('Keeper knockout with an exchanged dose never leaves a dead owner in the HUD',()=>{
+ const ctx=context({team:3,prize:'*t'})
+ let s=ctx.begin(1)
+ for(let i=0;i<5;i++)s=action(ctx,s,'end').after
+ s=action(ctx,s,'v',0).after
+ const dose=action(ctx,s,'t',2)
+ assert.equal(dose.id,'E')
+ const fx=action(ctx,dose.after,'end')
+ assert.deepEqual(fx.after.life,[2,7,0])
+ assert.deepEqual(fx.gains,[0,0,0])
+ assert(fx.before.recover[2]>0)
+ for(const [,state] of fx.events)snapshot(ctx.a,state)
 })
 
 test('Saving the choice of Elixir and a new card preserves the real Keeper line-up on retry',()=>{

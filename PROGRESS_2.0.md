@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.2 · Reakcie hrdinov R1
+
+[A4.2 a postup na zopakovanie](v2/lab/a42/README.md) · záloha `backup/v2-before-a42-reactions-ec7ff6aa`. Hydru A4.1 používateľ schválil. V A4.2 sú pripravené dve videá a slučka posledného zásahu Chronosa. Zábery oddelene ukazujú aj úspešnú a prerušenú obnovu po záchrane Elixir.
+
+Opravené prechodné zobrazenie kariet pri vyradení medzi zásahom, odplatou a rozdaním. Overených 156 testov, pôvodná kontrola A4.1 a v A4.2 celkovo 1 656 časových krokov, 4 968 siluet a 140 vykreslení. Nezmenili sa pravidlá, uloženie ani nasadená v15.0. Návrh A4.2 čaká na schválenie. Ďalej A4.3 pre vzhľad a arénu Keepera. Pri integrácii preveriť náhradné vykreslenie, zmenu ruky a výkon na Galaxy A36.
+
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
 [A4.1 a postup na zopakovanie](v2/lab/a41/README.md) · záloha `backup/v2-before-a41-hydra-0b73cd09`. Schválený vizuál štvorice vo v15.0, vrátane Chronosovej R2. Meranie na Galaxy A36 ostáva otvorené.

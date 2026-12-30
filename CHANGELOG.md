@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.2 · Reakcie hrdinov R1
+
+- Používateľ schválil [animácie Excel Hydry R1](v2/lab/a41/README.md).
+- [Ukážka A4.2](v2/lab/a42/README.md) dopĺňa pokles na koleno, zhasnutie osobného kúzla, reakciu Hydry na horenie, odplatu aj odraz a reakciu na odložené liečenie.
+- [Časovanie klienta](v2/live/cues.mjs) pri zásahu vyradí z pohľadu na ruku, balík a odklad karty postavy s 0 HP. Odstraňuje tak nesúlad počtu kariet v medzikroku pred ďalším rozdaním. Pribudli [dva testy](v2/tests/live-party.test.js). Zmena zdroja a vizuálny návrh zostávajú mimo nasadenej v15.0.
+
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
 - Používateľ schválil A3.10 vrátane Veľkej uzávierky R2.

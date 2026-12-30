@@ -1,6 +1,6 @@
 # A4.1 · Excel Hydra R1
 
-Samostatná ukážka na posúdenie k 30. 12. 2026. Vychádza zo schválenej [PWA v15.0](../../../docs/PWA_V15.md) a z jej zostavy Aegis, Chronos a Ember. Počas prvého súboja ešte nie je dostupná záchrana ďalšieho člena. Všetkých šesť záberov sú nezávislé rozdania. Ukážka nič nezapisuje do hry.
+Používateľ schválil ukážku 30. 12. 2026. Nadväzujú na ňu [reakcie A4.2](../a42/README.md). Vychádza zo schválenej [PWA v15.0](../../../docs/PWA_V15.md) a z jej zostavy Aegis, Chronos a Ember. Počas prvého súboja ešte nie je dostupná záchrana ďalšieho člena. Všetkých šesť záberov sú nezávislé rozdania. Ukážka nič nezapisuje do hry.
 
 ## Zábery v plnej rýchlosti
 
@@ -21,7 +21,7 @@ Druhé video ukazuje rovnakých 1 006 snímok pri polovičnej rýchlosti. Pôvod
 - [Čeľuste](jaws.mjs) používajú samostatné osi otáčania vo vrstve príslušného krku. Bod vypustenia prechádza tou istou transformáciou. [Lúč a rozširujúci sa výdych](breath.mjs) majú rôzne trajektórie častíc. Aj pri rozdielnych vzdialenostiach sa zásah vyhodnotí naraz v čase 0,72 s od začiatku útoku. Predchádzajúca dávka horenia posúva útok o 0,49 s.
 - [Obrana a náraz](impact.mjs) používajú skutočný blok a stratu HP. Pri úplnom bloku sa lúč rozdelí okolo ochrany. Pri prelomení prejde zvyšok k ramenu. Chodidlá zostávajú v základnom postoji. Vzdialenú ruku Chronosa čiastočne zakrýva trup.
 - [Tri časti ochrany](ward.mjs) zapadnú do obrysu smaragdového štítu z A3.3. Rozhodnutie o prerušení čítame z výsledku pred ďalším rozdaním. V ukážke je pri avíze aj priebežný počet stratených HP. Pôvodné označenie tejto akcie v návrhu K1.3 bolo Kruhový odkaz. Použitý názov je z v15.0.
-- [Prehrávač ukážky](scene.mjs) kreslí pôvodné rozhranie a prevzaté reakcie na konci ťahu. Pre nasadenie treba napojiť efekty na existujúci prehrávač, ponechať reakcie A3 a pripraviť náhradné zobrazenie bez plátna. Nekresliť dva útoky cez seba. Samostatnú pózu vyradenia ešte treba navrhnúť.
+- [Prehrávač ukážky](scene.mjs) kreslí pôvodné rozhranie a prevzaté reakcie na konci ťahu. Pre nasadenie treba napojiť efekty na existujúci prehrávač, ponechať reakcie A3 a pripraviť náhradné zobrazenie bez plátna. Nekresliť dva útoky cez seba. Prechod na koleno pri vyradení ukazuje A4.2.
 
 ## Overenie
 

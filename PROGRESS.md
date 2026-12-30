@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.2 · Reakcie hrdinov R1
+
+Používateľ schválil [Excel Hydru A4.1](v2/lab/a41/README.md). [Osem záberov A4.2](v2/lab/a42/README.md) ukazuje horenie, blok, dve odlišné odpovede na útok, vyradenie všetkých štyroch hrdinov a oba výsledky Automatickej obnovy. V zdroji je opravené zobrazenie kariet pri vyradení. Prešlo 156 testov klienta. Na posúdenie je vizuál A4.2. Súkromný playtest zostáva na v15.0.
+
+Ďalší návrh v boji je A4.3 pre Deadline Keepera a jeho arénu. Prológ V4 pokračuje samostatne.
+
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
 Používateľ schválil v15.0 vrátane Veľkej uzávierky R2. [Šesť záberov Excel Hydry](v2/lab/a41/README.md) je pripravených na posúdenie. Chyba vzorca používa hlavu pri cieli, Trojitý výdych zohľadňuje živých hrdinov a Ochrana dát ukazuje uzavretie aj prerušenie štítu. Súkromný playtest zostáva na v15.0.

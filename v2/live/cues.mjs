@@ -64,7 +64,15 @@ function response(f,ctx){
  const stop=b.sh.map((n,i)=>Math.min(n,strike.forces?.[i]||0))
  const loss=diff(b.life,resolved.life)
  const lit={...b,boss:b.boss-strike.tick,fire:resolved.fire,burn:resolved.burn}
- const struck={...lit,life:resolved.life,sh:diff(b.sh,stop),ward:strike.fortify?resolved.ward:b.ward}
+ // resolve() updates HP before end() removes a fallen owner's cards. The
+ // HUD can render both impact and retaliation before the next deal. Keep
+ // the original slots of survivors in place, including exchanged cards.
+ if(resolved.life.some((hp,i)=>!hp&&b.life[i])){
+  const keep=key=>resolved.life[ctx.a.owner(key)]>0
+  for(const zone of ['hand','pile','discard'])resolved[zone]=resolved[zone].filter(keep)
+ }
+ const struck={...lit,life:resolved.life,sh:diff(b.sh,stop),ward:strike.fortify?resolved.ward:b.ward,
+  hand:resolved.hand,pile:resolved.pile,discard:resolved.discard}
  const hits=[]
  if(tick){
   events.push([tick,lit])

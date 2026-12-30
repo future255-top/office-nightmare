@@ -1,5 +1,9 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.2 · Reakcie hrdinov R1
+
+[Excel Hydra A4.1](../v2/lab/a41/README.md) je schválená. [Reakcie A4.2](../v2/lab/a42/README.md) sú samostatným návrhom. Na zásah nadväzuje strata zvyšných HP, zhasnutie osobného kúzla, pokľaknutie a zotrvanie na mieste. Ďalšie útoky mieria iba na živých. Odplata z úplného bloku a odraz z pohltených bodov majú odlišný vzhľad. Druhú dávku obnovy podmieňuje výsledok ťahu. Pre A4.3 zostáva finálny vzhľad Keepera a aréna. Súkromná v15.0 ostáva bez zmeny.
+
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
 Schválená bola [súkromná v15.0](PWA_V15.md) vrátane Veľkej uzávierky R2. [A4.1](../v2/lab/a41/README.md) je oddelená ukážka na posúdenie. Obsahuje Chybu vzorca z troch rôznych papúľ, Trojitý výdych a obidva výsledky Ochrany dát. Reakcie vrátane vyradenia zostávajú v A4.2.
