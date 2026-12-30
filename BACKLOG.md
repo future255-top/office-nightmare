@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.1 · Excel Hydra R1
+
+- [x] Zaznamenať schválenie v15.0 vrátane Veľkej uzávierky R2.
+- [x] Predložiť [tri akcie Hydry](v2/lab/a41/README.md) v šiestich záberoch. Overiť zásah, prelomenie štítu, úplný blok a rozdiel medzi 17 a 18 bodmi pri Ochrane dát.
+- [ ] Získať hodnotenie Excel Hydry R1. V A4.2 dotiahnuť odozvu pri vyradení hrdinu, priebežných účinkoch, liečení a následných reakciách.
+- [ ] Po schválení pri integrácii preveriť avízo ochrany, odplatu, odraz, úsporný režim a výkon. Ďalej pokračovať podľa A4 s Keeperom.
+
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
 
 - [x] Vytvoriť súvislý [pracovný strih R1](PROLOGUE_2.0.md) bez zvuku a overiť prechod U17 → U18 → U19 → S04 na zmenšenom náhľade. Zálohovať zdroj.
@@ -10,7 +17,7 @@
 
 - [x] Porovnať všetky štyri ulti v rovnakej mierke, zvýrazniť Veľkú uzávierku a ponechať čas zásahu, silu aj cenu.
 - [x] Po schválení Elixir nasadiť animácie štvorice v [súkromnej v15.0](docs/PWA_V15.md). Pridať opakovateľnú skúšku a zachovať uloženú kampaň.
-- [ ] Vyhodnotiť vzhľad R2 na telefóne a porovnať prvé a opakované zoslanie pri všetkých štyroch ulti, FPS po snímke obrazovky a správanie po návrate do hry.
+- [ ] Na fyzickom telefóne porovnať prvé a opakované zoslanie pri všetkých štyroch ulti, FPS po snímke obrazovky a správanie po návrate do hry.
 - [ ] Overiť celú cestu cez prológ, výhru, výmenu člena a odmenu na fyzickom telefóne aj v nainštalovanej PWA. Preveriť náhradné snímky pri padlom spojencovi.
 
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)

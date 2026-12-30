@@ -8,8 +8,8 @@ Aktuálny stav k 30. 12. 2026 je v [súkromnej v15.0](docs/PWA_V15.md). Všetky 
 
 | Krok | Blok | Čo pripravíme a overíme |
 |---|---|---|
-| 1 | Animácie hrdinov · A3 | [A3.10](docs/PWA_V15.md) je nasadený. Získať spätnú väzbu z telefónu na R2 a všetky štyri sady. |
-| 2 | Animácie bossov · A4 | Doladiť útoky z jednotlivých hláv Hydry, ochranu a prerušenie. Overiť finálny vzhľad Keepera, arénu, pózy, fázy a načasovanie útokov. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie. |
+| 1 | Animácie hrdinov · A3 | [A3.10](docs/PWA_V15.md) je nasadený a schválený vrátane Veľkej uzávierky R2. Na telefóne ostáva meranie výkonu. |
+| 2 | Animácie bossov · A4 | Posúdiť [útoky jednotlivých hláv Hydry, ochranu a prerušenie](v2/lab/a41/README.md). Overiť finálny vzhľad Keepera, arénu, pózy, fázy a načasovanie útokov. Pri oboch odlíšiť zásah, úplný aj čiastočný blok, prelomenie štítu, priebežný účinok, liečenie a vyradenie. |
 | 3 | Víťazstvo a odmeny · A5 | Prepojiť porážku bossa, víťazstvo a odmeny R2.2 bez zmeny mierky postáv. Overiť jednu voľbu odmeny, novú kartu alebo vylepšenie, prehru, opakovanie a uloženie. |
 | 4 | Zvuk · A5 | Zladiť zvuky, hlasy a hudbu s pohybom, zásahmi, pauzou a návratom do menu. |
 | 5 | Výkon a načítavanie · A6 | Po dokončení týchto animácií a zvukov vyskúšať [prednačítanie súboja](BACKLOG.md#prednačítanie-súboja) najprv na úvodnej trojici proti Hydre. Porovnať s východiskom na rovnakom zariadení. Potom preveriť Keepera, ďalšie zostavy, slabšie zariadenie, dlhé hranie, režim s obmedzeným pohybom a návrat z pozadia. Cieľom je plynulých 60 FPS pri zachovaní čitateľnosti a odozvy. |

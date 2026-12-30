@@ -1,6 +1,6 @@
 # A3.10 · Kúzla prvých štyroch hrdinov
 
-V súkromnej PWA v15.0 sú od 30. 12. 2026 dostupné všetky štyri sady. Používateľ schválil aj [Elixir R1](A3_9_ELIXIR.md) a požiadal o výraznejšiu Veľkú uzávierku a nasadenie na skúšku. Nová verzia Chronosovej ulti čaká na jeho hodnotenie v telefóne.
+V súkromnej PWA v15.0 sú od 30. 12. 2026 dostupné všetky štyri sady. Používateľ schválil aj [Elixir R1](A3_9_ELIXIR.md) a požiadal o výraznejšiu Veľkú uzávierku a nasadenie na skúšku. Používateľ následne schválil aj v15.0 s Veľkou uzávierkou R2. Meranie výkonu zariadenia ostáva otvorené.
 
 ## Vstupy na telefóne
 

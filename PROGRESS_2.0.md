@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.1 · Excel Hydra R1
+
+[A4.1 a postup na zopakovanie](v2/lab/a41/README.md) · záloha `backup/v2-before-a41-hydra-0b73cd09`. Schválený vizuál štvorice vo v15.0, vrátane Chronosovej R2. Meranie na Galaxy A36 ostáva otvorené.
+
+Samostatná ukážka troch akcií Hydry čaká na schválenie. Prešlo 154 testov klienta a kontrola 1 006 snímok pohybu, 3 018 siluet, 76 vybraných vykreslení a siedmich zostáv živých cieľov. Zopakované aj na grafike vytvorenej zo zdrojov. Bez zásahu do nasadenej verzie, zvuku, scenára či uloženia. Ďalej A4.2 pre reakcie vrátane vyradenia. Vzhľad a aréna Keepera zostávajú v A4.
+
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
 
 Záloha pred zostrihom `backup/v2-before-prologue-v4-g1-06-d4595797`. [G1.6](PROLOGUE_2.0.md) spája U01–U19 a S04–S14. Video a obnoviteľný zdroj uložené súkromne. Prešli kontrola 19 vstupných obrázkov, 6 142 snímok s pravidelnými časovými značkami, úplné dekódovanie a kontrola 86 súborov archívu. Skontrolovaných 22 náhľadov v rozmere 844 × 390. Lokálny Chromium sa nespustil pre chýbajúci spustiteľný súbor. Overenie na telefóne zostáva otvorené. Zostrih a U18–U19 čakajú na posúdenie. Hudbu riešiť až po uzavretí obrazu. Scény pri bossoch sú odložené. Bez nasadenia.

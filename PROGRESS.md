@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.1 · Excel Hydra R1
+
+Používateľ schválil v15.0 vrátane Veľkej uzávierky R2. [Šesť záberov Excel Hydry](v2/lab/a41/README.md) je pripravených na posúdenie. Chyba vzorca používa hlavu pri cieli, Trojitý výdych zohľadňuje živých hrdinov a Ochrana dát ukazuje uzavretie aj prerušenie štítu. Súkromný playtest zostáva na v15.0.
+
+Po posúdení nadviazať reakciami na konci ťahu a vyradením hrdinu. Práca na prológu V4 zostáva oddelená.
+
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
 
 Celý [prológ V4 R1](PROLOGUE_2.0.md) je pripravený na posúdenie vrátane U18–U19 a prechodu na S04. Pracovný strih bez zvuku má približne 4:16. Nasleduje posúdenie obrazu a načasovania. Hra aj prológ č. 2 ostali bez zmien.

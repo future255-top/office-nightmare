@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.1 · Excel Hydra R1
+
+- Používateľ schválil A3.10 vrátane Veľkej uzávierky R2.
+- [Samostatná ukážka Hydry](v2/lab/a41/README.md) dopĺňa pohyblivé čeľuste, mierenie jednotlivých hláv, tri prúdy výdychu a skladanie alebo prerušenie smaragdového štítu.
+- Pridané kontroly cieľov, pohybu a načasovania aj export plného bojiska, spomaleného detailu a krátkej slučky. Súkromná v15.0 sa nemení.
+
 ## 2026-12-30 – Prológ V4 · G1.6 · Pracovný strih R1
 
 Pribudol [celý obrazový strih](PROLOGUE_2.0.md) s 19 zábermi kancelárie, načasovanými dialógmi, odleskom v okuliaroch Chronosa, priblížením k rukám pri zajatí a výraznejšími replikami Architekta. R1 je bez zvuku. Hra a predošlá verzia V3 ostali bez zmien.

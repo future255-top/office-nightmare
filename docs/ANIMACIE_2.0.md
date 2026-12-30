@@ -1,5 +1,9 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.1 · Excel Hydra R1
+
+Schválená bola [súkromná v15.0](PWA_V15.md) vrátane Veľkej uzávierky R2. [A4.1](../v2/lab/a41/README.md) je oddelená ukážka na posúdenie. Obsahuje Chybu vzorca z troch rôznych papúľ, Trojitý výdych a obidva výsledky Ochrany dát. Reakcie vrátane vyradenia zostávajú v A4.2.
+
 ## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
 
 [Stav sád, časovanie, skúšanie a hranice záložného prehrávania](PWA_V15.md). Schválené sú aj ukážky Elixir R1. R2 Veľkej uzávierky je nasadená na otestovanie. Schopnosť používa vlastnú pózu a bod cieľa. Počet spojencov určuje silu.
