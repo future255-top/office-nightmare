@@ -1,11 +1,18 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
+
+- [x] Uzavrieť [prvý prológ V4 R4](PROLOGUE_2.0.md) podľa schválenia používateľa. Overiť a zaznamenať optimalizovaný export 720p aj pôvodné súkromné zálohy.
+- [ ] V bloku 8A rozobrať prvé scény pred súbojom a po ňom. Kým nie je odomknutých všetkých desať hrdinov, dialóg s bossom vedie iba Chronos, Aegis alebo Ember.
+- [ ] Pri samostatnej integrácii overiť na telefóne prehrávanie, preskočenie a návrat do menu bez prekrývania hudby. Prológ č. 2 ponechať pri voľbe Nová hra.
+
 ## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
 
 - [x] Predĺžiť úvod [R4](PROLOGUE_2.0.md), zabezpečiť čas na čítanie aj na scénu a oddialiť prvé slová Architekta bez zastavenia obrazu.
 - [x] Prestrihnúť deväť dodaných skladieb. Odstrániť dvere, odpojenie, dôraz na slove „Chyba!“ a trblietky pri štíte aj v pôvodných časoch 03:43 a 04:08. Ostatné ruchy ponechať.
 - [x] Overiť časovanie, zachovanie replík, export, dekódovanie a opätovné zostavenie zo súkromnej zálohy.
-- [ ] Posúdiť na telefóne čas na čítanie, pauzu pred replikou Architekta a novú zvukovú stopu. Pred prípadným verejným vydaním overiť podmienky použitia nahrávok a výsledné uvedenie autorov.
+- [x] Používateľ schválil upravené tempo, pauzu pred replikou Architekta a zvuk v R4.
+- [ ] Pred prípadným verejným vydaním overiť podmienky použitia nahrávok a výsledné uvedenie autorov.
 
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
@@ -54,7 +61,7 @@
 
 - [x] Vytvoriť súvislý [pracovný strih R1](PROLOGUE_2.0.md) bez zvuku a overiť prechod U17 → U18 → U19 → S04 na zmenšenom náhľade. Zálohovať zdroj.
 - [ ] Posúdiť U18–U19 v kontexte celého obrazu. Na telefóne overiť tempo vtipu, smer pohľadu Chronosa, čitateľnosť otázky po zobrazení procesu, ruky pri zajatí a prejav Architekta. Zmeny strihu dokončiť pred hudbou.
-- [ ] Po uzavretí obrazu zladiť hudbu a efekty so strihom. Dokončiť prológ pred návratom k scénam so súbojmi.
+- [x] Hudbu a efekty zladiť so strihom. Prológ dokončený a schválený v R4.
 
 ## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
 
@@ -111,9 +118,9 @@
 
 - [x] Schválený plán [prológu V4](PROLOGUE_2.0.md) a úvod s kampaňou na PZP. Pripraviť a ukázať obe predlohy prostredia R1.
 - [x] G0.1 · Kancelária aj zasadačka posúdené a schválené. Stav rozmiestnenia hrdinov je v G0.2.
-- [ ] G1 · Úvod U01–U19 po scénach. Priestor pre všetkých desať, najmä pre sedem budúcich zajatcov. Reakcie podľa situácie.
+- [x] G1 · Úvod U01–U19 po scénach. Priestor pre všetkých desať, najmä pre sedem budúcich zajatcov. Reakcie podľa situácie.
 - [ ] G2–G14 · Kontinuita pracovísk, zajatia, priestoru a rúk pri útokoch, podlahy a ohňa Ember, následkov boja, úlomku a záverečných póz.
-- [ ] Nadväznosť obrazu, animácie, dialógy a strih. Po schválení strihu presne zosúladiť novú hudbu a ruchy s obrazom. Nasadenie riešiť samostatne.
+- [x] Nadväznosť obrazu, animácie, dialógy, hudba a ruchy schválené v R4. Nasadenie riešiť samostatne.
 
 ## 2026-12-30 – A3.7 · Sada animácií Aegis
 

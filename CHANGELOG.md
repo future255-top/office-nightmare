@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
+
+- Zaznamenané schválenie [prológu V4 R4](PROLOGUE_2.0.md) a výber 25,2 MB exportu H.264 pre neskoršiu integráciu. Kontrolné súčty odlišujú herný súbor od pôvodného exportu.
+- Príbehová práca môže pokračovať blokom 8A. Binárne súbory, klient, menu a nasadenie sa nemenili.
+
 ## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
 
 - V [prológu V4 R4](PROLOGUE_2.0.md) sa predĺžilo 21 záberov a všetkých 25 úvodných replík. Chronos má viac času na otázku a čítanie hlásení. Pred prvou replikou Architekta pribudlo 2,25 sekundy animácie.

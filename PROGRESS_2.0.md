@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
+
+[Schválenie R4 a identifikácia exportu pre hru](PROLOGUE_2.0.md) · záloha pred zápisom `backup/v2-before-prologue-r4-approval-1cf8f0f3`. Overený archív, zhoda rozbaleného MP4, 7 254 snímok, spoločná dĺžka 302,250 s a úplné dekódovanie oboch stôp. Skontrolované aj kontrolné súčty pôvodného exportu a zdrojov. Prvý prológ je obsahovo uzavretý. Integrácia a test v hre zostávajú samostatné. Bez nasadenia.
+
 ## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
 
 [R4, rozpis úprav a kontrola archívov](PROLOGUE_2.0.md) · záloha pred prácou `backup/v2-before-prologue-v4-g1-09-db090992`, stav pred zápisom `backup/v2-before-prologue-v4-g1-09-180c4113`. Predĺženie U01–U19 pridalo 772 snímok, otázka Chronosa a výpis na monitore 76 a prvé zjavenie Architekta 54. Od Architektovej prvej repliky je posun oproti R3 presne 902 snímok. Úplné dekódovanie rozbaleného MP4 a 21 kontrol synchronizácie prešlo. Obnova z obrazovej stopy R4 a rozbalených zvukových podkladov dala bitovo zhodný MP4. Fyzický telefón ani integrácia do hry neboli súčasťou skúšky.

@@ -1,8 +1,21 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
+
+**Používateľ schválil celý prvý prológ V4 R4 vrátane obrazu, dialógov, tempa, hudby a ruchov.** Pre ďalšiu prácu je rozhodujúci strih R4 s dĺžkou 05:02,250. Staršie časové rozpisy sú archívne. Schválený záver ostáva východiskom ďalších príbehových scén.
+
+Na neskoršie zapojenie do hry je vybraný posledný predložený export 720p. Jeho názov stále obsahuje označenie `Test`. Zachováva 7 254 snímok pri 24 snímkach za sekundu, 1280 × 720, H.264 High, stereo AAC-LC a 48 kHz. Veľkosť klesla zo 102 232 714 na 25 244 448 bajtov, teda o 75,31 %. Na ďalší strih používať pôvodné zdroje R4. Všetky médiá zostávajú súkromné.
+
+| Súkromný súbor | SHA-256 |
+|---|---|
+| `Office_Nightmares_Prolog_R4_720p_Test.mp4` | `3f0f7ac60dec51572952d797fb072c5a3c0775c5429172ebbe7b0e1c749725e1` |
+| `Office_Nightmares_Prolog_R4_720p_Test.zip` | `f8388b10f9f839abe483af6dd7505b84d3f8e99d116e6e3c1048554d57511eb2` |
+
+ZIP prešiel kontrolou a rozbalený MP4 sa zhoduje s testovaným súborom. Dekódovanie obrazu aj zvuku prešlo po poslednú snímku. Obe stopy majú rovnaký začiatok a dĺžku. Zapojenie do hry, skúška prehrávača na telefóne a nasadenie sú samostatné kroky. Po prvom prológu zachovať pôvodné menu s jeho hudbou. Prológ č. 2 s voľbou prvej záchrany ostáva za tlačidlom Nová hra.
+
 ## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
 
-**Aktuálny film na posúdenie je R4.** Súkromná verzia trvá 05:02,250. Všetkých 21 záberov U01–U19 vrátane dvoch protizáberov Ember a všetkých 25 úvodných replík je dlhších. Obsah a poradie viet sa nemenili. Repliky sú v slovenčine bez dabingu. Príbeh ostáva sústredený na Architekta. Poradie záchrany, Prológ č. 2, menu ani živá verzia sa nezmenili.
+**Obraz a zvuk R4.** Súkromná verzia trvá 05:02,250. Všetkých 21 záberov U01–U19 vrátane dvoch protizáberov Ember a všetkých 25 úvodných replík je dlhších. Obsah a poradie viet sa nemenili. Repliky sú v slovenčine bez dabingu. Príbeh ostáva sústredený na Architekta. Poradie záchrany, Prológ č. 2, menu ani živá verzia sa nezmenili.
 
 ### Čas na prečítanie a pohyb v zábere
 
@@ -38,7 +51,7 @@ Chronosov protiútok, trieštenie, oheň Ember, rozpad projekcie, svetlá aj tlk
 - `Office_Nightmares_Prolog_V4_R4.mp4` · SHA-256 `dae3fbcac4acdbed5c1e1521f65e74363c9557cfc9189b3a689a75ff9ad6e3f2`
 - `Office_Nightmares_Prolog_V4_R4_Zdroj.zip` · SHA-256 `79482da20d490490409bb32139fcd687e809398ba8ad860c53ccc26fd9b19865`
 
-H.264, 1280 × 720, 24 snímok za sekundu, 7 254 snímok. AAC-LC stereo, 48 kHz, 14 508 000 vzoriek na kanál. Namerané −16,9 LUFS, rozsah 7,7 LU, špička −1,7 dBTP. Po rozbalení sa celé video dekódovalo bez chyby. Časové značky oboch stôp sú spojité a na 21 kontrolných miestach bol posun zvuku pri exporte nulový. Kontrola pôvodného miesta strihu uprostred ohňa prešla. Obnova zvuku z archívu s obrazovou stopou R4 vytvorila zhodný MP4. Overenie na telefóne a schválenie R4 ostávajú otvorené.
+H.264, 1280 × 720, 24 snímok za sekundu, 7 254 snímok. AAC-LC stereo, 48 kHz, 14 508 000 vzoriek na kanál. Namerané −16,9 LUFS, rozsah 7,7 LU, špička −1,7 dBTP. Po rozbalení sa celé video dekódovalo bez chyby. Časové značky oboch stôp sú spojité a na 21 kontrolných miestach bol posun zvuku pri exporte nulový. Kontrola pôvodného miesta strihu uprostred ohňa prešla. Obnova zvuku z archívu s obrazovou stopou R4 vytvorila zhodný MP4. Prehrávač na telefóne sa overí pri integrácii.
 
 ## 2026-12-30 – Prológ V4 · G1.8 · Hudba a zvuk R3
 
@@ -301,7 +314,7 @@ V kampani po zajatí vystupujú v príbehových scénach na strane hrdinov iba *
 
 Overiť všetkých sedem rôznych identifikátorov zachránených postáv v aktuálnej kampani. Číslo bossa, počet miest v zostave, voľba kryštálu ani odomknutie všetkých postáv dostupných v prototype nestačia. Pravidlo sa týka rozprávania. Nemení výber záchrany, odomykanie, bojové schopnosti ani civilný úvod pred zajatím.
 
-**Poradie práce.** Najprv dokončiť celý prológ V4. Až potom sa vrátiť k príbehu pred súbojmi a po nich.
+**Poradie práce.** Po schválení prvého prológu V4 R4 nadviazať príbehom pred súbojmi a po nich.
 
 **Hlavnú dejovú líniu nesie Architekt.** Ľudia podľa neho robia chyby, kým on ako súčasť stroja sa nemôže mýliť. V S07 preto označí za chybu samotných ľudí. „Vy ste chyba!“ Keď sa ho Chronos opýta, čo je zač, odpovie „Oprava.“
 

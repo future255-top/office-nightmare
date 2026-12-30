@@ -1,8 +1,12 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
+
+Používateľ schválil [prvý prológ V4 R4](PROLOGUE_2.0.md). Pre hru je vybraný súkromný MP4 v 720p s veľkosťou 25,2 MB. Pôvodný export a zdrojové súbory ostávajú v zálohe. Ďalšou príbehovou témou sú dialógy pred súbojmi a po nich. Hra, menu a Prológ č. 2 sú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G1.9 · Pomalší úvod a zvuk R4
 
-[Celý prológ V4 R4](PROLOGUE_2.0.md) má 05:02,250. Každá z 25 replík v úvodnej kancelárskej scéne zostáva v obraze dlhšie. Po sformovaní Architekta má divák približne dve sekundy pred jeho prvou vetou. Deväť skladieb má upravený strih. Zo zvukov zmizli iba vyznačené ruchy a ich presahy. V archíve na prehrávanie je jeden MP4. R4 čaká na posúdenie na telefóne. Hra aj menu zostávajú bez zmeny.
+[Celý prológ V4 R4](PROLOGUE_2.0.md) má 05:02,250. Každá z 25 replík v úvodnej kancelárskej scéne zostáva v obraze dlhšie. Po sformovaní Architekta má divák približne dve sekundy pred jeho prvou vetou. Deväť skladieb má upravený strih. Zo zvukov zmizli iba vyznačené ruchy a ich presahy. V archíve na prehrávanie je jeden MP4. Test prehrávača v hre na telefóne zostáva otvorený. Hra aj menu zostávajú bez zmeny.
 
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 
