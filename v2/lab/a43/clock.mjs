@@ -2,6 +2,7 @@
 import {PI,cos,sin,tau,point,path,stroke,linear,arc,aura,glint,S} from '../../../docs/simulations/a37-jewels.mjs'
 import {circle} from '../../../docs/simulations/a32-watch.mjs'
 const hours=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']
+const rgbHot=k=>'rgba(248,17,3,'+k+')'
 export const brass='255,134,12'
 const gold=(g,r)=>linear(g,-r,-r,r*1.6,r*2,'#95420c','#fca337','#fff6bf','#e3730c','#894315','#ffd25a','#fffce2','#743407')
 export function hands(t){
@@ -34,13 +35,18 @@ function plate(make,cream){
 }
 export function instruments(make){
  const base=[plate(make,false),plate(make,true)]
- return function dial(g,t,pocket){
+ return function dial(g,t,pocket,fx){
   const cream=!!pocket
   g.save()
   if(pocket){g.translate(139.5,815);g.rotate(.052);g.scale(.923,.979)}
   else{g.translate(706.5,388);g.rotate(.037);g.scale(.889,.905)}
   g.drawImage(base[Number(cream)],-102.4,-102.4,204.8,204.8)
-  const [h,m,s]=hands(t)
+  const heat=fx?.heat||0,spin=(fx?.spin||0)*tau
+  if(heat){
+   circle(g,96,rgbHot(.46*heat))
+   arc(g,0,0,99,99,rgbHot(.97*heat),7)
+  }
+  const [h,m,s]=hands(t).map((v,i)=>v+spin*[1,3,7][i])
   for(const [angle,r,w] of [[h,60,8],[m,81,6.1]]){
    g.save();g.rotate(angle);g.scale(w,r)
    path(g,[[-.52,.11],[-.35,-.64],[-1,-.72],[0,-1],[1,-.72],[.35,-.64],[.52,.11]],cream?'#26110b':'#ffbf04')
@@ -155,17 +161,18 @@ export function orrery(g,t){
  g.restore()
 }
 // A small floating dial marks the free hand. It is not a cast or a target.
-export function palmDial(g,palm,t){
+export function palmDial(g,palm,t,heat=0){
  const p=t*tau/12
  const [x,y]=palm
  g.save();g.translate(x+6,y-31+2.4*sin(3*p));g.rotate(-.25+.06*cos(3*p))
  g.globalCompositeOperation='lighter'
+ if(heat)aura(g,[0,0],72,'255,12,5',.57*heat)
  aura(g,[0,0],42,brass,.4);aura(g,[0,11],25,brass,.38)
  g.save();g.scale(1,.34)
  for(let i=0;i<2;i++){
   const r=i?32:42,a=p*(i?3:-2)
   arc(g,0,0,r,r,'#ff850b42',12,a,a+tau-.53)
-  arc(g,0,0,r,r,'#ff950c',3,a,a+tau-.53)
+  arc(g,0,0,r,r,heat>.5?'#ff1a04':'#ff950c',3,a,a+tau-.53)
   arc(g,0,0,r,r,'#fffccc',1.84,a,a+tau-.53)
   for(let j=0;j<20;j++){
    const k=a+j*tau/22

@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
+
+Keeper pri prvom novom avíze s najviac 68 zo 136 HP zrýchli oba ciferníky, zmení postoj a rozpošle červenú tlakovú vlnu. Útoky získajú už existujúce +3. Pri porážke sa zastavia hodiny, ruka klesne, ciferník praskne a celá silueta zhasne. **Každý boss musí mať vlastnú animáciu porážky.** Volá ju výsledok boja bez ohľadu na pôvod posledného poškodenia.
+
 ## 2026-12-30 – A4.6 · Posledný podpis R1
 
 Používateľ schválil Nadčas B R1. [Tretí útok Keepera](v2/lab/a46/README.md) čaká na posúdenie. Vlastníka podpisu označí červená pečať. Pero opíše svetelný podpis a z konca ťahu vyletia pečate k živým hrdinom. Väčšia pečať patrí držiteľovi. Aj pri úplnom bloku ide o jediný zásah. Hodnoty a držiteľa určuje [K1.6.1](docs/K1_6_1_KEEPER.md).

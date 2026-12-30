@@ -1,11 +1,17 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
+
+- [x] Schváliť A4.6 a pripraviť nástup druhej fázy aj samostatnú porážku Keepera. Overiť celistvosť, pohyb rúk a hodiniek aj pri premiestnení.
+- [ ] A4.9 spojiť útoky a porážky oboch bossov so štyrmi sadami hrdinov a sprístupniť súkromný test na mobile.
+- [ ] Pri každom ďalšom bossovi zaradiť do jeho bloku vlastnú animáciu porážky. Overiť všetky spôsoby posledného zásahu aj návrat do hry.
+
 ## 2026-12-30 – A4.6 · Posledný podpis R1
 
 - [x] Po schválení Nadčasu B pripraviť [Posledný podpis R1](v2/lab/a46/README.md). Ukázať účinok poradia dvoch kariet, liečenie inej postavy, spoločný odraz a druhú fázu.
 - [x] Overiť jeden zásah na každého živého, skutočného držiteľa, útok bez zahrania karty, presun postáv, samostatný zdroj a prerušenie horiacim účinkom. Opraviť pretrvávajúci oznam o cene ďalšieho ťahu po skončení boja.
-- [ ] Posúdiť označenie držiteľa, ťah perom, rozlíšenie pečatí a okamih dopadu.
-- [ ] Po schválení R1 pripraviť prechod Keepera do druhej fázy pri najbližšom avíze od 68 HP nadol. Potom samostatne jeho porážku.
+- [x] Posúdiť označenie držiteľa, ťah perom, rozlíšenie pečatí a okamih dopadu.
+- [x] Po schválení R1 pripraviť prechod Keepera do druhej fázy pri najbližšom avíze od 68 HP nadol. Potom samostatne jeho porážku.
 
 ## 2026-12-30 – A4.5b · Spoločné efekty a poloha na bojisku
 

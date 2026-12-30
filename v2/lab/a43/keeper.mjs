@@ -50,14 +50,15 @@ export function pose(t,gesture,field){
  const breath=sin(phase*3+.4),weight=sin(phase*2)
  // Optional additive joint angles for combat. Rest and cast share the
  // same pivots, mask edges and world coordinates.
- const shift=[3*weight+(gesture?.x||0),-6*breath+(gesture?.y||0)]
- const lean=.01*weight+.006*breath+(gesture?.lean||0)
- const pitch=.032*sin(phase*2-1.6)+.012*breath+(gesture?.pitch||0)
- const open=-.048*sin(phase*3-.5)-.021*weight+(gesture?.open||0)
+ const heat=gesture?.heat??Number(!!field?.hot)
+ const shift=[3*weight+(gesture?.x||0),-6*breath+5*heat+(gesture?.y||0)]
+ const lean=.047*heat+.01*weight+.006*breath+(gesture?.lean||0)
+ const pitch=.063*heat+.032*sin(phase*2-1.6)+.012*breath+(gesture?.pitch||0)
+ const open=-.162*heat-.048*sin(phase*3-.5)-.021*weight+(gesture?.open||0)
  const swing=.083*sin(phase*7-.51)-lean+(gesture?.swing||0)
  const move=p=>add(spin(p,hip,lean),shift)
  const joint=(p,anchor,r)=>toWorld(move(spin(p,anchor,r)))
- return placed({lean,pitch,shift,open,swing,head:joint([653,128],neck,pitch),
+ return placed({heat,lean,pitch,shift,open,swing,head:joint([653,128],neck,pitch),
   core:toWorld(move([707,388])),palm:joint([1131,322],elbow,open),grip:joint([1105,397],elbow,open),
   shoulder:toWorld(move([874,341])),elbow:toWorld(move(elbow)),
   fist:toWorld(move([165,569])),loop:toWorld(move(bail)),watch:joint([139.5,815],bail,swing),
@@ -72,9 +73,42 @@ function shadow(g,[x,y],rx,ry,power){
  a.addColorStop(0,'#08000b');a.addColorStop(.52,'#080211ce');a.addColorStop(1,'#0c001000')
  g.globalAlpha*=power;g.fillStyle=a;g.fillRect(-1,-1,2,2);g.restore()
 }
-export function clockwork(art,casting=false){
+// The intricate brass rim is stationary relative to the set. Keep a single
+// small painted plate per colour, away from the hot per-frame path.
+function halo(){
+ const layers=[0,1].map(h=>{
+  const c=make(616,396),g=c.getContext('2d')
+  g.translate(-569,-71);orrery(g,0)
+  if(h){
+   g.globalCompositeOperation='source-atop'
+   g.fillStyle='rgba(232,19,3,.56)';g.fillRect(569,71,616,396)
+   g.globalCompositeOperation='lighter'
+   arc(g,877,269,266,173,'#ff29118a',6,-3.3,.16)
+   arc(g,877,269,220,143,'#ff5e237f',3,-3.3,.16)
+  }
+  return c
+ })
+ return (g,t,heat,alpha)=>{
+  g.save();g.translate(877,269);g.rotate(.01*sin(t*1.07));g.translate(-877,-269)
+  g.globalAlpha*=alpha
+  if(heat<1)g.drawImage(layers[0],569,71)
+  if(heat){
+   g.save();g.globalAlpha*=heat;g.drawImage(layers[1],569,71);g.restore()
+  }
+  g.globalCompositeOperation='lighter'
+  for(let i=0;i<5;i++){
+   const j=(i+.5)*Math.PI/5+.037*sin(t+i)
+   glint(g,[877+267*cos(j),269-173*sin(j)],11+6*sin(3*t+i),heat>.5?'255,28,8':brass,.66)
+  }
+  g.restore()
+ }
+}
+export function clockwork(art,casting=false,cached=false){
+ const rim=cached?halo():null
  const part=segments(art,casting),dial=instruments(make)
- function draw(g,k,t){
+ function draw(g,k,t,fx){
+  if(fx?.elapsed!=null)t-=Math.max(0,fx.elapsed-.58)
+  const heat=k.heat,red='255,12,4',dialFx={...fx,heat}
   const show=name=>g.drawImage(part[name],0,0,1254,1254)
   g.save();g.translate(...start);g.scale(scale,scale)
   show('fixed')
@@ -87,21 +121,28 @@ export function clockwork(art,casting=false){
    at(g,neck,k.pitch,()=>{
     show('face')
     g.save();g.globalCompositeOperation='lighter'
+    if(heat){
+     aura(g,[655,126],104,red,.76*heat)
+     glint(g,[635,126],28,red,heat);glint(g,[681,126],24,red,heat)
+    }
     aura(g,[633,127],46,brass,.58);aura(g,[681,126],38,brass,.53)
     g.restore()
    })
    at(g,elbow,k.open,()=>show('hand'))
-   dial(g,t,false)
+   dial(g,t,false,dialFx)
    at(g,bail,k.swing,()=>{
-    show('timepiece');dial(g,t,true)
+    show('timepiece');dial(g,t,true,dialFx)
    })
   })
   g.restore()
  }
  function frame(g,t,marked,gesture,field){
   g.save();g.translate(...displacement(field))
-  const k=pose(t,gesture)
-  orrery(g,t)
+  const k=pose(t,gesture,{hot:field?.hot})
+  if(rim)rim(g,t,k.heat,gesture?.halo??1)
+  else orrery(g,t)
+  const opacity=gesture?.opacity??1
+  g.globalAlpha*=opacity
   if(marked){
    arc(g,875,410,269,41,'#ffa424',7);arc(g,875,410,269,41,'#fffada',2)
   }
@@ -110,25 +151,33 @@ export function clockwork(art,casting=false){
   // are bright enough to reflect in the polished inlay.
   g.save();g.beginPath();g.rect(676,415,368,86);g.clip()
   g.translate(0,832);g.scale(1,-1)
-  g.globalAlpha=.132
+  g.globalAlpha*=.132
   g.drawImage(part.fixed,start[0],start[1],338,338)
   g.restore()
   shadow(g,[864,413],187,23,.85)
   for(const foot of k.feet)shadow(g,foot,41,7,.99)
-  draw(g,k,t)
+  draw(g,k,t,gesture)
   g.globalCompositeOperation='lighter'
+  const ruby='255,16,2'
+  if(k.heat){
+   aura(g,k.core,99,ruby,k.heat*(.39+.08*sin(4*t)))
+   arc(g,...k.core,28,28,'rgba(255,24,7,'+k.heat+')',3)
+   aura(g,k.watch,59,ruby,.366*k.heat)
+   arc(g,...k.watch,27,27,'rgba(255,19,4,'+k.heat+')',3)
+  }
+  if(gesture?.burst)glint(g,k.core,96*gesture.burst,ruby,gesture.burst)
   aura(g,k.core,57,brass,.15+.04*sin(t*tau/4))
   glint(g,add(k.watch,[-18,-20]),9+2*cos(t*tau/3),brass,.75)
   g.restore()
   const light=gesture?.light??1
   if(light>0){
-   g.save();g.globalAlpha*=light;palmDial(g,k.palm,t);g.restore()
+   g.save();g.globalAlpha*=light;palmDial(g,k.palm,t,k.heat);g.restore()
   }
   g.restore()
   return placed(k,field)
  }
  frame.body=(g,t,gesture,field)=>{
-  g.save();g.translate(...displacement(field));draw(g,pose(t,gesture),t);g.restore()
+  g.save();g.translate(...displacement(field));draw(g,pose(t,gesture,{hot:field?.hot}),t,gesture);g.restore()
  }
  return frame
 }

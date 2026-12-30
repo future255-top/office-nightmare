@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
+
+Schválená A4.6. Záloha `backup/v2-before-a47-keeper-d154bee0`. [Premena a porážka](v2/lab/a47/transition.mjs) sledujú kĺby pri zmene farby, krátkom zrýchlení ručičiek aj poslednom výdychu. Overené cez `node lab/a47/check.mjs <combat14>` vo v2. Prešlo 884 polôh Keepera, 1 326 siluet hrdinov, posun oboch osí, prvá aj druhá fáza pri porážke a 165 testov klienta. Vizuálna kontrola oboch sekvencií prešla. Nasleduje integrácia A4.9, test na telefóne zostáva otvorený.
+
 ## 2026-12-30 – A4.6 · Posledný podpis R1
 
 [Posledný podpis, priebeh a export](v2/lab/a46/README.md) · záloha pred prácou `backup/v2-before-a46-signature-443a1abb`. Pred uložením sa doplnil schválený scenár 8A. Spoločný východiskový stav je v `backup/v2-before-a46-signature-90f0bcd1`.

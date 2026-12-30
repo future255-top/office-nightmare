@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
+
+- Schválený Posledný podpis R1. Vznikli pohyby Keepera pre nástup druhej fázy a zastavenie hodín pri porážke. Rám hodín sa dá predkresliť v dvoch farbách. Hrateľná verzia zatiaľ ostáva v15.0.
+
 ## 2026-12-30 – A4.6 · Posledný podpis R1
 
 - Po schválení Nadčasu B vznikla samostatná [ukážka Posledného podpisu](v2/lab/a46/README.md). Pero píše vo vzduchu a z konca podčiarknutia vyletí jedna pečať na každého živého hrdinu. Držiteľ má väčšiu červenú pečať.

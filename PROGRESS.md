@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.7 a A4.8 · Premena a porážka Keepera
+
+Posledný podpis R1 je schválený. Keeper má pripravenú zmenu postoja, zrýchlenie ručičiek, červenú tlakovú vlnu a záver s prasknutým ciferníkom. Ďalej zapojiť obe arény, útoky, pády a meranie do PWA.
+
 ## 2026-12-30 – A4.6 · Posledný podpis R1
 
 Používateľ schválil Nadčas B R1. V [samostatnej ukážke Posledného podpisu](v2/lab/a46/README.md) napíše Keeper podpis do vzduchu. Väčšia červená pečať označuje hrdinu so silnejším zásahom. Pri rovnakom rozdaní stačí obrátiť poradie posledných dvoch kariet a Aegis aj Ember prežijú. Ďalšie zábery ukazujú liečenie, odraz a druhú fázu.
