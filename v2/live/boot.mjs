@@ -6,8 +6,8 @@ export function within(promise,ms,message){
 }
 
 export const artwork={
- canvas:{floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-141.webp',victory:'victory.webp',ulti:'ulti.webp'},
- images:{floor:'floor-142.webp',figures:'figures-142.webp',cards:'deck-142.webp',victory:'victory.webp'}
+ canvas:{floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-145.webp',victory:'victory.webp',ulti:'ulti.webp'},
+ images:{floor:'floor-142.webp',figures:'figures-142.webp',cards:'deck-145.webp',victory:'victory.webp'}
 }
 export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=15000){
  const images={}
@@ -19,6 +19,9 @@ export async function battleImages(ImageCtor=Image,files=artwork.canvas,timeout=
     img.src='./combat14/'+file
    }),timeout,'timeout')
    if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
+   // onload can precede pixel decoding. Move this work out of the first
+   // attack, but keep WebViews with absent/rejecting decode() usable.
+   if(files===artwork.canvas&&img.decode)try{await within(img.decode(),800,'decode')}catch{}
    images[name]=img
   }catch{
    img.removeAttribute('src')
@@ -41,10 +44,10 @@ export function exitStory(cleanup,next,fail,schedule=cb=>window.setTimeout(cb,0)
  }
 }
 
-export function checkFrame(g){
+export function checkFrame(g,rows=[.25,.5,.88]){
  if(g.isContextLost?.())throw Error('Prehliadač prerušil vykresľovanie.')
  const {width:w,height:h}=g.canvas
- for(const y of [.25,.5,.88]){
+ for(const y of rows){
   const data=g.getImageData(Math.floor(w*.4),Math.floor(h*y),Math.floor(w*.2),1).data
   for(let i=0;i<data.length;i+=4)if(data[i+3]&&Math.max(data[i],data[i+1],data[i+2])>48)return
  }

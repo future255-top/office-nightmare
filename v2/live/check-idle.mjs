@@ -11,7 +11,7 @@ import {duration} from '../lab/a2/tracks.js'
 const {createCanvas,Path2D,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 const dir=resolve(process.argv[2]||'dist-pwa','combat14')
 const get=file=>loadImage(resolve(dir,file))
-const art={rig:await get('rig-142.png'),floor:await get('floor-142.webp'),cards:await get('cards-141.webp'),
+const art={rig:await get('rig-142.png'),floor:await get('floor-142.webp'),cards:await get('cards-145.webp'),
  packed:JSON.parse(readFileSync(resolve(dir,'rig-142.json')))}
 cards()
 const w=960,h=540

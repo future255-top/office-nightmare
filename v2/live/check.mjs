@@ -48,7 +48,7 @@ console.log({wins,keeper,steps,states,examples:[...examples.keys()]})
 if(process.argv[2]){
  const dir=process.argv[2]+'/combat14/'
  const art={floor:await loadImage(dir+'floor-142.webp'),rig:await loadImage(dir+'rig-142.png'),packed:JSON.parse(readFileSync(dir+'rig-142.json','utf8'))}
- for(const file of ['cards','victory','ulti'])art[file]=await loadImage(process.argv[2]+'/combat14/'+(file==='cards'?'cards-141':file)+'.webp')
+ for(const file of ['cards','victory','ulti'])art[file]=await loadImage(process.argv[2]+'/combat14/'+(file==='cards'?'cards-145':file)+'.webp')
  const draw=display(createCanvas,Path2D,art),c=createCanvas(1088,612),g=c.getContext('2d')
  g.scale(c.width/W,c.height/H)
  function frame(ui,t=0,name){

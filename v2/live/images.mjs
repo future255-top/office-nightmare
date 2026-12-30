@@ -1,3 +1,4 @@
+import {imageLabels} from './lettering.mjs'
 // The same campaign and hit boxes, displayed entirely by native image elements.
 // No canvas, GPU readback, pixel probing or offscreen surfaces in this module.
 import {visibleState,targets} from './presentation.mjs'
@@ -6,7 +7,7 @@ import {layout} from '../../docs/simulations/k25-hand.mjs'
 import {sets} from '../../docs/simulations/k25-collection.mjs'
 import {at,swap} from '../../docs/simulations/k27-panel.mjs'
 import {gauge} from '../../docs/simulations/k26-ulti.mjs'
-import {prize,byKey,heroes,names,goal,over,nextTeam} from './combat.mjs'
+import {prize,byKey,heroes,names,selectionTarget,over,nextTeam} from './combat.mjs'
 
 const order=sets.flatMap(s=>s.cards.map(c=>c.key))
 const xs=[426,820,1244],palms=[[501,405],[898,402],[1143,424]],ink=['#38e6ff','#ff563b','#ffad25']
@@ -44,6 +45,7 @@ export function imageBoard(root,art,book){
   const i=order.indexOf(key),h=w*473/336
   const n=image(ui,'cards',x-w/2,y-h/2,w,h,i%8*224,(Math.floor(i/8)+rank*2)*315,224,315)
   n.setAttribute('aria-label',byKey.get(key).name)
+  imageLabels(n,key,rank)
   if(selected)n.classList.add('bright142')
   if(locked)n.classList.add('locked142')
  }
@@ -93,7 +95,7 @@ export function imageBoard(root,art,book){
    }
    return
   }
-  const v=a.intent(s),target=key?goal(a,key):null
+  const v=a.intent(s),target=selectionTarget(view)
   const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
   const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[s.signer]:v.force+' → '+(v.target.length>1?'všetci':names[v.target[0]])
   text(325,13,65,48,s.turn,32,'ink142')
@@ -105,7 +107,7 @@ export function imageBoard(root,art,book){
    text(795,209,196,138,'',12,'ward142')
   }
   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
-  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'14.4  ·  Snímky  Ⅱ',22)
+  text(23,92,249,42,view.reduced?'Bez pohybu  Ⅱ':'14.5  ·  Snímky  Ⅱ',22)
   if(target==='boss')text(489,357,685,65,'',12,'ring142 foe142')
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
@@ -126,7 +128,7 @@ export function imageBoard(root,art,book){
     const n=text(246+i*391,726,377,175,h.title+'\n'+(avail?h.effect.join(' '):'Nedostupná'),23,i===ult?'gold142':'tab142')
     if(!avail)n.classList.add('locked142')
    }
-   text(1420,810,190,80,'Zoslať',28,ult>=0?'gold142':'tab142')
+   text(1420,749,192,132,!target?'Vyber\nhrdinu':target==='boss'?'Ťukni\nna bossa':'Ťukni\nna tím',27,'plain142')
   }else if(!over(s)){
    for(const slot of layout(s.hand))card(a.active(slot.key),slot.x,slot.y-(key===slot.key?16:0),Number(a.up(slot.key)),key===slot.key,a.cost(slot.key)>s.e)
   }

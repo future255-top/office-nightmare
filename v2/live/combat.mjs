@@ -44,8 +44,13 @@ export function finish(run){
  return run
 }
 export function goal(a,k){
+ if(k.startsWith('!'))return [0,3].includes(a.slots[+k[1]])?'team':'boss'
  const c=a.active(k)
  return a.targeted(k)?'ally':['g','A','r'].includes(c)?'team':'boss'
+}
+export function selectionTarget({ctx,key,ult}){
+ if(Number.isInteger(ult)&&ult>=0)return goal(ctx.a,'!'+ult)
+ return key?goal(ctx.a,key):null
 }
 export function usable(ctx,s,k){
  if(over(s))return false

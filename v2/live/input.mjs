@@ -1,6 +1,36 @@
 import {layout,W,H} from '../../docs/simulations/k25-hand.mjs'
 import {goal,over,usable} from './combat.mjs'
 import {visibleState} from './presentation.mjs'
+import {gauge} from '../../docs/simulations/k26-ulti.mjs'
+
+// Cards and ultimates use the same arena coordinates in every renderer.
+function aimAt(target,s,x,y){
+ if(target==='boss')return y>75&&y<426&&x>350&&x<1343?0:null
+ const i=x<620?0:x<1037?1:2
+ return y>312&&y<693&&x>270&&x<1420&&s.life[i]?i:null
+}
+
+export function ultiTap(ui,x,y,cast){
+ if(ui.fx||ui.run.reward)return
+ const {ctx:{a},run:{s}}=ui
+ const m=gauge(a,s)
+ if(y>=555&&y<703&&x<295){
+  ui.key=ui.info=null
+  if(m.mode==='ready')ui.ult=ui.ult===null?-1:null
+  else ui.info=['Ulti  ·  '+m.points+' / '+m.cap,s.fired?'Už bola použitá.':'Za minutú energiu získaš bod. Na zoslanie potrebuješ ešte 2 energie.']
+  return
+ }
+ if(ui.ult===null||m.mode!=='ready'){ui.ult=null;return}
+ if(y>=693){
+  if(x<240){ui.ult=null;return}
+  const i=x<624?0:x<1032?1:x<1410?2:-1
+  if(m.choices.includes(i))ui.ult=i
+  return
+ }
+ if(!m.choices.includes(ui.ult))return
+ const key='!'+ui.ult
+ if(aimAt(goal(a,key),s,x,y)!==null)cast(key)
+}
 
 // Resolve by the hand actually on screen. Loan and turn-end keep the old
 // hand for part of their animation even though the next state is already paid.
@@ -25,12 +55,8 @@ export function handTap(ui,slot,x,y,cast){
   return true
  }
  if(!ui.key||y>=693)return false
- const key=ui.key,i=x<620?0:x<1037?1:2
- const target=goal(ctx.a,key)
- const valid=target==='boss'?y>75&&y<426&&x>350&&x<1343:
-  y>312&&x>270&&x<1420&&(target==='team'||s.life[i])
- if(!valid){ui.key=ui.next=null;return true}
- const aim=target==='boss'?0:i
+ const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y)
+ if(aim===null){ui.key=ui.next=null;return true}
  if(ui.fx)ui.next={key,aim}
  else cast(key,aim)
  return true

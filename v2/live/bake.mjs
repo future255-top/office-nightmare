@@ -58,9 +58,9 @@ export async function bake(dir){
   s.restore()
  }
  save('figures-142',sprites)
- const cards=await loadImage(dir+'/cards-141.webp')
+ const cards=await loadImage(dir+'/cards-145.webp')
  const small=make(8*224,6*315)
  small.getContext('2d').drawImage(cards,0,0,small.width,small.height)
- save('deck-142',small,96)
+ save('deck-145',small,96)
  return meta
 }

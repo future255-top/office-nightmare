@@ -134,9 +134,8 @@ export function magic(g,p,a,t,face){
   default:auxiliary(g,p,a,t)
  }
 }
-export function stage(make,l,cast){
- const face=dialImage(make)
- return (g,s,a,t,time,reduced,focus)=>{
+export function stage(make,l,cast,face=dialImage(make)){
+ return (g,s,a,t,time,reduced,focus,externalNumbers=false)=>{
   const p=reduced?sample(1.6):launch(a,t,time)
   const id=a?.id
   g.save();g.beginPath();g.rect(0,79,1672,507);g.clip()
@@ -170,7 +169,7 @@ export function stage(make,l,cast){
   lights(g,p,s.life.map((hp,i)=>hp>0&&(reduced||a?.owner!==i||t<=.06||t>=a.duration-.18)))
   if(a&&!reduced){
    magic(g,p,a,t,face)
-   numerals(g,a,t)
+   if(!externalNumbers)numerals(g,a,t)
   }
   g.restore()
  }

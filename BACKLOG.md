@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
+
+- [x] Potvrdiť útočné ulti na bossovi a tímovú ochranu na živom spojencovi. Ošetriť nesprávny cieľ, výmenu hrdinu, návrat, dvojitý dotyk a pôvodné miesto tlačidla.
+- [x] Oddeliť texty na kartách a informácie o boji od rozlíšenia animácií. Zachovať plné efekty a porovnať obe verzie v Chrome.
+- [x] Pred prvým zoslaním pripraviť podklady úvodných kúziel. Pri skrytí aplikácie zastaviť čas animácie a po návrate pokračovať bez opätovného minutia energie.
+- [ ] Zmerať na fyzickom Androide prvé zoslanie po štarte a čas návratu na obvyklé FPS po snímke obrazovky. Pri dlhšom spomalení odlíšiť záťaž telefónu od času kreslenia hry.
+
 ## 2026-12-30 – A3.5g · Prvé ťuknutie a stabilita bojiska vo v14.4
 
 - [x] Zachytiť výber viditeľnej karty na prvý dotyk počas predchádzajúceho kúzla. Ošetriť pohyb prsta, zmenu rozloženia ruky a zdvojený klik.

@@ -5,7 +5,7 @@ import {visibleState,targets,tracks,clipKeys} from '../live/presentation.mjs'
 import {player,playbackClock} from '../live/frames.mjs'
 
 test('Normal and direct fight links prefer live effects. Only basic opts in to frames.',()=>{
- for(const path of ['boj.html','boj-142.html','boj-143.html','hra-143.html','boj-144.html','hra-144.html','?boj=1']){
+ for(const path of ['boj.html','boj-142.html','boj-143.html','hra-143.html','boj-144.html','hra-144.html','boj-145.html','hra-145.html','?boj=1']){
   const q=new URL(path,'https://game.invalid/').searchParams
   assert.equal(initialMode(q),'buffer')
  }

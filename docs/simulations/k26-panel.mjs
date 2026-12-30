@@ -53,7 +53,11 @@ function choice(g,atlas,v,x,chosen,t){
  g.restore()
 }
 export function tray(atlas,opts,selected,t=0,boss='Hydra'){
- const f=createCanvas(1594,210),g=f.getContext('2d')
+ const f=createCanvas(1594,210)
+ drawTray(f.getContext('2d'),atlas,opts,selected,t,boss)
+ return f
+}
+export function drawTray(g,atlas,opts,selected,t,boss,target){
  g.imageSmoothingQuality='high'
  const {vert,text,diamond,line,haze}=painter(g,'ruby')
  g.fillStyle=vert(0,210,'#011327','#081f37','#021121');g.fillRect(0,0,1594,210)
@@ -76,11 +80,21 @@ export function tray(atlas,opts,selected,t=0,boss='Hydra'){
   const sign=v.team<0?'−':v.team>0?'+':''
   text(boss+'  '+v.after+' HP',r,62,24,'#feefa5',179)
   text(v.team===0?'Tím bez strát':'Tím  '+sign+Math.abs(v.team)+' HP',r,92,24,v.team<0?'#ff8b79':'#83ffca',173)
- }else{
+ }else if(target===undefined){
   text('Zvoľ hrdinu',r,46,25,'#fee6ad',174)
   text('a potvrď',r,80,25,'#fee6ad',173)
  }
+ if(target!==undefined){
+  if(!v){
+   text('Zvoľ hrdinu',r,82,26,'#fee6ad',176)
+   text('a potom cieľ',r,118,25,'#fee6ad',176)
+  }else{
+   line([[r-65,117],[r+65,117]],'#c49345',1.6)
+   text('Ťukni',r,143,26,'#fff0c1',179)
+   text(target==='team'?'na tím':'na bossa',r,175,27,target==='team'?'#86f5ff':'#ffdc71',179)
+  }
+  return
+ }
  slab(g,1397,120,170,70,15,v?vert(120,70,'#f8980a','#6a3005','#381501','#a55605'):'#182032',v?.7:0)
  text('POTVRDIŤ',r,156,24,v?'#ffefad':'#959ca5',148)
- return f
 }

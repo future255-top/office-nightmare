@@ -1,5 +1,11 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
+
+Útočnú ulti Chronosa a Ember potvrdíš ťuknutím na bossa. Pri ochrane Aegis ťukni na živého spojenca. Bočné tlačidlo nahradil pokyn k cieľu. Karty, mená, lišty a čísla zásahov sa v hlavnom režime kreslia oddelene od pohyblivej scény. Hra pri načítaní pripraví efekty z úvodnej ruky a po skrytí zastaví hodiny súboja. Cena ulti, priebeh ťahu, profil v14 a plné animácie zostali zachované.
+
+[Výsledky skúšok v14.5](docs/PWA_V14.md) zahŕňajú 148 testov, 18 úvodných rozdaní a všetky tri ulti v oboch zobrazeniach. Skutočné FPS pri snímaní obrazovky na telefóne zostávajú na overenie.
+
 ## 2026-12-30 – A3.5g · Prvé ťuknutie a stabilita bojiska vo v14.4
 
 Počas animácie možno jedným ťuknutím vybrať ďalšiu viditeľnú kartu. Po označení platného cieľa počká jedno kúzlo v poradí. Pri spustení sa znovu skontroluje karta, energia a cieľ. Malý posun prsta nemení kartu a následný klik prehliadača nezruší výber. Hra pripravuje obraz mimo viditeľného plátna a v pokoji aktualizuje len časť s pohybom. Plné kúzla, pravidlá a uloženie v14 zostali zachované.

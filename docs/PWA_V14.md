@@ -1,5 +1,29 @@
 # Office Nightmares · PWA v14
 
+## 2026-12-30 – A3.5h · Mierenie ulti a čitateľnosť bojiska vo v14.5
+
+Útočnú ulti Chronosa a Ember potvrdíš ťuknutím na bossa. Pri ochrane Aegis ťukni na živého spojenca. Bočné tlačidlo nahradil pokyn k cieľu. Karty, mená, lišty a čísla zásahov sa v hlavnom režime kreslia oddelene od pohyblivej scény. Hra pri načítaní pripraví efekty z úvodnej ruky a po skrytí zastaví hodiny súboja. Cena ulti, priebeh ťahu, profil v14 a plné animácie zostali zachované.
+
+### Ovládanie
+
+- `/hra-145.html` otvorí menu s možnosťou pokračovať. `/boj-145.html` otvorí súboj. `?still=1` ponechá medzi akciami statický obraz. `?test=fps` spustí samostatnú skúšku bez zápisu do kampane.
+- Pri plnom nabití 6/6 a aspoň dvoch energiách otvor ULTI, zvoľ hrdinu a ťukni na označený cieľ. Veľká uzávierka a Kolaps serverovne mieria na bossa, Nedobytný archív chráni živý tím. Náhľad po ťahu zostáva. Pred zoslaním možno zmeniť výber alebo použiť Späť.
+- Kliknutie na neplatný cieľ ani na bývalé tlačidlo nepotvrdí ulti. Hra pred potvrdením skontroluje hrdinu, nabitie aj energiu. Jedna ulti za súboj stojí dve energie.
+
+### Ostrosť a plynulosť
+
+- Východiskové vykresľovanie používa pôvodnú šírku pohyblivej scény 960 až 1 120 bodov. Samostatná vrstva rozhrania sa pri vstupe do boja prispôsobí hustote displeja do šírky 2 304 bodov. Pri zásahu sa prekreslí len zmenená časť. Čísla zásahov a prúdy energie majú vlastné menšie plochy.
+- Nové atlasy obsahujú pôvodné obrázky, kovové rámy a značky. Cena, názov, efekt a postup vylepšenia sa dopĺňajú z údajov kariet až na displeji. Režim bez Canvas používa rovnaké texty vo formáte SVG. Vo vyrovnávacej pamäti nového vydania nie sú staršie atlasy s vloženým písmom.
+- Hra skúsi dekódovať grafiku pred vstupom. Na malom neviditeľnom plátne pripraví vybrané efekty z prvej ruky. Po 24 ms už nezačne pripravovať ďalší typ. Skúšobné akcie pracujú s kópiou stavu, nič sa neukladá. Po skrytí stránky sa časovač zastaví a prvá snímka po návrate nepoužije interval strávený mimo hry.
+- Ukazovateľ v súboji počíta krátky priemer za približne 730 ms a najdlhší interval v danom okne. Pri náhradnom časovači sú uvedené kroky animácie za sekundu. Systémové prekrytie nemusí hru skryť. Dve snímky z v14.4 so 14 a 55 FPS nestačia na určenie príčiny spomalenia.
+
+### Overenie
+
+- V Chrome prešli tri výbery ulti pri živých efektoch a tri pri animovaných snímkach. Po dvojitom dotyku zostali dve energie. Hydra mala po Chronosovi 66 HP, po Ember 68 HP, pri ochrane Aegis získal každý hrdina štít 8. Pri rýchlom zahraní dvoch bežných kariet zostalo Hydre 69 HP. Pri simulovanom skrytí stránky na 1,85 s zostali Hydre 72 HP a hráčovi tri energie. Ďalšia karta v poradí sa odohrala 1,22 s po návrate a spotrebovala presne jednu energiu. Kontrola používala samostatný skúšobný profil.
+- Pri rovnakom teste dvoch bossov v Chrome s oknom 1 260 × 709 dosiahli v14.4 aj v14.5 priemer 29 krokov animácie za sekundu a 95 % intervalov do 35 ms. Nad 50 ms trvalo 16 zo 708 intervalov vo v14.4 a 9 zo 712 vo v14.5. Ide o jedno porovnanie s časovačom v testovacom prehliadači. Skutočné FPS na telefóne sa môžu líšiť.
+- Prešlo 148 testov, 173 780 prechodov v 46 278 stavoch, 1 200 kontrol obrazového režimu, 2 304 kontrol časovania, 14 976 skúšobných zoslaní a 722 pokojových snímok. Kontrola pri 1 920 × 1 080 overila nezmenenú ruku pri zásahu, vyčistenie efektov, hlásenie o chýbajúcej energii a zhodu stavu pred prípravou a po nej pri 18 rozdaniach.
+- Záloha kódu je na vetve `backup/v2-before-ulti-hud-144-e33384ac`. Súkromný archív pred úpravou obsahuje aj grafiku, zvuk a prológ z revízie `ce180b50eb44`. Súkromné vydanie č. 8 z revízie `89ec6b3ea5bc` má identifikátor `v14.5-f28659b4778190`. V simulácii bez siete bolo dostupných všetkých 193 položiek vrátane 42 súborov kúziel. Verejný playtest 1.x sa nemenil.
+
 ## 2026-12-30 – A3.5g · Prvé ťuknutie a stabilita bojiska vo v14.4
 
 Počas animácie možno jedným ťuknutím vybrať ďalšiu viditeľnú kartu. Po označení platného cieľa počká jedno kúzlo v poradí. Pri spustení sa znovu skontroluje karta, energia a cieľ. Malý posun prsta nemení kartu a následný klik prehliadača nezruší výber. Hra pripravuje obraz mimo viditeľného plátna a v pokoji aktualizuje len časť s pohybom. Plné kúzla, pravidlá a uloženie v14 zostali zachované.
@@ -99,6 +123,7 @@ node live/build.mjs /cesta/k/sukromnej/PWA/dist
 node live/check.mjs /cesta/k/sukromnej/PWA/dist
 node live/tiers.mjs
 node live/check-images.mjs
+node live/check-hud.mjs /cesta/k/sukromnej/PWA/dist
 node live/check-idle.mjs /cesta/k/sukromnej/PWA/dist
 node live/check-spells.mjs /cesta/k/sukromnej/PWA/dist
 npm test

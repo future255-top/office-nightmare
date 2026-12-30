@@ -100,7 +100,9 @@ export function drawCard(g,medium,slot,energy,focus=0,catalogue=byKey){
   for(let i=0;i<2;i++)oct(-width/2-3,-height/2-3,width+6,height+6,10,color,'#fffada',2.2)
   g.restore()
  }
- g.drawImage(medium.get(key),-width/2,-height/2,width,height)
+ const tile=medium.get(key)
+ if(tile.paint)tile.paint(g,-width/2,-height/2,width,height)
+ else g.drawImage(tile,-width/2,-height/2,width,height)
  if(locked){
   const {oct}=painter(g,'ruby')
   oct(-width/2,-height/2,width,height,9,'#03102177')

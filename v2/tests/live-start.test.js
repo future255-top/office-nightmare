@@ -26,11 +26,11 @@ test('A missing image rejects, then a fresh request can succeed without decode()
  class Image{
   set src(value){
    this.naturalHeight=this.naturalWidth=32
-   queueMicrotask(()=>broken&&value.endsWith('cards-141.webp')?this.onerror():this.onload())
+   queueMicrotask(()=>broken&&value.endsWith('cards-145.webp')?this.onerror():this.onload())
   }
   removeAttribute(){}
  }
- await assert.rejects(battleImages(Image),/cards-141/)
+ await assert.rejects(battleImages(Image),/cards-145/)
  broken=false
  const art=await battleImages(Image)
  assert.equal(Object.keys(art).length,5)
@@ -48,7 +48,7 @@ test('A black, transparent or lost drawing surface fails the opening frame check
  assert.throws(()=>checkFrame(g),/prerušil/)
 })
 test('The worker can serve the prologue iframe and both entry links offline',async()=>{
- const paths=['hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','story02/index.html','boj.html','hra-141.html']
+ const paths=['hra-145.html','boj-145.html','hra-144.html','boj-144.html','hra-143.html','boj-143.html','hra-142.html','boj-142.html','index.html','story02/index.html','boj.html','hra-141.html']
  const scope='https://game.invalid/preview/'
  const worker=readFileSync(new URL('../src/offline-worker.js',import.meta.url),'utf8')
  const events={}
@@ -76,6 +76,6 @@ test('The independent image mode can load when the original card atlas and rig c
  }
  const art=await battleImages(Image,artwork.images)
  assert(art.figures&&art.floor&&art.cards&&art.victory)
- assert(!paths.some(path=>/rig-|cards-141|ulti/.test(path)))
+ assert(!paths.some(path=>/rig-|cards-145|ulti/.test(path)))
  assert.equal(paths.length,4)
 })

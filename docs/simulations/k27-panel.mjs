@@ -73,7 +73,8 @@ function tile(g,f,x,kind,t,w=width,lift=0){
   g.restore()
   oct(-3,-3,w+6,h+6,10,'#4e1b06','#fffbbe',2)
  }
- g.drawImage(f,0,0,w,h)
+ if(f.paint)f.paint(g,0,0,w,h)
+ else g.drawImage(f,0,0,w,h)
  if(kind==='pick'||kind==='out'){
   const X=w-8,Y=68
   oct(X-17,Y-15,34,30,8,kind==='out'?'#a02d0a':'#7d3704','#ffe299',2.5)

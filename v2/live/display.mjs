@@ -1,32 +1,33 @@
+import {cardLines,paintLabels} from './lettering.mjs'
 import {visibleState} from './presentation.mjs'
+import {numerals} from '../../docs/simulations/a33-scene.mjs'
 import {streams} from '../../docs/simulations/a32-spell.mjs'
 import {cast} from '../lab/a2/cast.js'
-import {stage} from './effects.mjs'
+import {stage,dialImage} from './effects.mjs'
+import {warmHand} from './prepare.mjs'
 import {sets} from '../../docs/simulations/k25-collection.mjs'
 import {drawRow,guardUI,snapshot} from '../../docs/simulations/k25-hand.mjs'
 import {painter} from '../../docs/simulations/k2-board.mjs'
 import {meter,seal,slab} from '../../docs/simulations/k26-design.mjs'
 import {gauge,preview} from '../../docs/simulations/k26-ulti.mjs'
-import {tray} from '../../docs/simulations/k26-panel.mjs'
+import {drawTray} from '../../docs/simulations/k26-panel.mjs'
 import {panel} from '../../docs/simulations/k27-panel.mjs'
-import {names,goal,byKey,over,heroes,nextTeam} from './combat.mjs'
+import {names,selectionTarget,byKey,over,nextTeam} from './combat.mjs'
 export const W=1672,H=941
-export function media(make,sheet){
- // Only materialise cards which have actually been drawn. The initial hand
- // needs five tiles, not all 48 ranks and reward variants.
- const indices=new Map(sets.flatMap(s=>s.cards).map(({key},i)=>[key,i]))
+export function media(sheet){
+ // Sample the original atlas directly. No cropped/rescaled bitmap per card.
  function tiles(row){
-  const cache=new Map()
-  return {get(key){
-   const i=indices.get(key)
-   if(i===undefined)throw Error('Neznáma karta '+key)
-   if(!cache.has(key)){
-    const c=make(280,394)
-    c.getContext('2d').drawImage(sheet,i%8*280,(Math.floor(i/8)+row*2)*394,280,394,0,0,280,394)
-    cache.set(key,c)
-   }
-   return cache.get(key)
-  }}
+  const cards=new Map(sets.flatMap(s=>s.cards).map(({key},i)=>{
+   const lines=cardLines(key,row)
+   return [key,{paint(g,x,y,w,h){
+    g.save()
+    g.translate(x,y);g.scale(w/336,h/473)
+    g.drawImage(sheet,i%8*280,(Math.floor(i/8)+row*2)*394,280,394,0,0,336,473)
+    paintLabels(g,lines)
+    g.restore()
+   }}]
+  }))
+  return cards
  }
  const set={medium:tiles(0),upgraded:tiles(1),offers:tiles(2)}
  set.final=set.upgraded
@@ -53,16 +54,31 @@ function bars(g,hp,max){
   g.restore()
  }
 }
+function captions(g){
+ const {poly,oct,vert,text}=painter(g,'ruby')
+ // Reuse the gold frames and replace only their printed interiors.
+ g.save()
+ for(const [i,x] of [426,818,1241].entries()){
+  const w=[69,84,76][i]
+  poly([[x-w,608],[x-w+14,593],[x+w-14,593],[x+w,608],[x+w-14,624],[x-w+14,624]],vert(593,31,'#03172b','#06111f','#030914'))
+  text(names[i],x,609,29,'#ffe692',w*2-32)
+ }
+ oct(1406,770,181,81,16,vert(770,81,'#9b4806','#421600','#210c02','#3e1700','#974006'))
+ g.shadowColor='#210900';g.shadowBlur=3
+ text('UKONČIŤ',1496,795,31,'#fff2b3',159)
+ text('ŤAH',1496,830,31,'#fff2b3',157)
+ g.restore()
+}
 function boss(g,s,a,hp,ward){
  const {poly,vert,text}=painter(g,'ruby')
  const v=a.intent(s),max=s.b?136:80
- if(s.b){
-  g.fillStyle=ink;g.fillRect(61,14,146,45);g.fillRect(659,0,347,31)
-  text('LEVEL 2',132,39,32,'#ffe699',141)
-  text('Deadline Keeper',832,17,30,'#ffe699',334)
- }
- g.fillStyle=ink;g.fillRect(328,15,51,43)
- text(String(s.turn),347,38,33,'#ffe28d',44)
+ g.save()
+ g.fillStyle=ink
+ g.fillRect(61,14,146,45);g.fillRect(250,14,144,45);g.fillRect(669,0,335,32)
+ text('LEVEL '+(s.b+1),132,39,32,'#ffe699',141)
+ text('ŤAH '+s.turn,309,39,32,'#ffe699',133)
+ text(s.b?'Deadline Keeper':'EXCEL HYDRA',836,17,30,'#ffe699',320)
+ g.restore()
  g.save()
  poly([[510,53],[523,40],[1137,40],[1149,53],[1136,66],[523,66]],'#171427')
  g.clip();g.fillStyle=vert(40,26,'#5cff4e','#09c82e','#017b17','#026d0e','#043609','#1ace14')
@@ -86,11 +102,16 @@ export function prepared({floor,rig,packed}){
  for(const key of ['dragon','man','a','e'])layers[key]=Object.fromEntries(Object.entries(packed[key]).map(([name,data])=>[name,tile(data)]))
  return layers
 }
-export function display(make,Path,art){
+export function display(make,Path,art,layers){
  const l=prepared(art)
- const actors=stage(make,l,cast(l)),set=media(make,art.cards)
- const plate=make(W,H),v=plate.getContext('2d')
- let last=''
+ const face=dialImage(make),actors=stage(make,l,cast(l),face),set=media(art.cards)
+ const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
+ v.scale(plate.width/W,plate.height/H)
+ let last=null
+ const header=(s,a,hp,ward)=>{
+  v.drawImage(art.floor,0,0,W,79,0,0,W,79)
+  boss(v,s,a,hp,ward)
+ }
  function hud(ui,s,hp,ward){
   const {ctx:{a},key,ult,run}=ui
   const r=run.reward
@@ -105,15 +126,17 @@ export function display(make,Path,art){
    }
    return
   }
-  l.hud(v);boss(v,s,a,hp,ward);bars(v,s.life,a.life)
-  const target=key?goal(a,key):null
+  l.hud(v);captions(v);boss(v,s,a,hp,ward);bars(v,s.life,a.life)
+  const target=selectionTarget(ui)
   guardUI(v,s.sh,s.life.map(n=>n&&['team','ally'].includes(target)?1:0))
   const m=gauge(a,s)
   meter(v,{...m,open:ult!==null},55,579,1.3)
   for(const [i,x] of [327,707,1132].entries())seal(v,i,x,605,21,i===ult?1:0)
   if(ult!==null&&m.mode==='ready'){
    const opts=m.choices.map(i=>preview(a,s,i))
-   v.drawImage(tray(art.ulti,opts,ult,1,s.b?'Keeper':'Hydra'),39,711)
+   v.save();v.translate(39,711);v.beginPath();v.rect(0,0,1594,210);v.clip()
+   drawTray(v,art.ulti,opts,ult,1,s.b?'Keeper':'Hydra',target)
+   v.restore()
   }else if(!over(s)){
    drawRow(v,set,snapshot(a,s),{focus:key?a.active(key):'',amount:1})
   }
@@ -125,15 +148,37 @@ export function display(make,Path,art){
   }else if(s.loan)block(v,1385,606,234,64,'Ďalší ťah  −1 ⚡')
   if(ui.info&&!ui.fx)block(v,459,86,754,75,...ui.info)
  }
- return function draw(g,ui,time,t){
+ function draw(g,ui,time,t){
   const {run,fx:a,reduced}=ui
   const {state:s,hp,ward}=visibleState(run,a,t)
-  const stamp=JSON.stringify([ui.seq,ui.next,s===run.s,hp,ward,ui.key,ui.ult,ui.info,run.reward])
-  const changed=stamp!==last
-  if(changed){v.save();hud(ui,s,hp,ward);v.restore();last=stamp}
-  if(!run.reward)actors(g,s,a,t,time,reduced,ui.key?goal(ui.ctx.a,ui.key):'')
+  // The combat state is immutable between actions. A boss hit changes
+  // only the top strip. The hand is not redrawn on impact or at idle.
+  // An insufficient-energy notice queued during a spell first becomes
+  // visible when that spell ends, even if the underlying hand is unchanged.
+  const info=a?null:ui.info
+  const changed=!last||last.s!==s||last.next!==ui.next||last.key!==ui.key||
+   last.ult!==ui.ult||last.info!==info||last.reward!==run.reward||last.ctx!==ui.ctx
+  const hit=!changed&&(hp!==last.hp||ward!==last.ward)
+  if(changed){
+   v.save();hud(ui,s,hp,ward);v.restore()
+   last={s,hp,ward,ctx:ui.ctx,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
+  }else if(hit){
+   v.save();v.beginPath();v.rect(0,0,W,79);v.clip()
+   header(s,ui.ctx.a,hp,ward);v.restore()
+   last.hp=hp;last.ward=ward
+  }
+  if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers)
+  const loan=a?.id==='r'&&a.paths&&!reduced
+  if(layers){
+   const numbers=!!a&&!reduced&&a.hits.some(h=>t>=h.at&&t<h.at+.74)
+   layers.damage(numbers,ctx=>numerals(ctx,a,t))
+   layers.loan(!!loan,ctx=>streams(ctx,a,t))
+   return false
+  }
   g.drawImage(plate,0,0)
-  if(a?.id==='r'&&a.paths&&!reduced)streams(g,a,t)
-  return changed||!!a||!!run.reward
+  if(loan)streams(g,a,t)
+  return changed||hit||!!a||!!run.reward
  }
+ draw.warm=run=>warmHand(make,face,run)
+ return draw
 }

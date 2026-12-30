@@ -2,10 +2,10 @@ import roster from "../src/art/menu/roster-r3.png"
 import {askGame,storyFrame} from '../src/story-menu.js'
 import {action,cards,dealt,finish,context,advance,prize,over,names,heroes,byKey} from './combat.mjs'
 import {display,W,H} from './display.mjs'
-import {bindBoard,handTap,takePending} from './input.mjs'
+import {bindBoard,handTap,takePending,ultiTap} from './input.mjs'
+import {battleLayers} from './layers.mjs'
 import {bufferedScreen} from './screen.mjs'
 import {at,swap} from '../../docs/simulations/k27-panel.mjs'
-import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 import {route,start} from '../../docs/simulations/k29-map.mjs'
 import {make} from './platform.mjs'
 import {imageBoard} from './images.mjs'
@@ -29,19 +29,20 @@ export function install({packed,book,audio,full,story,restore}){
  cards()
  const menu=$('#front-menu'),home=$('.menu-home'),cont=$('[data-menu=continue]')
  const wrap=el('section',menu,null,'live14');wrap.hidden=true
- let canvas,surface,g,images,buffer
+ let canvas,surface,g,images,buffer,layers,primed=false
  function lost(event){
-  if((event.target!==surface&&event.target!==canvas)||!active||busy)return
+  if((event.target!==surface&&event.target!==canvas&&!layers?.group.contains(event.target))||!active||busy)return
   recover(new Error('Prehliadač prerušil vykresľovanie.'))
  }
  function newCanvas(){
+  layers?.group.remove();layers=null
   canvas?.remove()
   images=buffer=draw=null;canvas=el('canvas',wrap);surface=canvas;g=null
   canvas.setAttribute('aria-label','Bojisko • zvoľ kartu a jej cieľ')
   bindBoard(canvas,readBoard,onTap)
   canvas.addEventListener('contextlost',lost)
  }
- let fps='v14.4'
+ let fps='v14.5'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
  const q=new URLSearchParams(location.search)
@@ -65,19 +66,19 @@ export function install({packed,book,audio,full,story,restore}){
  const clock=playbackClock(loop)
  const resting=()=>still&&!auto&&!ui.fx
  const schedule=()=>{
-  if(resting()){clock.stop();return}
+  if(document.hidden||resting()){clock.stop();return}
   const watch=!stopped()
   clock.schedule(images&&watch?book.fps:0,track,watch&&!images,last)
  }
- const buttonLabel='Súboj  ·  v14.4'
+ const buttonLabel='Súboj  ·  v14.5'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v14.4')
+  cont.setAttribute('aria-label','Pokračovať v hre v14.5')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.4':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.5':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
@@ -106,11 +107,13 @@ export function install({packed,book,audio,full,story,restore}){
   g.save()
   let complete
   try{g.scale(surface.width/W,surface.height/H);complete=draw(g,ui,totalTime,track)
-   if(!ui.run.reward){
+   const label=ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v14.5  ·  Pokoj  Ⅱ':fps
+   if(layers)layers.label(ui.run.reward?'':label)
+   else if(!ui.run.reward){
     g.fillStyle='#061730e8';g.fillRect(25,92,245,40)
     g.lineWidth=1.6;g.strokeStyle='#c38d44';g.strokeRect(25,92,245,40)
     g.fillStyle='#daeeff';g.font='600 22px system-ui';g.textAlign='center';g.textBaseline='middle'
-    g.fillText(ui.reduced?'Bez pohybu  Ⅱ':still&&!auto?'v14.4  ·  Pokoj  Ⅱ':fps,148,112,226)
+    g.fillText(label,148,112,226)
    }
   }
   finally{g.restore()}
@@ -137,7 +140,9 @@ export function install({packed,book,audio,full,story,restore}){
    }
   }
   if(!g)throw Error('Chýba podpora grafiky Canvas 2D.')
-  paint();checkFrame(buffer?.view||g)
+  paint()
+  if(layers)checkFrame(layers.hud.getContext('2d'),[.055,.69,.88])
+  if(!layers||!ui.run.reward)checkFrame(buffer?.view||g)
   if(buffer||surface===canvas)return
   // Reading the drawing context alone cannot tell whether Chrome has
   // delivered the pixels to its placeholder. Check the actual element once.
@@ -171,7 +176,9 @@ export function install({packed,book,audio,full,story,restore}){
    if(candidate==='transfer'&&!canvas.transferControlToOffscreen)throw Error('Prenos nie je dostupný.')
    if(!draw){
     art??=battleImages()
-    draw=display(make,globalThis.Path2D,{...await art,packed})
+    const ready=await art
+    if(candidate==='buffer')layers=battleLayers(wrap,canvas,make,lost,devicePixelRatio)
+    draw=display(make,globalThis.Path2D,{...ready,packed},layers)
    }
    await present(candidate)
   },(error,failed)=>{
@@ -193,7 +200,7 @@ export function install({packed,book,audio,full,story,restore}){
   finally{busy=false}
  }
  function resetStats(){
-  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.4  ·  FPS'
+  assisted=late=false;last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.5  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -201,11 +208,12 @@ export function install({packed,book,audio,full,story,restore}){
    const id=ui.fx?.id||'idle'
    worst.set(id,Math.max(dt,worst.get(id)||0))
   }
-  if(now-displayAt<730||stamps.length<3)return
+  if(!displayAt)displayAt=now
+  if(now-displayAt<730||stamps.length-tickAt<3)return
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v14.4   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
+  fps='v14.5   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+(late?' krokov/s  ·  ':' FPS  ·  ')+Math.round(Math.max(...part))+' ms'
   late=false
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
@@ -216,7 +224,7 @@ export function install({packed,book,audio,full,story,restore}){
   return Math.round(avg)+label+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v14.4',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v14.5',summary)
   const names={a:'Absolútna hodnota',r:'Požičaný čas',u:'Súčet hodnôt',B:'Časová ozvena','!1':'Veľká uzávierka'}
   el('p',box,images||assisted?'Najdlhší interval medzi krokmi animácie':'Najdlhší interval medzi snímkami')
   for(const [id,title] of Object.entries(names))el('div',box,title+'   ·   '+Math.round(worst.get(id)||0)+' ms')
@@ -244,6 +252,10 @@ export function install({packed,book,audio,full,story,restore}){
   try{
    reset(run);resetStats()
    await mount()
+   if(!primed&&draw&&!ui.reduced&&!run.reward&&!over(run.s)){
+    primed=true
+    try{draw.warm(run)}catch(e){console.warn('Príprava prvého kúzla',e.message)}
+   }
    active=true
    panel.hidden=true;keep()
    schedule()
@@ -311,7 +323,7 @@ export function install({packed,book,audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v14.4',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v14.5',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
   btn(box,'Znova merať',benchmark)
@@ -365,20 +377,8 @@ export function install({packed,book,audio,full,story,restore}){
   if(ui.ult===null&&slot!==undefined)return handTap(ui,slot,x,y,cast)
   if(ui.fx&&ui.key)return handTap(ui,slot,x,y,cast)
   if(ui.fx)return
-  const m=gauge(a,s)
   ui.info=null
-  if(y>=555&&y<703&&x<295){
-   if(m.mode==='ready')ui.ult=ui.ult===null?-1:null
-   else ui.info=['Ulti  ·  '+m.points+' / 6',s.fired?'Už bola použitá.':'Za minutú energiu získaš bod. Na zoslanie potrebuješ ešte 2 energie.']
-   ui.key=null;return
-  }
-  if(ui.ult!==null){
-   if(x<240||y<693){ui.ult=null;return}
-   if(x>1410&&y>800&&ui.ult>=0){cast('!'+ui.ult);return}
-   const i=x<624?0:x<1032?1:x<1410?2:-1
-   if(m.choices.includes(i))ui.ult=i
-   return
-  }
+  if(ui.ult!==null||y>=555&&y<703&&x<295)return ultiTap(ui,x,y,cast)
   if(y>=697){
    if(x>1379){cast('end');return}
    if(x<284){
@@ -424,7 +424,7 @@ export function install({packed,book,audio,full,story,restore}){
    }
    if(saved)btn(box,'Pokračovať',()=>resume())
   }else{
-   el('p',box,'Vyber kartu a potom cieľ. Každý ťah máš päť kariet a štyri energie. Ulti stojí dve energie a môžeš ju použiť raz za súboj.')
+   el('p',box,'Vyber kartu a potom cieľ. Každý ťah máš päť kariet a štyri energie. Ulti stojí dve energie a môžeš ju použiť raz za súboj. Po výbere ulti ťukni na bossa pri útoku alebo na živého spojenca pri ochrane tímu.')
    const list=el('div',box,null,'list14')
    for(const i of [0,1,2]){
     const section=el('section',list)
@@ -467,7 +467,11 @@ export function install({packed,book,audio,full,story,restore}){
   else if(id==='new')fresh().catch(fail)
   else menuPage(id)
  },true)
- document.addEventListener('visibilitychange',()=>{last=0;if(active)schedule()})
+ document.addEventListener('visibilitychange',()=>{
+  // A background app must spend no frames and no part of a turn.
+  clock.stop();last=displayAt=0;tickAt=stamps.length;late=false
+  if(active&&!document.hidden)schedule()
+ })
  window.addEventListener('pageshow',()=>requestAnimationFrame(refresh))
  document.addEventListener('keydown',e=>{
   if(busy||wrap.hidden||e.key!=='Escape'||document.querySelector('dialog[open]'))return
@@ -478,5 +482,5 @@ export function install({packed,book,audio,full,story,restore}){
  },true)
  refresh();requestAnimationFrame(refresh)
  if(q.get('test')==='fps')benchmark()
- else if(q.has('boj')||/\/boj(?:-14[234])?\.html$/.test(location.pathname))resume(true)
+ else if(q.has('boj')||/\/boj(?:-14[2345])?\.html$/.test(location.pathname))resume(true)
 }

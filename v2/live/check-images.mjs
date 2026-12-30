@@ -13,7 +13,7 @@ class Element{
  walk(){return [this,...this.nodes.flatMap(n=>n.walk())]}
 }
 const root=new Element()
-globalThis.document={createElement(type){assert.equal(type,'div');return new Element()}}
+globalThis.document={createElementNS(ns,type){assert(['svg','text'].includes(type));return new Element()},createElement(type){assert.equal(type,'div');return new Element()}}
 const art=Object.fromEntries(Object.keys(artwork.images).map(k=>[k,{...new Element(),naturalWidth:1672,naturalHeight:941,cloneNode:()=>new Element()}]))
 const paint=imageBoard(root,art)
 let seq=0
