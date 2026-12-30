@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {battleImages,within,exitStory,checkFrame} from '../live/boot.mjs'
+import {artwork,battleImages,within,exitStory,checkFrame} from '../live/boot.mjs'
 
 test('Do boja hands off once, after the iframe click returns',()=>{
  const history=[],queue=[]
@@ -34,7 +34,7 @@ test('A missing image rejects, then a fresh request can succeed without decode()
  broken=false
  const art=await battleImages(Image)
  assert.equal(Object.keys(art).length,5)
- assert(art.arena&&art.office&&art.victory&&art.ulti&&art.cards)
+ assert(art.floor&&art.rig&&art.victory&&art.ulti&&art.cards)
 })
 test('A non-responding resource cannot block the game indefinitely',async()=>{
  await assert.rejects(within(new Promise(()=>{}),10,'deadline'),/deadline/)
@@ -48,7 +48,7 @@ test('A black, transparent or lost drawing surface fails the opening frame check
  assert.throws(()=>checkFrame(g),/prerušil/)
 })
 test('The worker can serve the prologue iframe and both entry links offline',async()=>{
- const paths=['index.html','story02/index.html','boj.html','hra-141.html']
+ const paths=['hra-142.html','boj-142.html','index.html','story02/index.html','boj.html','hra-141.html']
  const scope='https://game.invalid/preview/'
  const worker=readFileSync(new URL('../src/offline-worker.js',import.meta.url),'utf8')
  const events={}
@@ -63,4 +63,19 @@ test('The worker can serve the prologue iframe and both entry links offline',asy
   events.fetch({request:{mode:'navigate',method:'GET',url:scope+path+'?version=141'},respondWith:r=>response=r})
   assert.equal(await response,paths.includes(path)?scope+path:undefined)
  }
+})
+
+test('The independent image mode can load when the original card atlas and rig cannot',async()=>{
+ const paths=[]
+ class Image{
+  set src(value){
+   paths.push(value)
+   this.naturalHeight=this.naturalWidth=32
+   queueMicrotask(()=>this.onload())
+  }
+ }
+ const art=await battleImages(Image,artwork.images)
+ assert(art.figures&&art.floor&&art.cards&&art.victory)
+ assert(!paths.some(path=>/rig-|cards-141|ulti/.test(path)))
+ assert.equal(paths.length,4)
 })

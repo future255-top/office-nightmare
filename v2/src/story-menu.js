@@ -4,7 +4,7 @@ export function menuFrames(){
  image.onload=()=>{
    for(const [name,y,h,edge] of [['idle',111,76,78],['hot',9,88,50]]){
      const c=document.createElement('canvas');c.width=340;c.height=h;
-     const g=c.getContext('2d');
+     const g=c.getContext('2d');if(!g)return;
      g.drawImage(image,15,y,edge,h,0,0,edge,h);
      g.drawImage(image,355-edge,y,edge,h,340-edge,0,edge,h);
      for(let i=edge;i<340-edge;i++){

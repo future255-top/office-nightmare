@@ -1,5 +1,4 @@
 import {streams} from '../../docs/simulations/a32-spell.mjs'
-import {prepare} from '../lab/a2/layers.js'
 import {cast} from '../lab/a2/cast.js'
 import {stage} from './effects.mjs'
 import {sets} from '../../docs/simulations/k25-collection.mjs'
@@ -76,8 +75,18 @@ function boss(g,s,a,hp,ward){
  text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165);g.restore()
  if(s.fire.length)block(g,978,83,166,43,'Oheň  '+s.fire.join(' + '))
 }
+export function prepared({floor,rig,packed}){
+ const tile=([x,y,w,h,u,v])=>g=>g.drawImage(rig,u,v,w,h,x,y,w,h)
+ const layers={
+  ground:g=>g.drawImage(floor,0,0),
+  hud:g=>{for(const [y,h] of [[0,79],[586,H-586]])g.drawImage(floor,0,y,W,h,0,y,W,h)},
+  layer:path=>tile(packed.extra[path]),feet:packed.feet.map(tile)
+ }
+ for(const key of ['dragon','man','a','e'])layers[key]=Object.fromEntries(Object.entries(packed[key]).map(([name,data])=>[name,tile(data)]))
+ return layers
+}
 export function display(make,Path,art){
- const l=prepare({make,Path,art:art.arena,office:art.office})
+ const l=prepared(art)
  const actors=stage(make,l,cast(l)),set=media(make,art.cards)
  const plate=make(W,H),v=plate.getContext('2d')
  let last=''

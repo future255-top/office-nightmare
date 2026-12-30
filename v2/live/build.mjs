@@ -1,5 +1,6 @@
 // Run from v2 after npm ci. Supply the PWA distribution with its existing manifest and icons.
 import {build} from 'vite'
+import {bake} from './bake.mjs'
 import {resolve,relative} from 'node:path'
 import {readFileSync,writeFileSync,readdirSync,copyFileSync,cpSync,existsSync,mkdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -8,6 +9,9 @@ const dest=resolve(process.argv[2]||'dist-pwa')
 const core=resolve('dist')
 if(dest===core)throw Error('Use a separate PWA directory')
 mkdirSync(dest,{recursive:true})
+if(!process.env.KEEP_ART||!existsSync(resolve(dest,'combat14/cards-141.webp')))execFileSync(process.execPath,['live/assets.mjs',dest])
+const packed=await bake(resolve(dest,'combat14'))
+writeFileSync(resolve(dest,'combat14/rig-142.json'),JSON.stringify(packed))
 const live={
  name:'combat14',enforce:'pre',
  resolveId(id){
@@ -19,23 +23,29 @@ const live={
    return src.replace(/ assert\(\(small\?g.measureText[^\n]+/,'').replace(/ assert\(size>=25[^\n]+/,'')
      .replace("'Noto Sans')+'\"'","'Noto Sans')+'\",sans-serif'")
   }
-  if(id===resolve('src/battle-ui.js'))return src+`
+  if(id===resolve('src/battle-ui.js'))return src
+   .replace('renderer=mountIllustratedRenderer(', "renderer=liveMode?{dispose(){}}:mountIllustratedRenderer(")
+   .replace('function render(){', 'const liveMode=!new URLSearchParams(location.search).has("classic");\nfunction render(){if(liveMode)return;')+`
 import {install} from '../live/controller.mjs'
 import '../live/style.css'
-install({audio,full:()=>fullscreenButton.onclick(),restore:restoreFull,
+install({packed:${JSON.stringify(packed)},audio,full:()=>fullscreenButton.onclick(),restore:restoreFull,
  story:active=>{inStory=active;audio.visibility(active||document.hidden);return audio.settings().master*audio.settings().music}})
 `
  }
 }
 await build({plugins:[live],logLevel:'warn'})
 for(const p of ['assets','audio','story02'])cpSync(resolve(core,p),resolve(dest,p),{recursive:true})
-const files=['index.html','battle.html','playtest.html','hra-141.html','boj.html']
+const storyPath=resolve(dest,'story02/index.html')
+writeFileSync(storyPath,readFileSync(storyPath,'utf8')
+ .replace("const g=sheet.getContext('2d');","const g=sheet.getContext('2d');if(!g)return;")
+ .replace('function effects(t,z=1){','function effects(t,z=1){if(!c)return;'))
+const files=['hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html']
 const manifest=existsSync(resolve(dest,'manifest.webmanifest'))
 for(const path of files){
  const page=readFileSync(resolve(core,'playtest.html'),'utf8')
  writeFileSync(resolve(dest,path),manifest?page.replace('<head>','<head>\n  <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="icon" href="./icon-192.png">'):page)
 }
-if(!process.env.KEEP_ART||!existsSync(resolve(dest,'combat14/cards-141.webp')))execFileSync(process.execPath,['live/assets.mjs',dest])
+
 const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(dir.startsWith(core)?core:dest,resolve(dir,e.name))])
 for(const dir of ['assets','audio','story02'])files.push(...walk(resolve(core,dir)))
 files.push(...walk(resolve(dest,'combat14')).filter(f=>f!=='combat14/cards.webp'))
@@ -44,6 +54,6 @@ const hash=createHash('sha256')
 const worker=readFileSync('src/offline-worker.js','utf8')
 hash.update(worker)
 for(const file of files.sort())hash.update(file+'\0').update(readFileSync(resolve(dest,file)))
-const release='v14.1-'+hash.digest('hex').slice(0,14)
+const release='v14.2-'+hash.digest('hex').slice(0,14)
 writeFileSync(resolve(dest,'sw.js'),worker.replace('__RELEASE__',JSON.stringify(release)).replace('__FILES__',JSON.stringify(files)))
 console.log(release,files.length)

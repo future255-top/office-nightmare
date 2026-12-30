@@ -1,5 +1,20 @@
 # Office Nightmares · PWA v14
 
+## 2026-12-30 – A3.5e · Nezávislé zobrazenie súboja vo v14.2
+
+Pri hlásení „Bojisko sa nevykreslilo“ po prológu sa hra automaticky prepne na obrázky hrdinov, bossa a kariet. Tento režim funguje bez Canvas, používa rovnaké pravidlá a uložený postup v14. Kúzla majú jednoduchšie efekty. Plné efekty sa dajú znova zapnúť cez pauzu medzi akciami.
+
+- `/hra-142.html` otvorí menu s plnými animáciami a automatickým prepnutím pri chybe obrazu.
+- `/boj-142.html` otvorí súboj priamo v obrazovom režime. Obnoví rozhratú pozíciu alebo spustí Hydru.
+- `/hra-142.html?basic=1` ponechá menu aj prológ a vynúti obrazový režim súboja.
+
+Pred úpravou vznikla lokálna záloha zdrojov a vydania v14.1 z revízie `962b02c90d0a`. Vydanie `v14.2-fb127bb3d73c89` obsahuje 145 položiek v zozname pre offline režim. Príprava obrázkov sa vykoná pri zostavení hry. Hra pri štarte načíta hotové textúry a súčasne nespúšťa pôvodné vykresľovanie.
+
+Prešlo 127 automatických testov, 2 304 kontrol časovania, 1 200 kontrol obrazového režimu a 173 780 prechodov súboja. V prehliadači sme overili bežný štart, priamy vstup a vynútené zlyhanie kontroly prvého obrazu. Príčina na fyzickom telefóne zostáva nepotvrdená.
+
+Test v prehliadači simuloval čierne pixely pri čítaní plátna po prechode z prológu. Po automatickom prepnutí bolo vidieť Hydru, trojicu hrdinov a päť kariet. Útok zmenil HP bossa. Pri prepínaní režimov vo štvrtom ťahu zostali HP, štít a karty zhodné. Kontroly v `node live/check-images.mjs` zahŕňajú odmeny aj druhého bossa.
+
+
 ## 2026-12-30 – A3.5d · Vstup do boja po prológu vo v14.1
 
 Súkromná PWA v14.1 upravuje prechod **Nová hra → prológ č. 2 → Do boja**. Menu vytvorí iba jeden prológ. Hra spustí bojovú hudbu a zapíše novú pozíciu po kontrole obrazu. Pri chybe prenosu použije bežné plátno, pri chýbajúcej grafike ponúkne opakovanie. Profil v14 a pravidlá boja ostávajú zachované.

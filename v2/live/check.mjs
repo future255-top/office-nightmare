@@ -1,6 +1,6 @@
 import {createRequire} from 'node:module'
 import assert from 'node:assert/strict'
-import {writeFileSync} from 'node:fs'
+import {writeFileSync,readFileSync} from 'node:fs'
 import {action,cards,dealt,finish,context,advance,prize,over,usable,rules} from './combat.mjs'
 import {display,W,H} from './display.mjs'
 const {createCanvas,Path2D,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
@@ -46,8 +46,9 @@ for(let n=1;n<=Number(process.env.RUNS||100);n++){
 }
 console.log({wins,keeper,steps,states,examples:[...examples.keys()]})
 if(process.argv[2]){
- const art={}
- for(const file of ['arena','office','cards','victory','ulti'])art[file]=await loadImage(process.argv[2]+'/combat14/'+(file==='cards'?'cards-141':file)+'.webp')
+ const dir=process.argv[2]+'/combat14/'
+ const art={floor:await loadImage(dir+'floor-142.webp'),rig:await loadImage(dir+'rig-142.png'),packed:JSON.parse(readFileSync(dir+'rig-142.json','utf8'))}
+ for(const file of ['cards','victory','ulti'])art[file]=await loadImage(process.argv[2]+'/combat14/'+(file==='cards'?'cards-141':file)+'.webp')
  const draw=display(createCanvas,Path2D,art),c=createCanvas(1088,612),g=c.getContext('2d')
  g.scale(c.width/W,c.height/H)
  function frame(ui,t=0,name){

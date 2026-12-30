@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5e · Nezávislé zobrazenie súboja vo v14.2
+
+- [x] Po zlyhaní prvého obrazu spustiť súboj bez Canvas a pridať priamy vstup cez `/boj-142.html`. Overené aj pri simulácii chyby z v14.1.
+- [ ] Overiť oba vstupy v14.2 na fyzickom Androide v Chrome aj v nainštalovanej PWA vrátane celej obrazovky a štartu po odpojení siete.
+
+
 ## 2026-12-30 – A3.5d · Vstup do boja po prológu vo v14.1
 
 - [x] Súkromná PWA v14.1 upravuje prechod **Nová hra → prológ č. 2 → Do boja**. Menu vytvorí iba jeden prológ. Hra spustí bojovú hudbu a zapíše novú pozíciu po kontrole obrazu. Pri chybe prenosu použije bežné plátno, pri chýbajúcej grafike ponúkne opakovanie. Profil v14 a pravidlá boja ostávajú zachované. [Podrobnosti a testy](docs/PWA_V14.md).

@@ -7,7 +7,7 @@ const namespace='office-nightmares-v2::'+scope+'::';
 const cacheName=namespace+release;
 const urls=new Set(files.map(path=>new URL(path,scope).href));
 const root=new URL(scope);
-const entries=new Map(['index.html','battle.html','playtest.html','hra-141.html','boj.html','story02/index.html'].filter(path=>files.includes(path)).map(path=>[new URL(path,scope).pathname,new URL(path,scope).href]));
+const entries=new Map(['hra-142.html','boj-142.html','index.html','battle.html','playtest.html','hra-141.html','boj.html','story02/index.html'].filter(path=>files.includes(path)).map(path=>[new URL(path,scope).pathname,new URL(path,scope).href]));
 entries.set(root.pathname,new URL('index.html',scope).href);
 
 function acceptable(response,url){

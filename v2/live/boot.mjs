@@ -5,15 +5,18 @@ export function within(promise,ms,message){
  return Promise.race([promise,deadline]).finally(()=>clearTimeout(timer))
 }
 
-export async function battleImages(ImageCtor=Image){
- const files={arena:'arena',office:'office',cards:'cards-141',victory:'victory',ulti:'ulti'}
+export const artwork={
+ canvas:{floor:'floor-142.webp',rig:'rig-142.png',cards:'cards-141.webp',victory:'victory.webp',ulti:'ulti.webp'},
+ images:{floor:'floor-142.webp',figures:'figures-142.webp',cards:'deck-142.webp',victory:'victory.webp'}
+}
+export async function battleImages(ImageCtor=Image,files=artwork.canvas){
  const images={}
  await Promise.all(Object.entries(files).map(async ([name,file])=>{
   const img=new ImageCtor()
   try{
    await within(new Promise((resolve,reject)=>{
     img.onload=resolve;img.onerror=reject
-    img.src='./combat14/'+file+'.webp'
+    img.src='./combat14/'+file
    }),15000,'timeout')
    if(!img.naturalWidth||!img.naturalHeight)throw Error('empty')
    images[name]=img

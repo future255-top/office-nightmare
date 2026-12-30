@@ -7,7 +7,8 @@ import {at,swap} from '../../docs/simulations/k27-panel.mjs'
 import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 import {route,start} from '../../docs/simulations/k29-map.mjs'
 import {make} from './platform.mjs'
-import {battleImages,checkFrame,exitStory,within} from './boot.mjs'
+import {imageBoard} from './images.mjs'
+import {artwork,battleImages,checkFrame,exitStory,within} from './boot.mjs'
 const $=q=>document.querySelector(q),storage='office-nightmares:14:campaign'
 const el=(tag,parent,label,cls='')=>{
  const n=document.createElement(tag);if(cls)n.className=cls
@@ -21,43 +22,43 @@ const read=()=>{try{const r=JSON.parse(localStorage.getItem(storage));if(r?.s&&r
 function sound(fn){
  try{return fn()}catch(e){console.warn('Zvuk nie je dostupný',e)}
 }
-export function install({audio,full,story,restore}){
+export function install({packed,audio,full,story,restore}){
  if(new URLSearchParams(location.search).has('classic'))return
  cards()
  const menu=$('#front-menu'),home=$('.menu-home'),cont=$('[data-menu=continue]')
  const wrap=el('section',menu,null,'live14');wrap.hidden=true
- let canvas,surface,g
+ let canvas,surface,g,images
  function lost(event){
   if(event.target!==surface||!active||busy)return
   const run=ui.run,temp=temporary
-  fail(Error('Prehliadač prerušil vykresľovanie.'),()=>{basic=true;draw=null;newCanvas();launch(run,temp)})
+  basic=true;draw=null;launch(finish(run),temp)
  }
  function newCanvas(){
   if(canvas){observer.unobserve(canvas);canvas.remove()}
-  canvas=el('canvas',wrap);surface=canvas;g=null
+  images=null;canvas=el('canvas',wrap);surface=canvas;g=null
   canvas.setAttribute('aria-label','Bojisko • zvoľ kartu a jej cieľ')
   canvas.onclick=onTap
   canvas.addEventListener('contextlost',lost)
   observer.observe(canvas)
  }
- let fps='v14.1'
+ let fps='v14.2'
  const panel=el('div',wrap,null,'panel14');panel.hidden=true
  const box=el('section',panel)
  const q=new URLSearchParams(location.search)
- let basic=location.pathname.endsWith('/boj.html')||q.has('basic')
+ let basic=/\/boj(?:-142)?\.html$/.test(location.pathname)||q.has('basic')
  let draw,active=false,busy=false,storeOK=true,auto=null,request=0,temporary=false
  let totalTime=0,track=0,last=0,stamps=[],displayAt=0,tickAt=0,summary='',worst=new Map()
  let ui={seq:0,key:null,ult:null,info:null,fx:null,reduced:false}
  const stopped=()=>!panel.hidden||document.hidden||matchMedia('(orientation:portrait)').matches||!!document.querySelector('dialog[open]')
- const buttonLabel='Súboj  ·  v14.1'
+ const buttonLabel='Súboj  ·  v14.2'
  btn(home,buttonLabel,()=>resume(true),'menu-music quick14')
  btn(home,'Test FPS',benchmark,'menu-music stress14')
  function refresh(){
   const r=read()
   cont.disabled=!r
-  cont.setAttribute('aria-label','Pokračovať v hre v14.1')
+  cont.setAttribute('aria-label','Pokračovať v hre v14.2')
   $('.menu-progress').textContent=(r?r.s.b+Number(!r.s.boss):0)+' / 2 bossov'
-  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.1':''
+  $('.menu-status').textContent=!storeOK?'Úložisko nie je dostupné':r?.reward?'Čaká ťa odmena':r?'Rozhraná hra • v14.2':''
  }
  function keep(){
   if(!temporary)try{localStorage.setItem(storage,JSON.stringify(ui.run));storeOK=true}catch{storeOK=false}
@@ -81,6 +82,7 @@ export function install({audio,full,story,restore}){
   btn(box,'Hlavné menu',hide);btn(box,'Obnoviť',()=>location.reload())
  }
  function paint(){
+  if(images){images(ui,track);return}
   if(!draw||!g)return
   g.save()
   try{g.scale(surface.width/W,surface.height/H);draw(g,ui,totalTime,track)
@@ -94,12 +96,13 @@ export function install({audio,full,story,restore}){
   finally{g.restore()}
  }
  function size(){
+  if(images)return
   const size=Math.round(Math.max(960,Math.min(1120,canvas.clientWidth*Math.min(devicePixelRatio,1.4))))
   if(size!==surface.width){surface.width=size;surface.height=Math.round(size*H/W)}
   last=0
  }
  const observer=new ResizeObserver(()=>{
-  if(!active)return
+  if(!active||images)return
   try{size();paint()}catch(e){fail(e)}
  })
  newCanvas()
@@ -131,7 +134,7 @@ export function install({audio,full,story,restore}){
   throw Error('Prenos snímky zlyhal.')
  }
  function resetStats(){
-  last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.1  ·  FPS'
+  last=0;displayAt=0;stamps=[];worst=new Map();summary='';tickAt=0;fps='v14.2  ·  FPS'
  }
  function stats(dt,now){
   if(dt>0){
@@ -143,7 +146,7 @@ export function install({audio,full,story,restore}){
   const part=stamps.slice(tickAt)
   if(!part.length)return
   tickAt=stamps.length;displayAt=now
-  fps='v14.1   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+' FPS  ·  '+Math.round(Math.max(...part))+' ms'
+  fps='v14.2   '+Math.round(1000*part.length/part.reduce((a,b)=>a+b,0))+' FPS  ·  '+Math.round(Math.max(...part))+' ms'
   if(!auto&&stamps.length>3600){stamps=stamps.slice(-1800);tickAt=stamps.length}
  }
  function report(){
@@ -152,11 +155,11 @@ export function install({audio,full,story,restore}){
   return Math.round(avg)+' FPS v priemere   ·   95 % snímok do '+Math.round(sorted[Math.ceil(.95*sorted.length)-1])+' ms   ·   '+sorted.filter(n=>n>50.01).length+' nad 50 ms z '+sorted.length
  }
  function finishTest(){
-  auto=null;summary=report();show('Test výkonu  ·  v14.1',summary)
+  auto=null;summary=report();show('Test výkonu  ·  v14.2',summary)
   const names={a:'Absolútna hodnota',r:'Požičaný čas',u:'Súčet hodnôt',B:'Časová ozvena','!1':'Veľká uzávierka'}
   el('p',box,'Najdlhší interval medzi snímkami')
   for(const [id,title] of Object.entries(names))el('div',box,title+'   ·   '+Math.round(worst.get(id)||0)+' ms')
-  el('p',box,'Rozlíšenie '+surface.width+' × '+surface.height+(surface===canvas?'  ·  kompatibilný režim':'  ·  rýchly režim')+'  ·  bez zápisu do kampane')
+  el('p',box,(images?'Obrazový režim · zjednodušené efekty':'Rozlíšenie '+surface.width+' × '+surface.height)+'  ·  bez zápisu do kampane')
   btn(box,'Opakovať',benchmark);btn(box,'Hrať',()=>resume(true));btn(box,'Menu',hide)
  }
  function reset(run){
@@ -179,11 +182,28 @@ export function install({audio,full,story,restore}){
   sound(()=>audio.unlock())
   try{
    reset(run);resetStats()
-   if(!draw)draw=display(make,Path2D,await battleImages())
-   try{await present()}catch(error){
-    if(basic||surface===canvas&&!canvas.transferControlToOffscreen)throw error
-    basic=true;newCanvas()
-    await present()
+   if(!basic){
+    try{
+     if(!draw)draw=display(make,Path2D,{...await battleImages(),packed})
+     await present()
+    }catch(error){
+     console.warn('Prechod na obrázky',error.message)
+     basic=true
+    }
+   }
+   if(basic){
+    if(!images){
+     // Release the whole failed renderer. Do not retry its pixel checks or
+     // share its offscreen layers with a second presentation canvas.
+     observer.unobserve(canvas);canvas.remove()
+     g=surface=draw=null
+     canvas=el('div',wrap)
+     canvas.setAttribute('role','img')
+     canvas.setAttribute('aria-label','Bojisko • obrazový režim')
+     canvas.onclick=onTap
+     images=imageBoard(canvas,await battleImages(Image,artwork.images))
+    }
+    paint()
    }
    active=true
    panel.hidden=true;keep()
@@ -248,10 +268,13 @@ export function install({audio,full,story,restore}){
   btn(box,'Hlavné menu',hide)
  }
  function pause(){
-  show('Pauza  ·  v14.1',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
+  show('Pauza  ·  v14.2',storeOK?report():'Uloženie nie je dostupné. Postup ostane v pamäti len do odchodu.')
   btn(box,'Pokračovať',close)
   btn(box,'Hlavné menu',hide)
   btn(box,'Znova merať',benchmark)
+  if(!auto&&!ui.fx&&!ui.run.reward)btn(box,images?'Plné efekty':'Obrazový režim',()=>{
+   basic=!images;newCanvas();draw=null;launch(ui.run,temporary)
+  })
  }
  function reward(x,y){
   const r=ui.run.reward
@@ -412,5 +435,5 @@ export function install({audio,full,story,restore}){
  },true)
  refresh();requestAnimationFrame(refresh)
  if(q.get('test')==='fps')benchmark()
- else if(q.has('boj')||location.pathname.endsWith('/boj.html'))resume(true)
+ else if(q.has('boj')||/\/boj(?:-142)?\.html$/.test(location.pathname))resume(true)
 }

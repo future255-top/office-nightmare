@@ -100,6 +100,7 @@ function keeper(g,p,time,face){
 }
 export function stage(make,l,cast){
  const face=make(664,664),d=face.getContext('2d')
+ if(!d)throw Error('Grafické vrstvy nie sú dostupné.')
  d.scale(4,4);d.translate(83,83);dial(d)
  return (g,s,a,t,time,reduced,focus)=>{
   const p=reduced?sample(1.6):launch(a,t,time)

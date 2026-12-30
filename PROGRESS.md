@@ -1,5 +1,12 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.5e · Nezávislé zobrazenie súboja vo v14.2
+
+Pri hlásení „Bojisko sa nevykreslilo“ po prológu sa hra automaticky prepne na obrázky hrdinov, bossa a kariet. Tento režim funguje bez Canvas, používa rovnaké pravidlá a uložený postup v14. Kúzla majú jednoduchšie efekty. Plné efekty sa dajú znova zapnúť cez pauzu medzi akciami. [Vstupy a testy](docs/PWA_V14.md).
+
+Prešlo 127 automatických testov, 2 304 kontrol časovania, 1 200 kontrol obrazového režimu a 173 780 prechodov súboja. V prehliadači sme overili bežný štart, priamy vstup a vynútené zlyhanie kontroly prvého obrazu. Príčina na fyzickom telefóne zostáva nepotvrdená.
+
+
 ## 2026-12-30 – A3.5d · Vstup do boja po prológu vo v14.1
 
 Súkromná PWA v14.1 upravuje prechod **Nová hra → prológ č. 2 → Do boja**. Menu vytvorí iba jeden prológ. Hra spustí bojovú hudbu a zapíše novú pozíciu po kontrole obrazu. Pri chybe prenosu použije bežné plátno, pri chýbajúcej grafike ponúkne opakovanie. Profil v14 a pravidlá boja ostávajú zachované. [Podrobnosti a testy](docs/PWA_V14.md).

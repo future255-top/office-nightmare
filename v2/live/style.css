@@ -19,3 +19,32 @@
 .face14{width:100%;height:20cqw;background-size:509% auto;background-repeat:no-repeat;background-position-y:35%}
 .live14 canvas{transform:translateZ(0);contain:strict;isolation:isolate}
 .menu-home[inert]{display:none}
+.image142{position:absolute;inset:0;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;container-type:inline-size}
+.image142 *{position:absolute;pointer-events:none;display:grid;place-items:center;white-space:pre-line;text-align:center;line-height:1.04;color:#ffe8a7;font-family:Georgia,serif;font-weight:bold;text-shadow:0 .09em .12em #000}
+.image142 .crop142{display:block;overflow:hidden}
+.image142 .crop142 img{display:block;max-width:none;max-height:none}
+.image142 .ink142{background:#04152b}
+.image142 .intent142{background:#230914;clip-path:polygon(0 0,95% 0,100% 23%,100% 75%,95% 100%,0 100%)}
+.image142 .tab142,.image142 .tray142,.image142 .guard142,.image142 .gold142{background:linear-gradient(#1b354c,#041528 80%);border:.11cqw solid #efbd65;box-shadow:inset 0 0 .4cqw #623d17,0 .15cqw .4cqw #0009;border-radius:.65cqw;padding:0 .35cqw}
+.image142 .tray142{background:radial-gradient(ellipse at 50% 30%,#18385c,#041424 80%)}
+.image142 .gold142{background:linear-gradient(#af5e09,#693404 60%,#c77d12);color:#fff3be;border-color:#ffe69a;box-shadow:0 0 1cqw #fa980a99,inset 0 0 .4cqw #ffb429}
+.image142 .guard142{background:linear-gradient(#1691de,#03266e);color:white;clip-path:polygon(50% 0,95% 20%,85% 70%,50% 100%,15% 70%,5% 20%);border:none}
+.image142 .bar142{color:white;clip-path:polygon(2% 0,98% 0,100% 50%,98% 100%,2% 100%,0 50%);background:linear-gradient(#fff6,transparent 30%,#0003 80%,#0009),linear-gradient(to right,var(--hp) var(--fill),#131422 var(--fill));text-shadow:0 .06em .1em #020415,0 0 .16em #000}
+.image142 .bright142{box-shadow:0 0 0 .2cqw #bff,0 0 1cqw .2cqw #09edff;border-radius:.6cqw}
+.image142 .locked142{opacity:.48}
+.image142 .ring142{border:.23cqw solid #aaffff;border-radius:50%;box-shadow:0 0 .7cqw .16cqw #00bfff,inset 0 0 .5cqw #26ccff}
+.image142 .foe142{border-color:#fff397;box-shadow:0 0 .7cqw .16cqw orange,inset 0 0 .5cqw orange}
+.image142 .spells142>*{animation-fill-mode:both}
+.image142 .charge142,.image142 .shot142,.image142 .impact142{border-radius:50%;background:radial-gradient(#fff,currentColor 15%,transparent 68%),repeating-conic-gradient(currentColor 0deg 3deg,transparent 5deg 30deg);box-shadow:0 0 1cqw currentColor,inset 0 0 .5cqw currentColor;border:.16cqw solid currentColor}
+.image142 .charge142{animation-name:energy142}
+.image142 .shot142{animation-name:fly142;animation-timing-function:ease-in}
+.image142 .impact142{animation-name:pulse142}
+.image142 .damage142{animation-name:damage142;font-size:3.2cqw!important;-webkit-text-stroke:.05cqw white}
+@keyframes energy142{0%{transform:scale(.24);opacity:0}55%{opacity:1}100%{transform:rotate(193deg) scale(1.2);opacity:0}}
+@keyframes fly142{0%{opacity:0}10%,95%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(170deg);opacity:0}}
+@keyframes pulse142{0%{opacity:0;transform:scale(.1)}18%{opacity:1}100%{opacity:0;transform:scale(1.36) rotate(45deg)}}
+@keyframes damage142{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0;transform:translateY(-5cqw)}}
+.image142>.crop142:nth-child(n+3){z-index:1}
+.image142 .hud142>:not(.foe142){z-index:2}
+.image142 .spells142{z-index:3}
+.image142 .ward142{z-index:0;color:#a6ffd1;border:.17cqw solid #87ffb4;box-shadow:0 0 .85cqw #14ff7d,inset 0 0 1cqw #11ff7a;background:radial-gradient(ellipse,#33ee6b08,#2ae06a48);border-radius:35% 35% 50% 50%}
