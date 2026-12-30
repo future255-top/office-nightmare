@@ -1,5 +1,25 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## Vizuál všetkých obrazoviek
+
+**Krok 5A · Pred prvou kompletnou verziou.** Po optimalizácii výkonu a pred krokom 6 prejsť celú hru obrazovku po obrazovke. Nadviazať na I4.2b. Začať sekciami Hrdinovia a Mapa, potom upraviť všetky ďalšie miesta, ktoré zaostávajú za schváleným hlavným menu R6 a bojiskom R2.1.
+
+- [ ] Spísať všetky obrazovky, okná a ich stavy. Ku každej priložiť snímku z hry a uviesť, čo ponechať a čo upraviť. Pri nových obrazovkách v ďalších blokoch zopakovať rovnakú kontrolu.
+- [ ] **Hrdinovia.** Zladiť galériu, portréty spredu, detail hrdinu, štatistiky, karty, pasívku, ulti a výber trojice. Hráč má rozoznať, kto je zajatý, zachránený alebo práve v zostave.
+- [ ] **Mapa.** Vychádzať zo schválenej mapy R2. V pohľade zhora jasne ukázať prejdenú cestu, aktuálnu polohu, ďalší dostupný súboj a kuchynky. Zachovať tajomstvo zamknutých bossov.
+- [ ] **Ostatné obrazovky.** Prejsť úvod, hlavné menu, novú hru a pokračovanie, Karty a pravidlá, nastavenia, zvuk, pauzu, načítavanie, bojové ponuky, odmeny, výhru, prehru a opakovanie. Zahrnúť potvrdenia, chybové hlásenia, výzvu na otočenie telefónu a prechody medzi obrazovkami.
+- [ ] Pri každej potrebnej úprave predložiť návrh na schválenie. Zjednotiť ilustrácie, písmo, ikony, tmavomodré tlačidlá so zlatým rámom, zvýraznenie výberu, rozostupy a návrat späť. Zachovať schválené prvky.
+- [ ] Pred krokom 6 porovnať pôvodné a upravené obrazovky v hre. Overiť čitateľnosť, dotyky, okraje, celú obrazovku a plynulosť pri rôznych pomeroch strán v Chrome aj v nainštalovanej PWA.
+
+## Príbehové scény v kampani
+
+**Krok 8A · Po rozšírení kampane, pred finálnym ladením.** Doplniť [príbehové scény](PROLOGUE_2.0.md#príbehové-scény-v-kampani), ktoré ukážu následky víťazstiev, rozvinú vzťahy hrdinov a posunú dej smerom k záveru. Výber okamihov určí príbeh.
+
+- [ ] Prejsť dej od prológov po finále. Pri každej navrhnutej scéne zapísať, čo ju spustí, kto je prítomný, čo nové sa hráč dozvie a ako to ovplyvní ďalšiu cestu.
+- [ ] Navrhnúť scény po smrti vybraných bossov a pri oslobodení hrdinov. Ako prvú preveriť nadväznosť víťazstva nad Excel Hydrou a záchrany postavy vybranej v prológu č. 2.
+- [ ] Po častiach schváliť scenár, dialógy a obrazové návrhy. Potom spracovať scény v štýle prológov a prepojiť ich so stavom kampane.
+- [ ] Overiť všetky voľby prvej záchrany, poradie ďalších záchran, preskočenie scény, prerušenie a pokračovanie. Zachovať rovnaký výsledok pri prehratí aj preskočení, bez dvojitej odmeny či opakovanej záchrany.
+
 ## Prednačítanie súboja
 
 Požiadavka z 30. 12. 2026 je otvorená. [Verzia 14.5](docs/PWA_V14.md) už pripravuje vybrané efekty z úvodnej ruky. Cieľom je obmedziť trhnutie aj pri prvom použití ďalších schopností bez zbytočného čakania pred bojom. Podľa [plánu po v14.5](ROADMAP_2.0.md#postup-po-v145) najprv odmeriame súčasný výkon. Prednačítanie rozšírime v A6, keď budú hotové animácie a zvuky prvých dvoch súbojov.

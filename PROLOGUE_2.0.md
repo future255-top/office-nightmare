@@ -1,5 +1,19 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## Príbehové scény v kampani
+
+[Krok 8A](BACKLOG.md#príbehové-scény-v-kampani) je plánovaný po rozšírení kampane a pred záverečným ladením. Pri tvorbe jednotlivých súbojov zaznamenať, kde môže príbeh pokračovať. Konkrétne scény a dialógy budú predmetom samostatného schvaľovania.
+
+| Príležitosť | Čo má scéna priniesť |
+|---|---|
+| Po smrti bossa | Ukázať, čo sa po víťazstve v kancelárii zmenilo, akú stopu družina získala alebo prečo musí pokračovať ďalej. |
+| Pri záchrane hrdinu | Predstaviť oslobodenú postavu prostredníctvom jej reakcie na stretnutie s tímom, skúsenosti zo zajatia alebo prebudenia schopnosti. |
+| Pred záverom kampane | Prepojiť skoršie zistenia s rozhodujúcim stretnutím a uzavrieť otvorené príbehové línie. |
+
+Prvou nadväznosťou na preverenie je príbehovka č. 3 po Excel Hydre. Nadviaže na voľbu zo siedmich kryštálov v prológu č. 2. Ak víťazstvo aj záchrana patria do jedného dejového okamihu, môžu tvoriť spoločnú scénu. Ďalšie výstupy majú rešpektovať už zachránené postavy a stav aktuálnej kampane.
+
+Zachovať výtvarný štýl prológov, slovenské dialógy pri postavách, možnosť preskočiť scénu a bezpečne pokračovať z uloženého stavu. Samotné prehrávanie scény nesmie opätovne prideliť odmenu ani odomknúť hrdinu.
+
 ## 2026-12-29 – P12.3 · Prológ č. 2 v súkromnej verzii 12
 Nová hra otvára Prvú záchranu R2. Pri existujúcom uložení sa najprv zobrazí herné potvrdenie. Hudba a celá obrazovka majú rámy R6. Menu opakuje iba druhú skladbu office_menu_heroic.ogg. Celá obrazovka patrí koreňu dokumentu, pri prerušení sa hra pokúsi režim obnoviť pri ďalšom dotyku.
 Voľba jednej zo siedmich postáv sa uloží do kampane. Elixir je dostupná až po výbere jej kryštálu a výhre nad Hydrou. Ďalších šesť bojových verzií čaká na implementáciu.

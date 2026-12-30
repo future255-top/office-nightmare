@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Vizuál obrazoviek a príbehové scény
+
+[Poradie vývoja](ROADMAP_2.0.md#poradie-vývoja) zodpovedá desiatim krokom z prehľadu pre hráča. Označenia technických blokov A3 až A6, I5 a I6 ostávajú zachované.
+
+- [5A · Vizuál všetkých obrazoviek](BACKLOG.md#vizuál-všetkých-obrazoviek) nadväzuje na I4.2b. Po optimalizácii a pred prvou kompletnou verziou upraviť obrazovky, ktoré zaostávajú za schválenou predlohou. Začať sekciami Hrdinovia a Mapa.
+- [8A · Príbehové scény](PROLOGUE_2.0.md#príbehové-scény-v-kampani) zaradiť medzi rozšírenie kampane a finálne ladenie. Pri vybraných víťazstvách a záchranách posunúť dej podľa hráčovej voľby a stavu kampane.
+
+Oba bloky sú v pláne. Najbližší výstup ostáva ukážka Validácie dát pre Aegis. Záloha pred úpravou dokumentácie je na vetve `backup/v2-before-ui-story-plan-43ba44cf`.
+
 ## 2026-12-30 – Plán po v14.5
 
 Aktívny herný bod je A3.5h. Záloha pred úpravou dokumentácie je na vetve `backup/v2-before-preload-plan-145-9b518498`. Hráč potvrdil ostrosť textov a plynulé animácie, pri okamžitom pokračovaní po snímke obrazovky ešte hlási spomalenie. Tento prípad odmerať zvlášť. [Prednačítanie súboja](BACKLOG.md#prednačítanie-súboja) je otvorená úloha pre A6 po príprave animácií a zvukov prvých dvoch súbojov.

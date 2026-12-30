@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Vizuál obrazoviek a príbehové scény
+
+V [pláne](ROADMAP_2.0.md#postup-po-v145) pribudli dva otvorené bloky. Pred prvou kompletnou verziou prejdeme v kroku 5A všetky obrazovky, počnúc sekciami Hrdinovia a Mapa. Po rozšírení kampane v kroku 8A doplníme príbehové scény. Verzia v14.5 ostáva bez zmien.
+
 ## 2026-12-30 – Plán po v14.5
 
 Hráč potvrdil ostré texty a plynulé animácie pri bežnom hraní. Pri hre ihneď po vytvorení snímky obrazovky pozoruje spomalenie. Meranie A3.5h ostáva otvorené. Do [backlogu](BACKLOG.md#prednačítanie-súboja) pribudla príprava vybraného súboja a krátka načítavacia obrazovka. [Ďalší krok](ROADMAP_2.0.md#postup-po-v145) je ukážka Validácie dát pre Aegis. Súkromná verzia ostáva v14.5.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Vizuál obrazoviek a príbehové scény
+
+[Plán vývoja](ROADMAP_2.0.md#poradie-vývoja) a backlog obsahujú nové kroky [5A](BACKLOG.md#vizuál-všetkých-obrazoviek) a [8A](BACKLOG.md#príbehové-scény-v-kampani). Prvý pokrýva vizuálnu kontrolu a úpravu všetkých obrazoviek pred prvou kompletnou verziou. Druhý rozvíja dej pri porážkach bossov a záchranách hrdinov pred finálnym ladením. Zmenila sa iba dokumentácia.
+
 ## 2026-12-30 – Plán po v14.5
 
 Do [backlogu](BACKLOG.md#prednačítanie-súboja) pribudlo prednačítanie vybraného súboja, návrh krátkej načítavacej obrazovky a porovnanie výkonu na telefóne. [Plán vývoja](ROADMAP_2.0.md#postup-po-v145) uvádza poradie od Validácie dát po dokončenie kampane a prípravu vydania. Zmenila sa iba dokumentácia. Hrateľná verzia ostáva v14.5.
