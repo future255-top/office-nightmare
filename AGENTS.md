@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – 8A.1 · Vizuál a schopnosti
+
+Aegis má neutrálnu sivú bundu s vysokým golierom a vyhrnutými rukávmi, krémové široké nohavice, svetlé tenisky, hodinky, strieborné kruhy a polmesiac. Modrý je štít. Kontrolovať spredu, zozadu i v pozadí. Vychádzať z pôvodnej predlohy, zachovať výrazné polygonálne plochy bez posunu k realistickej maľbe. Všetky zmeny schopností overiť aj v predstavení zachránenej postavy, detailoch, odmenách a archíve. Údaje a hodnoty do filmu napevno nevkladať.
+
 ## 2026-12-30 – 8A · Filmové scény a kontrola kvality
 
 **V boji rozhoduje 0 HP o vyradení postavy. O jej ďalšom osude rozhoduje dej.** Pád môže znamenať omráčenie, vyčerpanie alebo poškodenie. Porazený boss sa môže ozvať, niečo urobiť, prežiť alebo zomrieť až v nasledujúcej scéne. Nadviazať na skutočnú polohu, zranenia a zostávajúce schopnosti postavy. Už zobrazený pád ani definitívny zánik neopakovať. Pri hrdinoch zachovať pravidlá zotavenia a následky príbehových zranení.

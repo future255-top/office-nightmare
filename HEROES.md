@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## 2026-12-30 – 8A.1 · Desať portrétov
+
+Predloha Aegis má sivú bundu a krémové nohavice. Zachovať neutrálne sivý odev aj pri modrom štíte. Opravené portréty 21 a štvorica hárkov Keepera sú samostatné súkromné herné ilustrácie. Podkladom je schválená zostava desiatich. Prvé štyri bojové profily majú živé údaje, pracovné karty ďalších šiestich sú v `v2/campaign/catalog.mjs` oddelené až do zavedenia do boja.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 Chronos má v druhom slote schválený [Požičaný čas](docs/K2_11_POZICANY_CAS.md). Každú sadu vyhodnotiť voči ostatným hrdinom podľa [K2.12](docs/K2_12_KONTROLA_KARIET.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – 8A.1 · Kryštály, film 04 a záchrany
+
+Ukotvenie cieľa Hydry na podlahe, oddelený ovládač súboja pre kampaň, ukladanie voľby a odmien, nové súkromné ilustrácie a filmy s hudbou z dodaných nahrávok. Výstupy v `v2/campaign/film/sha256.txt`. Vytvorená príprava pred pripojením rozhrania.
+
 ## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
 
 - [V20.0](docs/PWA_V20.md) opravuje chýbajúcu časť Keepera. Hydra má pri výbere cieľa zelený kruh s mriežkou a brúsenými značkami.

@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – 8A.1 · Kryštály, film 04 a záchrany
+
+- [x] Vytvoriť sedem výstupov z kryštálu a spoločný katalóg schopností. Pripraviť scénu 04 pred bojom i po ňom. Zachovať siluetu aj sivú bundu Aegis.
+- [ ] Dokončiť prepojenie menu, PWA, odmien a archívu scén, overiť súkromné vydanie.
+- [ ] Dopracovať šesť rezervných sád do boja a overiť ich balans. Bez nových zvukov tlačidiel, kúziel, postáv a bossov počas boja.
+
 ## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
 
 - [x] [OPT.8](docs/PWA_V20.md) Opraviť telo Keepera po doostrení, overiť výrezy a dať Hydre pri zacielení zelený kruh.

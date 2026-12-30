@@ -216,7 +216,8 @@ export function partyStage(make,l,art,face,isolated=false){
    g.save();if(!scene?.keeper)g.translate(...delta)
    if(!scene?.keeper&&focus==='boss'){
     const [x,y]=p.hydra.crest
-    if(!s.b)g.drawImage(aimRing,Math.round(x)-412,Math.round(y)+34)
+    // The actor breathes, the target stays on the floor in local field space.
+    if(!s.b)g.drawImage(aimRing,901-412,278+34)
     else{
      arc(g,x,y+108,184,39,'#ffd651',7)
      arc(g,x,y+108,184,39,'#fffada',2)

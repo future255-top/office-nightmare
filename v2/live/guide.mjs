@@ -37,11 +37,11 @@ function ultimate(a,s,i){
 
 // A reward describes its actual future tier, independent of the last turn
 // of the previous fight. During an exchange the old card has a second slot.
-export function offerGuide(r,old=false){
+export function offerGuide(r,old=false,tier=null){
  const id=old?r.out:r.selected
  if(r.prize||!id)return null
  const card=byKey.get(id),hero=prize.owner(id),upgrade=!old&&card.starter
- const n=upgrade?card.upgraded:card.value
+ const n=(tier==null?upgrade:tier===2)?card.upgraded:card.value
  const extra={
   a:['Udrieš za '+n+'.','Ak minieš poslednú','energiu, Chronos','pridá ďalší 1 bod.'],
   r:['Zaplatíš 1 energiu','a získaš '+n+' späť.','Ďalší ťah začneš','s 3 namiesto 4.'],

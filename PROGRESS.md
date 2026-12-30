@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A.1 · Kryštály, film 04 a záchrany
+
+Pripravené sú vetvenie od výberu v 02, sedem predstavení, mapa podľa ID a oba strihy filmu s Keeperom. Desať profilov číta štyri bojové sady a šesť návrhov pre zálohu. Východisko v20.0 je na vetve `backup/v2-before-campaign21-4fcf7905`. `node v2/campaign/test.mjs` prešiel všetkými prvými voľbami, 108 kombináciami odmeny so zostavou a oboma súbojmi s Elixir. Prepojenie stránky a nasadenie zatiaľ čakajú.
+
 ## 2026-12-30 – OPT.8 · Karty, odmeny a oprava Keepera vo v20.0
 
 V [súkromnej hre v20.0](docs/PWA_V20.md) má Deadline Keeper opäť celý trup a tvár. Pri zacielení Hydry sa rozsvieti zelený kruh. Výber ulti a odmeny ukáže účinok. Pri výmene možno porovnať obe karty. Pasívky vľavo hore vysvetlia schopnosti aktuálnej trojice. Čerstvo zachránená postava bude môcť dostať kartu až pri ďalšej príležitosti. Zostáva skúška plynulosti na telefóne.
