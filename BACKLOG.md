@@ -1,5 +1,11 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
+
+- [x] Zaznamenať schválenie A3.4 a pripraviť [A3.5](docs/A3_5_VELKA_UZAVIERKA.md) pre 0, 1 a 2 spojencov. Skontrolovať napojenie dlaní, vlasy, prívesok, energiu, náhľad, jednorazovosť a vynechanie pasívky.
+- [ ] Po schválení A3.5 porovnať štyri Chronosove karty a jednu ulti s aktuálnymi pravidlami. Skontrolovať jedinečnosť väzieb a zoznam otvorených integračných bodov. Následne začať s Aegis a Validáciou dát na seba aj spojenca.
+- [ ] Pri integrácii A3.5 zapojiť živé súradnice tímu a bossa, vyhodnotiť štít, vyradenie, Elixir po záchrane a inú zostavu. Overiť pauzu a výkon na telefóne. Pred potvrdením zachovať možnosť odísť z výberu bez zaplatenia.
+
 ## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
 
 - [x] Sprístupniť súkromnú PWA s opravou orezania AND3.1 cez existujúcu adresu a zachovať ikonu Architekta. Skontrolovať súbory a oba pravé ovládacie prvky v Chrome.
@@ -8,7 +14,7 @@
 ## 2026-12-30 – A3.4 · Chronos a Časová ozvena
 
 - [x] Zaznamenať schválenie A3.3. Pre [A3.4](docs/A3_4_CASOVA_OZVENA.md) porovnať obe poradia, nulový bonus, čiastočné krytie a úroveň II. Skontrolovať napojenie oboch paží aj dráh kúzla.
-- [ ] Po schválení A3.4 pripraviť A3.5 · Veľká uzávierka. Ukázať tri fázy a silu 14, 18 alebo 22 podľa počtu rôznych spojencov, ktorí už hrali. Overiť nabitie 6, cenu 2 a vynechanie Presného súčtu.
+- [x] Po schválení A3.4 pripraviť A3.5 · Veľká uzávierka. Ukázať tri fázy a silu 14, 18 alebo 22 podľa počtu rôznych spojencov, ktorí už hrali. Overiť nabitie 6, cenu 2 a vynechanie Presného súčtu.
 - [ ] Pri integrácii A3.4 odvodiť bonus zo živého ťahu, preveriť výmeny za všetky tri štartovné karty, živú polohu cieľa, štít a výkon na telefóne. Nepoužiť ukážkovú odmenu v prvom boji.
 
 ## 2026-12-30 – AND3.1 · Pravý okraj boja v testovacom APK

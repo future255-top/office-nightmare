@@ -1,6 +1,6 @@
 # A3.4 · Chronos a Časová ozvena
 
-30. 12. 2026 · **Animácia na posúdenie.** Používateľ schválil [Súčet hodnôt](A3_3_SUCET_HODNOT.md). Táto ukážka predstavuje odmenu podľa [K2.12d](K2_12D_LADENIE.md) v samostatnej simulácii. Hra, APK, zvuk aj uložené kampane zostali bez zmeny.
+30. 12. 2026 · **Používateľ schválil animáciu.** Používateľ schválil [Súčet hodnôt](A3_3_SUCET_HODNOT.md). Táto ukážka predstavuje odmenu podľa [K2.12d](K2_12D_LADENIE.md) v samostatnej simulácii. Hra, APK, zvuk aj uložené kampane zostali bez zmeny.
 
 ![Chronos vytvára hodiny z oboch dlaní, päť rozsvietených kameňov ukazuje plný bonus](visuals/a34-glass.webp)
 
@@ -49,4 +49,4 @@ node a34-film.mjs /tmp/office-a34 --preview
 bash a34-export.sh /tmp/office-a34
 ```
 
-Po schválení bude nasledovať A3.5 · Veľká uzávierka s tromi fázami.
+Nadväzuje [A3.5 · Veľká uzávierka](A3_5_VELKA_UZAVIERKA.md) s tromi fázami.

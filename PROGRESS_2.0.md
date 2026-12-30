@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
+
+Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. Pohyb trvá 3,2 s. Návrh používa výber K2.6. Pri prvom zásahu klesnú HP Hydry z 55 na 41, pri druhom zo 65 na 47 a pri treťom zo 65 na 43. Testy zahŕňajú 12 480 kombinácií stavov, 2 307 kontrol spojitosti postavy a 342 kontrol prekrytia hlavy. Kód `docs/simulations/a35-*` slúži na samostatnú ukážku. Výkon živého boja na telefóne ostáva otvorený.
+
 ## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
 
 Súkromná PWA prevzala zostavenie s opravou AND3.1 z vetvy `v2-3d`. Záloha zdroja Sites `c519f46`, publikovaný zdroj `db39c5a`, vyrovnávacia pamäť `v13-pwa-02`. Overený manifest, obe ikony, syntax obslužného skriptu a úplnosť zoznamu 131 súborov. Náhľad v Chrome po zatvorení a opätovnom otvorení načítal nový štýl a obnovil profil. V boji fungovala pauza aj koniec ťahu. Samotné nasadenie potvrdili Sites. Inštalácia na fyzickom Androide a hranie bez siete na ňom ostávajú neoverené. Verejný playtest 1.x a samostatné ukážky A3 sa nemenili.

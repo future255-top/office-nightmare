@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
+
+Schválená A3.4. [Ukážka A3.5](docs/A3_5_VELKA_UZAVIERKA.md) zahŕňa nabíjanie oboma rukami, pohyblivý ciferník a znak Σ, samostatné prúdy energie spojencov, jeden zásah a reakciu Hydry. Zdroj, testy a tri zábery sú v priečinku `docs`. Hra, nasadenie, zvuky a uložené kampane ostali nedotknuté.
+
 ## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
 
 V súkromnej PWA je teraz opravené rozloženie hry 13.2. Nová verzia vyrovnávacej pamäte používa rovnakú adresu, manifest, spúšťaciu ikonu a webové uloženia. Pri otvorenej starej verzii sa po stiahnutí aktualizácie musia zatvoriť všetky okná s hrou.

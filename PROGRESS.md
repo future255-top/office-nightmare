@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
+
+Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. V rovnakom rozdaní sa sila ulti mení zo 14 na 18 a 22. Príspevok Aegis a Ember vidno podľa farby aj dráhy energie z ich dlaní. Všetky ukážky používajú spoločné nabitie 6 a stoja 2 energie. Aktívna verzia hry aj APK zostali bez zmeny.
+
 ## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
 
 Oprava AND3.1 je aj v súkromnej webovej aplikácii [Office Nightmares](docs/ANDROID_APP_2.0.md) na inštaláciu cez Chrome. Identita aplikácie, ikona a pôvod webových uložených dát sa nemenili. Samostatný APK a verejný playtest 1.x ostali bez zmeny.

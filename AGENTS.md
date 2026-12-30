@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
+
+Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. Zachovať časovanie troch fáz a bonus iba za rôznych spojencov v aktuálnom ťahu. Po schválení uzavrieť kontrolu sady Chronosa a pokračovať Validáciou dát pre Aegis. Zatiaľ bez nasadenia a bez pridávania zvukov.
+
 ## 2026-12-30 – A3.4 · Chronos a Časová ozvena
 
 Používateľ schválil [A3.3 · Súčet hodnôt](docs/A3_3_SUCET_HODNOT.md). Samostatná ukážka [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md) čaká na posúdenie. Zachovať jeden priamy zásah vrátane bonusu. Po schválení pripraviť A3.5 · Veľká uzávierka ako trojfázovú ulti. Bez nasadenia a bez nového zvuku.
