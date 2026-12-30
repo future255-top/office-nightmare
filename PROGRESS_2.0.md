@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
+
+Schválené sú U12–U17. [U18–U19](PROLOGUE_2.0.md) čakajú na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-05-9ead6aa0`. Skontrolovaný stôl oproti S04 vo V3, výraz a smer pohľadu Chronosa, zhoda oboch obrazov s vloženými zdrojmi a vykreslenie uložených PDF s 2 a 19 stranami. Skúška strihu na telefóne a časovanie ešte neprebehli. Bez nasadenia.
+
 ## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
 
 Používateľ schválil U09–U11. Šesť statických [návrhov zo zasadačky](PROLOGUE_2.0.md) čaká na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-04-43998053`. Skontrolované pohľady, ruky a predmety pri strihoch, čitateľnosť 12 → 1 v oboch celkoch, zhodnosť vložených obrazov so zdrojmi a správne poradie strán PDF. Časovanie, hudba, pohyb a skúška na telefóne zostávajú otvorené. Bez nasadenia.

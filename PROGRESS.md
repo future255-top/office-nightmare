@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
+
+Schválené sú U01–U17 vrátane opravy Nox v U16 R2. Na posúdenie sú [posledné dva zábery s Chronosom](PROLOGUE_2.0.md) a súkromný prehľad všetkých 19 obrazov. Pôvodný prológ aj hra ostávajú bez zmeny.
+
 ## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
 
 Schválené sú U09–U11. Na posúdenie je [porada U12–U17](PROLOGUE_2.0.md) s Aurorou, Volt, Nexus a Nox. Pre U16 použiť R2. Hra aj video V3 ostávajú bez zmeny.

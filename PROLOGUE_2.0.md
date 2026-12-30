@@ -1,8 +1,26 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
+
+**Používateľ schválil U12–U17 vrátane U16 R2.** Schválený rozsah úvodu je U01–U17. Posledné dva statické návrhy čakajú na posúdenie. Oba majú 1672 × 941 px a sú bez repliky.
+
+| Záber | Akcia | SHA-256 zdrojového PNG |
+|---|---|---|
+| U18 R1 | Chronos sa obzrie doľava za hlasom Ember a ešte sa pousmeje nad jej odpoveďou. Pravá ruka zostáva na myši. Na monitoroch vpravo je bežný report. | `5b32a56a9baba156ec35dfb3a189c4d5409fba9bc04653ec92f7873619f86850` |
+| U19 R1 | Detail. Chronos sa pozrie späť doprava na monitor. Úsmev zmizne a v skle okuliarov sa odrazí krátka svetlomodrá čiarka. Text na obrazovke zatiaľ nevidíme. | `3565db40d920721ac2c2c1893d03a55d2283f026a61a9fb579006291a088115a` |
+
+Pri skúške strihu spojiť U17 → U18 → U19 s pôvodným S04 pri prvom riadku `INITIALIZING PROCESS...` (približne 49,5 s v zdroji V3). Až po odhalení monitora zaradiť „Čo je toto za proces?“ Skontrolovať smer pohľadu, svetlo na tvári, polohu rúk, hrnčeka a monitorov. Čas v zostrihu V4 ešte nie je určený.
+
+Súkromné podklady na posúdenie a ich SHA-256 po uložení do knižnice
+
+- `Office_Nightmares_V4_U18-U19.pdf` obsahuje dva obrazy v pôvodnej kvalite. `0cec592ccea43e54921c25b88160bc9db68ac8b2674d14307c611f141641b0eb`
+- `Office_Nightmares_V4_U01-U19.pdf` slúži na prelistovanie celého úvodu. Pre finálny strih použiť zdrojové PNG a príslušné vrstvy displejov. `fdcb8ebe055395a0672fc593ad8f310f41a29aa48a326b958b6428a646038583`
+
+Overené sú poradie, záložky a vykreslenie oboch uložených PDF vrátane údajov na displejoch v U08, U12 a U17. Skúška strihu a pohybu je otvorená.
+
 ## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
 
-**Používateľ schválil U09–U11.** V súkromnom prehľade `Office_Nightmares_V4_U12-U17.pdf` čaká na posúdenie šesť záberov. V U12 a U17 platí náhľad so zapnutou vrstvou pre displej. Dialógy sú určené pre budúci strih.
+**Používateľ schválil U09–U11.** V súkromnom prehľade `Office_Nightmares_V4_U12-U17.pdf` je všetkých šesť schválených záberov. V U12 a U17 platí náhľad so zapnutou vrstvou pre displej. Dialógy sú určené pre budúci strih.
 
 | Záber | Akcia a replika | SHA-256 zdrojového PNG |
 |---|---|---|

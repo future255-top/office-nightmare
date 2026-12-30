@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
+
+Zaznamenané schválenie U12–U17 vrátane U16 R2. Pribudli [dva návrhy pri Chronosovom stole](PROLOGUE_2.0.md) a súkromný náhľad celého úvodu s 19 záložkami. Hra, strih V3 aj hudba ostávajú nezmenené.
+
 ## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
 
 Zaznamenané schválenie U09–U11. Doplnené [návrhy porady U12–U17](PROLOGUE_2.0.md), samostatná vrstva 12 → 1 pre obidva celky a oprava ruky Nox na kľučke v U16 R2. Hra, strih aj hudba ostávajú nezmenené.

@@ -1,9 +1,14 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
+
+- [x] Zaznamenať schválenie U12–U17 s U16 R2 a pripraviť U18–U19 a súhrnný prehľad U01–U19.
+- [ ] Posúdiť U18–U19. Po schválení preveriť strih U17 → U18 → U19 → S04 bez hudby. Skontrolovať, či je zmena výrazu čitateľná na telefóne a či odlesk nadväzuje na prvý riadok procesu. Hudbu časovať po uzavretí strihu.
+
 ## 2026-12-30 – Prológ V4 · G1.4 · Porada o kampani na PZP (U12–U17)
 
 - [x] Zaznamenať schválenie U09–U11 a pripraviť náhľady porady U12–U17 s jednotnou vrstvou displeja a opravenou rukou Nox v U16.
-- [ ] Posúdiť U12–U17. Po schválení uzavrieť obrazové návrhy úvodu G1 dvojicou U18–U19 s Chronosom pri počítači. Pri návrate k jeho stolu dodržať G0.2 A a U01.
+- [x] Schválené U12–U17 vrátane U16 R2. Návrhy U18–U19 sú v G1.5.
 
 ## 2026-12-30 – Prológ V4 · G1.3 · Polovica croissantu (U09–U11)
 
