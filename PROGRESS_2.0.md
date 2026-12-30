@@ -1,10 +1,16 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.5 · Nadčas B R1
+
+[Nadčas B, priebeh, testy a export](v2/lab/a45/README.md) · záloha pred prácou `backup/v2-before-a45-overtime-a5b35e23`. Používateľ schválil A4.4 R1. Päť samostatných ukážok zachytáva oba stavy energie, zásahy v oboch fázach, tri úplné bloky s jedným odrazom za 7 a dvojicu hrdinov po páde Ember. Spomalený detail otvára priame porovnanie dvoch zakončení rovnakého ťahu.
+
+Prešlo 158 testov klienta, kontrola rozhrania, zostáv, A4.2, A4.3 aj A4.4. Na 48 vzorkách Tlaku termínu zostal obraz zhodný. A4.5 overila 280 kombinácií, 1 976 polôh Keepera, 2 964 siluet hrdinov, 590 polôh očka retiazky a 208 vykreslení. Dekódovanie oboch videí a GIFu aj kontrola ZIPu prešli. R1 čaká na posúdenie. Zvuk, nasadenie a skúška na Galaxy A36 ostávajú otvorené. Po schválení nasleduje A4.6 · Posledný podpis.
+
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 
 [Priebeh, testy a export A4.4](v2/lab/a44/README.md) · záloha pred prácou `backup/v2-before-a44-pressure-180c4113`, po pridaní prológu R4 `backup/v2-before-a44-pressure-1cf8f0f3`, pred zápisom vrátane G1.10 `backup/v2-before-a44-pressure-206f9de3`. Používateľ schválil A4.3 R1. Štyri ukážky z druhého súboja overujú priamy zásah, prelomenie štítu, úplný blok s odrazom a vyradenie v druhej fáze. Oprava v [časovaní rozhrania](v2/live/cues.mjs) zachováva zostatok štítu po dopade až do rozdania. Výpočet poškodenia ostáva rovnaký.
 
-Prešlo 158 testov klienta vrátane dvoch nových skúšok štítu, kontroly rozhrania a zostáv aj opakované skúšky A4.1 až A4.3. Kontrola A4.4 porovnala 1 476 póz Keepera, 2 214 siluet hrdinov, 8 bodov kontaktu a 90 vykreslení bojiska. Obe videá aj GIF prešli dekódovaním. Samostatná ukážka čaká na posúdenie. Nasadenie, výkon na Galaxy A36 a zvuk zostávajú otvorené. Po schválení nasleduje A4.5 · Nadčas B.
+Prešlo 158 testov klienta vrátane dvoch nových skúšok štítu, kontroly rozhrania a zostáv aj opakované skúšky A4.1 až A4.3. Kontrola A4.4 porovnala 1 476 póz Keepera, 2 214 siluet hrdinov, 8 bodov kontaktu a 90 vykreslení bojiska. Obe videá aj GIF prešli dekódovaním. Používateľ schválil A4.4 R1. Nasadenie, výkon na Galaxy A36 a zvuk zostávajú otvorené.
 
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 

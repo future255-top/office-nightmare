@@ -14,7 +14,7 @@ export const takes=[
  ['ember',1,'h w r x . u w . !0 w l0 . u t1 . h . u p a .',10.12,'Druhá fáza','Ember stráca posledných 18 HP. V boji zostávajú Chronos a Elixir.']
 ]
 export const launch=-.454,lock=-.166,drive=-.121
-export function replay(team,steps){
+export function replay(team,steps,planFor=pressure){
  const {ctx,run}=entry(team)
  let state=run.s
  for(const op of steps.split(' ').filter(Boolean)){
@@ -25,7 +25,7 @@ export function replay(team,steps){
  }
  const a=action(ctx,state,'end')
  if(!a)throw Error('Battle already over')
- return {ctx,run:{...run,s:a.after},a,plan:pressure(a)}
+ return {ctx,run:{...run,s:a.after},a,plan:planFor(a)}
 }
 export function pressure(a){
  if(a.id!=='end'||a.before.b!==1||a.before.t!==0)throw Error('Expected Tlak termínu')

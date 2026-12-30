@@ -1,10 +1,16 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.5 · Nadčas B R1
+
+[Nadčas B R1](../v2/lab/a45/README.md) čaká na posúdenie. Zdrojom je pohyblivý bod `watch` v pravej ruke. Po 0,228 s z neho vyrazia retiazky. Všetky závažia dopadnú 0,720 s od začiatku gesta. Očko každého kyvadla drží aj pri zmene smeru. Vzdialenejšie retiazky sú za štítmi. Každý odraz vychádza z miesta vlastného bloku a smeruje na `core`. Celková strata HP sa zobrazí raz.
+
+Nulová energia určuje plošný útok aj pri poslednom žijúcom hrdinovi. Použiť skutočné ciele a umiestnenie každého z nich. Pri smrteľnom horení vynechať útok. Pri obmedzenom pohybe vynechať retiazky a častice. Po schválení pripraviť A4.6 · Posledný podpis.
+
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 
-[Tlak termínu R1](../v2/lab/a44/README.md) čaká na posúdenie. Ciferník sa po 0,266 s oddelí od ľavej dlane a po krivke preletí nad cieľ. Od začiatku gesta po zásah uplynie 0,720 s. Hrot ručičky sa zastaví na štíte alebo na pleci. Pri prelomení preskočí zvyšok energie na hrdinu. Pri úplnom bloku sa lúče rozptýlia, pri aktívnom odraze sa vrátia na pohyblivý bod `core`. V druhej fáze sa ciferník zväčší a jeho stred sčervenie.
+Používateľ schválil [Tlak termínu R1](../v2/lab/a44/README.md). Ciferník sa po 0,266 s oddelí od ľavej dlane a po krivke preletí nad cieľ. Od začiatku gesta po zásah uplynie 0,720 s. Hrot ručičky sa zastaví na štíte alebo na pleci. Pri prelomení preskočí zvyšok energie na hrdinu. Pri úplnom bloku sa lúče rozptýlia, pri aktívnom odraze sa vrátia na pohyblivý bod `core`. V druhej fáze sa ciferník zväčší a jeho stred sčervenie.
 
-Pri obmedzenom pohybe vynechať let aj častice. Pri smrteľnom horení vynechať aj gesto. Kamera na bojisku zostáva pevná. Pohybuje sa len v spomalenom detaile. Po schválení pokračovať A4.5 · Nadčas B.
+Pri obmedzenom pohybe vynechať let aj častice. Pri smrteľnom horení vynechať aj gesto. Kamera na bojisku zostáva pevná. Pohybuje sa len v spomalenom detaile Tlaku termínu.
 
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 

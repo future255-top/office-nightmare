@@ -1,8 +1,12 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-30 – A4.5 · Nadčas B R1
+
+[Druhý útok Keepera](v2/lab/a45/README.md) čaká na posúdenie. Pokiaľ ostala energia, jedno kyvadlo zasiahne cieľ za 9. Pri nule zasiahnu kyvadlá všetkých živých naraz za 5. V druhej fáze sú hodnoty 12 a 8. Ak ostane jediný živý hrdina a energia je nulová, naďalej platí slabší plošný zásah. [Pravidlá K1.6.1](docs/K1_6_1_KEEPER.md) sa nemenia. Nasleduje Posledný podpis.
+
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 
-[Prvý útok Keepera](v2/lab/a44/README.md) má pripravenú samostatnú ukážku. Úder na jedného hrdinu má silu 15, v druhej fáze 18. Červený stred ciferníka odlišuje silnejší zásah. Fázu určí oznámenie na začiatku ťahu podľa [K1.6.1](docs/K1_6_1_KEEPER.md). Návrh čaká na posúdenie. Ďalším útokom v poradí je Nadčas B.
+[Prvý útok Keepera](v2/lab/a44/README.md) má pripravenú samostatnú ukážku. Úder na jedného hrdinu má silu 15, v druhej fáze 18. Červený stred ciferníka odlišuje silnejší zásah. Fázu určí oznámenie na začiatku ťahu podľa [K1.6.1](docs/K1_6_1_KEEPER.md). Používateľ schválil Tlak termínu R1.
 
 ## 2026-12-30 – A4.3 · Deadline Keeper a zasadačka R1
 

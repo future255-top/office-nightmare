@@ -18,11 +18,22 @@ import {pressureDial} from './dial.mjs'
 import {guard,strike,pool} from './impact.mjs'
 
 export function stage(art,take){
+ const {a,plan,clock}=take
+ const route=track(a,plan,clock)
+ return response(art,take,gesture,route?[route]:[],(g,k,time,d,guards)=>{
+  guards()
+  pressureDial(g,k,time,route,d,plan.late)
+ })
+}
+// Register each hit with its own guard and return point. Draw the party,
+// HP, backfire and next-hand effects only once for a simultaneous volley.
+export function response(art,take,move,routes,cast){
  const {a,plan,ctx,run,clock}=take
  const boss=clockwork(art.keeper,true),{layers,media}=registered(art)
  const heroes=bodies(layers,media)
- const r=plan.rays[0],route=track(a,plan,clock),late=plan.late
- const x=r&&place(a,r.slot)
+ const markers=plan.rays.map((r,j)=>({r,x:place(a,r.slot),route:routes[j]}))
+ const shields=Object.fromEntries(markers.map(({r,route})=>[r.slot,route.hit.shield]))
+ const late=plan.late
  const hud=new Map()
  function overlay(s){
   if(!hud.has(s)){
@@ -38,7 +49,7 @@ export function stage(art,take){
   const d=t-a.impact,{state:s}=visibleState(run,a,t)
   const p=frame(a,plan,t,time,reduced)
   const elapsed=a.slots.map((_,i)=>age(a,i,t,reduced))
-  const active=!!r&&!reduced
+  const active=markers.length>0&&!reduced
   g.save()
   // Cover subpixel seams at both HUD boundaries at fractional scales.
   g.fillStyle='#061327';g.fillRect(0,0,width,H)
@@ -49,9 +60,9 @@ export function stage(art,take){
   if(active){
    g.fillStyle=rgb('12,3,17',.286*W(d,-.72,-.422,-.01,.465))
    g.fillRect(0,79,width,507)
-   pool(g,x,d,late,false)
+   for(const {x} of markers)pool(g,x,d,late,false)
   }
-  const k=boss(g,time,false,reduced?null:gesture(a,plan,t))
+  const k=boss(g,time,false,reduced?null:move(a,plan,t))
   if(!reduced&&a.tick){
    // coals() measures from the crest of the old stand-in. Register this
    // shared fire effect at the actor's chest without moving the actor.
@@ -59,20 +70,27 @@ export function stage(art,take){
    numeral(g,639,260,t-a.tick,'−'+a.strike.tick,1)
   }
   if(active){
-   guard(g,r,route,d)
-   pressureDial(g,k,time,route,d,late)
-   returns(g,a,p,plan,t,{core:k.core,shield:route.hit.shield})
+   cast(g,k,time,d,()=>{
+    for(const {r,route} of markers)guard(g,r,route,d)
+   })
+   returns(g,a,p,plan,t,{core:k.core,shields})
   }
   for(const i of a.order)heroes.draw(g,p,a,i,elapsed[i])
   const life=s.life.map(n=>n>0)
   heroes.items(g,p,a,{life})
   if(life[a.caster])palm(g,p,{id:'idle',hit:-1},-1,reduced)
   if(active){
-   pool(g,x,d,late,true)
-   strike(g,r,route,d,late)
-   if(r.falls){fragments(g,a.slots[r.slot],route.spell,d);settle(g,x,a.slots[r.slot],d)}
-   if(r.loss)numeral(g,x+[132,r.stop?140:-163,132][r.lane],r.lane===1?389:348,d,'−'+r.loss,1)
-   if(r.stop)numeral(g,x+[-128,-156,127][r.lane],r.lane===1?395:298,d,'Blok '+r.stop)
+   for(const {x,r,route} of markers){
+    pool(g,x,d,late,true)
+    strike(g,r,route,d,late)
+    if(r.falls){fragments(g,a.slots[r.slot],route.spell,d);settle(g,x,a.slots[r.slot],d)}
+    if(r.loss){
+     const left=plan.spread&&r.lane===0
+     const dx=left?-133:[132,r.stop?140:-163,132][r.lane]
+     numeral(g,x+dx,left&&r.stop?415:r.lane===1?389:348,d,'−'+r.loss,1)
+    }
+    if(r.stop)numeral(g,x+[-128,-156,127][r.lane],r.lane===1?395:298,d,'Blok '+r.stop)
+   }
    if(a.strike.echo||a.strike.reflected){
     const reply=a.hits.find(h=>h.kind==='direct')
     if(reply?.lost)numeral(g,667,212,t-a.back,'−'+reply.lost,1)
@@ -86,6 +104,6 @@ export function stage(art,take){
   g.restore()
   g.drawImage(overlay(s),0,0,width,H)
   g.restore()
-  return {k,p,s,route}
+  return {k,p,s,route:routes[0],routes}
  }
 }

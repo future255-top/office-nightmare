@@ -1,6 +1,6 @@
 # A4.4 · Tlak termínu R1
 
-Používateľ schválil [Keepera a zasadačku A4.3](../a43/README.md). Táto ukážka z 30. 12. 2026 je návrhom jeho prvého útoku. Na posúdenie je gesto, pohyb jantárového ciferníka, dopad ručičky a čitateľnosť obrany. [Živá verzia v15.0](../../../docs/PWA_V15.md) sa nezmenila. Ukážky sú bez zvuku.
+Používateľ schválil [Keepera a zasadačku A4.3](../a43/README.md). Schválil tiež túto ukážku prvého útoku z 30. 12. 2026 vrátane gesta, jantárového ciferníka, dopadu ručičky a zobrazenia obrany. [Živá verzia v15.0](../../../docs/PWA_V15.md) sa nezmenila. Ukážky sú bez zvuku.
 
 ## Štyri situácie z druhého súboja
 
@@ -46,4 +46,4 @@ bash export.sh "$OUT/combat14" "$OUT/pressure"
 
 [Kontrola A4.4](check.mjs) preverila 1 476 póz Keepera a 2 214 siluet hrdinov, štyri uvoľnenia z dlane a štyri body zásahu. Na okrajoch masiek zostalo najviac šesť jednotlivých bodov mimo hlavnej siluety. Prešlo 90 vykreslení vrátane obmedzeného pohybu a preskakovania snímok. Päť doplnkových skúšok pokrýva horenie, odplatu, prevzatie útoku, smrteľné horenie a oslabenie. Porovnanie stavu pred a po vykreslení neodhalilo ďalšiu zmenu. Skúška uvoľňuje pamäť po každom zábere. Prešlo 158 testov klienta, kontrola rozhrania a opakované skúšky A4.1, A4.2, A4.2b a A4.3. Obe videá aj GIF prešli úplným dekódovaním. Prehľady všetkých snímok boli skontrolované vizuálne. Výkon telefónu z exportov nemožno určiť.
 
-Po schválení R1 pokračovať A4.5 · Nadčas B. Pri zostatku energie ukázať jeden cieľ a pri nulovej energii všetkých živých hrdinov. Pred nasadením zapojiť obe vetvy zobrazovania, overiť prerušenie a návrat, ukladanie, priebeh v kampani a výkon na fyzickom Galaxy A36.
+Obe možnosti podľa stavu energie ukazuje [A4.5 · Nadčas B](../a45/README.md). Pred nasadením zapojiť obe vetvy zobrazovania, overiť prerušenie a návrat, ukladanie, priebeh v kampani a výkon na fyzickom Galaxy A36.

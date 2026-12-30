@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.5 · Nadčas B R1
+
+- Po schválení Tlaku termínu R1 vznikla samostatná [ukážka Nadčasu B](v2/lab/a45/README.md). Z vreckových hodiniek vyrazia kyvadlá podľa zostatku energie a počtu živých hrdinov. V druhej fáze svietia načerveno.
+- Každá retiazka má vlastnú dráhu a bod kontaktu. Pri viacerých štítoch vychádza odraz z príslušných štítov a spoločná škoda sa zobrazí iba raz.
+- Vzniklo video celého bojiska, spomalené porovnanie, GIF a ZIP s oboma videami. Pravidlá, zvuk, nasadenie a prológ zostávajú bez zmeny.
+
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 
 - Po schválení Keepera a zasadačky vznikli štyri zábery [Tlaku termínu](v2/lab/a44/README.md). Zásah za 15 alebo 18 bodov sa viaže na polohu hrdinu a stav štítu. Pri odraze sa energia vráti do hodín na Keeperovej hrudi.

@@ -1,11 +1,18 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.5 · Nadčas B R1
+
+- [x] Pripraviť [obe podoby Nadčasu R1](v2/lab/a45/README.md) a porovnať dôsledok poslednej karty na tom istom rozdaní.
+- [x] Overiť oba stupne sily, rôzne poradie hrdinov, vyradenie, bloky a odraz. Udržať spojenie závažia s retiazkou aj v zákrute.
+- [ ] Posúdiť pohyb hodiniek, čitateľnosť rozdelenia retiazok a súčasný dopad na všetkých živých hrdinov.
+- [ ] A4.6 · Po schválení pripraviť Posledný podpis. Rozlíšiť držiteľa, jeho jediný silnejší zásah a spoločný odraz. Overiť aj ťah bez zahrania karty.
+
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 
 - [x] Pripraviť [Tlak termínu R1](v2/lab/a44/README.md) s dopadom na správne miesto pri rôznych zostavách. Zobraziť zásah, prelomenie, odraz aj silnejší zásah v druhej fáze.
 - [x] Opraviť návrat pôvodného čísla štítu po zásahu. Pridať skúšky zostatku 0 a 1.
-- [ ] Posúdiť gesto, rýchlosť letu ciferníka, čitateľnosť bloku a silnejší úder na Ember.
-- [ ] A4.5 · Po schválení pripraviť Nadčas B. Pri zostatku energie zasiahnuť jedného živého hrdinu a pri nule všetkých živých.
+- [x] Používateľ schválil Tlak termínu R1 vrátane silnejšieho úderu na Ember.
+- [x] A4.5 · Pripraviť ukážku Nadčasu B. Pri zostatku energie zasiahnuť jedného živého hrdinu a pri nule všetkých živých.
 - [ ] Pri integrácii overiť aj náhradné zobrazenie, návrat do hry, výkon a ovládanie na telefóne.
 
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4

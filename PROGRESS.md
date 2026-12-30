@@ -1,10 +1,16 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.5 · Nadčas B R1
+
+Používateľ schválil Tlak termínu R1. V [ukážke Nadčasu B](v2/lab/a45/README.md) vysiela Keeper z vreckových hodiniek zlaté retiazky s kyvadlami. Dve zakončenia toho istého ťahu ukazujú, ako Úder štítom minie posledný bod energie a zmení jeden zásah na tri. Ďalšie zábery ukazujú odraz z troch štítov, druhú fázu a vynechanie padlej Ember.
+
+Nadčas čaká na posúdenie. Hra v15.0 aj pravidlá zostávajú nezmenené. Po schválení pokračovať A4.6 · Posledný podpis.
+
 ## 2026-12-30 – A4.4 · Tlak termínu R1
 
 Používateľ schválil Keepera a zasadačku A4.3 R1. V [ukážke Tlaku termínu](v2/lab/a44/README.md) vyšle Keeper z ľavej dlane ciferník. Ručička zasiahne Elixir, prelomí štít Aegis alebo sa odrazí od štítu Chronosa. Štvrtý záber ukazuje silnejší úder na Ember v druhej fáze. Každý záber vychádza zo samostatného priebehu súboja.
 
-Opravené je aj zobrazovanie zostatku štítu po zásahu a počas odrazu. Prešlo 158 testov. Ukážka čaká na posúdenie, v15.0 na telefóne zostáva bez zmien. Po schválení pokračovať A4.5 · Nadčas B.
+Opravené je aj zobrazovanie zostatku štítu po zásahu a počas odrazu. Prešlo 158 testov. Používateľ schválil ukážku Tlaku termínu R1. Nasadená v15.0 zostáva bez zmien.
 
 ## 2026-12-30 – G1.10 · Schválenie prológu V4 R4
 
