@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A.1 · Si prvá
+
+[Príbehovka č. 3 · Si prvá](docs/8A_1_SI_PRVA.md) je textový návrh R1 s Elixir a so šiestimi alternatívnymi námetmi. Skontrolované mená siedmich volieb oproti zdroju prológu č. 2, nadväznosť rúk na U09 a S06, súvislé časové úseky a zachovanie presnej Chronosovej repliky iba vo finále. Záloha `backup/v2-before-8a-01-0b73cd09`. Ďalej posúdiť scenár. Obraz, audio, prehrávanie a napojenie na kampaň nie sú súčasťou tohto kroku. PWA v15.0 aj U18–U19 bez zmien.
+
 ## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
 
 [Integrácia, ovládanie a presný stav testov](docs/PWA_V15.md) · záloha `backup/v2-before-all-spells-7fb9c729` · vydanie `v15.0-af08fb603a9b13`.
@@ -8,9 +12,9 @@ V súkromnej PWA sú štyri karty, pasívna schopnosť a ulti každého zo štyr
 
 ## 2026-12-30 – 8A · Architekt a ľudská chyba
 
-[Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je hlavná línia kampane. Overená nadväznosť na S07, S10 a prísahu v S13. Príbehovka č. 3 po Excel Hydre zostáva na návrh podľa hráčovej voľby v prológu č. 2. U18–U19 čakajú na posúdenie. Záloha `backup/v2-before-8a-architekt-900dc7a0`. Zmena iba v dokumentácii.
+[Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je hlavná línia kampane. Overená nadväznosť na S07, S10 a prísahu v S13. Na voľbu hráča v prológu č. 2 nadväzuje návrh 8A.1. U18–U19 čakajú na posúdenie. Záloha `backup/v2-before-8a-architekt-900dc7a0`. Zmena iba v dokumentácii.
 
-Chronosova odpoveď Architektovi je zapísaná v presnom znení. Overená zhoda textu a zachovanie schváleného prológu. Výber scény je otvorený. Záloha pred doplnením repliky `backup/v2-before-8a-chronos-8e20bd37`.
+Chronosova odpoveď Architektovi je zapísaná v presnom znení. Overená zhoda textu a zachovanie schváleného prológu. Výber scény bol následne uzavretý v 8A.1. Záloha pred doplnením repliky `backup/v2-before-8a-chronos-8e20bd37`.
 
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 

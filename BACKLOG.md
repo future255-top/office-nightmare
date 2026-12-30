@@ -87,9 +87,11 @@
 **Krok 8A · Po rozšírení kampane, pred finálnym ladením.** Doplniť [príbehové scény](PROLOGUE_2.0.md#príbehové-scény-v-kampani), ktoré ukážu následky víťazstiev, rozvinú vzťahy hrdinov a posunú dej smerom k záveru. Výber okamihov určí príbeh.
 
 - [x] Zaznamenať hlavnú líniu kampane v časti [Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani). Architekt sa ako súčasť stroja považuje za neomylného. PZP zostáva úvodným vtipom.
-- [ ] Vybrať pri písaní scenára okamih pre [Chronosovu odpoveď Architektovi](PROLOGUE_2.0.md#príbehové-scény-v-kampani) o schopnosti poučiť sa z chýb. Zachovať presné znenie.
+- [x] [Chronosova odpoveď Architektovi](PROLOGUE_2.0.md#príbehové-scény-v-kampani) patrí do záverečnej konfrontácie. Schválené znenie aj krátka pauza pred „Ty nie.“
+- [x] 8A.1 · Pripraviť textový návrh prvej záchrany po Hydre s Elixir a námety pre ostatných šesť volieb.
+- [ ] Posúdiť scenár [Si prvá](docs/8A_1_SI_PRVA.md) vrátane úlohy východu a opakovaného testu dverí. Po odsúhlasení rozpracovať jednotlivé zábery a načasovanie dialógov.
 - [ ] Prejsť dej od prológov po finále. Pri rozhodnutiach hrdinov sledovať, čo Architekt vyhodnotí ako chybu a ako na to zareaguje. Pri každej navrhnutej scéne zapísať, čo ju spustí, kto je prítomný, čo nové sa hráč dozvie a ako to ovplyvní ďalšiu cestu.
-- [ ] Navrhnúť scény po smrti vybraných bossov a pri oslobodení hrdinov. Ako prvú preveriť nadväznosť víťazstva nad Excel Hydrou a záchrany postavy vybranej v prológu č. 2.
+- [ ] Navrhnúť scény po smrti vybraných bossov a pri oslobodení hrdinov. Po schválení prvej záchrany na ňu nadviazať v ďalších scénach.
 - [ ] Po častiach schváliť scenár, dialógy a obrazové návrhy. Potom spracovať scény v štýle prológov a prepojiť ich so stavom kampane.
 - [ ] Overiť všetky voľby prvej záchrany, poradie ďalších záchran, preskočenie scény, prerušenie a pokračovanie. Zachovať rovnaký výsledok pri prehratí aj preskočení, bez dvojitej odmeny či opakovanej záchrany.
 

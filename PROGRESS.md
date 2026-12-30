@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A.1 · Si prvá
+
+Chronos vysloví schválenú repliku pri záverečnej konfrontácii. Pred „Ty nie.“ urobí krátku pauzu. Na posúdenie je [scenár prvej záchrany po Hydre](docs/8A_1_SI_PRVA.md) s Elixir. Hra aj rozpracovaný obrazový úvod V4 zostávajú bez zmeny.
+
 ## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
 
 Schválená bola aj sada Elixir R1. V [súkromnej v15.0](docs/PWA_V15.md) sú zapojené všetky štyri sady a výraznejšia Veľká uzávierka R2. V menu otvor Kúzla alebo priamo `/boj-15.html?test=chronos`. Skúška je oddelená od uloženého súboja. Pred odmenou po záchrane Elixir sa dá vybrať zostava.
@@ -10,7 +14,7 @@ Schválená bola aj sada Elixir R1. V [súkromnej v15.0](docs/PWA_V15.md) sú za
 
 V [pláne príbehu](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je zaznamenaný konflikt medzi Architektom a hrdinami, ktorí chcú zachrániť svojich kolegov. PZP zostáva v úvode V4. U18–U19 čakajú na posúdenie.
 
-Doplnená Chronosova odpoveď Architektovi. Výber scény zostáva otvorený.
+Chronosova odpoveď Architektovi patrí podľa rozhodnutia používateľa do záverečnej konfrontácie.
 
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 

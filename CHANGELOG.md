@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – 8A.1 · Si prvá
+
+Chronosova odpoveď s pauzou pred poslednými dvoma slovami je vyhradená pre finále. Pribudol [návrh scény po Excel Hydre](docs/8A_1_SI_PRVA.md). Bez zmeny klienta, ukladania a nasadenia.
+
 ## 2026-12-30 – A3.10 · Štyria hrdinovia v súkromnej PWA v15.0
 
 - Do [súkromnej v15.0](docs/PWA_V15.md) pribudli vlastné animácie celej štvorice. Veľká uzávierka R2 má väčšiu pečať a zlaté prstence pri zachovaní jediného zásahu aj ceny.

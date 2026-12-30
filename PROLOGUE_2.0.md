@@ -161,11 +161,11 @@ Obe PNG bez postáv sa úspešne dekódovali pri 1672 × 941 px. Kontrola vzhľa
 
 Pre Architekta je zajatie siedmich kolegov súčasťou opravy. Pre Chronosa, Aegis a Ember je každý z nich niekto, koho sľúbili priviesť domov. Tento konflikt rozvíjať cez rozhodnutia hrdinov pri záchranách a cez Architektove reakcie na ich následky. Keď Ember v S10 zničí jeho projekciu, Architekt má pre svoje prekvapenie vysvetlenie. „Neočakávaná odchýlka.“ Ani na chvíľu nezapochybuje o vlastnom úsudku.
 
-**Chronosova odpoveď Architektovi**
+**Záverečná konfrontácia · Chronosova odpoveď Architektovi**
 
 > „My robíme chyby, ale dokážeme sa z nich poučiť. Ty nie.“
 
-Chronos priznáva vlastnú omylnosť. Architekt je presvedčený, že sa nemôže mýliť. Ako sa potom môže zo svojich chýb poučiť? Konkrétna scéna pre túto repliku zostáva otvorená.
+Schválené 30. 12. 2026 pre záverečnú konfrontáciu s Architektom. Chronos po slove „poučiť“ urobí krátku pauzu. Až potom zaznie a objaví sa „Ty nie.“ Predchádzajúce scény majú hráčovi ukázať, ako Architekt reaguje na omyl. Túto repliku ponechať výhradne na finále.
 
 Kampaň na PZP a dvanásť kalkulácií pre jedno auto patria k úvodnému kancelárskemu vtipu vo V4. Pointa zaznie pri porade. PZP nespúšťa anomáliu ani neurčuje ďalší dej či záver hry.
 
@@ -177,7 +177,7 @@ Kampaň na PZP a dvanásť kalkulácií pre jedno auto patria k úvodnému kance
 | Pri záchrane hrdinu | Predstaviť oslobodenú postavu prostredníctvom jej reakcie na stretnutie s tímom, skúsenosti zo zajatia alebo prebudenia schopnosti. |
 | Pred záverom kampane | Prepojiť skoršie zistenia s rozhodujúcim stretnutím a uzavrieť otvorené príbehové línie. |
 
-Prvou nadväznosťou na preverenie je príbehovka č. 3 po Excel Hydre. Nadviaže na voľbu zo siedmich kryštálov v prológu č. 2. Ak víťazstvo aj záchrana patria do jedného dejového okamihu, môžu tvoriť spoločnú scénu. Ďalšie výstupy majú rešpektovať už zachránené postavy a stav aktuálnej kampane.
+**Príbehovka č. 3 · [Si prvá](docs/8A_1_SI_PRVA.md)** je návrh po prvom víťazstve nad Excel Hydrou. Spája oslobodenie postavy vybranej v prológu č. 2 s prvou skúškou Architektovej predpovede. Na posúdenie je scenár s Elixir a šesť krátkych obmien pre ďalšie voľby. Ďalšie scény majú rešpektovať už zachránené postavy a stav kampane.
 
 Zachovať výtvarný štýl prológov, slovenské dialógy pri postavách, možnosť preskočiť scénu a bezpečne pokračovať z uloženého stavu. Samotné prehrávanie scény nesmie opätovne prideliť odmenu ani odomknúť hrdinu.
 
