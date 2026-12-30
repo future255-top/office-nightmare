@@ -157,6 +157,12 @@ Obe PNG bez postáv sa úspešne dekódovali pri 1672 × 941 px. Kontrola vzhľa
 
 ## Príbehové scény v kampani
 
+**Hlavnú dejovú líniu nesie Architekt.** Ľudia podľa neho robia chyby, kým on ako súčasť stroja sa nemôže mýliť. V S07 preto označí za chybu samotných ľudí. „Vy ste chyba!“ Keď sa ho Chronos opýta, čo je zač, odpovie „Oprava.“
+
+Pre Architekta je zajatie siedmich kolegov súčasťou opravy. Pre Chronosa, Aegis a Ember je každý z nich niekto, koho sľúbili priviesť domov. Tento konflikt rozvíjať cez rozhodnutia hrdinov pri záchranách a cez Architektove reakcie na ich následky. Keď Ember v S10 zničí jeho projekciu, Architekt má pre svoje prekvapenie vysvetlenie. „Neočakávaná odchýlka.“ Ani na chvíľu nezapochybuje o vlastnom úsudku.
+
+Kampaň na PZP a dvanásť kalkulácií pre jedno auto patria k úvodnému kancelárskemu vtipu vo V4. Pointa zaznie pri porade. PZP nespúšťa anomáliu ani neurčuje ďalší dej či záver hry.
+
 [Krok 8A](BACKLOG.md#príbehové-scény-v-kampani) je plánovaný po rozšírení kampane a pred záverečným ladením. Pri tvorbe jednotlivých súbojov zaznamenať, kde môže príbeh pokračovať. Konkrétne scény a dialógy budú predmetom samostatného schvaľovania.
 
 | Príležitosť | Čo má scéna priniesť |

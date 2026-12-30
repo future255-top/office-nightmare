@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – 8A · Architekt a ľudská chyba
+
+V [pláne príbehu](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je zaznamenaný konflikt medzi Architektom a hrdinami, ktorí chcú zachrániť svojich kolegov. PZP zostáva v úvode V4. U18–U19 čakajú na posúdenie.
+
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 Schválené sú U01–U17 vrátane opravy Nox v U16 R2. Na posúdenie sú [posledné dva zábery s Chronosom](PROLOGUE_2.0.md) a súkromný prehľad všetkých 19 obrazov. Pôvodný prológ aj hra ostávajú bez zmeny.

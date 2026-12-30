@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – 8A · Architekt a ľudská chyba
+
+[Architekt a ľudská chyba](PROLOGUE_2.0.md#príbehové-scény-v-kampani) je hlavná línia kampane. Overená nadväznosť na S07, S10 a prísahu v S13. Príbehovka č. 3 po Excel Hydre zostáva na návrh podľa hráčovej voľby v prológu č. 2. U18–U19 čakajú na posúdenie. Záloha `backup/v2-before-8a-architekt-900dc7a0`. Zmena iba v dokumentácii.
+
 ## 2026-12-30 – Prológ V4 · G1.5 · Chronos pri monitore (U18–U19)
 
 Schválené sú U12–U17. [U18–U19](PROLOGUE_2.0.md) čakajú na posúdenie. Záloha pred podblokom je `backup/v2-before-prologue-v4-g1-05-9ead6aa0`. Skontrolovaný stôl oproti S04 vo V3, výraz a smer pohľadu Chronosa, zhoda oboch obrazov s vloženými zdrojmi a vykreslenie uložených PDF s 2 a 19 stranami. Skúška strihu na telefóne a časovanie ešte neprebehli. Bez nasadenia.
