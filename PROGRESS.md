@@ -1,14 +1,20 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
+
+[Ukážka pádu Hydry](v2/lab/a42b/README.md) je pripravená na posúdenie. Po poslednom zásahu popraská znak na hrudi, postupne dopadnú tri hlavy a krídla. Po 3,75 s sa zobrazí výber odmeny R2.2. Prešli skúšky priameho zásahu, horenia, odplaty a odrazu. Súkromná v15.0 aj prológ zostávajú nezmenené.
+
+Po schválení pokračovať návrhom A4.3 pre Deadline Keepera a jeho arénu. Prepojenie so živým súbojom a meranie na telefóne zostávajú otvorené.
+
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 
 [Prológ V4 R2](PROLOGUE_2.0.md) je pripravený na posúdenie ako súkromné video v ZIPe. Ember má pri oboch odpovediach vlastný záber. Výboj je súvislý a Chronos drží v oboch záverečných záberoch fialový úlomok. Nové sú reakcie po útoku a prísaha trojice. Celý export po rozbalení prešiel dekódovaním. Zostáva posúdiť tempo a čitateľnosť na telefóne. Hra aj práca na A4.2 ostávajú bez zmien.
 
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
-Používateľ schválil [Excel Hydru A4.1](v2/lab/a41/README.md). [Osem záberov A4.2](v2/lab/a42/README.md) ukazuje horenie, blok, dve odlišné odpovede na útok, vyradenie všetkých štyroch hrdinov a oba výsledky Automatickej obnovy. V zdroji je opravené zobrazenie kariet pri vyradení. Prešlo 156 testov klienta. Používateľ schválil aj vizuál A4.2. Samotný pád Hydry po strate posledného HP zostáva v pláne A4 a A5. Súkromný playtest zostáva na v15.0.
+Používateľ schválil [Excel Hydru A4.1](v2/lab/a41/README.md). [Osem záberov A4.2](v2/lab/a42/README.md) ukazuje horenie, blok, dve odlišné odpovede na útok, vyradenie všetkých štyroch hrdinov a oba výsledky Automatickej obnovy. V zdroji je opravené zobrazenie kariet pri vyradení. Prešlo 156 testov klienta. Používateľ schválil aj vizuál A4.2. Po schválení pribudol pred Keepera návrh pádu Hydry A4.2b. Súkromný playtest zostáva na v15.0.
 
-Ďalší návrh v boji je A4.3 pre Deadline Keepera a jeho arénu. Prológ V4 pokračuje samostatne.
+Prológ V4 pokračuje samostatne.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 

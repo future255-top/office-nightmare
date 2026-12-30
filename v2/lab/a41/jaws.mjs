@@ -23,7 +23,7 @@ const chin=[
 function slice(g,points){
  g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.closePath()
 }
-function jaw(g,i,draw,opened){
+export function jaw(g,i,draw,opened){
  if(!opened||opened<.001)return draw(g)
  const pivot=joints[i],angle=gape[i]*opened
  const base=chin[i].map(q=>spin(q,pivot,angle))

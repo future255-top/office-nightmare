@@ -1,5 +1,12 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
+
+- [x] Po schválení zámeru pripraviť [ukážku A4.2b](v2/lab/a42b/README.md) od 0 HP cez prasknutie znaku, tri dopady hláv a zloženie krídel po [víťazný obraz R2.2](docs/visuals/vitazstvo-R2.2.png).
+- [x] V samostatnej skúške overiť priamy zásah, horenie, odplatu aj odraz. Pád sa viaže na prvý smrteľný zásah. Opakované čítanie konca vráti rovnakú odmenu.
+- [ ] Posúdiť tempo pádu, výmenu kreslených póz a prechod do oslavy. Po schválení R1 pokračovať A4.3 pre vzhľad Deadline Keepera a arénu.
+- [ ] A4/A5 · Pri schválenej integrácii prepojiť prechod s prehrávačom a odmenou. Otestovať ďalšie posledné karty, vyradených spojencov, výber zachraňovaného hrdinu, obmedzený pohyb, zamknutie vstupu, návrat z pozadia a jednu odmenu po obnovení. Zmerať výkon na telefóne.
+
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 
 - [x] V [R2](PROLOGUE_2.0.md) zobraziť Ember pri vysvetlení PZP aj odpovedi Nox. Pri Architektovi zosúladiť čas replík s viditeľnosťou projekcie.
@@ -11,8 +18,7 @@
 
 - [x] Zaznamenať schválenie Excel Hydry A4.1 a pripraviť [ukážku A4.2](v2/lab/a42/README.md) pre štyroch hrdinov vrátane horenia, odplaty, odrazu a liečenia.
 - [x] Opraviť v zdrojovom kóde zobrazenie kariet pri 0 HP. Overiť dvojité vyradenie počas odplaty a vyradenie Elixir počas Automatickej obnovy.
-- [x] Používateľ schválil reakcie hrdinov A4.2. Nasleduje A4.3 pre finálny vzhľad Deadline Keepera a jeho arénu.
-- [ ] A4 a A5 · Pripraviť na posúdenie animáciu pádu Excel Hydry pri strate posledného HP. Nadviazať na [víťazný obraz R2.2](docs/visuals/vitazstvo-R2.2.png). Overiť priamy zásah, horenie, odplatu a odraz. Pád má prebehnúť raz, bez ďalšieho útoku či duplicitnej odmeny.
+- [x] Používateľ schválil reakcie hrdinov A4.2. Pred Keepera je zaradená smrť Excel Hydry v A4.2b.
 - [ ] Pri najbližšom schválenom nasadení zahrnúť opravu kariet, preveriť vyradenie aj po obnove hry, náhradné snímky bez plátna, obmedzený pohyb a výkon na telefóne.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1

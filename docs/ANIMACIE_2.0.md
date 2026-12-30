@@ -1,12 +1,18 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
+
+[Časovanie a skúšky A4.2b](../v2/lab/a42b/README.md) sú pripravené na posúdenie. Pri strate posledného HP nasleduje spätný náraz a praskanie znaku. Ľavá, pravá a stredná hlava dopadnú po 1,39, 1,87 a 2,38 s. Krídla povolia až po nich. Po 3,75 s je pripravený celý výber odmeny R2.2. Oslava ostáva v mierke bojiska.
+
+V A5 nadviazať iba raz na prvý zásah s výsledkom 0 HP. Pri smrteľnom horení pred útokom nevysielať výdych. Pri odplate alebo odraze počkať na zásah Hydry. V režime obmedzeného pohybu prejsť na výsledok hneď. Zatiaľ overené v samostatnej ukážke, nasadená verzia je stále v15.0.
+
 ## 2026-12-30 – A4.2 · Reakcie hrdinov R1
 
 [Excel Hydra A4.1](../v2/lab/a41/README.md) je schválená. [Reakcie A4.2](../v2/lab/a42/README.md) sú tiež schválené. Na zásah nadväzuje strata zvyšných HP, zhasnutie osobného kúzla, pokľaknutie a zotrvanie na mieste. Ďalšie útoky mieria iba na živých. Odplata z úplného bloku a odraz z pohltených bodov majú odlišný vzhľad. Druhú dávku obnovy podmieňuje výsledok ťahu. Pre A4.3 zostáva finálny vzhľad Keepera a aréna. Súkromná v15.0 ostáva bez zmeny.
 
 ### Porážka Hydry v A4 a A5
 
-Staršia [póza porazenej Hydry](../v2/src/art/bosses/hydra-defeat.webp) je jeden obrázok. V15.0 po skončení poslednej akcie [vyhodnotí výsledok](../v2/live/controller.mjs) a zobrazí [víťaznú scénu R2.2](visuals/vitazstvo-R2.2.png), kde Hydra už leží. A4.1 pokrýva aj zastavenie útoku pri smrteľnom horení. A4.2 zobrazuje reakciu na zranenie a pády hrdinov. Plynulé zrútenie Hydry medzi zásahom a víťazstvom ešte treba navrhnúť a schváliť.
+Staršia [póza porazenej Hydry](../v2/src/art/bosses/hydra-defeat.webp) je jeden obrázok. V15.0 po skončení poslednej akcie [vyhodnotí výsledok](../v2/live/controller.mjs) a zobrazí [víťaznú scénu R2.2](visuals/vitazstvo-R2.2.png), kde Hydra už leží. A4.1 pokrýva aj zastavenie útoku pri smrteľnom horení. A4.2 zobrazuje reakciu na zranenie a pády hrdinov. Prechod medzi zásahom a víťazstvom rieši samostatný návrh A4.2b.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 

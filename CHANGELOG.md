@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
+
+- Pribudla [samostatná ukážka](v2/lab/a42b/README.md) posledného zásahu, prasknutia znaku, pádu troch hláv, krídel a oslavy úvodnej trojice. Kresba vychádza z R2.1 a R2.2.
+- A4.1 sprístupňuje pôvodný pohyb čeľuste ďalšej ukážke. V náhľade sú až do prechodu k odmene viditeľné zostávajúce karty aj energia po zahraní poslednej karty.
+- Štyri opakovateľné súboje overujú spúšťanie pádu a odmeny. Výber odmeny je zhodný s obrazom v15.0. Zatiaľ bez nasadenia a bez zásahu do pravidiel, zvuku alebo kampane.
+
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 
 - Doplnené dva protizábery Ember a posun reakcií kolegýň až za jej odpovede. Repliky Architekta sa viažu na viditeľnú projekciu.

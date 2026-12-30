@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A4.2b · Smrť Excel Hydry R1
+
+[Samostatný návrh, časy dopadov, kontrola a export](v2/lab/a42b/README.md) · záloha pred prácou `backup/v2-before-a42b-hydra-597a8a90`. Schválený bol zámer. Vizuál R1 čaká na posúdenie.
+
+V rozdaní 47 Chronos zoberie Hydre 7 HP. Od zásahu po odmeny uplynie 3,75 s. Kamera ostáva na mieste. Rozdania 1, 22 a 660 overili okamih smrteľného horenia, odplaty a odrazu. Kontrola sleduje jednu odmenu aj pri preskočení snímok a okamžité zobrazenie pri obmedzenom pohybe. Prešlo 156 testov klienta. Úspešné boli aj kontroly A4.1 a A4.2 aj 348 krokov novej časovej osi. Posledná snímka pred kompresiou je zhodná s aktuálnym výberom odmeny. Celok 5,8 s, spomalený detail 11,6 s a GIF prešli dekódovaním. Bez nasadenia, zvuku či zmien príbehu.
+
+Ďalej posúdiť R1, potom A4.3. Pri integrácii A4/A5 overiť rôzne posledné karty, vyradených spojencov, záchranu, obnovu po prerušení a výkon na Galaxy A36.
+
 ## 2026-12-30 – Prológ V4 · G1.7 · Obrazový strih R2
 
 [Strih R2, nové dialógy a súkromné archívy](PROLOGUE_2.0.md) · záloha pred prácou `backup/v2-before-prologue-v4-g1-07-ec7ff6aa`, aktuálny stav pred zápisom `backup/v2-g1-07-merge-b311e335`. R1 zostáva samostatnou súkromnou zálohou.
@@ -10,7 +18,7 @@ U08E a U16E ukazujú hovoriacu Ember. S07, S10 a S12 časujú repliky podľa vid
 
 [A4.2 a postup na zopakovanie](v2/lab/a42/README.md) · záloha `backup/v2-before-a42-reactions-ec7ff6aa`. Hydru A4.1 používateľ schválil. V A4.2 sú pripravené dve videá a slučka posledného zásahu Chronosa. Zábery oddelene ukazujú aj úspešnú a prerušenú obnovu po záchrane Elixir.
 
-Opravené prechodné zobrazenie kariet pri vyradení medzi zásahom, odplatou a rozdaním. Overených 156 testov, pôvodná kontrola A4.1 a v A4.2 celkovo 1 656 časových krokov, 4 968 siluet a 140 vykreslení. Nezmenili sa pravidlá, uloženie ani nasadená v15.0. Používateľ následne schválil vizuál A4.2. Záloha pred zápisom schválenia je `backup/v2-before-a42-approval-21fe5ec2`. Priamy útok a smrteľné horenie v skúške v15.0 skončili pri 0 HP a pokračovali odmenou. Horenie zastavilo útok Hydry. Samotné zrútenie ešte nemá animáciu. Ďalej A4.3 pre vzhľad a arénu Keepera. Pri integrácii preveriť náhradné vykreslenie, zmenu ruky a výkon na Galaxy A36.
+Opravené prechodné zobrazenie kariet pri vyradení medzi zásahom, odplatou a rozdaním. Overených 156 testov, pôvodná kontrola A4.1 a v A4.2 celkovo 1 656 časových krokov, 4 968 siluet a 140 vykreslení. Nezmenili sa pravidlá, uloženie ani nasadená v15.0. Používateľ následne schválil vizuál A4.2. Záloha pred zápisom schválenia je `backup/v2-before-a42-approval-21fe5ec2`. Priamy útok a smrteľné horenie v skúške v15.0 skončili pri 0 HP a pokračovali odmenou. Horenie zastavilo útok Hydry. Pred A4.3 sa doplnil samostatný návrh zrútenia Hydry v A4.2b. Pri integrácii preveriť náhradné vykreslenie, zmenu ruky a výkon na Galaxy A36.
 
 ## 2026-12-30 – A4.1 · Excel Hydra R1
 
