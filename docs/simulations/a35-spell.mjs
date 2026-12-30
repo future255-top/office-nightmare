@@ -1,3 +1,4 @@
+import {source} from './a35-links.mjs'
 import {tau,clamp,add,spin,smooth as S} from '../../v2/lab/a01/pose.js'
 import {aura} from '../../v2/lab/a01/spell.js'
 import {point,inter as mix,noise as N,stroke,path,flash,windowAt as W,circle} from './a32-watch.mjs'
@@ -5,32 +6,28 @@ import {quad,crystal,trail,ruby,honey} from './a33-sum.mjs'
 import {core,flank,jewel} from './a35-seal.mjs'
 import {pose,release,hit,rest} from './a35-action.mjs'
 const {cos,sin,PI}=Math
-const blue='5,156,255'
 export function centre(m,t){
  return [(m.hand[0]+m.farHand[0])/2+7,278-65*S(t,.46,1.27)+4*S(t,1.8,release)]
 }
 export function sizeAt(a,t){
  const growth=S(t,.625,1.305)*(1+.014*sin(PI*S(t,1.03,1.48)))
  const lock=1-.23*S(t,1.91,2.092)+.25*S(t,2.092,release)
- return growth*lock*(.79+.058*a.allies.length)
+ return growth*lock*(.79+.058*a.contributors.length)
 }
 export function flight(a,p,t){
  const start=centre(pose(a,release,p.t+release-t).chronos,release)
  const end=p.hydra.crest
  return u=>quad(start,add(start,[167,-33]),end,u)
 }
-export function source(p,id){
- return id===0?p.aegis.palmR:p.ember.palmL
-}
-export function current(p,o,id,scale){
- const d=id===0?-1:1,src=source(p,id)
+export function current(p,o,link,scale){
+ const d=link.side,src=source(p,link.id)
+ if(!src)return null
  const end=add(o,[d*123*scale,0])
  return u=>quad(src,add(end,[d*157,-68]),end,u)
 }
-function thread(g,fn,u,width,col,opacity=1){
+function thread(g,fn,u,width,col,hue=col===ruby?'#ff1624':'#ff7706'){
  if(u<.001||width<.01)return
- const hue=col===blue?'#0c90ff':col===ruby?'#ff1624':'#ff7706'
- g.save();g.globalCompositeOperation='lighter';g.globalAlpha*=opacity
+ g.save();g.globalCompositeOperation='lighter'
  trail(g,fn,0,u,width*2.7,hue+'2d')
  trail(g,fn,0,u,width,hue+'c1')
  trail(g,fn,0,u,width*.29,'#fffddb')
@@ -90,23 +87,24 @@ function pull(g,p,a,t,o,size){
   }
  }
  g.restore()
- for(const id of a.allies){
-  const at=id===0?.34:.53,u=S(t,at,at+.77),f=current(p,o,id,size)
+ for(const link of a.links??[]){
+  const at=link.side<0?.34:.53,u=S(t,at,at+.77),f=current(p,o,link,size)
+  if(!f)continue
   const k=W(t,at,at+.21,1.35,1.93)
   if(!k)continue
-  const col=id===0?blue:honey
+  const col=link.glow
   g.save();g.globalAlpha=k
-  thread(g,f,u,6.1,col)
+  thread(g,f,u,6.1,col,link.trail)
   g.globalCompositeOperation='lighter'
   aura(g,f(0),47,col,.68);flash(g,f(0),11)
   for(let n=0;n<23;n++){
    const v=(n/23+t*.74)%1
    if(v>u)continue
    const q=add(f(v),point(t*8+n,18*sin(PI*v)))
-   flash(g,q,2+n%4,id===0?'#99ffff':'#ffd571')
+   flash(g,q,2+n%4,link.tip)
   }
   g.restore()
-  if(u<1)flank(g,f(u),id,.64*k,t)
+  if(u<1)flank(g,f(u),link,.64*k,t)
  }
 }
 export function invoke(g,p,a,t){
@@ -162,7 +160,7 @@ export function invoke(g,p,a,t){
 export function fracture(g,p,a,t){
  const v=t-hit
  if(v<-.068||v>=.72)return
- const o=p.hydra.crest,d=Math.max(0,v),n=a.allies.length
+ const o=p.hydra.crest,d=Math.max(0,v),n=a.contributors.length
  const q=(.75+.125*n),blast=W(v,-.055,.031,.072,.325),fade=1-S(v,.19,.72)
  g.save();g.translate(...o);g.scale(q,q)
  g.globalCompositeOperation='lighter'
@@ -203,13 +201,13 @@ export function fracture(g,p,a,t){
   g.restore()
  }
  // Allied facets break out of the same single impact.
- for(const id of a.allies){
-  const dir=id===0?-1:1, span=S(d,0,.37)
+ for(const link of a.links??[]){
+  const dir=link.side, span=S(d,0,.37)
   const f=u=>[dir*252*u, -146*Math.sin(u*2.7)+42*u]
   g.save();g.globalAlpha=fade*(1-S(d,.17,.42))
-  thread(g,f,span,6,id===0?blue:honey)
-  for(let i=0;i<6;i++)flash(g,f(span*i/6),3+i,id===0?'#99efff':'#ffc65a')
-  flank(g,f(span),id,.57*(1-S(d,.16,.39)),t)
+  thread(g,f,span,6,link.glow,link.trail)
+  for(let i=0;i<6;i++)flash(g,f(span*i/6),3+i,link.spark)
+  flank(g,f(span),link,.57*(1-S(d,.16,.39)),t)
   g.restore()
  }
  const expand=1-(1-S(v,0,.39))**3

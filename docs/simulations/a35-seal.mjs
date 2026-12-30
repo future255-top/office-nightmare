@@ -105,20 +105,19 @@ function orbit(g,d,t,r,front){
   aura(g,pos,23,honey,.7);flash(g,pos,9,'#ffffe4',1.6)
  }
 }
-export function flank(g,p,id,size,t){
- const blue=id===0
+export function flank(g,p,link,size,t){
  if(size<.01)return
  g.save();g.translate(...p);g.scale(size,size)
- const edge=blue?'#99ffff':'#ffde72'
+ const {edge,gem,shadow,light,top,bottom}=link
  g.globalCompositeOperation='lighter'
- aura(g,[0,0],55,blue?'9,143,255':honey,.91)
+ aura(g,[0,0],55,gem,.91)
  g.globalCompositeOperation='source-over'
  const P=[[0,-25],[17,-1],[0,25],[-17,-1]]
- path(g,P,blue?'#073798':'#c32508','#ffcf69',4.4)
+ path(g,P,shadow,'#ffcf69',4.4)
  path(g,P,null,edge,2.4)
- path(g,[P[0],P[1],[0,5]],blue?'#00ceff':'#ff9208')
- path(g,[P[0],P[3],[0,-3]],blue?'#49adff':'#ff7313')
- path(g,[P[2],P[3],[0,-3]],blue?'#04d1fa':'#ffdd22')
+ path(g,[P[0],P[1],[0,5]],light)
+ path(g,[P[0],P[3],[0,-3]],top)
+ path(g,[P[2],P[3],[0,-3]],bottom)
  path(g,[[0,-18],[6,0],[0,14],[-6,0]],'#fffdb0',edge,1)
  flash(g,[0,-20],6+2*sin(13*t))
  g.restore()
@@ -126,7 +125,7 @@ export function flank(g,p,id,size,t){
 export function core(g,o,t,a,size,ang){
  if(size<.005)return
  g.save();g.translate(...o);g.rotate(ang);g.scale(size,size)
- const level=a.allies.length
+ const level=a.contributors.length
  g.globalCompositeOperation='lighter'
  aura(g,[0,0],178+level*11,ruby,.67)
  g.globalCompositeOperation='source-over'
@@ -134,9 +133,10 @@ export function core(g,o,t,a,size,ang){
  bezel(g,t,.92+level*.04)
  jewel(g,[0,0],49,t,-.2*(1-S(t,.89,1.65)))
  for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),true)
- for(const id of a.allies){
-  const k=S(t,id===0?1.01:1.22,id===0?1.24:1.45)*(1-S(t,release-.04,release+.19))
-  flank(g,[id===0?-123:123,0],id,k,t)
+ for(const link of a.links??[]){
+  const left=link.side<0
+  const k=S(t,left?1.01:1.22,left?1.24:1.45)*(1-S(t,release-.04,release+.19))
+  flank(g,[link.side*123,0],link,k,t)
  }
  g.restore()
 }

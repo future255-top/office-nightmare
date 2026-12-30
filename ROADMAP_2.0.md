@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
+
+Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Pri pokračovaní A3 používať vlastné gesto a miesto vzniku pre každú schopnosť. Pri nových postavách overiť napojenie na príspevky Chronosovej ulti, počnúc vlastnými pózami Aegis. Výkon živého boja a integrácia zostávajú samostatné.
+
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
 Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. Chronos má schválené animácie troch štartovných kariet a odmeny. Po schválení ulti preveriť pokrytie celej sady a pripraviť Validáciu dát ako prvú ukážku Aegis. Integráciu a nasadenie riešiť samostatne.

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
+
+Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Všetkých 10 368 kombinácií poradia a zahraných kariet prešlo s testovacími súradnicami. V K2 prešlo aj 24 porovnaní vrátane tímov s Elixir. Výtvarne overená je úvodná trojica. Ďalšia samostatná ukážka bude Validácia dát pre Aegis. Herný klient ostáva bez zmeny.
+
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
 Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. Pohyb trvá 3,2 s. Návrh používa výber K2.6. Pri prvom zásahu klesnú HP Hydry z 55 na 41, pri druhom zo 65 na 47 a pri treťom zo 65 na 43. Testy zahŕňajú 12 480 kombinácií stavov, 2 307 kontrol spojitosti postavy a 342 kontrol prekrytia hlavy. Kód `docs/simulations/a35-*` slúži na samostatnú ukážku. Výkon živého boja na telefóne ostáva otvorený.

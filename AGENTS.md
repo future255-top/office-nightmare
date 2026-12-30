@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
+
+Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Kúzla nad hlavou nepreberať ako všeobecnú šablónu. Pri každej schopnosti vybrať zdroj, smer pohybu, gesto a odozvu podľa postavy a účinku. V tímových kúzlach vyhľadať účastníkov podľa ID, zdroj sledovať v pohybujúcej sa póze. Ďalej Aegis a Validácia dát. Zatiaľ bez nasadenia.
+
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
 Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. Zachovať časovanie troch fáz a bonus iba za rôznych spojencov v aktuálnom ťahu. Po schválení uzavrieť kontrolu sady Chronosa a pokračovať Validáciou dát pre Aegis. Zatiaľ bez nasadenia a bez pridávania zvukov.

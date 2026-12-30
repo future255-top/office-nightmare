@@ -1,9 +1,15 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
+
+- [x] [A3.5b](docs/A3_5B_ZOSTAVY.md) · uzavrieť kontrolu návrhov Chronosa a oddeliť poradie aktérov od zdrojov energie. Otestovať 36 dvojíc s testovacími bodmi.
+- [ ] V každom návrhu A3 skontrolovať odlišnosť gesta, zdroja, dráhy a zásahu aj bez názvu a farby. Kúzla nad hlavou nesmú byť predvoleným vzorom.
+- [ ] Ďalej pripraviť Validáciu dát pre Aegis na seba aj spojenca. Pri každej novej póze preveriť zdroj tímového kúzla aj po zrkadlení a pohybe. Pri integrácii prekontrolovať prekrytia v skutočných zostavách.
+
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
 - [x] Zaznamenať schválenie A3.4 a pripraviť [A3.5](docs/A3_5_VELKA_UZAVIERKA.md) pre 0, 1 a 2 spojencov. Skontrolovať napojenie dlaní, vlasy, prívesok, energiu, náhľad, jednorazovosť a vynechanie pasívky.
-- [ ] Po schválení A3.5 porovnať štyri Chronosove karty a jednu ulti s aktuálnymi pravidlami. Skontrolovať jedinečnosť väzieb a zoznam otvorených integračných bodov. Následne začať s Aegis a Validáciou dát na seba aj spojenca.
+- [x] Po schválení A3.5 porovnať štyri Chronosove karty a jednu ulti s aktuálnymi pravidlami. Skontrolovať jedinečnosť väzieb a zoznam otvorených integračných bodov.
 - [ ] Pri integrácii A3.5 zapojiť živé súradnice tímu a bossa, vyhodnotiť štít, vyradenie, Elixir po záchrane a inú zostavu. Overiť pauzu a výkon na telefóne. Pred potvrdením zachovať možnosť odísť z výberu bez zaplatenia.
 
 ## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome

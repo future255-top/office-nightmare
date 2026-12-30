@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
+
+Schválená A3.5. V [samostatnej simulácii A3.5b](docs/A3_5B_ZOSTAVY.md) sa príspevky k ulti viažu na skutočných účastníkov ťahu podľa ID a polohy postáv. Pri chýbajúcom zdroji sa prúd vynechá. Testy pokrývajú odlišné poradie tímu, chýbajúce zdroje a kontrolu štyroch kariet a ulti. Žiadny zásah do klienta, nasadenia, kampaní ani audia.
+
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
 Schválená A3.4. [Ukážka A3.5](docs/A3_5_VELKA_UZAVIERKA.md) zahŕňa nabíjanie oboma rukami, pohyblivý ciferník a znak Σ, samostatné prúdy energie spojencov, jeden zásah a reakciu Hydry. Zdroj, testy a tri zábery sú v priečinku `docs`. Hra, nasadenie, zvuky a uložené kampane ostali nedotknuté.

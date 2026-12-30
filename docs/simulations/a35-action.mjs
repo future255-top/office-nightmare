@@ -3,16 +3,19 @@ import assert from 'node:assert/strict'
 import {ULTIMATE_DURATION_MS,ULTIMATE_CHARGE_END,ULTIMATE_RELEASE_START} from '../../v2/src/game/ultimate-timing.js'
 import {gauge,preview,pick} from './k26-ulti.mjs'
 import {arena} from './k212d-lab.mjs'
+import {contributions,connect,labIds} from './a35-links.mjs'
 import {snapshot} from './k25-hand.mjs'
 import {motion} from './a31-motion.mjs'
 import {sample} from '../../v2/lab/a2/tracks.js'
 import {spin,add,smooth as S} from '../../v2/lab/a01/pose.js'
 import {windowAt as W} from './a32-watch.mjs'
 export const rest=ULTIMATE_DURATION_MS/1000,signature=rest*ULTIMATE_CHARGE_END,release=rest*ULTIMATE_RELEASE_START,hit=release+.304
-export function plan(ctx,s){
+export function plan(ctx,s,formation){
  const {a}=ctx,i=a.slots.indexOf(1)
  assert(i>=0&&a.available(s,i))
- const allies=a.slots.filter((id,j)=>id!==1&&Boolean(s.marks&(1<<j)))
+ const team=a.slots.map(id=>labIds[id])
+ const contributors=contributions(team,s.marks)
+ const allies=contributors.map(id=>labIds.indexOf(id))
  const raw=14+4*allies.length,block=Math.min(s.ward,raw),lost=Math.min(s.boss,raw-block)
  const x=structuredClone(s)
  ctx.cast(x,'!'+i)
@@ -20,14 +23,15 @@ export function plan(ctx,s){
  for(const key of ['hand','pile','discard','fire','marks','life','sh','loan'])assert.deepEqual(x[key],s[key])
  const hp=s.boss-lost,ward=s.ward-block
  assert.deepEqual([hp,ward],[x.boss,x.ward])
- return {allies,raw,hp:s.boss,ward:s.ward,life:s.life.slice(),turn:s.turn,
+ const links=formation?connect(team,s.marks,formation):null
+ return {team,contributors,links,allies,raw,hp:s.boss,ward:s.ward,life:s.life.slice(),turn:s.turn,
   hits:[{kind:'direct',at:hit,hp,ward,block,lost}],resolved:{hp,ward},next:x}
 }
 export function shot(seq){
  const ctx=arena(0,'hydra','-',1,'cap5',1,3),{a}=ctx,s=ctx.begin(206)
  ctx.advance(s,[['g'],['a'],['d']])
  for(const k of seq)ctx.cast(s,k,0)
- const v=plan(ctx,s),x=v.next,options=gauge(a,s).choices.map(i=>preview(a,s,i))
+ const v=plan(ctx,s,['aegis','chronos','ember']),x=v.next,options=gauge(a,s).choices.map(i=>preview(a,s,i))
  const ui=pick(a,s,1)
  for(const k of ['boss','ward','charge','fired','hand','e','life','sh'])assert.deepEqual(x[k],ui[k])
  assert.equal(options[1].hit,v.raw)
@@ -94,9 +98,9 @@ export function pose(a,t,time=t+1.6,reduced=false){
  m.farHand=spin(m.farHand,m.farElbow,rear)
  p.chronos=m
  // Only a contributing ally tips the casting hand towards the centre.
- for(const id of a.allies){
-  if(id!==0&&id!==2)continue
-  const ice=id===0,q=ice?p.aegis:p.ember
+ for(const id of a.contributors){
+  if(id!=='aegis'&&id!=='ember')continue
+  const ice=id==='aegis',q=p[id]
   const grow=W(t,ice?.34:.53,ice?.83:1.04,1.36,1.99)
   if(!grow)continue
   const angle=(ice?-.245:.253)*grow

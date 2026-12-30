@@ -1,5 +1,9 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
+
+Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Pri inej zostave sa prúd nemôže omylom začať na ruke Ember. Skontrolovaných je 36 dvojíc s testovacími bodmi a 27 zhodných záberov úvodného tímu. Zvyšné postavy čakajú na vlastné pózy a kontrolu grafiky. Bez nasadenia.
+
 ## 2026-12-30 – A3.5 · Chronos a Veľká uzávierka
 
 Používateľ schválil [A3.4 · Časová ozvena](docs/A3_4_CASOVA_OZVENA.md). Samostatná ukážka [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md) čaká na posúdenie. V rovnakom rozdaní sa sila ulti mení zo 14 na 18 a 22. Príspevok Aegis a Ember vidno podľa farby aj dráhy energie z ich dlaní. Všetky ukážky používajú spoločné nabitie 6 a stoja 2 energie. Aktívna verzia hry aj APK zostali bez zmeny.

@@ -9,7 +9,8 @@ import {state} from './a33-action.mjs'
 import {core} from './a35-seal.mjs'
 import {make} from './a35-scene.mjs'
 import {plan,pose,rest,phase,signature,release,hit} from './a35-action.mjs'
-import {centre,current,flight,sizeAt,source} from './a35-spell.mjs'
+import {source} from './a35-links.mjs'
+import {centre,current,flight,sizeAt} from './a35-spell.mjs'
 const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas')
 const near=(x,y)=>assert(Math.abs(x-y)<1e-5)
 const distance=([x,y],[u,v],z=0)=>Math.hypot(u-x,v-y,z)
@@ -90,11 +91,11 @@ for(const a of tests){
   const p=pose(a,release,clock+release),end=pose(a,hit,clock+hit)
   near(distance(flight(a,p,release)(0),centre(p.chronos,release)),0)
   near(distance(flight(a,end,hit)(1),end.hydra.crest),0)
-  for(const id of a.allies)for(const t of [.6,.99,1.46,1.65]){
+  for(const link of a.links)for(const t of [.6,.99,1.46,1.65]){
    const q=pose(a,t,t+clock),o=centre(q.chronos,t),k=sizeAt(a,t)
-   const f=current(q,o,id,k)
-   near(distance(f(0),source(q,id)),0)
-   near(distance(f(1),add(o,[id===0?-123*k:123*k,0])),0)
+   const f=current(q,o,link,k)
+   near(distance(f(0),source(q,link.id)),0)
+   near(distance(f(1),add(o,[link.side*123*k,0])),0)
   }
  }
  for(const hz of [30,60,120,240]){
