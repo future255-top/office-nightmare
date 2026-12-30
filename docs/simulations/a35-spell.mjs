@@ -12,7 +12,7 @@ export function centre(m,t){
 export function sizeAt(a,t){
  const growth=S(t,.625,1.305)*(1+.014*sin(PI*S(t,1.03,1.48)))
  const lock=1-.23*S(t,1.91,2.092)+.25*S(t,2.092,release)
- return growth*lock*(.79+.058*a.contributors.length)
+ return growth*lock*(.79+.058*(a.power??a.contributors.length))
 }
 export function flight(a,p,t){
  const start=centre(pose(a,release,p.t+release-t).chronos,release)
@@ -160,7 +160,7 @@ export function invoke(g,p,a,t){
 export function fracture(g,p,a,t){
  const v=t-hit
  if(v<-.068||v>=.72)return
- const o=p.hydra.crest,d=Math.max(0,v),n=a.contributors.length
+ const o=p.hydra.crest,d=Math.max(0,v),n=(a.power??a.contributors.length)
  const q=(.75+.125*n),blast=W(v,-.055,.031,.072,.325),fade=1-S(v,.19,.72)
  g.save();g.translate(...o);g.scale(q,q)
  g.globalCompositeOperation='lighter'

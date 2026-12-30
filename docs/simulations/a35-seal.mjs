@@ -125,11 +125,22 @@ export function flank(g,p,link,size,t){
 export function core(g,o,t,a,size,ang){
  if(size<.005)return
  g.save();g.translate(...o);g.rotate(ang);g.scale(size,size)
- const level=a.contributors.length
+ const level=(a.power??a.contributors.length)
  g.globalCompositeOperation='lighter'
  aura(g,[0,0],178+level*11,ruby,.67)
  g.globalCompositeOperation='source-over'
  for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),false)
+ if(a.power){
+  const strength=S(t,.8,1.45)*(1-S(t,release,release+.155))
+  g.save();g.globalAlpha*=strength;g.rotate(-ang-t*1.6)
+  for(let n=0;n<level;n++){
+   const r=125+n*14
+   g.strokeStyle=n?"#ffffc8":"#ff9348";g.lineWidth=n?2:3
+   g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke()
+   for(let j=0;j<12;j++){g.rotate(Math.PI/6);path(g,[[r-6,0],[r,4],[r+9+7*n,0],[r,-4]],n?"#fffac9":"#ff6227","#ffec92",1.3)}
+  }
+  g.restore()
+ }
  bezel(g,t,.92+level*.04)
  jewel(g,[0,0],49,t,-.2*(1-S(t,.89,1.65)))
  for(const d of [-1,1])orbit(g,d,t,(145+level*6)*(1-.37*S(t,release,release+.093)),true)

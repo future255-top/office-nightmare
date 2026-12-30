@@ -1,5 +1,12 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
+
+**Pravidlo pre celú hru.** Poradie kariet a kombinácie hrdinov môžu meniť účinok. Každé kúzlo vrátane ulti musí fungovať samostatne pri ľubovoľnej zostave aj pri páde spojenca. Efekt vychádza z vlastnej animovanej pózy, prostredia alebo skutočného cieľa. Pre bonus sa odovzdá číselná úroveň. Nezlučovať samostatné kúzla spojencov, nepožičiavať si ich farebné lúče, gestá či grafiku. Cielenú podporu viazať na aktuálneho príjemcu. Zdroj, gesto a odozvu prispôsobiť postave a fyzike konkrétnej karty. Toto pravidlo nahrádza staršie pokyny o prepájaní kúziel v A3.5b.
+
+Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.
+
+
 ## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
 
 Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Kúzla nad hlavou nepreberať ako všeobecnú šablónu. Pri každej schopnosti vybrať zdroj, smer pohybu, gesto a odozvu podľa postavy a účinku. V tímových kúzlach vyhľadať účastníkov podľa ID, zdroj sledovať v pohybujúcej sa póze. Ďalej Aegis a Validácia dát. Zatiaľ bez nasadenia.

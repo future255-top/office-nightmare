@@ -1,5 +1,13 @@
 # Schválené požiadavky a návrhy (20 bodov)
 
+## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
+
+- [x] Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.
+- [x] Chronos má tri stupne 14, 18 a 22. Energia prichádza z okolia. Každý živý efekt funguje bez výtvarnej závislosti od spojencov.
+- [ ] Ďalej preveriť meranie na reálnom Androide v Chrome aj po inštalácii. Zamerať sa na snímky nad 50 ms a návrat hudby do menu. Samostatne pripraviť Aegis a Validáciu dát, dotiahnuť efekty Ember, overiť výtvarnú podobu Keepera a ďalšie zostavy. Zatiaľ sú hrateľní dvaja bossovia s úvodnou trojicou.
+- [ ] Rozšíriť nadväzujúcu kampaň o záchranu a liečenie pri kuchynkách po 3., 6. a 9. bossovi. Overiť aj všetky permutácie funkčných póz pred odomknutím.
+
+
 ## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
 
 - [x] [A3.5b](docs/A3_5B_ZOSTAVY.md) · uzavrieť kontrolu návrhov Chronosa a oddeliť poradie aktérov od zdrojov energie. Otestovať 36 dvojíc s testovacími bodmi.

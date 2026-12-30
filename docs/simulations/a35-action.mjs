@@ -61,7 +61,7 @@ function impulse(t,rise,hz,drag,span){
 function impact(h,a,t){
  const d=t-hit
  if(d<=0||d>=.72)return
- const power=.9+a.allies.length*.18
+ const power=.9+(a.power??a.allies.length)*.18
  const pulse=delay=>power*impulse(d-delay,.087,14,7,.72-delay)
  const delta=[4.4*pulse(0),-9.2*pulse(0)]
  h.crest=add(h.crest,delta);h.chest=add(h.chest,delta)
@@ -98,7 +98,7 @@ export function pose(a,t,time=t+1.6,reduced=false){
  m.farHand=spin(m.farHand,m.farElbow,rear)
  p.chronos=m
  // Only a contributing ally tips the casting hand towards the centre.
- for(const id of a.contributors){
+ for(const id of a.contributors??[]){
   if(id!=='aegis'&&id!=='ember')continue
   const ice=id==='aegis',q=p[id]
   const grow=W(t,ice?.34:.53,ice?.83:1.04,1.36,1.99)

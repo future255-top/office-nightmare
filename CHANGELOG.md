@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
+
+Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.
+
+Bojisko R2.1, odmeny R2.2, pohyby A0–A2, Chronos A3.1 R2 až A3.5, päť kariet, pasívky, ulti, výmena a vylepšenie, obnova polovice chýbajúcich HP, zranenia a druhý boss so 136 HP. Pridaný samostatný test výkonu na rovnakom bojisku. Prístup zostal súkromný.
+
+
 ## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
 
 Schválená A3.5. V [samostatnej simulácii A3.5b](docs/A3_5B_ZOSTAVY.md) sa príspevky k ulti viažu na skutočných účastníkov ťahu podľa ID a polohy postáv. Pri chýbajúcom zdroji sa prúd vynechá. Testy pokrývajú odlišné poradie tímu, chýbajúce zdroje a kontrolu štyroch kariet a ulti. Žiadny zásah do klienta, nasadenia, kampaní ani audia.

@@ -114,9 +114,9 @@ function sum(c,p,t,phase){
  }
  aura(c,[0,0],28,'241,37,8',.17+.13*wave(t,5));c.restore()
 }
-export function lights(c,{t,aegis,chronos,ember}){
+export function lights(c,{t,aegis,chronos,ember},visible=[true,true,true]){
  const phase=t*tau/duration
- ice(c,aegis.palmR,t,phase)
- sum(c,chronos,t,phase)
- fire(c,ember.palmL,t,phase)
+ if(visible[0])ice(c,aegis.palmR,t,phase)
+ if(visible[1])sum(c,chronos,t,phase)
+ if(visible[2])fire(c,ember.palmL,t,phase)
 }

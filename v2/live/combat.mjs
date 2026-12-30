@@ -1,0 +1,104 @@
+// One ruleset for practice, real turns and the next fight. No animation touches a save.
+import {game,light} from '../../docs/simulations/k212c-spells.mjs'
+import {over} from '../../docs/simulations/k15-rules.mjs'
+import {keeperSeed} from '../../docs/simulations/k16-match.mjs'
+import {roster,victory,lock,limit} from '../../docs/simulations/k29-injury.mjs'
+import * as prize from '../../docs/simulations/k27-rewards.mjs'
+import {byKey} from '../../docs/simulations/k25-collection.mjs'
+import {heroes} from '../../docs/simulations/k26-ulti.mjs'
+export {prize,byKey,heroes,over}
+export const names=heroes.map(x=>x.name)
+const initial=[0,1,2]
+const settings={echoCap:5,serumShift:1,bashBonus:3,aimCover:true,
+ emberReaction(a,s,i,j){if(a.intent(s).target.length<2)return false;s.sh[j]+=4;return true}}
+export function rules(prize=''){
+ const ctx=game(0,prize?'normal':'hydra',prize,false,light,settings)
+ return ctx
+}
+export function dealt(seed=9485,rescue=null){
+ const ctx=rules()
+ return {seed,rescue,prize:'',s:ctx.begin(seed),reward:null}
+}
+export function context(run){
+ const ctx=rules(run.prize)
+ if(run.max)run.max.forEach((v,i)=>ctx.a.life[i]=v)
+ return ctx
+}
+export function advance(run){
+ const r=run.reward
+ if(!r?.prize||run.prize)throw Error('Chýba odmena')
+ const ctx=rules(r.prize),team=nextTeam(r),max=team.pool.map(limit)
+ max.forEach((v,i)=>ctx.a.life[i]=v)
+ const s={...ctx.a.begin(1,keeperSeed(run.seed),team.pool.map(h=>h.hp)),loan:0}
+ return {...run,s,prize:r.prize,max,reward:null,entry:structuredClone(s)}
+}
+export function nextTeam(r){
+ return lock(victory(1,roster(),initial,r.before),initial,r.prize?.startsWith('*')?'NEW':'II',4)
+}
+export function finish(run){
+ if(!run.s.boss&&!run.s.b&&!run.reward){
+  const r=prize.open({seed:run.seed,won:true,hp:run.s.life})
+  r.healed=nextTeam(r).pool.map(h=>h.hp)
+  run.reward=r
+ }
+ return run
+}
+export function goal(a,k){
+ const c=a.active(k)
+ return a.targeted(k)?'ally':['g','A','r'].includes(c)?'team':'boss'
+}
+export function usable(ctx,s,k){
+ if(over(s))return false
+ if(k==='end')return true
+ if(/^![012]$/.test(k))return ctx.a.available(s,+k[1])
+ return s.hand.includes(k)&&s.e>=ctx.a.cost(k)&&s.life[ctx.a.owner(k)]>0
+}
+// A presentation receives only its own caster, current target and numeric tier.
+// No lookup of teammates, their visual anchors, or their animation tracks.
+export function action(ctx,s,k,aim=0){
+ const {a}=ctx
+ if(!usable(ctx,s,k)||(!k.startsWith('!')&&k!=='end'&&a.targeted(k)&&!s.life[aim]))return null
+ const before=s,x=structuredClone(s),ending=k==='end',ult=k[0]==='!'
+ const id=ending?k:ult?k:a.active(k)
+ const owner=ending?-1:ult?+k[1]:a.owner(k)
+ const rank=!ending&&!ult&&a.up(k)?2:1, power=id==='!1'?a.allies(s):0
+ const bonus=id==='B'&&s.watchTurn===s.turn&&s.atLoan===s.loan?Math.min(5,s.direct||0):0
+ const intent=a.intent(s)
+ if(ending)ctx.advance(x,[])
+ else ctx.cast(x,k,aim)
+ const hits=[]
+ let hp=s.boss,ward=s.ward
+ const hit=(kind,at,amount,bypass=false)=>{
+  if(!hp||!amount)return
+  const block=bypass?0:Math.min(ward,amount),lost=Math.min(hp,amount-block)
+  hp-=lost;ward-=block
+  if(block+lost)hits.push({kind,at,block,lost,hp,ward})
+ }
+ const doses=s.fire.slice(),core=Number(!s.ignited&&x.ignited)
+ const raw={a:6+rank*2,u:8+rank*2,B:6+rank*2+bonus,'!1':14+4*power}[id]||0
+ const at={a:.525,u:.875,B:1.145,r:1.505,'!1':2.48,'!0':1.32,'!2':1.32,end:.72}[id]??.57
+ if(raw){
+  hit('direct',at,raw)
+  if(id==='u'&&doses.length)hit('fire',1.42,doses.reduce((v,n)=>v+n,core),true)
+  if(!ult&&x.plus)hit('echo',id==='a'?.77:id==='B'?1.685:doses.length?1.89:1.31,1)
+ }else if(hp>x.boss||ward>x.ward) hits.push({kind:ending?'fire':'direct',at,block:Math.max(0,ward-x.ward),lost:hp-x.boss,hp:x.boss,ward:x.ward})
+ if(hp===0&&hits.length)hits.at(-1).ward=x.ward
+ const echo=hits.find(v=>v.kind==='echo')?.at??null
+ const duration=Math.max((echo||0)+.59,({a:1.17,u:doses.length?2.08:1.65,B:1.93,r:2.26,'!1':3.2,'!2':2.05,'!0':2.05,end:1.32}[id]??1.07))
+ return {id,owner,aim,rank,raw,power,bonus,at,hits,duration,doses,core,echo,passive:echo!=null,
+  hp:s.boss,ward:s.ward,turn:s.turn,life:s.life,resolved:{hp:x.boss,ward:x.ward},before,after:x,intent,
+  refund:rank+1}
+}
+export const rewrites={
+ r:['Požičaný čas',1,'Získaj 2 energie|Ďalší ťah −1','Získaj 3 energie|Ďalší ťah −1',2,3],
+ d:['Úder štítom',1,'Útok 4|So štítom 7','Útok 6|So štítom 9',4,6],
+ B:['Časová ozvena',2,'Útok 8|Ozvena až +5','Útok 10|Ozvena až +5',8,10],
+ C:['Krycí oheň',1,'Horenie 4|Pri plošnom štít 4','Horenie 5|Pri plošnom štít 4',4,5],
+ x:['Dvojité sérum',2,'Útok 6 a +2 HP|Pri horení útok 16','Útok 8 a +2 HP|Pri horení útok 18',6,8],
+ t:['Delená dávka',2,'Tím +2 HP|Cieľ navyše +3','Tím +3 HP|Cieľ navyše +3',2,3]}
+export function cards(){
+ for(const [key,[name,cost,face,rankII,value,upgraded]] of Object.entries(rewrites)){
+  const c=byKey.get(key)
+  byKey.set(key,{...c,name,cost,face,rankII,value,upgraded})
+ }
+}

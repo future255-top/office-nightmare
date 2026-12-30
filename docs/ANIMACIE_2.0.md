@@ -1,5 +1,12 @@
 # Animácie súbojov 2.0 – pracovný plán
 
+## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
+
+**Pravidlo pre celú hru.** Poradie kariet a kombinácie hrdinov môžu meniť účinok. Každé kúzlo vrátane ulti musí fungovať samostatne pri ľubovoľnej zostave aj pri páde spojenca. Efekt vychádza z vlastnej animovanej pózy, prostredia alebo skutočného cieľa. Pre bonus sa odovzdá číselná úroveň. Nezlučovať samostatné kúzla spojencov, nepožičiavať si ich farebné lúče, gestá či grafiku. Cielenú podporu viazať na aktuálneho príjemcu. Zdroj, gesto a odozvu prispôsobiť postave a fyzike konkrétnej karty. Toto pravidlo nahrádza staršie pokyny o prepájaní kúziel v A3.5b.
+
+[Živá implementácia](PWA_V14.md) oddeľuje výpočet výsledku od kreslenia. Archív A3.5b slúži na porovnanie starého návrhu.
+
+
 Schválené sú [bojisko R2.1](visuals/bojisko-R2.1.png) a [víťazstvo R2.2](visuals/vitazstvo-R2.2.png). A0 a [skúšobná animácia A1](../v2/lab/a01) sú schválené od 29. 12. 2026. [Ukážka A2](../v2/lab/a2) je schválená. Používateľ zvolil päť kariet. [K2.1 · Chronos](K2_1_CHRONOS.md) má schválenú sadu kariet. [K2.2 · Aegis](K2_2_AEGIS.md) je schválená. [K2.3 · Ember](K2_3_EMBER.md) aj [K2.4 · Elixir](K2_4_ELIXIR.md) sú schválené. [K2.5 · spoločný vizuál](K2_5_KARTY_NA_BOJISKU.md) je schválený. [K2.6 · pasívky a výber ulti](K2_6_ULTI.md) je schválený. [K2.7 · odmena po víťazstve](K2_7_ODMENY.md) je schválená. [K2.8](K2_8_KOMBINACIE.md) preveril kombinácie. Po schválení K2.9 je pripravená [ukážka A3.1](A3_1_ABSOLUTNA_HODNOTA.md) s úrovňami I, II a samostatným zásahom pasívky. Používateľ schválil [výraznejšiu A3.1 R2](A3_1_R2.md). Gradácia intenzity podľa sily útoku je schválená. Používateľ schválil [A3.2 · Požičaný čas](A3_2_POZICANY_CAS.md). Animácia [A3.3 · Súčet hodnôt](A3_3_SUCET_HODNOT.md) je schválená. Animácia [A3.4 · Časová ozvena](A3_4_CASOVA_OZVENA.md) je schválená. Používateľ schválil [A3.5 · Veľká uzávierka](A3_5_VELKA_UZAVIERKA.md). [Kontrola sady a zostáv](A3_5B_ZOSTAVY.md) prešla v ukážkach. Pre Ozvenu platí [K2.12d](K2_12D_LADENIE.md), pre výber ulti [K2.6](K2_6_ULTI.md). Ďalej nasleduje Aegis. Pri integrácii A5 zachovať podklad R2.2, zväčšenie pri podržaní a jednorazovú obnovu HP. Zobrazenie výsledku a aktivácie pasívky v K2.6 je ukážkou rozhrania. Animácie konkrétnych kúziel vrátane trojfázovej ulti patria do A3. Pohyby kariet sú námety pre A3. Bez nasadenia, zmien zvukov, pravidiel, sily kariet alebo uložených kampaní.
 
 ## Technický základ

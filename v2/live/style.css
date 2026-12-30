@@ -1,0 +1,21 @@
+.live14{position:absolute;inset:0;z-index:16;background:#041020;container-type:inline-size}
+.live14 canvas{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.live14 button,.panel14 button,.menu-home .quick14,.menu-home .stress14{border:0;background:var(--r6-idle,linear-gradient(#263847,#081321)) center/100% 100% no-repeat;color:#ffe7ab;text-shadow:0 2px 3px #000;cursor:pointer;font:bold 1.45cqw Georgia,serif;text-transform:uppercase;clip-path:polygon(7% 0,93% 0,100% 30%,100% 70%,93% 100%,7% 100%,0 70%,0 30%)}
+.menu-home .quick14,.menu-home .stress14{position:absolute;bottom:calc(5% + 2 * clamp(32px,4.2cqw,66px));right:2%;font-size:clamp(10px,1.2cqw,18px)}
+.menu-home .quick14{bottom:calc(6% + 3 * clamp(32px,4.2cqw,66px));background-image:var(--r6-hot)}
+.panel14{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#06122266,#010513e6);z-index:2}
+.panel14>section{width:72%;max-height:92%;overflow:auto;background:linear-gradient(140deg,#132c47fa,#050d1efa 75%);box-shadow:0 0 0 .25cqw #0d1420,0 0 0 .35cqw #995317,0 0 5cqw #000;border:.14cqw solid #f7c870;border-radius:1.1cqw;text-align:center;padding:1.8cqw;font:500 1.6cqw/1.48 system-ui;color:#e7f2ff}
+.panel14 h2,.panel14 h3{margin:.25em 0;color:#ffdd8a;font:bold 2.8cqw Georgia,serif}
+.panel14 h3{font-size:2cqw}
+.panel14 p{margin:1cqw 0 1.2cqw}
+.panel14 button{width:19cqw;height:4.9cqw;margin:1.1cqw .4cqw 0;padding:0}
+.panel14 button:is(:hover,:focus-visible),.menu-home .stress14:hover{background-image:var(--r6-hot)}
+.route14,.list14,.portraits14{display:flex;align-items:stretch;justify-content:center;gap:1cqw}
+.route14{flex-wrap:wrap}
+.route14 span{min-width:5.7cqw;padding:1cqw;border:1px solid #ac8f58;border-radius:.5cqw}
+.list14,.portraits14{font-size:1.28cqw}
+.list14 section,.portraits14>div{flex:1}
+.list14 section{text-align:left;padding:.6cqw}
+.face14{width:100%;height:20cqw;background-size:509% auto;background-repeat:no-repeat;background-position-y:35%}
+.live14 canvas{transform:translateZ(0);contain:strict;isolation:isolate}
+.menu-home[inert]{display:none}

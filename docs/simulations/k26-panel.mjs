@@ -52,7 +52,7 @@ function choice(g,atlas,v,x,chosen,t){
  }
  g.restore()
 }
-export function tray(atlas,opts,selected,t=0){
+export function tray(atlas,opts,selected,t=0,boss='Hydra'){
  const f=createCanvas(1594,210),g=f.getContext('2d')
  g.imageSmoothingQuality='high'
  const {vert,text,diamond,line,haze}=painter(g,'ruby')
@@ -74,7 +74,7 @@ export function tray(atlas,opts,selected,t=0){
  if(v){
   text('PO ŤAHU',r,28,21,'#ffe392',178,true,1.7)
   const sign=v.team<0?'−':v.team>0?'+':''
-  text('Hydra  '+v.after+' HP',r,62,24,'#feefa5',179)
+  text(boss+'  '+v.after+' HP',r,62,24,'#feefa5',179)
   text(v.team===0?'Tím bez strát':'Tím  '+sign+Math.abs(v.team)+' HP',r,92,24,v.team<0?'#ff8b79':'#83ffca',173)
  }else{
   text('Zvoľ hrdinu',r,46,25,'#fee6ad',174)

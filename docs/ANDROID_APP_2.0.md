@@ -1,5 +1,10 @@
 # Office Nightmares 2.0 – Android aplikácia
 
+## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
+
+[PWA v14](PWA_V14.md) zachováva pôvodnú doménu, manifest, ikony a bezpečné okraje. Aktualizuje sa web a inštalácia cez Chrome. APK zostáva v pôvodnom stave.
+
+
 ## 2026-12-30 – AND3.2 · Oprava orezania v PWA pre Chrome
 
 PWA je oddelená od natívnej aplikácie. Chrome používa úložisko svojho profilu na pôvodnej doméne, takže progres z APK sa do nej automaticky neprenáša. Aktualizácia zachováva schválené ikony 192 a 512 px, režim celej obrazovky na šírku a cestu `/`. Obsah vychádza z rovnakého buildu ako AND3.1. Webová verzia zachováva registráciu service workera, manifest a samostatné ukladanie súborov prológu. Nová vyrovnávacia pamäť `v13-pwa-02` sa po stiahnutí aktivuje po zavretí všetkých kariet aj otvorenej PWA. Pri aktualizácii netreba vymazávať dáta webu.

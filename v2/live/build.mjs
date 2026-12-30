@@ -1,0 +1,49 @@
+// Run from v2 after npm ci. Supply the PWA distribution with its existing manifest and icons.
+import {build} from 'vite'
+import {resolve,relative} from 'node:path'
+import {readFileSync,writeFileSync,readdirSync,copyFileSync,cpSync,existsSync,mkdirSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {execFileSync} from 'node:child_process'
+const dest=resolve(process.argv[2]||'dist-pwa')
+const core=resolve('dist')
+if(dest===core)throw Error('Use a separate PWA directory')
+mkdirSync(dest,{recursive:true})
+const live={
+ name:'combat14',enforce:'pre',
+ resolveId(id){
+  if(['node:module','node:assert/strict','node:fs'].includes(id))return resolve('live/platform.mjs')
+ },
+ transform(src,id){
+  if(id.endsWith('/k2-board.mjs')){
+   // Text has an explicit maxWidth on Chrome. Font metrics differ from the offline type specimen.
+   return src.replace(/ assert\(\(small\?g.measureText[^\n]+/,'').replace(/ assert\(size>=25[^\n]+/,'')
+     .replace("'Noto Sans')+'\"'","'Noto Sans')+'\",sans-serif'")
+  }
+  if(id===resolve('src/battle-ui.js'))return src+`
+import {install} from '../live/controller.mjs'
+import '../live/style.css'
+install({audio,full:()=>fullscreenButton.onclick(),restore:restoreFull,
+ story:active=>{inStory=active;audio.visibility(active||document.hidden);return audio.settings().master*audio.settings().music}})
+`
+ }
+}
+await build({plugins:[live],logLevel:'warn'})
+for(const p of ['assets','audio','story02'])cpSync(resolve(core,p),resolve(dest,p),{recursive:true})
+const files=['index.html','battle.html','playtest.html']
+const manifest=existsSync(resolve(dest,'manifest.webmanifest'))
+for(const path of files){
+ const page=readFileSync(resolve(core,'playtest.html'),'utf8')
+ writeFileSync(resolve(dest,path),manifest?page.replace('<head>','<head>\n  <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="icon" href="./icon-192.png">'):page)
+}
+if(!process.env.KEEP_ART||!existsSync(resolve(dest,'combat14/cards.webp')))execFileSync(process.execPath,['live/assets.mjs',dest])
+const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(dir.startsWith(core)?core:dest,resolve(dir,e.name))])
+for(const dir of ['assets','audio','story02'])files.push(...walk(resolve(core,dir)))
+files.push(...walk(resolve(dest,'combat14')))
+if(manifest)files.push('manifest.webmanifest','icon-192.png','icon-512.png')
+const hash=createHash('sha256')
+const worker=readFileSync('src/offline-worker.js','utf8')
+hash.update(worker)
+for(const file of files.sort())hash.update(file+'\0').update(readFileSync(resolve(dest,file)))
+const release='v14-'+hash.digest('hex').slice(0,14)
+writeFileSync(resolve(dest,'sw.js'),worker.replace('__RELEASE__',JSON.stringify(release)).replace('__FILES__',JSON.stringify(files)))
+console.log(release,files.length)

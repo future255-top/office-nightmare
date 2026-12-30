@@ -1,5 +1,12 @@
 # Stav k 30.12.2026
 
+## 2026-12-30 – A3.5c · Živý boj a súkromná PWA v14
+
+Na pôvodnej súkromnej adrese je nasadená [PWA v14](docs/PWA_V14.md). Vstupy Súboj a Test FPS používajú rovnaké kreslenie a pravidlá. Nová hra zachováva prológ č. 2. Zostavenie pre v14 je v `v2/live`. Pôvodný profil zostáva dostupný cez `?classic=1`. Režim merania nezapisuje do kampane.
+
+Ďalej preveriť meranie na reálnom Androide v Chrome aj po inštalácii. Zamerať sa na snímky nad 50 ms a návrat hudby do menu. Samostatne pripraviť Aegis a Validáciu dát, dotiahnuť efekty Ember, overiť výtvarnú podobu Keepera a ďalšie zostavy. Zatiaľ sú hrateľní dvaja bossovia s úvodnou trojicou.
+
+
 ## 2026-12-30 – A3.5b · Chronos v rôznych zostavách
 
 Používateľ schválil [A3.5 · Veľká uzávierka](docs/A3_5_VELKA_UZAVIERKA.md). [Kontrola Chronosovej sady a zostáv](docs/A3_5B_ZOSTAVY.md) prešla v samostatných ukážkach. Pri inej zostave sa prúd nemôže omylom začať na ruke Ember. Skontrolovaných je 36 dvojíc s testovacími bodmi a 27 zhodných záberov úvodného tímu. Zvyšné postavy čakajú na vlastné pózy a kontrolu grafiky. Bez nasadenia.
