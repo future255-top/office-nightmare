@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {keeperLog} from './b7-inbox-entry-check.mjs'
 import {rules as entryRules} from './b7-inbox-entry.mjs'
+import {loseInbox} from './b7-inbox-retry-check.mjs'
+import {rules as attemptRules,replayInboxAttempts} from './b7-inbox-retry.mjs'
 import {fightRules,inboxIntent,replayInbox,rules as cycleRules,stepInbox,stepInboxFight} from './b7-inbox.mjs'
 
 // One legal starting point. Only decisions vary, never HP, the deck or RNG.
@@ -198,4 +200,67 @@ test('B7.2d · reject injected state, expired choices, duplicate discards and a 
  ])assert.throws(()=>replay([...partial.moves,...tail]),e=>/ťah 8 · akcia 3[67]/.test(e.message))
  assert.deepEqual(partial,before)
  assert.deepEqual(replayInbox(partial).final,replayInbox(before).final)
+})
+
+test('B7.2e · the same turn 13 can pause, auto-restart or close without settling victory',()=>{
+ const log={rules:attemptRules,entry,events:[]}
+ const read=events=>replayInboxAttempts(reload({...log,events}))
+ const {ticket,attempts,economy}=read([])
+ const play=(moves,from=0)=>({type:'play',ticket,from,moves})
+ const prefix=play(toFinalTurn)
+ for(const [suffix,phase,outcome] of [
+  [[['end']],'lost','loss'],
+  [[['!0'],['end']],'active','draw'],
+  [[['d'],['end']],'victory-pending','win'],
+  [[['v',0],['d']],'victory-pending','win']
+ ]){
+  const moves=[...toFinalTurn,...suffix]
+  const events=[prefix,play(suffix,toFinalTurn.length)]
+  const result=read(events)
+  assert.deepEqual(result,read([play(moves)]))
+  assert.deepEqual(result.attempts[0],replay(moves))
+  assert.equal(result.phase,phase)
+  assert.equal(result.attempts[0].final.outcome,outcome)
+  assert.deepEqual(result.economy,economy)
+  assert.deepEqual(result.economy.wins.map(w=>w.boss),[1,2])
+  assert.throws(()=>read([play([...moves,['end']])]),/skončil/)
+  assert.throws(()=>read([...events,play([['end']],moves.length)]))
+  if(outcome==='draw'){
+   assert.deepEqual(result.attempts,[replay(moves),attempts[0]])
+   assert.equal(result.ticket.attempt,2)
+   assert.throws(()=>read([...events,{type:'retry',ticket:result.ticket}]))
+   const again={...play(moves),ticket:result.ticket}
+   const twice=read([...events,again])
+   assert.equal(twice.ticket.attempt,3)
+   assert.deepEqual(twice.attempts[2],attempts[0])
+   assert.deepEqual(twice.economy,economy)
+  }else if(outcome==='win'){
+   assert.equal(result.ticket,null)
+   assert.throws(()=>read([...events,{type:'retry',ticket}]),/porazený/)
+  }else{
+   assert.equal(result.attempts.length,1)
+   const retry=read([...events,{type:'retry',ticket:result.ticket}])
+   assert.deepEqual(retry.attempts[1],attempts[0])
+  }
+ }
+})
+
+test('B7.2e · a draw after a team revision restores the revised deck, then a loss can reopen the choice',()=>{
+ const first={...entry,team:['oracle','ember','elixir'],reward:{kind:'NEW',key:'C',replace:'w'}}
+ let log=loseInbox({rules:attemptRules,entry:first,events:[]})
+ const read=()=>replayInboxAttempts(reload(log))
+ const revise=({team,reward})=>log.events.push({type:'revise',ticket:read().ticket,team,reward})
+ const original=read().economy
+ revise(entry)
+ const second=read()
+ log.events.push({type:'play',ticket:second.ticket,from:0,moves:[...toFinalTurn,['!0'],['end']]})
+ const restart=read()
+ assert.equal(restart.ticket.attempt,3)
+ assert.deepEqual(restart.attempts.map(a=>a.final.outcome),['loss','draw','active'])
+ assert.deepEqual(restart.attempts[2],replay([]))
+ assert.deepEqual(restart.economy,second.economy)
+ log=loseInbox(log)
+ revise(first)
+ assert.deepEqual(read().economy,original)
+ assert.deepEqual(read().attempts[3],replayInbox({rules:fightRules,entry:first,moves:[]}))
 })

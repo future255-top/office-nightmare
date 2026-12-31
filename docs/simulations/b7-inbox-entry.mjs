@@ -15,7 +15,7 @@ import {keeperSeed} from './k16-match.mjs'
 export const rules='B7.2a/inbox-entry/model/1'
 const arena=makeArena()
 const key=id=>byId.get(id).key
-const rewardFor=order=>order.replace
+export const rewardFor=order=>order.replace
  ?{kind:'NEW',key:key(order.cardId),replace:key(order.replace)}
  :{kind:'II',key:key(order.cardId)}
 
@@ -37,7 +37,7 @@ function deal(economy){
 
 // Intent depends on the paid lineup and equipped hand. Derive it from the
 // B5 entry instead of caching an announcement across reward revisions.
-function opening({board,battle:{team},deck:slots,max}){
+export function inboxOpening({board,battle:{team},deck:slots,max}){
  const deck=slots.map(card=>({...card,key:key(card.id)}))
  const active=new Map(deck.map(c=>[c.slot,c.key]))
  const owner=new Map(deck.map(c=>[c.key,team.indexOf(byId.get(c.id).heroId)]))
@@ -75,7 +75,7 @@ export function prepareInbox(keeper){
  function start(team,reward){
   const paid=pick(team,reward,'confirm')
   const {state:attempt,result}=deal(paid.state)
-  return {route:[...route],plan:paid.result,attempt,ticket:result.ticket,...opening(result)}
+  return {route:[...route],plan:paid.result,attempt,ticket:result.ticket,...inboxOpening(result)}
  }
  return {teams:structuredClone(teams),rewards:team=>offers(team).map(({order})=>rewardFor(order)),
   preview:(team,reward)=>pick(team,reward,'preview').result,start}

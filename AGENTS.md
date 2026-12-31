@@ -8,7 +8,7 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8), [využitia kariet a ulti U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) a [načasovania T1 až T3](docs/AUDIT_21.md#prevzatie-b82c) sú prevzaté. Po [B7.2d](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) pokračovať v [B7.2e](BACKLOG.md#b7) opakovaním Inboxu po prehre a remíze. Pre celý boj používať `fightRules`, pre staršie záznamy zachovať pôvodné hranice. Spravovať spoločné dokumenty a prevziať dokončené vetvy po audite. |
+| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8), [využitia kariet a ulti U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) a [načasovania T1 až T3](docs/AUDIT_21.md#prevzatie-b82c) sú prevzaté. Po [B7.2e](docs/AUDIT_21.md#b72e--opakovanie-inboxu) pokračovať v [B7.2f](BACKLOG.md#b7) spracovaním výhry z posledného pokusu. Pre opakovania používať `replayInboxAttempts`. Pre celý boj používať `fightRules`, pre staršie záznamy zachovať pôvodné hranice. Spravovať spoločné dokumenty a prevziať dokončené vetvy po audite. |
 | Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
 | Tretí | `b8-ulti-timing` | [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté vrátane T1 až T3. Vetva zostáva uložená. Bez ďalšej pridelenej úlohy. |
 

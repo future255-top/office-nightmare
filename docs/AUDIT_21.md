@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Ďalší krok B7.2e](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Ďalší krok B7.2f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -820,6 +820,32 @@ node v2/campaign/test.mjs
 **Regresie.** Prešlo 7/7 cielených testov v rámci 631/631 testov simulátora a 198/198 testov hry. Pôvodný cyklus má naďalej 16 044 variantov a 21 924 odpovedí. Prešli štyri audity B8 aj kampaň s Q0.1 a Q0.2.
 
 **Oddelená skúška s [B6.2c](https://github.com/future255-top/office-nightmare/commit/659e68a3156978cf81acf04fa566bb645617c5f6).** Prešlo 955/955 testov. Do skúšobného vyhodnotenia výziev sme poslali výsledky ukončení ťahov a prípadnú víťaznú akciu s testovacími identifikátormi bez aktívnych fragmentov. Každý beh začínal samostatne. V 343 víťazných behoch vznikol po jednom fragmente. Súhlasilo aj samostatné vyhodnotenie výziev Čisté vlákno (292), Všetky prílohy (6) a Incident uzavretý (84). Výzvy sa môžu prekrývať. Náhľad, prehra a opakované potvrdenie nepridali fragment. Opakované vyzdvihnutie odmeny bolo zamietnuté. V štyroch osobitných zakončeniach vyššie získali fragment iba dve výhry. B6 sa tým nepreberá. Spoločné ukladanie ešte čaká na overenie.
+
+## B7.2e · Opakovanie Inboxu
+
+[Pravidlá](BALANS_2.0.md#b72e) · [Výpočet](simulations/b7-inbox-retry.mjs) · [Testy opakovania](simulations/b7-inbox-retry.test.mjs) · [Záver 13. ťahu](simulations/b7-inbox-fight.test.mjs) · [Porovnanie so vstupom po Keeperovi](simulations/b7-inbox-retry-check.mjs)
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-inbox-{fight,retry}.test.mjs
+node docs/simulations/b7-inbox-retry-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8,8-batches,8-card-usage,8-ulti-timing}/*.test.mjs
+node --test v2/tests/*.test.js
+node v2/campaign/test.mjs
+```
+
+**Podmienky.** Na rozdaní 47 sme prešli všetkých sedem prvých záchran a navyše prípad dvoch vyradených po Keeperovi. Na rozdaniach 1027 a 1028 sme pridali po jednom prípade s povinným oddychom. Pre každé poradie trojice sme najprv hrali z iného usporiadania až po prehru ukončovaním ťahov. Z toho istého záznamu sme samostatne preverili opakovanie a všetky prípustné druhé odmeny pre nové poradie. Výsledok po načítaní z JSON sme porovnali s priamou voľbou po Keeperovi cez B7.2a. Ide o kontrolu pravidiel pri pevných rozhodnutiach. Obťažnosť ostáva otvorená.
+
+| Skúška | Výsledok |
+|---|---|
+| 474 opakovaní po prehre | 420 bez povinného oddychu, 48 s jedným odpočívajúcim a 6 s dvoma. Pri každom opakovaní sa zhodoval celý vstup aj evidencia kampane. |
+| 4 368 náhľadov a potvrdení | 2 232 vylepšení II a 2 136 výmen NEW. Zhodovali sa obe odmeny, zdravie, zranenia, poradie kariet, ich vlastníci a avízo. V 3 357 prípadoch sa zmenila pozícia prvého cieľa. |
+| 13. ťah na rozdaní 47 | Prehra čaká na voľbu. Dve po sebe idúce remízy otvoria postupne druhý a tretí pokus. Remíza po zmene zostavy zachová túto zmenu. Výhra kartou aj horením uzavrie boj bez tretej odmeny. |
+| Prerušenie a návrat | 11 miest prerušenia pri desiatich akciách opakovaného pokusu vrátane odhodenia a ulti. Simulátor odmietol nesprávny pokus, duplicitnú dávku, dodaný výsledok aj neoprávnenú kartu. |
+
+**Regresie.** Prešlo 15/15 cielených testov vrátane ôsmich nových, spolu 639/639 v simulátore, 198/198 v hre, tri kontroly kampane vrátane Q0.1 a Q0.2 a štyri audity B8. Ostalo 25 422 overených vstupov do Inboxu, 16 044 variantov prvého cyklu a 2 016 celých súbojov s 88 180 rozhodnutiami. Testy boli spustené v Node.js. Hrateľná verzia, grafika ani profil hráča sa nemenili.
+
+**Oddelená skúška s [B6.2h](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699).** V samostatnej kópii s priečinkom B6 prešlo 1 012/1 012 testov vrátane uvedených 639. Pre skúšku výziev sme použili štyri postupné pokusy s oddelenými testovacími identifikátormi bez aktívnych fragmentov. Po prehre prešla zostava Oracle, Ember a Elixir na Aegis, Chronosa a Ember. Nasledovala remíza, prehra a po opakovaní výhra kartou v 13. ťahu. Do B6 sme pri každom pokuse poslali odpovede bossa a prípadnú víťaznú akciu. Len posledný pokus získal fragment Inboxu a splnil Čisté vlákno. Náhľad ani opakované potvrdenie nový fragment nepripísali. Kroky z iného pokusu B6 odmietol. Spoločné uloženie a prevzatie B6 ostávajú otvorené.
 
 ## Prevzatie B8 pre Hydru
 

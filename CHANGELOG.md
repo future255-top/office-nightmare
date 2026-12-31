@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.2e · Opakovanie Inboxu
+
+- [Simulátor](docs/simulations/b7-inbox-retry.mjs) obnoví po remíze aktuálne rozdanie. Po prehre prijme opakovanie alebo zmenu zostavy a poslednej odmeny cez B5. Nový pokus začína bez spamu a rozhraného ťahu.
+- [Kontrola](docs/AUDIT_21.md#b72e--opakovanie-inboxu) porovnala 474 opakovaní a 4 368 zmien s priamym vstupom po Keeperovi. Prešlo 639/639 testov simulátora a 198/198 testov hry.
+- Výhra uzatvorí boj bez ďalšej odmeny. Jej spracovanie v kampani čaká na [B7.2f](BACKLOG.md#b7). Bez nasadenia.
+
 ## 2026-12-31 · B7.2d · Celý súboj s Inbox Overlordom
 
 - [Simulátor](docs/simulations/b7-inbox.mjs) po tretej odpovedi pokračuje s rozdanou rukou a preneseným spamom až do výsledku. Staré verzie záznamov zachovávajú limit troch odpovedí.

@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2e · Opakovanie Inboxu
+
+[Východisko 62c4f702](https://github.com/future255-top/office-nightmare/commit/62c4f7020c0ed97bad6799bfe9176d3268c81be9) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72e-inbox-62c4f702) · [Pravidlá](docs/BALANS_2.0.md#b72e) · [Audit](docs/AUDIT_21.md#b72e--opakovanie-inboxu)
+
+- [Prehratie pokusov](docs/simulations/b7-inbox-retry.mjs) vychádza z rozhodnutí cez Hydru a Keepera. Po remíze obnoví posledný potvrdený vstup. Po prehre čaká na opakovanie alebo zmenu. Prvá odmena je pevná, druhá sa dá prehodnotiť bez duplikácie.
+- [Porovnanie](docs/simulations/b7-inbox-retry-check.mjs) preverilo 474 opakovaní a 4 368 náhľadov s potvrdením na siedmich trasách a troch rozdaniach. V každom prípade sa zhodoval stav s priamym vstupom po Keeperovi. V 13. ťahu sme osobitne preverili opakovanú remízu, remízu po zmene zostavy a oba druhy výhry.
+- Prešlo 15/15 cielených testov vrátane ôsmich nových v rámci 639/639 testov simulátora, 198/198 testov hry, kampaň s Q0.1 a Q0.2, štyri kontroly Inboxu a štyri audity B8. V oddelenej kópii s [B6.2h](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699) prešlo 1 012/1 012 testov. Spoločné uloženie čaká na overenie.
+- Plán ostáva 16/52. Ďalej [B7.2f](BACKLOG.md#b7) spracuje tretiu výhru z posledného pokusu vo fáze `victory-pending`. Odmena patrí do prvej kuchynky. Bez zásahu do hry a bez nasadenia.
+
 ## 2026-12-31 · B7.2d · Celý súboj s Inbox Overlordom
 
 [Východisko 4480a37c](https://github.com/future255-top/office-nightmare/commit/4480a37cb39590470be7121168de31531e1d9d37) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72d-inbox-4480a37c) · [Pravidlá](docs/BALANS_2.0.md#b72d) · [Audit](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom)

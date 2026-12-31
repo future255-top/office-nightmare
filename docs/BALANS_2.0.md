@@ -352,7 +352,18 @@ Samostatný prvý cyklus používa `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b 
 - Pri prechode z tretieho do štvrtého ťahu pokračuj so skutočnou rukou, poradím balíka, stavom generátora a preživšími. Opakuje sa poradie troch druhov útoku. Číslo ťahu rastie ďalej.
 - Fázu určuje zdravie bossa na začiatku ťahu. Pokles zo 73 na 72 HP počas hry s kartami ovplyvní až nasledujúci útok. Pri prechode do druhej fázy zachovaj počet správ z predošlého útoku. Pri dvoch správach a bez oslabenia klesá sila útoku Odpovedať všetkým z 14 na 11 alebo 8 podľa počtu odhodených kariet. Limit ruky sa zvýši z 5 na 6 alebo 7.
 - Pri priamom vyradení bossa sa boj skončí hneď. Pri ukončení ťahu vyhodnoť cez B3 a B4 najskôr horenie. Ak boss prežije, spracuj útok, blokovanie a odraz raz. Súčasné vyradenie oboch strán znamená remízu. Nová ruka sa rozdáva iba pri pokračovaní.
-- Záznam končí výsledkom boja. Opakovanie, odmena a kuchynka sa budú riešiť osobitne. Hodnoty Inboxu sú pracovné.
+- Záznam jedného pokusu končí výsledkom boja. Opakovania riadi [B7.2e](#b72e). Hodnoty Inboxu sú pracovné.
+
+## B7.2e
+
+[Opakovanie Inboxu](simulations/b7-inbox-retry.mjs) používa `replayInboxAttempts({rules,entry,events})`. Verzia je `B7.2e/inbox-attempts/model/1`. Vstup [B7.2a](#b72a) zahŕňa celý postup cez Hydru a Keepera. Ukladaj rozhodnutia. Pri obnove simulátor prepočíta priebeh každého pokusu cez [B7.2d](#b72d).
+
+- `{type:'play',ticket,from,moves}` použije aktuálny identifikátor pokusu. `from` je počet už vykonaných akcií v tomto pokuse. Dávka nesmie prekročiť koniec boja.
+- Pri remíze sa okamžite otvorí ďalší pokus. Zachová sa naposledy potvrdená zostava, obe odmeny a rozdanie. Pri prehre sa čaká vo fáze `lost`. Voľba `{type:'retry',ticket}` zopakuje boj bez zmien.
+- Po prehre ukáže `inboxRewardsAfterLoss(record,ticket,team)` možnosti pre dané poradie trojice. Voľbu `{type:'revise',ticket,team,reward}` možno najprv skontrolovať cez `previewInboxChange(record,decision)`. Až zápis do `events` ju potvrdí. [B5](simulations/b5/retry.mjs) vždy vychádza z pôvodného Medzičasu po Keeperovi. Odmena za Hydru zostáva uzamknutá. Zmeniť možno len druhú voľbu v rámci povolených možností.
+- Po výhre sa uzavrie záznam s `phase: 'victory-pending'` a `ticket: null`. Zdravie po boji je v `attempts.at(-1).final.heroes.team`. V `economy` sú ešte iba dve výhry. [B7.2f](../BACKLOG.md#b7) spracuje tretiu výhru pred prvou kuchynkou.
+
+[Merania a postup kontroly](AUDIT_21.md#b72e--opakovanie-inboxu)
 
 ## Overovanie
 

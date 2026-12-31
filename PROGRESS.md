@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2e · Opakovanie Inboxu
+
+[Simulátor](docs/AUDIT_21.md#b72e--opakovanie-inboxu) po remíze automaticky obnoví poslednú potvrdenú trojicu. Po prehre možno súboj zopakovať alebo zmeniť zostavu a druhú odmenu. Na siedmich trasách sme overili 474 opakovaní a 4 368 zmien. Prešlo 639/639 testov simulátora a 198/198 testov hry.
+
+Nasleduje [B7.2f](BACKLOG.md#b7) pre spracovanie výhry nad Inboxom. B6 pokračuje samostatne. Hrateľná verzia 21.0 aj nasadenie ostávajú bez zmeny.
+
 ## 2026-12-31 · B7.2d · Celý súboj s Inbox Overlordom
 
 [Simulátor](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) pokračuje od štvrtej ruky až po výhru, prehru alebo remízu. Na rozdaní 47 stačí v 13. ťahu zmeniť voľbu poslednej živej hrdinky a dosiahnuť každý z týchto výsledkov. Prešlo 631/631 testov simulátora aj 198/198 testov hry.
