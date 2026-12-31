@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2g · Prvá kuchynka
+
+[Východisko 8af1397c](https://github.com/future255-top/office-nightmare/commit/8af1397ca15a7f57d191a133c6effede1bdc1e21) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72g-kitchen-8af1397c) · [Pravidlá](docs/BALANS_2.0.md#b72g) · [Audit](docs/AUDIT_21.md#b72g--prvá-kuchynka)
+
+- Prvá kuchynka nadväzuje na skutočnú výhru nad Inboxom. Oddych uzdraví všetkých šesť hrdinov. Pri voľbe karty sa zranenia aj povinný oddych zachovajú. V 4 409 zo 6 860 prípadov bol možný iba oddych. Podiel overiť pri reálnych stratégiách v B8.
+- Overili sme 6 860 možností oddychu a 8 289 možností vylepšenia. Prešlo 20/20 cielených testov, celkovo 654/654 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.3a](BACKLOG.md#b7) pre krok „Vstup do boja s Dashboard Colossom“. Preniesť potvrdenú kuchynku, poradie trojice, HP, balík a prvú ruku. Skontrolovať oba kryštály, štít, cieľ, prvú odpoveď bossa a obnovenie z rozhodnutí.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.2f · Výhra nad Inboxom
 
 [Východisko 75665a3c](https://github.com/future255-top/office-nightmare/commit/75665a3c4ef2cfb44fe509785f1888f53dd6945e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72f-inbox-win-75665a3c) · [Pravidlá](docs/BALANS_2.0.md#b72f) · [Audit](docs/AUDIT_21.md#b72f--výhra-nad-inboxom)

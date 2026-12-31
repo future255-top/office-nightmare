@@ -381,6 +381,16 @@ Po výhre sa doplní polovica chýbajúcich HP zaokrúhlená nahor. Vyradený hr
 
 [Merania](AUDIT_21.md#b72f--výhra-nad-inboxom)
 
+## B7.2g
+
+[Prvá kuchynka](simulations/b7-kitchen.mjs) používa skúšobné pravidlá B5. Funkcia `prepareKitchen(inbox)` vráti po výhre zoznam 20 trojíc. Pri výbere zachová poradie hráča. `choices(team)` ponúkne oddych alebo konkrétne karty. `preview(team,choice)` ukáže zdravotný stav a voľbu pred potvrdením. `confirm(team,choice)` ju potvrdí pre štvrtý boj.
+
+- `{kind:'heal'}` doplní HP všetkým šiestim, odstráni zranenia aj povinný oddych. Môže sa vrátiť aj bojovník vyradený v treťom súboji.
+- `{kind:'II',cardId}` vylepší jedinú vybavenú kartu I. Vlastník musel bojovať s Inboxom a musí pokračovať. Platí aj pre predtým získanú výmenu. Vyradení musia oddychovať. Čerstvá posila môže bojovať, kartu za Inbox zatiaľ nedostane.
+- `replayKitchen({rules,inbox,team,choice})` prepočíta postup z rozhodnutí. Verzia je `B7.2g/first-kitchen/model/1`. Náhľad ani obnova nepridajú bežnú odmenu alebo body.
+
+[Merania](AUDIT_21.md#b72g--prvá-kuchynka)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

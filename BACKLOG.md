@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.2f](docs/AUDIT_21.md#b72f--výhra-nad-inboxom) pokračovať [B7.2g](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.2g](docs/AUDIT_21.md#b72g--prvá-kuchynka) pokračovať [B7.3a](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -92,7 +92,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.2f · Výhra nad Inboxom](docs/AUDIT_21.md#b72f--výhra-nad-inboxom) spracuje tretiu výhru podľa poslednej bojujúcej trojice, obnoví zdravie a oslobodí ďalšieho hrdinu.
 
-**Ďalej B7.2g · Prvá kuchynka.** Overiť výber medzi oddychom celej družiny a jedným vylepšením II, povinný oddych, oprávnenosť kariet, náhľad a obnovenie pred štvrtým bojom.
+[B7.2g · Prvá kuchynka](docs/AUDIT_21.md#b72g--prvá-kuchynka) ponúkne po tretej výhre oddych celej družiny alebo vylepšenie jednej oprávnenej karty na II. Obe voľby rešpektujú poradie nasledujúcej trojice.
+
+**Ďalej B7.3a · Vstup do boja s Dashboard Colossom.** Preniesť potvrdenú kuchynku, poradie trojice, HP, balík a prvú ruku. Skontrolovať oba kryštály, štít, cieľ, prvú odpoveď bossa a obnovenie z rozhodnutí.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 
@@ -115,6 +117,8 @@ Pre [B8.5](#b85) vyhodnotiť aj ostatných bossov po dokončení simulácií kam
 ### B8.5
 
 **[Herný dizajn a vyhodnotenie simulácií](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)**
+
+V [prvej kuchynke](docs/AUDIT_21.md#b72g--prvá-kuchynka) merať podľa stratégie, ako často po voľbe zostavy zostane iba oddych. Oddeliť návrat vyradeného hrdinu od nedostatku oprávnených kariet. Potom posúdiť, či treba upraviť poradie voľby zostavy a odmeny.
 
 - [ ] **B8.5** Po dokončení B8 zastaviť postup pred B9. Predložiť výsledky, slabé miesta, konkrétne rozdania, alternatívy a odporúčania. Spoločne rozhodnúť, ktoré mechaniky ponechať alebo porovnať, vrátane počtu ulti a toho, dokedy hráč objavuje nové možnosti. Určiť, pri ktorom bossovi už bude mať prístup ku všetkým systémom a koľko bojov ostane na ich využitie. Zaznamenať výber pre B9 a otázky pre hráčov.
 

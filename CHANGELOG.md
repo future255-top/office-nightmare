@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.2g · Prvá kuchynka
+
+- Prvá kuchynka nadväzuje na skutočnú výhru nad Inboxom. Oddych uzdraví všetkých šesť hrdinov. Pri voľbe karty sa zranenia aj povinný oddych zachovajú. V 4 409 zo 6 860 prípadov bol možný iba oddych. Podiel overiť pri reálnych stratégiách v B8.
+- [Kontrola](docs/AUDIT_21.md#b72g--prvá-kuchynka). Overili sme 6 860 možností oddychu a 8 289 možností vylepšenia. Prešlo 20/20 cielených testov, celkovo 654/654 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.2f · Výhra nad Inboxom
 
 - Výhra nad Inboxom používa potvrdený pokus B5. Obe verzie záznamov zachovávajú pôvodný výsledok. Opätovné načítanie nepridá ďalšiu výhru, odmenu ani liečenie.

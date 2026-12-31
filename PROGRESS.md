@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2g · Prvá kuchynka
+
+[Simulátor](docs/AUDIT_21.md#b72g--prvá-kuchynka) ponúkne po tretej výhre oddych celej družiny alebo vylepšenie jednej oprávnenej karty na II. Obe voľby rešpektujú poradie nasledujúcej trojice.
+
+Overili sme 6 860 možností oddychu a 8 289 možností vylepšenia. Prešlo 20/20 cielených testov, celkovo 654/654 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.3a](BACKLOG.md#b7) pre krok „Vstup do boja s Dashboard Colossom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.2f · Výhra nad Inboxom
 
 [Simulátor](docs/AUDIT_21.md#b72f--výhra-nad-inboxom) spracuje tretiu výhru podľa poslednej bojujúcej trojice, obnoví zdravie a oslobodí ďalšieho hrdinu.
