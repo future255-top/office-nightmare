@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B8.2c · Zadanie pre tretí chat
+
+Na samostatnej vetve `b8-ulti-timing` je pripravené [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md). Cieľom je zmerať odklad prvej ulti a odhadnúť ďalšiu príležitosť. Implementácia T1 až T3 ešte čaká. Hlavný chat pokračuje [prvým cyklom Inbox Overlorda](BACKLOG.md#b7), druhý chat rieši [B6](BACKLOG.md#b6).
+
 ## 2026-12-31 · B8.2b · U1 až U3 prevzaté
 
 [Nezávislá kontrola](docs/AUDIT_21.md#prevzatie-b82b) porovnala 40 156 rozhodnutí v 1 800 bojoch s pôvodnými pravidlami v21. Na Hydre sa potvrdili rozdiely vo využívaní Záložnej kópie, Požičaného času a ulti. Prešlo 557/557 testov simulátora, 198/198 testov hry a tri kontroly kampane.

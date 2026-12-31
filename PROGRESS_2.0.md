@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B8.2c · Zadanie pre tretí chat
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-ulti-brief-6704ad0f) · [Východisko 6704ad0f](https://github.com/future255-top/office-nightmare/commit/6704ad0fabf042df4b60e10d8def0d4f92bca3de) · [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md)
+
+- Na `b8-ulti-timing` začať T1. V T2 sčítať cenu bežných kariet po prvej ulti mimo bojového stavu. V T3 preveriť výsledky na dvoch vzorkách U1 až U3. Zachovať všetky pôvodné rozhodnutia stratégií.
+- Na rozdaní 47 mali expert a začiatočník prvú príležitosť pred rozhodnutím 7. Iba expert ju využil. V jeho pôvodnom boji vychádza ďalšie nabitie po akcii 14 a dostatok energie pred akciou 17. Táto kontrola slúži ako príklad pre testy.
+- Na východisku prešlo 557/557 testov simulátora, 198/198 testov hry, tri audity B8 a tri kontroly kampane vrátane Q0.1 a Q0.2. Tento krok obsahuje iba zadanie a dokumentáciu. T1 až T3, B8.1 a B8.2 ostávajú otvorené. Najbližší krok hlavného chatu je [B7.2b](BACKLOG.md#b7).
+
 ## 2026-12-31 · B8.2b · Prevzatie meraní U1 až U3
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-card-usage-b8a8c687) · [Východisko b8a8c68](https://github.com/future255-top/office-nightmare/commit/b8a8c687b93ccd04c1438339929fcfc8c5d7bae9) · [Odovzdaná vetva dca1567](https://github.com/future255-top/office-nightmare/commit/dca1567e63925307a20b0157c15f279f4be5dffa) · [Audit](docs/AUDIT_21.md#prevzatie-b82b)

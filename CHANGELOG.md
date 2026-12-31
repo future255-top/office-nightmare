@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B8.2c · Zadanie pre tretí chat
+
+- Pridané [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md) s kontrolným príkladom na rozdaní 47 a pravidlami pre odhad ďalšieho nabitia. Práca tretieho chatu je oddelená od B6 a B7.2b.
+- Bez zásahu do kódu, balansu a nasadenia.
+
 ## 2026-12-31 · B8.2b · Využitie kariet a ulti na Hydre
 
 - Prevzaté [merania U1 až U3](docs/simulations/b8-card-usage/ODOVZDANIE.md) rozlišujú kartu v ruke, príležitosť zahrať ju a skutočné použitie. Overené na dvoch vzorkách so šiestimi stratégiami.

@@ -10,7 +10,7 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 |---|---|---|
 | Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [využitia kariet a ulti U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Po [B7.2a](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) pokračovať [B7.2b](BACKLOG.md#b7) prvým cyklom Inbox Overlorda, spravovať spoločné dokumenty, prevziať B6 po audite. |
 | Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
-| Tretí | `b8-card-usage` | [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) prevzaté. Vetva zostáva zachovaná. Ďalšia samostatná úloha zatiaľ nie je pridelená. |
+| Tretí | `b8-ulti-timing` | [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md), iba `docs/simulations/b8-ulti-timing/`. Začať T1, potom T2 a T3. Pôvodný priebeh bojov aj limit ulti ostávajú zachované. |
 
 Druhý a tretí chat vedú `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md` a `CHANGELOG.md` vo vlastnom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 zabezpečuje odchod na výzvy a návrat k pokusu. B6 vyhodnocuje výzvy a eviduje fragmenty a odmeny. Prevzaté merania využitia kariet a ulti pokrývajú šesť stratégií na Hydre. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod v B8 čakajú na spoločné zapojenie B6 a B7. Prepájanie systémov a spoločné uloženie kampane rieši hlavný chat.
 

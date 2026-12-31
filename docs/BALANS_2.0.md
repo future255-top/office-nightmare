@@ -349,6 +349,8 @@ Po rozhodnutí zosúladiť [výučbu](KVALITA_2.0.md#q7-výučba), ponuku Medzi�
 
 ### Počet ulti v boji
 
+V rámci [B8.2c](simulations/b8-ulti-timing/README.md) tretí chat zmeria načasovanie ulti na Hydre podľa pôvodných rozhodnutí šiestich stratégií. Porovnanie variantov ostáva otvorené až do vyhodnotenia kampane.
+
 | Variant na diskusiu | Pravidlo |
 |---|---|
 | A | Súčasná spoločná ulti, najviac raz za súboj |
