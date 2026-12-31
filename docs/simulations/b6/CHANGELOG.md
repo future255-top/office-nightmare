@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1u
+
+- [Oprava odhadu v zostavách](effects.mjs) presunie existujúci štít pred odpoveďou bossa. Spoločná voľba s Meetingom overí aj kartu pred potvrdením. Náhľad neodhalí ďalšie rozdanie.
+- [Osemnásť nových testov](corporate-loadout.test.mjs) preverilo všetkých desať návratov, súbeh s ostatnými fragmentmi, voľbu pri Druhých dverách aj obnovu po výhre, prehre a remíze. [Kontrola prípravy](loadout.test.mjs) vylučuje Corporate z bežného postupu.
+- [Príklad pre B7](PROGRESS_2.0.md) ukazuje presun štítu, protiútok Hydry a prenos karty pri jedinom ukončení ťahu. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1t
 
 - [Hallucination Engine v zostavách](effects.mjs) zopakuje skutočný počet dobratých kariet do limitu ruky a balíka. Náhľad oznámi iba počet. Potvrdenie znova overí pokus, ťah, poradové číslo dobratia a dostupné miesto.

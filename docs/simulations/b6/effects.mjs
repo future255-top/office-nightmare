@@ -450,7 +450,7 @@ export function resolveMeetingTurn(ledger, battle, model, opening, request, effe
 // B6.1k · Oprava odhadu. Spend one correction at turn end. Moving existing
 // protection does not play a card, change the last actor or trigger a passive.
 const correctionLimit = 4
-function correctionStatus(ledger, {heroes, fragment}, request) {
+function correctionStatus(ledger, {heroes, fragment}, request, battleId = fragment?.battleId) {
   if (!request || typeof request !== 'object' || Array.isArray(request) ||
     !['campaignId', 'battleId', 'from', 'to', 'turn', 'amount', 'confirmed'].every(k => Object.hasOwn(request, k)) ||
     !['campaignId', 'battleId', 'from', 'to'].every(k =>
@@ -459,8 +459,8 @@ function correctionStatus(ledger, {heroes, fragment}, request) {
     !Number.isSafeInteger(request.amount) || request.amount < 1 || request.amount > correctionLimit ||
     typeof request.confirmed !== 'boolean') throw new RangeError('Invalid shield correction')
   if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
-  if (fragment.id !== 'corporate') return 'not-equipped'
-  if (request.battleId !== fragment.battleId) return 'stale-battle'
+  if (fragment?.id !== 'corporate') return 'not-equipped'
+  if (request.battleId !== battleId) return 'stale-battle'
   if (request.turn !== heroes.turn) return 'stale-turn'
   if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
   if (fragment.triggeredAt !== null) return 'already-used'
@@ -474,22 +474,26 @@ function correctionStatus(ledger, {heroes, fragment}, request) {
   return request.confirmed ? 'confirmed' : 'preview'
 }
 
+function prepareCorrection(battle, {from, to, amount, turn}) {
+  const team = battle.heroes.team.map(h => ({
+    ...h, shield: h.shield + (h.id === from ? -amount : h.id === to ? amount : 0)
+  }))
+  const shields = team.map(h => h.shield)
+  const corrected = {...battle, heroes: {...battle.heroes, team}}
+  return {corrected, shields, event: {id: 'corporate', turn, from, to, amount}}
+}
+
 // Instead of a second, editable hero action, commit the transfer and the
 // ordinary B3/B4 response together. Only a non-null step has advanced combat.
 export function resolveCorrectionTurn(ledger, battle, model, opening, request, effects, next) {
   checkBattle(ledger, battle)
   const reason = correctionStatus(ledger, battle, request)
   if (reason !== 'confirmed' && reason !== 'preview') return {reason, step: null}
-  const {from, to, amount, turn} = request
-  const team = battle.heroes.team.map(h => ({
-    ...h, shield: h.shield + (h.id === from ? -amount : h.id === to ? amount : 0)
-  }))
-  const shields = team.map(h => h.shield)
+  const {corrected, shields, event} = prepareCorrection(battle, request)
   if (reason === 'preview') return {reason, shields, step: null}
-  const corrected = {...battle, heroes: {...battle.heroes, team}}
   const step = resolveFragmentTurn(ledger, corrected, model, opening, effects, next)
-  step.fragment.triggeredAt = turn
-  step.activation = {id: 'corporate', turn, from, to, amount}
+  step.fragment.triggeredAt = event.turn
+  step.activation = event
   return {reason: 'corrected', shields, step}
 }
 
@@ -641,17 +645,14 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–t · Compare up to three of the first nine fragments. The simulator
-// keeps the confirmed loadout and a unique attempt ID outside the battle save.
+// B6.1m–u · The confirmed loadout and a unique attempt ID live outside the
+// battle save. restoreLoadout restricts Corporate to owned challenge returns.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
   const {battleId, encounter} = setup
   if (typeof battleId !== 'string' || !battleId || battleId !== battleId.trim() ||
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
-  }
-  if (selected.includes('corporate')) {
-    throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
 }
@@ -678,6 +679,14 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   }
   // Both need combat to continue past the impact turn.
   if (id === 'sas' || id === 'meeting') return used === null || (recorded && used < state.turn)
+  // The transfer is spent before impact, including on a terminal turn.
+  if (id === 'corporate') {
+    if (used === null || (recorded && used < state.turn)) return true
+    const alive = heroes.team.some(h => h.hp > 0)
+    const outcome = heroes.boss ? (alive ? 'active' : 'loss') : (alive ? 'win' : 'draw')
+    return used === state.turn && opening === null && outcome !== 'active' &&
+      result?.outcome === outcome && result.after?.turn === used
+  }
   // Hydra fires on the first complete block with combat still active.
   // A lethal counter leaves B3 on the impact turn.
   if (used === null) return !(result?.outcome === 'active' && result.fullBlocks > 0)
@@ -842,17 +851,48 @@ export function resolveLoadoutTurn(setup, battle, model, opening, effects, next)
   return applyTurnStart(advanceLoadoutTurn(battle, model, opening, effects, next))
 }
 
-// B6.1r · Recheck the live hand after any exchange or cast. The old turn's
-// carry follows the impact and precedes Dashboard's new-turn shield.
+function loadoutMeetingStatus(setup, battle, request) {
+  const fragment = battle.state.fragments.find(f => f.id === 'meeting')
+  return meetingStatus(setup.ledger, {heroes: battle.heroes, fragment}, request, setup.battleId)
+}
+
+// The old turn's carry follows the impact and precedes Dashboard's new-turn shield.
+function finishLoadoutCarry(step, request) {
+  const fragment = step.state.fragments.find(f => f.id === 'meeting')
+  const reason = applyCarry(step, fragment, request)
+  if (reason === 'carried') step.activations.push({id: 'meeting', turn: request.turn, key: request.key})
+  return reason
+}
+
+// B6.1r · Recheck the live hand after any exchange or cast.
 export function resolveLoadoutMeetingTurn(setup, battle, model, opening, request, effects = {}, next = {}) {
   checkLoadoutBattle(setup, battle)
-  const index = battle.state.fragments.findIndex(f => f.id === 'meeting')
-  const current = {heroes: battle.heroes, fragment: battle.state.fragments[index]}
-  const status = meetingStatus(setup.ledger, current, request, setup.battleId)
+  const status = loadoutMeetingStatus(setup, battle, request)
   if (status !== 'confirmed') return {reason: status, step: null}
   checkOpeningDeal(next)
   const step = advanceLoadoutTurn(battle, model, opening, effects, next)
-  const reason = applyCarry(step, step.state.fragments[index], request)
-  if (reason === 'carried') step.activations.push({id: 'meeting', turn: request.turn, key: request.key})
+  const reason = finishLoadoutCarry(step, request)
   return {reason, step: applyTurnStart(step)}
+}
+
+// B6.1u · An optional Meeting key shares the attempt, turn and confirmation
+// with the correction. Reject either invalid choice before resolving combat.
+export function resolveLoadoutCorrectionTurn(setup, battle, model, opening, request, effects = {}, next = {}) {
+  checkLoadoutBattle(setup, battle)
+  const fragment = battle.state.fragments.find(f => f.id === 'corporate')
+  const reason = correctionStatus(setup.ledger, {heroes: battle.heroes, fragment}, request, setup.battleId)
+  if (reason !== 'confirmed' && reason !== 'preview') return {reason, step: null}
+  const wantsCarry = Object.hasOwn(request, 'key')
+  if (wantsCarry) {
+    const status = loadoutMeetingStatus(setup, battle, request)
+    if (status !== 'confirmed' && status !== 'preview') return {reason: status, step: null}
+  }
+  const {corrected, shields, event} = prepareCorrection(battle, request)
+  if (reason === 'preview') return {reason, shields, step: null}
+  if (wantsCarry) checkOpeningDeal(next)
+  const step = advanceLoadoutTurn(corrected, model, opening, effects, next)
+  step.state.fragments.find(f => f.id === 'corporate').triggeredAt = event.turn
+  step.activations.unshift(event)
+  const carry = wantsCarry ? finishLoadoutCarry(step, request) : null
+  return {reason: 'corrected', shields, carry, step: applyTurnStart(step)}
 }

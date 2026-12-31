@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1u overené v simulátore
+
+[Corporate Nightmare](effects.mjs) pri návrate po finále umožňuje raz za boj presunúť 1 až 4 body štítu medzi dvoma živými hrdinami. Presun a prenos karty cez Meeting možno potvrdiť spoločne. Boss odpovie raz. Ak vlastník karty padne alebo boj skončí, presun zostáva platný a Meeting sa nespotrebuje.
+
+Všetkých desať fragmentov už funguje v zostavách do troch slotov. Prešlo 276/276 testov B6 vrátane [18 nových](corporate-loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Porovnanie pre B7](PROGRESS_2.0.md) zahŕňa 11 040 presunov pri návratoch ku všetkým desiatim bossom. Otvorené ostáva odporúčanie počtu slotov a pracovný limit presunu.
+
 ## 31. 12. 2026 · B6.1t overené v simulátore
 
 [Hallucination Engine](effects.mjs) môže raz za boj zopakovať posledné úspešné dobratie v aktuálnom ťahu. Berie reálne karty z vrchu balíka. Hráč si môže najprv uvoľniť miesto alebo zmeniť poradie výmenou cez Inbox. Čiastočný úspech fragment spotrebuje. Ak sa nezmestí žiadna karta, možnosť zostane dostupná.
@@ -130,4 +136,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1u · Corporate Nightmare vo viacerých slotoch.** Overiť Opravu odhadu pri návrate po finále, zachovanie súčtu štítov, spoločné potvrdenie s Meetingom a jedinú odpoveď bossa. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1v · Audit súbehu účinkov.** Overiť poradie aktivácií a obnovu v zostavách zo všetkých desiatich fragmentov. Pri porovnaní jedného, dvoch a troch slotov oddeliť bežný postup od návratov po finále. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

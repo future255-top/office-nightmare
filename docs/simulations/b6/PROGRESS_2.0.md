@@ -1,5 +1,75 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1u · Corporate Nightmare vo viacerých slotoch · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [40d1382f1a62b7a57d29552dcd2f77e7f3b53041](https://github.com/future255-top/office-nightmare/commit/40d1382f1a62b7a57d29552dcd2f77e7f3b53041). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1u-40d1382f). Všetkých 26 miestnych súborov súhlasilo s GitHubom. Vstupných 258 testov B6 prešlo.
+
+### Kedy ponechať štíty na mieste
+
+V oboch skúškach má tím v poradí Aegis, Chronos, Ember pripravenú ozvenu za 4 body na úplný blok a fragment Hydry. Oprava odhadu presunie 4 body štítu z Aegis na Chronosa. Rozhoduje sila zásahu.
+
+| Útok a voľba | Štíty pred zásahom | Strata HP tímu | Úplné bloky | Ozvena | Protiútok Hydry | Zostávajúce HP bossa |
+|---|---|---:|---:|---:|---:|---:|
+| Chyba modelu za 10 bez presunu | 14, 6, 10 | 4 | 2 | 8 | 3 | 78 |
+| Chyba modelu za 10 s presunom | 10, 10, 10 | 0 | 3 | 12 | 3 | 74 |
+| Trojitý výdych v21 za 8 bez presunu | 8, 3, 4 | 9 | 1 | 4 | 3 | 73 |
+| Trojitý výdych v21 za 8 s presunom | 4, 7, 4 | 9 | 0 | 0 | 0 | 80 |
+
+Pri [Druhých dverách](../b4/corporate.mjs) hráč zvolil tímové krytie. Architekt mal pred zásahom 89 HP. Presun zachránil 4 HP Chronosa a vyššia ozvena ubrala bossovi ďalšie 4 HP. V druhej skúške mala Excel Hydra pred útokom 80 HP. Chronosovi po presune chýbal jeden bod do úplného bloku a Aegis o svoj úplný blok prišla. Tím stratil rovnako veľa HP, ale v tomto ťahu už nevrátil žiadne poškodenie.
+
+### Jedno potvrdenie pre B7
+
+[Výber slotov](slots.mjs) povolí Corporate pri návrate k už porazenému bossovi po získaní finálneho fragmentu. Každý nový pokus potrebuje nové `battleId`. Presun zaberá jeden slot a ostáva dobrovoľný. Pracovné pravidlá povoľujú presun 1 až 4 bodov raz za súboj.
+
+| Voľba | Jediné volanie na konci ťahu |
+|---|---|
+| Bez presunu a prenosu | `resolveLoadoutTurn` |
+| Iba prenos karty | `resolveLoadoutMeetingTurn` |
+| Iba presun štítu | `resolveLoadoutCorrectionTurn` bez poľa `key` |
+| Obe voľby | `resolveLoadoutCorrectionTurn` s kľúčom nezahranej karty v poli `key` |
+
+V nasledujúcej skúške bola posledným aktérom Ember. Architekt si ju zapamätá aj po presune štítu. Ember zablokuje celých 18 bodov, Hydra vráti 3 body a Meeting prenesie Validáciu dát.
+
+```js
+import * as corporate from '../b4/corporate.mjs'
+import {bossIds} from './fragments.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCorrectionTurn, restoreLoadoutBattle} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: [...bossIds]}
+const attempt = {campaignId: 'A', battleId: 'return-10'}
+const plan = {ledger, capacity: 3, encounter: {...attempt, mode: 'challenge', bossId: 'corporate'}}
+const choice = {...attempt, selected: ['meeting', 'corporate', 'hydra']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const deal = {hand: ['a', 'w', 'v'], pile: ['g', 'p', 'r']}
+const start = beginLoadoutBattle(setup, ['aegis', 'chronos', 'ember'], {boss: 192, maxBoss: 192, ...deal})
+const opening = corporate.start(start.heroes.team.map(h => h.hp))
+// Kontrolovaný stav tesne pred odpoveďou Architekta.
+start.heroes.team[0].shield = 5
+start.heroes.team[2].shield = 14
+const request = {...attempt, turn: 1, from: 'aegis', to: 'ember', amount: 4, key: 'v', confirmed: false}
+const preview = resolveLoadoutCorrectionTurn(setup, start, corporate, opening, request)
+const result = resolveLoadoutCorrectionTurn(setup, start, corporate, opening,
+  {...request, confirmed: true}, {lastActor: 2}, deal)
+const saved = result.step && restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(result.step)))
+```
+
+Pri `step: null` zachovaj pôvodný stav. Náhľad ukáže iba nové štíty. Neplatný presun alebo karta zastaví obe voľby. Pri potvrdení sa znova overí kampaň, pokus, ťah, dostupný štít, živí hrdinovia a prípadná karta. Presun je účinný pred jedinou odpoveďou B4. Nezmení aktéra, nepridá akciu pre Auditora ani neaktivuje Dashboard. Až nový štít na začiatku ďalšieho ťahu môže získať jeho bonus.
+
+Pri `reason: 'corrected'` ulož celý krok vrátane výsledku aj po skončení boja. Pole `carry` má hodnotu `null` bez výberu karty, inak `carried`, `owner-fell` alebo `finished`. V posledných dvoch prípadoch sa použil presun, Meeting ostal nevyužitý. B7 dodá bežné rozdanie pre preživších. Pri Druhých dverách zostáva povinná voľba krytia podľa B4.
+
+### Skúšky B6.1u
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Výber a obnova](corporate-loadout.test.mjs) | Pri vlastníctve všetkých fragmentov a kapacite 1, 2 a 3 bolo pri návrate dostupných 11, 56 a 176 zostáv vrátane prázdnej. S Corporate ich bolo 1, 10 a 46. Mimo návratu ich bolo spolu 10, 46 a 130 bez Corporate. |
+| Presuny | 46 zostáv × 10 bossov × 6 smerov × 4 množstvá = 11 040 zhôd s ťahom, v ktorom už boli štíty prerozdelené. Z toho 2 160 spoločných volieb s Meetingom a 240 priamych porovnaní s B3 a B4 pri samostatnom Corporate. |
+| Súbeh a hranice | Overené štíty Dashboardu a Auditora, postih SAS, ukončenie cez Query, Hydru aj horenie, výmena cez Inbox a dobratie s Oracle. Pri návrate ku Keeperovi vo v21 sa po výhre, prehre ani remíze nezmenila evidencia fragmentov. |
+| Testy | 154/154 cielených vrátane 18 nových, 276/276 B6 a 305/305 B1 až B4 s profilmi v21 bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
+Výsledky platia pre simulátor. O počte slotov ani konečnom limite presunu dosiaľ nerozhodujú. Evidencia splnenia výziev a ich odmien patrí do B6.2.
+
 ## B6.1t · Hallucination Engine vo viacerých slotoch · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [c2edbd9b199063761b349611ae4727d8d94a12f0](https://github.com/future255-top/office-nightmare/commit/c2edbd9b199063761b349611ae4727d8d94a12f0). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1t-c2edbd9b). Všetkých 25 miestnych súborov súhlasilo s GitHubom. Vstupných 240 testov B6 prešlo.

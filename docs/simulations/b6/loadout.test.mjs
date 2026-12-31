@@ -254,13 +254,12 @@ test('B6.1m · reject changed selection, attempt, campaign, turn or damaged hist
   assert.throws(() => restoreLoadoutBattle(pair, saved), RangeError)
 })
 
-test('B6.1m · reject unsupported combinations, overflow and injected B3 effects', () => {
+test('B6.1m · reject Corporate outside returns, overflow and injected B3 effects', () => {
   const config = {
     ...pair, ledger: {...ledger, owned: bossIds},
-    loadout: {...pair.loadout, selected: ['keeper', 'corporate']},
-    encounter: {campaignId: 'A', battleId: pair.battleId, bossId: 'hydra', mode: 'challenge'}
+    loadout: {...pair.loadout, selected: ['keeper', 'corporate']}
   }
-  assert.throws(() => beginLoadoutBattle(config, party), /Unsupported fragment/)
+  assert.throws(() => beginLoadoutBattle(config, party), /Invalid saved loadout/)
   for (const battleId of [undefined, '', ' A', 1]) {
     assert.throws(() => beginLoadoutBattle({...pair, battleId}, party), RangeError)
   }
