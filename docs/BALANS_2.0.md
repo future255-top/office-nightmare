@@ -391,6 +391,16 @@ Po výhre sa doplní polovica chýbajúcich HP zaokrúhlená nahor. Vyradený hr
 
 [Merania](AUDIT_21.md#b72g--prvá-kuchynka)
 
+## B7.3a
+
+[Vstup do štvrtého boja](simulations/b7-dashboard-entry.mjs) používa `startDashboard({rules,kitchen})` s verziou `B7.3a/dashboard-entry/model/1`. Parameter `kitchen` je záznam B7.2g s rozhodnutiami od Hydry. Pri porovnávaní viacerých zostáv po tej istej výhre môže `prepareDashboard(inbox)` ponúknuť možnosti, náhľad a vstup bez opakovaného výpočtu prvých troch bojov.
+
+[Spoločné rozdávanie](simulations/b7-model-entry.mjs) posunie pôvodné číslo rozdania na tretiu bitku dvakrát a na štvrtú trikrát cez `keeperSeed`. Poradie deviatich pozícií vznikne pred dosadením vymenených alebo vylepšených kariet. Päť ide do ruky a štyri zostávajú v balíku. V B5 ostáva pôvodné číslo kampane aj rozdania.
+
+Model B4 začína na 150 HP s dvoma kryštálmi po 8 HP a štítom 4. Pri oboch neporušených kryštáloch ohlási Filter ohrozených zásah za 20 na hrdinu s najvyšším aktuálnym zdravím. Pri zhode má prednosť skoršia pozícia. Čísla sú pracovné. Výber cieľa pri zahraní karty na kryštál zatiaľ čaká na B7.3b.
+
+[Merania](AUDIT_21.md#b73a--vstup-do-štvrtého-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

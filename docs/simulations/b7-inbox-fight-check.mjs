@@ -45,7 +45,7 @@ function forecast(open,s){
 
 // Always use the first available ultimate, then the first playable card.
 // Choose up to 0, 1 or 2 eligible cards from the right, in reverse order.
-function decision(s,plan,limit){
+export function decision(s,plan,limit){
  const h=s.heroes,n=Math.min(limit,plan.hand.maxDiscard)
  if(s.removed===null&&n)return ['discard',plan.hand.eligible.slice(-n).reverse()]
  const actor=h.team.findIndex(t=>canUseUltimate(h,t.id))

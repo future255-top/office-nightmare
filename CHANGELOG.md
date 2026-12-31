@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3a · Vstup do štvrtého boja
+
+- Prvý ťah Dashboard Colossa vychádza z potvrdenej kuchynky. Vstupy do tretieho a štvrtého boja používajú spoločné rozdávanie. Overená je aj prvá odpoveď bossa po ukončení ťahu bez zahrania karty.
+- [Kontrola](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja). Overili sme 2 322 vstupov do boja a 275 obnovení z rozhodnutí. Prešlo 35/35 cielených testov, celkovo 660/660 testov simulátora, 198/198 testov hry a tri kontroly kampane. V oddelenej kópii s B6.2h prešlo 1 033/1 033 testov vrátane tých istých 660. Bez nasadenia.
+
 ## 2026-12-31 · B7.2g · Prvá kuchynka
 
 - Prvá kuchynka nadväzuje na skutočnú výhru nad Inboxom. Oddych uzdraví všetkých šesť hrdinov. Pri voľbe karty sa zranenia aj povinný oddych zachovajú. V 4 409 zo 6 860 prípadov bol možný iba oddych. Podiel overiť pri reálnych stratégiách v B8.

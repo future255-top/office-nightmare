@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3a · Vstup do štvrtého boja
+
+[Východisko 8dc4fbbe](https://github.com/future255-top/office-nightmare/commit/8dc4fbbe7f005d1a2e674e5de2fadbced295d7c3) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73a-dashboard-8dc4fbbe) · [Pravidlá](docs/BALANS_2.0.md#b73a) · [Audit](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja)
+
+- Prvý ťah Dashboard Colossa vychádza z potvrdenej kuchynky. Vstupy do tretieho a štvrtého boja používajú spoločné rozdávanie. Overená je aj prvá odpoveď bossa po ukončení ťahu bez zahrania karty.
+- Overili sme 2 322 vstupov do boja a 275 obnovení z rozhodnutí. Prešlo 35/35 cielených testov, celkovo 660/660 testov simulátora, 198/198 testov hry a tri kontroly kampane. V oddelenej kópii s B6.2h prešlo 1 033/1 033 testov vrátane tých istých 660.
+- Plán ostáva 16/52. Ďalej [B7.3b](BACKLOG.md#b7) pre krok „Cielenie na kryštály a bossa“. Prepojiť zahranie kariet so skutočným cieľom, štítom a zmenou avíza. Overiť zásahy do oboch kryštálov, prebytočné poškodenie a odmietnutie zničeného cieľa. Potom nadviazať prvým cyklom a obnovou dát.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.2g · Prvá kuchynka
 
 [Východisko 8af1397c](https://github.com/future255-top/office-nightmare/commit/8af1397ca15a7f57d191a133c6effede1bdc1e21) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72g-kitchen-8af1397c) · [Pravidlá](docs/BALANS_2.0.md#b72g) · [Audit](docs/AUDIT_21.md#b72g--prvá-kuchynka)

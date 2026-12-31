@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3a · Vstup do štvrtého boja
+
+[Simulátor](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja) prenesie potvrdenú voľbu v kuchynke do štvrtého boja. Zostava, zdravie a karty určia prvú ruku a avízo Dashboard Colossa.
+
+Overili sme 2 322 vstupov do boja a 275 obnovení z rozhodnutí. Prešlo 35/35 cielených testov, celkovo 660/660 testov simulátora, 198/198 testov hry a tri kontroly kampane. V oddelenej kópii s B6.2h prešlo 1 033/1 033 testov vrátane tých istých 660.
+
+Nasleduje [B7.3b](BACKLOG.md#b7) pre krok „Cielenie na kryštály a bossa“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.2g · Prvá kuchynka
 
 [Simulátor](docs/AUDIT_21.md#b72g--prvá-kuchynka) ponúkne po tretej výhre oddych celej družiny alebo vylepšenie jednej oprávnenej karty na II. Obe voľby rešpektujú poradie nasledujúcej trojice.
