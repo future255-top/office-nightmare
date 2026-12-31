@@ -1,5 +1,10 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2g
+
+- [Meeting Puppeteer](meeting-challenges.mjs) zohľadňuje kvórum, úľavu pre jednotlivých rečníkov a predčasnú námietku. Vybraná odmena chráni vlastníka prenesenej karty.
+- [Skúšky](meeting-challenges.test.mjs) pokrývajú prvý priechod, návrat, obnovu a jednorazové odmeny. Zmeny ostali v simulátore B6.
+
 ## 31. 12. 2026 · B6.2f
 
 - [SAS Necromancer](sas-challenges.mjs) má tri výzvy. Po prevzatí odmeny možno vyhradiť fragment na opakovanie, náklady alebo spojenie účinkov.

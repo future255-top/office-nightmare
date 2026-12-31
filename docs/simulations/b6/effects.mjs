@@ -11,6 +11,7 @@ import {inboxChallenges} from './inbox-challenges.mjs'
 import {dashboardChallenges} from './dashboard-challenges.mjs'
 import {queryChallenges} from './query-challenges.mjs'
 import {sasChallenges, acceptsPenalty} from './sas-challenges.mjs'
+import {meetingChallenges, protectCarry} from './meeting-challenges.mjs'
 import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
@@ -697,7 +698,7 @@ function checkedSetup(setup) {
   const options = claimedOptions(setup, selected)
   if (options.length) identity.options = options
   for (const [field, goals] of [['dashboardRule', dashboardChallenges], ['queryRule', queryChallenges],
-    ['sasRule', sasChallenges]]) {
+    ['sasRule', sasChallenges], ['meetingRule', meetingChallenges]]) {
     if (setup[field] === undefined) continue
     const goal = goals.find(g => g.rule === setup[field])
     if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable fragment rule')
@@ -780,7 +781,7 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 
 function checkLoadoutBattle(setup, battle) {
   const {selected, campaignId, capacity, battleId, bossId, keeperTurn, dashboardRule, queryRule, sasRule,
-    options, hydraRewards: expected} = checkedSetup(setup)
+    meetingRule, options, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
   const actual = state?.hydraRewards
   if (options ? !Array.isArray(state?.options) || state.options.length !== options.length ||
@@ -794,6 +795,7 @@ function checkLoadoutBattle(setup, battle) {
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
       state.bossId !== bossId || state.capacity !== capacity ||
       state.dashboardRule !== dashboardRule || state.queryRule !== queryRule || state.sasRule !== sasRule ||
+      state.meetingRule !== meetingRule ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
       ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
@@ -949,10 +951,21 @@ function loadoutMeetingStatus(setup, battle, request) {
 }
 
 // The old turn's carry follows the impact and precedes Dashboard's new-turn shield.
-function finishLoadoutCarry(step, request) {
+function finishLoadoutCarry(step, request, previous) {
   const fragment = step.state.fragments.find(f => f.id === 'meeting')
   const reason = applyCarry(step, fragment, request)
-  if (reason === 'carried') step.activations.push({id: 'meeting', turn: request.turn, key: request.key})
+  if (reason !== 'carried') return reason
+  const {turn, key} = request
+  const event = {id: 'meeting', turn, key}
+  const owner = cardOwner.get(key)
+  const rule = step.state.meetingRule
+  if (rule && protectCarry(rule, owner, previous.round.played, step.result.fullBlocks)) {
+    const hero = step.heroes.team.find(h => h.id === owner)
+    hero.shield += 2
+    step.opening.sh = step.heroes.team.map(h => h.shield)
+    Object.assign(event, {target: owner, shield: 2})
+  }
+  step.activations.push(event)
   return reason
 }
 
@@ -963,7 +976,7 @@ export function resolveLoadoutMeetingTurn(setup, battle, model, opening, request
   if (status !== 'confirmed') return {reason: status, step: null}
   checkOpeningDeal(next)
   const step = advanceLoadoutTurn(battle, model, opening, effects, next)
-  const reason = finishLoadoutCarry(step, request)
+  const reason = finishLoadoutCarry(step, request, battle.heroes)
   return {reason, step: applyTurnStart(step)}
 }
 
@@ -985,6 +998,6 @@ export function resolveLoadoutCorrectionTurn(setup, battle, model, opening, requ
   const step = advanceLoadoutTurn(corrected, model, opening, effects, next)
   step.state.fragments.find(f => f.id === 'corporate').triggeredAt = event.turn
   step.activations.unshift(event)
-  const carry = wantsCarry ? finishLoadoutCarry(step, request) : null
+  const carry = wantsCarry ? finishLoadoutCarry(step, request, battle.heroes) : null
   return {reason: 'corrected', shields, carry, step: applyTurnStart(step)}
 }

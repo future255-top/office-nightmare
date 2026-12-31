@@ -1,5 +1,49 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2g · Meeting Puppeteer · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [1a6ca32b5746f2a15ed21d3a89613d3125dd2643](https://github.com/future255-top/office-nightmare/commit/1a6ca32b5746f2a15ed21d3a89613d3125dd2643). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2g-1a6ca32b). S GitHubom súhlasilo všetkých 44 miestnych súborov. Vstupných 352 testov prešlo.
+
+### Výsledok hlasovania mení poradie
+
+[Pravidlá porady](meeting-challenges.mjs) vyhodnocujú iba uskutočnené odpovede bossa. Pri náhľade, prehre a remíze sa nič nezapíše. Pri potvrdenej výhre sa každý cieľ uloží raz. Skoré ukončenie ohňom zruší plánovaný zásah. Odraz či Hydra po skutočnom bloku ho ponechajú v hodnotení.
+
+- **Hlas proti** vyžaduje úplné zablokovanie Tichého súhlasu a aspoň dvoch rôznych rečníkov. Jediný preživší môže splniť kvórum bossa, výzvu sám nesplní.
+- **Plná prezenčka** vyžaduje pri Povinnej účasti všetkých troch živých rečníkov. Každý musí mať úľavu 5 a zachytiť celý zvyšok štítom. Samotné veľké štíty nestačia.
+- **Mimo poradia** vyžaduje úplný blok Zamietnutej námietky presunutej na druhý bod programu pre nedostatok hlasov. Pri zlyhaní obrany rastie sila ďalšej námietky po 3 najviac o 6. Nové hlasovanie tento bonus nevynuluje.
+
+Pri pevnom rozdaní Aegis, Chronos a Ember v druhom kole zahrali Chybnú formulu, spoločný štít a útok Chronosa. Základ 11 klesol po oslabení a účasti na 3 na osobu. Vo štvrtom kole hrala len Aegis a tím zastavil presunutú námietku so silou 16 už v piatom kole. Po prvých šiestich kolách ostalo bossovi 88 HP a tím bol bez strát. Víťazstvo prišlo v jedenástom kole.
+
+### Rozhranie pre B7
+
+Pred každou potvrdenou akciou aktualizovať cez `meeting.speak` zoznam rečníkov podľa aktuálne dostupných kariet a ulti. Pri Povinnej účasti majú prednosť dosiaľ nezapojení hrdinovia. [Skúšobné rozdania](challenge-fixtures.mjs) používajú ceny B3 a hodnoty kariet I.
+
+Pri nasadenom fragmente a prevzatej odmene možno zvoliť jedno `meetingRule`. Pri úspešnom prenose dostane vlastník karty v novom kole štít 2, ak v starom kole zahrali karty obaja ostatní a on žiadnu (`voice`), všetci traja (`team`) alebo tím úplne zablokoval aspoň jeden zásah (`block`). Ulti má hlas pri porade, do počtu hraných kariet nevstupuje. Bez voľby zostáva bežný prenos. Vyradenie vlastníka prenos zruší. Pri súbehu sa najprv započíta oprava Corporate, potom zásah, prenos a posilnenie prvého nového štítu Dashboardom.
+
+```js
+import * as meeting from '../b4/meeting.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutMeetingTurn, resolveLoadoutCard} from './effects.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra','keeper','inbox','dashboard','query','sas','meeting']}
+const challenges = {campaignId: 'A', completed: ['meeting-vote'], claimed: ['meeting-vote']}
+const encounter = {campaignId: 'A', bossId: 'meeting', mode: 'challenge', battleId: 'return-meeting'}
+const plan = {ledger, challenges, capacity: 1, encounter, battleId: encounter.battleId}
+const choice = {campaignId: 'A', battleId: encounter.battleId, selected: ['meeting']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, loadout, meetingRule: 'voice'}
+const ready = beginLoadoutBattle(setup, ['aegis','chronos','ember'],
+  {boss: 152, maxBoss: 152, hand: ['a','v','p']})
+const start = meeting.start(ready.heroes.team.map(h => h.hp))
+const first = meeting.speak(start, 1, [0,1,2])
+const hit = resolveLoadoutCard(setup, ready, 'a', [{type: 'hit', amount: 8}])
+const opening = meeting.speak(first, 0, [0,2])
+const guard = resolveLoadoutCard(setup, hit, 'v', [{type: 'shield', target: 'aegis', amount: 8}])
+const request = {campaignId: 'A', battleId: encounter.battleId, turn: 1, key: 'p', confirmed: true}
+const {step} = resolveLoadoutMeetingTurn(setup, guard, meeting, opening, request, {}, {hand: ['v','a']})
+```
+
+[Skúšky](meeting-challenges.test.mjs) overili aj odmietnutie cudzích a rozporných záznamov. Prešlo 10/10 nových skúšok, 362/362 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Hodnoty odmien sú pracovné. Pevné rozdania dokladajú splniteľnosť, frekvenciu úspechu musí zmerať B7.
+
 ## B6.2f · SAS Necromancer · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [71387ebd3f186da4d6af6f61f182aa7528ac225d](https://github.com/future255-top/office-nightmare/commit/71387ebd3f186da4d6af6f61f182aa7528ac225d). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2f-71387ebd). S GitHubom súhlasilo všetkých 42 miestnych súborov. Vstupných 344 testov prešlo.

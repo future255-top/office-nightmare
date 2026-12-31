@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.2g overené v simulátore
+
+Hotových je 21 z 30 dobrovoľných výziev. Meeting Puppeteer zmenil poradie programu po hlasovaní jedinej hrdinky. Tím tak splnil všetky tri výzvy v jednom jedenásťkolovom boji bez fragmentov. V prvých šiestich kolách nestratil ani bod HP.
+
+Prešlo 10/10 nových skúšok, 362/362 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. [Výsledky a rozhranie pre B7](PROGRESS_2.0.md).
+
 ## 31. 12. 2026 · B6.2f overené v simulátore
 
 Hotových je 18 z 30 dobrovoľných výziev. Proti SAS Necromancerovi stačilo pri pevnom rozdaní desať kôl bez fragmentov. V prvom cykle tím ochránil označeného hrdinu a zničil záznam, v druhom zastavil už samotné označenie.
@@ -178,4 +184,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.2g · Meeting Puppeteer.** Overiť hlasovanie, povinnú účasť a obranu proti námietke vrátane zmeneného poradia. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.2h · Grand Auditor.** Overiť pamäť dvoch schopností, ochranu dôkazov a uzavretie správy aj pri zmene cyklu. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

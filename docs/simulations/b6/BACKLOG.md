@@ -28,6 +28,7 @@
 - [x] **B6.2d · Dashboard Colossus** [Skúšky](dashboard-challenges.test.mjs) potvrdili rozlíšenie zásahu kryštálu, jeho opravy a zániku po porážke bossa. Pri meraní porovnať rozdelenie štítu podľa zostavy.
 - [x] **B6.2e · Query Architect** [Skúšky](query-challenges.test.mjs) potvrdili obidva podiely INNER JOIN, hranicu 8 bodov pri DELETE a poradie akcií pri ROLLBACK. V B7 porovnať využitie náhradných podmienok aj proti bossom bez štítu.
 - [x] **B6.2f · SAS Necromancer** [Skúšky](sas-challenges.test.mjs) potvrdili ochranu pred priamym zásahom aj pri strate HP z opakovania a odstránenie jedného či oboch záznamov. V B7 zmerať dostupnosť druhého cyklu.
-- [ ] **B6.2g · Meeting Puppeteer** Overiť hlasovanie, povinnú účasť a obranu proti námietke vrátane zmeneného poradia.
-- [ ] **B6.2 · 18/30** Zostáva 12 výziev podľa [pravidiel](../../BALANS_2.0.md#fragmenty-a-výzvy). Pri každom bossovi overiť prvý priechod, súbeh účinkov, remízu, jednorazové prevzatie a návrat bez posunu kampane a opakovania bežných odmien.
+- [x] **B6.2g · Meeting Puppeteer** [Skúšky](meeting-challenges.test.mjs) potvrdili obe poradia programu aj spojenie prenosu s opravou štítu a Dashboardom. V B7 zmerať, ako často sa oplatí vzdať sa kvóra.
+- [ ] **B6.2h · Grand Auditor** Overiť pamäť dvoch schopností, ochranu dôkazov a uzavretie správy aj pri zmene cyklu.
+- [ ] **B6.2 · 21/30** Zostáva 9 výziev podľa [pravidiel](../../BALANS_2.0.md#fragmenty-a-výzvy). Pri každom bossovi overiť prvý priechod, súbeh účinkov, remízu, jednorazové prevzatie a návrat bez posunu kampane a opakovania bežných odmien.
 - [ ] **Odovzdanie pre B7** Overiť zdroj ID kampane a ukladanie výsledkov v poradí. Po dokončení B6 pripraviť `ODOVZDANIE.md` a porovnanie vetiev pre hlavného agenta.

@@ -9,6 +9,7 @@ import {inboxChallenges, evaluateInbox} from './inbox-challenges.mjs'
 import {dashboardChallenges, evaluateDashboard} from './dashboard-challenges.mjs'
 import {queryChallenges, evaluateQuery} from './query-challenges.mjs'
 import {sasChallenges, evaluateSas} from './sas-challenges.mjs'
+import {meetingChallenges, evaluateMeeting} from './meeting-challenges.mjs'
 
 const rules = new Map([
   ['hydra', {goals: hydraChallenges, evaluate: evaluateHydra}],
@@ -16,7 +17,8 @@ const rules = new Map([
   ['inbox', {goals: inboxChallenges, evaluate: evaluateInbox}],
   ['dashboard', {goals: dashboardChallenges, evaluate: evaluateDashboard}],
   ['query', {goals: queryChallenges, evaluate: evaluateQuery}],
-  ['sas', {goals: sasChallenges, evaluate: evaluateSas}]
+  ['sas', {goals: sasChallenges, evaluate: evaluateSas}],
+  ['meeting', {goals: meetingChallenges, evaluate: evaluateMeeting}]
 ])
 const owners = new Map([...rules].flatMap(([boss, rule]) => rule.goals.map(g => [g.id, boss])))
 const validId = id => typeof id === 'string' && id.length > 0 && id.trim() === id

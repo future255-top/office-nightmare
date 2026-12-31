@@ -1,5 +1,7 @@
 // Test helpers only. Ordered B6 steps are produced by real B3/B4 transitions.
 import assert from 'node:assert/strict'
+import {cards} from '../b2-cards.mjs'
+import {canUseUltimate, cardCost} from '../b3-abilities.mjs'
 import {bossIds} from './fragments.mjs'
 import {initialLoadout, equipLoadout} from './slots.mjs'
 import {createChallenges, settleChallenges, claimChallenge} from './challenges.mjs'
@@ -98,4 +100,52 @@ export function checkCampaign(story, clear, ids, partial) {
   assert.throws(() => settle(revisit, steps), RangeError)
   assert.throws(() => settle({...revisit, battleId: 'old'}, replay), RangeError)
   assert.throws(() => settle(story, steps.slice(1)), RangeError)
+}
+
+// Reproducible five-card opening deals for Meeting and Auditor. B7 normally
+// supplies the affordable speakers or the ordered record of committed casts.
+const library = new Map(cards.map(c => [c.key, c]))
+const owner = key => key === '!0' ? 0 : party.indexOf(library.get(key).heroId)
+export function playRounds(setup, model, rounds) {
+  function deal(keys) {
+    const pool = [...new Set([...keys.filter(k => k !== '!0'), ...'avdgup'])]
+    return {hand: pool.slice(0, 5), pile: pool.slice(5)}
+  }
+  const run = battle(setup, model, deal(rounds[0]))
+  for (const [i, keys] of rounds.entries()) {
+    const actions = []
+    const effects = {}
+    for (const key of keys) {
+      const {heroes, opening} = run.current
+      const slot = owner(key)
+      if (model.meeting) {
+        const ready = heroes.hand.filter(k => cardCost(heroes, k) <= heroes.energy).map(owner)
+        party.forEach((id, j) => { if (canUseUltimate(heroes, id)) ready.push(j) })
+        run.current.opening = model.speak(opening, slot, [...new Set(ready)])
+      }
+      const tier = library.get(key)?.tiers.I
+      const n = tier?.value
+      if (key === 'g') run.cast(key, ...party.map(id => shield(id, n)))
+      else if (key === 'A' || key === 'v') {
+        run.cast(key, shield('aegis', n))
+        if (key === 'A') effects.redirect = 0
+      } else if (key === 'w') {
+        run.cast(key)
+        run.current.opening.weak = true
+        effects.weakPower = n
+      } else if (key === '!0') run.cast(key)
+      else {
+        assert.ok(['a', 'd', 'u', 'p'].includes(key))
+        if (key === 'p') effects.perBlock = 4
+        const bonus = key === 'd' && heroes.team[0].shield ? tier.params.shieldBonus : 0
+        run.cast(key, hit(n + bonus))
+      }
+      actions.push({key, owner: slot})
+      if (!run.current.heroes.boss) return run.steps
+    }
+    if (model.auditor) effects.actions = actions
+    const step = run.impact(effects, deal(rounds[i + 1] ?? []))
+    if (!step.opening) break
+  }
+  return run.steps
 }
