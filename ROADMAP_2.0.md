@@ -2,9 +2,9 @@
 
 ## Schválený plán z 31. 12. 2026
 
-**Pokračovať [B3.1](BACKLOG.md#b3).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. Ďalej určiť pasívky a ulti bez prenosu do klienta. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+**Pokračovať [B3.2](BACKLOG.md#b3).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívok a 10 ulti v simulátore. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
-**Súbežná práca.** Na `v2-3d` pokračuje B3.1 → B3.2. Na `b4-bosses` sa samostatne pripravuje [model útokov a fáz B4.1](docs/simulations/b4/README.md). Po oboch častiach nasleduje spoločné porovnanie B4.2. Hráčske dáta ostávajú bez zmeny.
+**Súbežná práca.** Na `v2-3d` pokračuje B3.2. Na `b4-bosses` sa samostatne pripravuje [model útokov a fáz B4.1](docs/simulations/b4/README.md). Po oboch častiach nasleduje spoločné porovnanie B4.2. Hráčske dáta ostávajú bez zmeny.
 
 Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 
@@ -50,6 +50,7 @@ Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvis
 
 - Oddeliť schválený návrh, implementáciu, výsledok testu a nasadenie. Nevyrábať celý backlog v jednom kroku.
 - Pred zásahom záloha. Po podbloku testy a opakovaná kontrola v kontexte hry. Zapísať výsledok, neoverené miesta a ďalší krok. Pridať commit.
+- Po poslednom overenom podbloku každého hlavného bloku priložiť [súhrn pre používateľa](AGENTS.md#súhrn-po-dokončení-hlavného-bloku) s tabuľkami, posunom oproti minulému stavu a ďalšou prácou.
 - Zachovať existujúci engine, príbeh 8A, súkromie podkladov, poradie záchran v uloženiach a samostatný playtest 1.x. Dizajn z 01 a ovládanie z R6 majú prednosť pred staršími variantmi.
 - Rozsah B zahŕňa model všetkých 10 súbojov. Rozsah výroby Q sa sústredí na prvé dve kapitoly. Poradie nasadenia sa určí osobitne.
 

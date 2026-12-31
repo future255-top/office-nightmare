@@ -4,7 +4,7 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B10 → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). Ďalej nasleduje [B3.1](BACKLOG.md#b3) v simulátore. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B10 → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). Dokončený je aj [model schopností B3.1](docs/BALANS_2.0.md#b31). Ďalej nasleduje [B3.2](BACKLOG.md#b3) v simulátore. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 

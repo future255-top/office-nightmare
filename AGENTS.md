@@ -11,6 +11,14 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 - Cieľom je 01 iba pri prvom otvorení → menu, ďalšie prehratie iba cez Postup. Nová hra → 02. Bežné odmeny zjednotiť v Medzičase. Kuchynka ostáva po 3., 6. a 9. výhre. Bubliny patria výhradne do boja, pri príbehových scénach zachovať 8A.
 - Pracovať po malých podblokoch. Pred úpravou záloha, po nej testy, aktualizácia `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md`, `CHANGELOG.md` a commit. Pri súbehu skontrolovať novší stav vetvy, zmeny iných neprepisovať.
 
+### Súhrn po dokončení hlavného bloku
+
+Po uzavretí každého hlavného bloku (napríklad B3 po B3.1 aj B3.2, potom B4, B5 alebo Q1) automaticky prilož používateľovi v slovenčine prehľad v rovnakom formáte ako po B2.3. Pri čiastkovom kroku stačí stručný výsledok. Súhrn celej hry pripraví hlavný chat po overení a začlenení práce z oboch vetiev, ktorá patrí do daného bloku.
+
+- V tabuľke obsahu uveď vytvorené množstvo, cieľ, percentá a zmenu od posledného súhrnu. Rozlišuj návrh, simulátor, hrateľnú verziu a nasadenie.
+- V tabuľke kvality ukáž stav systémov, otvorené chyby a čo ešte nebolo overené. Pri aktívnom pláne prepočítaj splnené úlohy Q0, B1–B10 a Q1–Q14 z aktuálneho backlogu bez archívu. Podiel úloh má inú výpovednú hodnotu ako podiel hrateľnej kampane.
+- Pridaj výsledky testov, odkazy na overené commity, stav nasadenia, rozdelenie práce medzi chatmi a najbližší krok. Prípadný celkový odhad vývoja označ ako odhad a vysvetli jeho základ. Zaznamenaj aktuálne počty do `CURRENT_STATE.md` a históriu porovnania do `PROGRESS_2.0.md`.
+
 ## 2026-12-30 – 8A.2 · Hráčske vydanie 21.0
 
 Povolené vydanie siaha po druhú odmenu. Hráčsky vstup je `v2/campaign/main.mjs`. Základom ďalších blokov je [v21.0](docs/PWA_V21.md), nie testovacie vstupy z v20 a predchádzajúcich verzií. Diagnostiku a dočasné pozície nechaj mimo hry. Pre Aegis použi súkromné `ref/ten.png`, `ref/greya.png` a `ref/masters.png`. Pri úniku platí samostatný `ref/escape21.png` namiesto starého políčka B1. Skontrolovať aj úseky po súboji. Súkromné médiá zostávajú v archívoch. Ďalšie postavy v zálohe nezaraďuj do zostavy na základe samotného zobrazenia profilu.

@@ -4,7 +4,7 @@ Fantasy kartové RPG v kancelárskom prostredí. Aktuálna vetva [v2-3d](https:/
 
 ## Kde pokračovať
 
-**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. **Najbližšia úloha** je [B3.1 · pasívky a ulti](BACKLOG.md#b3). Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) sú na vývojovej vetve overené. [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
+**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. **Najbližšia úloha** je [B3.2 · dvojice a trojice](BACKLOG.md#b3). Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) sú na vývojovej vetve overené. [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
 
 | Potrebujem | Otvorím |
 |---|---|

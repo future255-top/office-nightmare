@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B3.1 · Pasívky a ulti
+
+[Simulátor schopností](docs/simulations/b3-abilities.mjs) vyhodnocuje 10 pasívok a 10 ulti. Všetky štyri hrateľné sady sme porovnali s bojovým enginom. Šesť sád je pracovný návrh. Prešlo 32/32 nových skúšok, celkovo 68/68 testov B1–B3, 198/198 testov hry aj samostatný test kampane. Ďalej [B3.2](BACKLOG.md#b3) preverí dvojice a trojice. Po každom celom bloku nasleduje tabuľkový súhrn podľa [pravidiel projektu](AGENTS.md).
+
 ## 2026-12-31 · Súbežná práca na B3 a B4.1
 
 Hlavný chat pokračuje v [B3.1](BACKLOG.md#b3) na `v2-3d`. Vedľajší chat má [samostatnú vetvu a zadanie B4.1](docs/simulations/b4/README.md) od Hydry. [Prehľad rozsahu](CURRENT_STATE.md#rozsah-k-31-12-2026-po-b23) počíta 8 z 50 splnených úloh aktívneho plánu. Stav hry sa rozdelením práce nemení.

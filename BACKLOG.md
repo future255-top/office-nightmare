@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [B3.1](#b3)** určí spúšťače, poradie a limity pasívok a ulti. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Najbližší krok [B3.2](#b3)** preverí 45 dvojíc a 120 trojíc. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -37,7 +37,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia)**
 
-- [ ] **B3.1** Určiť spúšťače, poradie a limity 10 pasívok a 10 ulti. Vyskúšať samostatné použitie, pád spojenca a zmenu cieľa.
+- [x] **B3.1** Určiť spúšťače, poradie a limity 10 pasívok a 10 ulti. Vyskúšať samostatné použitie, pád spojenca a zmenu cieľa. [Overené v simulátore](docs/BALANS_2.0.md#b31).
 - [ ] **B3.2** Skontrolovať 45 dvojíc a 120 trojíc. Pri hre odlíšiť teoreticky možné a aktuálne oprávnené zostavy.
 
 ### B4

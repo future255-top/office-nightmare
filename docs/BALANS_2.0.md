@@ -67,6 +67,25 @@ Veštba v profile Oracle stojí 1 energiu. Putá pri kliatbe štít obídu a pon
 - Nastaviť spoločný zdroj pravidiel pre simuláciu, hru, vysvetlenia, náhľady, výmenu, záchranu a archív. Hodnoty nezapekať do videí. Zmenené karty musia aktualizovať všetky miesta, kde ich hráč vidí.
 - Kontrolný variant zachováva trojicu, tri aktívne karty na člena, päť kariet na začiatku ťahu podľa dostupnosti, štyri energie pred modifikátormi, nabitie ulti 6/6 a jednu tímovú ulti za dve energie na súboj. Historické alternatívy viesť oddelene.
 
+### B3.1
+
+[Model schopností](simulations/b3-abilities.mjs) používa identity B1 a ceny B2. Bežná karta odovzdá svoje vyhodnotené základné účinky v poradí. Výber kariet a rozpis útokov bossa sú vstupy, ktoré neskôr dodá B7. Náhľad nemení pôvodný stav. Na potvrdenie treba živého hrdinu, živého bossa, spoločných 6/6 a aspoň 2 energie. Bod pribudne za skutočne zaplatenú energiu bežnej karty. Nabitie sa prenáša medzi ťahmi do prvej tímovej ulti, potom už nepribúda.
+
+| Hrdina | Spustenie a limit pasívky | Poradie účinkov ulti |
+|---|---|---|
+| Chronos | +1 po jeho platenej karte, ak po vrátení energie zostala nula | 14 + 4 za každého iného hrdinu, ktorý už v tomto ťahu hral. Najviac 22. |
+| Aegis | Aspoň jeden úplný blok nenulového zásahu dá živej Aegis štít 1 na začiatku ďalšieho ťahu | Všetkým živým štít 8. Po zásahoch odraz polovice celkovo pohltenej škody nadol, najviac 8, aj pri páde posledného hrdinu. |
+| Ember | +1 k prvej spálenej dávke za ťah vrátane odpálenia | Útok 12, potom dve dávky po 4. Najviac štyri bez vytlačenia skorších. |
+| Elixir | Prvý skutočne vyliečený pri karte alebo ulti podľa poradia tímu dostane na začiatku ďalšieho ťahu 1 HP, iba ak prežije | Každému živému až 8 HP, potom prebytok na štít do 5 na osobu. |
+| Oracle | Štít 2 po prvom úspešnom dobere navyše za ťah | Najviac dve karty do limitu 7. Prvá je tento ťah o 1 lacnejšia, najmenej za nulu. Pri nemožnom dobere je ulti nedostupná. |
+| Hex | Prvá kliatba v ťahu spôsobí 1 cez štít | Útok 10. Pri aktívnej kliatbe aj polovica posledného priameho zásahu bežnej karty v boji pred blokom, nadol. Bez uloženého zásahu iba 10. |
+| Aurora | Na začiatku každého tretieho ťahu po odloženom liečení doplní 2 HP živému s najväčším počtom chýbajúcich HP | Každému živému 5 HP. Iba v nasledujúcom ťahu +1 energia. |
+| Volt | Druhá karta Volt v ťahu pridá raz zásah za 3 bez ohľadu na počet úderov karty | Tri údery po 6. Posledný za 12 len pri rozbití existujúceho štítu prvým zásahom. |
+| Nexus | Prvý kladný štít inému živému v ťahu dá Nexus štít 2 | Všetkým živým štít 6, potom 6 HP živému s najmenej HP. |
+| Nox | +2 k prvému zásahu v ťahu, pred ktorým boss nemá štít, vrátane ulti | Cez štít za 15, pod polovicou HP pred úderom za 20. Kontrola pasívky prebehne pred zásahom. |
+
+Štyri hrateľné sady porovnávajú [testy s v21](simulations/b3-v21.test.mjs). Zostávajúcich šesť je označených ako pracovný návrh. Pri rovnosti rozhoduje poradie v zostave. Automatický cieľ určuje aktuálny stav pri potvrdení. Odložené liečenie má pevný cieľ, po jeho páde zaniká. Horenie predchádza útoku bossa. Smrteľné horenie útok zruší. [Skúšky pravidiel](simulations/b3-abilities.test.mjs) zahŕňajú aj osamoteného hrdinu. Nepotvrdzujú vyváženie celej kampane.
+
 ## Bossovia
 
 B4 určí pre každého HP, útoky, výber cieľa, avízo pred akciou, cyklus, prechody fáz, obranu hráča, prerušenia a výsledok súboja. Poradie vychádza zo [scenára](8A_SCENAR_KAMPANE.md) a [prehľadu bossov](../BOSSES.md). Percentá sú cieľové pásma pre **prvý pokus priemerného hráča**, ktoré treba overiť aj s ľuďmi. Obtiažnosť rastie cez rozhodnutia. Siedmy boj môže po šiestom poskytnúť vydýchnutie.

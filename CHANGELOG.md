@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B3.1 · Schopnosti v simulátore
+
+- Pridané pravidlá desiatich pasívok a desiatich ulti, spoločné nabíjanie, aktívne a odložené účinky. Šesť rezerv zostáva na meranie.
+- Pridaných 32 testov vrátane porovnania so štyrmi zostavami v21. Hráčske súbory ostali bez zásahu.
+- Po každom uzavretom hlavnom bloku dostane používateľ tabuľkový prehľad obsahu, kvality a aktuálneho plánu.
+
 ## 2026-12-31 · Oddelenie práce na hrdinoch a bossoch
 
 - [Rozdelenie práce](docs/simulations/b4/README.md) medzi `v2-3d` a `b4-bosses` vrátane pravidiel zápisu, testovania a odovzdania.

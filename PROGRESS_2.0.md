@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B3.1 · Poradie a limity schopností
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b3-1-91f8ebc) · [Pravidlá](docs/BALANS_2.0.md#b31) · [Skúšky](docs/simulations/b3-abilities.test.mjs) · [Porovnanie s v21](docs/simulations/b3-v21.test.mjs)
+
+Model pokrýva 10 pasívok, 10 ulti a spoločné nabitie. Pri náhľade zachová pôvodný stav. Pri potvrdení znovu overí živých účastníkov. Skúšky zahŕňajú jednotlivcov, pád spojenca, zmenu cieľa, hranice štítu a energie aj prechod medzi ťahmi.
+
+V štyroch zostavách sme pri troch voľbách ulti, s celým tímom aj po páde spojenca, porovnali 24 situácií pred útokom bossa a po ňom. Všetky sa zhodli s bojovým enginom. Šesť rezerv má pracovné pravidlá. Účinky bežných kariet, poradie doberania a zásahy bossa sú vstupy do tejto časti simulácie. Celý priebeh partie zostáva na B7.
+
+Prešlo 32/32 skúšok B3.1, 68/68 vrátane B1–B2, 198/198 testov hry aj `node v2/campaign/test.mjs`. Živá hra ani B4.1 sa nemenili. Ďalej [B3.2](BACKLOG.md#b3). Po uzavretí B3 porovnať stav s [východiskom po B2.3](CURRENT_STATE.md#rozsah-k-31-12-2026-po-b23).
+
 ## 2026-12-31 · Pridelenie práce na modeloch bossov
 
 [Záloha pred rozdelením](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-split-823ee11) · [Zadanie B4.1](docs/simulations/b4/README.md) · [Stav hry](CURRENT_STATE.md)
