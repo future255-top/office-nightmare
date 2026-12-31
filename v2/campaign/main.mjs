@@ -1,4 +1,5 @@
 import {install} from '../live/campaign-controller.mjs'
+import {passiveLabel,passivesLabel} from '../live/guide.mjs'
 import {heroes,prize,nextTeam,context,retryRun} from '../live/combat.mjs'
 import {tradable} from '../../docs/simulations/k15-rules.mjs'
 import {info,card,order,rescuable} from './catalog.mjs'
@@ -129,7 +130,7 @@ function guide(){layer('guide',`${header('Ako hrať','Príručka pre súboj')}
  ['Ťah a energia','Vyber kartu a potom jej cieľ na bojisku. Cena v rohu karty určuje spotrebu energie. Ťah môžeš ukončiť aj so zvyškom energie.'],
  ['Zámer bossa','Hore vidíš, komu hrozí zásah. Pri útoku na celý tím ochráň každého. Nevyužitý štít na konci ťahu zaniká.'],
  ['Ultimátna schopnosť','Spoločný ukazovateľ napĺňa celý tím. Po nabití potrebuješ ešte 2 energie. Otvor Ulti, vyber hrdinu a označ cieľ.'],
- ['Pasívne schopnosti','Pôsobia automaticky. Tlačidlom Pasívky počas súboja otvoríš podmienky pre svoju trojicu.'],
+ [passivesLabel,`Spúšťajú sa automaticky. V boji ťukni na „${passivesLabel}“ a pozri si, kedy sa aktivujú.`],
  ['Záchrana a odmena','Kryštál vyberáš v prológu. Po výhre môžeš vylepšiť kartu alebo jednu vymeniť. Práve zachránená postava môže nastúpiť až do ďalšieho boja.'],
  ['Postup','Hra sa ukladá po každej zahranej karte. Opakovanie filmu v časti Postup nezmení priebeh hry ani odmeny.']
  ].map(([h,t],i)=>`<article><b>0${i+1}</b><h2>${h}</h2><p>${t}</p></article>`).join('')}</div>`,home)}
@@ -164,13 +165,13 @@ function profile(name,back,focus='passive'){
  subject=name;profileBack=back
  const h=info(name),locked=!unlocked(name),i=heroes.findIndex(a=>a.name===name)
  const free=state?.rescued.includes(name)&&!locked&&state.seen.includes('free'+(state.rescued.indexOf(name)+1))
- let text=focus==='passive'?`<h2>${h.passive}</h2><p class="meta">Pasívna schopnosť</p><p>${h.trigger}</p>`:focus==='ult'?`<h2>${h.title}</h2><p class="meta">Ultimátna schopnosť　·　2 ⚡　·　Plne nabité Ulti</p><p>${h.effect}</p>`:detail(h.deck[+focus])
+ let text=focus==='passive'?`<h2>${h.passive}</h2><p class="meta">${passiveLabel}</p><p>${h.trigger}</p>`:focus==='ult'?`<h2>${h.title}</h2><p class="meta">Ultimátna schopnosť　·　2 ⚡　·　Plne nabité Ulti</p><p>${h.effect}</p>`:detail(h.deck[+focus])
  let active=i>=0&&state&&!locked?Path.equipment(state,i):null
  let idx=active&&active.find(d=>d.key===h.deck[+focus]?.key)
  if(idx)text+=`<small>V balíku · ${idx.rank===2?'II':'I'}</small>`
  layer('profile',`${header(name,(locked?'Zamknuté　·　':!h.action?'V zálohe　·　':back===award?'Oslobodená　·　':'')+h.job)}
  <div class="bio" style="--tone:${h.color}"><aside style="--portrait:url(${art(name)})">${heroPic(name)}${back===award?frame('back','Vybrať odmenu',true):free||preview?frame('viewFree','Prehrať záchranu'):''}</aside>
- <article><div class="tabs">${btn('skill:passive','Pasívka','pill '+(focus==='passive'?'active':''))}${btn('skill:ult','Ulti','pill '+(focus==='ult'?'active':''))}
+ <article><div class="tabs">${btn('skill:passive',passiveLabel,'pill '+(focus==='passive'?'active':''))}${btn('skill:ult','Ulti','pill '+(focus==='ult'?'active':''))}
  <span>${!h.action?'Pripravovaná sada':locked?'Náhľad schopností':'Schopnosti'}</span></div>
  <div class="deck">${h.deck.map((d,k)=>tile(d,'skill:'+k,'',+focus===k)).join('')}</div>
  <div class="description" aria-live="polite">${text}</div>

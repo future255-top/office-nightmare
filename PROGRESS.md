@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Názov pasívnej schopnosti
+
+V profile hrdinu sa používa **Pasívna schopnosť**, pre tím v návode a súboji **Pasívne schopnosti**. [Pravidlo](AGENTS.md) platí aj pre budúce obrazovky. [Test rozhrania](v2/campaign/test-passive-browser.cjs) prešiel na troch rozlíšeniach. Súkromná 21.0 ostáva bez zmeny. Pokračovať prípravou kontrolných rozdaní pre [B4.2](BACKLOG.md#b4).
+
 ## 2026-12-31 · B3 dokončený v simulátore
 
 Po [B3.1](https://github.com/future255-top/office-nightmare/commit/80b9a5ad5c1cf076babd6d5dbb121baa398a389a) prešli [skúšky zostáv B3.2](docs/simulations/b3-parties.test.mjs). Všetkých 45 dvojíc a 120 trojíc sme preverili aj v rôznom poradí a po páde spojenca. Výber pred Keeperom sa v 49 scenároch zhoduje s kampaňou.

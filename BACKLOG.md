@@ -35,9 +35,9 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 ### B3
 
-**[Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia)**
+**[Pasívne schopnosti, ulti a súhra](docs/BALANS_2.0.md#hrdinovia)**
 
-- [x] **B3.1** Určiť spúšťače, poradie a limity 10 pasívok a 10 ulti. Vyskúšať samostatné použitie, pád spojenca a zmenu cieľa. [Overené v simulátore](docs/BALANS_2.0.md#b31).
+- [x] **B3.1** Určiť spúšťače, poradie a limity 10 pasívnych schopností a 10 ulti. Vyskúšať samostatné použitie, pád spojenca a zmenu cieľa. [Overené v simulátore](docs/BALANS_2.0.md#b31).
 - [x] **B3.2** Skontrolovať 45 dvojíc a 120 trojíc. Pri hre odlíšiť teoreticky možné a aktuálne oprávnené zostavy. [Overené v simulátore](docs/BALANS_2.0.md#b32).
 
 ### B4
@@ -105,6 +105,8 @@ B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu]
 - [ ] **Q2.1** Vyrobiť funkčný katalóg R6. Zjednotiť písma, mobilnú mierku, farby s ikonami, rámy, stavy tlačidiel, panely, dialógy, navigáciu a systémové Späť.
 - [ ] **Q2.2** Overiť diakritiku, dlhé texty, prsty, bezpečné okraje, čitateľnosť a vzhľad bojových bublín.
 
+Schválené názvy v rozhraní sú **Pasívna schopnosť** a **Pasívne schopnosti**. V kampani ich už kontroluje [dotyková skúška](v2/campaign/test-passive-browser.cjs). Pri Q2, Q6, Q7, Q9 a Q11 preveriť názov aj v nových prvkoch, výučbe a scénach.
+
 ### Q3
 
 **[Úvod a živé menu](docs/KVALITA_2.0.md#q3-spustenie-a-menu)**
@@ -131,7 +133,7 @@ B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu]
 
 **[Súboje, náhľady a humor](docs/KVALITA_2.0.md#q6-čitateľnosť-súboja)**
 
-- [ ] **Q6.1** Vylepšiť kontaktné tiene, postoje, odozvu, kotvy efektov a výber cieľa. Stabilizovať ruku a zväčšiť detaily kariet, ulti a pasívok.
+- [ ] **Q6.1** Vylepšiť kontaktné tiene, postoje, odozvu, kotvy efektov a výber cieľa. Stabilizovať ruku a zväčšiť detaily kariet, ulti a pasívnych schopností.
 - [ ] **Q6.2** Ukázať prerušenie 18/18, čistú energiu, bloky, odraz, horenie, kombinácie, očakávanú ujmu, Nadčas a držiteľa Podpisu ešte pred použitím.
 - [ ] **Q6.3** Zaviesť [situačné bubliny](docs/KVALITA_2.0.md#hlášky-v-boji) bez nových scén. Prvú výmenu pri návrate ku Keeperovi overiť s rôznymi zostavami. Viesť zásobník 15–25 situácií na bossa, v bežnom boji najviac 2–3 výmeny. Strážiť tón, dostupnosť hovoriaceho, kolízie a opakovanie.
 
@@ -167,7 +169,7 @@ B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu]
 
 **[Profily a Postup](docs/KVALITA_2.0.md#q11-postup-a-profily)**
 
-- [ ] **Q11.1** Prepracovať portréty a profily vrátane úrovní, aktívneho balíka a stavu zálohy. Oddeliť Cestu, Väzenia a archív. Jasne ukázať koniec dostupnej časti a možnosť doplniť výzvy.
+- [ ] **Q11.1** Prepracovať portréty a profily vrátane pasívnej schopnosti, úrovní, aktívneho balíka a stavu zálohy. Oddeliť Cestu, Väzenia a archív. Jasne ukázať koniec dostupnej časti a možnosť doplniť výzvy.
 
 ### Q12
 

@@ -1,4 +1,5 @@
 import {action,cards,outcome,finish,context,over,names,heroes,byKey} from './combat.mjs'
+import {passivesLabel} from './guide.mjs'
 
 import {display,W,H} from './display.mjs'
 import {memberAt,bindBoard,handTap,takePending,ultiTap,queueEnd} from './input.mjs'
@@ -55,7 +56,8 @@ export function install({packed,book,audio,full,store,back,onWin,retry,settings,
  // One native control shared by both renderers. No panel, game pause,
  // target change or per-frame layout work when inspecting a passive.
  const passives=el('aside',wrap,null,'passives20')
- const toggle=btn(passives,'Pasívky',()=>setDetails(details.hidden))
+ const toggle=btn(passives,passivesLabel,()=>setDetails(details.hidden))
+ toggle.setAttribute('aria-label',passivesLabel)
  const details=el('div',passives,null,'passiveList20')
  details.id='passiveList20'
  toggle.setAttribute('aria-controls',details.id)

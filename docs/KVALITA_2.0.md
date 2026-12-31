@@ -4,6 +4,8 @@
 
 **Schválené 31. 12. 2026.** Prológ č. 1 V4 R4 je výtvarnou a filmovou referenciou. Menu R6 je základ spoločných ovládacích prvkov. Zachovať [scenár](8A_SCENAR_KAMPANE.md), pôvodné identity a fungujúce mechaniky. Nevyhovujúci výstup vyrobiť znova podľa originálu. Samotné prefarbenie, filter či ďalšia dekorácia nestačia.
 
+**Názvoslovie.** V profile zobraz „Pasívna schopnosť“, v zozname pre tím „Pasívne schopnosti“. Pracovnú skratku vynechaj aj v príručke, výučbe, odmenách a scénach. Po každej zmene štýlu over dlhší názov v oboch vykresleniach boja a v profile zamknutého aj odomknutého hrdinu.
+
 ## Kritériá prijatia
 
 Cieľ je **aspoň 9,5/10 v každej oblasti osobitne**, bez otvorených kritických a závažných chýb. Hodnotenie 4,5+ na Google Play je ambícia. Výsledok kontroly musí obsahovať podklady. Chýbajúci test označiť ako neoverený.
@@ -13,7 +15,7 @@ Cieľ je **aspoň 9,5/10 v každej oblasti osobitne**, bez otvorených kritický
 | Obraz a animácie | Predloha vedľa výstupu aj oboch susedných záberov. Kontrola celého tela vrátane prstov, rekvizít, perspektívy, pozadia a medziľahlých snímok. |
 | Dej a réžia | Divák vie, kto čo urobil a prečo, okrem zámerne odložených odhalení. Sedí smer, poloha, výraz, zranenie, čas na čítanie a prechod k ovládaniu. |
 | Menu, navigácia a mobil | Rovnaké komponenty, slovenská diakritika, čitateľnosť bez priblíženia, dostatočné plochy dotyku. Späť, pauza, preskočenie a návrat bez straty stavu. |
-| Súboje a výučba | Cena, cieľ, náhľad, výsledok, pasívka a ulti sú zhodné. Dôležitý následok sa dá predvídať pred potvrdením. Rady rešpektujú aktuálnu ruku. |
+| Súboje a výučba | Cena, cieľ, náhľad, výsledok, pasívna schopnosť a ulti sú zhodné. Dôležitý následok sa dá predvídať pred potvrdením. Rady rešpektujú aktuálnu ruku. |
 | Postup a odmeny | Všetkých sedem volieb, porážky, remízy, vyradenie, výmeny, prerušenie a obnova. Žiadne slepé vetvy, duplicitné účinky či stratené odmeny. |
 | Zvuk | Posluch na zariadení, nadväznosť, časovanie, uložená hlasitosť, stíšenie a ticho. |
 | Výkon a stabilita | Čas do hry, trhanie, odozva, náročné ulti, pamäť a dlhšia relácia. Cieľ 60 FPS pri bežnom hraní na cieľovom mobile. Overiť aj obmedzenie pohybu, offline, nedostatok miesta a návrat z pozadia. |
@@ -73,10 +75,10 @@ Po 0 HP odstrániť avízo hrozby, nespúšťať ďalšie nabíjanie ani radostn
 ## Q6 Čitateľnosť súboja
 
 - Výraznejšie kontaktné tiene, odrazy a odozva zásahov, stabilné chodidlá, zranenie v postoji, odlišné reakcie na spoločný zásah a prirodzený návrat do postoja. Zachovať [zdieľané pohyby a kotvy](A45B_ANIMACIE.md).
-- Stlmiť neaktívne kruhy. Oprávnené ciele rozsvietiť, vybratý cieľ odlíšiť jemnou polygonálnou žiarou a očakávaným účinkom. Zväčšiť označenú kartu, vysunúť detail a uvoľniť priestor pre text na mobile. Panel pasívok nesmie zakryť rozhodujúce údaje. Stabilizovať ruku pri rýchlych vstupoch.
+- Stlmiť neaktívne kruhy. Oprávnené ciele rozsvietiť, vybratý cieľ odlíšiť jemnou polygonálnou žiarou a očakávaným účinkom. Zväčšiť označenú kartu, vysunúť detail a uvoľniť priestor pre text na mobile. Panel pasívnych schopností nesmie zakryť rozhodujúce údaje. Stabilizovať ruku pri rýchlych vstupoch.
 - **Ukončiť ťah** zreteľne odlíšiť počas animácie. Prijať nanajvýš jeden viditeľne čakajúci príkaz alebo ukázať neaktívny stav. Nikdy stratený dotyk na svietiacom aktívnom tlačidle.
 - Ukázať, koľko štítu chýba, zásahy po ochrane, hroziaci pád a zmenu zámeru ešte pred použitím karty. Ochrana dát ukáže priebežne napríklad 7/18, 10/18, 18/18 a „Prerušené“. Pri Nadčase porovnať zostávajúcu energiu a nulu. Pri Podpise ukázať budúceho držiteľa, dodatočných 8 aj konečnú ujmu každého. Označiť začiatok druhej fázy.
-- Poistku rozložiť na základ, počet plných blokov a odplatu. Odraz Aegis zobraziť zvlášť, polovica pohlteného poškodenia, najviac 8 v kontrolnom variante. Pasívke Aegis stačí aspoň jeden úplne pokrytý kladný zásah, ak Aegis prežije. Požičaný čas ukáže čistý zisk aj ďalší ťah. Úder štítom prepočítať podľa vlastného štítu. Oddeliť priamy zásah Súčtu od odpálených dávok a ukázať ostávajúce horenie. Vysvetliť aj pasívky, ulti a bonus Časovej ozveny.
+- Poistku rozložiť na základ, počet plných blokov a odplatu. Odraz Aegis zobraziť zvlášť, polovica pohlteného poškodenia, najviac 8 v kontrolnom variante. Pasívnej schopnosti Aegis stačí aspoň jeden úplne pokrytý kladný zásah, ak Aegis prežije. Požičaný čas ukáže čistý zisk aj ďalší ťah. Úder štítom prepočítať podľa vlastného štítu. Oddeliť priamy zásah Súčtu od odpálených dávok a ukázať ostávajúce horenie. Vysvetliť aj pasívne schopnosti, ulti a bonus Časovej ozveny.
 
 ## Q7 Výučba
 
@@ -128,7 +130,7 @@ Obe filmové časti vyrobiť nanovo. Zachovať dialógy, schválený dizajn boss
 
 Oddeliť **Cestu** cez bossov od **Väzení** so siedmimi kryštálmi, menami, stavom a aktuálnym cieľom. Zachovať správnu jednotlivú vetvu mapy. Počet ohrozených osôb 3 → 4 a Evakuácia 3/3 majú odlišný význam a grafiku. V Postupe sprístupniť archív a chýbajúce výzvy. Pri konci druhej kapitoly v rozpracovanom vydaní jasne pomenovať dostupný rozsah, ukázať 2/7 a zachovať uloženie.
 
-Profily vyrobiť nanovo s prednými portrétmi, bez rozmazaných výplní. Pri mene uviesť úlohu a dostupnosť vrátane zálohy. Zobraziť pasívku s podmienkou, tri základné karty, výmenu, ulti, aktuálnu úroveň a členstvo v balíku. Odomknutý profil sám osebe neoprávňuje nastúpiť do boja.
+Profily vyrobiť nanovo s prednými portrétmi, bez rozmazaných výplní. Pri mene uviesť úlohu a dostupnosť vrátane zálohy. Zobraziť pasívnu schopnosť s podmienkou, tri základné karty, výmenu, ulti, aktuálnu úroveň a členstvo v balíku. Odomknutý profil sám osebe neoprávňuje nastúpiť do boja.
 
 ## Hlášky v boji
 

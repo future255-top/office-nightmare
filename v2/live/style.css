@@ -75,7 +75,7 @@
 .live14 .passives20{position:absolute;z-index:2;left:1.2%;top:9.55%;text-align:left;touch-action:manipulation;user-select:none;pointer-events:none}
 .live14 .panel14:not([hidden])~.passives20{display:none}
 .live14 .tools15:not([hidden])~.passives20{top:17.65%}
-.live14 .passives20 button{display:flex;align-items:center;justify-content:center;gap:.45cqw;width:11cqw;height:3.75cqw;padding:0;letter-spacing:.045em;font-size:1.32cqw;pointer-events:auto}
+.live14 .passives20 button{display:flex;align-items:center;justify-content:center;gap:.45cqw;width:max-content;height:3.75cqw;padding:0 1.6cqw;white-space:nowrap;letter-spacing:.045em;font-size:1.32cqw;pointer-events:auto}
 .live14 .passives20 button::before{content:'i';border:.1cqw solid currentColor;width:1.35cqw;height:1.35cqw;border-radius:50%;font:bold italic 1.15cqw/1.35cqw Georgia,serif;text-transform:none;text-align:center}
 .live14 .passives20 button[aria-expanded=true]{background-image:var(--r6-hot)}
 .live14 .passives20 button[aria-expanded=true]::before{content:'×';font-style:normal}

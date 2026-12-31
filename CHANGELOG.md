@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · Názvoslovie schopností
+
+- Zjednotená záložka hrdinu a detail na „Pasívna schopnosť“. Návod aj bojové tlačidlo pre trojicu používajú „Pasívne schopnosti“.
+- Tlačidlo sa prispôsobí dĺžke textu. Pribudla kontrola jeho rozmerov, zobrazenia správnej trojice a otvorenia bez zmeny uloženej hry. Bez nasadenia.
+
 ## 2026-12-31 · B3.2 · Všetky dvojice a trojice
 
 - Pridaná enumerácia 45 dvojíc a 120 trojíc v simulátore. Voľby pred súbojom zohľadňujú odomknutie, zdravotný stav a nutný návrat po poslednom boji.

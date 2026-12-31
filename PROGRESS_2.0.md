@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Zjednotenie názvu pasívnej schopnosti
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-passive-label-79b7f4a) · [Spoločné názvy](v2/live/guide.mjs) · [Test rozhrania](v2/campaign/test-passive-browser.cjs)
+
+V profile hrdinu je na záložke aj v detaile „Pasívna schopnosť“. Príručka, tlačidlo pre celú trojicu aj jeho názov pre čítačky obrazovky používajú „Pasívne schopnosti“. Šírka tlačidla sa prispôsobuje textu. Zdieľané pomenovania používa aj starší ovládač tréningu. Identifikátory, pravidlá, ukladanie a balans ostávajú rovnaké.
+
+**Overenie na lokálnej zostave.** Chromium 158, 640 × 360 s náhradným vykreslením, 844 × 390 a 1280 × 720 s Canvas. Na každom rozlíšení všetkých desať profilov vrátane prepnutia z ulti, návod, jednoriadkové tlačidlo, tri správne mená a schopnosti, otvorenie a zatvorenie bez zmeny pozície. Prešli aj prehliadačové skúšky Q0.1 a Q0.2, 198 testov hry, 75 testov B1–B3 a `node v2/campaign/test.mjs`. Grafiku v lokálnej skúške nahradili jednofarebné obrázky. Skúška nepokrýva súkromné filmy, vzhľad originálnych rámov, starší tréning ani fyzický telefón. Bez nasadenia a bez uzavretia Q2 alebo Q6.
+
 ## 2026-12-31 · B3.2 · Výber zostáv a uzavretie B3
 
 [Záloha pred B3.2](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b3-2-80b9a5a) · [B3.1](https://github.com/future255-top/office-nightmare/commit/80b9a5ad5c1cf076babd6d5dbb121baa398a389a) · [Model](docs/simulations/b3-parties.mjs) · [Testy](docs/simulations/b3-parties.test.mjs) · [Pravidlá](docs/BALANS_2.0.md#b32)

@@ -1,5 +1,9 @@
 import {byKey,goal,heroes,prize,outcome} from './combat.mjs'
 
+// One hero in a profile, the full party in combat and in the guide.
+export const passiveLabel='Pasívna schopnosť'
+export const passivesLabel='Pasívne schopnosti'
+
 // Both renderers use the state at the visible hit, never the future turn.
 export const fallenBossLabel=s=>outcome(s)==='draw'?'REMÍZA':s.b?'PORAZENÝ':'PORAZENÁ'
 

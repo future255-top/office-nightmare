@@ -2,7 +2,7 @@
 
 ## Schválený plán z 31. 12. 2026
 
-**Pokračovať [B4](BACKLOG.md#b4).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívok a 10 ulti v simulátore. [B3.2](docs/BALANS_2.0.md#b32) preveril 45 dvojíc, 120 trojíc a výber pred Keeperom. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+**Pokračovať [B4](BACKLOG.md#b4).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívnych schopností a 10 ulti v simulátore. [B3.2](docs/BALANS_2.0.md#b32) preveril 45 dvojíc, 120 trojíc a výber pred Keeperom. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
 **Súbežná práca.** Na `b4-bosses` vedľajší chat po Hydre pokračuje Keeperom v rámci [B4.1](docs/simulations/b4/README.md). Na `v2-3d` hlavný chat pripraví kontrolné rozdania podľa v21 mimo priečinka B4. Spoločné porovnanie B4.2 prebehne po kontrole a začlenení B4.1. Hráčske dáta ostávajú bez zmeny.
 
@@ -23,7 +23,7 @@ Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvis
 | [Q0](BACKLOG.md#q0) | [Stabilita a obnova kampane](docs/AUDIT_21.md) | 3 |
 | [B1](BACKLOG.md#b1) | [Desať hrdinov](docs/BALANS_2.0.md#hrdinovia) | 2 |
 | [B2](BACKLOG.md#b2) | [Karty I–III](docs/BALANS_2.0.md#príklady-tretieho-stupňa) | 3 |
-| [B3](BACKLOG.md#b3) | [Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia) | 2 |
+| [B3](BACKLOG.md#b3) | [Pasívne schopnosti, ulti a súhra](docs/BALANS_2.0.md#hrdinovia) | 2 |
 | [B4](BACKLOG.md#b4) | [Desať bossov](docs/BALANS_2.0.md#bossovia) | 2 |
 | [B5](BACKLOG.md#b5) | [Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas) | 3 |
 | [B6](BACKLOG.md#b6) | [Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy) | 2 |

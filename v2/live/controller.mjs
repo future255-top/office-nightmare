@@ -1,6 +1,7 @@
 import roster from "../src/art/menu/roster-r3.png"
 import {askGame,storyFrame} from '../src/story-menu.js'
 import {action,cards,dealt,finish,context,advance,prize,over,names,heroes,byKey} from './combat.mjs'
+import {passiveLabel,passivesLabel} from './guide.mjs'
 import {trial,practices} from './practice.mjs'
 import {display,W,H} from './display.mjs'
 import {memberAt,bindBoard,handTap,takePending,ultiTap} from './input.mjs'
@@ -60,7 +61,8 @@ export function install({packed,book,audio,full,story,restore}){
  // One native control shared by both renderers. No panel, game pause,
  // target change or per-frame layout work when inspecting a passive.
  const passives=el('aside',wrap,null,'passives20')
- const toggle=btn(passives,'Pasívky',()=>setDetails(details.hidden))
+ const toggle=btn(passives,passivesLabel,()=>setDetails(details.hidden))
+ toggle.setAttribute('aria-label',passivesLabel)
  const details=el('div',passives,null,'passiveList20')
  details.id='passiveList20'
  toggle.setAttribute('aria-controls',details.id)
@@ -324,7 +326,7 @@ export function install({packed,book,audio,full,story,restore}){
     btn(cell,n,fire(k,i+1)).setAttribute('aria-label',name+' '+n)
   }
   const h=heroes[hero],powers=el('div',box,null,'powers15')
-  btn(powers,'Pasívna  ·  '+h.passive,fire('passive'))
+  btn(powers,passiveLabel+'  ·  '+h.passive,fire('passive'))
   btn(powers,'Ulti  ·  '+h.title,fire('ult'),'ultimate15')
   const foot=el('footer',box)
   btn(foot,'Hlavné menu',hide)

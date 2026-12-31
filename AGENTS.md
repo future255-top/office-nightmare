@@ -8,6 +8,7 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 - Najskôr Q0, potom [B1–B10](docs/BALANS_2.0.md) pre celú kampaň, až potom [Q1–Q14](docs/KVALITA_2.0.md) pre prvé dve kapitoly. Plánovanie všetkých hrdinov a bossov prebieha v simulátore. Zápis plánu ani simulácia neznamená nasadenie.
 - Výtvarný štandard určuje 01 V4 R4 a pôvodné predlohy. Zdieľané ovládanie vychádza z R6. Nevyhovujúci výstup prerobiť od základu, samostatne skontrolovať a skúšku opakovať, kým každá oblasť splní 9,5/10. Neoverené vlastnosti označiť. Súkromné médiá a osobné údaje do repozitára nepatria.
+- V textoch pre hráča je názov **pasívna schopnosť**. Pri celej zostave používaj **pasívne schopnosti**. „Pasívka“ je iba pracovná skratka. Rovnaké pravidlo platí v profile, návode, boji, odmenách, výučbe aj pri oslobodení hrdinu. Používaj [spoločné názvy](v2/live/guide.mjs) a over dĺžku textu na mobile.
 - Cieľom je 01 iba pri prvom otvorení → menu, ďalšie prehratie iba cez Postup. Nová hra → 02. Bežné odmeny zjednotiť v Medzičase. Kuchynka ostáva po 3., 6. a 9. výhre. Bubliny patria výhradne do boja, pri príbehových scénach zachovať 8A.
 - Pracovať po malých podblokoch. Pred úpravou záloha, po nej testy, aktualizácia `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md`, `CHANGELOG.md` a commit. Pri súbehu skontrolovať novší stav vetvy, zmeny iných neprepisovať.
 
