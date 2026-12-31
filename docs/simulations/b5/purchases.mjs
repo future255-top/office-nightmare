@@ -2,6 +2,7 @@
 // a second editable copy of the deck. rewards.mjs validates the win history.
 import {cards, byId} from '../b2-cards.mjs'
 import {trios} from '../b3-parties.mjs'
+import {payment, validPolicy} from './eligibility.mjs'
 
 const opening = Object.freeze(cards.filter(c => c.kind === 'base')
   .map(c => Object.freeze({id: c.id, tier: 'I'})))
@@ -64,11 +65,12 @@ export function resolvePurchase(book, order) {
     if (!from) return {reason: 'not-equipped'}
     if (from.tier === 'III') return {reason: 'max-tier'}
     if (from.tier !== (tier === 'II' ? 'I' : 'II')) return {reason: 'invalid-tier'}
-    if (tier === 'III' && !availableIII(unlock, wins)) return {reason: 'tier-locked'}
+    if (tier === 'III' && (book.mode === 'choice' || !availableIII(unlock, wins))) return {reason: 'tier-locked'}
   }
 
-  const cost = prices[tier]
-  if (points < cost) return {reason: 'insufficient-points'}
+  const cost = book.mode === 'choice' ? 0 : prices[tier]
+  const paid = payment(book, card.heroId, cost)
+  if (paid.reason) return {reason: paid.reason}
   const to = {id: cardId, tier}
   const updated = slots.map(s => s === from ? to : s)
   if (swap && !updated.some(s => owner(s) === card.heroId && canAttack(s))) {
@@ -76,32 +78,41 @@ export function resolvePurchase(book, order) {
   }
   const lastShield = swap && canShield(from) &&
     !updated.some(s => team.includes(owner(s)) && canShield(s))
-  const result = {cost, from: {...from}, to: {...to}, warning: lastShield ? 'last-shield' : null}
-  return {result, slots: updated, points: points - cost}
+  const result = {cost, sources: paid.sources, from: {...from}, to: {...to}, warning: lastShield ? 'last-shield' : null}
+  return {result, slots: updated, points: points - cost, credits: paid.credits}
 }
 
 // Replay at the original victory count so later earnings and unlocks
 // cannot retroactively pay for an earlier order.
-export function replayPurchases({campaignNo, wins, shop}, earned) {
-  // Every purchase costs at least one point.
-  if (!shop || !validUnlock(shop.unlock) || !Array.isArray(shop.orders) ||
-      shop.orders.length > earned || Object.keys(shop).length !== 2) return null
-  const book = {campaignNo, unlock: shop.unlock, slots: opening, points: 0, wins: []}
+export function replayPurchases({campaignNo, wins, mode, shop, claims}, earned) {
+  const choice = mode === 'choice'
+  // Pre-B5.1c simulations had no policy. Recheck them against origin.
+  const legacy = !choice && shop != null && !Object.hasOwn(shop, 'policy')
+  const policy = legacy ? 'origin' : shop?.policy
+  if (!choice && (!shop || !validUnlock(shop.unlock) || !validPolicy(policy) ||
+      Object.keys(shop).length !== (legacy ? 2 : 3))) return null
+  const orders = choice ? (claims === undefined ? [] : claims) : shop.orders
+  if (!Array.isArray(orders) || orders.length > (choice ? wins.length : earned)) return null
+  const book = {campaignNo, mode, policy, unlock: shop?.unlock, slots: opening,
+    points: 0, credits: [], wins: [], claimed: null}
   function advance(count) {
     while (book.wins.length < count) {
       const win = wins[book.wins.length]
       book.wins.push(win)
       book.points += win.points
+      for (let i = 0; i < win.points; i++) book.credits.push(win)
     }
   }
-  for (const entry of shop.orders) {
+  for (const entry of orders) {
     if (!entry || !Number.isInteger(entry.after) || entry.after < book.wins.length ||
         entry.after > wins.length || Object.keys(entry).length !== 2) return null
     advance(entry.after)
     const step = resolvePurchase(book, entry.order)
     if (!step.result) return null
+    if (choice) book.claimed = book.wins.at(-1).boss
     book.slots = step.slots
     book.points = step.points
+    book.credits = step.credits
   }
   advance(wins.length)
   return book

@@ -1,5 +1,70 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.1c · Kto môže získať odmenu
+
+- Vstup na vetve `b5-economy` bol [9d7a364dcb93d6b2f8045498ccbd36cd6b0db6bd](https://github.com/future255-top/office-nightmare/commit/9d7a364dcb93d6b2f8045498ccbd36cd6b0db6bd). Pred úpravami mala [záloha `backup/b5-before-b5-1c-9d7a364d`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-1c-9d7a364d) rovnaké SHA. Pri kontrole všetkých 71 súborov pracovnej kópie sa zhodovali kontrolné súčty Git.
+- [Zadanie](README.md) · [Pravidlá Medzičasu](../../BALANS_2.0.md#medzičas) · [Oprávnenosť](eligibility.mjs) · [Nákupy](purchases.mjs) · [Kontrolné prípady](eligibility.test.mjs)
+
+### Okamžitá voľba a v21
+
+Nárok má prienik účastníkov víťazstva a trojice pre ďalší súboj. Na rozdaní 47 bojovali proti Hydre Aegis, Chronos a Ember. Pri výmene Aegis za Elixir môžu odmenu za Hydru dostať Chronos a Ember. Po vlastnom víťazstve proti Keeperovi má nárok aj Elixir, ak pokračuje.
+
+Na siedmich trasách prvej záchrany sme pre každú dostupnú trojicu porovnali ponuky s [kampaňou v21](../../../v2/campaign/path.mjs). Každú možnosť sme z osobitnej kópie toho istého východiska potvrdili v oboch modeloch. Všetkých 81 vylepšení II a 72 konkrétnych výmen viedlo k rovnakému poradiu a úrovniam deviatich kariet. Tu rátame každú voľbu nahrádzanej karty. Pôvodný test kampane pri novej karte skúša prvú možnosť výmeny, preto uvádza 108 variantov.
+
+Zhodli sa aj ponuky po Keeperovi na rozdaní 47 a prípustní príjemcovia pri náhrade po Hydre na rozdaniach 1027 a 1028. Vynútený návrat môže zachovať nárok vyradeného účastníka. Výpočet obnovy a ceny návratu patrí do B5.2.
+
+### Porovnanie ušetrených bodov
+
+Vo všetkých troch variantoch musí byť vlastník karty v zadanej zostave. Body z poslednej výhry môže minúť iba jej účastník. Čerstvá posila bez vlastnej výhry má prístup k 0 bodom. Náhľad, prehra, remíza ani opakovaná výhra pravidlo nezmenia.
+
+| Variant | Kto smie použiť staršie body | Posledná posila po prvej výhre | Zostavy bez ponuky |
+|---|---|---:|---:|
+| `origin` | Účastník výhry, z ktorej konkrétny bod pochádza | 2 z 12 | 4 zo 120 |
+| `latest` | Účastník poslednej prvej výhry nad bossom | 12 z 12 | 35 zo 120 |
+| `veteran` | Ktokoľvek s aspoň jednou zaznamenanou prvou výhrou | 12 z 12 | 4 zo 120 |
+
+**Neskorá záchrana.** Na každej zo siedmich trás B1 pôvodná trojica vyhrala súboje 1 až 7 bez míňania. V kampani bolo 10 bodov. Siedma zachránená postava nastúpila po prvýkrát proti ôsmemu bossovi. Po výhre mala v režime `origin` dosť na II, potom jej na III chýbal jeden bod. V ďalších dvoch režimoch mohla kúpiť II aj III a tímu zostalo 9 bodov. Ide o dostupný podiel zo spoločného zostatku. Súčtom možností troch hrdinov nevznikajú ďalšie body.
+
+**Zmena zostavy.** V samostatnom pokuse sa po siedmich výhrach pôvodnej trojice víťazmi ôsmeho boja stali Nox, Oracle a Hex. Zdravie neobmedzovalo výber. Preverili sme všetkých 120 nasledujúcich trojíc podľa [B3](../b3-parties.mjs) pri rovnakých 12 bodoch a základných kartách. Pri okamžitej voľbe a režime `latest` sa 35 trojíc neprekrývalo s poslednými víťazmi. Pri `origin` a `veteran` mali prístup aj traja pôvodní účastníci. Len 4 trojice nemali ani jedného oprávneného hrdinu. Počty platia pre túto históriu a nevyjadrujú pravdepodobnosť pri bežnom hraní.
+
+**Návrat z rezervy.** Aegis vyhrala proti Hydre a vynechala Keepera. Pri okamžitom návrate má v režimoch `origin` a `veteran` prístup k dvom bodom z Hydry. V režime `latest` k žiadnemu. Dva nové body z Keepera jej nepatria v žiadnom variante.
+
+**Bez vhodnej karty.** Pri troch kartách Chronosa na III, z ktorých jedna je dodatočná, a dvoch posilách bez nároku zostal 1 bod. Po obnove z JSON a kuchynke sa dal použiť pri návrate Aegis. Pri jednorazovej voľbe model umožní zmeniť trojicu alebo pokračovať. Nová prvá výhra nahradí nevyužitú ponuku.
+
+### Rozhranie a predpoklady
+
+[Modul odmien](rewards.mjs) používa rovnaké pravidlá pre ponuku, náhľad, potvrdenie a obnovu. Príklad z priečinka B5 v režime ESM.
+
+```js
+import {createRewards, applyBattle, openShop, rewardOptions, claimChoice} from './rewards.mjs'
+
+const event = {type: 'confirm', campaignNo: 1, boss: 1, seed: 47,
+  outcome: 'win', participants: ['aegis', 'chronos', 'ember']}
+const team = ['elixir', 'chronos', 'ember']
+const first = applyBattle(createRewards(1, 'choice'), event).state
+const view = rewardOptions(first, team)
+const chosen = claimChoice(first, view.boss, view.options[0].order, 'confirm')
+const shop = openShop(createRewards(1, 'points'), 'dashboard', 'veteran')
+const saved = rewardOptions(applyBattle(shop, event).state, team)
+// chosen.reason === 'claimed', saved.available.elixir === 0
+```
+
+- Volajúci odovzdá aktuálnu legálnu trojicu vrátane náhrad aj v okamihu potvrdenia. Dostupnosť podľa trasy a zdravia overuje B3. Pri zmene zostavy treba znova zavolať `rewardOptions`. Pri `no-eligible-card` zostane stav bez zmeny.
+- Pri `claimChoice` sa kontroluje číslo bossa a kampane. Oneskorené potvrdenie nemôže odobrať ďalšiu ponuku. Za kuchynku alebo finále nevzniká bežná voľba.
+- Pri `buyCard` sa najprv čerpajú najstaršie použiteľné body. V `result.sources` je za každý bod číslo bossa. Výmena platená bodom z Hydry a bodom z Keepera vráti `[1, 2]`. Nedostatočný nárok neodoberie ani časť ceny. Obnova znovu prepočíta nároky v čase každej objednávky.
+- Ako východisko pre testy bez zadaného pravidla používame `origin`. Aj staršie stavy B5.1b bez pravidla sa skontrolujú takto. Nákup bez nároku spôsobí `invalid-state`. Päť starších testov nákupov preto dostalo vstupy s účasťou kupujúcich v boji. Skúšky ochrany kariet zostali zachované.
+- Rozhoduje posledná zaznamenaná prvá výhra vrátane kuchynky. Kuchynka nepridá bežné body. Režimy sú návrhy pre simuláciu. Ďalšie meranie má overiť prínos neskorej posily aj riziko príliš rýchleho prechodu na III.
+
+### Kontroly z koreňa repozitára
+
+| Príkaz v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/*.test.mjs` | 36/36, z toho 11 skúšok oprávnenosti, 12 nákupov a 13 odmien |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 |
+| `node v2/campaign/test.mjs` | PASS pre obe odmeny, 7 trás, 108 variantov prvej odmeny, uloženia, Q0.1 a Q0.2 |
+
+Nasleduje [B5.2a](BACKLOG.md). Hra, jej uloženia a nasadenie zostali bez zmeny.
+
 ## 31. 12. 2026 · B5.1b · Nákupy v bodovom variante
 
 - Vstup na vetve `b5-economy` bol [7f13cf2d75e9fdaa09c3e98bc2eeca8d4a1b4106](https://github.com/future255-top/office-nightmare/commit/7f13cf2d75e9fdaa09c3e98bc2eeca8d4a1b4106). [Záloha `backup/b5-before-b5-1b-7f13cf2d`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-1b-7f13cf2d) ukazovala pred úpravami na rovnaký commit. Kontrolné súčty 68 súborov pracovnej kópie sa zhodovali s GitHubom.

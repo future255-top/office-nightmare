@@ -2,6 +2,8 @@
 // outcomes and the combat slots, before the next rescue or team selection.
 import {validTeam, validUnlock, replayPurchases, resolvePurchase, teamDeck} from './purchases.mjs'
 import {kitchenAfter} from '../k29-injury.mjs'
+import {byId, cardsForHero} from '../b2-cards.mjs'
+import {eligiblePoints, pendingChoice, validPolicy} from './eligibility.mjs'
 
 const validCampaign = n => Number.isSafeInteger(n) && n > 0
 const validMode = mode => mode === 'choice' || mode === 'points'
@@ -42,6 +44,10 @@ function readState(state) {
   const fields = ['campaignNo', 'mode', 'points', 'wins']
   const shopping = state != null && Object.hasOwn(state, 'shop')
   if (shopping) fields.push('shop')
+  if (state?.mode === 'choice' && Object.hasOwn(state, 'claims')) {
+    if (!Array.isArray(state.claims)) return null
+    fields.push('claims')
+  }
   if (!hasFields(state, fields) || (shopping && state.mode !== 'points')) return null
   const {campaignNo, mode, wins} = state
   if (!validCampaign(campaignNo) || !validMode(mode) || !Array.isArray(wins) || wins.length > 10) return null
@@ -55,7 +61,7 @@ function readState(state) {
     seen.add(win.boss)
     total += expected.points
   }
-  const book = shopping ? replayPurchases(state, total) : {points: total}
+  const book = shopping || mode === 'choice' ? replayPurchases(state, total) : {points: total}
   return book && book.points === state.points ? book : null
 }
 
@@ -80,13 +86,13 @@ export function applyBattle(state, event) {
   return {state: next, result, reason: 'first-win'}
 }
 
-// Attach one explicit comparison rule to an existing, unspent B5.1a run.
+// Attach the III unlock and savings rules to an unspent B5.1a run.
 // A choice is not currency. Opening a second shop would erase prior costs.
-export function openShop(state, unlock) {
-  if (!readState(state) || state.mode !== 'points' || state.shop || !validUnlock(unlock)) {
-    throw new TypeError('Expected an unspent points campaign and a tier III rule')
+export function openShop(state, unlock, policy = 'origin') {
+  if (!readState(state) || state.mode !== 'points' || state.shop || !validUnlock(unlock) || !validPolicy(policy)) {
+    throw new TypeError('Expected an unspent points campaign, tier III rule and savings policy')
   }
-  return {...structuredClone(state), shop: {unlock, orders: []}}
+  return {...structuredClone(state), shop: {unlock, policy, orders: []}}
 }
 
 export function deckFor(state, team) {
@@ -95,18 +101,68 @@ export function deckFor(state, team) {
   return teamDeck(book.slots, team)
 }
 
-export function buyCard(state, order, type) {
+function transact(state, order, type, choice, boss) {
   const book = readState(state)
   if (!book) return {state: null, result: null, reason: 'invalid-state'}
   const next = structuredClone(state)
   const skip = reason => ({state: next, result: null, reason})
-  if (!next.shop) return skip('shop-closed')
+  if (choice) {
+    const pending = state.mode === 'choice' ? pendingChoice(book) : null
+    if (pending === null) return skip('no-choice')
+    if (boss !== pending) return skip('stale-choice')
+  } else if (!next.shop) return skip('shop-closed')
   if (type !== 'preview' && type !== 'confirm') return skip('invalid-action')
   const step = resolvePurchase(book, order)
   if (!step.result) return skip(step.reason)
   if (type === 'preview') return {state: next, result: step.result, reason: 'preview'}
 
-  next.shop.orders.push({after: next.wins.length, order: structuredClone(order)})
+  const entries = choice ? (next.claims ??= []) : next.shop.orders
+  entries.push({after: next.wins.length, order: structuredClone(order)})
   next.points = step.points
-  return {state: next, result: step.result, reason: 'purchased'}
+  return {state: next, result: step.result, reason: choice ? 'claimed' : 'purchased'}
+}
+
+export function buyCard(state, order, type) {
+  return transact(state, order, type, false)
+}
+
+// Bind the one immediate choice to its boss. A late confirmation from
+// Hydra must never spend Keeper's offer, even for the same card and team.
+export function claimChoice(state, boss, order, type) {
+  return transact(state, order, type, true, boss)
+}
+
+// Use the same checks for the displayed options, confirmation and reload.
+// The caller supplies the current legal B3 team, including any substitutions.
+export function rewardOptions(state, team) {
+  const book = readState(state)
+  if (!book?.slots || !validTeam(team)) throw new TypeError('Invalid reward state or team')
+  const choice = state.mode === 'choice'
+  const boss = choice ? pendingChoice(book) : null
+  const options = []
+  const available = {}
+  if (book.wins.some(w => w.kind === 'finale')) {
+    return {boss: null, options, available, reason: 'campaign-ended'}
+  }
+  if (choice && boss === null) return {boss, options, available, reason: 'no-choice'}
+  function consider(card) {
+    const order = {campaignNo: state.campaignNo, team: [...team], ...card}
+    const step = resolvePurchase(book, order)
+    if (step.result) options.push({order, result: step.result})
+  }
+  for (const id of team) {
+    const slots = book.slots.filter(slot => byId.get(slot.id).heroId === id)
+    if (!choice) available[id] = eligiblePoints(book, id)
+    if (!choice && !available[id]) continue
+    const extra = cardsForHero(id).find(c => c.kind === 'additional')
+    for (const slot of slots) {
+      if (slot.tier !== 'III') {
+        consider({cardId: slot.id, tier: slot.tier === 'I' ? 'II' : 'III'})
+      }
+      consider({cardId: extra.id, tier: 'I', replace: slot.id})
+    }
+  }
+  const reason = options.length ? 'available' :
+    !choice && state.points === 0 ? 'insufficient-points' : 'no-eligible-card'
+  return {boss, available, options, reason}
 }

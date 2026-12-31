@@ -13,9 +13,12 @@ const reload = value => JSON.parse(JSON.stringify(value))
 const victory = (boss, seed = 47) => ({
   type: 'confirm', campaignNo: 1, boss, seed, outcome: 'win', participants: base
 })
-function earned(n, unlock = 'open') {
-  let state = openShop(createRewards(1, 'points'), unlock)
-  for (let boss = 1; boss <= n; boss++) state = applyBattle(state, victory(boss)).state
+function earned(n, unlock = 'open', lastTeam = base, policy = 'origin') {
+  let state = openShop(createRewards(1, 'points'), unlock, policy)
+  for (let boss = 1; boss <= n; boss++) {
+    const participants = boss === n ? lastTeam : base
+    state = applyBattle(state, {...victory(boss), participants}).state
+  }
   return state
 }
 const upgrade = (cardId, tier, team = base) => ({campaignNo: 1, cardId, tier, team})
@@ -107,13 +110,14 @@ test('NEW replaces one slot at I even after a paid upgrade, then upgrades normal
 })
 
 test('all 120 B3 trios × 9 swaps preserve size and owner, with 180 last-attack blocks', () => {
-  const state = earned(7)
   const onlyAttack = ['aegis-duplicity', 'elixir-korekcia', 'oracle-zle-znamenie',
     'aurora-usvit', 'nexus-pulz']
   const onlyShield = ['elixir-obnova', 'oracle-suhvezdie', 'volt-hromozvod', 'nox-ukryt']
   const noShield = ['chronos', 'ember', 'hex']
   let allowed = 0, blocked = 0, warned = 0
   for (const team of trios) {
+    // All ten heroes are available for the eighth fight.
+    const state = earned(8, 'open', team)
     const deck = deckFor(state, team)
     assert.equal(deck.length, 9)
     for (const [slot, old] of deck.entries()) {
@@ -130,7 +134,7 @@ test('all 120 B3 trios × 9 swaps preserve size and owner, with 180 last-attack 
       const last = onlyShield.includes(old.id) && team.every(id => id === owner || noShield.includes(id))
       assert.equal(step.reason, 'purchased')
       assert.equal(step.result.warning, last ? 'last-shield' : null)
-      assert.equal(step.state.points, 8)
+      assert.equal(step.state.points, 10)
       const after = deckFor(reload(step.state), team)
       const expected = structuredClone(deck)
       expected[slot] = {id: incoming.id, tier: 'I'}
@@ -145,7 +149,7 @@ test('all 120 B3 trios × 9 swaps preserve size and owner, with 180 last-attack 
 
 test('conditional shields and III effects change the warning for the actual team', () => {
   const removeShield = swap('elixir-autoobnova', 'elixir-obnova', noAegis)
-  const start = earned(4)
+  const start = earned(4, 'open', noAegis, 'latest')
   purchase(start, removeShield, 2, 'last-shield')
   purchase(start, {...removeShield, team: ['elixir', 'aegis', 'chronos']}, 2)
   const fire = purchase(start, swap('ember-makro', 'ember-formula', noAegis), 2)
@@ -157,10 +161,10 @@ test('conditional shields and III effects change the warning for the actual team
 })
 
 test('all 40 B2 cards reach III and keep it through a party change', () => {
-  const start = earned(7)
   const reached = new Set()
   for (const hero of new Set(trios.flat())) {
     const team = trios.find(ids => ids.includes(hero))
+    const start = earned(8, 'open', team, 'latest')
     const deck = cardsForHero(hero)
     for (const card of deck) {
       let state = start
@@ -181,11 +185,11 @@ test('all 40 B2 cards reach III and keep it through a party change', () => {
 })
 
 test('the four v21 lineups match all K2.7 swaps, blocks and warnings', () => {
-  const state = earned(2)
   let valid = 0, blocked = 0, warnings = 0
   for (const teamId of [0, 1, 2, 3]) {
     const ui = prize.open({seed: 47, won: true, hp: [30, 30, 20]}, teamId, 'elixir')
     const team = prize.active(ui).map(index => prize.ids[index])
+    const state = earned(2, 'open', team)
     const keys = deckFor(state, team).map(slot => byId.get(slot.id).key)
     for (const hero of team) {
       const cards = cardsForHero(hero)
@@ -276,9 +280,9 @@ test('a saved order cannot use future income or unlocks and a spent shop cannot 
 })
 
 test('six ordinary wins fund exactly twelve II purchases across two teams without refilling on reload', () => {
-  let state = earned(8, 'dashboard')
-  assert.equal(state.points, 12)
   const other = ['oracle', 'elixir', 'nox']
+  let state = earned(8, 'dashboard', other, 'veteran')
+  assert.equal(state.points, 12)
   for (const [team, count] of [[base, 9], [other, 3]]) {
     for (const {id} of deckFor(state, team).slice(0, count)) {
       state = purchase(state, upgrade(id, 'II', team), 1)
