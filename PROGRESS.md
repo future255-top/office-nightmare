@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B8 na Hydre
+
+[Kontrola Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) potvrdila šesť stratégií na 100 rovnakých rozdaniach. Expert skončil v priemere najskôr, obranca zachoval najviac HP. Prevzaté [B8.1a až B8.2a](docs/simulations/b8/ODOVZDANIE.md) pokrývajú iba prvý boj. B8.1 aj B8.2 pokračujú po zapojení B6 a B7.
+
+Hlavný chat pokračuje [výmenami proti Keeperovi](BACKLOG.md#b7), druhý rieši [fragmenty](BACKLOG.md#b6), tretí má pridelené [dávky simulácií](docs/simulations/b8-batches/README.md). Bez zmeny balansu alebo nasadenia.
+
 ## 2026-12-31 · B7.1c · Priebeh boja s Keeperom
 
 [Pôvodná trojica](docs/simulations/b7-keeper.mjs) odohrá celý druhý boj s ktoroukoľvek z deviatich základných kariet na II. [Porovnanie](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) sa zhodlo s v21 pri 6 300 súbojoch. Na rozdaní 47 sa odraz a vyradenie tímu spoja do jednej remízy. Na rozdaní 4 zmena poradia dvoch kariet zmení výsledok.

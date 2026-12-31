@@ -4,11 +4,17 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B10 → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. Na `v2-3d` pokračuje [B7.1](BACKLOG.md#b7). [B6](BACKLOG.md#b6) a [B8](BACKLOG.md#b8) majú samostatné vetvy. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B10 → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. Na `v2-3d` pokračuje [B7.1](BACKLOG.md#b7). [Prvá etapa B8](#b8-na-hydre) je prevzatá. Samostatné vetvy majú [B6](BACKLOG.md#b6) a [dávky B8](docs/simulations/b8-batches/README.md). Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
 **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
+
+### B8 na Hydre
+
+[Prevzaté B8.1a až B8.2a](https://github.com/future255-top/office-nightmare/commit/56dd36a0f23e9bcee6ee21e90a7c2085ab19c5d8) pokrývajú 6 zo 7 plánovaných stratégií na 1 z 10 bossov. [Kontrola Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) potvrdila 600 bojov a 36 kontrol. Najrýchlejší bol expert, najviac HP ostalo obrancovi. Všetci traja hrdinovia prežili celú výsledkovú vzorku. Z toho neodhadujeme úspešnosť hráčov. B8.1 aj B8.2 ostávajú otvorené, spolu 15/51 úloh.
+
+Hlavný chat pokračuje B7.1d. Druhý má `b6-fragments` s deviatimi pracovnými účinkami pri skúške [B6.1j](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406). Tretí má na `b8-batches` pridelené [dávky simulácií](docs/simulations/b8-batches/README.md). Ďalší bossovia, experimentátor, odmeny, zranenia a celý priechod v B8 čakajú na zapojenie B6 a B7.
 
 ### B7.1c · Keeper s pôvodnou trojicou
 

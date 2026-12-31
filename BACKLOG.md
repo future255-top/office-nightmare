@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B5](CURRENT_STATE.md#stav-po-b5) nasleduje [B7.1d](#b7) na `v2-3d`. Samostatné vetvy majú [B6](#b6) a [B8](#b8).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po prevzatí [stratégií Hydry](#b8) pokračovať [B7.1d](#b7) na `v2-3d`. Samostatne bežia [B6](#b6) a príprava [dávok B8](docs/simulations/b8-batches/README.md).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -65,7 +65,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy)**
 
-[Druhý chat](docs/simulations/b6/README.md) pracuje na `b6-fragments` iba v `docs/simulations/b6/`. Pri kontrole [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) má evidenciu vlastníctva, prvý slot po Keeperovi a štyri pracovné účinky. Na prevzatie treba dokončiť ďalšie účinky a výzvy, potom preveriť spoločnú obnovu s B5 a B7.
+[Druhý chat](docs/simulations/b6/README.md) pracuje na `b6-fragments` iba v `docs/simulations/b6/`. Pri spoločnej skúške s [B6.1j](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406) malo pracovný účinok 9 z 10 fragmentov. Prevzatie zostáva otvorené pre posledný účinok, pravidlá slotov a výzvy. Následne preveriť spoločnú obnovu s B5 a B7.
 
 - [ ] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
 - [ ] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.
@@ -83,7 +83,7 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
-[Tretí chat](docs/simulations/b8/README.md) má na `b8-strategies` vyhradený priečinok `docs/simulations/b8/`. B8.1a začne začiatočníkom a útočníkom na rovnakých rozdaniach Hydry. Sedem štýlov, ďalší bossovia a porovnanie s bonusmi aj bez nich potrebujú spoločný model kampane B7. Obe úlohy zostávajú otvorené.
+[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Na 100 rozdaniach sme porovnali šesť stratégií. Tretí chat má pridelené [dávky simulácií](docs/simulations/b8-batches/README.md) na `b8-batches` iba v `docs/simulations/b8-batches/`. D1 rozdelí prácu, D2 obnoví prerušený výpočet a D3 overí výsledný súhrn. Tieto kroky patria pod existujúce dve úlohy. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
 
 - [ ] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
 - [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania.

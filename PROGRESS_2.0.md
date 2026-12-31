@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Prevzatie B8.1a až B8.2a pre Hydru
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-hydra-16af736a) · [Východisko 16af736](https://github.com/future255-top/office-nightmare/commit/16af736a7671e11752a680f3ab910cb8aacd8bc6) · [Odovzdanie 56dd36a](https://github.com/future255-top/office-nightmare/commit/56dd36a0f23e9bcee6ee21e90a7c2085ab19c5d8) · [Kontrola Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru)
+
+- Celý priečinok B8 sa preberá bez úprav. Jeho štyri commity nezasahujú do súbežných zmien. Záznamy všetkých šiestich stratégií sa zhodujú aj po vyčlenení spoločného výpočtu v B7.1c.
+- [Nezávislé prehratie vo v21](docs/simulations/b8-audit.mjs) potvrdilo 13 301 rozhodnutí v 600 bojoch a osobitne 889 rozhodnutí v 36 kontrolách. Pri 1 500 párových porovnaniach sme preverili aj smer rozdielov a rozdelenia dĺžok. Všetky výsledky sú pred obnovou HP.
+- B8 prešlo 31/31. Celá sada pred spojením 459/459, po spojení 470/470. Prešli aj 198/198 testov hry, tri kontroly kampane a [overenie B7.1c](docs/AUDIT_21.md#zopakovanie-b71c). Na oddelenej kópii s [B6.1j](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406) prešlo 592/592. B6 sa nepreberá.
+- Obe centrálne úlohy B8 zostávajú otvorené. Aktívny plán ostáva na 15/51. Hlavný chat má [B7.1d](BACKLOG.md#b7), druhý B6, tretí [dávky simulácií](docs/simulations/b8-batches/README.md) na `b8-batches`. Živá hra, hodnoty a grafika ostávajú bez zmeny.
+
 ## 2026-12-31 · B7.1c · Keeper s kartou II
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-turns-a65e3b5) · [Východisko a65e3b5](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7) · [Pravidlá](docs/BALANS_2.0.md#b71c) · [Testy](docs/simulations/b7-keeper.test.mjs) · [Zopakovanie](docs/AUDIT_21.md#zopakovanie-b71c)

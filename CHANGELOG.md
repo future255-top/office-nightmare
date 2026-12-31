@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B8 · Prvé porovnanie stratégií na Hydre
+
+- [Šesť stratégií](docs/simulations/b8/ODOVZDANIE.md) a párové porovnanie na rovnakých rozdaniach v simulátore. [Samostatná kontrola](docs/simulations/b8-audit.mjs) overuje pôvodnú dávku cez kampaň v21.
+- [Zadanie pre tretí chat](docs/simulations/b8-batches/README.md) pokrýva delenie veľkých dávok a obnovu po prerušení. Realizácia ešte čaká. B8.1 a B8.2 ostávajú otvorené. Bez úprav živého balansu a nasadenia.
+
 ## 2026-12-31 · B7.1c · Súboj s Keeperom v simulátore
 
 - [Prehratie druhého boja](docs/simulations/b7-keeper.mjs) pre pôvodnú zostavu s jedným vylepšením II. Spoločný výpočet s Hydrou a [overenie](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) vrátane remízy na rozdaní 47.

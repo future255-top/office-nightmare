@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Prevzatie B5](#prevzatie-b5) · [Ďalší krok B7.1d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Prevzatie B5](#prevzatie-b5) · [Ďalší krok B7.1d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -501,6 +501,41 @@ node --test v2/tests/*.test.js
 ```
 
 Po vyčlenení spoločného výpočtu sme porovnali celé výsledky `replayHydra` s [pôvodnou verziou](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7) na rovnakých rozhodnutiach pre tri vzorky B7.1a. Zhodných 1 600 súbojov a 53 387 rozhodnutí. Výsledky 36 580 vstupov B7.1b sa nezmenili. S oddelenou kópiou [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) prešlo 495 testov. B7.1 ostáva otvorený pre výmeny, Elixir a nadväzujúce opakovanie.
+
+## Prevzatie B8 pre Hydru
+
+[Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
+
+**Rozsah.** Od spoločného predka [a65e3b5](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7) má `b8-strategies` štyri vlastné commity po [56dd36a](https://github.com/future255-top/office-nightmare/commit/56dd36a0f23e9bcee6ee21e90a7c2085ab19c5d8). Každý mení iba `docs/simulations/b8/`. K pôvodnému README pribudlo 15 súborov vrátane odovzdania v poslednom commite. Na `v2-3d` pribudol [16af736](https://github.com/future255-top/office-nightmare/commit/16af736a7671e11752a680f3ab910cb8aacd8bc6) so spoločným výpočtom pre Hydru a Keepera. [Záloha pred prevzatím](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-hydra-16af736a) ukazuje na tento stav. Pri prevzatí zostáva strom B8 presne podľa odovzdania. Jeho miestne poznámky opisujú stav pred prevzatím.
+
+**Nezávislá skúška.** Zo záznamov sme pre každú stratégiu založili nový súboj cez `dealt` vo [v21](../v2/live/combat.mjs). Každé rozhodnutie vrátane cieľa spracovala `action`. Kontrolovali sme prvú ruku, výsledok, počet ťahov, HP každého hrdinu pred obnovou a HP bossa. Na výpočet rozdielov v pároch sme použili tieto stavy v21. Náhľady stratégií neukončujú ťah. Pri prehratí ho rieši B7 cez B3 a B4 raz.
+
+| Vstup s prvou záchranou Elixir | Boje | Rozhodnutia | Použitie |
+|---|---:|---:|---|
+| 1, 7, 47, 104, 1027, 1028 | 36 | 889 | Kontroly mimo výsledkov |
+| 1 až 100 | 600 | 13 301 | Porovnanie šiestich stratégií |
+
+Všetkých 636 záznamov sa zhodlo. Vo výsledkovej dávke zvíťazila vždy celá trojica. Expert mal najnižší priemer 4,40 ťahu. Obrancovi zostalo najviac zdravia, priemerne 89,07 zo 108 HP. V 315 z 1 500 porovnaní bola dĺžka rovnaká. V zostávajúcich 1 185 mal rýchlejší tím 371-krát menej HP, 29-krát rovnako a 785-krát viac. Každý boj vstupuje do piatich porovnaní. Výsledky opisujú vybrané algoritmy na Hydre. Ľudskú úspešnosť ani vhodnú náročnosť z nich neurčujeme.
+
+**Opakovanie v Bash a Node.js 24.24.0.** Na odovzdanej vetve aj po spojení spusti prvých sedem príkazov. Podrobný výpis, súhrn a záznamy sa medzi verziami zhodovali po bajtoch. SHA-256 výstupu `run.mjs --records` aj s koncovým odriadkovaním je `6305380472706d179b17ffe48607ce210a17d8685dddd5c998e99fea47bd1575`. Posledné dva príkazy spusti v spoločnej verzii.
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node docs/simulations/b8/compare.mjs
+node docs/simulations/b8/compare.mjs --details
+node docs/simulations/b8/run.mjs --records
+node --test docs/simulations/b8/*.test.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8}/*.test.mjs
+node v2/campaign/test.mjs
+node docs/simulations/b8-audit.mjs
+node --test v2/tests/*.test.js
+```
+
+V oboch verziách prešlo 31/31 skúšok B8 aj tri kontroly kampane vrátane Q0.1 a Q0.2. Spoločná sada mala 459/459 na odovzdanej vetve a 470/470 po pridaní jedenástich testov Keepera. V spoločnej verzii prešlo aj 198/198 testov hry a [kontroly B7](#zopakovanie-b71c). Na oddelenej kópii so súbormi [B6.1j](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406) prešlo 592/592 pri rozšírení skupiny na `b{4,5,6,8}`. Tento test neprenáša B6 do vývojovej vetvy.
+
+Pri audite sme navyše jednotlivo zmenili HP, odstránili poslednú akciu, zamenili údaje v páre, pridali kontrolné rozdanie do dávky, obrátili počty HP a zmenili verziu stratégie. Všetkých šesť chybných vstupov kontrola odmietla. Výpisy aj upravené vstupy zostali mimo repozitára.
+
+**Ďalej.** [Delenie a obnova dávok](simulations/b8-batches/README.md) môže prebiehať samostatne. B8.1 a B8.2 ostávajú otvorené do zapojenia B6 a B7 a overenia zvyšku kampane. Bez zásahu do hry, balansu alebo nasadenia.
 
 ## Keeperova druhá fáza
 
