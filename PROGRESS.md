@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Q0.3 · Ovládanie počas animácií
+
+Na `v2-3d` sa tímové karty vykonajú priamo po výbere bez umelého cieľa. Ak prebieha animácia, karta sa zaradí do jedinej čakajúcej akcie. `Ukončiť ťah` sa počas animácie tiež zaradí a opakovaný dotyk ho iba zruší. Prešli cielené testy vstupov, regresie Q0.1 a Q0.2 aj `node v2/campaign/test.mjs`. Nasadená 21.0 ostáva bez zmeny.
+
+Q0 je uzavreté na vývojovej vetve. Ďalej nasleduje [B1](BACKLOG.md#b1) a matematický model celej kampane bez zásahu do živého balansu.
+
 ## 2026-12-31 · Q0.2 · Bezpečné uloženia
 
 Na `v2-3d` má kampaň samostatný bod obnovy pred súbojom a pri výbere odmeny. Pri zlyhaní hlavného zápisu môže hráč znova potvrdiť vybranú kartu. Prešli [testy obnovy a oboch potvrdení](docs/AUDIT_21.md#kontrola-q02) aj regresie Q0.1. Nasadená 21.0 ostáva bez zmeny.

@@ -2,7 +2,7 @@
 
 ## Aktívny vývoj 2.0 · 31. 12. 2026
 
-Na vetve [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) pokračovať podľa [roadmapy 2.0](ROADMAP_2.0.md) a [otvorených úloh](BACKLOG.md#aktuálny-plán). Nasadená súkromná v21.0 končí po Keeperovi. Oprava remízy Q0.1 a bezpečné uloženia Q0.2 prešli kontrolou vo vývojovej vetve. Nasleduje [ovládanie počas animácií Q0.3](BACKLOG.md#q0).
+Na vetve [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) pokračovať podľa [roadmapy 2.0](ROADMAP_2.0.md) a [otvorených úloh](BACKLOG.md#aktuálny-plán). Nasadená súkromná v21.0 končí po Keeperovi. Q0.1, Q0.2 aj [Q0.3](docs/AUDIT_21.md#kontrola-q03) prešli kontrolou vo vývojovej vetve. Nasleduje [B1](BACKLOG.md#b1) v simulátore.
 
 | Poradie | Rozsah |
 |---|---|

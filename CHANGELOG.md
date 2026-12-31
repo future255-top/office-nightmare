@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Q0.3 · Ovládanie počas animácií vo vývojovej vetve
+
+- Tímové karty bez cieľa sa po výbere vykonajú okamžite alebo sa bezpečne zaradia za práve bežiacu animáciu.
+- `Ukončiť ťah` už počas animácie nezmizne. Jedna čakajúca akcia sa vykoná raz a druhý dotyk ju môže zrušiť.
+- Doplnené regresie pre rýchle karty, koniec ťahu, dotykový posun a syntetické kliknutie. Hra a `main` zostali bez zmien.
+
 ## 2026-12-31 · Q0.2 · Bezpečné uloženia vo vývojovej vetve
 
 - Kampaň uchováva samostatnú pozíciu pred bojom a pri výbere odmeny. Obnova chráni pôvodné karty, zdravie, zostavu a už zaplatené oživenie.

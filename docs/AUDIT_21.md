@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok Q0.3](../BACKLOG.md#q0) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok B1](../BACKLOG.md#b1) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -67,6 +67,20 @@ Pre skúšky s `dist` treba lokálnu zostavu so súkromnými podkladmi. Dotykov�
 | Regresie Q0.1 | Zopakované dotykové skúšky oboch bossov, vykresľovanie bez Canvasu, lokálny balík so 178 súbormi a 500 porovnávacích rozdaní bez zmeny výsledkov. |
 
 Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné vymazanie dát stránky odstráni aj bezpečnú pozíciu. Výpadky sa simulovali v izolovanom profile. Fyzický Android zostáva na overenie.
+
+### Kontrola Q0.3
+
+**Pred opravou** tímové karty bez cieľa vracali po výbere iba prázdny cieľ a nebolo ich možné vykonať. Počas animácie sa ignoroval aj dotyk na `Ukončiť ťah`, hoci tlačidlo zostávalo viditeľné. Chyba bola v spracovaní vstupu, nie v pravidlách kariet ani v živom balanse.
+
+**Po oprave** sa karta s cieľom `team` vykoná priamo po výbere. Ak práve beží kúzlo, čaká v jedinom slote spolu s ostatnými voľbami a po skončení sa vykoná raz. `Ukončiť ťah` sa počas animácie zaradí do toho istého slotu. Opakovaný dotyk túto čakajúcu akciu zruší. Pauza, návrat a dotykové obnovenie nemenia zaplatenú akciu.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| [Vstupné testy](../v2/tests/live-input.test.js) · `node --test v2/tests/live-input.test.js` | 10/10. Výber počas animácie, zmena a zrušenie čakajúcej karty, tímová karta, tímová karta za animáciou, koniec ťahu, opakovaný dotyk, prstový posun, syntetický klik a vykresľovací buffer. |
+| Živé regresie | 25/25 testov z `live-input`, `live-tempo`, `live-ulti` a `live-start`. Syntax `input.mjs` a `campaign-controller.mjs` prešla kontrolou. |
+| [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba súboje, druhá odmena a Q0.1–Q0.2. |
+
+Táto kontrola nepredstavuje overenie fyzického Androidu ani zmenu nasadenej 21.0. Matematický model kariet a bossov sa týmto krokom nemení.
 
 ## Východiskové hodnotenie
 

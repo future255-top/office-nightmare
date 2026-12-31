@@ -70,7 +70,15 @@ export function handTap(ui,slot,x,y,cast){
  if(slot!==undefined){
   ui.next=null
   ui.info=null
-  ui.key=slot&&slot!==ui.key&&usable(ctx,s,slot)?slot:null
+  const selected=slot&&slot!==ui.key&&usable(ctx,s,slot)?slot:null
+  ui.key=selected
+  // Team cards have no visible target. Commit them from the card tap, or
+  // queue them behind the current animation exactly once.
+  if(selected&&goal(ctx.a,selected)==='team'){
+   if(ui.fx)ui.next={key:selected,aim:0}
+   else if(!cast(selected,0))ui.key=null
+   return true
+  }
   if(slot&&s.hand.includes(slot)&&ctx.a.cost(slot)>s.e)
    ui.info=['Chýba energia','Potrebuješ '+ctx.a.cost(slot)+' energie.',slot]
   return true
@@ -89,8 +97,18 @@ export function handTap(ui,slot,x,y,cast){
 export function takePending(ui,cast){
  const next=ui.next
  ui.next=null
- if(!next||ui.fx||ui.run.reward||over(ui.run.s)||ui.key!==next.key)return
+ if(!next||ui.fx||ui.run.reward||over(ui.run.s)||(next.key!=='end'&&ui.key!==next.key))return
  if(!cast(next.key,next.aim))ui.key=null
+}
+
+// End-turn is a real action, so a tap during an effect must wait for the
+// effect to settle. Repeating the tap toggles the same pending action instead
+// of committing two turns.
+export function queueEnd(ui){
+ if(!ui.fx||ui.run.reward||over(ui.run.s))return false
+ ui.key=null;ui.ult=null;ui.info=null
+ ui.next=ui.next?.key==='end'?null:{key:'end',aim:0}
+ return true
 }
 
 // A small drift of a finger must not change the selected slot. Use the same

@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Q0.3 · Ovládanie počas animácií
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-q0-3-97804dac) · [Testy vstupu](docs/AUDIT_21.md#kontrola-q03) · [Aktívny backlog](BACKLOG.md#q0)
+
+**Vývojová vetva.** [Vstup bojiska](v2/live/input.mjs) rozlišuje tímové karty bez cieľa od kariet s cieľom. Rýchla tímová karta sa po výbere vykoná okamžite alebo sa zaradí za práve prehrávanú animáciu. [Ovládač](v2/live/campaign-controller.mjs) prijíma `Ukončiť ťah` aj počas animácie. Čakajúca akcia sa vykoná nanajvýš raz a opakovaný dotyk koniec ťahu zruší. Pauza a návrat ostávajú bez opätovného zoslania zaplatenej akcie.
+
+**Kontrola.** Prešlo 10 testov vstupu vrátane výberu počas kúzla, zmeny a zrušenia čakajúcej karty, tímovej karty, odkladu tímovej karty, opakovaného `Ukončiť ťah`, dotykového posunu a syntetického kliknutia. Ďalej prešlo 25 cielených regresií živého boja a `node v2/campaign/test.mjs` so 108 kombináciami, oboma bossmi a uložením. Fyzický Android nebol testovaný. Bez nasadenia a zmeny balansu.
+
+**Ďalší krok [B1](BACKLOG.md#b1).** Zostaviť v simulátore spoločný katalóg všetkých desiatich hrdinov, zdravia, rolí, slabín a dostupnosti. Žiadne nové údaje zatiaľ neprenášať do klienta.
+
 ## 2026-12-31 · Q0.2 · Obnova súboja a potvrdenie odmeny
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-q0-2-b68a324f) · [Testy](docs/AUDIT_21.md#kontrola-q02) · [Aktívny backlog](BACKLOG.md#q0)

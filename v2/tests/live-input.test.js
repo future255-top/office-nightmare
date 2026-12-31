@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {dealt,context,action} from '../live/combat.mjs'
-import {bindBoard,cardAt,handTap,takePending} from '../live/input.mjs'
+import {bindBoard,cardAt,handTap,takePending,queueEnd} from '../live/input.mjs'
 import {bufferedScreen} from '../live/screen.mjs'
 import {layout} from '../../docs/simulations/k25-hand.mjs'
 
@@ -47,6 +47,38 @@ test('Card then target during another animation resolves once at the end, not on
  assert.equal(ui.run.s.boss,69)
  assert.equal(ui.run.s.e,2)
  assert.deepEqual(casts,[['a',0],['p',0]])
+})
+
+test('A team card is a quick action and resolves without an artificial target',()=>{
+ const {ui,cast,casts}=trial()
+ const slot=layout(ui.run.s.hand)[4]
+ assert.equal(cardAt(ui,0,slot.x,815),'r')
+ handTap(ui,'r',slot.x,815,cast)
+ assert.deepEqual(casts,[['r',0]])
+ assert.equal(ui.run.s.e,5)
+})
+
+test('A quick team card can queue once behind an animation',()=>{
+ const {ui,cast,finish,casts}=trial()
+ cast('a')
+ handTap(ui,'r',604,815,cast)
+ assert.deepEqual(ui.next,{key:'r',aim:0})
+ finish()
+ assert.deepEqual(casts,[['a',0],['r',0]])
+ assert.equal(ui.next,null)
+})
+
+test('End turn queues during an animation and repeated taps do not duplicate it',()=>{
+ const {ui,cast,finish,casts}=trial()
+ cast('a')
+ assert.equal(queueEnd(ui),true)
+ assert.deepEqual(ui.next,{key:'end',aim:0})
+ assert.equal(queueEnd(ui),true)
+ assert.equal(ui.next,null)
+ assert.equal(queueEnd(ui),true)
+ finish()
+ assert.deepEqual(casts,[['a',0],['end',0]])
+ assert.equal(ui.run.s.turn,2)
 })
 
 test('A queued choice can be replaced, cancelled or invalidated without touching the old target',()=>{

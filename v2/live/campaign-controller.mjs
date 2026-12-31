@@ -1,7 +1,7 @@
 import {action,cards,outcome,finish,context,over,names,heroes,byKey} from './combat.mjs'
 
 import {display,W,H} from './display.mjs'
-import {memberAt,bindBoard,handTap,takePending,ultiTap} from './input.mjs'
+import {memberAt,bindBoard,handTap,takePending,ultiTap,queueEnd} from './input.mjs'
 import {battleLayers,projectStage} from './layers.mjs'
 import {groupFor} from './space.mjs'
 import {bufferedScreen} from './screen.mjs'
@@ -376,7 +376,10 @@ export function install({packed,book,audio,full,store,back,onWin,retry,settings,
   if(over(s))return
   if(ui.ult===null&&slot!==undefined)return handTap(ui,slot,x,y,cast)
   if(ui.fx&&ui.key)return handTap(ui,slot,x,y,cast)
-  if(ui.fx)return
+  if(ui.fx){
+   if(y>=697&&x>1379){queueEnd(ui);return}
+   return
+  }
   ui.info=null
   if(ui.ult!==null||y>=555&&y<703&&x<295)return ultiTap(ui,x,y,cast)
   if(y>=697){

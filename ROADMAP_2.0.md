@@ -2,7 +2,7 @@
 
 ## Schválený plán z 31. 12. 2026
 
-**Pokračovať [Q0.3](BACKLOG.md#q0).** Q0.1 a [Q0.2](docs/AUDIT_21.md#kontrola-q02) prešli kontrolou na vývojovej vetve. Zladiť ovládanie s priebehom animácií, overiť rýchle použitie kariet, ukončenie ťahu, pauzu a návrat bez straty či zopakovania akcie. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+**Pokračovať [B1](BACKLOG.md#b1).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03) prešli kontrolou na vývojovej vetve. Ďalší blok vytvorí v simulátore spoločný katalóg desiatich hrdinov a ich dostupnosti. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
 Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 
