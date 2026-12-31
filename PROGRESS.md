@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8g · Tretia kuchynka
+
+[Simulátor](docs/AUDIT_21.md#b78g--tretia-kuchynka) po deviatej výhre ponúkne oddych všetkých desiatich hrdinov alebo jedno oprávnené vylepšenie na II.
+
+V 3 720 zostavách sme overili 3 720 oddychov, 1 559 vylepšení a 57 obnovení. Prešlo 885/885 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.9a](BACKLOG.md#b7) pre krok „Vstup do finále“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8f · Výhra nad Hallucination Engine
 
 [Simulátor](docs/AUDIT_21.md#b78f--výhra-nad-hallucination-engine) po deviatej výhre obnoví zdravie účastníkov a otvorí tretiu kuchynku. Ďalší hrdina už nepribudne.

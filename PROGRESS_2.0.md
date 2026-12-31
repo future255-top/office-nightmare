@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.8g · Tretia kuchynka
+
+[Východisko 60061c7c](https://github.com/future255-top/office-nightmare/commit/60061c7ced038a2496d792afb04b5c0631bb7a12) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78g-hallucination-60061c7c) · [Pravidlá](docs/BALANS_2.0.md#b78g) · [Audit](docs/AUDIT_21.md#b78g--tretia-kuchynka)
+
+- Pri oddychu sa do zostavy môžu vrátiť aj padlí. Pri vylepšení zostáva zachované zdravie aj povinná prestávka padlých.
+- V 3 720 zostavách sme overili 3 720 oddychov, 1 559 vylepšení a 57 obnovení. Prešlo 885/885 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9a](BACKLOG.md#b7) pre krok „Vstup do finále“. Prepojiť `replayThirdKitchen` s otvorením Corporate Nightmare. Overiť prvú ruku, zdravie, karty a avízo Ľudskej chyby.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.8f · Výhra nad Hallucination Engine
 
 [Východisko 028fd5c1](https://github.com/future255-top/office-nightmare/commit/028fd5c101fbb1387497d1f50be630deb7ccb5c1) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78f-hallucination-028fd5c1) · [Pravidlá](docs/BALANS_2.0.md#b78f) · [Audit](docs/AUDIT_21.md#b78f--výhra-nad-hallucination-engine)

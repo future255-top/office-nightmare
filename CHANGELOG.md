@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8g · Tretia kuchynka
+
+- Pri oddychu sa do zostavy môžu vrátiť aj padlí. Pri vylepšení zostáva zachované zdravie aj povinná prestávka padlých.
+- [Kontrola](docs/AUDIT_21.md#b78g--tretia-kuchynka). V 3 720 zostavách sme overili 3 720 oddychov, 1 559 vylepšení a 57 obnovení. Prešlo 885/885 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8f · Výhra nad Hallucination Engine
 
 - Výsledok vychádza z posledného víťazného pokusu. Skoršie voľby, zranenia rezervy aj desať odomknutých hrdinov zostávajú v kampani.

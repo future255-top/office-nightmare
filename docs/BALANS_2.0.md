@@ -677,6 +677,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78f--výhra-nad-hallucination-engine)
 
+## B7.8g
+
+[Tretia kuchynka B7.8g](simulations/b7-third-kitchen.mjs) používa `settleHallucination` a `kitchenStop`. Potvrdenie zapíše jednu voľbu a poradie zostavy po deviatej výhre. Vylepšiť možno kartu I preživšieho účastníka posledného boja, ktorý zostáva vo vybranej trojici. Oddych uzdraví všetkých desať hrdinov vrátane rezervy.
+
+[Merania](AUDIT_21.md#b78g--tretia-kuchynka)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
