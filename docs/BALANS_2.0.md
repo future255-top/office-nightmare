@@ -611,6 +611,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b77a--vstup-do-ôsmeho-boja)
 
+## B7.7b
+
+[B7.7b](simulations/b7-auditor.mjs) používa `stepAuditorCard` a `auditorIntent`. Model zapíše len potvrdenú kartu alebo ulti, pričom použije aktuálny kľúč schopnosti. Cieľ ani počet zásahov nie sú súčasťou kľúča. História na začiatku ťahu zostane nemenná. `replayAuditor` s verziou `rules` prijíma len akcie pred prvou odpoveďou.
+
+[Merania](AUDIT_21.md#b77b--karty-proti-grand-auditorovi)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

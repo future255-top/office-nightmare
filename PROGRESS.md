@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7b · Karty proti Grand Auditorovi
+
+[Simulátor](docs/AUDIT_21.md#b77b--karty-proti-grand-auditorovi) zapisuje do auditu jednu potvrdenú schopnosť za každú kartu alebo ulti. Zohľadní aj predchádzajúce dve schopnosti.
+
+Prešlo 62 816 zahraní kariet na 8 472 úvodných rukách. Prešlo 827/827 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.7c](BACKLOG.md#b7) pre krok „Prvý cyklus Grand Auditora“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.7a · Vstup do ôsmeho boja
 
 [Simulátor](docs/AUDIT_21.md#b77a--vstup-do-ôsmeho-boja) po siedmej záchrane pripraví odmenu, zostavu a prvú ruku proti Grand Auditorovi.
