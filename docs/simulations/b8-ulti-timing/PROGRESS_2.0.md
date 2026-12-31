@@ -1,5 +1,22 @@
 # B8.2c · Technický záznam
 
+## 31. 12. 2026 · T3 · Obe vzorky a odovzdanie
+
+Vetva `b8-ulti-timing` · [východiskové SHA fa82537dc2f5f5d307737ba24d1b44ae4a78523f](https://github.com/future255-top/office-nightmare/commit/fa82537dc2f5f5d307737ba24d1b44ae4a78523f) · [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-ulti-timing-before-t3-fa82537d) · [výsledky a príkazy](ODOVZDANIE.md)
+
+[compareTiming](compare-timing.mjs) používa dve oddelené merania. [U2](../b8-card-usage/batch-usage.mjs) cez D2 obnoví časti, dopočíta chýbajúce boje a vytvorí kontrolné súčty využitia. `readTiming` načíta po jednej overenej časti, skontroluje pokrytie D1 a odovzdá pôvodné záznamy funkcii [analyzeTiming](timing.mjs). Žiadna stratégia počas analýzy nevyberá ťah znova. `checkUsage` porovná herné súčty aj výsledky po stratégiách. Pred vrátením oboch vzoriek sa preveria aj publikované súčty B8.2b.
+
+Mediány vychádzajú z početností jednotlivých hodnôt naprieč dávkami. Pri párnom počte použijeme priemer dvoch stredných hodnôt, pri prázdnom súbore `null`. V T2 je menovateľom počet skutočných použití prvej ulti. Žiadny ukazovateľ druhej ulti nemení pôvodný stav alebo výsledok.
+
+### Overenie T3
+
+- R (1–100) má 15 dávok, 600 bojov, 13 301 rozhodnutí a 500 použití. N (10 001–10 200) má 29 dávok, 1 200 bojov, 26 855 rozhodnutí a 1 000 použití. Zhodné s [U2 a U3](../b8-card-usage/ODOVZDANIE.md). Kontrolné behy sú oddelené.
+- Prerušenie po dvoch dávkach R od začiatku a troch dávkach N od konca. V oboch vzorkách prísne čítanie odmietlo chýbajúci súbor, vynechaný aj duplicitný rozsah. Obnova zachovala obsah pôvodných častí. Opačné poradie prinieslo zhodné súhrny a opakované spustenie vrátilo bajtovo rovnaký JSON.
+- Doplnková nezávislá kontrola prehrala všetkých 40 156 akcií pomocou [v21](../../../v2/live/combat.mjs). Ceny získala z `ctx.a.cost`, dostupnosť cez `usable`. Pri odhade kontrolovala iba kópiu s plným nábojom a vynulovaným `fired`. Do `action` vstupovali iba pôvodné stavy a akcie. Zhodli sa kategórie, mediány, rozdelenia hrdinov a ťahov aj ukazovatele T2. V 22 prípadoch s nabitím pred koncom a bez ďalšej možnosti zostala pri každom neskoršom rozhodnutí energia pod cenou ulti.
+- Node.js 24.24.0, Bash, `B4_MODELS=docs/simulations/b4/v21`. [Testy T3](compare-timing.test.mjs) **5/5**, miestne **25/25**, spoločné **582/582** vrátane miestnych. Prešli tri audity B8 a testy kampane vrátane Q0.1 a Q0.2. Pracovné dávky sú mimo repozitára.
+
+Najbližší krok je nezávislé prevzatie hlavným agentom. B8.1 a B8.2 ostávajú otvorené. O zmene pravidiel sa nerozhodovalo.
+
 ## 31. 12. 2026 · T2 · Odhad ďalšieho nabitia
 
 Vetva `b8-ulti-timing` · [východiskové SHA d5ed8ecd2c35a32025b46552ed15ae0898a264b8](https://github.com/future255-top/office-nightmare/commit/d5ed8ecd2c35a32025b46552ed15ae0898a264b8) · [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-ulti-timing-before-t2-d5ed8ecd)
