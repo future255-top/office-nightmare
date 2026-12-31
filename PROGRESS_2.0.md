@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Plán B8.5 · Herný dizajn a vyhodnotenie simulácií
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b85-plan-a0f48baa) · [Východisko a0f48ba](https://github.com/future255-top/office-nightmare/commit/a0f48baa763516c75ac9be8410fc1f252b20d8c7) · [Otvorená úloha](BACKLOG.md#b85) · [Podklady na diskusiu](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)
+
+- Schválené je zaradenie B8.5 po B8 a pred B9. Otvorené ostávajú varianty A až E pre ulti, [mapa odomykania možností](docs/BALANS_2.0.md#postupné-odomykanie-možností) a ostatné rozhodnutia o hrateľnosti. Zaznamenať aj poslednú novú mechaniku, čas na jej využitie a otázky pre ľudské testovanie. Po B10 nasleduje druhé spoločné rozhodnutie o mechanikách a samostatne Q1.0.
+- Plán sa rozšíril z 15/51 na 15/52 dokončených úloh. Q0 má 3/3, B1 až B10 vrátane B8.5 majú 12/21, Q1 až Q14 majú 0/28. Ďalej B7.1f. Rozdelenie práce s B6 a B8.2b zostalo zachované.
+- [Kontrola príkladu ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) mimo hry na rozdaní 47 odlíšila hypotetické nabitie v 4. ťahu od možnosti použiť ho v 5. ťahu. Prešlo 523/523 testov simulátora, 198/198 testov hry, kampaň vrátane Q0.1 a Q0.2 a audit dávok s 600 bojmi a 36 kontrolami. Zmenila sa iba dokumentácia.
+
 ## 2026-12-31 · D1 až D3 · Prevzatie dávok B8
 
 [Záloha pred prevzatím](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-batches-d34599e6) · Východisko [d34599e](https://github.com/future255-top/office-nightmare/commit/d34599e693950f2c989bd8a5670251fd85a7169d) · Odovzdanie [7ea9e45](https://github.com/future255-top/office-nightmare/commit/7ea9e455009503a9dcae379607b1c98763eb8bde) · [Nezávislý audit](docs/AUDIT_21.md#prevzatie-dávok-b8) · [Príkazy](docs/AUDIT_21.md#zopakovanie-prevzatia-dávok)

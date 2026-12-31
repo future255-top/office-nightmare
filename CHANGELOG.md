@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · Plánovanie B8.5
+
+- Pred B9 pribudla [spoločná diskusia o hrateľnosti](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií). Posúdi aj päť možností pre ulti a [tempo odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) od Hydry po finále. Výučba sa má riadiť skutočnou dostupnosťou možností.
+- Po B10 sa osobitne potvrdia výsledné mechaniky a vizuálny smer. Bez zásahu do pravidiel, balansu alebo nasadenia.
+
 ## 2026-12-31 · D1 až D3 · Obnoviteľné dávky v simulátore
 
 - [Simulácie Hydry](docs/simulations/b8-batches/ODOVZDANIE.md) možno rozdeliť, skontrolovať a po prerušení obnoviť. Súhrn ráta každé rozdanie raz a odlišuje nedokončený boj od prehry a remízy.

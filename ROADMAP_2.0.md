@@ -12,14 +12,16 @@
 
 **Hlavný chat.** [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) prešlo na 1 600 súbojoch a [B7.1b · vstup ku Keeperovi](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) na 36 580 kombináciách. [B7.1c](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) preveril 6 300 bojov s Keeperom pre pôvodnú zostavu s kartou II. [B7.1d](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) preveril všetkých osem výmen kariet v 5 600 bojoch. [B7.1e](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) preveril Elixir na každom z troch miest v 21 365 bojoch. Nasleduje B7.1f pre opakovanie Keepera s pôvodnou aj zmenenou voľbou odmeny a zostavy. Po prevzatí B6 overiť spoločné uloženie ekonomiky, fragmentov a rozrobeného súboja.
 
-Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → voľba štýlu → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
+Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B8 → diskusia B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 
 1. **Q0.** Zabezpečiť vstup, výsledok súboja a uloženie pred zásahmi do ekonomiky.
-2. **B1–B10.** Prepočítať naraz celý rozsah desiatich hrdinov a desiatich bossov, po malých overiteľných častiach. V simulátore bez grafickej výroby či nasadenia porovnať v21 s novými odmenami, zraneniami, výzvami a návratmi.
-3. **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle).** Po B10, prípadne ešte pred skorším zásahom do vzhľadu, sa zastaviť. Spolu s používateľom posúdiť polygonálny štýl aj iné návrhy. Výroba čaká na výslovné rozhodnutie o smere a rozsahu.
-4. **Q1.1 až Q8.** Najprv originálne predlohy a zdieľané komponenty. Pripraviť ucelenú cestu od prvého otvorenia cez menu, výber Elixir, Hydru a Medzičas po Keepera.
-5. **Q9–Q10.** Najprv skúška jednej záchrany s Elixir a nadväznosti do oboch častí Keepera. Ďalších šesť oslobodení vyrábať až po kontrole tejto cesty. Na všetkých siedmich vetvách overiť aj druhú záchranu.
-6. **Q11–Q14.** Zladiť zvyšné rozhranie, zvuk, offline režim a výkon. Každú oblasť dostať samostatne aspoň na 9,5/10. Prvá kapitola sa po overení stane vzorom pre ďalšie. Až potom vyrábať 05 s tretím bossom podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md).
+2. **B1–B8.** Prepočítať celý rozsah desiatich hrdinov a desiatich bossov, po malých overiteľných častiach. V simulátore bez grafickej výroby či nasadenia porovnať v21 s novými odmenami, zraneniami, výzvami a návratmi.
+3. **[B8.5 · Herný dizajn a vyhodnotenie simulácií](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií).** Po výpočtoch zastaviť postup do B9. Spolu prejsť výsledky, počet ulti, [mapu odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) a otázky pre hráčov. Dohodnúť varianty na porovnanie a zapísať rozhodnutia.
+4. **B9–B10.** Porovnať vybrané varianty, overiť ich na nezávislých rozdaniach a znovu sa zastaviť na spoločné potvrdenie herných mechaník.
+5. **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle).** Po B10, prípadne ešte pred skorším zásahom do vzhľadu, sa zastaviť. Spolu s používateľom posúdiť polygonálny štýl aj iné návrhy. Výroba čaká na výslovné rozhodnutie o smere a rozsahu.
+6. **Q1.1 až Q8.** Najprv originálne predlohy a zdieľané komponenty. Pripraviť ucelenú cestu od prvého otvorenia cez menu, výber Elixir, Hydru a Medzičas po Keepera.
+7. **Q9–Q10.** Najprv skúška jednej záchrany s Elixir a nadväznosti do oboch častí Keepera. Ďalších šesť oslobodení vyrábať až po kontrole tejto cesty. Na všetkých siedmich vetvách overiť aj druhú záchranu.
+8. **Q11–Q14.** Zladiť zvyšné rozhranie, zvuk, offline režim a výkon. Každú oblasť dostať samostatne aspoň na 9,5/10. Prvá kapitola sa po overení stane vzorom pre ďalšie. Až potom vyrábať 05 s tretím bossom podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md).
 
 ### Poradie a odkazy
 
@@ -36,6 +38,7 @@ Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvis
 | [B6](BACKLOG.md#b6) | [Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy) | 2 |
 | [B7](BACKLOG.md#b7) | [Simulátor celej kampane](docs/BALANS_2.0.md#overovanie) | 2 |
 | [B8](BACKLOG.md#b8) | [Porovnanie stratégií](docs/BALANS_2.0.md#overovanie) | 2 |
+| [B8.5](BACKLOG.md#b85) | [Spoločná diskusia o hrateľnosti](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) | 1 |
 | [B9](BACKLOG.md#b9) | [Vyváženie](docs/BALANS_2.0.md#overovanie) | 1 |
 | [B10](BACKLOG.md#b10) | [Kontrola modelu](docs/BALANS_2.0.md#overovanie) | 1 |
 | [Q1](BACKLOG.md#q1) | [Rozhodnutie o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) a [výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy) | 2 |

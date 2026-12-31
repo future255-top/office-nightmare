@@ -97,6 +97,8 @@ Po 0 HP odstrániť avízo hrozby, nespúšťať ďalšie nabíjanie ani radostn
 
 ## Q7 Výučba
 
+**Poradie výučby je pracovné.** Po [B8.5](BALANS_2.0.md#postupné-odomykanie-možností) a overení v B9 a B10 zosúladiť rady so schválenou mapou odomykania. Na Hydre učiť základy. Nové možnosti vysvetľovať až vtedy, keď ich hráč môže využiť. Preskočenie návodu nemení dostupnosť mechaník.
+
 Na Hydre podľa skutočnej situácie raz krátko pozastaviť hru a zvýrazniť relevantnú časť. Postupne ukázať zámer a cieľ, ruku a energiu, ochranu (13 − 8 = 5), útok a cielenie, koniec ťahu, horenie a Súčet hodnôt, výber ulti pri 6/6 a prerušenie Ochrany dát. Hráč vykonáva akcie sám. Ak karta chýba alebo akcia už nedáva zmysel, radu odložiť.
 
 Celú výučbu možno preskočiť a znova povoliť v nastaveniach. Pri nových bossoch dopĺňať iba nové pravidlá. Pri Keeperovi ešte pred minutím poslednej energie vysvetliť Nadčas. Medzičas, zostavu a upgrade odhaliť po Hydre, vybavenie fragmentov po Keeperovi, správu balíka pri Inboxe, kuchynku po ňom a III približne pri Dashboarde. Následky zranenia vysvetliť aj skôr, ak sa vyskytnú.

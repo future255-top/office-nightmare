@@ -1,6 +1,6 @@
 # Office Nightmares 2.0 · Súboje a rast tímu
 
-[Plán](../ROADMAP_2.0.md) · [Úlohy](../BACKLOG.md#b1) · [Merania v21.0](AUDIT_21.md) · [Spracovanie v hre](KVALITA_2.0.md)
+[Plán](../ROADMAP_2.0.md) · [Úlohy](../BACKLOG.md#b1) · [Diskusia B8.5](#b85--herný-dizajn-a-vyhodnotenie-simulácií) · [Merania v21.0](AUDIT_21.md) · [Spracovanie v hre](KVALITA_2.0.md)
 
 **Rozhodnutie z 31. 12. 2026.** Najprv prepočítať celú kampaň od Hydry po finále. B1–B10 prebiehajú mimo hráčskej verzie, bez novej grafiky, filmov a nasadenia. Celý rozsah má spoločný model, práca sa delí na malé testovateľné kroky. Schválený je smer, poradie a pravidlá na vyskúšanie. Číselné hodnoty, prahy, počty slotov a príklady účinkov sú východiská na meranie. Výsledok B10 musí rozlíšiť prijaté a zamietnuté varianty.
 
@@ -278,5 +278,64 @@ B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôv
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
 2. **B8.** [Kontrola na Hydre](AUDIT_21.md#prevzatie-b8-pre-hydru) overila šesť stratégií. V 371 z 1 185 porovnaní s rozdielnou dĺžkou prišla rýchlejšia trojica do cieľa s nižším súčtom HP. Pri prenose výsledkov medzi bojmi preto sledovať tempo aj zostávajúce zdravie. [Obnoviteľné dávky](AUDIT_21.md#prevzatie-dávok-b8) sú overené na Hydre. Pri [využití kariet a ulti](simulations/b8-card-usage/README.md) odlíšiť prítomnosť v ruke, platnú príležitosť a skutočné zahranie. Po spoločnom zapojení B6 a B7 rozšíriť merania na celú kampaň. Desiatky až stovky tisíc súbojov v dávkach. Rovnaké rozdania pre porovnávané varianty. Začiatočník hrá jednoduché dostupné karty, útočník maximalizuje škodu, obranca štíty a liečenie, priemerný hráč hodnotí aktuálnu situáciu, skúsený plánuje ťah, expert aj ďalšie ťahy a experimentátor strieda zostavy. Zaznamenať, aké informácie poznajú. Porovnať aj cestu bez bonusov.
-3. **B9.** Merať výhry na prvý pokus, opakované pokusy, dĺžku, zostatky HP, prežitie trojice, prínos výmen, záchran, kariet, úrovní a zostáv. Hľadať dominantné kombinácie, nevyužité alebo zameniteľné karty, skoky náročnosti, opakované odmeny a nevyhrateľné uloženia. Meniť po jednom parametri a overovať vedľajšie účinky.
-4. **B10.** Zopakovať na nových rozdaniach, uložiť odchýlky, pravidlá, kontrolné príklady, výsledky a limity. Oddeliť odhad od správania ľudí. Pred plošnou výrobou vyhodnotiť model a v Q14 preveriť zrozumiteľnosť na nových hráčoch bez pomoci.
+3. **[B8.5](#b85--herný-dizajn-a-vyhodnotenie-simulácií).** Zastaviť sa nad výsledkami celej kampane a spoločne vybrať varianty na porovnanie.
+4. **B9.** Merať výhry na prvý pokus, opakované pokusy, dĺžku, zostatky HP, prežitie trojice, prínos výmen, záchran, kariet, úrovní a zostáv. Hľadať dominantné kombinácie, nevyužité alebo zameniteľné karty, skoky náročnosti, opakované odmeny a nevyhrateľné uloženia. Meniť po jednom parametri a overovať vedľajšie účinky.
+5. **B10.** Zopakovať na nových rozdaniach, uložiť odchýlky, pravidlá, kontrolné príklady, výsledky a limity. Oddeliť odhad od správania ľudí. Pred plošnou výrobou vyhodnotiť model a v Q14 preveriť zrozumiteľnosť na nových hráčoch bez pomoci.
+
+## B8.5 · Herný dizajn a vyhodnotenie simulácií
+
+**Otvorené.** Dňa 31. 12. 2026 sme schválili zaradenie [spoločnej diskusie](../BACKLOG.md#b85) medzi B8 a B9. Otázky a potrebné údaje zbierame priebežne. Dovtedy hráme podľa súčasných pravidiel. Rozhodnutie o počte ulti aj ostatných zmenách ostáva otvorené.
+
+### Spoločná diskusia pred ladením
+
+Po dokončení B6, B7 a oboch úloh B8 predložiť správu za všetkých desať bossov a sedem štýlov hry. Pri každej téme uviesť výsledok s počtom prípadov, konkrétne rozdanie, slabinu, alternatívy, odporúčanie a neistotu. Rozlíšiť prvé pokusy, opakovania a priechod bez voliteľného zbierania. Porovnať aj rovnaké rozdania pri rôznych rozhodnutiach. Samotné výsledky Hydry nestačia.
+
+| Téma | Otázka pre diskusiu |
+|---|---|
+| Ulti | Kedy je voľba medzi hrdinami zaujímavá a kedy po prvom použití zostáva priveľa ťahov bez ďalšej možnosti? |
+| Ruka, balík a energia | Koľko kariet je naozaj použiteľných? Ako často hráč končí ťah bez voľby alebo s energiou navyše? |
+| Medzičas a vylepšenia | Koľko vylepšení hráč získa, kedy pocíti ich silu a ktoré voľby prehrávajú aj v priaznivých podmienkach? |
+| Pasívne schopnosti, hrdinovia a zostavy | Ako často sa prejavia jednotlivé schopnosti? Kde má jediná zostava neprimeranú výhodu? |
+| Regenerácia a vyradenie | Ako zranenie a náklady na návrat ovplyvnia nasledujúci boj? |
+| Fragmenty a opakovanie | Pomôže zmena taktiky alebo dobrovoľná výzva? Kedy sa zbieranie stáva nevyhnutným? |
+| Tempo a náročnosť | Kde skokovo rastú prehry, počet pokusov a dĺžka boja či kampane? Čas výpočtu simulácie nevyjadruje čas hrania. |
+| Náhoda a schopnosti hráča | Čo dokáže iná stratégia pri tom istom rozdaní a ako sa výsledok tej istej stratégie mení medzi rozdaniami? |
+| Zážitok a návrat do hry | Kde overiť s ľuďmi zábavnosť, napätie, pocit rastu, radosť zo silných schopností a motiváciu hrať znova? |
+
+### Postupné odomykanie možností
+
+**Pri ktorom bossovi už bude mať hráč prístup ku všetkým herným mechanikám a koľko bojov mu zostane na ich kombinovanie?** Objavovanie nových možností má byť súčasťou zábavy. Hydra má naučiť základný boj. Ďalšie rozhodnutia má hráč dostávať postupne a mať čas si ich vyskúšať pred finále. Presný bod úplného sprístupnenia vyberieme v B8.5.
+
+V B8 pripraviť mapu pre všetkých desať bossov na každej zo siedmich trás. Pri každom uviesť, čo hráč ovláda pred bojom, čo nové môže spraviť v boji, čo získa po víťazstve, kedy to prvýkrát reálne využije a čo zostáva na neskôr. Rozlíšiť prvú ukážku, odomknutie a skutočné použitie. Napríklad fragment Hydry možno získať skôr, než ho hráč môže vybaviť.
+
+| Časť kampane | Čo preveriť podľa súčasného návrhu |
+|---|---|
+| Hydra | Ktoré základy hráč potrebuje na prvé víťazstvo? Čo môže počkať až do Medzičasu? |
+| Keeper | Dá sa už využiť nová posila, zmena zostavy alebo vylepšenie karty? Kedy sa prvý raz oplatí výber fragmentu? |
+| Inbox a Dashboard | Ako rozložiť správu balíka, kuchynku, vyššie stupne kariet a výzvy, aby sa novinky nehromadili? |
+| Query, SAS a Meeting | Ktoré nové taktiky prinášajú ďalší hrdinovia, pasívne schopnosti, kombinácie kariet a sloty na fragmenty? |
+| Auditor, Hallucination a finále | Ostáva dosť príležitostí zvládnuť poslednú novinku a využiť celú zostavu možností? Čo má význam až po finále? |
+
+Osobitne uviesť poslednú sprístupnenú mechaniku, posledného zachráneného hrdinu a poslednú voliteľnú odmenu. Prístup ku všetkým systémom nevyžaduje vlastníctvo každej karty, vylepšenia či fragmentu. Skontrolovať aj cestu bez opakovaného zbierania. Upozorniť na priveľa noviniek naraz, dlhé úseky bez novej voľby a odmeny získané príliš neskoro na použitie. Pri skúške s ľuďmi zistiť, na čo sa po každom víťazstve tešia a kedy ich nové pravidlá zahlcujú.
+
+Po rozhodnutí zosúladiť [výučbu](KVALITA_2.0.md#q7-výučba), ponuku Medzičasu a skutočnú dostupnosť v hre. Preskočenie výučby nesmie meniť poradie odomykania.
+
+### Počet ulti v boji
+
+| Variant na diskusiu | Pravidlo |
+|---|---|
+| A | Súčasná spoločná ulti, najviac raz za súboj |
+| B | Najviac dve použitia pre tím za súboj |
+| C | Každý hrdina môže použiť svoju ulti raz za súboj |
+| D | Opakované nabíjanie bez pevného limitu použití |
+| E | Každá ďalšia ulti sa nabíja pomalšie |
+
+V B8 pri každom súboji evidovať prvú dostupnosť, skutočné použitie, hrdinu, ťah, zostávajúce ťahy a výsledok. Osobitne rátať boje bez príležitosti a boje s nevyužitou príležitosťou. Výsledky členiť podľa bossa, stratégie a zostavy.
+
+Pri prehratí pôvodných rozhodnutí možno od prvej ulti **mimo bojového stavu** sčítať skutočne zaplatenú energiu ďalších bežných kariet. Podľa [B3.1](#b31) oddeliť dosiahnutie 6/6 od prvého ďalšieho rozhodnutia so živým bossom, oprávneným hrdinom a aspoň 2 energiami. Do odhadu nezapočítavať cenu ulti. Výpočet nemení akcie ani stav. O vplyve druhého použitia na výsledok rozhodne až nový simulovaný boj v B9, ak tento variant vyberieme.
+
+**Kontrolný príklad.** Pri [prehratí](simulations/b7-hydra.mjs) experta na Hydre v rozdaní 47 použila Ember ulti v 2. ťahu. Samostatný prepočet dosiahol 6/6 v 4. ťahu, keď ostala iba 1 energia. Prvá ďalšia možnosť by nastala na začiatku 5. ťahu so 4 energiami. Pôvodný boj skončil v 6. ťahu s jedinou ulti. Ide o jeden príklad merania, výber variantu zostáva otvorený.
+
+### Rozhodnutie a pokračovanie
+
+Po diskusii zapísať ku každej otázke, čo ponechať, čo porovnať v B9 a čo preveriť s ľuďmi. Pri variante dohodnúť pravidlo, porovnávaciu vzorku a kritériá úspechu. B9 začať až po výslovnom spoločnom výbere. B10 zopakuje kontrolu na nových rozdaniach. Potom opäť zastaviť vývoj, spoločne potvrdiť mechaniky a samostatne rozhodnúť o [vizuálnom štýle Q1.0](KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) pred výrobou.

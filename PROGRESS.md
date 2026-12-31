@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Zaradenie diskusie B8.5
+
+Po dokončení výpočtov B8 sa pred ladením zastavíme. [B8.5](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) zahŕňa počet ulti aj [postupné odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností) naprieč desiatimi bossmi. Po B10 nasleduje potvrdenie mechaník a samostatná voľba vizuálneho štýlu. Najbližší krok ostáva [B7.1f](BACKLOG.md#b7). Bez zmeny hry a nasadenia.
+
 ## 2026-12-31 · D1 až D3 · Dávky B8 prevzaté
 
 [Simulácia Hydry](docs/AUDIT_21.md#prevzatie-dávok-b8) po prerušení overí hotové časti a dopočíta chýbajúce. Na 100 rozdaniach sa všetkých 600 bojov zhodovalo s pôvodným B8. B8.1 a B8.2 ostávajú otvorené.

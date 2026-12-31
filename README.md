@@ -10,6 +10,7 @@ Fantasy kartové RPG v kancelárskom prostredí. Aktuálna vetva [v2-3d](https:/
 |---|---|
 | Pravidlá práce a poradie blokov | [AGENTS](AGENTS.md) · [Roadmapa 2.0](ROADMAP_2.0.md) |
 | Najbližší krok a výsledky | [Aktívny backlog](BACKLOG.md#aktuálny-plán) · [Checkpointy 2.0](PROGRESS_2.0.md) · [Zmeny](CHANGELOG.md) |
+| Rozhodnutia pred ladením | [B8.5 · diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) · [Odomykanie](docs/BALANS_2.0.md#postupné-odomykanie-možností) · [Počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) |
 | Čísla, návrat po prehre, Medzičas a výzvy | [Balans kampane](docs/BALANS_2.0.md) · [Audit a reprodukcia](docs/AUDIT_21.md) |
 | Postavy, bossovia a pravidlá verzie 21 | [Hrdinovia](HEROES.md) · [Bossovia](BOSSES.md) · [Hrateľnosť](GAMEPLAY_2.0.md) |
 | Obraz, ovládanie, tutorial a bojové hlášky | [Kvalita](docs/KVALITA_2.0.md) · [Scenár](docs/8A_SCENAR_KAMPANE.md) · [Plán scén](docs/8A_PLAN_SCEN.md) |

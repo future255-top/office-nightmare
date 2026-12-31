@@ -83,22 +83,28 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
-[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Na 100 rozdaniach sme porovnali šesť stratégií. [D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) boli prevzaté. Overené rozdelenie, obnova aj samostatný súhrn vrátane zhody jednotlivých rozhodnutí. **B8.2b** má tretí chat na vetve `b8-card-usage`, iba v `docs/simulations/b8-card-usage/`. Podľa [zadania](docs/simulations/b8-card-usage/README.md) rozlíši príležitosti a použitie deviatich kariet a troch ulti v jednom boji (U1), v dávkach (U2) a v ďalšej vzorke (U3). Výsledky budú podkladom pre [B9](#b9). Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
+[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Na 100 rozdaniach sme porovnali šesť stratégií. [D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) boli prevzaté. Overené rozdelenie, obnova aj samostatný súhrn vrátane zhody jednotlivých rozhodnutí. **B8.2b** má tretí chat na vetve `b8-card-usage`, iba v `docs/simulations/b8-card-usage/`. Podľa [zadania](docs/simulations/b8-card-usage/README.md) rozlíši príležitosti a použitie deviatich kariet a troch ulti v jednom boji (U1), v dávkach (U2) a v ďalšej vzorke (U3). Výsledky budú podkladom pre [diskusiu B8.5](#b85) a následné [ladenie B9](#b9). Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
 
 - [ ] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
-- [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania.
+- [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania. Za celú kampaň pripraviť podklady k [ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [mapu postupného odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) pre všetkých desať bossov a sedem trás.
+
+### B8.5
+
+**[Herný dizajn a vyhodnotenie simulácií](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)**
+
+- [ ] **B8.5** Po dokončení B8 zastaviť postup pred B9. Predložiť výsledky, slabé miesta, konkrétne rozdania, alternatívy a odporúčania. Spoločne rozhodnúť, ktoré mechaniky ponechať alebo porovnať, vrátane počtu ulti a toho, dokedy hráč objavuje nové možnosti. Určiť, pri ktorom bossovi už bude mať prístup ku všetkým systémom a koľko bojov ostane na ich využitie. Zaznamenať výber pre B9 a otázky pre hráčov.
 
 ### B9
 
 **[Vyváženie](docs/BALANS_2.0.md#overovanie)**
 
-- [ ] **B9.1** Nájsť dominantné zostavy, nepoužívané karty, prázdne voľby, náhle skoky a uviaznuté kampane. Ladiť po jednej zmene a premerať aj ďalšie kapitoly. [Po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) preveriť vplyv skorej záchrany Elixir a výmeny Záložnej kópie za Zastupovanie aj na nezávislých rozdaniach s ďalšími posilami. Po [B7.1d](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) overiť rozdiel medzi nahradením Absolútnej hodnoty a Požičaného času Časovou ozvenou aj so stratégiou plánujúcou celý ťah. Po [B7.1e](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) oddeliť vplyv zmeny zostavy, ceny návratu a stratégie. Pri dvoch pádoch uspela pôvodná trojica aspoň s jednou odmenou v 13/82 prípadoch, zostavy s Elixir v 81/82. Pri troch preživších preskúmať stratu po výmene Aegis. Zopakovať na nezávislých rozdaniach aj s vopred zvolenou odmenou.
+- [ ] **B9.1** Po spoločnom výbere v [B8.5](#b85) porovnať dohodnuté varianty na rovnakých rozdaniach. Nájsť dominantné zostavy, nepoužívané karty, prázdne voľby, náhle skoky a uviaznuté kampane. Ladiť po jednej zmene a premerať aj ďalšie kapitoly. [Po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) preveriť vplyv skorej záchrany Elixir a výmeny Záložnej kópie za Zastupovanie aj na nezávislých rozdaniach s ďalšími posilami. Po [B7.1d](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) overiť rozdiel medzi nahradením Absolútnej hodnoty a Požičaného času Časovou ozvenou aj so stratégiou plánujúcou celý ťah. Po [B7.1e](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) oddeliť vplyv zmeny zostavy, ceny návratu a stratégie. Pri dvoch pádoch uspela pôvodná trojica aspoň s jednou odmenou v 13/82 prípadoch, zostavy s Elixir v 81/82. Pri troch preživších preskúmať stratu po výmene Aegis. Zopakovať na nezávislých rozdaniach aj s vopred zvolenou odmenou.
 
 ### B10
 
 **[Kontrola modelu](docs/BALANS_2.0.md#overovanie)**
 
-- [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti.
+- [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 
 ## Kvalita prvých dvoch kapitol
 
@@ -152,7 +158,7 @@ Schválené názvy v rozhraní sú **Pasívna schopnosť** a **Pasívne schopnos
 
 **[Kontextový tutorial](docs/KVALITA_2.0.md#q7-výučba)**
 
-- [ ] **Q7.1** Osem situácií na Hydre podľa skutočných kariet vrátane komba, ulti a prerušenia. Rady raz, možnosť preskočiť a znova aktivovať. Pri ďalších bossoch iba nové pravidlá.
+- [ ] **Q7.1** Podľa schváleného poradia odomykania upraviť pracovný plán výučby. Osem situácií na Hydre podľa skutočných kariet vrátane komba, ulti a prerušenia. Rady raz, možnosť preskočiť a znova aktivovať. Pri ďalších bossoch iba nové pravidlá.
 
 ### Q8
 

@@ -7,7 +7,9 @@ Na vetve [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) p
 | Poradie | Rozsah |
 |---|---|
 | Q0 | Súčasné vyradenie, bezpečné uloženia a ovládanie |
-| B1–B10 | [Celá kampaň v simulátore](docs/BALANS_2.0.md), všetky postavy a karty, bossovia, Medzičas, výzvy a ladenie |
+| B1–B8 | [Celá kampaň v simulátore](docs/BALANS_2.0.md), postavy, karty, bossovia, Medzičas, výzvy a stratégie |
+| [B8.5](BACKLOG.md#b85) | **Zastaviť sa pred ladením.** Spolu vyhodnotiť [herné mechaniky](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií), počet ulti a [tempo odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností). Vybrať varianty pre B9. |
+| B9–B10 | Porovnať vybrané varianty, overiť ich na nových rozdaniach a zastaviť sa na spoločné potvrdenie mechaník. |
 | Pred vizuálnymi prácami | **Zastaviť vývoj vzhľadu a spolu s používateľom [rozhodnúť o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle).** Súhlas s pokračovaním vývoja ani samostatné návrhy túto voľbu neuzatvárajú. |
 | Q1–Q14 | [Vizuál a hráčska cesta](docs/KVALITA_2.0.md), prvé dve kapitoly, výučba, humor, Android a kontrola 9,5/10 v každej oblasti |
 | Po Q14 | Ďalšia príbehová časť 05 podľa schváleného scenára 8A |
