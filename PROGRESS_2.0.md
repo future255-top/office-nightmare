@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6e1 · Návrat k pôvodnej zostave
+
+[Východisko 8e5e0027](https://github.com/future255-top/office-nightmare/commit/8e5e0027d5ad119d00f4c2b0ce558499acad085e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76e1-meeting-8e5e0027) · [Audit](docs/AUDIT_21.md#b76e1--návrat-k-pôvodnej-zostave)
+
+- V 30 scenároch po dvoch prehrách sa pôvodný tím vrátil s rovnakými HP a kartami. Prešlo všetkých 60 kontrol zmien zostavy aj návraty zo šiestich výziev.
+- Prešlo 819/819 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7a](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.6f · Výhra nad Meeting Puppeteerom
 
 [Východisko 9a8f286f](https://github.com/future255-top/office-nightmare/commit/9a8f286f24995860344c46aeef299f6b7b2e0af4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76f-meeting-9a8f286f) · [Pravidlá](docs/BALANS_2.0.md#b76f) · [Audit](docs/AUDIT_21.md#b76f--výhra-nad-meeting-puppeteerom)

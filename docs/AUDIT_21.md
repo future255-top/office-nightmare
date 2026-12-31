@@ -1504,6 +1504,22 @@ Na rozdaní 47 sa Aegis zotavila z 11 na 30 HP, Aurora a Volt odišli na lavičk
 
 Na siedmich trasách prešlo všetkých 1 056 výhier a kontrola 5 244 možností odmeny. Prešlo 816/816 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.6e1 · Návrat k pôvodnej zostave
+
+V 30 scenároch po dvoch prehrách sa pôvodný tím vrátil s rovnakými HP a kartami. Prešlo všetkých 60 kontrol zmien zostavy aj návraty zo šiestich výziev.
+
+[Testy](simulations/b7-meeting-revision.test.mjs) · [Dávka](simulations/b7-meeting-revision-check.mjs)
+
+`node docs/simulations/b7-meeting-revision-check.mjs` na každej z 15 ciest overí oddych aj vylepšenie. Po prehre nasleduje návšteva výzvy, návrat, zmena tímu, druhá prehra a obnova pôvodného tímu. Každá zo šiestich výziev prišla na rad päťkrát. V deviatich scenároch sa pri zmene tímu zmenila aj vylepšená karta. Každý náhľad sa zhodoval s nasledujúcim bojom. Počas návratu sa obnovili pôvodné karty, HP, zranenia aj účtovanie.
+
+B5 uchováva HP pred úhradou pre pôvodnú trojicu. Po oddychu nastupujú náhradníci už vyliečení. Pri porovnaní s čerstvým výberom preto dávka samostatne kontroluje `transfer.before` pre prichádzajúcich náhradníkov. Na rozdaní 47 mala Aurora pred oddychom 17 HP a pri neskoršom príchode z lavičky 34 HP.
+
+Ďalší test spája dve odlišné remízy odrazom, prehru, návštevu šiestej výzvy, zmenu zostavy a výhru. Zo štvorice pokusov sa do vyhodnotenia posunie len posledný. Staré potvrdenie ani príkaz pridaný za koniec pokusu neprejdú.
+
+V samostatnej kópii so súbormi [B6](https://github.com/future255-top/office-nightmare/tree/8d0faa3fce510219755581b86d094739b16b3699/docs/simulations/b6) prešlo 1 192 z 1 192 testov vrátane spoločných kontrol. Vetva B6 ostáva oddelená.
+
+Prešlo 819/819 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

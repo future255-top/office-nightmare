@@ -162,6 +162,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.6f · Výhra nad Meeting Puppeteerom](docs/AUDIT_21.md#b76f--výhra-nad-meeting-puppeteerom) uzavrie siedmy boj, oslobodí posledného hrdinu a ponúkne odmenu podľa pokračujúcej zostavy.
 
+[B7.6e1 · Návrat k pôvodnej zostave](docs/AUDIT_21.md#b76e1--návrat-k-pôvodnej-zostave) · V 30 scenároch po dvoch prehrách sa pôvodný tím vrátil s rovnakými HP a kartami. Prešlo všetkých 60 kontrol zmien zostavy aj návraty zo šiestich výziev.
+
 **Ďalej B7.7a · Vstup do ôsmeho boja.** Cez `settleMeeting` a `prepareChoiceEntry` preniesť výber po siedmej výhre ku Grand Auditorovi. Overiť aj pokračovanie bez oprávnenej karty, ak je balík už vylepšený.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

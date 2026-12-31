@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6e1 · Návrat k pôvodnej zostave
+
+V 30 scenároch po dvoch prehrách sa pôvodný tím vrátil s rovnakými HP a kartami. Prešlo všetkých 60 kontrol zmien zostavy aj návraty zo šiestich výziev. [Podrobnosti](docs/AUDIT_21.md#b76e1--návrat-k-pôvodnej-zostave)
+
+Prešlo 819/819 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.7a](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.6f · Výhra nad Meeting Puppeteerom
 
 [Simulátor](docs/AUDIT_21.md#b76f--výhra-nad-meeting-puppeteerom) uzavrie siedmy boj, oslobodí posledného hrdinu a ponúkne odmenu podľa pokračujúcej zostavy.
