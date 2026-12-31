@@ -29,12 +29,12 @@ test('B4.1c · two cycles, one-turn spam, marked hero falls, dead slots stay emp
   assert.equal(inbox.maxHp, 144)
   let state = start
   for (const [name, discard, forces, hp, spam] of [
-    ['Záplava spamu', [], [15, 0, 0], [33, 32, 28], 1],
+    ['Duplicitné správy', [], [15, 0, 0], [33, 32, 28], 1],
     ['Odpovedať všetkým', ['v'], [7, 7, 7], [26, 25, 21], 0],
-    ['Urgentná požiadavka', ['a'], [0, 15, 0], [26, 10, 21], 0],
-    ['Záplava spamu', [], [15, 0, 0], [11, 10, 21], 1],
+    ['Hlásenie o incidente', ['a'], [0, 15, 0], [26, 10, 21], 0],
+    ['Duplicitné správy', [], [15, 0, 0], [11, 10, 21], 1],
     ['Odpovedať všetkým', ['v'], [7, 7, 7], [4, 3, 14], 0],
-    ['Urgentná požiadavka', [], [0, 20, 0], [4, 0, 14], 0]
+    ['Hlásenie o incidente', [], [0, 20, 0], [4, 0, 14], 0]
   ]) {
     const r = resolve(state, {discard})
     assert.deepEqual(r.strike, intent(state, {discard}))

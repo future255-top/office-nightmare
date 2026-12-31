@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1j.1
+
+- [Kontrola príbehových názvov](PROGRESS.md#nazvy) zahŕňa všetkých 10 bossov. V modeloch a očakávaniach testov sa zmenilo 20 názvov. Query Architect si ponecháva tri príkazy SQL.
+- Architektov útok Ľudská chyba a jednorazová Chyba modelu pri Druhých dverách prepájajú záznam o rozhodnutí s chybným záverom.
+- [Porovnanie voči 490f42c](PROGRESS_2.0.md#nazvy) potvrdilo zhodu bojových výpočtov. Hrateľná verzia naďalej zobrazuje Trojitý výdych a Posledný podpis.
+
 ## 31. 12. 2026 · B4.1j
 
 - [Corporate Nightmare](corporate.mjs) spája voľbu posledného aktívneho hrdinu, hospodárenie s energiou a prerušenie štítu. Pri Druhých dverách môže náraz zachytiť jeden hrdina alebo celý tím.

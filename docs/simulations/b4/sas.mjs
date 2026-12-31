@@ -12,9 +12,9 @@ export const sas = Object.freeze({
   perMinion: 6,
   cycle: Object.freeze([
     {name: 'Opakovaný výpočet', power: 13},
-    {name: 'Stĺpec navyše', power: 6, area: true},
+    {name: 'Chýbajúca hodnota', power: 6, area: true},
     {name: 'Spojenie tabuliek', power: 12},
-    {name: 'Duplicitné riadky', power: 5, area: true},
+    {name: 'Obnovené záznamy', power: 5, area: true},
     {name: 'Celkový súčet', power: 16}
   ].map(Object.freeze))
 })

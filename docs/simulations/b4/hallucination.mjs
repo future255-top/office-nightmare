@@ -6,11 +6,11 @@ export const hallucination = Object.freeze({
   status: 'provisional',
   maxHp: 176,
   phaseAt: 88,
-  upgrade: 'Nová verzia',
+  upgrade: 'Dvojitá projekcia',
   cycle: Object.freeze([
     {name: 'Falošný odraz', power: 16, late: 19, perMiss: 5},
-    {name: 'Strojové učenie', power: 8, late: 10},
-    {name: 'Vyčerpané tokeny', power: 18, late: 21, extra: 1}
+    {name: 'Naučený vzorec', power: 8, late: 10},
+    {name: 'Cena ilúzie', power: 18, late: 21, extra: 1}
   ].map(Object.freeze))
 })
 

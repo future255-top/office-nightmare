@@ -14,7 +14,7 @@ test('B4.1j · two full cycles, one door, one late cycle and a single win', () =
   assert.deepEqual([corporate.status, corporate.maxHp, corporate.phaseAt], ['provisional', 192, 96])
   let s = start(life)
   // Damage here is already net of the old ward. The caller spends that ward.
-  const R = 'Reorganizácia', K = 'Rastúce KPI', P = 'Protokol nočnej mory'
+  const R = 'Ľudská chyba', K = 'Prepočet rizika', P = 'Ochranný protokol'
   for (const [turn, hp, sh, effects, name, forces, rest, kpi, ward] of [
     [1, 179, [0, 0, 9], {lastActor: 2}, R, [0, 0, 18], [48, 32, 19], 0, 0],
     [2, 161, [4, 4, 4], {}, K, [8, 8, 8], [44, 28, 15], 2, 0],
@@ -22,7 +22,7 @@ test('B4.1j · two full cycles, one door, one late cycle and a single win', () =
     [4, 130, [7, 0, 0], {}, R, [20, 0, 0], [31, 28, 15], 2, 0],
     [5, 113, [8, 0, 0], {}, K, [16, 0, 0], [23, 28, 15], 2, 0],
     [6, 95, [0, 0, 0], {}, P, [0, 0, 0], [23, 28, 15], 0, 0],
-    [7, 77, [8, 8, 8], {cover: 'team'}, 'Posledný termín', [10, 10, 10], [21, 26, 13], 0, 0],
+    [7, 77, [8, 8, 8], {cover: 'team'}, 'Chyba modelu', [10, 10, 10], [21, 26, 13], 0, 0],
     [8, 59, [8, 0, 0], {}, R, [0, 21, 0], [21, 5, 13], 0, 0],
     [9, 41, [4, 4, 4], {}, K, [10, 10, 10], [15, 0, 7], 2, 0],
     [10, 25, [0, 0, 0], {}, P, [0, 0, 0], [15, 0, 7], 2, 14]
@@ -57,7 +57,7 @@ test('B4.1j · live deal 3, identical shields, the safer door choice depends on 
     for (const r of [single, team]) {
       assert.equal(r.scene, null)
       assert.equal(r.after.record, null)
-      assert.equal(intent(r.after).name, 'Reorganizácia')
+      assert.equal(intent(r.after).name, 'Ľudská chyba')
     }
   }
 })
@@ -142,9 +142,9 @@ test('B4.1j · protocol counts actual HP including fire, preserves stronger ward
 
 test('B4.1j · crossing on any regular move at 97 vs 96 schedules the door exactly once', () => {
   for (const [s, force, next, kpi, ward] of [
-    [state(4, 97), 18, 'Rastúce KPI', 0, 0],
-    [{...state(5, 97), e: 0, record: 1}, 8, 'Protokol nočnej mory', 2, 0],
-    [state(6, 97), 0, 'Reorganizácia', 0, 11]
+    [state(4, 97), 18, 'Prepočet rizika', 0, 0],
+    [{...state(5, 97), e: 0, record: 1}, 8, 'Ochranný protokol', 2, 0],
+    [state(6, 97), 0, 'Ľudská chyba', 0, 11]
   ]) {
     const held = resolve(s)
     assert.equal(held.scene, null)
@@ -153,7 +153,7 @@ test('B4.1j · crossing on any regular move at 97 vs 96 schedules the door exact
     assert.deepEqual([r.strike.phase, r.strike.force, r.scene], [1, force, 'Druhé dvere'])
     assert.deepEqual([r.after.finalTurn, r.after.record, r.after.ward, r.after.kpi], [s.turn + 1, null, ward, kpi])
     const p = intent(r.after)
-    assert.deepEqual([p.phase, p.name, p.pending, p.force], [2, 'Posledný termín', true, 10 + kpi])
+    assert.deepEqual([p.phase, p.name, p.pending, p.force], [2, 'Chyba modelu', true, 10 + kpi])
     const d = resolve(r.after, {cover: 'team'})
     assert.deepEqual([d.scene, d.after.boss, d.after.finalTurn], [null, 96, s.turn + 1])
     assert.equal(intent(d.after).force, 21 + kpi)
@@ -210,7 +210,7 @@ test('B4.1j · end phase I on turns 1–12 with every preceding KPI and protocol
       for (const cover of ['team', 0]) {
         const d = resolve(s, {cover})
         assert.deepEqual([d.strike.force, d.scene], [(cover === 0 ? 24 : 10) + expected, null])
-        assert.equal(intent(d.after).name, 'Reorganizácia')
+        assert.equal(intent(d.after).name, 'Ľudská chyba')
       }
       histories++
     }

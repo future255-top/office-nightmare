@@ -9,9 +9,9 @@ export const inbox = Object.freeze({
   openingLimit: 5,
   handLimit: 7,
   cycle: Object.freeze([
-    {id: 'flood', name: 'Záplava spamu', power: [15, 17], spam: [1, 2]},
+    {id: 'flood', name: 'Duplicitné správy', power: [15, 17], spam: [1, 2]},
     {id: 'reply', name: 'Odpovedať všetkým', power: [7, 8], perSpam: 3},
-    {id: 'urgent', name: 'Urgentná požiadavka', power: [20, 22], relief: 5}
+    {id: 'urgent', name: 'Hlásenie o incidente', power: [20, 22], relief: 5}
   ].map(move => {
     Object.freeze(move.power)
     if (move.spam) Object.freeze(move.spam)

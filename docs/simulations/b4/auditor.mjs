@@ -10,8 +10,8 @@ export const auditor = Object.freeze({
   window: 2,
   limit: 3,
   cycle: Object.freeze([
-    {name: 'Kontrola postupu', power: 16, late: 19, repeatBonus: 4},
-    {name: 'Závažné zistenie', power: 8, late: 10, strip: 5, required: 3},
+    {name: 'Záznam o pochybení', power: 16, late: 19, repeatBonus: 4},
+    {name: 'Nedostatok dôkazov', power: 8, late: 10, strip: 5, required: 3},
     {name: 'Záverečná správa', power: 18, late: 21, perFinding: 4}
   ].map(Object.freeze))
 })

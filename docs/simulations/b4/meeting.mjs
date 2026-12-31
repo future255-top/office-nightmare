@@ -8,9 +8,9 @@ export const meeting = Object.freeze({
   phaseAt: 76,
   phaseBonus: 2,
   cycle: Object.freeze([
-    {name: 'Zmena programu', power: 14, quorum: 2},
-    {name: 'Povinná porada', power: 11, relief: 5},
-    {name: 'Nekonečná diskusia', power: 16, step: 3, cap: 6}
+    {name: 'Tichý súhlas', power: 14, quorum: 2},
+    {name: 'Povinná účasť', power: 11, relief: 5},
+    {name: 'Zamietnutá námietka', power: 16, step: 3, cap: 6}
   ].map(Object.freeze))
 })
 

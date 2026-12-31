@@ -8,7 +8,7 @@ export const hydra = Object.freeze({
   interrupt: 18,
   cycle: Object.freeze([
     {name: 'Chyba vzorca', aim: 'highest', power: 13},
-    {name: 'Trojitý výdych', aim: 'all', power: 8},
+    {name: 'Trojité hodnotenie', aim: 'all', power: 8},
     {name: 'Ochrana dát', aim: 'self', power: 0}
   ].map(Object.freeze))
 })

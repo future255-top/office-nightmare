@@ -15,11 +15,11 @@ test('B4.1d · provisional profile, two cycles, repair and fallen slots', () => 
   assert.deepEqual([first.boss, first.crystals, first.ward], [150, {filter: 8, dax: 8}, 4])
   let state = hit(first, 'filter', 8)
   for (const [name, forces, hp, ward, penalty] of [
-    ['Kontext filtra', [14, 0, 0], [34, 32, 28], 2, 0],
-    ['Preťaženie DAX', [10, 10, 10], [24, 22, 18], 2, 0],
+    ['Filter ohrozených', [14, 0, 0], [34, 32, 28], 2, 0],
+    ['Miera rizika', [10, 10, 10], [24, 22, 18], 2, 0],
     ['Obnova dát', [14, 0, 0], [10, 22, 18], 4, 1],
-    ['Kontext filtra', [0, 20, 0], [10, 2, 18], 4, 0],
-    ['Preťaženie DAX', [10, 10, 10], [0, 0, 8], 4, 0],
+    ['Filter ohrozených', [0, 20, 0], [10, 2, 18], 4, 0],
+    ['Miera rizika', [10, 10, 10], [0, 0, 8], 4, 0],
     ['Obnova dát', [0, 0, 14], [0, 0, 0], 4, 0]
   ]) {
     const r = resolve(state)

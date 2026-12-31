@@ -75,10 +75,10 @@ test('B4.1b · 136 HP, two complete cycles, fixed party order and defeat', () =>
   for (const [name, forces, life] of [
     ['Tlak termínu', [15, 0, 0], [33, 32, 28]],
     ['Nadčas', [0, 9, 0], [33, 23, 28]],
-    ['Posledný podpis', [16, 8, 8], [17, 15, 20]],
+    ['Časová pečiatka', [16, 8, 8], [17, 15, 20]],
     ['Tlak termínu', [0, 0, 15], [17, 15, 5]],
     ['Nadčas', [9, 0, 0], [8, 15, 5]],
-    ['Posledný podpis', [8, 16, 8], [0, 0, 0]]
+    ['Časová pečiatka', [8, 16, 8], [0, 0, 0]]
   ]) {
     const r = compare(ctx, live, {}, {...model, e: 4})
     assert.deepEqual([r.strike.name, r.strike.forces, r.after.life], [name, forces, life])
@@ -125,7 +125,7 @@ test('B4.1b · mid-turn crossing by damage or fire waits for the next announceme
     const r = compare(ctx, s, {tick})
     assert.deepEqual([r.strike.phase, r.strike.force], [1, 9])
     const next = compare(ctx, play(ctx, s, 'end'), {}, r.after)
-    assert.deepEqual([next.strike.phase, next.strike.name, next.strike.force], [2, 'Posledný podpis', 11])
+    assert.deepEqual([next.strike.phase, next.strike.name, next.strike.force], [2, 'Časová pečiatka', 11])
   }
 })
 

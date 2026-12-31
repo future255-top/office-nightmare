@@ -17,11 +17,11 @@ test('B4.1i · provisional profile and two complete cycles with different mirror
   let s = start(life)
   for (const [turn, name, forces, remaining, memory] of [
     [1, 'Falošný odraz', [21, 0, 0], [32, 32, 28], ['a']],
-    [2, 'Strojové učenie', [8, 8, 8], [29, 29, 25], []],
-    [3, 'Vyčerpané tokeny', [18, 0, 0], [16, 29, 25], []],
+    [2, 'Naučený vzorec', [8, 8, 8], [29, 29, 25], []],
+    [3, 'Cena ilúzie', [18, 0, 0], [16, 29, 25], []],
     [4, 'Falošný odraz', [0, 16, 0], [16, 18, 25], ['a']],
-    [5, 'Strojové učenie', [8, 8, 8], [13, 15, 22], []],
-    [6, 'Vyčerpané tokeny', [0, 0, 18], [13, 15, 9], []]
+    [5, 'Naučený vzorec', [8, 8, 8], [13, 15, 22], []],
+    [6, 'Cena ilúzie', [0, 0, 18], [13, 15, 9], []]
   ]) {
     if (turn === 1 || turn === 4) {
       s = identify({...s, openingHand: [card('a')], layout: 0}, turn === 1 ? [] : [0]).after
@@ -172,12 +172,12 @@ test('B4.1i · upgrade after direct damage, burn or retaliation preserves choice
   const direct = play(s, attack('a', 1)).after
   for (const r of [resolve(direct), resolve(s, {tick: 1}), resolve({...s, sh: [21, 0, 0]}, {perBlock: 1})]) {
     assert.deepEqual([r.strike.phase, r.strike.missed, r.strike.force], [1, 1, 21])
-    assert.deepEqual([r.upgrade, r.after.boss, intent(r.after).force], ['Nová verzia', 88, 10])
+    assert.deepEqual([r.upgrade, r.after.boss, intent(r.after).force], ['Dvojitá projekcia', 88, 10])
     assert.equal(resolve(r.after).upgrade, null)
   }
   assert.deepEqual(intent(resolve(direct).after).resistant, ['a'])
   const third = resolve({...state(3, 89), boss: 88})
-  assert.deepEqual([third.strike.force, third.upgrade], [18, 'Nová verzia'])
+  assert.deepEqual([third.strike.force, third.upgrade], [18, 'Dvojitá projekcia'])
   assert.equal(offer({...third.after, openingHand: [card('a'), card('u')], layout: 2}).copies, 2)
 })
 

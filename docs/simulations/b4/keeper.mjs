@@ -9,7 +9,7 @@ export const keeper = Object.freeze({
   cycle: Object.freeze([
     {id: 'pressure', name: 'Tlak termínu', power: 15},
     {id: 'overtime', name: 'Nadčas', power: 9, spread: 5},
-    {id: 'signature', name: 'Posledný podpis', power: 8, extra: 8}
+    {id: 'signature', name: 'Časová pečiatka', power: 8, extra: 8}
   ].map(Object.freeze))
 })
 

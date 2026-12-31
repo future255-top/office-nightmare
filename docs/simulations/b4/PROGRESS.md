@@ -1,20 +1,43 @@
 # B4.1 · Postup modelovania bossov
 
+<a id="nazvy"></a>
+
+## 31. 12. 2026 · B4.1j.1 · Názvy schopností podľa príbehu
+
+**Ľudská chyba** je Architektov verdikt nad posledným hrdinom, ktorý konal. **Chyba modelu** je jeho vlastný omyl pri Druhých dverách. Vie, že Ember prešla prahom. Z toho vyvodí, že na druhej strane už nikto nemôže byť. Chronos sa tentoraz pozrie cez sklo.
+
+V modeloch sa zmenilo 20 z 35 názvov. Tabuľka uvádza poradie bežných avíz a osobitne uvádza zmenu fázy alebo jednorazovú voľbu. Odkazy vedú na príslušné scény.
+
+| Boss | Názvy v B4 | Súvis s príbehom a účinkom |
+|---|---|---|
+| [Excel Hydra](../../8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | Chyba vzorca · Trojité hodnotenie · Ochrana dát | Tri hlavy posudzujú užitočnosť, potrebu pomoci a osobné väzby. Pri spoločnom hodnotení zasiahnu celý tím. |
+| [Deadline Keeper](../../8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | Tlak termínu · Nadčas · Časová pečiatka | Pečiatku získa posledný aktívny hrdina. Aj panel pri dverách si pamätá posledný prechod. |
+| [Inbox Overlord](../../8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) | Duplicitné správy · Odpovedať všetkým · Hlásenie o incidente | Znova a znova sa šíri rovnaký úryvok záznamu. Správy zaplnia ruku, hlásenie označí jediného hrdinu. |
+| [Dashboard Colossus](../../8A_SCENAR_KAMPANE.md#4-the-dashboard-colossus) | Filter ohrozených · Miera rizika · Obnova dát / Prerušený vzťah | Systém ráta každého slobodného človeka medzi ohrozených. Filter vyberie jedného, miera zasiahne všetkých. Prerušený vzťah v druhej fáze potlačí bonus spolupráce. |
+| [Query Architect](../../8A_SCENAR_KAMPANE.md#5-the-query-architect) | INNER JOIN · DELETE · ROLLBACK | Správca dopytov spája záznamy, vyraďuje výnimky a obnovuje pôvodný stav. V boji spojí dve obete, odloží kartu a pokúsi sa vrátiť stratené HP. |
+| [SAS Necromancer](../../8A_SCENAR_KAMPANE.md#6-the-sas-necromancer) | Opakovaný výpočet · Chýbajúca hodnota · Spojenie tabuliek · Obnovené záznamy · Celkový súčet | Pri opakovaní rána chýba spomienka na chybu. Z archívu sa vracajú záznamy v podobe prisluhovačov. Každý živý pridá 6 k poslednému zásahu. |
+| [Meeting Puppeteer](../../8A_SCENAR_KAMPANE.md#7-the-meeting-puppeteer) | Tichý súhlas · Povinná účasť · Zamietnutá námietka | Chýbajúci hlas sa počíta ako súhlas. Ak tím nezíska dosť hlasov, zamietnutie príde ešte pred kontrolou účasti. |
+| [Grand Auditor](../../8A_SCENAR_KAMPANE.md#8-the-grand-auditor) | Záznam o pochybení · Nedostatok dôkazov · Záverečná správa | Opakovania zostanú v knihe. Tri rôzne schopnosti ochránia štíty. Správa spočíta pochybenia za celý cyklus. |
+| [Hallucination Engine](../../8A_SCENAR_KAMPANE.md#9-the-hallucination-engine) | Falošný odraz · Naučený vzorec · Cena ilúzie. Zmena fázy ⇒ Dvojitá projekcia | Oracle odhalí ilúziu podľa hodín. Model sa naučí opakované útoky, zdraží prvú kartu a v druhej fáze dokáže premietnuť až dve kópie. |
+| [Corporate Nightmare](../../8A_SCENAR_KAMPANE.md#10-the-corporate-nightmare) | Ľudská chyba · Prepočet rizika · Ochranný protokol. Pri druhých dverách ⇒ Chyba modelu | Architekt označí človeka a ďalej sa riadi záznamom aj pri presmerovaní útoku. Pri dverách hráč posúdi aktuálny stav tímu a zvolí obranu. |
+
+[Porovnanie s pôvodnými názvami a skúšky](PROGRESS_2.0.md#nazvy) · [Ďalší krok](BACKLOG.md). Hrateľná kampaň má zatiaľ pôvodné názvy Trojitý výdych a Posledný podpis.
+
 ## 31. 12. 2026 · B4.1j · Corporate Nightmare
 
 Na vetve `b4-bosses` má **10 z 10** bossov samostatný model a testy. [Corporate Nightmare](corporate.mjs) má v pracovnom návrhu 192 HP. Architekt si zapamätá posledného aktívneho hrdinu a pri ďalšom útoku sa drží svojho záznamu, aj keď zásah prevzal niekto iný.
 
 | Poradie a avízo | Fáza I · 97–192 HP | Fáza II · 1–96 HP |
 |---|---|---|
-| 1. Reorganizácia | 18 na posledného aktívneho | 21 na posledného aktívneho |
-| 2. Rastúce KPI so zvyšnou energiou | 14 na zaznamenaného hrdinu | 17 na zaznamenaného hrdinu |
-| 2. Rastúce KPI bez energie | 8 každému živému | 10 každému živému |
-| 3. Protokol nočnej mory | Štít aspoň 11 | Štít aspoň 14 |
-| Posledný termín · raz pri vstupe do finále | — | 24 na vybraného hrdinu alebo 10 každému živému |
+| 1. Ľudská chyba | 18 na posledného aktívneho | 21 na posledného aktívneho |
+| 2. Prepočet rizika so zvyšnou energiou | 14 na zaznamenaného hrdinu | 17 na zaznamenaného hrdinu |
+| 2. Prepočet rizika bez energie | 8 každému živému | 10 každému živému |
+| 3. Ochranný protokol | Štít aspoň 11 | Štít aspoň 14 |
+| Chyba modelu · raz pri vstupe do finále | — | 24 na vybraného hrdinu alebo 10 každému živému |
 
-Tabuľka uvádza základné sily. Pri Rastúcich KPI bez energie stúpne sila **ďalších** útokov o 2, spolu najviac o 4. Pri Protokole Architekt neútočí. Ak v tomto ťahu stratí aspoň 18 HP vrátane horenia, nezíska nový štít a bonus KPI sa vynuluje.
+Tabuľka uvádza základné sily. Pri Prepočte rizika bez energie stúpne sila **ďalších** útokov o 2, spolu najviac o 4. Pri Ochrannom protokole Architekt neútočí. Ak v tomto ťahu stratí aspoň 18 HP vrátane horenia, nezíska nový štít a bonus KPI sa vynuluje.
 
-**Druhé dvere.** Po poklese na 96 HP alebo menej sa dokončí avizovaný ťah. Ak boj pokračuje, nasleduje Posledný termín. Hráč si vyberie, ako tím zadrží náraz, kým Ember prejde dverami. Potom začne nový cyklus Reorganizáciou. [Dva príklady s rovnakými kartami](PROGRESS_2.0.md#corporate) ukazujú, prečo môže väčšia celková strata HP zachrániť dvoch hrdinov.
+**Druhé dvere.** Po poklese na 96 HP alebo menej sa dokončí avizovaný ťah. Ak boj pokračuje, nasleduje Chyba modelu. Hráč si vyberie, ako tím zadrží náraz, kým Ember prejde dverami. Potom začne nový cyklus útokom Ľudská chyba. [Dva príklady s rovnakými kartami](PROGRESS_2.0.md#corporate) ukazujú, prečo môže väčšia celková strata HP zachrániť dvoch hrdinov.
 
 [Testy](corporate.test.mjs) overujú pravidlá modelu. Cieľ 20–35 % výhier na prvý pokus zatiaľ čaká na meranie.
 
@@ -27,13 +50,13 @@ Tabuľka uvádza základné sily. Pri Rastúcich KPI bez energie stúpne sila **
 | Poradie a avízo | Fáza I · 89–176 HP | Fáza II · 1–88 HP |
 |---|---|---|
 | 1. Falošný odraz | 16 alebo 21 na jedného | 19, 24 alebo 29 na jedného |
-| 2. Strojové učenie | 8 každému živému | 10 každému živému |
-| 3. Vyčerpané tokeny | 18 na jedného | 21 na jedného |
+| 2. Naučený vzorec | 8 každému živému | 10 každému živému |
+| 3. Cena ilúzie | 18 na jedného | 21 na jedného |
 
 - **Falošný odraz.** Každá prehliadnutá kópia pridá 5 k sile útoku. V prvej fáze pribudne najviac jedna kópia, po prechode do druhej fázy najviac dve. Každá musí mať iný originál.
-- **Strojové učenie.** Boss odolá polovici priameho poškodenia z bežnej útočnej karty, ktorú videl v prvom ťahu cyklu. Pri nepárnom poškodení získa bod navyše hráč. Odolnosť trvá iba druhý ťah.
-- **Vyčerpané tokeny.** Prvá bežná karta stojí o jednu energiu viac. Ulti príplatok neplatí ani neruší.
-- **Nová verzia.** Keď bossovi ostane najviac 88 HP, druhá fáza začne platiť od nasledujúceho avíza. Poradie útokov pokračuje.
+- **Naučený vzorec.** Boss odolá polovici priameho poškodenia z bežnej útočnej karty, ktorú videl v prvom ťahu cyklu. Pri nepárnom poškodení získa bod navyše hráč. Odolnosť trvá iba druhý ťah.
+- **Cena ilúzie.** Prvá bežná karta stojí o jednu energiu viac. Ulti príplatok neplatí ani neruší.
+- **Dvojitá projekcia.** Keď bossovi ostane najviac 88 HP, druhá fáza začne platiť od nasledujúceho avíza. Poradie útokov pokračuje.
 
 [Príklad z rozdania 1](PROGRESS_2.0.md#hallucination) · [Testy](hallucination.test.mjs). Cieľ 30–45 % výhier na prvý pokus zatiaľ čaká na meranie.
 
@@ -45,12 +68,12 @@ Tabuľka uvádza základné sily. Pri Rastúcich KPI bez energie stúpne sila **
 
 | Poradie a avízo | Fáza I · 85–168 HP | Fáza II · 1–84 HP |
 |---|---|---|
-| 1. Kontrola postupu | 16 na jedného, pri opakovaní 20 | 19 na jedného, pri opakovaní 23 |
-| 2. Závažné zistenie | 8 každému živému | 10 každému živému |
+| 1. Záznam o pochybení | 16 na jedného, pri opakovaní 20 | 19 na jedného, pri opakovaní 23 |
+| 2. Nedostatok dôkazov | 8 každému živému | 10 každému živému |
 | 3. Záverečná správa | 18 až 30 na jedného | 21 až 33 na jedného |
 
-- **Kontrola postupu.** Ak sa v tomto ťahu zopakuje schopnosť, sila zásahu vzrastie o 4 iba raz. Každé opakovanie sa však počíta do správy až po strop troch prehreškov.
-- **Závažné zistenie.** Auditor pred zásahom odoberie každému živému až 5 bodov štítu. Tri rôzne schopnosti v tomto ťahu ochránia všetky štíty. Môže ich použiť aj jediný hrdina.
+- **Záznam o pochybení.** Ak sa v tomto ťahu zopakuje schopnosť, sila zásahu vzrastie o 4 iba raz. Každé opakovanie sa však počíta do správy až po strop troch prehreškov.
+- **Nedostatok dôkazov.** Auditor pred zásahom odoberie každému živému až 5 bodov štítu. Tri rôzne schopnosti v tomto ťahu ochránia všetky štíty. Môže ich použiť aj jediný hrdina.
 - **Záverečná správa.** Každý prehrešok pridá 4 body poškodenia. Po správe sa počet prehreškov vynuluje. Posledné dve schopnosti zostanú v pamäti pre ďalšiu kontrolu.
 
 [Príklady z rozdaní 28 a 2](PROGRESS_2.0.md#auditor) · [Testy](auditor.test.mjs). Cieľ 35–50 % výhier na prvý pokus zatiaľ čaká na meranie.
@@ -63,13 +86,13 @@ Tabuľka uvádza základné sily. Pri Rastúcich KPI bez energie stúpne sila **
 
 | Avízo | Fáza I · 77–152 HP | Fáza II · 1–76 HP |
 |---|---|---|
-| Zmena programu | 14 na jedného | 16 na jedného |
-| Povinná porada | 11 každému živému, účastníkovi 6 | 13 každému živému, účastníkovi 8 |
-| Nekonečná diskusia | 16, 19 alebo 22 na jedného | 18, 21 alebo 24 na jedného |
+| Tichý súhlas | 14 na jedného | 16 na jedného |
+| Povinná účasť | 11 každému živému, účastníkovi 6 | 13 každému živému, účastníkovi 8 |
+| Zamietnutá námietka | 16, 19 alebo 22 na jedného | 18, 21 alebo 24 na jedného |
 
-- **Zmena programu.** Ak zahrajú kartu alebo ulti dvaja rôzni hrdinovia, zabránia zmene a nasleduje porada, potom diskusia. Inak príde diskusia pred poradou. Poslednému živému hrdinovi stačí jedna akcia.
-- **Povinná porada.** Prednosť má každý, kto tento ťah ešte nehral a má dostupnú akciu. Ak už nikto taký nie je, môže znova hrať ktokoľvek s dostupnou akciou. Vlastná karta alebo ulti zníži hrdinovi zásah o 5 iba raz.
-- **Nekonečná diskusia.** Ak štít nepokryje celý zásah, ďalšia diskusia zosilnie o 3, spolu najviac o 6. Úplný blok tento bonus vynuluje.
+- **Tichý súhlas.** Ak zahrajú kartu alebo ulti dvaja rôzni hrdinovia, zabránia zmene poradia. Nasleduje Povinná účasť a potom Zamietnutá námietka. Pri nedostatku hlasov je poradie opačné. Poslednému živému hrdinovi stačí jedna akcia.
+- **Povinná účasť.** Prednosť má každý, kto tento ťah ešte nehral a má dostupnú akciu. Ak už nikto taký nie je, môže znova hrať ktokoľvek s dostupnou akciou. Vlastná karta alebo ulti zníži hrdinovi zásah o 5 iba raz.
+- **Zamietnutá námietka.** Ak štít nepokryje celý zásah, ďalší takýto zásah zosilnie o 3, spolu najviac o 6. Úplný blok tento bonus vynuluje.
 
 [Príklady z rozdaní 4 a 2](PROGRESS_2.0.md#meeting) · [Testy](meeting.test.mjs). Pásmo 45–60 % výhier na prvý pokus je cieľ. Skutočnú obťažnosť po druhom oddychu treba zmerať.
 
@@ -80,12 +103,12 @@ Tabuľka uvádza základné sily. Pri Rastúcich KPI bez energie stúpne sila **
 | Poradie a avízo | Fáza I · 81–160 HP | Fáza II · 1–80 HP |
 |---|---|---|
 | 1. Opakovaný výpočet | 13 na jedného | 16 na jedného |
-| 2. Stĺpec navyše | 6 každému živému | 8 každému živému |
+| 2. Chýbajúca hodnota | 6 každému živému | 8 každému živému |
 | 3. Spojenie tabuliek | 12 na jedného | 15 na jedného |
-| 4. Duplicitné riadky | 5 každému živému | 7 každému živému |
+| 4. Obnovené záznamy | 5 každému živému | 7 každému živému |
 | 5. Celkový súčet | 16, 22 alebo 28 na jedného | 19, 25 alebo 31 na jedného |
 
-Opakovaný výpočet pridá zasiahnutému hrdinovi po 3 body poškodenia v druhom a treťom ťahu. Ak štít pri útoku Stĺpec navyše pokryje priamy zásah, hrdinove karty nezdražejú a boss účinky nespojí. Platí to aj vtedy, keď opakovaný výpočet ešte spôsobí zranenie.
+Opakovaný výpočet pridá zasiahnutému hrdinovi po 3 body poškodenia v druhom a treťom ťahu. Ak štít pri útoku Chýbajúca hodnota pokryje priamy zásah, hrdinove karty nezdražejú a boss účinky nespojí. Platí to aj vtedy, keď opakovaný výpočet ešte spôsobí zranenie.
 
 Po štvrtej akcii hráč pozná cieľ aj silu útoku Celkový súčet. Každý živý prisluhovač má na začiatku 6 HP a posilňuje útok o 6. Hráč ho môže zničiť, chrániť ohlásený cieľ alebo doraziť bossa.
 
@@ -111,8 +134,8 @@ Pri ROLLBACK hráč zastaví liečenie, ak boss stratí HP pri dvoch akciách za
 
 | Poradie a avízo | Fáza I · 61–150 HP | Fáza II · 1–60 HP |
 |---|---|---|
-| 1. Kontext filtra | 14 na jedného, s Filtrom 20 | 17 na jedného, s Filtrom 23 |
-| 2. Preťaženie DAX | 7 každému živému, s DAX 10 | 10 každému živému, s DAX 13 |
+| 1. Filter ohrozených | 14 na jedného, s Filtrom 20 | 17 na jedného, s Filtrom 23 |
+| 2. Miera rizika | 7 každému živému, s DAX 10 | 10 každému živému, s DAX 13 |
 | 3. Obnova dát / Prerušený vzťah | 14 na jedného, oprava kryštálu a −1 energia v ďalšom ťahu | 17 na jedného, bez opravy, blok prvého bonusu kombinácie v ďalšom ťahu |
 
 Jednotlivý zásah mieri na najvyššie HP pri avíze. Rozbitie príslušného kryštálu ihneď oslabí avizovaný útok. Ak oba padnú, tretí útok už iba zraní cieľ. Kým jeden funguje, môže pri Obnove dát opraviť aj rozbitý druhý kryštál. Pri prvom avíze so 40 % HP alebo menej sa brána vypne. Poradie útokov pokračuje, ďalšia oprava už nepríde.
@@ -125,11 +148,11 @@ Jednotlivý zásah mieri na najvyššie HP pri avíze. Rozbitie príslušného k
 
 | Poradie a avízo | Fáza I · 73–144 HP | Fáza II · 1–72 HP |
 |---|---|---|
-| 1. Záplava spamu | 15 na jedného, 1 spam do ďalšej ruky | 17 na jedného, 2 spamy |
+| 1. Duplicitné správy | 15 na jedného, 1 spam do ďalšej ruky | 17 na jedného, 2 spamy |
 | 2. Odpovedať všetkým | 7 každému živému a ďalšie 3 za každý zvyšný spam | 8 každému živému a ďalšie 3 za každý zvyšný spam |
-| 3. Urgentná požiadavka | 20 na označeného, po odhodení jeho karty 15 | 22 na označeného, po odhodení jeho karty 17 |
+| 3. Hlásenie o incidente | 20 na označeného, po odhodení jeho karty 15 | 22 na označeného, po odhodení jeho karty 17 |
 
-Záplava zasiahne hrdinu s najviac HP. Spam obsadí voľné miesta až po rozdaní bežných kariet. Pred prvou akciou môže hráč za každú odhodenú kartu odstrániť jeden spam. Zvyšok vyprší po plošnom útoku. Urgentná požiadavka označí hrdinu s najviac kartami v úvodnej ruke. Pri zhode rozhodujú HP a potom poradie v tíme.
+Duplicitné správy zasiahnu hrdinu s najviac HP. Spam obsadí voľné miesta až po rozdaní bežných kariet. Pred prvou akciou môže hráč za každú odhodenú kartu odstrániť jeden spam. Zvyšok vyprší po plošnom útoku. Hlásenie o incidente označí hrdinu s najviac kartami v úvodnej ruke. Pri zhode rozhodujú HP a potom poradie v tíme.
 
 [Príklad obrany a výsledky](PROGRESS_2.0.md#inbox) · [Testy](inbox.test.mjs). Cieľ 60–70 % výhier na prvý pokus zatiaľ čaká na meranie.
 
@@ -142,9 +165,9 @@ Záplava zasiahne hrdinu s najviac HP. Spam obsadí voľné miesta až po rozdan
 | Tlak termínu | 15 na jedného | 18 na jedného |
 | Nadčas pri zostatku energie | 9 na jedného | 12 na jedného |
 | Nadčas pri nule | 5 každému živému | 8 každému živému |
-| Posledný podpis | 16 držiteľovi, 8 ostatným | 19 držiteľovi, 11 ostatným |
+| Časová pečiatka | 16 držiteľovi, 8 ostatným | 19 držiteľovi, 11 ostatným |
 
-Tlak mieri na najvyššie HP. Nadčas s energiou vynechá skutočného príjemcu Tlaku, ak má iný živý cieľ. Podpis začína na živom hrdinovi s najviac HP a po každej karte alebo ulti ho preberie jej používateľ. Držiteľ dostane jediný silnejší zásah. [Príklad zmeny poradia, vstupy a testy](PROGRESS_2.0.md#keeper).
+Tlak mieri na najvyššie HP. Nadčas s energiou vynechá skutočného príjemcu Tlaku, ak má iný živý cieľ. Časovú pečiatku má najprv živý hrdina s najviac HP. Po každej karte alebo ulti ju preberie jej používateľ. Držiteľ dostane jediný silnejší zásah. [Príklad zmeny poradia, vstupy a testy](PROGRESS_2.0.md#keeper).
 
 ## 31. 12. 2026 · B4.1a · Excel Hydra
 
@@ -153,7 +176,7 @@ Tlak mieri na najvyššie HP. Nadčas s energiou vynechá skutočného príjemcu
 | Poradie | Avízo | Účinok a obrana |
 |---|---|---|
 | 1 | Chyba vzorca | 13 na živého hrdinu s najviac HP. Pri zhode má prednosť skoršie miesto v zostave. Štít 5 ponechá 8 poškodenia. |
-| 2 | Trojitý výdych | 8 každému živému raz. Oslabenie o 3 a tímový štít 5 pokryjú celý zásah. |
+| 2 | Trojité hodnotenie | 8 každému živému raz. Oslabenie o 3 a tímový štít 5 pokryjú celý zásah. |
 | 3 | Ochrana dát | Bez útoku. Ak Hydra od avíza stratí menej než 18 HP, doplní štít aspoň na 11. Inak jej ostane iba zvyšok starého štítu. |
 
 Cyklus sa opakuje od Chyby vzorca. Smrteľné horenie pred akciou zastaví aj obnovu štítu.

@@ -5,7 +5,7 @@ import {meeting, start, allowed, speak, intent, resolve} from './meeting.mjs'
 
 const life = [48, 32, 28]
 const all = [0, 1, 2]
-const vote = 'Zmena programu', attendance = 'Povinná porada', debate = 'Nekonečná diskusia'
+const vote = 'Tichý súhlas', attendance = 'Povinná účasť', debate = 'Zamietnutá námietka'
 const fresh = () => start(life)
 const second = swapped => ({...fresh(), turn: 2, swapped})
 const cast = (s, ...owners) => owners.reduce((state, owner) => speak(state, owner, all), s)

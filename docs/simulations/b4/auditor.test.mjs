@@ -14,11 +14,11 @@ test('B4.1h · two cycles, report resets findings but carries the last two abili
   assert.deepEqual([auditor.status, start(life).boss, auditor.phaseAt], ['provisional', 168, 84])
   let s = fresh()
   for (const [seq, name, forces, hp, count, recent] of [
-    ['av', 'Kontrola postupu', [16, 0, 0], [39, 32, 28], 0, 'av'],
-    ['aug', 'Závažné zistenie', [8, 8, 8], [38, 31, 27], 1, 'ug'],
+    ['av', 'Záznam o pochybení', [16, 0, 0], [39, 32, 28], 0, 'av'],
+    ['aug', 'Nedostatok dôkazov', [8, 8, 8], [38, 31, 27], 1, 'ug'],
     ['ga', 'Záverečná správa', [26, 0, 0], [19, 31, 27], 2, 'ga'],
-    ['ua', 'Kontrola postupu', [0, 20, 0], [19, 18, 27], 1, 'ua'],
-    ['avw', 'Závažné zistenie', [8, 8, 8], [18, 17, 26], 2, 'vw'],
+    ['ua', 'Záznam o pochybení', [0, 20, 0], [19, 18, 27], 1, 'ua'],
+    ['avw', 'Nedostatok dôkazov', [8, 8, 8], [18, 17, 26], 2, 'vw'],
     ['wu', 'Záverečná správa', [0, 0, 30], [18, 17, 3], 3, 'wu']
   ]) {
     const ready = {...s, sh: [7, 7, 7]}
@@ -28,7 +28,7 @@ test('B4.1h · two cycles, report resets findings but carries the last two abili
     assert.deepEqual([r.strike.findings, r.after.recent, r.after.findings], [count, [...recent], s.turn % 3 ? count : 0])
     s = r.after
   }
-  assert.deepEqual([s.turn, intent(s).name], [7, 'Kontrola postupu'])
+  assert.deepEqual([s.turn, intent(s).name], [7, 'Záznam o pochybení'])
 })
 
 test('B4.1h · deal 28, same cards, energy, shield and damage, one less finding by reordering', () => {

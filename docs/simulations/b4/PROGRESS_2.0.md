@@ -1,12 +1,45 @@
 # B4.1 · Záznamy o overení
 
+<a id="nazvy"></a>
+
+## B4.1j.1 · Názvy schopností podľa príbehu · 31. 12. 2026
+
+Pred úpravou zodpovedalo všetkých 64 súborov pracovnej kópie [commitu 490f42c](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a). [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1-names-490f42c4) má rovnaké SHA.
+
+[Prehľad podľa scén 8A](PROGRESS.md#nazvy) zahŕňa 32 položiek bežných cyklov, odlišný názov pri vypnutej bráne Colossa, avízo druhej fázy Hallucination Engine a jednorazovú voľbu v závere. Z 35 názvov sa zmenilo 20. Nasledujúce dvojice sú v poradí pôvodných položiek. [Query Architect](query.mjs) si ponecháva INNER JOIN, DELETE a ROLLBACK.
+
+| Model | Pred úpravou | Po úprave |
+|---|---|---|
+| [Excel Hydra](hydra.mjs) | Trojitý výdych | Trojité hodnotenie |
+| [Deadline Keeper](keeper.mjs) | Posledný podpis | Časová pečiatka |
+| [Inbox Overlord](inbox.mjs) | Záplava spamu · Urgentná požiadavka | Duplicitné správy · Hlásenie o incidente |
+| [Dashboard Colossus](dashboard.mjs) | Kontext filtra · Preťaženie DAX | Filter ohrozených · Miera rizika |
+| [SAS Necromancer](sas.mjs) | Stĺpec navyše · Duplicitné riadky | Chýbajúca hodnota · Obnovené záznamy |
+| [Meeting Puppeteer](meeting.mjs) | Zmena programu · Povinná porada · Nekonečná diskusia | Tichý súhlas · Povinná účasť · Zamietnutá námietka |
+| [Grand Auditor](auditor.mjs) | Kontrola postupu · Závažné zistenie | Záznam o pochybení · Nedostatok dôkazov |
+| [Hallucination Engine](hallucination.mjs) | Strojové učenie · Vyčerpané tokeny · Nová verzia | Naučený vzorec · Cena ilúzie · Dvojitá projekcia |
+| [Corporate Nightmare](corporate.mjs) | Reorganizácia · Rastúce KPI · Protokol nočnej mory · Posledný termín | Ľudská chyba · Prepočet rizika · Ochranný protokol · Chyba modelu |
+
+**Prevzatie.** Na zobrazenie používať `intent.name` a pri vykonanom útoku `strike.name`. Poradie porady vracia `upcoming`, SAS avizuje záverečný útok vo `warning.name` a zmenu projekcie oznamuje `upgrade`. Názov medziscény `Druhé dvere` zostáva v `scene`. Až pri nasledujúcom avíze uvidí hráč názov Chyba modelu. Interné kľúče `signer`, `kpi`, `discussionBonus` a ostatné polia ostali rovnaké.
+
+[Zobrazenie kampane](../../../v2/live/display.mjs) pri tomto SHA používa Trojitý výdych a Posledný podpis. Pri prevzatí skontrolovať oba názvy aj vo výučbe a opisoch. V B4 sa menia výlučne modely, očakávania testov a miestne záznamy. Historické zápisy v zozname zmien zachovávajú dobové názvy.
+
+**Overenie.** Pri porovnaní zdrojov všetkých desiatich modelov s východiskom sa líšili iba texty názvov. Samostatná kontrola spustila pôvodné aj upravené funkcie nad rovnakými argumentmi zo skúšok B4. Po nahradení pôvodných názvov podľa tabuľky sa zhodovali celé návratové hodnoty pri 288 078 úspešných volaniach `intent` a `resolve`. Výstupy pokryli všetkých 35 názvov. Počet zahŕňa opakované volania pri rovnakom stave. Táto skúška nemeria náročnosť ani úspešnosť hráčov.
+
+| Skúška z koreňa repozitára | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 177 zo 177 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 |
+| Príklady v tomto súbore | Spustených 10 z 10 vrátane náhľadu upraveného poradia porady |
+
 <a id="corporate"></a>
 
 ## B4.1j · Corporate Nightmare · 31. 12. 2026
 
 Východisko na `b4-bosses` je [967d97d1b71fda163c39eb827c3410e4033b76a1](https://github.com/future255-top/office-nightmare/commit/967d97d1b71fda163c39eb827c3410e4033b76a1). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1j-967d97d1) s rovnakým SHA. Identifikátory všetkých 62 súborov pracovnej kópie zodpovedali tomuto commitu.
 
-**Pracovný návrh.** V [desiatom stretnutí 8A](../../8A_SCENAR_KAMPANE.md#10-the-corporate-nightmare) sa Architekt drží starého záznamu. [Model](corporate.mjs) využíva podpis a poslednú energiu od Keepera, prerušenie ochrany od Hydry a novú voľbu pri dverách. [Námety schopností](../../../BOSSES.md) rozvíja [cyklus s dvoma fázami](PROGRESS.md). V oboch možnostiach Chronos počká, kým Ember prejde. Rozhodnutie sa týka rozloženia nárazu v aktuálnej trojici. Nevyžaduje konkrétneho hrdinu v zostave.
+**Pracovný návrh.** V [desiatom stretnutí 8A](../../8A_SCENAR_KAMPANE.md#10-the-corporate-nightmare) sa Architekt drží starého záznamu. [Model](corporate.mjs) využíva časovú pečiatku a poslednú energiu od Keepera, prerušenie ochrany od Hydry a novú voľbu pri dverách. [Námety schopností](../../../BOSSES.md) rozvíja [cyklus s dvoma fázami](PROGRESS.md). V oboch možnostiach Chronos počká, kým Ember prejde. Rozhodnutie sa týka rozloženia nárazu v aktuálnej trojici. Nevyžaduje konkrétneho hrdinu v zostave.
 
 ### Rozdanie 3 · Kedy sa oplatí stratiť viac HP
 
@@ -31,11 +64,11 @@ console.log(guard.after.life.join(','), team.after.life.join(',')) // 10,2,2 18,
 ### Ako odovzdať ťah
 
 1. Začať cez `start(life)`. Ďalej použiť `after`. Počas ťahu zachovať `before` z avíza a pri zmene zdravia aj `openingLife`. Do `boss` a `ward` dať aktuálne hodnoty po kartách. Na náhľad použiť `intent(state, effects)`, na výsledok `resolve(state, effects)`. Polia `record`, `kpi` a `finalTurn` prenáša model.
-2. **Reorganizácia.** Priebežne odovzdať do `effects.lastActor` živú pozíciu 0–2 posledného hrdinu, ktorý použil kartu alebo ulti. Pasívna schopnosť ani jednotlivé zásahy majiteľa nemenia. Ak nikto nekonal, rozhodujú najvyššie HP pri avíze, pri zhode skoršia živá pozícia. Architekt zapíše `record` pred prípadným presmerovaním. V rozdaní 3 je po poradí `a v` cieľom prvý hrdina so štítom 8 a stratí 10 HP. Pri `v a` zostáva štít na tom istom mieste, ale druhý hrdina stratí 18 HP.
-3. **Rastúce KPI.** Odovzdať zostatok energie `state.e` po všetkých úpravách. Pri kladnom zostatku Architekt opäť mieri na zaznamenaného hrdinu. Ak padol, vyberie živého podľa HP pri novom avíze. Pri nule útočí na všetkých živých a `nextKpi = min(4, kpi + 2)`. Aktuálny zásah ešte používa starú hodnotu. Zachovaná energia doterajší bonus nezníži. Po útoku záznam zanikne.
-4. **Protokol nočnej mory.** `missing` ukazuje, koľko chýba do straty 18 HP od avíza vrátane záverečnej dávky ohňa. Zásahy do štítu sa nepočítajú. Pri úspechu je `interrupted` pravdivé a KPI sa vynuluje. Existujúci štít zostane. Inak sa štít doplní na maximum zo zvyšku a `wardFloor` (11 alebo 14). Oslabenie ostane na ďalší útok. V rozdaní 4 Absolútna hodnota a Súčet hodnôt spolu zasiahnu nechráneného bossa za 8 + 10, presne na prerušenie.
+2. **Ľudská chyba.** Priebežne odovzdať do `effects.lastActor` živú pozíciu 0–2 posledného hrdinu, ktorý použil kartu alebo ulti. Pasívna schopnosť ani jednotlivé zásahy majiteľa nemenia. Ak nikto nekonal, rozhodujú najvyššie HP pri avíze, pri zhode skoršia živá pozícia. Architekt zapíše `record` pred prípadným presmerovaním. V rozdaní 3 je po poradí `a v` cieľom prvý hrdina so štítom 8 a stratí 10 HP. Pri `v a` zostáva štít na tom istom mieste, ale druhý hrdina stratí 18 HP.
+3. **Prepočet rizika.** Odovzdať zostatok energie `state.e` po všetkých úpravách. Pri kladnom zostatku Architekt opäť mieri na zaznamenaného hrdinu. Ak padol, vyberie živého podľa HP pri novom avíze. Pri nule útočí na všetkých živých a `nextKpi = min(4, kpi + 2)`. Aktuálny zásah ešte používa starú hodnotu. Zachovaná energia doterajší bonus nezníži. Po útoku záznam zanikne.
+4. **Ochranný protokol.** `missing` ukazuje, koľko chýba do straty 18 HP od avíza vrátane záverečnej dávky ohňa. Zásahy do štítu sa nepočítajú. Pri úspechu je `interrupted` pravdivé a KPI sa vynuluje. Existujúci štít zostane. Inak sa štít doplní na maximum zo zvyšku a `wardFloor` (11 alebo 14). Oslabenie ostane na ďalší útok. V rozdaní 4 Absolútna hodnota a Súčet hodnôt spolu zasiahnu nechráneného bossa za 8 + 10, presne na prerušenie.
 5. **Hranica 97 a 96 HP.** Avizovaný ťah sa dokončí podľa `before`. Po prekročení hranice v pokračujúcom boji vráti `scene` raz hodnotu `Druhé dvere`. `after.finalTurn` určí prvý ťah druhej fázy. Záznam hrdinu sa vymaže, štít a výsledný bonus KPI ostanú. Vstup do finále platí aj po horení alebo odraze. Pri okamžitej výhre, prehre či remíze sa už ďalší ťah ani medziscéna neplánujú.
-6. **Posledný termín.** Pri `turn === finalTurn` ukazuje náhľad bez voľby tímovú obranu. Ak `pending` platí, pred ukončením ťahu treba potvrdiť `effects.cover`. Hodnota `'team'` znamená 10 každému živému, číslo živej pozície znamená 24 na jedného. K sile sa pripočíta KPI a odčíta oslabenie. Smrteľná dávka ohňa voľbu aj úder zruší. Pri pokračovaní sa od nasledujúceho ťahu opakuje bežný cyklus od Reorganizácie.
+6. **Chyba modelu.** Pri `turn === finalTurn` ukazuje náhľad bez voľby tímovú obranu. Ak `pending` platí, pred ukončením ťahu treba potvrdiť `effects.cover`. Hodnota `'team'` znamená 10 každému živému, číslo živej pozície znamená 24 na jedného. K sile sa pripočíta KPI a odčíta oslabenie. Smrteľná dávka ohňa voľbu aj úder zruší. Pri pokračovaní sa od nasledujúceho ťahu opakuje bežný cyklus od Ľudskej chyby.
 7. Pri každom samostatnom útoku môže živá pozícia v `effects.redirect` prevziať zásah. Pri plošnom útoku sa presmerovanie ignoruje. [Spoločný výpočet](turn.mjs) používa dávku `tick`, štíty `sh`, úplné bloky `perBlock` a limit odrazu `reflectCap`. Model podporuje silu oslabenia 3 alebo 4. Výstup `outcome` určuje výsledok boja, odmeny aj prehrávanie scén rieši volajúci.
 
 ### Skúšky Corporate Nightmare
@@ -48,8 +81,8 @@ console.log(guard.after.life.join(','), team.after.life.join(',')) // 10,2,2 18,
 
 [Testy](corporate.test.mjs) zahŕňajú dva cykly pred dverami, jeden po nich a ukončenie boja. Osobitne preverili tri množiny kontrolných vstupov.
 
-- **595 priebehov** s prechodom v 1. až 12. ťahu. Pre každý termín sa vystriedali oba výsledky každého dovtedajšieho KPI a Protokolu. Rozdelenie straty 96 HP je umelé, aby sa presne trafila hranica.
-- **1 512 prípadov Rastúcich KPI** zahŕňa sedem neprázdnych zostáv živých pozícií, dve fázy, tri záznamy, štyri možnosti presmerovania, tri zostatky energie a tri hodnoty KPI.
+- **595 priebehov** s prechodom v 1. až 12. ťahu. Pre každý termín sa vystriedali oba výsledky všetkých dovtedajších prepočtov rizika a ochranných protokolov. Rozdelenie straty 96 HP je umelé, aby sa presne trafila hranica.
+- **1 512 prípadov Prepočtu rizika** zahŕňa sedem neprázdnych zostáv živých pozícií, dve fázy, tri záznamy, štyri možnosti presmerovania, tri zostatky energie a tri hodnoty KPI.
 - **76 320 prípadov pri dverách** zahŕňa HP 0, 1, 10, 24 alebo 28 na každej pozícii. Pre 124 neprázdnych trojíc existuje 124 tímových a 300 jednotlivých volieb. Každá sa preverila so štyrmi možnosťami presmerovania, tromi bonusmi KPI, tromi úrovňami oslabenia a piatimi veľkosťami rovnakého štítu pre všetkých.
 
 Rozdania, majitelia kariet, ich cena a účinky pochádzajú z kampane. HP pri dverách sú skúšobné. Priebeh celej kampane s desiatimi bossmi, spoločná simulácia s B3, zrozumiteľnosť voľby pre hráčov aj [cieľ 20–35 % výhier na prvý pokus](../../BALANS_2.0.md#bossovia) zostávajú na overenie.
@@ -88,9 +121,9 @@ console.log(offer(s).cards.length, hand.length, resolve(after).loss[0]) // 6 5 1
 2. Pred hraním v ťahoch 1, 4, 7 a ďalej každé tri ťahy doplniť `openingHand` a `layout`. Ruka obsahuje 0 až 5 rôznych kariet `{key, owner}`, najviac tri na živú pozíciu 0–2. Použiť jedinečné kľúče aktívnych kariet. Volajúci drží ruku, nezáporné celé číslo rozloženia aj voliteľnú sekundu 0–59 rovnaké do potvrdenia. Predvolená sekunda je `(turn - 1) % 60`. Číslo rozloženia určí zdroje kópií bez opakovania a ich pozície.
 3. `offer(state)` vráti počet kópií `copies` a najviac sedem položiek `{face, owner, clock, reflection}` iba na zobrazenie. Počet kópií je minimum z počtu originálov a čísla fázy. Kým `intent(state, effects).pending` platí, avízo ukazuje najhorší prípad. Pred hraním aj ukončením ťahu zavolať `identify(state, marked)` raz. Pole obsahuje rôzne indexy od nuly, najviac toľko, koľko je kópií. Prázdne pole platí aj pri prázdnej ruke.
 4. Použiť vrátené `hand` a `after`. Kópie sa do balíka vôbec nedostanú. Chybná voľba minie jeden pokus. Za každú prehliadnutú kópiu stúpne sila o 5. Pri dvoch kópiách tak odhalenie žiadnej, jednej alebo oboch vedie k sile 29, 24 alebo 19. Pri pokračujúcom boji s neprázdnou skúškou hlási `interrupted` odstránenie celého bonusu. Základný zásah zostáva.
-5. Pre jednu kartu alebo ulti vyžiadať náhľad `play(state, {owner, key, cost, amount, ultimate, bypass})`. Volajúci kontroluje príslušnosť, dostupnosť a energiu. Do `cost` dá cenu po úpravách hrdinu. Až pri potvrdení odpočíta `price` a použije `after`. Pri zrušení oboje zahodí. Vyčerpané tokeny pridajú `extra = 1` k prvej bežnej karte aj pri nulovej cene. Ulti príplatok nevyčerpá. Po ťahu zaniká.
-6. Do `amount` spočítať priame zásahy jednej akcie pred štítom. Pri Falošnom odraze sa každý kľúč bežnej karty s kladným priamym zásahom zapíše do `learned` raz, aj pri úplnom bloku. Pri Strojovom učení ukáže `intent` zoznam `resistant`. Pri zhode sa odráta `floor(amount / 2)` raz za kartu. Potom sa uplatní štít bossa s výnimkou `bypass`. Platí `resisted + blocked + lost + excess = amount`. Odolnosť vyprší po tomto ťahu. Ulti označiť `ultimate: true`. Horenie, pasívnu schopnosť a odraz počítať osobitne bez učenia alebo krátenia.
-7. Po akciách doplniť aktuálne HP a štíty a zavolať `resolve(state, effects)`. [Spoločný výpočet](turn.mjs) rieši záverečnú dávku ohňa, zásah, oslabenie o 3 alebo 4, bloky a odraz. Pokles zo stavu nad 88 HP na 88 alebo menej v pokračujúcom boji vráti `upgrade` s názvom Nová verzia. Avizovaný útok sa spätne nemení. Pri konci boja sa vymaže voľba, pamäť aj príplatok.
+5. Pre jednu kartu alebo ulti vyžiadať náhľad `play(state, {owner, key, cost, amount, ultimate, bypass})`. Volajúci kontroluje príslušnosť, dostupnosť a energiu. Do `cost` dá cenu po úpravách hrdinu. Až pri potvrdení odpočíta `price` a použije `after`. Pri zrušení oboje zahodí. Cena ilúzie pridá `extra = 1` k prvej bežnej karte aj pri nulovej cene. Ulti príplatok nevyčerpá. Po ťahu zaniká.
+6. Do `amount` spočítať priame zásahy jednej akcie pred štítom. Pri Falošnom odraze sa každý kľúč bežnej karty s kladným priamym zásahom zapíše do `learned` raz, aj pri úplnom bloku. Pri Naučenom vzorci ukáže `intent` zoznam `resistant`. Pri zhode sa odráta `floor(amount / 2)` raz za kartu. Potom sa uplatní štít bossa s výnimkou `bypass`. Platí `resisted + blocked + lost + excess = amount`. Odolnosť vyprší po tomto ťahu. Ulti označiť `ultimate: true`. Horenie, pasívnu schopnosť a odraz počítať osobitne bez učenia alebo krátenia.
+7. Po akciách doplniť aktuálne HP a štíty a zavolať `resolve(state, effects)`. [Spoločný výpočet](turn.mjs) rieši záverečnú dávku ohňa, zásah, oslabenie o 3 alebo 4, bloky a odraz. Pokles zo stavu nad 88 HP na 88 alebo menej v pokračujúcom boji vráti `upgrade` s názvom Dvojitá projekcia. Avizovaný útok sa spätne nemení. Pri konci boja sa vymaže voľba, pamäť aj príplatok.
 
 ### Rozdanie 1 · Dva útoky za rovnakú cenu
 
@@ -126,8 +159,8 @@ Východisko na `b4-bosses` je [07de83e643df811458a239b0194659004190a977](https:/
 1. Začať cez `start(life)`. Ďalej použiť `after`. Počas ťahu zachovať `before`, `recent` a `findings` z jeho začiatku. Po liečení zachovať aj `openingLife`. Druhá fáza platí od nového avíza pri 84 HP alebo menej. Samostatný útok mieri na živého s najviac HP pri avíze, pri zhode na skoršie miesto. Presmerovanie platí iba pre samostatný útok.
 2. Do `effects.actions` vložiť všetky potvrdené karty a ulti tohto ťahu v poradí použitia. Položka `{owner, key}` obsahuje živú pozíciu 0–2 a jedinečný kľúč aktívnej schopnosti. V [kampani](../../../v2/live/combat.mjs) použiť `event.owner` a `event.id`. Pre [katalóg B2](../b2-cards.mjs) použiť `card.key` a oddelené kľúče ulti. Úroveň ani cieľ kľúč nemenia. Pri výmene karty použiť nový kľúč. Príslušnosť karty, cenu a dostupnosť kontroluje volajúci. Pasívnu schopnosť, jednotlivé zásahy, horenie a odraz nepridávať.
 3. Na náhľad ďalšej karty zavolať `intent(state, {...effects, actions: [...actions, candidate]})`. Výstup `lastRepeated` ukáže, či sa posledný kľúč nachádzal medzi dvoma bezprostredne predchádzajúcimi. `repeats` spočíta opakovania v tomto ťahu, `added` nové prehrešky do limitu troch a `findings` ich celkový počet. Aj dve zhody naraz spôsobia iba jeden prehrešok za jednu akciu. Po zrušení voľby kandidáta zahodiť. Výstup náhľadu neprepisuje vstupnú históriu.
-4. Pri Kontrole postupu pridá prvé opakovanie v danom ťahu 4 k sile útoku. Pri Závažnom zistení rozhoduje počet rôznych kľúčov v aktuálnom ťahu `distinct`. Pole `needed` udáva, koľko ešte chýba na ochranu štítov. Aj opakovanie z predošlého ťahu sa môže počítať ako prvé použitie tejto schopnosti v novom ťahu. Prehrešok pritom zostáva.
-5. Po kartách poslať do `resolve(state, effects)` aktuálne HP a štíty pred odobratím. Ak hráč pri Závažnom zistení nezahral tri rôzne schopnosti, Auditor odoberie každému živému hrdinovi až 5 bodov štítu. Pole `stripped` v náhľade predpovedá odobratie, `result.stripped` udáva skutočne odobraté body. Tie sa nepočítajú do bloku ani odrazu. Pole `interrupted` hlási zabránenie odobratiu pri pokračujúcom boji, v ostatných prípadoch je `null`.
+4. Pri Zázname o pochybení pridá prvé opakovanie v danom ťahu 4 k sile útoku. Pri Nedostatku dôkazov rozhoduje počet rôznych kľúčov v aktuálnom ťahu `distinct`. Pole `needed` udáva, koľko ešte chýba na ochranu štítov. Aj opakovanie z predošlého ťahu sa môže počítať ako prvé použitie tejto schopnosti v novom ťahu. Prehrešok pritom zostáva.
+5. Po kartách poslať do `resolve(state, effects)` aktuálne HP a štíty pred odobratím. Ak hráč pri Nedostatku dôkazov nezahral tri rôzne schopnosti, Auditor odoberie každému živému hrdinovi až 5 bodov štítu. Pole `stripped` v náhľade predpovedá odobratie, `result.stripped` udáva skutočne odobraté body. Tie sa nepočítajú do bloku ani odrazu. Pole `interrupted` hlási zabránenie odobratiu pri pokračujúcom boji, v ostatných prípadoch je `null`.
 6. [Spoločný výpočet](turn.mjs) rieši záverečnú dávku ohňa, zásah, oslabenie o 3 alebo 4, bloky a odraz. Smrteľný oheň zruší aj odoberanie štítov. Záverečná správa započíta aj poslednú akciu pred jej zásahom. Potom `after.findings` klesne na nulu. `after.recent` nesie najviac dva posledné kľúče od staršieho po novší aj cez prázdny ťah. Pri výhre, prehre a remíze sa vymaže aj história.
 
 ### Rozdanie 28 · Rovnaké tri karty v inom poradí
@@ -153,7 +186,7 @@ console.log(r.strike.findings, r.strike.force, r.loss[0]) // 0 15 7
 
 ### Rozdanie 2 · Ochrana štítov
 
-Pri Závažnom zistení v prvej fáze dá Záložná kópia každému štít 5. Chybná formula zníži priamy zásah z 8 na 5. Pri ukončení ťahu po dvoch kartách zmiznú všetky tri štíty a tím stratí 15 HP. Za poslednú energiu môže Chronos zahrať Absolútnu hodnotu. Tretia odlišná schopnosť zachová štíty a všetci traja celý zásah zablokujú.
+Pri Nedostatku dôkazov v prvej fáze dá Záložná kópia každému štít 5. Chybná formula zníži priamy zásah z 8 na 5. Pri ukončení ťahu po dvoch kartách zmiznú všetky tri štíty a tím stratí 15 HP. Za poslednú energiu môže Chronos zahrať Absolútnu hodnotu. Tretia odlišná schopnosť zachová štíty a všetci traja celý zásah zablokujú.
 
 ### Skúšky Grand Auditora
 
@@ -178,11 +211,11 @@ Východisko na `b4-bosses` je [359582a33c05845501ec3614b99a44735e4a27ef](https:/
 ### Ako odovzdať ťah
 
 1. Začať cez `start(life)`. Ďalej preberať `after` vrátane `swapped` a `discussionBonus`. Pri liečení zachovať `openingLife`. Pred každou akciou načítať `intent(state, effects)`. Fázu určuje `before` pri avíze. Pri najviac 76 HP stúpne sila o 2. Zmena fázy nemení dohodnuté poradie.
-2. Z bežných pravidiel zistiť, ktoré karty a ulti možno práve teraz zaplatiť a použiť na platný cieľ. Ich vlastníkov poslať ako pozície 0–2 do `allowed(state, candidates)`. Duplicitné pozície sa počítajú raz. Pri porade majú prednosť dostupní hrdinovia bez účasti. Ak takí chýbajú, platí celý dostupný výber. Po dobere, zmene ceny, energie alebo nabitia zoznam prepočítať. Ukončenie ťahu je vždy dovolené.
+2. Z bežných pravidiel zistiť, ktoré karty a ulti možno práve teraz zaplatiť a použiť na platný cieľ. Ich vlastníkov poslať ako pozície 0–2 do `allowed(state, candidates)`. Duplicitné pozície sa počítajú raz. Pri Povinnej účasti majú prednosť dostupní hrdinovia bez účasti. Ak takí chýbajú, platí celý dostupný výber. Po dobere, zmene ceny, energie alebo nabitia zoznam prepočítať. Ukončenie ťahu je vždy dovolené.
 3. Pri potvrdení karty alebo ulti najskôr zavolať `speak(state, owner, candidates)` s možnosťami pred zaplatením. Vrátený stav obsahuje aktualizované `spoke`. Doň doplniť skutočné HP, štíty a účinky po akcii. Pasívna schopnosť, jednotlivé zásahy jednej karty ani horenie sa samostatne nepočítajú. Pri zrušení voľby ponechať pôvodný stav.
-4. Pri Zmene programu pole `needed` udáva počet chýbajúcich hlasov. `upcoming` ukazuje poradie, ktoré by platilo pri okamžitom ukončení ťahu. Hlasujú aspoň dvaja rôzni hrdinovia, pri jedinom živom stačí on. Ak chýba hlas, `swapped` je pravda a diskusia predbehne poradu. Inak porada ostáva prvá. Výsledok sa uzavrie pri odpovedi bossa. Ani pád hlasujúceho pri zásahu ho už nezmení. Náhľad uvádza názvy len po najbližšie hlasovanie. Sila a ciele ďalších útokov sa určia až pri ich avíze.
-5. Zmena programu a diskusia mieria na živého s najviac HP pri avíze. Pri zhode rozhodne skoršia pozícia. Platné presmerovanie zmení príjemcu. Porada zasiahne všetkých živých. `force` je sila po oslabení. V `forces` má každý účastník porady odpočet 5 ešte pred štítom. Po každom ťahu sa účasť vymaže.
-6. `resolve(state, effects)` používa [spoločný výpočet](turn.mjs) pre oheň, štíty, odraz a koniec súboja. Pri diskusii `missingShield` ukazuje chýbajúcu ochranu aktuálneho cieľa. Úplný blok vynuluje bonus ďalšej diskusie, inak sa zvýši o 3 najviac na 6. Iné útoky tento bonus nepoužijú ani nezmenia. `interrupted` hlási úspech námietky alebo úplný blok diskusie. Pri porade a ukončenom boji je `null`. Po konci boja sa celý program a bonus vymažú.
+4. Pri Tichom súhlase pole `needed` udáva počet chýbajúcich hlasov. `upcoming` ukazuje poradie, ktoré by platilo pri okamžitom ukončení ťahu. Hlasujú aspoň dvaja rôzni hrdinovia, pri jedinom živom stačí on. Ak chýba hlas, `swapped` je pravda a Zamietnutá námietka príde pred Povinnou účasťou. Inak je prvá Povinná účasť. Výsledok sa uzavrie pri odpovedi bossa. Ani pád hlasujúceho pri zásahu ho už nezmení. Náhľad uvádza názvy len po najbližšie hlasovanie. Sila a ciele ďalších útokov sa určia až pri ich avíze.
+5. Tichý súhlas a Zamietnutá námietka mieria na živého s najviac HP pri avíze. Pri zhode rozhodne skoršia pozícia. Platné presmerovanie zmení príjemcu. Povinná účasť zasiahne všetkých živých. `force` je sila po oslabení. V `forces` má každý účastník porady odpočet 5 ešte pred štítom. Po každom ťahu sa účasť vymaže.
+6. `resolve(state, effects)` používa [spoločný výpočet](turn.mjs) pre oheň, štíty, odraz a koniec súboja. Pri Zamietnutej námietke `missingShield` ukazuje chýbajúcu ochranu aktuálneho cieľa. Úplný blok vynuluje bonus tohto útoku, inak sa zvýši o 3 najviac na 6. Iné útoky tento bonus nepoužijú ani nezmenia. `interrupted` hlási zabránenie zmene poradia alebo úplný blok Zamietnutej námietky. Pri Povinnej účasti a ukončenom boji je `null`. Po konci boja sa celý program a bonus vymažú.
 
 ### Rozdanie 4 · Tri energie a dva rôzne programy
 
@@ -190,8 +223,8 @@ V oboch prípadoch začína tím s 48, 32 a 28 HP. Karty z [kampane](../../../v2
 
 | Zahrané karty | Hlasy | HP bossa | Strata HP tímu | Nasleduje |
 |---|---:|---:|---:|---|
-| Absolútna hodnota → Súčet hodnôt | 1 | 134 | 14 | Nekonečná diskusia |
-| Validácia dát → Súčet hodnôt | 2 | 142 | 6 | Povinná porada |
+| Absolútna hodnota → Súčet hodnôt | 1 | 134 | 14 | Zamietnutá námietka |
+| Validácia dát → Súčet hodnôt | 2 | 142 | 6 | Povinná účasť |
 
 Príklad druhého riadka z koreňa repozitára cez `node --input-type=module`. Vstupy zachytávajú vlastníkov dostupných kariet pred oboma akciami, štít za 8 a zásah za 10.
 
@@ -201,7 +234,7 @@ let s = start([48, 32, 28])
 s = speak(s, 0, [0, 1, 1, 2, 2])
 s = speak(s, 1, [1, 1, 2, 2])
 const r = resolve({...s, boss: 142, sh: [8, 0, 0]})
-console.log(r.after.boss, r.loss[0], intent(r.after).name) // 142 6 Povinná porada
+console.log(r.after.boss, r.loss[0], intent(r.after).name) // 142 6 Povinná účasť
 ```
 
 ### Rozdanie 2 · Posledná energia na porade
@@ -216,7 +249,7 @@ Záložná kópia a Chybná formula dajú tímu po 5 štítu a znížia priamu s
 | `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
 | `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
 
-[Testy](meeting.test.mjs) prešli 124 kombinácií živých, už zapojených a práve dostupných hrdinov. Ak bola dostupná aspoň jedna akcia, zostala aj po obmedzení. Pre štyri cykly existuje 16 sledov hlasovania a 16 sledov úplných alebo čiastočných blokov diskusie. Všetkých 256 kombinácií pokrylo 3 072 ťahov. Overené sú aj hranica 77 a 76 HP, presmerovanie, pád hlasujúceho, ulti, smrteľné horenie a remíza pri odraze.
+[Testy](meeting.test.mjs) prešli 124 kombinácií živých, už zapojených a práve dostupných hrdinov. Ak bola dostupná aspoň jedna akcia, zostala aj po obmedzení. Pre štyri cykly existuje 16 sledov hlasovania a 16 sledov úplných alebo čiastočných blokov Zamietnutej námietky. Všetkých 256 kombinácií pokrylo 3 072 ťahov. Overené sú aj hranica 77 a 76 HP, presmerovanie, pád hlasujúceho, ulti, smrteľné horenie a remíza pri odraze.
 
 Siedmy súboj v kampani ešte chýba. Skúšky používajú reálne jednotlivé akcie a kontrolované bojové stavy. Neoverujú dostupnosť každej kombinácie v celej kampani, čitateľnosť avíz na telefóne ani úspešnosť ľudí. Pásmo 45–60 % je cieľ na prvý pokus priemerného hráča.
 
@@ -248,9 +281,9 @@ Porovnanie s predchádzajúcim modelom pokrylo 60 ťahov vrátane 12 upozornení
 | Ťah | Pravidlo pre nasledujúci stav |
 |---|---|
 | 1 · Opakovaný výpočet | Ak priamy zásah zraní hrdinu a ten prežije, nesie `macro`. V ťahoch 2 a 3 dostane po 3 body navyše aj pri presmerovaní hlavného útoku. Oslabenie znižuje iba priamu silu. |
-| 2 · Stĺpec navyše | Plošný útok. Kandidátom na `overflow` je hrdina s účinkom `macro`, pri jeho neprítomnosti živý s najviac HP pri avíze. Štít najprv kryje priamy útok, potom opakované poškodenie. Iba zranenie z priamej časti môže zdražiť každú bežnú kartu tohto hrdinu v ťahu 3 o jednu energiu. |
+| 2 · Chýbajúca hodnota | Plošný útok. Kandidátom na `overflow` je hrdina s účinkom `macro`, pri jeho neprítomnosti živý s najviac HP pri avíze. Štít najprv kryje priamy útok, potom opakované poškodenie. Iba zranenie z priamej časti môže zdražiť každú bežnú kartu tohto hrdinu v ťahu 3 o jednu energiu. |
 | 3 · Spojenie tabuliek | Ak oba účinky zostali na tom istom hrdinovi a prežije odpoveď, zmenia sa na značku `merged`. Chýbajúci účinok zabráni spojeniu. Opakované poškodenie aj príplatok vždy vypršia. |
-| 4 · Duplicitné riadky | Po plošnom zásahu sa objaví jeden prisluhovač. Ak nositeľ značky prežije, objaví sa druhý a cieľom sa stane označený. Inak rozhodujú najvyššie zostávajúce HP. Značka vyprší. Výstup `warning` oznámi cieľ a silu nasledujúceho útoku vrátane prípadnej zmeny fázy. |
+| 4 · Obnovené záznamy | Po plošnom zásahu sa objaví jeden prisluhovač. Ak nositeľ značky prežije, objaví sa druhý a cieľom sa stane označený. Inak rozhodujú najvyššie zostávajúce HP. Značka vyprší. Výstup `warning` oznámi cieľ a silu nasledujúceho útoku vrátane prípadnej zmeny fázy. |
 | 5 · Celkový súčet | Liečenie cieľ nezmení. Presmerovanie je možné. Každý živý prisluhovač pridáva 6 aj pri poslednom 1 HP. Pri jeho zničení bonus okamžite zmizne. Po útoku zvyšní prisluhovači aj uložený cieľ zaniknú. Začne nový cyklus. |
 
 V ťahoch 1–3 `interrupted` vyjadruje, či sa zabránilo príslušnému účinku. Môže sa tak stať aj pádom nositeľa. Samotný útok prebehne. V ostatných ťahoch a pri ukončenom boji je hodnota `null`.
@@ -284,7 +317,7 @@ console.log(r.strike.force, r.after.life) // 16 [14, 5, 17]
 | `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
 | `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
 
-[Testy](sas.test.mjs) prešli 3 456 kombinácií HP nositeľa, štítu, fázy a oslabenia pri útoku Stĺpec navyše. Pre všetkých 49 dvojíc HP prisluhovačov skontrolovali 294 avíz a 1 330 zásahov do prípustných cieľov. Samostatne overili dva cykly, pád nositeľa, zmenu fázy, vypršanie, očistenie aj smrteľný odraz.
+[Testy](sas.test.mjs) prešli 3 456 kombinácií HP nositeľa, štítu, fázy a oslabenia pri útoku Chýbajúca hodnota. Pre všetkých 49 dvojíc HP prisluhovačov skontrolovali 294 avíz a 1 330 zásahov do prípustných cieľov. Samostatne overili dva cykly, pád nositeľa, zmenu fázy, vypršanie, očistenie aj smrteľný odraz.
 
 Šiesty súboj ešte v kampani chýba. Načasovanie kariet v príklade je pevne zadané. Skutočnú dostupnosť kariet, súbeh zliav, účinky úrovne III, fragmentu SAS a úspešnosť ľudí treba ešte overiť. Pásmo 40–55 % je cieľ pre prvý pokus priemerného hráča.
 
@@ -408,7 +441,7 @@ Východiskom je [974359599d7e4a42eada83c5de300cb88bbc5983](https://github.com/fu
 1. Pri novom avíze dodať `turn`, `before`, `boss`, `life` a prípadne `openingLife` ako pri [Keeperovi](#keeper). Fázu určí `before`. Z minulého výsledku preniesť `after.spam`. Prechod do druhej fázy už odoslanú jednu správu nezdvojnásobí. Zablokovanie zásahu nezastaví odoslanie. Po konci boja sa prenáša nula.
 2. Simulátor rozdá najviac päť dostupných bežných kariet. `openingHand` je nemenná snímka pred prvou akciou. Každá položka má jedinečné reťazcové `id` a index živého vlastníka `owner` od 0 do 2. Jeden vlastník má najviac tri karty. Platnosť ID voči balíku kontroluje volajúci. Spam zaberá jedno alebo dve miesta navyše v limite sedem.
 3. `intent(state).hand` vráti povolené ID v `eligible` a najvyšší počet odhodení v `maxDiscard`. Pred hraním možno raz vybrať `effects.discard`, aj prázdny zoznam. Za odhodenie sa neplatí energia, nepridá sa náboj a nenastane účinok karty. V neprázdnej ruke musí ostať aspoň jedna bežná karta.
-4. Pri plošnom útoku každá odhodená karta odstráni jeden spam. Pri Urgentnej požiadavke možno odhodiť jednu kartu označeného hrdinu. Označenie sa po výbere nemení. Pri úplne prázdnej ruke sa vyberie živý hrdina s najviac HP. Presmerovanie mení príjemcu zásahu, označenie ostáva pôvodné.
+4. Pri plošnom útoku každá odhodená karta odstráni jeden spam. Pri Hlásení o incidente možno odhodiť jednu kartu označeného hrdinu. Označenie sa po výbere nemení. Pri úplne prázdnej ruke sa vyberie živý hrdina s najviac HP. Presmerovanie mení príjemcu zásahu, označenie ostáva pôvodné.
 5. Po potvrdení výberu volajúci presunie `hand.discarded` do odkladu presne raz. Hrať možno z `hand.kept` a následných doberov. `drawSlots` udáva voľné miesta ihneď po výbere. Ďalšie dobery rešpektujú `cardLimit = 7 − remainingSpam`. Spam sa nedá zahrať, vymeniť ani zamiešať do balíka.
 6. Pre ďalšie náhľady a `resolve(state, effects)` zachovať pôvodnú snímku a potvrdenú voľbu. Aktualizovať HP, štíty a účinky po kartách. Výpočet ruku nemení. Po plošnom zásahu zvyšný spam vyprší. Vstupy pre oslabenie, horenie a odraz sú rovnaké ako pri Keeperovi.
 
@@ -445,7 +478,7 @@ console.log(result.loss, result.after.spam) // [3, 3, 3], 0
 | `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
 | `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane obnovy a ukladania. |
 
-[Testy](inbox.test.mjs) prešli všetkých 126 výberov piatich z deviatich kariet základnej trojice pri plných HP. Pre každú ruku sa overilo 6 volieb pri jednom spame v každej fáze a 16 volieb pri dvoch spamoch v druhej fáze. Spolu 3 528 prípadov. Ďalších 846 prípadov pokrylo obe fázy Urgentnej požiadavky a všetky prípustné voľby odhodenia.
+[Testy](inbox.test.mjs) prešli všetkých 126 výberov piatich z deviatich kariet základnej trojice pri plných HP. Pre každú ruku sa overilo 6 volieb pri jednom spame v každej fáze a 16 volieb pri dvoch spamoch v druhej fáze. Spolu 3 528 prípadov. Ďalších 846 prípadov pokrylo obe fázy Hlásenia o incidente a všetky prípustné voľby odhodenia.
 
 Pri troch živých hrdinoch a nezmenenej fáze je súčet ohlásených zásahov za cyklus bez oslabenia 51–65 vo fáze I a 58–81 vo fáze II. V kontrolovanom prípade so silou 81 tím skutočne stratil 77 HP, pretože zásah presiahol zvyšné HP cieľa o 4. Ďalšie skúšky overili krátku ruku, remízu, smrteľné horenie a zachovanie vstupu.
 
@@ -466,7 +499,7 @@ Vetva `b4-bosses` začínala na [3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb](https
 | `turn`, `life`, `boss`, `before` | V každom aktívnom ťahu. `before` sú HP Keepera pri avíze, `boss` po kartách pred dávkou ohňa. Fázu určuje výlučne `before`. |
 | `openingLife` | Ak sa HP hrdinov po avíze zmenili, zachovať hodnoty zo začiatku ťahu. Pri zhode rozhodne poradie miest 0–2. |
 | `e`, `prev` | Pri Nadčase dodať zostatok energie po všetkých platbách a vráteniach. Pre jeden cieľ z viacerých živých treba aj `prev` z `after` po Tlaku. Pamätá si skutočného príjemcu vrátane presmerovania. |
-| `effects.lastActor` | Pri Podpise po každej karte alebo ulti aktualizovať index používateľa. Bez akcie vynechať alebo použiť `null`. V novom ťahu začať odznova. |
+| `effects.lastActor` | Pri Časovej pečiatke po každej karte alebo ulti aktualizovať index používateľa. Bez akcie vynechať alebo použiť `null`. V novom ťahu začať odznova. |
 | `effects.weakPower` | Pri `weak: true` sa odpočíta 3, pri vylepšenej karte dodať 4. Štíty, dávku ohňa, presmerovanie a reakcie odovzdať ako pri Hydre. |
 
 `strike.signer` označuje držiteľa, `strike.forces` silu na jednotlivé miesta už s bonusom. `strike.spread` označuje Nadčas pri nulovej energii aj pri jedinom preživšom. Smrteľné horenie vráti `strike: null`. Ďalšie avízo vzniká iba pri `outcome: 'active'`. Následné liečenie, nové štíty, energiu a účinky hrdinov doplní volajúci.
@@ -475,7 +508,7 @@ Vetva `b4-bosses` začínala na [3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb](https
 
 Kontrolovaný vstup do súboja s Keeperom má HP 38, 25 a 16 v poradí Aegis, Chronos, Ember. Po dvoch ťahoch bez kariet má tím 23, 16 a 16 HP. V treťom ťahu dostane Chronos Validáciu dát a použije Absolútnu hodnotu II. Po posledných dvoch kartách má Keeper 119 HP. Chronos úplne blokuje zásah, Tepelná poistka vráti 4 body.
 
-| Posledné dve karty | Podpis | HP tímu po zásahu | HP Keepera |
+| Posledné dve karty | Časová pečiatka | HP tímu po zásahu | HP Keepera |
 |---|---|---|---|
 | Úder štítom → Tepelná poistka | Ember | 15, 16, 0 | 115 |
 | Tepelná poistka → Úder štítom | Aegis | 7, 16, 8 | 115 |
@@ -501,8 +534,8 @@ for (const lastActor of [2, 0]) {
 | `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
 | `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane remíz, obnovy a ukladania. |
 
-- Pri každom počte HP od 1 do 136 prebehlo porovnanie Tlaku, oboch variantov Nadčasu a Podpisu. Spolu 544 prípadov. Pri 69 HP ešte platí fáza I. Nové avízo pri 68 HP pridá 3 každému zásahu. Zmena HP počas ťahu neprepíše už ohlásenú fázu.
-- Skúšky pokrývajú aj dva cykly, zhodu HP, pád spojenca, jediného preživšieho, presmerovanie, pôžičku, minutie poslednej energie cez ulti, presun Podpisu, úplný blok a smrteľné horenie. Rozdanie 47 prešlo cez výhru aj remízu s odlišnými zostavami.
+- Pri každom počte HP od 1 do 136 prebehlo porovnanie Tlaku, oboch variantov Nadčasu a Časovej pečiatky. Spolu 544 prípadov. Pri 69 HP ešte platí fáza I. Nové avízo pri 68 HP pridá 3 každému zásahu. Zmena HP počas ťahu neprepíše už ohlásenú fázu.
+- Skúšky pokrývajú aj dva cykly, zhodu HP, pád spojenca, jediného preživšieho, presmerovanie, pôžičku, minutie poslednej energie cez ulti, presun pečiatky, úplný blok a smrteľné horenie. Rozdanie 47 prešlo cez výhru aj remízu s odlišnými zostavami.
 - V kontrolovaných stavoch sa nenašiel rozdiel voči kampani. 544 prípadov overuje výpočty útokov. Úspešnosť hráčov sa nemerala a cieľ 70–80 % zostáva otvorený. Integrácia B3, obrazovky, telefón a nasadenie neboli súčasťou skúšok.
 
 <a id="hydra"></a>

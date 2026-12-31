@@ -17,7 +17,7 @@ function at(turn) {
 
 test('B4.1f · provisional SAS profile, two cycles with a casualty and a prevented merge', () => {
   assert.deepEqual([sas.status, fresh().boss, sas.phaseAt], ['provisional', 160, 80])
-  const names = ['Opakovaný výpočet', 'Stĺpec navyše', 'Spojenie tabuliek', 'Duplicitné riadky', 'Celkový súčet']
+  const names = ['Opakovaný výpočet', 'Chýbajúca hodnota', 'Spojenie tabuliek', 'Obnovené záznamy', 'Celkový súčet']
   let s = fresh()
   for (const [turn, powers, left, interrupted, sh, weak = false] of [
     [1, [13, 0, 0], [35, 32, 28], false],

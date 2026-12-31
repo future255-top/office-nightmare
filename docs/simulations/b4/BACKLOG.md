@@ -1,7 +1,7 @@
 # B4.1 · Úlohy na vetve b4-bosses
 
 - [x] **B4.1a · Excel Hydra** — samostatný [model](hydra.mjs), [testy](hydra.test.mjs) a porovnanie s kampaňou. [Výsledky](PROGRESS_2.0.md#hydra).
-- [x] **B4.1b · Deadline Keeper** — [model](keeper.mjs) a [testy](keeper.test.mjs) pre obe fázy, energiu, presmerovanie, podpis a pád spojenca. [Výsledky](PROGRESS_2.0.md#keeper).
+- [x] **B4.1b · Deadline Keeper** — [model](keeper.mjs) a [testy](keeper.test.mjs) pre obe fázy, energiu, presmerovanie, časovú pečiatku a pád spojenca. [Výsledky](PROGRESS_2.0.md#keeper).
 - [x] **B4.1c · Inbox Overlord** — [pracovný model](inbox.mjs), [testy](inbox.test.mjs) a [vstupy pre simulátor ruky](PROGRESS_2.0.md#inbox). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1d · Dashboard Colossus** — [pracovný model](dashboard.mjs), [testy](dashboard.test.mjs) a [odovzdanie voľby cieľa](PROGRESS_2.0.md#dashboard). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1e · Query Architect** — [pracovný model](query.mjs), [testy](query.test.mjs) a [odovzdanie ruky a poradia akcií](PROGRESS_2.0.md#query). Čísla čakajú na overenie obťažnosti.
@@ -11,7 +11,8 @@
 - [x] **B4.1h · Grand Auditor** — [pracovný model](auditor.mjs), [testy](auditor.test.mjs) a [odovzdanie histórie schopností a štítov](PROGRESS_2.0.md#auditor). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1i · Hallucination Engine** — [pracovný model](hallucination.mjs), [testy](hallucination.test.mjs) a [odovzdanie voľby podvrhov, odolnosti a ceny](PROGRESS_2.0.md#hallucination). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1j · Corporate Nightmare** — [pracovný model](corporate.mjs), [testy](corporate.test.mjs) a [odovzdanie záznamu cieľa, KPI a voľby pri Druhých dverách](PROGRESS_2.0.md#corporate). Čísla čakajú na overenie obťažnosti.
-- [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
+- [x] **B4.1j.1 · Príbehové názvy** — [35 názvov desiatich bossov](PROGRESS.md#nazvy), analytická téma a väzba na dej. [Rozdiely voči kampani a overenie](PROGRESS_2.0.md#nazvy).
+- [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Upozorniť na dva odlišné názvy v klientovi, avízach a výučbe Hydry a Keepera. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
 
 Poznámka pre Q6 a Q7 v [audite](../../AUDIT_21.md) zostáva otvorená. Pri poklese 39 → 21 HP sa ochrana preruší, ale text avíza stále uvádza štít 11. Zobrazenie sa v B4 nemení.
 

@@ -10,11 +10,11 @@ export const corporate = Object.freeze({
   kpiStep: 2,
   kpiCap: 4,
   cycle: Object.freeze([
-    {name: 'Reorganizácia', power: 18, late: 21},
-    {name: 'Rastúce KPI', power: 14, late: 17, area: 8, lateArea: 10},
-    {name: 'Protokol nočnej mory', ward: 11, lateWard: 14, interrupt: 18}
+    {name: 'Ľudská chyba', power: 18, late: 21},
+    {name: 'Prepočet rizika', power: 14, late: 17, area: 8, lateArea: 10},
+    {name: 'Ochranný protokol', ward: 11, lateWard: 14, interrupt: 18}
   ].map(Object.freeze)),
-  finale: Object.freeze({name: 'Posledný termín', scene: 'Druhé dvere', single: 24, team: 10})
+  finale: Object.freeze({name: 'Chyba modelu', scene: 'Druhé dvere', single: 24, team: 10})
 })
 
 const [reorganize, targets, protocol] = corporate.cycle

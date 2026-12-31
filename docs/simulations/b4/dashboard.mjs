@@ -9,8 +9,8 @@ export const dashboard = Object.freeze({
   crystalHp: 8,
   wardPerCrystal: 2,
   cycle: Object.freeze([
-    Object.freeze({name: 'Kontext filtra', power: 14, source: 'filter', bonus: 6}),
-    Object.freeze({name: 'Preťaženie DAX', power: 7, source: 'dax', bonus: 3}),
+    Object.freeze({name: 'Filter ohrozených', power: 14, source: 'filter', bonus: 6}),
+    Object.freeze({name: 'Miera rizika', power: 7, source: 'dax', bonus: 3}),
     Object.freeze({name: 'Obnova dát', offline: 'Prerušený vzťah', power: 14})
   ]),
   phaseBonus: 3

@@ -60,10 +60,10 @@ test('B4.1a · two independent cycles and a new highest-HP target on turn 7', ()
   let model = {turn: 1, life: [48, 32, 28], boss: hydra.maxHp}
   const expected = [
     ['Chyba vzorca', [0], 13, [35, 32, 28], 0],
-    ['Trojitý výdych', [0, 1, 2], 8, [27, 24, 20], 0],
+    ['Trojité hodnotenie', [0, 1, 2], 8, [27, 24, 20], 0],
     ['Ochrana dát', [], 0, [27, 24, 20], 11],
     ['Chyba vzorca', [0], 13, [14, 24, 20], 11],
-    ['Trojitý výdych', [0, 1, 2], 8, [6, 16, 12], 11],
+    ['Trojité hodnotenie', [0, 1, 2], 8, [6, 16, 12], 11],
     ['Ochrana dát', [], 0, [6, 16, 12], 11],
     ['Chyba vzorca', [1], 13, [6, 3, 12], 11]
   ]
