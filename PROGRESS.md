@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B2.1 · Katalóg 40 kariet v simulátore
+
+V simulátore vznikol izolovaný [katalóg kariet I–III](docs/simulations/b2-cards.mjs): 30 základných kariet a 10 dodatočných kariet, po jednej dodatočnej pre každého hrdinu. Každá položka má náklad, cieľ, efekt, trvanie, pravidlo výmeny a tri úrovne. Šestnásť kariet súčasného živého modelu má zachované hodnoty I/II; tretia úroveň a všetkých 24 rezervných kariet sú označené ako pracovné návrhy. Klient, živý balans a nasadenie ostali bez zmien.
+
+Prešla [kontrola B2.1](docs/AUDIT_21.md#kontrola-b21), cielené testy B1/B2, `node v2/campaign/test.mjs` aj kompletné `v2` testy **198/198**. Ďalej nasleduje [B2.2](BACKLOG.md#b2), kontrola duplicít a spoločný zdroj popisov.
+
 ## 2026-12-31 · B1.2 · Sedem trás a prípustné zostavy
 
 V simulátore vzniklo oddelenie [trás prvej záchrany](docs/simulations/b1-routes.mjs) od hráčskej dostupnosti. Každá zo siedmich volieb (`Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`) je samostatná trasa, pričom sa v nej postupne odomkne 3 → 4 → 10 hrdinov. Pre každý krok sú vypočítané iba jedinečné trojice z dostupných hrdinov s kladným zdravím. Klient, živý balans a nasadenie ostali bez zmien.

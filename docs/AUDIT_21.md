@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok B1.2](../BACKLOG.md#b1) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok B2.2](../BACKLOG.md#b2) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -81,6 +81,19 @@ Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné v
 | [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba súboje, druhá odmena a Q0.1–Q0.2. |
 
 Táto kontrola nepredstavuje overenie fyzického Androidu ani zmenu nasadenej 21.0. Matematický model kariet a bossov sa týmto krokom nemení.
+
+## Kontrola B2.1 · katalóg kariet I–III
+
+[Katalóg](simulations/b2-cards.mjs) drží 40 kariet mimo klienta: 30 základných a 10 dodatočných. Každá karta má náklad, cieľ, efekt, trvanie, pravidlo výmeny a úrovne I, II a III. Dodatočná karta môže nahradiť jednu kartu rovnakého hrdinu po odmene; všetky výmeny zachovávajú veľkosť balíka.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| `node --test docs/simulations/b2-cards.test.mjs` | 4/4. Počet kariet, desať hrdinov, polia I–III, pravidlá výmeny a šestnásť živých hodnôt I/II. |
+| Cielené testy B1 + B2 | 10/10. Katalóg hrdinov, trasy, odomykanie a karty. |
+| [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba bossovia a Q0.1–Q0.2. |
+| Kompletné `v2` testy | 198/198 PASS. |
+
+Šestnásť kariet súčasného modelu má overené ID, náklady a hodnoty I/II. Tretie úrovne a všetkých 24 rezervných kariet sú `provisional`; nejde o schválený živý balans. Klient, uloženia, nasadená 21.0 a `main` zostali bez zmien.
 
 ## Kontrola B1.2 · sedem trás a prípustné zostavy
 

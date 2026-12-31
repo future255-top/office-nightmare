@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 · B2.1 · Katalóg kariet I–III v simulátore
+
+- Pridaný izolovaný katalóg 40 kariet pre desať hrdinov: 30 základných a 10 dodatočných.
+- Každá karta má náklad, cieľ, účinok, trvanie, tri úrovne a explicitné pravidlo výmeny so zachovaním veľkosti balíka.
+- Stabilné hodnoty I/II šestnástich živých kariet boli porovnané s existujúcim modelom; rezervné karty aj tretie úrovne ostávajú pracovné návrhy.
+- Doplnené štyri testy katalógu. Klient, živý balans, nasadenie a `main` zostali bez zmien.
+
 ## 2026-12-31 · B1.2 · Trasy prvej záchrany v simulátore
 
 - Pridaných sedem izolovaných poradí prvej voľby; každá trasa začína zvoleným hrdinom a obsahuje všetkých sedem rezerv bez duplicít.

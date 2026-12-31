@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B2.1 · Katalóg kariet I–III
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b2-1-142aff1) · [Katalóg](docs/simulations/b2-cards.mjs) · [Kontrola](docs/simulations/b2-cards.test.mjs) · [Aktívny backlog](BACKLOG.md#b2)
+
+**Simulátor.** Katalóg obsahuje 40 kariet pre všetkých desať hrdinov: 30 základných a 10 dodatočných. Pri každej sú uložené náklad, cieľ, typ účinku, trvanie, tri úrovne I/II/III a explicitné pravidlo výmeny so zachovaním veľkosti balíka. Dodatočná karta môže nahradiť jednu kartu rovnakého hrdinu až po odmene; základné karty sa odmenou nemenia. Žiadny údaj sa neimportuje do klienta.
+
+**Kontrola.** Prešli štyri testy B2.1. Šestnásť živých kariet má porovnané stabilné ID, náklad a hodnoty I/II s `k21`–`k24`. Šesť rezervných hrdinov má 24 kariet označených `provisional`, vrátane pracovných III. Cielené testy B1/B2, regresia `node v2/campaign/test.mjs` a kompletná regresia `v2` (198/198) prešli.
+
+**Ďalší krok [B2.2](BACKLOG.md#b2).** Odstrániť nadbytočné alebo prázdne schopnosti a pripraviť spoločný zdroj pre simuláciu, hru, náhľady, odmeny a archív.
+
 ## 2026-12-31 · B1.2 · Trasy prvej voľby a odomykanie
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b1-2-7cc6ce2) · [Model trás](docs/simulations/b1-routes.mjs) · [Kontrola](docs/simulations/b1-routes.test.mjs) · [Aktívny backlog](BACKLOG.md#b2)

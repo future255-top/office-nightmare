@@ -35,6 +35,12 @@ Kontrola [b1-heroes.test.mjs](simulations/b1-heroes.test.mjs) vyžaduje desať j
 
 Kontrola [b1-routes.test.mjs](simulations/b1-routes.test.mjs) prechádza všetkých sedem trás, ich jedinečnosť, rast rosteru pri každom kroku a počet všetkých zdravím prípustných trojíc. Ide o matematický model pre B1–B10; živé hodnoty, uloženia a zobrazená dostupnosť postáv sa týmto krokom nemenia. Hypotetické zdravie šiestich rezerv ostáva označené `provisional`.
 
+### B2.1 · katalóg kariet
+
+[Izolovaný katalóg](simulations/b2-cards.mjs) obsahuje 30 základných kariet a 10 dodatočných kariet, presne štyri na každého hrdinu. Každá karta nesie náklad, cieľ (`boss`, `team`, `ally` alebo `none`), typ účinku, trvanie, úrovne I/II/III a pravidlo výmeny. Základná karta sa nemení odmenou; dodatočná karta môže po odmene nahradiť jednu kartu rovnakého hrdinu pri zachovaní veľkosti balíka.
+
+Šestnásť kariet existujúceho živého modelu používa stabilné ID a overené hodnoty I/II zo zdrojov `k21-cards.mjs` až `k24-cards.mjs`. Hodnoty III pri nich a všetkých 24 kariet šiestich rezerv sú pracovné návrhy `provisional`, určené iba na ďalšie meranie. [Test](simulations/b2-cards.test.mjs) kontroluje počet, jedinečnosť, všetky povinné polia, tri úrovne, výmenu a zhodu so živými I/II. Katalóg sa zatiaľ nepoužíva v klientovi, odmenách ani vykresľovaní.
+
 - Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri skorej aj neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
 - Pre 30 základných a 10 dodatočných kariet určiť cenu, cieľ, poradie účinkov, trvanie, súbeh efektov, limity, výnimky a tri úrovne. Rovnako popísať 10 pasívok a 10 ulti. Všetko musí fungovať aj bez konkrétneho spojenca. Preveriť duplicity a karty, ktoré sa neoplatí hrať.
 - Nastaviť spoločný zdroj pravidiel pre simuláciu, hru, vysvetlenia, náhľady, výmenu, záchranu a archív. Hodnoty nezapekať do videí. Zmenené karty musia aktualizovať všetky miesta, kde ich hráč vidí.
