@@ -1,8 +1,28 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1f · SAS Necromancer
+
+Na vetve `b4-bosses` je otestovaných **6 z 10** modelov. [SAS Necromancer](sas.mjs) má v pracovnom návrhu 160 HP. Prvé dve akcie môžu na jednom hrdinovi zanechať dva negatívne účinky. Ak ich boss spojí, privolá o jedného prisluhovača viac a záverečný útok sústredí na označeného hrdinu.
+
+| Poradie a avízo | Fáza I · 81–160 HP | Fáza II · 1–80 HP |
+|---|---|---|
+| 1. Infinite Macro | 13 na jedného | 16 na jedného |
+| 2. Memory Overflow | 6 každému živému | 8 každému živému |
+| 3. PROC MERGE | 12 na jedného | 15 na jedného |
+| 4. Batch Resurrection | 5 každému živému | 7 každému živému |
+| 5. Fatal Error | 16, 22 alebo 28 na jedného | 19, 25 alebo 31 na jedného |
+
+Makro pridá zasiahnutému hrdinovi po 3 body poškodenia v druhom a treťom ťahu. Ak počas Memory Overflow štít pokryje priamy zásah, hrdinove karty nezdražejú a boss účinky nespojí. Platí to aj vtedy, keď makro ešte spôsobí zranenie.
+
+Po štvrtej akcii hráč pozná cieľ aj silu Fatal Error. Každý živý prisluhovač má na začiatku 6 HP a posilňuje útok o 6. Hráč ho môže zničiť, chrániť ohlásený cieľ alebo doraziť bossa.
+
+[Príklad načasovania obrany](PROGRESS_2.0.md#sas) · [Testy](sas.test.mjs). Cieľ 40–55 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [B4.1g · Meeting Puppeteer](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1e · Query Architect
 
-Na vetve `b4-bosses` je otestovaných **5 z 10** modelov. [Query Architect](query.mjs) má v pracovnom návrhu 156 HP. Hráč sa pri druhom útoku rozhoduje, či štítom ochráni aj nasledujúcu ruku. Pri treťom útoku rozhoduje poradie kariet.
+[Query Architect](query.mjs) má v pracovnom návrhu 156 HP. Hráč sa pri druhom útoku rozhoduje, či štítom ochráni aj nasledujúcu ruku. Pri treťom útoku rozhoduje poradie kariet.
 
 | Poradie a avízo | Fáza I · 79–156 HP | Fáza II · 1–78 HP |
 |---|---|---|
@@ -13,8 +33,6 @@ Na vetve `b4-bosses` je otestovaných **5 z 10** modelov. [Query Architect](quer
 INNER JOIN spája dvoch živých hrdinov s najviac HP. Osamelý hrdina dostane iba svoj podiel. Pri DELETE musí príjemca zablokovať aspoň 8 bodov, inak hráč v ďalšom ťahu príde o kartu úplne vpravo. Jediná karta je chránená.
 
 Pri ROLLBACK hráč zastaví liečenie, ak boss stratí HP pri dvoch akciách za sebou. Boss stále zaútočí. V [skúške poradia](PROGRESS_2.0.md#query) zostalo bossovi 81 HP pri zahratí štítu pred oboma útokmi a 91 HP pri zahratí štítu medzi nimi. [Testy](query.test.mjs) overujú pravidlá modelu. Cieľ 45–60 % výhier na prvý pokus zatiaľ čaká na meranie.
-
-**Ďalej** nasleduje [B4.1f · SAS Necromancer](BACKLOG.md).
 
 ## 31. 12. 2026 · B4.1d · Dashboard Colossus
 

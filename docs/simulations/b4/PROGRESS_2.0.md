@@ -1,5 +1,67 @@
 # B4.1 · Záznamy o overení
 
+<a id="sas"></a>
+
+## B4.1f · SAS Necromancer · 31. 12. 2026
+
+Východisko na `b4-bosses` je [60c2ede990f09ea94ac49d237f7a359d1fd3b01f](https://github.com/future255-top/office-nightmare/commit/60c2ede990f09ea94ac49d237f7a359d1fd3b01f). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1f-60c2ede9) s overeným rovnakým SHA. Identifikátory všetkých 54 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** [Šieste stretnutie 8A](../../8A_SCENAR_KAMPANE.md#6-the-sas-necromancer) skúša [dlhodobé plánovanie a negatívne účinky](../../BALANS_2.0.md#bossovia). [Námet](../../../BOSSES.md) obsahuje päť schopností. [Model](sas.mjs) navrhuje ich poradie, trvanie, spojenie a číselné hodnoty. [Sily útokov a fázy](PROGRESS.md).
+
+### Ako odovzdať ťah
+
+1. Začať cez `start(life)` a po každej odpovedi prevziať `after`. Všetky pozície označujú miesta 0–2 v zostave. Hodnota `null` znamená, že účinok nemá nositeľa. Pri liečení zachovať `openingLife` z avíza. Fázu určí `before`. Pokles na 80 HP alebo nižšie posilní až nové avízo. Existujúce účinky a poradie pretrvajú.
+2. Pred akciou volať `intent(state, effects)`. Pri samostatnom útoku rozhodujú najvyššie HP pri avíze a pri zhode skoršie miesto. Výnimkou je vopred určený cieľ Fatal Error. `primary` je príjemca samostatného útoku po presmerovaní. `target` zahŕňa aj príjemcu makra. `spread` označuje plošný útok. `force` je priama sila, `forces` obsahuje aj poškodenie z makra. Po zmene stavu náhľad prepočítať.
+3. Pred zaplatením každej akcie zistiť `cost(state, {owner, cost, ultimate})`. Volajúci dodá pozíciu vlastníka, cenu pred príplatkom a pri ulti príznak `ultimate: true`. Výstup je konečná cena pre model SAS. Dostupnú energiu kontroluje a odpočítava volajúci. Zdraženie platí aj pre kartu, ktorá po zaplatení sama odstráni účinok.
+4. Ak karta umožní odstránenie jedného účinku, pokračovať so stavom z `cleanse(state, owner, effect)`. Vybrať práve jeden aktívny účinok nositeľa z `macro`, `overflow`, `merged`. Odstránenie nevráti zaplatenú energiu. Cieľ Fatal Error ani privolaný prisluhovač nie sú odstrániteľné týmto spôsobom.
+5. Hráč si vyberá z `playerTargets`. Pre každý okamžitý zásah zavolať `applyHit(state, {target, amount})` a prevziať `after`. Cieľ `boss` má vlastný štít, ktorý pri oprávnenom zásahu možno obísť cez `bypass: true`. Ciele `batch1` a `batch2` majú samostatné HP. Platí `blocked + lost + excess = amount`. Nadbytok sa neprenáša.
+6. Po kartách volať `resolve(state, effects)`. [Spoločný výpočet](turn.mjs) prijíma záverečnú dávku ohňa cez `tick`, pri oslabení `weakPower` 3 alebo 4, presmerovanie `redirect`, odozvu na úplný blok `perBlock` a strop odrazu `reflectCap`. Model počíta najviac jednu odozvu na každého úplne chráneného hrdinu. Po výhre, prehre aj remíze zaniknú všetky účinky, ciele aj prisluhovači.
+
+### Trvanie účinkov v jednom cykle
+
+| Ťah | Pravidlo pre nasledujúci stav |
+|---|---|
+| 1 · Infinite Macro | Ak priamy zásah zraní hrdinu a ten prežije, nesie `macro`. V ťahoch 2 a 3 dostane po 3 body navyše aj pri presmerovaní hlavného útoku. Oslabenie znižuje iba priamu silu. |
+| 2 · Memory Overflow | Plošný útok. Kandidátom na `overflow` je nositeľ makra, pri jeho neprítomnosti živý s najviac HP pri avíze. Štít najprv kryje priamy útok, potom makro. Iba zranenie z priamej časti môže zdražiť každú bežnú kartu tohto hrdinu v ťahu 3 o jednu energiu. |
+| 3 · PROC MERGE | Ak oba účinky zostali na tom istom hrdinovi a prežije odpoveď, zmenia sa na značku `merged`. Chýbajúci účinok zabráni spojeniu. Makro aj príplatok vždy vypršia. |
+| 4 · Batch Resurrection | Po plošnom zásahu sa objaví jeden prisluhovač. Ak nositeľ značky prežije, objaví sa druhý a cieľom sa stane označený. Inak rozhodujú najvyššie zostávajúce HP. Značka vyprší. Výstup `warning` oznámi cieľ a silu nasledujúceho útoku vrátane prípadnej zmeny fázy. |
+| 5 · Fatal Error | Liečenie cieľ nezmení. Presmerovanie je možné. Každý živý prisluhovač pridáva 6 aj pri poslednom 1 HP. Pri jeho zničení bonus okamžite zmizne. Po útoku zvyšní prisluhovači aj uložený cieľ zaniknú. Začne nový cyklus. |
+
+V ťahoch 1–3 `interrupted` vyjadruje, či sa zabránilo príslušnému účinku. Môže sa tak stať aj pádom nositeľa. Samotný útok prebehne. V ostatných ťahoch a pri ukončenom boji je hodnota `null`.
+
+### Rovnaká obrana v prvom alebo druhom ťahu
+
+Z [kampane](../../../v2/live/combat.mjs) pochádza sila Validácie dát a Absolútnej hodnoty v rozdaní 4. V kontrolovanom pokuse má tím 48, 32 a 28 HP. Na prvé miesto príde raz štít 8. Po druhom útoku má v oboch prípadoch tím 34, 26 a 22 HP, po štvrtom 14, 21 a 17 HP. V piatom ťahu zničí útok za 8 prvého prisluhovača.
+
+| Štít 8 | Príplatok v 3. ťahu | Prisluhovači pred zásahom | Cieľ a sila Fatal Error po zásahu | HP tímu na konci cyklu |
+|---|---|---:|---|---|
+| V 1. ťahu | +1 na karty prvého hrdinu | 2 | prvý hrdina, 22 | 0, 21, 17 |
+| V 2. ťahu | žiadny | 1 | druhý hrdina, 16 | 14, 5, 17 |
+
+Pri neskoršom štíte prežili všetci traja, hoci spolu mali o 2 HP menej. Pri ďalšom meraní preto sledovať aj počet preživších. Príklad druhého riadka z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {start, applyHit, resolve} from './docs/simulations/b4/sas.mjs'
+let s = start([48, 32, 28])
+for (let turn = 1; turn <= 4; turn++) {
+  s = resolve(turn === 2 ? {...s, sh: [8, 0, 0]} : s).after
+}
+const r = resolve(applyHit(s, {target: 'batch1', amount: 8}).after)
+console.log(r.strike.force, r.after.life) // 16 [14, 5, 17]
+```
+
+### Skúšky SAS Necromancera
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 103 zo 103, z toho SAS 18, Query 17, Dashboard 15, Inbox 15, Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
+
+[Testy](sas.test.mjs) prešli 3 456 kombinácií HP nositeľa, štítu, fázy a oslabenia pri Memory Overflow. Pre všetkých 49 dvojíc HP prisluhovačov skontrolovali 294 avíz a 1 330 zásahov do prípustných cieľov. Samostatne overili dva cykly, pád nositeľa, zmenu fázy, vypršanie, očistenie aj smrteľný odraz.
+
+Šiesty súboj ešte v kampani chýba. Načasovanie kariet v príklade je pevne zadané. Skutočnú dostupnosť kariet, súbeh zliav, účinky úrovne III, fragmentu SAS a úspešnosť ľudí treba ešte overiť. Pásmo 40–55 % je cieľ pre prvý pokus priemerného hráča.
+
 <a id="query"></a>
 
 ## B4.1e · Query Architect · 31. 12. 2026

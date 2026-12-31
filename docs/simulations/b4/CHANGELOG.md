@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1f
+
+- [SAS Necromancer](sas.mjs) má pracovný päťťahový cyklus. Sleduje makro, príplatok za karty, spojenie účinkov, privolanie prisluhovačov a avízo Fatal Error.
+- [18 testov](sas.test.mjs) preveruje dva cykly, hraničné hodnoty štítov, trvanie účinkov, cenu karty, odstránenie účinku, ciele, fázy a ukončenie súboja.
+- [Odovzdanie](PROGRESS_2.0.md#sas) porovnáva rovnakú ochranu v dvoch rôznych ťahoch. Predchádzajúce modely, klient aj živý balans ostali bez zmien.
+
 ## 31. 12. 2026 · B4.1e
 
 - [Query Architect](query.mjs) má pracovný model spoločného zásahu, dočasného odstránenia karty a prerušiteľnej obnovy HP.
