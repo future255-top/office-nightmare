@@ -4,7 +4,15 @@
 
 Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md), [roadmapu 2.0](ROADMAP_2.0.md), najnovší [checkpoint](PROGRESS_2.0.md) a [aktívny backlog](BACKLOG.md#aktuálny-plán). Nasadená základňa je [v21.0](docs/PWA_V21.md). Staršie dátované zápisy zachovávajú históriu. Pri rozpore s dohodou z 31. 12. majú pre ďalšiu prácu prednosť tieto rozhodnutia.
 
-**Rozdelenie práce od 31. 12. 2026.** Hlavný chat spravuje spoločnú dokumentáciu a pripravuje [kontrolné rozdania pre B4.2](docs/AUDIT_21.md#kontrolné-rozdania-b42) mimo adresára vedľajšieho chatu. Vedľajší chat má pridelené [B4.1 na vetve `b4-bosses`](docs/simulations/b4/README.md). Jeho zmeny patria výlučne do `docs/simulations/b4/` na tejto vetve. Aj štyri záznamy o postupe, úlohách a zmenách vedie v tomto adresári. Pokým pracuje na B4.1, hlavný chat tam nezapisuje. Spoločné súbory a integráciu do `v2-3d` rieši hlavný chat po kontrole. Spoločné porovnanie B4.2 a ladenie čakajú na dokončenie B4.1.
+**Rozdelenie práce od 31. 12. 2026.** Každý chat pracuje vo vlastnej kópii. Pred zápisom over svoju vetvu a rozsah súborov.
+
+| Chat | Vetva | Zodpovednosť |
+|---|---|---|
+| Hlavný | `v2-3d` | [Príprava porovnania B4.2](docs/AUDIT_21.md#kontrolné-rozdania-b42), spoločná dokumentácia, kontrola a integrácia. |
+| Druhý | `b4-bosses` | [B4.1 · bossovia](docs/simulations/b4/README.md), iba `docs/simulations/b4/`. |
+| Tretí | `b5-economy` | [B5 · ekonomika Medzičasu](docs/simulations/b5/README.md), iba `docs/simulations/b5/`. Začni B5.1a. |
+
+Druhý a tretí chat vedú štyri povinné záznamy o postupe, úlohách a zmenách vo svojom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 môže samostatne skúšať pravidlá odmien na dodaných výsledkoch bojov. Na spoločné porovnanie B4.2 treba prevziať B4.1. Spoločné vyváženie odmien nasleduje po kontrole oboch modelov.
 
 - Najskôr Q0, potom [B1–B10](docs/BALANS_2.0.md) pre celú kampaň, až potom [Q1–Q14](docs/KVALITA_2.0.md) pre prvé dve kapitoly. Plánovanie všetkých hrdinov a bossov prebieha v simulátore. Zápis plánu ani simulácia neznamená nasadenie.
 - Výtvarný štandard určuje 01 V4 R4 a pôvodné predlohy. Zdieľané ovládanie vychádza z R6. Nevyhovujúci výstup prerobiť od základu, samostatne skontrolovať a skúšku opakovať, kým každá oblasť splní 9,5/10. Neoverené vlastnosti označiť. Súkromné médiá a osobné údaje do repozitára nepatria.
@@ -14,7 +22,7 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 ### Súhrn po dokončení hlavného bloku
 
-Po uzavretí každého hlavného bloku (napríklad B3 po B3.1 aj B3.2, potom B4, B5 alebo Q1) automaticky prilož používateľovi v slovenčine prehľad v rovnakom formáte ako po B2.3. Pri čiastkovom kroku stačí stručný výsledok. Súhrn celej hry pripraví hlavný chat po overení a začlenení práce z oboch vetiev, ktorá patrí do daného bloku.
+Po uzavretí každého hlavného bloku (napríklad B3 po B3.1 aj B3.2, potom B4, B5 alebo Q1) automaticky prilož používateľovi v slovenčine prehľad v rovnakom formáte ako po B2.3. Pri čiastkovom kroku stačí stručný výsledok. Súhrn celej hry pripraví hlavný chat po overení a začlenení práce zo všetkých príslušných vetiev, ktorá patrí do daného bloku.
 
 - V tabuľke obsahu uveď vytvorené množstvo, cieľ, percentá a zmenu od posledného súhrnu. Rozlišuj návrh, simulátor, hrateľnú verziu a nasadenie.
 - V tabuľke kvality ukáž stav systémov, otvorené chyby a čo ešte nebolo overené. Pri aktívnom pláne prepočítaj splnené úlohy Q0, B1–B10 a Q1–Q14 z aktuálneho backlogu bez archívu. Podiel úloh má inú výpovednú hodnotu ako podiel hrateľnej kampane.

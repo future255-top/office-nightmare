@@ -44,7 +44,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu](docs/simulations/b4/README.md) ostávajú v platnosti. Pri kontrole boli pripravené [štyri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/d576bfb5c1760e1116588cb986c491748b9d29a7) vrátane pracovných návrhov Inbox Overlorda a Dashboard Colossa. B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov.
+Druhý chat pripravuje [modely B4.1](docs/simulations/b4/README.md) na `b4-bosses`. Pri kontrole [B4.1e](https://github.com/future255-top/office-nightmare/commit/60c2ede990f09ea94ac49d237f7a359d1fd3b01f) bolo pripravených päť modelov vrátane pracovného návrhu Query Architecta. B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov.
 
 Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) aj [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Kým pokračuje B4.1, nasleduje kontrola náhľadu proti skutočnému zásahu po výmene karty alebo zmene cieľa. Spoločné porovnanie B4.2 čaká na začlenenie B4.1.
 
@@ -54,6 +54,8 @@ Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-roz
 ### B5
 
 **[Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas)**
+
+Tretí chat má na vetve [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) pridelené [zadanie B5](docs/simulations/b5/README.md). V `docs/simulations/b5/` začína samostatným výpočtom B5.1a pre prvé výhry, šetrenie a ochranu pred opätovným pripísaním. Model, testy a záznamy zostávajú v tomto adresári. Príprava zadania neuzatvára B5.1.
 
 - [ ] **B5.1** Porovnať jednu voľbu s modelom 2 odkladateľných bodov za prvú bežnú výhru. Otestovať ceny 1/2/2 pre II, III a novú kartu. Vyriešiť oprávnenosť pri šetrení a návrate.
 - [ ] **B5.2** Overiť regeneráciu, zranenia, núdzový návrat a kuchynku po 3., 6., 9. výhre. Žiadne dvojité účtovanie.

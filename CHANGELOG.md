@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 · Samostatné zadanie pre tretí chat
+
+- Pridané [zadanie, úvodná správa a kontrolné príklady pre B5](docs/simulations/b5/README.md). Rozdelené vetvy a zápisy o postupe pre tri chaty. Hra aj pravidlá odmien ostávajú bez zmeny.
+
 ## 2026-12-31 · Príprava B4.2 po vyradení na Hydre
 
 - Pridané [porovnanie návratov, výmen kariet a záchrany Elixir](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) pri rovnakom rozdaní a voľbe odmeny pre preživšieho. Nulová cena návratu slúži iba na meranie.

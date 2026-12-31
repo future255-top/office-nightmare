@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Rozdelenie práce na troch vetvách
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b5-handoff-376a3f3) · [Východisko 376a3f3](https://github.com/future255-top/office-nightmare/commit/376a3f3e0774f4993eb916e51db7058b5f54abbf) · [Zadanie B5](docs/simulations/b5/README.md) · [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy)
+
+- Tretí chat môže od spoločného východiska so zadaním pracovať iba v `docs/simulations/b5/` na svojej vetve. Začne B5.1a. Príklady šiestich bežných odmien a dvanástich bodov pri úplnom šetrení sú očakávania pre testy. Model B5 ešte nevznikol.
+- Na samostatnej kópii [B4.1e](https://github.com/future255-top/office-nightmare/commit/60c2ede990f09ea94ac49d237f7a359d1fd3b01f) prešlo 85/85 testov piatich modelov. Všetkých 15 zmenených súborov od spoločného základu je v `docs/simulations/b4/`. Modely zatiaľ zostávajú na vetve druhého chatu.
+- Overenie spoločného základu prešlo v 91/91 skúškach simulátora, 198/198 skúškach hry a v `node v2/campaign/test.mjs`. Hlavný chat pokračuje prípravou B4.2. Bez zmeny hry a bez nasadenia.
+
 ## 2026-12-31 · Príprava B4.2 · Zranenia, návraty a výmeny
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-returns-5c9284e) · [Výpočet](docs/simulations/b4-returns.mjs) · [Testy](docs/simulations/b4-returns.test.mjs) · [Výsledky a obmedzenia](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu)
