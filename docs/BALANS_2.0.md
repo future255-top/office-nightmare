@@ -665,6 +665,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine)
 
+## B7.8e
+
+[Pokusy B7.8e](simulations/b7-hallucination-retry.mjs) vychádzajú zo záznamu ôsmej výhry a potvrdených ťahov. [Potvrdenie](simulations/b7-hallucination-turn.mjs) kontroluje číslo pokusu aj obsah doterajších rozhodnutí vrátane označených pozícií. Výzvy tu overujú iba odchod a návrat cez B5.
+
+[Merania](AUDIT_21.md#b78e--opakovanie-deviateho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

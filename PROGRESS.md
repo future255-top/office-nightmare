@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8e · Opakovanie deviateho boja
+
+[Simulátor](docs/AUDIT_21.md#b78e--opakovanie-deviateho-boja) po prehre obnoví pôvodnú zostavu aj hádanku alebo prepočíta zmenu ôsmej odmeny. Remíza hneď otvorí ďalší pokus.
+
+Prešlo 137 opakovaní po prehre vrátane návštev každej z ôsmich výziev. Prešlo 877/877 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8f](BACKLOG.md#b7) pre krok „Výhra nad Hallucination Engine“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8d · Celý súboj s Hallucination Engine
 
 [Simulátor](docs/AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine) prehrá celý deviaty boj vrátane druhej fázy, porovná karty po potvrdení odrazu a rozlíši tri výsledky.

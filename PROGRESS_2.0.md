@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.8e · Opakovanie deviateho boja
+
+[Východisko 3052070e](https://github.com/future255-top/office-nightmare/commit/3052070ed533f278588ce1367ac1f493be5aebc7) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78e-hallucination-3052070e) · [Pravidlá](docs/BALANS_2.0.md#b78e) · [Audit](docs/AUDIT_21.md#b78e--opakovanie-deviateho-boja)
+
+- Návrat z výziev zachová zaplatené karty. Zastarané potvrdenie odrazu alebo karty nový pokus odmietne.
+- Prešlo 137 opakovaní po prehre vrátane návštev každej z ôsmich výziev. Prešlo 877/877 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8f](BACKLOG.md#b7) pre krok „Výhra nad Hallucination Engine“. Overiť obnovu zdravia podľa víťazného pokusu a otvorenie tretej kuchynky bez ďalšej záchrany.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.8d · Celý súboj s Hallucination Engine
 
 [Východisko f1516fad](https://github.com/future255-top/office-nightmare/commit/f1516fadae4bee88875a63d336f824be16049bcf) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78d-hallucination-f1516fad) · [Pravidlá](docs/BALANS_2.0.md#b78d) · [Audit](docs/AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine)

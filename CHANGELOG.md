@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8e · Opakovanie deviateho boja
+
+- Návrat z výziev zachová zaplatené karty. Zastarané potvrdenie odrazu alebo karty nový pokus odmietne.
+- [Kontrola](docs/AUDIT_21.md#b78e--opakovanie-deviateho-boja). Prešlo 137 opakovaní po prehre vrátane návštev každej z ôsmich výziev. Prešlo 877/877 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8d · Celý súboj s Hallucination Engine
 
 - Pri 88 HP alebo menej na začiatku ťahu ponúkne ďalší Falošný odraz dve kópie. Každá prehliadnutá kópia zvýši silu o päť.
