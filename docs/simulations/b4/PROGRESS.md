@@ -1,8 +1,26 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1g · Meeting Puppeteer
+
+Na vetve `b4-bosses` je otestovaných **7 z 10** modelov. [Meeting Puppeteer](meeting.mjs) má v pracovnom návrhu 152 HP. Každé tri ťahy sa začínajú hlasovaním o programe porady.
+
+| Avízo | Fáza I · 77–152 HP | Fáza II · 1–76 HP |
+|---|---|---|
+| Zmena programu | 14 na jedného | 16 na jedného |
+| Povinná porada | 11 každému živému, účastníkovi 6 | 13 každému živému, účastníkovi 8 |
+| Nekonečná diskusia | 16, 19 alebo 22 na jedného | 18, 21 alebo 24 na jedného |
+
+- **Zmena programu.** Ak zahrajú kartu alebo ulti dvaja rôzni hrdinovia, zabránia zmene a nasleduje porada, potom diskusia. Inak príde diskusia pred poradou. Poslednému živému hrdinovi stačí jedna akcia.
+- **Povinná porada.** Prednosť má každý, kto tento ťah ešte nehral a má dostupnú akciu. Ak už nikto taký nie je, môže znova hrať ktokoľvek s dostupnou akciou. Vlastná karta alebo ulti zníži hrdinovi zásah o 5 iba raz.
+- **Nekonečná diskusia.** Ak štít nepokryje celý zásah, ďalšia diskusia zosilnie o 3, spolu najviac o 6. Úplný blok tento bonus vynuluje.
+
+[Príklady z rozdaní 4 a 2](PROGRESS_2.0.md#meeting) · [Testy](meeting.test.mjs). Pásmo 45–60 % výhier na prvý pokus je cieľ. Skutočnú obťažnosť po druhom oddychu treba zmerať.
+
+**Ďalej** nasleduje [B4.1h · Grand Auditor](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1f · SAS Necromancer
 
-Na vetve `b4-bosses` je otestovaných **6 z 10** modelov. [SAS Necromancer](sas.mjs) má v pracovnom návrhu 160 HP. Prvé dve akcie môžu na jednom hrdinovi zanechať dva negatívne účinky. Ak ich boss spojí, privolá o jedného prisluhovača viac a záverečný útok sústredí na označeného hrdinu.
+[SAS Necromancer](sas.mjs) má v pracovnom návrhu 160 HP. Prvé dve akcie môžu na jednom hrdinovi zanechať dva negatívne účinky. Ak ich boss spojí, privolá o jedného prisluhovača viac a záverečný útok sústredí na označeného hrdinu.
 
 | Poradie a avízo | Fáza I · 81–160 HP | Fáza II · 1–80 HP |
 |---|---|---|
@@ -17,8 +35,6 @@ Opakovaný výpočet pridá zasiahnutému hrdinovi po 3 body poškodenia v druho
 Po štvrtej akcii hráč pozná cieľ aj silu útoku Celkový súčet. Každý živý prisluhovač má na začiatku 6 HP a posilňuje útok o 6. Hráč ho môže zničiť, chrániť ohlásený cieľ alebo doraziť bossa.
 
 [Príklad načasovania obrany](PROGRESS_2.0.md#sas) · [Testy](sas.test.mjs). Cieľ 40–55 % výhier na prvý pokus zatiaľ čaká na meranie.
-
-**Ďalej** nasleduje [B4.1g · Meeting Puppeteer](BACKLOG.md).
 
 ## 31. 12. 2026 · B4.1e · Query Architect
 

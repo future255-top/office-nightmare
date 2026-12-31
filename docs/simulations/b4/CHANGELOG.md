@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1g
+
+- [Meeting Puppeteer](meeting.mjs) má pracovný model hlasovania, prednosti hrdinov na porade a rastúcej sily diskusie. Náhľad ukazuje poradie ďalších útokov a pri diskusii chýbajúci štít.
+- [18 testov](meeting.test.mjs) preveruje obe poradia, hranicu 77 a 76 HP, dostupnosť akcií, sólo hru, oslabenie, presmerovanie a ukončenie boja.
+- [Odovzdanie](PROGRESS_2.0.md#meeting) obsahuje porovnanie kariet z kampane a hranice overenia. Predchádzajúce modely, klient a živý balans ostali bez zmien.
+
 ## 31. 12. 2026 · B4.1f.1
 
 - [SAS Necromancer](sas.mjs) používa v avízach názvy Opakovaný výpočet, Stĺpec navyše, Spojenie tabuliek, Duplicitné riadky a Celkový súčet.

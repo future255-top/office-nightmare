@@ -7,8 +7,9 @@
 - [x] **B4.1e · Query Architect** — [pracovný model](query.mjs), [testy](query.test.mjs) a [odovzdanie ruky a poradia akcií](PROGRESS_2.0.md#query). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1f · SAS Necromancer** — [pracovný model](sas.mjs), [testy](sas.test.mjs) a [odovzdanie účinkov, cien a cieľov](PROGRESS_2.0.md#sas). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1f.1 · Názvy schopností SAS** — päť jednoduchých slovenských názvov v modeli a avízach. [Porovnanie pred a po zmene](PROGRESS_2.0.md#sas).
-- [ ] **B4.1g · Meeting Puppeteer** — siedmy boss podľa [8A](../../8A_SCENAR_KAMPANE.md#7-the-meeting-puppeteer). Pripraviť pracovný návrh pre obmedzenia schopností a zmenu poradia útokov. Zachovať `intent(state, effects)` a `resolve(state, effects)`. Preveriť fázy, ciele, obranu, trvanie obmedzení a čitateľnosť avíz.
-- [ ] **Bossovia 8 až 10** — po jednom v [poradí 8A](../../BALANS_2.0.md#bossovia). Číselné hodnoty označiť ako pracovné návrhy. Pre každého overiť cyklus, ciele, protiopatrenia a hranice fáz.
+- [x] **B4.1g · Meeting Puppeteer** — [pracovný model](meeting.mjs), [testy](meeting.test.mjs) a [odovzdanie poradia a dostupných akcií](PROGRESS_2.0.md#meeting). Čísla čakajú na overenie obťažnosti.
+- [ ] **B4.1h · Grand Auditor** — ôsmy boss podľa [8A](../../8A_SCENAR_KAMPANE.md#8-the-grand-auditor). Pripraviť pracovný návrh pre rozmanité schopnosti a cenu opakovania. Zachovať `intent(state, effects)` a `resolve(state, effects)`. Overiť cyklus, ciele, avíza, fázy, obranu a hraničné stavy.
+- [ ] **Bossovia 9 a 10** — po jednom v [poradí 8A](../../BALANS_2.0.md#bossovia). Číselné hodnoty označiť ako pracovné návrhy. Pre každého overiť cyklus, ciele, protiopatrenia a hranice fáz.
 - [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
 
 Poznámka pre Q6 a Q7 v [audite](../../AUDIT_21.md) zostáva otvorená. Pri poklese 39 → 21 HP sa ochrana preruší, ale text avíza stále uvádza štít 11. Zobrazenie sa v B4 nemení.
@@ -20,3 +21,5 @@ Pri Dashboarde zostáva v spoločnom simulátore zapojiť cielenie kariet, zní�
 Pri Query treba pripojiť odloženie karty do konca ťahu a záznam straty HP po každej akcii. Pri rovnakých rozdaniach zmerať, ako často po DELETE chýba druhý útok na prerušenie ROLLBACK. Osobitne sledovať zostavy s jediným preživším a bez dostupnej ulti.
 
 Pri SAS v spoločnom simulátore zapojiť cenu pred zaplatením karty, odstraňovanie účinkov a výber prisluhovača. Porovnať včasnú obranu s útokom na prisluhovačov pri rovnakých rozdaniach. Sledovať počet živých hrdinov aj ich HP pred druhou kuchynkou. Overiť súbeh so zľavami, úrovňou III a návrhom fragmentu SAS.
+
+Pri Meeting Puppeteer zapojiť do spoločného simulátora zoznam hrateľných kariet a ulti po každej zmene energie a dobere. Zmerať, ako často je námietka možná pri jednom, dvoch a troch živých hrdinoch. Pri rovnakých rozdaniach porovnať obe poradia po druhej kuchynke. S hráčmi overiť zrozumiteľnosť avíz.

@@ -1,5 +1,58 @@
 # B4.1 · Záznamy o overení
 
+<a id="meeting"></a>
+
+## B4.1g · Meeting Puppeteer · 31. 12. 2026
+
+Východisko na `b4-bosses` je [359582a33c05845501ec3614b99a44735e4a27ef](https://github.com/future255-top/office-nightmare/commit/359582a33c05845501ec3614b99a44735e4a27ef). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1g-359582a3) s overeným rovnakým SHA. Identifikátory všetkých 56 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** V [siedmom stretnutí 8A](../../8A_SCENAR_KAMPANE.md#7-the-meeting-puppeteer) považuje boss mlčanie za súhlas. [Model](meeting.mjs) spája túto tému s [tromi schopnosťami](../../../BOSSES.md). Z [tréningovej porady K1.6.1](../../K1_6_1_KEEPER.md) preberá myšlienku osobnej účasti. Poradie, obmedzenie akcií a [hodnoty](PROGRESS.md) sú nové návrhy. Po druhej kuchynke má hráč dostať priestor vydýchnuť si. Návrh preto začína na 152 HP, o 8 nižšie ako SAS. [Cieľovú obťažnosť](../../BALANS_2.0.md#bossovia) ešte treba overiť.
+
+### Ako odovzdať ťah
+
+1. Začať cez `start(life)`. Ďalej preberať `after` vrátane `swapped` a `discussionBonus`. Pri liečení zachovať `openingLife`. Pred každou akciou načítať `intent(state, effects)`. Fázu určuje `before` pri avíze. Pri najviac 76 HP stúpne sila o 2. Zmena fázy nemení dohodnuté poradie.
+2. Z bežných pravidiel zistiť, ktoré karty a ulti možno práve teraz zaplatiť a použiť na platný cieľ. Ich vlastníkov poslať ako pozície 0–2 do `allowed(state, candidates)`. Duplicitné pozície sa počítajú raz. Pri porade majú prednosť dostupní hrdinovia bez účasti. Ak takí chýbajú, platí celý dostupný výber. Po dobere, zmene ceny, energie alebo nabitia zoznam prepočítať. Ukončenie ťahu je vždy dovolené.
+3. Pri potvrdení karty alebo ulti najskôr zavolať `speak(state, owner, candidates)` s možnosťami pred zaplatením. Vrátený stav obsahuje aktualizované `spoke`. Doň doplniť skutočné HP, štíty a účinky po akcii. Pasívna schopnosť, jednotlivé zásahy jednej karty ani horenie sa samostatne nepočítajú. Pri zrušení voľby ponechať pôvodný stav.
+4. Pri Zmene programu pole `needed` udáva počet chýbajúcich hlasov. `upcoming` ukazuje poradie, ktoré by platilo pri okamžitom ukončení ťahu. Hlasujú aspoň dvaja rôzni hrdinovia, pri jedinom živom stačí on. Ak chýba hlas, `swapped` je pravda a diskusia predbehne poradu. Inak porada ostáva prvá. Výsledok sa uzavrie pri odpovedi bossa. Ani pád hlasujúceho pri zásahu ho už nezmení. Náhľad uvádza názvy len po najbližšie hlasovanie. Sila a ciele ďalších útokov sa určia až pri ich avíze.
+5. Zmena programu a diskusia mieria na živého s najviac HP pri avíze. Pri zhode rozhodne skoršia pozícia. Platné presmerovanie zmení príjemcu. Porada zasiahne všetkých živých. `force` je sila po oslabení. V `forces` má každý účastník porady odpočet 5 ešte pred štítom. Po každom ťahu sa účasť vymaže.
+6. `resolve(state, effects)` používa [spoločný výpočet](turn.mjs) pre oheň, štíty, odraz a koniec súboja. Pri diskusii `missingShield` ukazuje chýbajúcu ochranu aktuálneho cieľa. Úplný blok vynuluje bonus ďalšej diskusie, inak sa zvýši o 3 najviac na 6. Iné útoky tento bonus nepoužijú ani nezmenia. `interrupted` hlási úspech námietky alebo úplný blok diskusie. Pri porade a ukončenom boji je `null`. Po konci boja sa celý program a bonus vymažú.
+
+### Rozdanie 4 · Tri energie a dva rôzne programy
+
+V oboch prípadoch začína tím s 48, 32 a 28 HP. Karty z [kampane](../../../v2/live/combat.mjs) spotrebujú tri zo štyroch energií. Odpoveď siedmeho bossa počíta výhradne návrh.
+
+| Zahrané karty | Hlasy | HP bossa | Strata HP tímu | Nasleduje |
+|---|---:|---:|---:|---|
+| Absolútna hodnota → Súčet hodnôt | 1 | 134 | 14 | Nekonečná diskusia |
+| Validácia dát → Súčet hodnôt | 2 | 142 | 6 | Povinná porada |
+
+Príklad druhého riadka z koreňa repozitára cez `node --input-type=module`. Vstupy zachytávajú vlastníkov dostupných kariet pred oboma akciami, štít za 8 a zásah za 10.
+
+```js
+import {start, speak, resolve, intent} from './docs/simulations/b4/meeting.mjs'
+let s = start([48, 32, 28])
+s = speak(s, 0, [0, 1, 1, 2, 2])
+s = speak(s, 1, [1, 1, 2, 2])
+const r = resolve({...s, boss: 142, sh: [8, 0, 0]})
+console.log(r.after.boss, r.loss[0], intent(r.after).name) // 142 6 Povinná porada
+```
+
+### Rozdanie 2 · Posledná energia na porade
+
+Záložná kópia a Chybná formula dajú tímu po 5 štítu a znížia priamu silu z 11 na 8. Aegis a Ember už dostali slovo. Sily sú 3, 8 a 3. Chronos by stratil 3 HP. Ak využije poslednú energiu na Absolútnu hodnotu, sily klesnú na 3, 3 a 3. Štíty pokryjú všetky zásahy.
+
+### Skúšky Meeting Puppeteer
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 121 zo 121, z toho Meeting 18, SAS 18, Query 17, Dashboard 15, Inbox 15, Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
+
+[Testy](meeting.test.mjs) prešli 124 kombinácií živých, už zapojených a práve dostupných hrdinov. Ak bola dostupná aspoň jedna akcia, zostala aj po obmedzení. Pre štyri cykly existuje 16 sledov hlasovania a 16 sledov úplných alebo čiastočných blokov diskusie. Všetkých 256 kombinácií pokrylo 3 072 ťahov. Overené sú aj hranica 77 a 76 HP, presmerovanie, pád hlasujúceho, ulti, smrteľné horenie a remíza pri odraze.
+
+Siedmy súboj v kampani ešte chýba. Skúšky používajú reálne jednotlivé akcie a kontrolované bojové stavy. Neoverujú dostupnosť každej kombinácie v celej kampani, čitateľnosť avíz na telefóne ani úspešnosť ľudí. Pásmo 45–60 % je cieľ na prvý pokus priemerného hráča.
+
 <a id="sas"></a>
 
 ## B4.1f · SAS Necromancer · 31. 12. 2026
