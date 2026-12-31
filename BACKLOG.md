@@ -55,7 +55,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas)**
 
-Tretí chat na [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) dokončil [B5.2b](https://github.com/future255-top/office-nightmare/commit/93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc) vrátane povinných náhrad a prenosu 4 HP. V [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) overil kuchynku po 3., 6. a 9. výhre. Hlavný chat overil [nadväznosť na B4](docs/AUDIT_21.md#kontrola-vstupov-b5) na oddelenej kópii. Nasleduje B5.3a pre bezpečný návrat do rovnakého boja po prehre. Pravidlo šetrenia, spoločné vyváženie a prevzatie B5 zostávajú otvorené.
+Tretí chat na [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) dokončil [B5.2b](https://github.com/future255-top/office-nightmare/commit/93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc) vrátane povinných náhrad a prenosu 4 HP. V [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) overil kuchynku po 3., 6. a 9. výhre. Hlavný chat overil [nadväznosť na B4](docs/AUDIT_21.md#kontrola-vstupov-b5) na oddelenej kópii. Tretí chat odovzdal na svojej vetve [B5.3a](https://github.com/future255-top/office-nightmare/commit/ca279c96c625a38f0ff740e6e12c3f19a14fd3d4) pre opakovanie pokusu. Ďalší krok B5.3b rieši návrat do Medzičasu. Pravidlo šetrenia, spoločné vyváženie a prevzatie B5 zostávajú otvorené.
 
 - [ ] **B5.1** Porovnať jednu voľbu s modelom 2 odkladateľných bodov za prvú bežnú výhru. Otestovať ceny 1/2/2 pre II, III a novú kartu. Vyriešiť oprávnenosť pri šetrení a návrate.
 - [ ] **B5.2** Overiť regeneráciu, zranenia, núdzový návrat a kuchynku po 3., 6., 9. výhre. Žiadne dvojité účtovanie.
@@ -64,6 +64,8 @@ Tretí chat na [b5-economy](https://github.com/future255-top/office-nightmare/tr
 ### B6
 
 **[Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy)**
+
+[Zadanie druhého chatu](docs/simulations/b6/README.md) na vetve `b6-fragments` začína evidenciou prvých výhier v B6.1a. Pracuje iba v `docs/simulations/b6/`. Medzičas a návrat z výziev do rozrobeného pokusu zostávajú v B5.3. B6 sa uzavrie až po overení a začlenení.
 
 - [ ] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
 - [ ] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 · Samostatné zadanie B6
+
+- [Druhý chat](docs/simulations/b6/README.md) po odovzdaní B4 preberá fragmenty a 30 dobrovoľných výziev na `b6-fragments`. Oddelené kompetencie B5 a B6 pre návrat k výzvam. Bez zmien hry, balansu či nasadenia.
+
 ## 2026-12-31 · B4.1 a B4.2 · Desať bossov v simulátore
 
 - Prevzaté [modely B4.1](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) s [35 príbehovými názvami](docs/simulations/b4/PROGRESS.md#nazvy). [Porovnanie s kampaňou](docs/simulations/b4-turns.mjs) predvolene používa názvy v21. Chýbajúci model už neumožní preskočiť kontrolu.

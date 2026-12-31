@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Pridelenie B6 po prevzatí B4
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b6-handoff-656985c) · [Východisko 656985c](https://github.com/future255-top/office-nightmare/commit/656985c2ddb219b3641fab5b1d5e14eaac271672) · [Zadanie B6](docs/simulations/b6/README.md)
+
+Druhý chat pripraví B6 výhradne v `docs/simulations/b6/` na vetve `b6-fragments`. Vetva vychádza zo spoločného zadania po prevzatí desiatich modelov bossov. B6.1a rieši prvý fragment za každého bossa v jednej kampani. Súčasné vyradenie tímu a bossa je remíza bez odmeny. Osobitne otestovať opakovaný zápis a obnovu. Presun na výzvy a späť do pokusu patrí tretiemu chatu v B5.3.
+
+Východiskové regresie prešli pri 305/305 testoch B1–B4, 198/198 testoch hry aj pri `node v2/campaign/test.mjs`. Rozsah tohto kroku je iba dokumentácia a oddelenie práce. B6.1 aj B6.2 čakajú na implementáciu a overenie. Stav zostáva 12/51 úloh.
+
 ## 2026-12-31 · B4.1 a B4.2 · Prevzatie modelov bossov
 
 [Záloha pred prevzatím](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-integration-c8d3ea2) · [Východisko c8d3ea2](https://github.com/future255-top/office-nightmare/commit/c8d3ea23554b27ec34ac08c2b5ae8fc9f5ad6325) · [Prevzatá vetva 4e36872](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) · [Odovzdanie](docs/simulations/b4/ODOVZDANIE.md) · [Stav po B4](CURRENT_STATE.md#stav-po-b4)

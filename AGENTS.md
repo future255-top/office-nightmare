@@ -9,10 +9,10 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
 | Hlavný | `v2-3d` | [B4 prevzatý](CURRENT_STATE.md#stav-po-b4). Overovať nadväznosť B5 na kampaň, viesť spoločnú dokumentáciu a po odovzdaní skontrolovať a začleniť B5. |
-| Druhý | `b4-bosses` | [B4.1 odovzdaný](docs/simulations/b4/ODOVZDANIE.md) pri [4e36872](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab). Pôvodná vetva zostáva zachovaná. |
+| Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Začni B6.1a. [B4](docs/simulations/b4/ODOVZDANIE.md) je odovzdaný a pôvodná vetva `b4-bosses` zostáva zachovaná. |
 | Tretí | `b5-economy` | [B5 · ekonomika Medzičasu](docs/simulations/b5/README.md), iba `docs/simulations/b5/`. Pokračovať podľa vlastného backlogu. |
 
-Druhý a tretí chat vedú štyri povinné záznamy o postupe, úlohách a zmenách vo svojom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje.
+Druhý a tretí chat vedú štyri povinné záznamy o postupe, úlohách a zmenách vo svojom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. Tretí chat v B5 zabezpečuje odchod na výzvy a návrat k pokusu. Druhý chat v B6 vyhodnocuje výzvy a eviduje fragmenty a jednorazové odmeny. Spojenie oboch častí overuje hlavný chat.
 
 Pri porovnaní s pôvodnou kampaňou používaj `B4_MODELS=docs/simulations/b4/v21`. V príbehu platia [názvy B4](docs/simulations/b4/PROGRESS.md#nazvy). Spoločný ťah ukončuje iba [resolveBossTurn](docs/simulations/b3-abilities.mjs). Samostatný výpočet `endTurn` používa na porovnanie pôvodný vstup. Zreťazenie oboch by druhýkrát účtovalo horenie, blok alebo odraz. Údaje bossov 3 až 10 ostávajú pracovné do meraní obťažnosti.
 

@@ -2,7 +2,7 @@
 
 ## Aktívny vývoj 2.0 · 31. 12. 2026
 
-Na vetve [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) pokračovať podľa [roadmapy 2.0](ROADMAP_2.0.md) a [otvorených úloh](BACKLOG.md#aktuálny-plán). Nasadená súkromná v21.0 končí po Keeperovi. Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou vo vývojovej vetve. V simulátore sú hotové [schopnosti](docs/BALANS_2.0.md#b31), [zostavy](docs/BALANS_2.0.md#b32) a [desať modelov bossov B4](CURRENT_STATE.md#stav-po-b4). Pokračovať [B5 · Medzičas](BACKLOG.md#b5). Čísla bossov 3 až 10 overiť v simuláciách obťažnosti.
+Na vetve [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) pokračovať podľa [roadmapy 2.0](ROADMAP_2.0.md) a [otvorených úloh](BACKLOG.md#aktuálny-plán). Nasadená súkromná v21.0 končí po Keeperovi. Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou vo vývojovej vetve. V simulátore sú hotové [schopnosti](docs/BALANS_2.0.md#b31), [zostavy](docs/BALANS_2.0.md#b32) a [desať modelov bossov B4](CURRENT_STATE.md#stav-po-b4). Pokračovať [B5 · Medzičas](BACKLOG.md#b5). Druhý chat môže samostatne pripravovať [B6 · fragmenty a výzvy](docs/simulations/b6/README.md) na prevzatých modeloch B4. Čísla bossov 3 až 10 overiť v simuláciách obťažnosti.
 
 | Poradie | Rozsah |
 |---|---|

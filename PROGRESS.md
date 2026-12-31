@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Zadanie B6 pre druhý chat
+
+Po prevzatí B4 má druhý chat na vetve `b6-fragments` pridelené [fragmenty moci a 30 výziev](docs/simulations/b6/README.md). Začína v B6.1a evidenciou prvých výhier. Tretí chat pokračuje v B5 na `b5-economy`. Hlavný chat na `v2-3d` overuje odovzdané výsledky. B6 zatiaľ ostáva otvorený.
+
 ## 2026-12-31 · B4 dokončený v simulátore
 
 Prevzatých [desať modelov](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) s 35 príbehovými názvami. [B4.2](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) zopakoval bez rozdielu 63 838 ťahov Hydry a Keepera. [Spoločný ťah B3 a B4](docs/simulations/b4-bridge.test.mjs) započíta oheň, štíty, ozvenu a odraz raz. Prešlo 305/305 testov simulátora, 198/198 testov hry aj kampaň. Bossovia 3 až 10 majú pracovné čísla. Hráčska v21.0 a živý balans sú nezmenené.
