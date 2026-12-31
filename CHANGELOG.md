@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B1.1 · Katalóg hrdinov pre simulátor
+
+- Pridaný izolovaný katalóg všetkých desiatich hrdinov so zdravím, úlohou, slabinou, poradím záchrany a skorým aj neskorým prínosom.
+- Prvé štyri zdravia sa kontrolujú proti existujúcemu modelu. Šesť rezerv je označených ako pracovná hypotéza a neprechádza do klienta.
+- Doplnené tri testy katalógu. Živý balans, `v2/live`, nasadenie a `main` zostali bez zmien.
+
 ## 2026-12-31 · Q0.3 · Ovládanie počas animácií vo vývojovej vetve
 
 - Tímové karty bez cieľa sa po výbere vykonajú okamžite alebo sa bezpečne zaradia za práve bežiacu animáciu.

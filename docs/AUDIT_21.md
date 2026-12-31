@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok B1](../BACKLOG.md#b1) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok B1.2](../BACKLOG.md#b1) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -81,6 +81,17 @@ Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné v
 | [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba súboje, druhá odmena a Q0.1–Q0.2. |
 
 Táto kontrola nepredstavuje overenie fyzického Androidu ani zmenu nasadenej 21.0. Matematický model kariet a bossov sa týmto krokom nemení.
+
+## Kontrola B1.1 · katalóg hrdinov
+
+[Zdroj simulátora](simulations/b1-heroes.mjs) a [test](simulations/b1-heroes.test.mjs) obsahujú desať jedinečných hrdinov. Prvé štyri maximá zdravia zodpovedajú existujúcemu modelu v21.0. Šesť rezerv má pracovné, explicitne označené hodnoty, ktoré sa nesmú preniesť do klienta bez ďalšieho merania.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| `node --test docs/simulations/b1-heroes.test.mjs` | 3/3. Jedinečné identity, zdravie prvých štyroch, poradie záchran a pracovný stav rezerv. |
+| `node v2/campaign/test.mjs` | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 variantov prvej odmeny a zostavy, oba bossovia a Q0.1–Q0.2. |
+
+B1.1 nemení `v2/live`, `v2/campaign`, nasadenú 21.0 ani živý balans. Ďalší krok B1.2 preverí trasy a zdravím prípustné zostavy na tomto katalógu.
 
 ## Východiskové hodnotenie
 

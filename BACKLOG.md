@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [B1](#b1)** začína matematický model celej kampane. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Najbližší krok [B1.2](#b1)** preverí dostupné trasy a zdravím prípustné zostavy. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -22,7 +22,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať hrdinov](docs/BALANS_2.0.md#hrdinovia)**
 
-- [ ] **B1.1** Zjednotiť údaje štyroch hrateľných a šiestich rezervných postáv. Pre každú určiť zdravie, úlohu, slabinu, dostupnosť a prínos pri skorej aj neskorej záchrane.
+- [x] **B1.1** Zjednotiť údaje štyroch hrateľných a šiestich rezervných postáv. Pre každú určiť zdravie, úlohu, slabinu, dostupnosť a prínos pri skorej aj neskorej záchrane. [Katalóg a kontrola](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) prešli v simulátore.
 - [ ] **B1.2** Preveriť sedem prvých volieb a postupné odomknutie všetkých. Model oddeliť od dostupnosti v hráčskej verzii.
 
 ### B2

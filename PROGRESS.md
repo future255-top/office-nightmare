@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B1.1 · Katalóg desiatich hrdinov v simulátore
+
+V simulátore vznikol izolovaný [pracovný katalóg](docs/simulations/b1-heroes.mjs) všetkých desiatich hrdinov. Prvé štyri maximá zdravia sa zhodujú s v21.0, šesť rezerv má explicitne označené pracovné hypotézy. Overené sú úlohy, slabiny, okamihy dostupnosti, prínos pri skorej aj neskorej záchrane a odomknutie troch → štyroch → desiatich postáv. Klient, živý balans a nasadenie ostali bez zmien.
+
+Prešla [kontrola B1.1](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) aj `node v2/campaign/test.mjs`. Ďalej [B1.2](BACKLOG.md#b1) preverí sedem trás a prípustné zostavy.
+
 ## 2026-12-31 · Q0.3 · Ovládanie počas animácií
 
 Na `v2-3d` sa tímové karty vykonajú priamo po výbere bez umelého cieľa. Ak prebieha animácia, karta sa zaradí do jedinej čakajúcej akcie. `Ukončiť ťah` sa počas animácie tiež zaradí a opakovaný dotyk ho iba zruší. Prešli cielené testy vstupov, regresie Q0.1 a Q0.2 aj `node v2/campaign/test.mjs`. Nasadená 21.0 ostáva bez zmeny.

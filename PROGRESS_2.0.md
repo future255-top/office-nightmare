@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B1.1 · Katalóg desiatich hrdinov
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b1-1-94f007b) · [Katalóg](docs/simulations/b1-heroes.mjs) · [Kontrola](docs/simulations/b1-heroes.test.mjs) · [Aktívny backlog](BACKLOG.md#b1)
+
+**Simulátor.** Vznikol samostatný zdroj pre všetkých desať hrdinov. Obsahuje identifikátor, meno, maximálne zdravie, úlohu, slabinu, poradie záchrany a dva slovné odhady prínosu. Chronos, Aegis, Ember a Elixir používajú maximá `48, 32, 28, 34` z existujúceho modelu. Oracle, Hex, Aurora, Volt, Nexus a Nox majú pracovné hodnoty označené `provisional`. Katalóg neimportuje klienta a nemení `v2/live`, karty ani aktuálne boje.
+
+**Kontrola.** Prešli tri testy B1.1. Overili desať jedinečných hrdinov, poradie `Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`, zostavu troch hrdinov na začiatku, štyroch po prvej záchrane a desiatich po siedmich záchranách. Regresia `node v2/campaign/test.mjs` prešla so všetkými 10 profilmi, 7 trasami, 108 variantmi odmien a oboma bossmi. Hodnoty rezerv zatiaľ nie sú schválený balans.
+
+**Ďalší krok [B1.2](BACKLOG.md#b1).** Na rovnakom katalógu preveriť sedem prvých volieb, postupné odomknutie a zdravím prípustné zostavy. Výsledky ponechať v simulátore.
+
 ## 2026-12-31 · Q0.3 · Ovládanie počas animácií
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-q0-3-97804dac) · [Testy vstupu](docs/AUDIT_21.md#kontrola-q03) · [Aktívny backlog](BACKLOG.md#q0)

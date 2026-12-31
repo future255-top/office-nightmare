@@ -23,7 +23,13 @@ Východisko pre B1–B3 tvorí [katalóg v21](../v2/campaign/catalog.mjs), [prav
 | Nexus · prepojenie tímu | Spojenie, Sieť, Pulz | Dvojitý uzol | Väzba / Spoločná sieť |
 | Nox · údery z tieňa | Obsidián, Dve dýky, Úkryt | Zhasnutie | Bez stopy / Zatmenie |
 
-- Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
+### B1.1 · pracovný katalóg hrdinov
+
+Simulátor používa izolovaný [katalóg B1.1](simulations/b1-heroes.mjs), ktorý obsahuje všetkých desať hrdinov, zdravie, úlohu, slabinu, okamih dostupnosti a odhad prínosu pri skorej aj neskorej záchrane. Prvé štyri maximá zdravia zostávajú zhodné s `k16-match.mjs` v21.0. Zdravie a prínosy šiestich rezerv sú výslovne označené ako pracovné hypotézy. Tento krok nemení `v2/live`, `v2/campaign` ani živý balans.
+
+Kontrola [b1-heroes.test.mjs](simulations/b1-heroes.test.mjs) vyžaduje desať jedinečných identifikátorov, presné poradie odomknutia `Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`, tri postavy na začiatku a desať po siedmich záchranách. B1.2 overí trasy a zdravím prípustné zostavy.
+
+- Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri skorej aj neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
 - Pre 30 základných a 10 dodatočných kariet určiť cenu, cieľ, poradie účinkov, trvanie, súbeh efektov, limity, výnimky a tri úrovne. Rovnako popísať 10 pasívok a 10 ulti. Všetko musí fungovať aj bez konkrétneho spojenca. Preveriť duplicity a karty, ktoré sa neoplatí hrať.
 - Nastaviť spoločný zdroj pravidiel pre simuláciu, hru, vysvetlenia, náhľady, výmenu, záchranu a archív. Hodnoty nezapekať do videí. Zmenené karty musia aktualizovať všetky miesta, kde ich hráč vidí.
 - Kontrolný variant zachováva trojicu, tri aktívne karty na člena, päť kariet na začiatku ťahu podľa dostupnosti, štyri energie pred modifikátormi, nabitie ulti 6/6 a jednu tímovú ulti za dve energie na súboj. Historické alternatívy viesť oddelene.
