@@ -1,10 +1,13 @@
-// B6.1c · Offline rules. The ledger lasts a campaign, the trigger a single fight.
-import {begin, resolveBossTurn} from '../b3-abilities.mjs'
+// B6.1 · Offline rules. The ledger lasts a campaign, the trigger a single fight.
+import {cards} from '../b2-cards.mjs'
+import {begin, limits, resolveBossTurn} from '../b3-abilities.mjs'
 import {fragmentSlot} from './fragments.mjs'
+
+const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (equipped !== null && equipped !== 'keeper' && equipped !== 'hydra') {
+  if (![null, 'keeper', 'hydra', 'inbox'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -44,8 +47,62 @@ function checkBattle(ledger, {heroes, fragment}) {
   }
   const used = fragment.triggeredAt
   const priorBlock = id === 'hydra' && Number.isSafeInteger(used) && used > 0 && used < fragment.turn
-  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock
+  const firstSwap = id === 'inbox' && used === 1
+  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock || firstSwap
   if (!valid) throw new RangeError('Invalid fragment trigger history')
+}
+
+// B6.1d · Only B2 card keys belong in the live B3 hand and draw pile.
+// B4 retains the original openingHand, spam and discard choices separately.
+function checkDeal({hand, pile, team, round}) {
+  if (!Array.isArray(hand) || hand.length > limits.hand || !Array.isArray(pile)) {
+    throw new RangeError('Invalid hand or draw pile')
+  }
+  const keys = [...hand, ...pile]
+  const living = new Set(team.filter(h => h.hp > 0).map(h => h.id))
+  if (new Set(keys).size !== keys.length ||
+      keys.some(key => !cardOwner.has(key) || !living.has(cardOwner.get(key))) ||
+      (round.discount !== null && !hand.includes(round.discount))) {
+    throw new RangeError('Invalid card identity, owner or discount')
+  }
+}
+
+function exchangeStatus(ledger, {heroes, fragment}, request) {
+  if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
+  if (fragment.id !== 'inbox') return 'not-equipped'
+  if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
+  if (heroes.turn !== 1) return 'expired'
+  if (fragment.triggeredAt !== null) return 'already-used'
+  checkDeal(heroes)
+  if (!heroes.hand.includes(request.key)) return 'not-in-hand'
+  if (!heroes.pile.length) return 'empty-pile'
+  return request.confirmed ? 'exchanged' : 'preview'
+}
+
+// Check the current hand again on confirmation. A preview never names the
+// incoming card. A one-for-one exchange is neither a cast nor an extra draw.
+export function exchangeInboxCard(ledger, battle, request) {
+  checkBattle(ledger, battle)
+  if (!request || typeof request !== 'object' || Array.isArray(request) ||
+      !['campaignId', 'key', 'confirmed'].every(field => Object.hasOwn(request, field)) ||
+      typeof request.campaignId !== 'string' || !request.campaignId ||
+      request.campaignId.trim() !== request.campaignId ||
+      typeof request.key !== 'string' || !request.key.trim() || typeof request.confirmed !== 'boolean') {
+    throw new RangeError('Expected campaignId, card key and confirmation')
+  }
+  const reason = exchangeStatus(ledger, battle, request)
+  const step = {...structuredClone(battle), activation: null, reason}
+  if (reason !== 'exchanged') return step
+
+  const {heroes, fragment} = step
+  const outgoing = request.key
+  const incoming = heroes.pile.shift()
+  heroes.hand[heroes.hand.indexOf(outgoing)] = incoming
+  heroes.pile.push(outgoing)
+  if (heroes.round.discount === outgoing) heroes.round.discount = null
+  fragment.triggeredAt = heroes.turn
+  step.activation = {id: fragment.id, turn: heroes.turn, outgoing, incoming}
+  return step
 }
 
 // B4 normally finishes boss-specific bookkeeping before returning to B3.

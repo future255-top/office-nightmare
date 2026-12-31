@@ -1,5 +1,50 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1d · Inbox Overlord · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [99c698f069f4184ed14bc9b73e7c8e45a34a71ea](https://github.com/future255-top/office-nightmare/commit/99c698f069f4184ed14bc9b73e7c8e45a34a71ea). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1d-99c698f0). Osem miestnych súborov súhlasilo s GitHubom. Prešlo pôvodných 34 testov B6.
+
+### Pracovné pravidlá výmeny
+
+- Vybavený fragment umožní jednu výmenu v priebehu prvého ťahu, aj po zahraní karty alebo ulti. Hráč si vyberá konkrétnu kartu z aktuálnej ruky. Vrchná karta balíka zaujme jej miesto a vybraná karta putuje naspodok. Poradie zvyšných kariet zostane zachované. Bez náhrady sa nič nemení.
+- Výmena zachová počet kariet aj pri plnej ruke. Nestojí energiu, nenabíja ulti a nespúšťa schopnosti viazané na zahranie alebo dobratie navyše. Oracle si ponechá možnosť získať štít pri prvom skutočnom dobere. Zľava na vrátenej karte zanikne, zľava na inej karte zostane.
+- [Inbox v B4](../b4/inbox.mjs) dostáva pôvodnú `openingHand` s položkami `{id, owner}` pred prvou akciou. B7 ju drží oddelene od aktuálnej ruky. Spam prichádza po prvej odpovedi bossa, keď už výmena vypršala. Jeho odstránenie rieši `effects.discard` v B4. Spam sa nesmie dostať medzi kľúče kariet B3.
+
+### Príklad pre B7
+
+V [exchangeInboxCard](effects.mjs) je vstupom posledný stav súboja a žiadosť s ID kampane, kľúčom karty a príznakom potvrdenia. B7 dodá platné [kľúče B2](../b2-cards.mjs) živých hrdinov v `heroes.hand` a v usporiadanom `heroes.pile`. Vrch balíka má index 0. Pri obnove treba spolu načítať ruku, balík, zľavu, pôvodné avízo a `fragment.triggeredAt` z toho istého pokusu.
+
+```js
+import {beginFragmentBattle, exchangeInboxCard} from './effects.mjs'
+
+const ledger = {campaignId: 'run-1', owned: ['hydra', 'keeper', 'inbox'], equipped: 'inbox'}
+const battle = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {
+  hand: ['v', 'd', 'g', 'a', 'r'], pile: ['u', 'w', 'h', 'p'], energy: 0
+})
+const request = {campaignId: 'run-1', key: 'g', confirmed: false}
+const preview = exchangeInboxCard(ledger, battle, request)
+const step = exchangeInboxCard(ledger, battle, {...request, confirmed: true})
+// Náhrada 'u' je na pôvodnom mieste 'g'. Na spodku balíka je 'g'.
+```
+
+Pri `preview` je `activation` prázdne. Hráčovi sa nezobrazuje obsah balíka. Pri potvrdení B7 odošle aktuálny stav, lebo medzitým sa mohla zmeniť ruka alebo vrchná karta. Len `exchanged` vráti záznam s `outgoing` a `incoming` a nastaví `triggeredAt` na 1. Karty sú už presunuté. B7 nezapisuje ďalší dober ani odhodenie.
+
+Neplatný výber, prázdny balík, cudzia kampaň, iný fragment, opakovanie a vypršanie možnosti vrátia dôvod bez zmeny kariet. Poškodené rozdanie, nesprávny vlastník a neplatné údaje vyvolajú `RangeError`. Volajúci zachová pôvodný stav.
+
+### Skúšky B6.1d
+
+Node.js v24.24.0, Bash, samostatná pracovná kópia s overenými identifikátormi súborov. Okrem [troch predpísaných príkazov](README.md) prebehol samostatne aj `node --test docs/simulations/b6/inbox.test.mjs`.
+
+| Kontrola | Výsledok |
+|---|---|
+| [Inbox](inbox.test.mjs) a celý B6 | 10/10 nových, spolu 44/44 bez preskočených testov. |
+| Jeden deväťkartový balík | 9 144/9 144 výmen. Pre každú množinu 1 až 7 kariet v ruke sa skúšala každá dvojica vyberanej a vrchnej karty. Z toho 2 520 prípadov malo päť kariet v ruke. Poradie ostatných kariet bolo pevné. |
+| Oracle pri siedmich kartách | Prvý test prekročil dostupnú energiu. Po oprave skúšobného postupu zostalo po Požičanom čase, Veštbe a Súhvezdí postupne 3, 2 a 0 energie. Pôvodná karta po opätovnom dobere stála 1. |
+| Spam pri 73 a 72 HP | Po výmene odišla jedna alebo dve správy. V druhom ťahu fragment odmietol ďalšiu výmenu. Odhodenie v B4 odstránilo jednu správu. |
+| B1 až B4 s názvami v21 a pôvodná kampaň | 305/305, bez preskočených testov. Prešli aj všetky tri kontroly kampane vrátane Q0.1 a Q0.2. |
+
+Overená je mechanika na syntetických vstupoch. Vplyv výmeny na úspešnosť priechodu a vhodnosť vrátenia karty naspodok zostávajú otvorené.
+
 ## B6.1c · Hydra a Keeper · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [af3d7be80cb89c99003a28dbbd4117d077fb7965](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965). Pred úpravami bola vytvorená a overená [záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1c-af3d7be8). Miestne súbory súhlasili s GitHubom a pôvodných 19 testov B6 prešlo.

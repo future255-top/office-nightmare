@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1d
+
+- [Fragment Inbox Overlorda](effects.mjs) umožňuje jednu bezplatnú výmenu v prvom ťahu. Náhrada zachová pozíciu v ruke. Karta vrátená naspodok balíka stratí prípadnú zľavu Oracle.
+- [Desať nových testov](inbox.test.mjs) overilo aj vlnu jednej alebo dvoch správ podľa fázy, zmenenú ruku medzi náhľadom a potvrdením a návrat po obnove. [Výsledky](PROGRESS_2.0.md) zahŕňajú 9 144 výmen v deväťkartovom balíku.
+- Zmena je obmedzená na simulátor B6. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1c
 
 - [Bojové účinky](effects.mjs) vyhodnocujú vybavený fragment Hydry alebo Keepera raz za súboj. Prázdny slot zachováva pôvodné správanie B3 a B4.

@@ -1,5 +1,11 @@
 # B6 · Fragmenty moci a dobrovoľné výzvy
 
+## 31. 12. 2026 · B6.1d overené v simulátore
+
+Vybavený fragment [Inbox Overlorda](effects.mjs) umožní v prvom ťahu raz zadarmo vymeniť bežnú kartu za vrchnú kartu balíka. Pôvodná karta ide naspodok. Náhľad, prázdny balík ani neplatný výber možnosť nespotrebujú. Výmena funguje aj pri siedmich kartách a nemení spam bossa.
+
+Prešlo 44/44 testov B6 vrátane [10 nových](inbox.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Rozhranie pre B7 a výsledky](PROGRESS_2.0.md). Pracovné účinky majú 3 z 10 fragmentov.
+
 ## 31. 12. 2026 · B6.1c overené v simulátore
 
 [Hydra a Keeper](effects.mjs) majú prvé dva pracovné účinky. Vybavená Hydra pri prvom úplnom bloku v súboji vráti spolu 3 body poškodenia aj pri viacerých zablokovaných zásahoch. Vybavený Keeper dá 1 energiu navyše pri začatí súboja. Obnova pokračuje s už započítaným účinkom.
@@ -20,4 +26,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1d · Inbox Overlord.** Overiť jednu bezplatnú výmenu karty v prvom ťahu vrátane náhľadu, potvrdenia, obnovy a súbehu so spamom. [Otvorené úlohy](BACKLOG.md) zahŕňajú aj ďalšie účinky, porovnanie slotov a výzvy.
+**B6.1e · Dashboard Colossus.** Preveriť pracovný bonus +3 k prvému štítu v súboji. Osobitne vyriešiť tímové štíty a súbeh s pasívnymi schopnosťami. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).
