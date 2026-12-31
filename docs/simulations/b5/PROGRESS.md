@@ -1,5 +1,14 @@
 # B5 · Postup simulácie Medzičasu
 
+## 31. 12. 2026 · B5.3a overený na vetve `b5-economy`
+
+**Kuchynka má schválený základ.** Liečenie alebo vylepšenie kariet zostáva súčasťou modelu. Jej ďalší obsah a míňanie ušetrených bodov sú otvorené.
+
+[Opakovanie súboja](retry.mjs) po prehre obnoví celý prvý ťah a zachová potvrdenú zostavu, odmeny aj náklady návratu. Pri Hydre prešlo všetkých sedem trás a pri Keeperovi 238 variantov na rozdaniach 1027 a 1028. Opakovaním sa nezmenila ani voľba z kuchynky. [Výsledky](PROGRESS_2.0.md) · [Testy](retry.test.mjs)
+
+**Nasleduje B5.3b.** Overiť návrat do Medzičasu, zmenu zostavy a prehodnotenie posledného vylepšenia do ďalšieho víťazstva. [Úlohy](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+
+
 ## 31. 12. 2026 · B5.2c overený na vetve `b5-economy`
 
 [Kuchynka](rewards.mjs) po 3., 6. a 9. výhre umožní oddych celej odomknutej družiny alebo vylepšenie jednej oprávnenej karty z I na II. Voľba je jednorazová a nezvyšuje počet bežných odmien. Pri oddychu sa ruší prestávka aj platba za nútený návrat.

@@ -1,5 +1,65 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.3a · Rovnaký pokus po prehre
+
+Východiskom na vetve `b5-economy` bol [e6ee967dafd9ebadd690c18e89c21928abb34978](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978). Pred úpravami ukazovala [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-3a-e6ee967d) na rovnaký commit. Všetkých 78 súborov pracovnej kópie sa zhodovalo so stromom GitHubu.
+
+**Spresnenie ku kuchynke.** Schváleným základom je liečenie alebo vylepšenie kariet. Konečný obsah kuchynky aj možnosť míňať v nej odložené body zostávajú otvorené. Testy pokrývajú dve doterajšie možnosti. Pri opakovaní sa zachová už potvrdený výsledok.
+
+[Pravidlá po prehre](../../BALANS_2.0.md#po-prehre) · [Model](retry.mjs) · [Testy](retry.test.mjs) · [Odmeny a zostava](rewards.mjs) · [Boj v21](../../../v2/live/combat.mjs)
+
+### Čo sa obnoví
+
+Pred prvým ťahom simulátor uloží do pamäte potvrdenú ekonomiku kampane a kópiu vstupného stavu boja. Pre Hydru použije štartovaciu zostavu. Pri ďalších bojoch vyžaduje potvrdenie zostavy cez `prepareTeam`. Zahŕňa tak aj už zaplatený návrat a rozhodnutie z kuchynky. Každá hrateľná kópia má vlastné údaje.
+
+- Po prehre sa čaká na `retry`. Pokus sa vráti do prvého ťahu s rovnakou rukou, poradím zvyšných kariet, stavom generátora náhody, cieľom útoku, HP a stropmi. Obnovia sa aj úrovne a výmeny kariet v pôvodných pozíciách.
+- Remíza spustí rovnaký súboj okamžite podľa v21. Prvé víťazstvo odovzdá výsledok funkcii `applyBattle` a uzavrie pokus. Staré potvrdenie nemôže v tomto stave obnoviť pôvodné HP ani pripísať ďalšiu odmenu.
+- Po každom kroku treba používať posledný vrátený stav. Identifikátor `ticket` viaže akciu na kampaň, bossa, rozdanie, poradové číslo pokusu a jeho kontrolný súčet. Cudzí alebo starý vstup sa odmietne. CRC32 kontroluje náhodné poškodenie pri prenose cez JSON. Poškodené údaje vrátia `invalid-state` bez vytvorenia novej kampane.
+
+### Meranie
+
+| Skúška | Výsledok |
+|---|---|
+| Hydra na rozdaní 47 | Na všetkých 7 trasách po prehre súhlasil kompletný prvý ťah. Pri inom postupe potom prišla prvá výhra a jediná ponuka. |
+| Keeper na rozdaniach 1027 a 1028 | 126 vylepšení II a 112 výmen cez 7 trás. Všetkých 238 obnovených vstupov sa zhodovalo s v21. |
+| Keeper na rozdaní 47 | Remíza 0/0 v 9. ťahu obnovila vstup. V samostatnom prípade s Elixir sa po prehre podarilo vyhrať a zachovať nárok z Hydry. |
+| Kuchynka | Po bojoch 3, 6 a 9 prešli obe voľby a päť opakovaní každej z nich. Pri oddychu ostalo 48 / 32 / 28 HP. Pri II a dvoch nútených návratoch ostalo 24 / 9 / 14 HP. Body sa nezmenili. |
+| Ďalšie zostavy | Prešlo všetkých 120 trojíc B3 po oddychu, vrátane kontroly rezerv. Pri všetkých troch pravidlách šetrenia sa zachovala kúpená III aj zostávajúci bod. |
+
+Na rozdaní 1028 mala pôvodná trojica pri každom nástupe 24 / 9 / 14 HP. Chronos raz odovzdal 8 zo 17 HP. S Elixir mu ostalo 15 HP. Bez Elixir sa obnovila ruka `h p u v g`, zvyšok balíčka `d w r a` a stav generátora `384624027`. V porovnaní s v21 sme prehru vyvolali ukončovaním ťahov bez hrania kariet. Pri rovnakom postupe sme porovnali aj celý výsledný stav prehry. Počty merajú zhodu vstupov, úspešnosť hráčov sa z nich nedá určiť.
+
+### Spustiteľný príklad z priečinka B5
+
+```js
+import {dealt, action, context, outcome} from '../../../v2/live/combat.mjs'
+import {createRewards, withHealth} from './rewards.mjs'
+import {beginAttempt, stepAttempt} from './retry.mjs'
+
+const run = dealt(47, 'Elixir')
+const economy = withHealth(createRewards(1, 'choice'))
+const battle = {campaignNo: 1, boss: 1, seed: 47, team: ['aegis', 'chronos', 'ember']}
+const first = beginAttempt(economy, battle, run.s)
+let s = first.result.board
+while (outcome(s) === 'active') s = action(context(run), s, 'end').after
+const lost = stepAttempt(first.state, {type: outcome(s), ticket: first.result.ticket})
+const again = stepAttempt(lost.state, {type: 'retry', ticket: lost.result.ticket})
+// again.result.board.turn === 1
+// again.result.ticket.attempt === 2
+```
+
+### Rozsah a testy
+
+Vstupné pole dodáva simulátor. Pri Hydre a pri Keeperovi v režime `v21` sa celý prvý ťah overí aj proti [výpočtu K2.11](../k211-loan.mjs). Použité je pôvodné číslo rozdania kampane. Pri modelových vstupoch sa kontroluje prvý ťah, HP, energia, náboj a rozdelenie deviatich pozícií na 5 a 4 karty. Úmysel bossa a poradie dodaných kariet sa zachovajú. Pre ďalších bossov boli vstupy umelé. Generovanie ich bojov patrí do spoločnej simulácie B7.
+
+| Príkaz z koreňa v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/*.test.mjs` | 76/76 vrátane 10 nových testov |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej odmeny, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Bez zápisu do hráčskych pozícií, zmien klienta, živého balansu alebo nasadenia. Zmenu zostavy a prehodnotenie posledného vylepšenia overí B5.3b.
+
+
 ## 31. 12. 2026 · B5.2c · Kuchynka po 3., 6. a 9. výhre
 
 Východiskom na vetve `b5-economy` bol [93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc](https://github.com/future255-top/office-nightmare/commit/93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc). Pred úpravami ukazovala [záloha `backup/b5-before-b5-2c-93282fba`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-2c-93282fba) na rovnaký commit. Všetkých 77 súborov pracovnej kópie sa zhodovalo so stromom GitHubu.

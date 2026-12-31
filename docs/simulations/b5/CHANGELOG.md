@@ -1,5 +1,12 @@
 # B5 · História zmien
 
+## 31. 12. 2026 · B5.3a
+
+- Zaznamenané spresnenie rozsahu kuchynky. Schválený základ tvorí liečenie alebo vylepšenie kariet. Ďalšie možnosti zostávajú otvorené.
+- [Model](retry.mjs) uchováva v pamäti vstup do súboja a oddeľuje ho od rozohraného ťahu. Po prehre umožní opakovanie. Pri remíze sa súboj obnoví ihneď.
+- [Desať nových testov](retry.test.mjs) overilo zhodu s v21, zachovanie rozhodnutia z kuchynky, ochranu pred opakovaním platieb aj odmietnutie poškodených údajov. [Merania](PROGRESS_2.0.md).
+
+
 ## 31. 12. 2026 · B5.2c
 
 - [Simulátor](rewards.mjs) sprístupní po 3., 6. a 9. výhre jednu voľbu v kuchynke. Náhľad je bezplatný a rozhodnutie sa potvrdzuje spolu so zostavou.
