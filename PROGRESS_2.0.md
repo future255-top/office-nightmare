@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4a · Vstup do piateho boja
+
+[Východisko a8496ab8](https://github.com/future255-top/office-nightmare/commit/a8496ab876c746f7486461409dba9528ab9fe871) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74a-query-a8496ab8) · [Pravidlá](docs/BALANS_2.0.md#b74a) · [Audit](docs/AUDIT_21.md#b74a--vstup-do-piateho-boja)
+
+- Výber po štvrtom boji rešpektuje zranenia aj karty získané v kuchynke. Pri úplnej výmene tímu umožní pokračovať bez odmeny.
+- Overených 5 904 vstupov do piateho boja. Prešlo 707/707 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.4b](BACKLOG.md#b7) pre krok „Karty proti Query Architectovi“. Doplniť chýbajúce účinky šiestich dodatočných kariet rezerv. Pri každej akcii evidovať skutočnú stratu HP bossa pre ROLLBACK. Potom nadviazať prvým cyklom INNER JOIN, DELETE a ROLLBACK.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.3f · Výhra nad Dashboard Colossom
 
 [Východisko a670757c](https://github.com/future255-top/office-nightmare/commit/a670757c5252d7f70d45a73cfe006af904a84313) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73f-dashboard-a670757c) · [Pravidlá](docs/BALANS_2.0.md#b73f) · [Audit](docs/AUDIT_21.md#b73f--výhra-nad-dashboard-colossom)

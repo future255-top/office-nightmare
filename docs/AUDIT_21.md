@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [B7.3e](#b73e--opakovanie-štvrtého-boja) · [B7.3f](#b73f--výhra-nad-dashboard-colossom) · [Ďalší krok B7.4a](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [B7.3e](#b73e--opakovanie-štvrtého-boja) · [B7.3f](#b73f--výhra-nad-dashboard-colossom) · [B7.4a](#b74a--vstup-do-piateho-boja) · [Ďalší krok B7.4b](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -1089,6 +1089,23 @@ Dávka znovu prešla 6 966 bojov B7.3d. Pri 1 719 výhrach sme po prevode cez JS
 Na rozdaní 47 sa Aegis zotavila z 3 na 26 HP a Ember z 5 na 17 HP. Chronos po vyradení získal 16 HP s dočasným stropom 24. Pri prvej záchrane Elixir sa pridala Aurora s 34 HP. Overená je aj sekvencia prehra, výber výzvy, zmena tímu, remíza a výhra. Neplatný výsledok, opakovaný príkaz ani podvrhnuté HP neprešli.
 
 Overených 1 719 výhier na siedmich trasách. Prešlo 702/702 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+## B7.4a · Vstup do piateho boja
+
+[Pravidlá](BALANS_2.0.md#b74a)
+
+[Testy](simulations/b7-query-entry.test.mjs) · [Dávka](simulations/b7-query-entry-check.mjs)
+
+```sh
+node --test docs/simulations/b7-query-entry.test.mjs
+node docs/simulations/b7-query-entry-check.mjs
+```
+
+Z 11 dohraných kampaní na siedmich trasách a rozdaniach 47, 1027 a 1028 sme preverili 205 trojíc vo všetkých šiestich poradiach. Z 1 230 usporiadaní bolo 264 bez pokračujúceho účastníka výhry a teda bez odmeny. Pri ostatných sme vyskúšali všetky ponuky, spolu 2 928 vylepšení II a 2 712 výmen. Počty sú z kontrolnej vzorky, frekvenciu rozhodnutí hráčov treba zmerať samostatne.
+
+Skontrolovali sme záznamy odmien, pozície kariet, prvú ruku, zostávajúci balík, avízo a okamžitú odpoveď B4 pri ukončení ťahu bez akcie. V 456 vstupoch sa zhodovala aspoň jedna dvojica HP. Po načítaní 205 záznamov cez JSON sa zhodoval celý vstup. Na rozdaní 47 pri zostave Aegis, Ember a Aurora s 26, 17 a 34 HP mieril útok na Auroru a Aegis po 11 bodov.
+
+Overených 5 904 vstupov do piateho boja. Prešlo 707/707 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
 ## Prevzatie B8 pre Hydru
 

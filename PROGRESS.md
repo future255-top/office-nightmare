@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4a · Vstup do piateho boja
+
+[Simulátor](docs/AUDIT_21.md#b74a--vstup-do-piateho-boja) po výbere odmeny a tímu rozdá prvú ruku proti Query Architectovi. INNER JOIN označí dvoch hrdinov s najvyšším aktuálnym zdravím.
+
+Overených 5 904 vstupov do piateho boja. Prešlo 707/707 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.4b](BACKLOG.md#b7) pre krok „Karty proti Query Architectovi“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.3f · Výhra nad Dashboard Colossom
 
 [Simulátor](docs/AUDIT_21.md#b73f--výhra-nad-dashboard-colossom) po výhre nad štvrtým bossom obnoví zdravie tímu, oslobodí štvrtého hrdinu a otvorí jednu voľbu odmeny.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4a · Vstup do piateho boja
+
+- Výber po štvrtom boji rešpektuje zranenia aj karty získané v kuchynke. Pri úplnej výmene tímu umožní pokračovať bez odmeny.
+- [Kontrola](docs/AUDIT_21.md#b74a--vstup-do-piateho-boja). Overených 5 904 vstupov do piateho boja. Prešlo 707/707 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.3f · Výhra nad Dashboard Colossom
 
 - Stav po výhre vychádza z posledného víťazného pokusu aj po výmene zostavy, návšteve výziev a remíze. Rozhodnutie z kuchynky ostáva zachované.

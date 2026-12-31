@@ -456,6 +456,14 @@ Záznam výhry otvorí jednu voľbu odmeny. Oprávnenosť karty závisí od úč
 
 [Merania](AUDIT_21.md#b73f--výhra-nad-dashboard-colossom)
 
+## B7.4a
+
+[Príprava piateho boja](simulations/b7-query-entry.mjs) používa `prepareQuery(dashboard)` po potvrdení štvrtej výhry. Pre každé poradie dostupnej trojice sa podľa B5 overia oprávnené karty, predchádzajúce vylepšenia a výmeny. Pri neprázdnej ponuke treba vybrať jednu odmenu. Prázdny zoznam oprávnených kariet vyžaduje výslovné `null`. Nepribudne nákup ani kredit. Ide o pracovné správanie B5 pre [B8.5](../BACKLOG.md#b85).
+
+Verzia `B7.4a/query-entry/model/1` uloží záznam pokusov štvrtého boja, tím a odmenu. `startQuery` obnoví fyzické pozície deviatich kariet a až potom dosadí aktívne karty. Query Architect začína so 156 HP. Úvodný INNER JOIN rozdelí 22 bodov medzi dve najvyššie aktuálne hodnoty HP. Pri zhode má prednosť skoršia pozícia. Ďalšie ťahy a hranie kariet piateho boja sú otvorené.
+
+[Merania](AUDIT_21.md#b74a--vstup-do-piateho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
