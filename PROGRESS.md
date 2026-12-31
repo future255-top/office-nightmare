@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2c1 · Hex a Aurora
+
+V [prvom cykle Inboxu](docs/AUDIT_21.md#b72c1--hex-a-aurora) sa dá zahrať 21 z 30 základných kariet. Pribudli tri karty Hex a tri Aurory. Prešlo 2 748 kontrolných zahraní v 144 vstupoch, 585/585 testov simulátora aj 198/198 testov hry.
+
+Ďalej [B7.2c2](BACKLOG.md#b7) pre Volt, Nexus a Nox. Celý tretí súboj a kuchynka ostávajú otvorené. Živý balans a nasadenie bez zmien.
+
 ## 2026-12-31 · B7.2b · Prvý cyklus Inbox Overlorda
 
 [Prvé tri útoky](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda) v simulátore zachovajú pôvodný cieľ aj pri odhadzovaní a doberoch. V 16 044 variantoch odhadzovania sme skontrolovali aj poradie kariet a HP. Prešlo 16/16 cielených testov, 573/573 spoločných a 198/198 testov hry.

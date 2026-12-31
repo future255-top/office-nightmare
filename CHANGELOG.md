@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.2c1 · Hex a Aurora
+
+- Simulátor v [prvom cykle Inbox Overlorda](docs/AUDIT_21.md#b72c1--hex-a-aurora) vyhodnocuje kliatbu, prienik štítom, oslabenie, liečenie, obranu a bonus prvej karty. Pribudlo overenie súbehu s pasívnymi schopnosťami aj obnovy starších záznamov.
+- [Rozdelenie práce](AGENTS.md) zahŕňa prevzatie hotových vetiev po samostatnej kontrole a ďalšiu koordináciu v hlavnom chate. Hráčska verzia zostáva bez zmien.
+
 ## 2026-12-31 · B7.2b · Prvý cyklus Inbox Overlorda
 
 - Simulátor prehrá [prvé tri útoky Inbox Overlorda](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda) z rozhodnutí hráča. Potvrdené odhodenie nezmení pôvodné označenie hrdinu. Zvyšný spam obmedzí aj dober Oracle.

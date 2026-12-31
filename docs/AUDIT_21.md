@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Ďalší krok B7.2c](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Ďalší krok B7.2c2](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -724,6 +724,38 @@ node --test v2/tests/*.test.js
 ```
 
 Prešlo 16/16 cielených testov zahrnutých v 573/573 spoločných testoch simulátora, 198/198 testov hry, tri kontroly kampane aj tri audity B8. V izolovanej kópii s [B6.1s](https://github.com/future255-top/office-nightmare/commit/c2edbd9b199063761b349611ae4727d8d94a12f0) prešlo 813/813 testov. Ide o skúšku kompatibility. B6 sa touto zmenou nepreberá.
+
+## B7.2c1 · Hex a Aurora
+
+[Pravidlá kariet](BALANS_2.0.md#b72c1) · [Kontrola](simulations/b7-inbox-hex-aurora.test.mjs) · [Simulátor](simulations/b7-inbox.mjs)
+
+Na rozdaní 47 sme prehrali Hydru a Keepera zvlášť po záchrane Hex a po záchrane Aurory. Do tretieho boja sme vzali každú zo šiestich možných trojíc obsahujúcich príslušnú hrdinku, v každom zo šiestich poradí. Pre každé poradie sme zvolili prvé dostupné vylepšenie II a samostatne prvú dostupnú výmenu. Vzniklo 144 vstupov.
+
+Pri každom z troch avíz sme prepočítali prvé zahranie každej novej karty v ruke, s každým živým cieľom pri Slnečnom kotúči. Vyskúšali sme ponechanie ruky aj každé povolené odhodenie. Ďalšie avízo pri porovnaní začínalo zo spoločného pokračovania bez hrania kariet. Kontrola samostatne odvodila očakávané zdravie, štíty, platbu, nabitie, cieľ, silu útoku a konečné HP pri zásahu.
+
+| Hrdinka | Prvá karta | Druhá karta | Tretia karta | Spolu |
+|---|---:|---:|---:|---:|
+| Hex | Zápis do knihy 348 | Pečať 360 | Putá 324 | 1 032 |
+| Aurora | Slnečný kotúč 1 044 | Úsvit 354 | Svetelné krídla 318 | 1 716 |
+
+Spolu prešlo **2 748 zahraní**, z toho 1 788 po odhodení. Počty opisujú jednotlivé voľby. Vzorka nepokrýva všetky postupnosti kariet ani obťažnosť.
+
+- Pri Pečati a Chybnej formule II klesla sila plošného zásahu z 10 na 6 v oboch poradiach. Po odhodení spamu klesla zo 7 na 3. Tretie avízo už oslabenie neobsahovalo.
+- Pri Svetelných krídlach s Elixir ostal tím po zásahu na 15/28/21 HP. Na začiatku tretieho ťahu dostala Aurora od Elixir 1 HP a Aegis od Aurory 2 HP. Nové avízo použilo 16/28/23 HP.
+- Overili sme aj 19 obnovení po častiach dvoch záznamov, starší formát B7.2b a kontrolované stavy so štítom bossa. Inbox bežne štít nemá. Tieto stavy slúžia len na overenie prieniku a vypršania kliatby.
+
+### Zopakovanie B7.2c1
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-inbox-hex-aurora.test.mjs
+node docs/simulations/b7-inbox-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8,8-batches,8-card-usage}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+Prešlo 12/12 cielených testov zahrnutých v 585/585 testoch simulátora, 198/198 testov hry, tri kontroly kampane a tri audity B8. V izolovanej kópii s [B6.1v](https://github.com/future255-top/office-nightmare/commit/fdf38c3baf5e957371dd07e3469c2ae17b30d82d) a [B8.2c T2](https://github.com/future255-top/office-nightmare/commit/fa82537dc2f5f5d307737ba24d1b44ae4a78523f) prešlo 888/888 testov. Vedľajšie vetvy ostávajú samostatné.
 
 ## Prevzatie B8 pre Hydru
 

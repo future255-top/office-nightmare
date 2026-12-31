@@ -304,7 +304,26 @@ B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôv
 - Pred prvou kartou alebo ulti možno raz odhodiť vybrané karty cez `['discard',['v']]`. Prázdny zoznam potvrdí ponechanie všetkých. Prvá zahraná karta či ulti túto možnosť uzavrie. Vyhodnotenie `['end']` už odložené karty druhýkrát nepridáva.
 - Bežná karta používa aktívny kľúč, napríklad `['w']`. Spojenecká karta vyžaduje miesto v tíme, napríklad `['v',0]`. Pre Veštbu `['Oracle-0',1]` zvolí druhú kartu z vrchu. Čísla miest a kariet začínajú od nuly. `['!2']` znamená ulti tretieho člena.
 - Spam sa do balíka nedostane. Až do konca plošného útoku zníži voľné miesta o počet správ, ktoré zostali po odhodení. Zľava Oracle platí len na prvú skutočne dobratú kartu. Dodatočný dober používa iba zostávajúci balík podľa B3, odklad sa zamieša pri ďalšom rozdávaní podľa K1.4.
-- Cyklus spracuje pôvodné štyri sady vrátane výmen a vylepšení z B7.2a a tri základné karty Oracle. Odhadzovať možno karty všetkých hrdinov. Zahranie bežnej karty Hex, Aurory, Volt, Nexus či Nox sa do doplnenia ich osobitných účinkov v B7.2c výslovne odmietne. Počet víťazstiev ani obtiažnosť zatiaľ nevyhodnocovať.
+- Cyklus spracuje pôvodné štyri sady vrátane výmen a vylepšení z B7.2a a tri základné karty Oracle. Odhadzovať možno karty všetkých hrdinov. Tento starší formát odmieta zahranie bežných kariet Hex, Aurory, Volt, Nexus a Nox. Pre Hex a Auroru použi [B7.2c1](#b72c1). Počet víťazstiev ani obtiažnosť zatiaľ nevyhodnocovať.
+
+## B7.2c1
+
+[Prvý cyklus Inboxu](simulations/b7-inbox.mjs) · [Merania](AUDIT_21.md#b72c1--hex-a-aurora) · [Skúšky](simulations/b7-inbox-hex-aurora.test.mjs)
+
+Pre nové rozhodnutia používaj `B7.2c1/inbox-cycle/model/1`. Záznamy B7.2b zostávajú čitateľné vrátane odhodenia kariet Hex a Aurory. Pokus zahrať novú kartu pod starou verziou sa odmietne. Po troch odpovediach bossa ostáva ďalší priebeh otvorený.
+
+| Karta I | Účinok v simulátore |
+|---|---|
+| Hex · Zápis do knihy | Útok 4 a kliatba do konca nasledujúceho ťahu. Prvá kliatba v ťahu spôsobí ďalší 1 bod cez štít. |
+| Hex · Pečať | Zníži silu najbližšieho útoku o 3. Pri plošnom útoku platí pre každý zasiahnutý cieľ. |
+| Hex · Putá | Útok 10. Počas kliatby obíde štít bez jeho spotreby. |
+| Aurora · Slnečný kotúč | Živému cieľu obnoví až 5 HP. Ak už má pri zahraní plné zdravie, dostane štít 5. |
+| Aurora · Úsvit | Útok 5 s bonusom 2 za prvú bežnú kartu celého tímu v ťahu. Odhodenie ani ulti bonus nespotrebujú. |
+| Aurora · Svetelné krídla | Každý živý člen tímu získa štít 4 a obnoví si až 2 HP. |
+
+**Pracovné rozhodnutie pre B8.5.** [Inbox B4](simulations/b4/inbox.mjs) prijíma jedno oslabenie so silou 3 alebo 4. Keď tím zahrá Pečať aj Chybnú formulu, v tomto meraní platí silnejšie oslabenie až do útoku. Obe karty stoja svoju cenu a poradie neovplyvní výsledok oslabenia. Pri vyhodnocovaní balansu skontrolovať, či sa druhá karta pri takejto kombinácii oplatí.
+
+Hranie bežných kariet Volt, Nexus a Nox ešte čaká na B7.2c2. Parametre nových hrdinov zostávajú pracovné.
 
 ## Overovanie
 

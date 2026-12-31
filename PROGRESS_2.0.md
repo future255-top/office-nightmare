@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2c1 · Hex a Aurora
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72c1-hex-aurora-090feb77) · [Východisko 090feb77](https://github.com/future255-top/office-nightmare/commit/090feb77c8270bc6cfd5a2e9b106c1f6cb29d63f) · [Pravidlá](docs/BALANS_2.0.md#b72c1) · [Merania](docs/AUDIT_21.md#b72c1--hex-a-aurora)
+
+- [B7.2c1](docs/simulations/b7-inbox.mjs) spracuje šesť základných kariet Hex a Aurory. Staršie záznamy B7.2b sa prehrajú podľa pôvodných pravidiel. Pečať a Chybná formula používajú spoločné oslabenie so silnejšou hodnotou. Otázku súbehu ponechávame pre B8.5.
+- [Testy](docs/simulations/b7-inbox-hex-aurora.test.mjs) preverili 144 vstupov do boja po Keeperovi na rozdaní 47. Z 2 748 zahraní nasledovalo 1 788 po odhodení karty. V dvoch záznamoch sme overili všetkých 19 miest prerušenia vrátane úvodného a konečného stavu.
+- Prešlo 12/12 cielených skúšok v 585/585 testoch simulátora, 198/198 testov hry, kontroly kampane vrátane Q0.1 a Q0.2, 16 044 variantov odhadzovania a tri audity B8. S oddelenými kópiami B6.1v a B8.2c T2 prešlo 888/888 testov bez zlúčenia.
+- Aktívny plán zostáva 16/52. Po overení 21 z 30 základných kariet v úvodnom cykle nasleduje [B7.2c2](BACKLOG.md#b7) pre Volt, Nexus a Nox. Po prevzatí oboch vedľajších blokov koordinuje ďalšie samostatné úlohy hlavný chat. Bez zmeny klienta, balansu a nasadenia.
+
 ## 2026-12-31 · B7.2b · Prvý cyklus Inbox Overlorda
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72b-inbox-5e38a738) · [Východisko 5e38a738](https://github.com/future255-top/office-nightmare/commit/5e38a738921820a684f6ee64a78ce2dc7a4945be) · [Rozhranie](docs/BALANS_2.0.md#b72b) · [Merania](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda)
