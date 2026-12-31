@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9b · Karty proti Corporate Nightmare
+
+[Simulátor](docs/AUDIT_21.md#b79b--karty-proti-corporate-nightmare) pri každej potvrdenej karte a ulti zmení avízo Ľudskej chyby podľa posledného aktéra.
+
+V 4 742 rukách sme preverili 34 141 zahraní. Prešlo 892/892 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.9c](BACKLOG.md#b7) pre krok „Prvý cyklus finále“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2027-01-01 · B7.9a · Vstup do finále
 
 [Simulátor](docs/AUDIT_21.md#b79a--vstup-do-finále) prenesie potvrdenú voľbu z tretej kuchynky do boja s Corporate Nightmare.

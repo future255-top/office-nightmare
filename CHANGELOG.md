@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9b · Karty proti Corporate Nightmare
+
+- Presmerovanie zmení príjemcu úderu. Boss si pre Prepočet rizika pamätá autora poslednej schopnosti.
+- [Kontrola](docs/AUDIT_21.md#b79b--karty-proti-corporate-nightmare). V 4 742 rukách sme preverili 34 141 zahraní. Prešlo 892/892 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9a · Vstup do finále
 
 - Po deviatej výhre určuje zostava a oddych alebo vylepšenie prvú ruku a cieľ Ľudskej chyby.

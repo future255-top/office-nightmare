@@ -689,6 +689,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b79a--vstup-do-finále)
 
+## B7.9b
+
+[Karty B7.9b](simulations/b7-corporate.mjs) odlišujú posledného aktéra od adresáta podpory aj od obrancu. Úspešná ulti zmení aktéra a ukončí kombináciu bežných kariet. Neplatný výber nevytvorí záznam.
+
+[Merania](AUDIT_21.md#b79b--karty-proti-corporate-nightmare)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

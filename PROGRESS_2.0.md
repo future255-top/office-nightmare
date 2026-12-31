@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9b · Karty proti Corporate Nightmare
+
+[Východisko bae229df](https://github.com/future255-top/office-nightmare/commit/bae229df9d5fdc51634e12383a67f6fe1ec86ed9) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79b-corporate-bae229df) · [Pravidlá](docs/BALANS_2.0.md#b79b) · [Audit](docs/AUDIT_21.md#b79b--karty-proti-corporate-nightmare)
+
+- Presmerovanie zmení príjemcu úderu. Boss si pre Prepočet rizika pamätá autora poslednej schopnosti.
+- V 4 742 rukách sme preverili 34 141 zahraní. Prešlo 892/892 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9c](BACKLOG.md#b7) pre krok „Prvý cyklus finále“. Overiť útok pri nulovej energii, bonus KPI a prerušenie Ochranného protokolu.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2027-01-01 · B7.9a · Vstup do finále
 
 [Východisko 1ade4442](https://github.com/future255-top/office-nightmare/commit/1ade44422b3b984a5dd29e42143052397cfef911) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79a-corporate-1ade4442) · [Pravidlá](docs/BALANS_2.0.md#b79a) · [Audit](docs/AUDIT_21.md#b79a--vstup-do-finále)
