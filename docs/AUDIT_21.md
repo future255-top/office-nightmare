@@ -1771,6 +1771,18 @@ Pri 34 rôznych kartách sme preverili 15 791 zadaných cieľov alebo parametrov
 
 V 4 742 rukách sme preverili 34 141 zahraní. Prešlo 892/892 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.9a1 · Oddych alebo vylepšenie pred finále
+
+Náhľad tretej kuchynky ukáže obnovu HP, limity, vylepšenú kartu a prvý cieľ Ľudskej chyby. Voľba zmenila prvý cieľ v 477 z 3 600 skúmaných zostáv vrátane opačného poradia.
+
+[Náhľad](simulations/b7-corporate-kitchen.mjs) · [Testy](simulations/b7-corporate-kitchen.test.mjs) · [Dávka](simulations/b7-corporate-kitchen-check.mjs)
+
+`finalKitchen(log).compare(team)` porovná dostupné možnosti ešte pred rozdaním. Nezverejní budúcu ruku ani nevytvorí pokus. Pri rovnakom tíme Aegis, Nox a Hex na rozdaní 47 je po oddychu prvým cieľom Aegis so 48 HP. Pri vylepšení má Aegis 28 HP a cieľom je Hex s 29 HP.
+
+`node docs/simulations/b7-corporate-kitchen-check.mjs` preveril 4 982 vstupov z 15 vyhraných kampaní po deviaty boj vrátane dodatočného rozdania 1027. Z 3 600 výberov bol 2 954-krát možný iba oddych. V 630 vstupoch zostalo zranenie a v 350 prípadoch sa vylepšila doplnková karta. Počty sú vlastnosti testovacej vzorky.
+
+Prešlo 174/174 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9a1 · Oddych alebo vylepšenie pred finále
+
+- Náhľad tretej kuchynky ukáže obnovu HP, limity, vylepšenú kartu a prvý cieľ Ľudskej chyby. Voľba zmenila prvý cieľ v 477 z 3 600 skúmaných zostáv vrátane opačného poradia.
+- [Kontrola](docs/AUDIT_21.md#b79a1--oddych-alebo-vylepšenie-pred-finále) · Prešlo 174/174 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9b · Karty proti Corporate Nightmare
 
 - Presmerovanie zmení príjemcu úderu. Boss si pre Prepočet rizika pamätá autora poslednej schopnosti.

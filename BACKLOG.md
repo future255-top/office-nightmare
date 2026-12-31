@@ -204,6 +204,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.9b · Karty proti Corporate Nightmare](docs/AUDIT_21.md#b79b--karty-proti-corporate-nightmare) pri každej potvrdenej karte a ulti zmení avízo Ľudskej chyby podľa posledného aktéra.
 
+[B7.9a1 · Oddych alebo vylepšenie pred finále](docs/AUDIT_21.md#b79a1--oddych-alebo-vylepšenie-pred-finále) · Náhľad tretej kuchynky ukáže obnovu HP, limity, vylepšenú kartu a prvý cieľ Ľudskej chyby. Voľba zmenila prvý cieľ v 477 z 3 600 skúmaných zostáv vrátane opačného poradia.
+
 **Ďalej B7.9c · Prvý cyklus finále.** Overiť útok pri nulovej energii, bonus KPI a prerušenie Ochranného protokolu.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
