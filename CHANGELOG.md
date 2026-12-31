@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7d · Celý súboj s Grand Auditorom
+
+- Pri najviac 84 HP na začiatku ťahu sa aktivuje druhá fáza. História zostáva zachovaná medzi kontrolami. Náhľad rozlíši odobratý štít, blok a stratené HP.
+- [Kontrola](docs/AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom). Prešlo 4 236 súbojov, 158 404 akcií a 64 obnovení na siedmich trasách. Prešlo 837/837 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7b1 · Pamäť posledných dvoch schopností
 
 - Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba.

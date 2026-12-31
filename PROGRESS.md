@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7d · Celý súboj s Grand Auditorom
+
+[Simulátor](docs/AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom) prehrá ôsmy boj až po výsledok a porovná dostupné akcie s okamžitým ukončením ťahu.
+
+Prešlo 4 236 súbojov, 158 404 akcií a 64 obnovení na siedmich trasách. Prešlo 837/837 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.7e](BACKLOG.md#b7) pre krok „Opakovanie ôsmeho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.7b1 · Pamäť posledných dvoch schopností
 
 Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba. [Podrobnosti](docs/AUDIT_21.md#b77b1--pamäť-posledných-dvoch-schopností)

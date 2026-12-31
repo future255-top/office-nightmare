@@ -623,6 +623,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b77c--prvý-cyklus-grand-auditora)
 
+## B7.7d
+
+[Boj](simulations/b7-auditor.mjs) používa `fightRules` a `stepAuditorFight`. [Náhľad](simulations/b7-auditor-options.mjs) prepočíta dôsledky jednej akcie s následným ukončením ťahu. Samostatne uvádza odobratý štít, ďalší počet zistení a posledné dve schopnosti. Pôvodné verzie záznamov ostávajú obmedzené na karty alebo prvý cyklus.
+
+[Merania](AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

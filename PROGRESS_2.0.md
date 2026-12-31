@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7d · Celý súboj s Grand Auditorom
+
+[Východisko 3fce73e7](https://github.com/future255-top/office-nightmare/commit/3fce73e7e732d144d1debcdbe94546ea45d5c23b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77d-auditor-3fce73e7) · [Pravidlá](docs/BALANS_2.0.md#b77d) · [Audit](docs/AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom)
+
+- Pri najviac 84 HP na začiatku ťahu sa aktivuje druhá fáza. História zostáva zachovaná medzi kontrolami. Náhľad rozlíši odobratý štít, blok a stratené HP.
+- Prešlo 4 236 súbojov, 158 404 akcií a 64 obnovení na siedmich trasách. Prešlo 837/837 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7e](BACKLOG.md#b7) pre krok „Opakovanie ôsmeho boja“. Overiť remízu, úpravu siedmej odmeny po prehre, návraty zo siedmich výziev a potvrdenie aktuálnej voľby.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.7b1 · Pamäť posledných dvoch schopností
 
 [Východisko ed2cbc9b](https://github.com/future255-top/office-nightmare/commit/ed2cbc9b5c8802f2906e6065cd769963d685327a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77b1-auditor-ed2cbc9b) · [Audit](docs/AUDIT_21.md#b77b1--pamäť-posledných-dvoch-schopností)
