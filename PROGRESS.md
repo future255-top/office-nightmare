@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8a · Vstup do deviateho boja
+
+[Simulátor](docs/AUDIT_21.md#b78a--vstup-do-deviateho-boja) po ôsmej výhre pripraví odmenu, zostavu a prvý Falošný odraz proti Hallucination Engine.
+
+Prešlo 5 056 vstupov na siedmich trasách. Prešlo 859/859 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8b](BACKLOG.md#b7) pre krok „Karty proti Hallucination Engine“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.7e1 · Náhľad po obnovení pokusu
 
 Porovnanie poradí vychádza z aktuálneho pokusu a umožní potvrdiť vždy len jednu akciu. Po opakovaní nemožno použiť potvrdenie zo starého pokusu. [Podrobnosti](docs/AUDIT_21.md#b77e1--náhľad-po-obnovení-pokusu)

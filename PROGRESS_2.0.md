@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.8a · Vstup do deviateho boja
+
+[Východisko 61466a8d](https://github.com/future255-top/office-nightmare/commit/61466a8d927d0a55aab007657eac108da58503da) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78a-hallucination-61466a8d) · [Pravidlá](docs/BALANS_2.0.md#b78a) · [Audit](docs/AUDIT_21.md#b78a--vstup-do-deviateho-boja)
+
+- Hádanka kopíruje vzhľad aktuálnych kariet bez zmeny balíčka alebo poradia ďalších rozdaní.
+- Prešlo 5 056 vstupov na siedmich trasách. Prešlo 859/859 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8b](BACKLOG.md#b7) pre krok „Karty proti Hallucination Engine“. Prepojiť potvrdenie odrazu, cenu kariet a odolnosť voči naučeným útokom.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.7e1 · Náhľad po obnovení pokusu
 
 [Východisko f7231f12](https://github.com/future255-top/office-nightmare/commit/f7231f124b90d2f10f53be691050b90cdc3c61f9) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77e1-auditor-f7231f12) · [Audit](docs/AUDIT_21.md#b77e1--náhľad-po-obnovení-pokusu)

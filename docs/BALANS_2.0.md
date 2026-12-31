@@ -641,6 +641,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b77f--výhra-nad-grand-auditorom)
 
+## B7.8a
+
+[Vstup B7.8a](simulations/b7-hallucination-entry.mjs) používa `settleAuditor` a `prepareChoiceEntry`. Po `startHallucination` má boss pracovne 176 HP. Poloha kópií je odvodená zo stavu generátora po rozdaní a čísla ťahu. Hodiny ukazujú číslo ťahu mínus jeden modulo 60. Kópia zaostáva o sekundu. Čas nebeží.
+
+[Merania](AUDIT_21.md#b78a--vstup-do-deviateho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

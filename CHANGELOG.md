@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8a · Vstup do deviateho boja
+
+- Hádanka kopíruje vzhľad aktuálnych kariet bez zmeny balíčka alebo poradia ďalších rozdaní.
+- [Kontrola](docs/AUDIT_21.md#b78a--vstup-do-deviateho-boja). Prešlo 5 056 vstupov na siedmich trasách. Prešlo 859/859 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7e1 · Náhľad po obnovení pokusu
 
 - Porovnanie poradí vychádza z aktuálneho pokusu a umožní potvrdiť vždy len jednu akciu. Po opakovaní nemožno použiť potvrdenie zo starého pokusu.
