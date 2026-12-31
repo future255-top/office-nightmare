@@ -1,5 +1,41 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2f · SAS Necromancer · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [71387ebd3f186da4d6af6f61f182aa7528ac225d](https://github.com/future255-top/office-nightmare/commit/71387ebd3f186da4d6af6f61f182aa7528ac225d). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2f-71387ebd). S GitHubom súhlasilo všetkých 42 miestnych súborov. Vstupných 344 testov prešlo.
+
+### Kedy výzvy platia
+
+[Pravidlá SAS](sas-challenges.mjs) vyžadujú potvrdené víťazstvo. Dohratie jedného cyklu môže stačiť na dve výzvy. Ochrana pred označením a záchrana už označeného hrdinu sa v tom istom cykle vylučujú.
+
+- **Bez opakovania** vyžaduje, aby pôvodný cieľ prežil a štít zachytil celý priamy zásah Opakovaného výpočtu. Odstránenie značky až po údere sa neráta.
+- **Doplnená hodnota** vyžaduje aktívne opakovanie na preživšom nositeľovi pri Chýbajúcej hodnote. Štít musí pokryť priamy zásah. Pri sile 6 a štíte 8 ubudne z opakovania 1 HP, karty ostanú za pôvodnú cenu.
+- **Čistý súčet** vyžaduje odstrániť jeden alebo oba obnovené záznamy pred skutočným Celkovým súčtom. Jeho cieľ musí prežiť útok bez bonusu. Predčasné ukončenie ohňom túto podmienku nesplní.
+
+Pri prvom víťazstve tím Aegis, Chronos a Ember znížil silu súčtu z ohlásených 22 na 16. V šiestom kole zastavil opakovanie na Chronosovi. Bossovi postupne zostalo 138, 120, 102, 87, 70, 70, 47, 29, 7 a 0 HP.
+
+### Voľba pre B7
+
+Po prevzatí príslušnej odmeny možno s nasadeným fragmentom SAS pred bojom nastaviť `sasRule`. Voľba `repeat` zruší obe zostávajúce straty HP z prvého označenia. Voľba `cost` počká na zdraženie karty alebo stratu energie a `link` na spojenie záznamov alebo blokovanie prvej kombinácie. Bez voľby ostáva pôvodné skrátenie prvého postihu o jedno kolo. Limit je jedno použitie za boj aj po obnove. Príklad ukazuje návrat po prevzatí prvej odmeny.
+
+```js
+import * as sas from '../b4/sas.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutTurn} from './effects.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra','keeper','inbox','dashboard','query','sas']}
+const challenges = {campaignId: 'A', completed: ['sas-once'], claimed: ['sas-once']}
+const encounter = {campaignId: 'A', bossId: 'sas', mode: 'challenge', battleId: 'return-sas'}
+const plan = {ledger, challenges, capacity: 1, encounter, battleId: encounter.battleId, bossId: 'sas'}
+const choice = {campaignId: 'A', battleId: encounter.battleId, selected: ['sas']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, loadout, sasRule: 'repeat'}
+const ready = beginLoadoutBattle(setup, ['aegis','chronos','ember'], {boss: 160, maxBoss: 160})
+const opening = sas.start(ready.heroes.team.map(h => h.hp))
+const step = resolveLoadoutTurn(setup, ready, sas, opening)
+```
+
+[Skúšky](sas-challenges.test.mjs) overili aj odmietnutie cudzích a rozporných záznamov. Prešlo 8/8 nových skúšok, 352/352 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Hodnoty odmien sú pracovné. Pevné rozdania dokladajú splniteľnosť, frekvenciu úspechu musí zmerať B7.
+
 ## B6.2e · Query Architect · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [dad5557b034b2da03070e7699b4270ea15a14d53](https://github.com/future255-top/office-nightmare/commit/dad5557b034b2da03070e7699b4270ea15a14d53). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2e-dad5557b). S GitHubom súhlasilo všetkých 40 miestnych súborov. Vstupných 332 testov prešlo.

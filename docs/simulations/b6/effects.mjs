@@ -10,6 +10,7 @@ import {hydraRewards, keeperTurns, claimedOptions} from './challenges.mjs'
 import {inboxChallenges} from './inbox-challenges.mjs'
 import {dashboardChallenges} from './dashboard-challenges.mjs'
 import {queryChallenges} from './query-challenges.mjs'
+import {sasChallenges, acceptsPenalty} from './sas-challenges.mjs'
 import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
@@ -605,26 +606,27 @@ function sasTrigger(model, input, {after, next}) {
   return null
 }
 
-function shortenPenalty(fragment, model, input, result) {
+function shortenPenalty(fragment, model, input, result, rule) {
   if (result.outcome !== 'active') return null
   const {after, next} = result
   const turn = input.turn
   if (fragment.triggeredAt !== null) {
     // The first Macro tick has already hit its original slot. Expire the
     // marker before the merge check, without clearing the new surcharge.
-    if (model.sas && fragment.triggeredAt === turn - 1 && input.macro !== null) {
+    if (!rule && model.sas && fragment.triggeredAt === turn - 1 && input.macro !== null) {
       after.macro = null
     }
     return null
   }
   const event = sasTrigger(model, input, result)
-  if (!event) return null
-  // Only Macro keeps a turn. A waived fee counts as settled in B4.
+  if (!event || !acceptsPenalty(rule, event.effect)) return null
+  // The dedicated repeat option clears both ticks. The default keeps one.
+  if (rule === 'repeat') after.macro = null
   if (event.effect === 'overflow' || event.effect === 'merged') after[event.effect] = null
   if (event.effect === 'energyPenalty') next.energyPenalty = 0
   if (event.effect === 'blockFirstCombo') next.blockFirstCombo = false
   if (event.effect === 'surcharge') after.paid = true
-  return {id: fragment.id, turn, ...event, remaining: event.duration - 1}
+  return {id: fragment.id, turn, ...event, remaining: rule === 'repeat' ? 0 : event.duration - 1}
 }
 
 function checkReturnModel(bossId, model) {
@@ -651,7 +653,7 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
 
 // One B4 result, even when several fragments are equipped. Apply counters
 // before B3 decides whether to advance the turn, heal or deal again.
-function resolveImpact(heroes, fragments, model, opening, effects, next, rewards) {
+function resolveImpact(heroes, fragments, model, opening, effects, next, state) {
   const activations = []
   const hydra = fragments.find(f => f.id === 'hydra')
   const sas = fragments.find(f => f.id === 'sas')
@@ -671,9 +673,9 @@ function resolveImpact(heroes, fragments, model, opening, effects, next, rewards
       const result = model.resolve(input, modifiers)
       // The counter may end combat. Only a surviving penalty can spend SAS,
       // regardless of the order in which the player equipped the fragments.
-      const counter = hydra && hydraTrigger(hydra, heroes.turn, result, rewards)
+      const counter = hydra && hydraTrigger(hydra, heroes.turn, result, state?.hydraRewards)
       if (counter) activations.push(applyCounter(model, result, counter))
-      const penalty = sas && shortenPenalty(sas, model, input, result)
+      const penalty = sas && shortenPenalty(sas, model, input, result, state?.sasRule)
       if (penalty) activations.push(penalty)
       return result
     }
@@ -694,7 +696,8 @@ function checkedSetup(setup) {
   const identity = {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
   const options = claimedOptions(setup, selected)
   if (options.length) identity.options = options
-  for (const [field, goals] of [['dashboardRule', dashboardChallenges], ['queryRule', queryChallenges]]) {
+  for (const [field, goals] of [['dashboardRule', dashboardChallenges], ['queryRule', queryChallenges],
+    ['sasRule', sasChallenges]]) {
     if (setup[field] === undefined) continue
     const goal = goals.find(g => g.rule === setup[field])
     if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable fragment rule')
@@ -776,7 +779,7 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 }
 
 function checkLoadoutBattle(setup, battle) {
-  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, dashboardRule, queryRule,
+  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, dashboardRule, queryRule, sasRule,
     options, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
   const actual = state?.hydraRewards
@@ -790,7 +793,7 @@ function checkLoadoutBattle(setup, battle) {
   }
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
       state.bossId !== bossId || state.capacity !== capacity ||
-      state.dashboardRule !== dashboardRule || state.queryRule !== queryRule ||
+      state.dashboardRule !== dashboardRule || state.queryRule !== queryRule || state.sasRule !== sasRule ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
       ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
@@ -909,7 +912,7 @@ export function resolveLoadoutUltimate(setup, battle, id) {
 function advanceLoadoutTurn(battle, model, opening, effects, next) {
   const state = structuredClone(battle.state)
   if (state.bossId) checkReturnModel(state.bossId, model)
-  const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next, state.hydraRewards)
+  const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next, state)
   state.turn = step.heroes.turn
   const audit = state.fragments.find(f => f.id === 'auditor')
   if (audit && step.opening) audit.actions = []
