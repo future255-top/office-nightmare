@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9b1 · Koho si boss zapamätá
+
+- Pri Ľudskej chybe náhľad oddeľuje autora poslednej akcie, zapísaného hrdinu a skutočný cieľ útoku. Po presmerovaní môže Aegis prevziať zásah za iného hrdinu.
+- [Kontrola](docs/AUDIT_21.md#b79b1--koho-si-boss-zapamätá) · Prešlo 181/181 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9c · Prvý cyklus finále
 
 - Pri nulovej energii zasiahne Prepočet rizika celý tím. Strata aspoň 18 HP v ťahu preruší protokol a zruší bonus KPI.

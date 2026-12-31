@@ -1794,6 +1794,18 @@ Dve jednoduché poradia výberu kariet nechali pri Prepočte rizika 63 útokov n
 
 V 9 484 cykloch sme preverili 28 452 odpovedí bossa. Prešlo 899/899 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.9b1 · Koho si boss zapamätá
+
+Pri Ľudskej chybe náhľad oddeľuje autora poslednej akcie, zapísaného hrdinu a skutočný cieľ útoku. Po presmerovaní môže Aegis prevziať zásah za iného hrdinu.
+
+[Voľby](simulations/b7-corporate-signature.mjs) · [Testy](simulations/b7-corporate-signature.test.mjs) · [Dávka](simulations/b7-corporate-signature-check.mjs)
+
+`signatureChoices` vyhodnocuje aktuálne avízo pri každej dostupnej karte a ulti. Nevykonáva odpoveď bossa. Na rozdaní 47 po presmerovaní Aegis ochráni Volt štítom Oracle. Boss si zapíše Volt, cieli na Aegis s 11 bodmi štítu a Oracle má 6 bodov štítu. Pri smrteľnom zásahu už nezobrazuje cieľ.
+
+`node docs/simulations/b7-corporate-signature-check.mjs` preveril 45 449 možností zo 4 742 úvodných pozícií vrátane 11 308 možností po presmerovaní. Cieľ sa oproti aktuálnemu avízu zmenil 23 355-krát a 8 166-krát sa líšil od zapísaného hrdinu. Kontrolovalo sa aj zachovanie pôvodného stavu.
+
+Prešlo 181/181 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

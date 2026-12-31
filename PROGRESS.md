@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9b1 · Koho si boss zapamätá
+
+Pri Ľudskej chybe náhľad oddeľuje autora poslednej akcie, zapísaného hrdinu a skutočný cieľ útoku. Po presmerovaní môže Aegis prevziať zásah za iného hrdinu. [Podrobnosti](docs/AUDIT_21.md#b79b1--koho-si-boss-zapamätá)
+
+Prešlo 181/181 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.9d](BACKLOG.md#b7).
+
 ## 2027-01-01 · B7.9c · Prvý cyklus finále
 
 [Simulátor](docs/AUDIT_21.md#b79c--prvý-cyklus-finále) vyhodnotí Ľudskú chybu, Prepočet rizika a Ochranný protokol aj s horením a štítmi.

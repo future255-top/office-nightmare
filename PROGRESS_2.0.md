@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9b1 · Koho si boss zapamätá
+
+[Východisko f5b89841](https://github.com/future255-top/office-nightmare/commit/f5b8984173b1d4977adad64d5da61f886b5a1b54) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79b1-corporate-f5b89841) · [Audit](docs/AUDIT_21.md#b79b1--koho-si-boss-zapamätá)
+
+- Pri Ľudskej chybe náhľad oddeľuje autora poslednej akcie, zapísaného hrdinu a skutočný cieľ útoku. Po presmerovaní môže Aegis prevziať zásah za iného hrdinu.
+- Prešlo 181/181 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9d](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B7.9c · Prvý cyklus finále
 
 [Východisko c1ae7abe](https://github.com/future255-top/office-nightmare/commit/c1ae7abe79c6fe2303898a814b52639747d1b242) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79c-corporate-c1ae7abe) · [Pravidlá](docs/BALANS_2.0.md#b79c) · [Audit](docs/AUDIT_21.md#b79c--prvý-cyklus-finále)
