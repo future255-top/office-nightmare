@@ -1,5 +1,11 @@
 # B6 · Fragmenty moci a dobrovoľné výzvy
 
+## 31. 12. 2026 · B6.1e overené v simulátore
+
+Vybavený fragment bossa [Dashboard Colossus](effects.mjs) pridá raz za súboj 3 body k prvému skutočne získanému štítu. Pri cielenej ochrane dostane bonus zvolený hrdina. Pri súčasnej ochrane viacerých ho dostane prvý živý príjemca v poradí zostavy. Nulový prírastok bonus nespotrebuje.
+
+Prešlo 56/56 testov B6 vrátane [12 nových](dashboard.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. V 6 048 porovnaniach tímovej ochrany sa oproti B3 posilnil vždy práve jeden štít. [Pravidlá a rozhranie pre B7](PROGRESS_2.0.md). Pracovné účinky majú 4 z 10 fragmentov.
+
 ## 31. 12. 2026 · B6.1d overené v simulátore
 
 Vybavený fragment [Inbox Overlorda](effects.mjs) umožní v prvom ťahu raz zadarmo vymeniť bežnú kartu za vrchnú kartu balíka. Pôvodná karta ide naspodok. Náhľad, prázdny balík ani neplatný výber možnosť nespotrebujú. Výmena funguje aj pri siedmich kartách a nemení spam bossa.
@@ -26,4 +32,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1e · Dashboard Colossus.** Preveriť pracovný bonus +3 k prvému štítu v súboji. Osobitne vyriešiť tímové štíty a súbeh s pasívnymi schopnosťami. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).
+**B6.1f · Query Architect.** Určiť, kedy sa prvý útok proti štítu kvalifikuje na dodatočné poškodenie a aký bude jeho pracovný rozsah. Overiť úplné pohltenie, prelomenie štítu, obídenie a viac zásahov jednej akcie. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).

@@ -1,5 +1,52 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1e · Dashboard Colossus · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [d07141c87ffd488126b2740b971e322c408a155c](https://github.com/future255-top/office-nightmare/commit/d07141c87ffd488126b2740b971e322c408a155c). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1e-d07141c8). Všetkých deväť miestnych súborov súhlasilo s GitHubom. Prešlo pôvodných 44 testov B6.
+
+### Kto získa bonus +3
+
+[Pravidlá B6](../../BALANS_2.0.md#fragmenty-a-výzvy) určujú bonus k prvému štítu. Pre simulátor sa pri súbehu používajú tieto pracovné rozhodnutia.
+
+- Bonus sa uplatní pri prvom kladnom prírastku štítu živého hrdinu. Liečenie bez prebytku, štít za nula, neúspešné dobratie, starý štít a ochrana bossa ho nespotrebujú.
+- Pri jednom cieli dostane bonus priamy príjemca. Keď Nexus chráni spojenca za 6, spojenec dostane 9 a Nexus štandardné 2 za svoju pasívnu schopnosť.
+- Pri súčasnej tímovej ochrane rozhoduje poradie zostavy. Z hrdinov, ktorým pribudol štít, získa bonus iba prvý živý. Platí to aj pri opačnom poradí cieľov v zozname účinkov tímovej karty. Pri ulti Elixir sa najprv obmedzí prebytok na 5 za osobu, až potom môže jeden štít získať ďalšie 3.
+- Pri postupných účinkoch rozhoduje poradie akcie. Ak Oracle získa štít po dobere skôr ako tím po ochrane, dostane bonus Oracle. Ak najprv nastane tímová ochrana, bonus už na dodatočný štít nezostane.
+- Pri prechode do ďalšieho ťahu B3 odstráni staré štíty. Ak vtedy prvýkrát vznikne štít Aegis, posilní sa aj v novom avíze. Po skončení súboja sa nový štít nepridá.
+
+### Príklad pre B7
+
+V súbojoch s fragmentmi použi [resolveFragmentCard a resolveFragmentUltimate](effects.mjs) na každú kartu a ulti. Obe funkcie vykonajú príslušnú akciu [B3](../b3-abilities.mjs) raz. B7 dodá kľúč karty a už určené základné účinky v poradí vykonania, pri ulti stačí ID hrdinu. Pri náhľade zachovaj pôvodný stav a na potvrdenie prepočítaj akciu z aktuálneho vstupu. Akciu B3 už neopakuj.
+
+```js
+import {beginFragmentBattle, resolveFragmentCard, resolveFragmentTurn} from './effects.mjs'
+import * as hydra from '../b4/hydra.mjs'
+
+const ledger = {
+  campaignId: 'run-1', owned: ['hydra', 'keeper', 'inbox', 'dashboard'], equipped: 'dashboard'
+}
+const battle = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {hand: ['v']})
+const opening = {turn: 1, before: 80, life: battle.heroes.team.map(h => h.hp)}
+const guard = resolveFragmentCard(ledger, battle, 'v', [{type: 'shield', target: 'aegis', amount: 10}])
+const next = resolveFragmentTurn(ledger, guard, hydra, opening)
+// Štít 13 pokryje celý zásah Hydry. V druhom ťahu má Aegis štít 1.
+```
+
+`activation` označuje iba aktuálnu aktiváciu. Záznam obsahuje `id`, `turn`, `target` a `shield`. Bonus je už započítaný v `heroes`. Ulož spolu s nimi `fragment.triggeredAt` a príslušné avízo. Ďalšia akcia ani obnova z JSON už bonus nezopakuje.
+
+### Skúšky B6.1e
+
+Node.js v24.24.0, Bash, samostatná pracovná kópia s overenými identifikátormi súborov. Prebehli všetky [predpísané príkazy](README.md) aj samostatný beh `node --test docs/simulations/b6/dashboard.test.mjs`.
+
+| Kontrola | Výsledok |
+|---|---|
+| [Dashboard](dashboard.test.mjs) a celý B6 | 12/12 nových, spolu 56/56 bez preskočených testov. |
+| Tímová ochrana | 720 usporiadaní trojíc a 7 možností obsadenia živými hrdinami. Pri každom živom držiteľovi príslušnej schopnosti prešlo porovnanie s B3. Spolu 3 456 prípadov pre štyri tímové karty a 2 592 pre tri ulti. Jedinou zmenou v stave hrdinov bolo +3 k jednému štítu. |
+| Blok a odraz | Proti Hydre zostalo zo zásahu 13 pri štíte 8 + 3 poškodenie 2. Pri 10 + 3 nastal úplný blok a jedna ozvena za 4. Proti Keeperovi štít 11 pohltil 9, ozvena a odraz vrátili po 4. Auditor zo štítu 13 odstránil 5 a do bloku sa započítalo 8. |
+| B1 až B4 s názvami v21 a pôvodná kampaň | 305/305, bez preskočených testov. Prešli všetky tri kontroly kampane vrátane Q0.1 a Q0.2. |
+
+Prípady sú syntetické. Skúška prvého štítu Aegis na začiatku ďalšieho ťahu používa už prítomnú ochranu. Meranie vplyvu poradia zostavy na úspešnosť kampane zostáva otvorené.
+
 ## B6.1d · Inbox Overlord · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [99c698f069f4184ed14bc9b73e7c8e45a34a71ea](https://github.com/future255-top/office-nightmare/commit/99c698f069f4184ed14bc9b73e7c8e45a34a71ea). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1d-99c698f0). Osem miestnych súborov súhlasilo s GitHubom. Prešlo pôvodných 34 testov B6.
@@ -52,22 +99,21 @@ Vstupné SHA vetvy `b6-fragments` bolo [af3d7be80cb89c99003a28dbbd4117d077fb7965
 ### Ako zapojiť účinok do jedného súboja
 
 1. Pre nový súboj zavolaj [beginFragmentBattle](effects.mjs) s evidenciou B6, zostavou a voľbami pre [B3](../b3-abilities.mjs). Keeper pridá 1 k zadanej základnej energii pred prvou kartou, bez zvýšenia nabitia ulti. Pri obnove načítaj spoločne `heroes`, `fragment` a avízo. Opakované volanie začína nový súboj.
-2. Na karty a ulti použi aktuálne `heroes`. Zachovaj záznam `fragment` vrátane kampane, vybaveného ID, ťahu a `triggeredAt`. B7 priradí túto dvojicu ku konkrétnemu pokusu. Stav dvoch rôznych súbojov v tej istej kampani sa nesmie zamieňať.
+2. Na karty a ulti použi aktuálne `heroes` spolu so záznamom `fragment` cez funkcie B6.1e. B7 priradí túto dvojicu ku konkrétnemu pokusu. Stav dvoch rôznych súbojov v tej istej kampani sa nesmie zamieňať.
 3. Na odpoveď bossa zavolaj `resolveFragmentTurn(ledger, battle, model, opening, effects, next)`. Odovzdaj celý modul B4 vrátane profilu a prípadnej funkcie `start`. B6 vnútri volá spoločný `resolveBossTurn` raz. Po tomto kroku už nevolaj `endTurn` ani ďalšie vyhodnotenie útoku.
 4. Výstup obsahuje `heroes`, `result`, ďalšie `opening` alebo `null`, aktualizovaný `fragment` a záznam `activation` alebo `null`. Energia a poškodenie sú započítané. Náhľad pôvodný stav nemení. B7 preberie iba potvrdený výsledok a pri opakovaní používa najnovší stav.
 
 Príklad z priečinka B6 so syntetickým vstupom pre dva po sebe idúce ťahy. V prvom ťahu Aegis nechá prejsť zásah. V druhom použije ulti proti trom zásahom.
 
 ```js
-import {beginFragmentBattle, resolveFragmentTurn} from './effects.mjs'
-import {ultimate} from '../b3-abilities.mjs'
+import {beginFragmentBattle, resolveFragmentTurn, resolveFragmentUltimate} from './effects.mjs'
 import * as hydra from '../b4/hydra.mjs'
 
 const ledger = {campaignId: 'run-1', owned: ['hydra', 'keeper'], equipped: 'hydra'}
 const battle = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {charge: 6, fire: [4, 4]})
 const opening = {turn: 1, before: 80, life: battle.heroes.team.map(h => h.hp)}
 const first = resolveFragmentTurn(ledger, battle, hydra, opening)
-const guard = {...first, heroes: ultimate(first.heroes, 'aegis')}
+const guard = resolveFragmentUltimate(ledger, first, 'aegis')
 const second = resolveFragmentTurn(ledger, guard, hydra, first.opening, {perBlock: 4})
 // Po dvoch dávkach ohňa, ozvene, odraze a fragmente zostane Hydre 47 HP.
 ```

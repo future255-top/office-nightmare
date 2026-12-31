@@ -1,13 +1,14 @@
 // B6.1 · Offline rules. The ledger lasts a campaign, the trigger a single fight.
 import {cards} from '../b2-cards.mjs'
-import {begin, limits, resolveBossTurn} from '../b3-abilities.mjs'
+import {begin, limits, resolveBossTurn, resolveCard, ultimate} from '../b3-abilities.mjs'
 import {fragmentSlot} from './fragments.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
+const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox'].includes(equipped)) {
+  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -48,8 +49,67 @@ function checkBattle(ledger, {heroes, fragment}) {
   const used = fragment.triggeredAt
   const priorBlock = id === 'hydra' && Number.isSafeInteger(used) && used > 0 && used < fragment.turn
   const firstSwap = id === 'inbox' && used === 1
-  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock || firstSwap
+  const priorShield = id === 'dashboard' && Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
+  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock || firstSwap || priorShield
   if (!valid) throw new RangeError('Invalid fragment trigger history')
+}
+
+// B6.1e · B3 has already applied the action, including passives. For a team
+// shield the first living recipient in party order wins ties. A targeted
+// shield precedes the secondary shield Nexus gets for protecting an ally.
+function firstShield(heroes, previous, key, parts) {
+  const gained = heroes.team.filter((h, i) =>
+    h.hp > 0 && h.shield > (previous?.team[i].shield ?? 0))
+  if (!parts || gained.length < 2) return gained[0]
+
+  const newOracle = heroes.round.triggered.includes('oracle') &&
+    !previous.round.triggered.includes('oracle')
+  const positive = part => part.type === 'shield' && part.amount > 0
+  for (const part of parts) {
+    if (newOracle && part.type === 'draw' && part.amount > 0) {
+      return gained.find(h => h.id === 'oracle')
+    }
+    if (positive(part)) {
+      if (teamShields.has(key)) {
+        return gained.find(h => parts.some(p => positive(p) && p.target === h.id))
+      }
+      return gained.find(h => h.id === part.target)
+    }
+  }
+}
+
+// Only write to the newly resolved step. The extra three points do not
+// trigger another card, passive, block or reflection.
+function boostShield(step, previous, key, parts) {
+  const {heroes, fragment} = step
+  if (fragment.id !== 'dashboard' || fragment.triggeredAt !== null) return step
+  const target = firstShield(heroes, previous, key, parts)
+  if (!target) return step
+  const bonus = 3
+  if (!Number.isSafeInteger(target.shield + bonus)) throw new RangeError('Invalid shield total')
+  target.shield += bonus
+  fragment.triggeredAt = heroes.turn
+  step.activation = {id: fragment.id, turn: heroes.turn, target: target.id, shield: bonus}
+  return step
+}
+
+function afterAction(battle, heroes, key, parts) {
+  const step = {heroes, fragment: {...battle.fragment}, activation: null}
+  if (battle.opening) step.opening = structuredClone(battle.opening)
+  return boostShield(step, battle.heroes, key, parts)
+}
+
+// As in B3, keep the input for a preview and recompute on confirmation.
+export function resolveFragmentCard(ledger, battle, key, parts) {
+  checkBattle(ledger, battle)
+  if (!Array.isArray(parts)) throw new RangeError('Expected ordered card effects')
+  const heroes = resolveCard(battle.heroes, key, parts)
+  return afterAction(battle, heroes, key, parts)
+}
+
+export function resolveFragmentUltimate(ledger, battle, id) {
+  checkBattle(ledger, battle)
+  return afterAction(battle, ultimate(battle.heroes, id))
 }
 
 // B6.1d · Only B2 card keys belong in the live B3 hand and draw pile.
@@ -171,5 +231,12 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
   }
   const step = resolveBossTurn(heroes, adapter, opening, effects, next)
   const triggeredAt = activation?.turn ?? fragment.triggeredAt
-  return {...step, fragment: {...fragment, turn: step.heroes.turn, triggeredAt}, activation}
+  const battleAfter = {...step, fragment: {...fragment, turn: step.heroes.turn, triggeredAt}, activation}
+  // B3 clears old shields before granting Aegis her new turn-start shield.
+  // Never count leftover protection on a terminal impact as a new shield.
+  if (step.opening && fragment.id === 'dashboard') {
+    boostShield(battleAfter)
+    if (battleAfter.activation) step.opening.sh = step.heroes.team.map(h => h.shield)
+  }
+  return battleAfter
 }

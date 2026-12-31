@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1e
+
+- [Dashboard Colossus](effects.mjs) posilní prvý kladný štít v súboji o 3. Aj pri tímovej karte alebo ulti sa bonus uplatní iba raz.
+- Nové funkcie pre karty a ulti používajú výsledok B3. [Dvanásť testov](dashboard.test.mjs) overilo aj súbeh s Nexus, Oracle, Elixir a Aegis, odstránenie ochrany Auditorom a obnovu súboja.
+- [Výsledky](PROGRESS_2.0.md) platia pre simulátor. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1d
 
 - [Fragment Inbox Overlorda](effects.mjs) umožňuje jednu bezplatnú výmenu v prvom ťahu. Náhrada zachová pozíciu v ruke. Karta vrátená naspodok balíka stratí prípadnú zľavu Oracle.
