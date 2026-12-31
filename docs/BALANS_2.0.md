@@ -559,6 +559,14 @@ Výhra má typ `kitchen`, nula bodov a nula bežných ponúk. Pred vstupom do ď
 
 [Merania](AUDIT_21.md#b75f--výhra-nad-sas-necromancerom)
 
+## B7.5g
+
+[Druhá kuchynka](simulations/b7-second-kitchen.mjs) používa `prepareSecondKitchen(sas)` a `replaySecondKitchen({rules,sas,team,choice})` s verziou `B7.5g/second-kitchen/model/1`. Vstupom je záznam šiesteho boja ukončený výhrou. Výstupom je trasa, potvrdený stav kampane a plán trojice. [Spoločná logika](simulations/b7-model-kitchen.mjs) zachováva aj pôvodný formát prvej kuchynky.
+
+Voľba `heal` obnoví zdravie všetkých deviatich postáv vrátane náhradníkov a odstráni zranenia. Pri `II` sa zdravie nemení a vyradení musia oddychovať. Vylepšiť možno jednu vybavenú kartu úrovne I patriacu členovi víťaznej zostavy, ktorý pokračuje do ďalšieho boja. Ponuka zohľadňuje aj karty získané výmenou. Hrdina oslobodený po boji môže nastúpiť, v tejto kuchynke však ešte nezíska vylepšenie.
+
+[Merania](AUDIT_21.md#b75g--druhá-kuchynka)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

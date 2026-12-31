@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.5g · Druhá kuchynka
+
+- Druhá kuchynka zachová poradie trojice, prvú kuchynku aj skoršie výmeny kariet. Oddych umožní okamžitý návrat vyradených hrdinov.
+- [Kontrola](docs/AUDIT_21.md#b75g--druhá-kuchynka) · Na 83 výhrach sme preverili 6 972 zostáv a 8 380 vylepšení. Prešlo 782/782 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Bez zásahu do hráčskej verzie a bez nasadenia.
+
 ## 2026-12-31 · B7.5f · Výhra nad SAS Necromancerom
 
 - Vyradení členovia oddychujú. Po víťazstve tím prejde do kuchynky bez ďalšej bežnej odmeny.
