@@ -296,7 +296,57 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 - **Rozdanie 4, šiesty ťah.** Keeper má 42 HP. Chybná formula → Záložná kópia a opačné poradie minú rovnaké 3 energie a dajú každému štít 5. Posledný používateľ preberie Podpis. Pri poslednej Aegis sú zásahy 16/8/8 a tím prežije s 1/10/8 HP. Pri poslednej Ember sú zásahy 8/8/16 a tím ostane na 9/10/0 HP. Pri rovnakom ďalšom spôsobe výberu kariet prvá vetva v deviatom ťahu vyhrá, druhá prehrá s 11 HP bossa.
 - **Rozdanie 13, piaty ťah.** Zostáva 1 energia. Ukončenie ťahu zasiahne Chronosa za 9. Validácia dát na Chronosa dá štít 8 a minie poslednú energiu. Nadčas sa zmení na zásah za 5 každému. Obe predpovede pravidiel sa zhodujú so zásahom. Keeper má už 59 HP, no jeho silnejšia fáza sa prejaví až pri ďalšom avíze.
 
-**Čo ešte chýba.** B4.2 zostáva otvorený. Ide o vstupy na budúce porovnanie s B4.1. Nezmerali sme vplyv zrozumiteľnosti grafického náhľadu na ľudí, iné zostavy, výmeny kariet ani vstup po páde hrdinu na Hydre. Hodnoty 80 a 136 HP ostávajú bez zmeny.
+**Čo ešte chýba.** B4.2 zostáva otvorený. Ide o vstupy na budúce porovnanie s B4.1. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
+
+## Keeper po vyradení hrdinu
+
+[Výpočet](simulations/b4-returns.mjs) · [Testy](simulations/b4-returns.test.mjs) · [Úlohy B4](../BACKLOG.md#b4) · [Požiadavka na Medzičas](KVALITA_2.0.md#medzičas)
+
+```sh
+node docs/simulations/b4-returns.mjs greedy
+node docs/simulations/b4-returns.mjs plan
+node --test docs/simulations/b4-returns.test.mjs
+```
+
+**Vzorka.** Rozdania 1001 až 2000 sú oddelené od základného auditu. Na Hydre stratégia `firstTwo` skúsi najviac dve akcie za ťah. Uprednostní dostupnú ulti, potom berie prvú zaplatiteľnú kartu podľa `policy(..., 'first')`. Hra sama rozhodne, kto prežije. Vzniklo 800 prehier, 0 remíz a 200 výhier, z nich 51 bez pádu, 67 s jedným a 82 s dvoma vyradenými. Na skúšku návratu používame posledných 149 výhier. Tento úmyselne nepriaznivý výber neodhaduje bežnú náročnosť Hydry ani úspešnosť hráčov.
+
+**Porovnanie.** V oboch vetvách sa rovnakými akciami prejde Hydra, záchrana aj výber odmeny v pravidlách v21. Pri Elixir musí hráč využiť náhradníčku. Pri šiestich ostatných záchranách nastupuje pôvodná trojica. Zhoda všetkých 894 vstupov do druhého boja po týchto záchranách bola skontrolovaná na rovnakých rozhodnutiach, do merania sa za šesť trás ráta iba Oracle. Rovnaké sú pozície premiešaných kariet aj stav generátora. Pri zmene zostavy sa prirodzene zmenia samotné karty, zdravie, zranenia aj cena návratu.
+
+### Zostava a cena návratu
+
+Pri jednom páde porovnávame šesť vylepšení II pre dvoch preživších. Pri dvoch pádoch ide o tri vylepšenia pre jediného preživšieho, každé proti obom prípustným zostavám s Elixir. Vždy sa porovnáva rovnaké vylepšenie u rovnakého hrdinu. Dve zostavy používajú ten istý výsledok pôvodnej trojice, preto 28/246 a 56/492 predstavujú rovnaký podiel. Počty párov nie sú počtami nezávislých rozdaní.
+
+| Výber na Keeperovi | Vyradení na Hydre | Pôvodná trojica | Pôvodná bez ceny návratu | S Elixir podľa v21 |
+|---|---:|---:|---:|---:|
+| Po jednej karte | 1 | 7/402 (1,7 %) | 14/402 (3,5 %) | 137/402 (34,1 %) |
+| Po jednej karte | 2 | 3/246 (1,2 %) | 7/246 (2,8 %) | 101/492 (20,5 %) |
+| Celý ťah | 1 | 100/402 (24,9 %) | 159/402 (39,6 %) | 345/402 (85,8 %) |
+| Celý ťah | 2 | 28/246 (11,4 %) | 56/246 (22,8 %) | 358/492 (72,8 %) |
+
+Iba prostredný variant je umelá kontrola. Prenos stojí 0 namiesto 4 HP za nútený návrat. Obnova, zranenie a strop 75 % zostávajú v platnosti. Prvé avízo sa prepočíta. Pri plánovaní celého ťahu prežila pôvodná trojica po bežnom návrate so všetkými tromi nažive v 0 z 402 a 0 z 246 pokusov s týmito odmenami. S Elixir vyšlo 171 zo 402 a 132 zo 492. Pred zmenou sily Keepera preveriť v B5 pravidlá návratu a v B9 hodnotu ďalších šiestich posíl.
+
+### Výmeny kariet
+
+Každá prípustná výmena sa porovnáva s vylepšením II karty, ktorú nahrádza. Tá istá zostava, rovnaké poradie miest v balíku. Zahrnutí sú aj vracajúci sa bojovníci. Nová posila odmenu za Hydru nedostane. V stĺpcoch sú výhry pred výmenou a po nej.
+
+| Zostava | Vyradení | Párov | Po jednej karte | S plánom celého ťahu |
+|---|---:|---:|---:|---:|
+| Pôvodná | 1 | 536 | 9 → 23 | 141 → 165 |
+| Pôvodná | 2 | 656 | 6 → 10 | 65 → 126 |
+| S Elixir | 1 | 359 | 122 → 121 | 303 → 298 |
+| S Elixir | 2 | 886 | 169 → 206 | 621 → 622 |
+
+**Záložná kópia II alebo Zastupovanie.** Pri pôvodnej trojici s plánovaním celého ťahu vyšla výhra v 30 zo 149 a v 114 zo 149 prípadov. Výmena otočila 88 prehier na výhry aj 4 výhry na prehry. Na rozdaní 1027 Zastupovanie dá Aegis štít 11 za 1 energiu a prevezme cielený útok. Pri tejto voľbe vyhrá v 11. ťahu, so Záložnou kópiou II prehrá v šiestom. Pri postupe po jednej karte bol pomer výhier len 2 ku 22. Prínos závisí od situácie a stratégie.
+
+**Hranice merania.** Spolu 5 812 simulácií Keepera na každú stratégiu vrátane kontrol. Jedna simulácia sa môže použiť vo viacerých pároch. Pri spätnom výbere z celého súboru prípustných odmien našiel plánovač aspoň jednu výhru v 140 zo 149 rozdaní s pôvodnou trojicou a vo všetkých 149 pri záchrane Elixir. Pri dvoch pádoch sa posudzujú obe možnosti náhrady. V deviatich zvyšných prípadoch sa nenašla výhra ani postupom po jednej karte.
+
+**Dodatočná skúška deviatich rozdaní.** Pri pôvodnej trojici a výmene Záložnej kópie za Zastupovanie stačilo zvoliť inú dvojicu či poradie akcií na úvod a ukončiť prvý ťah. Od druhého ťahu pokračoval rovnaký plánovač. [Test](simulations/b4-returns.test.mjs) prehrá rozdania 1096, 1233, 1377, 1483, 1660, 1769, 1798, 1824 a 1970 cez pravidlá kampane až do 04b. Napríklad v rozdaní 1377 stačil Úder štítom a Prehriatie. Plánovač pôvodne minul aj poslednú energiu na Absolútnu hodnotu. Našli sme tak aspoň jednu výhernú cestu pre každé z týchto 149 rozdaní. Odmenu aj postup sme vyberali spätne. Tieto príklady sa do výsledkov dvoch stratégií nepripočítavajú.
+
+### Zrozumiteľnosť návratu
+
+Na rozdaní 1028 prežije len Chronos s 2 HP. Po obnove má 17 HP. Ak ešte nie je dostupná Elixir, odovzdá 4 HP za Aegis a 4 HP za Ember. Pôvodná zostava vstupuje s 24/9/14 HP. Po záchrane Elixir si hráč vyberá medzi 32/15/14 HP a 24/15/32 HP. V oboch prípadoch zaplatia Chronos a Elixir po 2 HP za jediný návrat.
+
+V lokálnom Chromium 158 pri 844 × 390 boli údaje pred potvrdením aj po opätovnom načítaní správne v piatich voľbách na rozdaniach 1027 a 1028. Bez Elixir sa však zobrazilo len „Zostava pokračuje bez zmeny.“ [Q8.1](../BACKLOG.md#q8) má znázorniť, odkiaľ HP odišli a kto odpočíva. Skúška používala náhradnú grafiku a syntetické stavy v izolovanom prehliadači. Nedokladá výsledný vzhľad na telefóne.
 
 ## Odlišná skúška zostáv
 

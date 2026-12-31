@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Príprava B4.2 po vyradení na Hydre
+
+- Pridané [porovnanie návratov, výmen kariet a záchrany Elixir](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) pri rovnakom rozdaní a voľbe odmeny pre preživšieho. Nulová cena návratu slúži iba na meranie.
+- Pribudli skúšky obnovy pozície bez opakovaného odpočtu HP a deväť výherných postupov s odlišným prvým ťahom na Keeperovi.
+- Zaznamenané chýbajúce vysvetlenie prenosu zdravia pre [Q8.1](BACKLOG.md#q8). Bez zmeny hrateľnej verzie.
+
 ## 2026-12-31 · Kontrolné rozdania pred B4.2
 
 - Pridané porovnanie deviatich odmien II na rovnakých rozdaniach s kontrolami zdravia, odmeny a plánovania ťahu. Samostatne sa počítajú remízy a výhry bez pádu.

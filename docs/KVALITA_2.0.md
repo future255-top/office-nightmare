@@ -92,6 +92,8 @@ Celú výučbu možno preskočiť a znova povoliť v nastaveniach. Pri nových b
 
 V jednej súvislej obrazovke ukázať obnovu a zranenia, voliteľný profil, nasledujúcu zostavu a jej silné aj slabé stránky, oprávnených príjemcov, výber karty, potvrdenie a pokračovanie. Po voľbe tímu nechať hráča porovnať útok, obranu, liečenie a stratené kombinácie. Uplatniť [pravidlá odmien aj návratu po prehre](BALANS_2.0.md#medzičas).
 
+**Cena návratu.** Po náhľade obnovy ukázať odpočinok, limit zdravia zraneného, kto poskytuje HP a kto sa vracia. Pri zmene zostavy hneď prepočítať hodnoty ešte pred potvrdením. Na [rozdaní 1028](AUDIT_21.md#zrozumiteľnosť-návratu) má Chronos po výhre 2 HP, po obnove 17 HP a pri dvoch návratoch odovzdá 8 HP. Pri nástupe Elixir odovzdá každý z dvojice iba 2 HP. Po opakovaní či obnovení pozície nesmie prenos prebehnúť znova.
+
 Pri upgrade dať vedľa seba dve veľké karty. Ukázať cenu, cieľ, aktuálnu a novú úroveň a zvýrazniť iba rozdiely, napríklad 8 → 10, +25 % pri rovnakej cene. Pri výmene porovnať aj odchádzajúcu kartu a stratu odpálenia ohňa. Po potvrdení zdvihnutie, energia po okrajoch, zmena rámu, zvuk a návrat do balíka. Zreteľné I/II/III, nová karta a stav v balíku aj bez detailu. Overiť obnovu pred a po potvrdení bez dvojitej platby.
 
 ## Q9 Sedem oslobodení

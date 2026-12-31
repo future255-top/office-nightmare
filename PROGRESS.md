@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Príprava B4.2 · Návrat po vyradení
+
+[Skúšky pred Keeperom](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) pokryli 149 rozdaní s jedným alebo dvoma vyradenými na Hydre. Pri spätnej voľbe odmeny a ťahov sa v každom našla aspoň jedna výhra aj s pôvodnou trojicou. V deviatich prípadoch pomohla zmena prvého ťahu. Výhodu skorej záchrany Elixir a karty Zastupovanie treba premerať aj s ostatnými posilami.
+
+Do [Medzičasu](BACKLOG.md#q8) pribudlo vysvetlenie presunu zdravia ako otvorená úloha. [B4](BACKLOG.md#b4) pokračuje kontrolou náhľadu útokov po výmene karty alebo zmene cieľa. Hrateľná verzia ostáva bez zmeny.
+
 ## 2026-12-31 · Príprava B4.2 · Rozdania 1 až 500
 
 [Kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) preverili 13 variantov na rovnakom vstupe do boja s Keeperom. Na rozdaní 4 poradie dvoch kariet rozhodlo o prežití Ember. Rozdanie 13 ukazuje dopad poslednej energie. Vyváženie hry sa nemenilo.

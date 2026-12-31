@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import * as campaign from '../../v2/campaign/path.mjs'
+import {rescuable} from '../../v2/campaign/catalog.mjs'
 import {action,context,outcome,over} from '../../v2/live/combat.mjs'
 import {keeperSeed} from './k16-match.mjs'
 import {policy} from './k16-run.mjs'
@@ -11,7 +12,10 @@ export const upgrades=Object.freeze([...'avghwdupr'])
 // The policy chooses actions. The campaign, including the actual payment,
 // targeting and end-of-turn resolution, decides their consequences.
 export function fight(run,strategy='greedy'){
- assert(['greedy','plan'].includes(strategy))
+ // A deliberately restricted opening is only for producing reachable injury
+ // scenarios. Never use it as the Keeper policy or estimate of player skill.
+ const stress=strategy==='firstTwo'&&run.s.b===0
+ assert(stress||['greedy','plan'].includes(strategy))
  const ctx=context(run),rules={...ctx.a,cast:ctx.cast},moves=[]
  let s=structuredClone(run.s)
  function apply(key,aim=0){
@@ -22,8 +26,9 @@ export function fight(run,strategy='greedy'){
  }
  while(!over(s)){
   assert(s.turn<=40,'Unfinished deal '+run.seed)
-  while(!over(s)&&s.e){
-   const choices=strategy==='plan'?ctx.pick(ctx.plans(s),'6').seq:policy(rules,s,'greedy')
+  const start=moves.length
+  while(!over(s)&&s.e&&(!stress||moves.length-start<2)){
+   const choices=strategy==='plan'?ctx.pick(ctx.plans(s),'6').seq:policy(rules,s,stress?'first':'greedy')
    if(!choices.length)break
    for(const [key,aim] of choices)apply(key,aim)
    if(strategy==='plan')break
@@ -36,7 +41,8 @@ export function fight(run,strategy='greedy'){
 // A change to HP also changes the first target, last recipient, signature
 // holder and starting HP total. Re-announce with the same shuffle, not just
 // the same hand. These synthetic controls never go back to campaign saves.
-function control(base,prize,hp){
+export function keeperTrial(base,prize,hp){
+ assert.equal(base.s.b,1)
  const run=structuredClone(base)
  run.prize=prize
  run.s={...context(run).a.begin(1,keeperSeed(run.seed),hp),loan:0}
@@ -44,21 +50,28 @@ function control(base,prize,hp){
  return run
 }
 
-export function keeperControls(seed){
+export function afterHydra(seed,rescue='Elixir',strategy='greedy'){
  assert(Number.isSafeInteger(seed)&&seed>0&&seed<=0xffffffff,'Invalid deal')
+ assert(rescuable.includes(rescue),'Invalid rescue')
  const start=campaign.next(campaign.fresh())
- const hydra=campaign.next(campaign.next(campaign.choose(start,'Elixir',seed)))
+ const hydra=campaign.next(campaign.next(campaign.choose(start,rescue,seed)))
  assert.equal(hydra.run.s.boss,80)
- const won=fight(hydra.run)
- // The audit cohort is explicitly restricted to three survivors.
- // Never silently skip or replace a losing deal.
- assert(won.result==='win'&&won.s.life.every(Boolean),'Outside intact Hydra cohort: '+seed)
+ const won=fight(hydra.run,strategy)
+ if(won.result!=='win')return {hydra:won,reward:null}
  let reward=campaign.saveTurn(hydra,{...hydra.run,s:won.s})
  for(const step of ['03b','free1','map','03c']){
   assert.equal(reward.phase,step)
   reward=campaign.next(reward)
  }
  assert.equal(reward.phase,'prize1')
+ return {hydra:won,reward}
+}
+
+export function keeperControls(seed){
+ const {hydra:won,reward}=afterHydra(seed)
+ // The audit cohort is explicitly restricted to three survivors.
+ // Never silently skip or replace a losing deal.
+ assert(reward&&won.s.life.every(Boolean),'Outside intact Hydra cohort: '+seed)
  const runs={}
  for(const key of upgrades){
   const entry=campaign.next(campaign.commitReward(reward,0,{kind:'II',key}))
@@ -69,9 +82,9 @@ export function keeperControls(seed){
  const base=runs.a
  assert.equal(base.s.boss,136)
  for(const key of upgrades)assert.deepEqual(runs[key].s,base.s)
- runs.noUpgrade=control(base,'',base.s.life)
- runs.fullHP=control(base,'+a',base.max)
- runs.fullNoUpgrade=control(base,'',base.max)
+ runs.noUpgrade=keeperTrial(base,'',base.s.life)
+ runs.fullHP=keeperTrial(base,'+a',base.max)
+ runs.fullNoUpgrade=keeperTrial(base,'',base.max)
  runs.plan=structuredClone(base)
  assert.deepEqual(runs.noUpgrade.s,base.s)
  assert.deepEqual(runs.fullNoUpgrade.s,runs.fullHP.s)

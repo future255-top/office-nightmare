@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Príprava B4.2 · Zranenia, návraty a výmeny
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-returns-5c9284e) · [Výpočet](docs/simulations/b4-returns.mjs) · [Testy](docs/simulations/b4-returns.test.mjs) · [Výsledky a obmedzenia](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu)
+
+- Východisko [5c9284e](https://github.com/future255-top/office-nightmare/commit/5c9284ee05bced05fd26ce56d1f27f5249b4af4e). Pri najviac dvoch akciách za ťah proti Hydre vzniklo na 1 000 rozdaniach 67 výhier s jedným vyradeným a 82 s dvoma. Pri dvoch stratégiách proti Keeperovi prebehlo 11 624 simulácií vrátane kontrol bez ceny návratu. Opakované meranie dalo rovnaké súčty. Ide o záťažovú skúšku.
+- Pre pôvodnú trojicu našiel plánovač pri spätnej voľbe odmeny výhru na 140 zo 149 rozdaní. Na ďalších deviatich sme po výmene za Zastupovanie zmenili prvý ťah a podľa toho istého plánovača došli až po 04b. Pri porovnaní stratégií sa tieto dodatočné výhry nepočítajú.
+- V 204 kombináciách odmien a zostáv sme preverili návrat po obnovení pozície, poškodenie oboch kópií a opakovanie bez ďalšej platby HP. V piatich voľbách v Chromium 158 pri 844 × 390 sedelo zdravie pred potvrdením aj po načítaní. [Chýbajúce vysvetlenie](docs/AUDIT_21.md#zrozumiteľnosť-návratu) patrí do Q8.1. Skúška s náhradnou grafikou neoveruje výsledný vzhľad na telefóne.
+- Prešlo 9/9 nových skúšok, spolu 91/91 testov B1–B3 a kontrol B4, 198/198 testov hry a `node v2/campaign/test.mjs`. Pôvodných 500 rozdaní v 13 variantoch znovu potvrdilo výsledky auditu.
+- Na samostatnej kópii [B4.1d](https://github.com/future255-top/office-nightmare/commit/d576bfb5c1760e1116588cb986c491748b9d29a7) prešlo 68/68 testov štyroch modelov. Všetkých 13 zmenených súborov od spoločného základu bolo v adresári B4. Vetvy zostávajú samostatné. Ďalej preveriť náhľad útoku oproti skutočnému zásahu po výmene karty alebo zmene cieľa. Bez úprav živého balansu a bez nasadenia.
+
 ## 2026-12-31 · Príprava B4.2 · Kontroly pôvodnej trojice
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-controls-bc4a79d) · [Výpočet](docs/simulations/b4-controls.mjs) · [Testy](docs/simulations/b4-controls.test.mjs) · [Merania](docs/AUDIT_21.md#kontrolné-rozdania-b42)

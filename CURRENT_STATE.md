@@ -12,7 +12,9 @@
 
 Na vývojovej vetve je [zjednotený názov pasívnej schopnosti](https://github.com/future255-top/office-nightmare/commit/bc4a79d6dc5bcbc99507ed9b1c28d43c98a0062c) a [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42). Pri 500 rovnakých rozdaniach sa zopakovalo všetkých 12 výsledkov pôvodného auditu. Pribudla kontrola bez odmeny pri plnom zdraví a dva príklady s rozhodujúcou voľbou v boji. V živej hre sa nič nemenilo.
 
-**Súbežná práca.** Pri kontrole mal vedľajší chat [tri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/bc02a1593b8798e0ec7171a99826128ac722905f) (53/53 testov). Inbox Overlord je návrh. Modely ostávajú mimo `v2-3d`. Hlavný chat doplní kontroly po páde hrdinu a pri výmene. Spoločné porovnanie čaká na všetkých desať modelov. Stav aktívneho plánu ostáva 10/50.
+Doplnili sme [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Pri dvoch vyradených na Hydre a plánovaní celého ťahu vyhrala pôvodná trojica 28 z 246 skúšok so zlepšením karty preživšieho. S Elixir vyhrala zostava v 358 zo 492 skúšok pri dvoch možnostiach náhrady. V tejto záťažovej vzorke sa mení aj zdravie a balík. [Q8.1](BACKLOG.md#q8) má objasniť presun HP ešte pred potvrdením zostavy.
+
+**Súbežná práca.** Pri kontrole mal vedľajší chat [štyri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/d576bfb5c1760e1116588cb986c491748b9d29a7) so 68/68 úspešnými testami. Inbox Overlord a Dashboard Colossus sú pracovné návrhy. Modely ostávajú mimo `v2-3d`. Hlavný chat preverí zhodu náhľadu so zásahom po výmene karty alebo zmene cieľa. Spoločné porovnanie čaká na všetkých desať modelov. Stav aktívneho plánu ostáva 10/50.
 
 ### Stav po B3
 

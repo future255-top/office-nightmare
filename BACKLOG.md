@@ -44,9 +44,9 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu](docs/simulations/b4/README.md) ostávajú v platnosti. Pri kontrole boli pripravené [tri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/bc02a1593b8798e0ec7171a99826128ac722905f) (Hydra, Keeper a pracovný Inbox Overlord). B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov.
+B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu](docs/simulations/b4/README.md) ostávajú v platnosti. Pri kontrole boli pripravené [štyri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/d576bfb5c1760e1116588cb986c491748b9d29a7) vrátane pracovných návrhov Inbox Overlorda a Dashboard Colossa. B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov.
 
-Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) pre pôvodnú trojicu po Hydre bez pádu. Kým pokračuje B4.1, doplniť samostatné prípady s vyradením, núteným návratom, náhradníkom a výmenou karty. Spoločné porovnanie B4.2 nasleduje po začlenení B4.1.
+Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) aj [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Kým pokračuje B4.1, nasleduje kontrola náhľadu proti skutočnému zásahu po výmene karty alebo zmene cieľa. Spoločné porovnanie B4.2 čaká na začlenenie B4.1.
 
 - [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
 - [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.
@@ -84,7 +84,7 @@ Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-roz
 
 **[Vyváženie](docs/BALANS_2.0.md#overovanie)**
 
-- [ ] **B9.1** Nájsť dominantné zostavy, nepoužívané karty, prázdne voľby, náhle skoky a uviaznuté kampane. Ladiť po jednej zmene a premerať aj ďalšie kapitoly.
+- [ ] **B9.1** Nájsť dominantné zostavy, nepoužívané karty, prázdne voľby, náhle skoky a uviaznuté kampane. Ladiť po jednej zmene a premerať aj ďalšie kapitoly. [Po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) preveriť vplyv skorej záchrany Elixir a výmeny Záložnej kópie za Zastupovanie aj na nezávislých rozdaniach s ďalšími posilami.
 
 ### B10
 
@@ -149,7 +149,7 @@ Schválené názvy v rozhraní sú **Pasívna schopnosť** a **Pasívne schopnos
 
 **[Medzičas a porážka](docs/KVALITA_2.0.md#medzičas)**
 
-- [ ] **Q8.1** Vyrobiť prostredie zastavenej kancelárie, jeden súvislý výber, obnovu zdravia, zostavu s výhodami a stratami, oprávnenosť a prehľad výziev.
+- [ ] **Q8.1** Vyrobiť prostredie zastavenej kancelárie, jeden súvislý výber, obnovu zdravia, zostavu s výhodami a stratami, oprávnenosť a prehľad výziev. [Pri nútenom návrate](docs/AUDIT_21.md#zrozumiteľnosť-návratu) vysvetliť odpočinok, strop zranenia aj prenos HP. Na rozdaní 1028 ukázať, prečo Chronos po obnove zo 17 HP vstupuje s 9 alebo 15 HP.
 - [ ] **Q8.2** Porovnať starú a novú kartu vedľa seba, ukázať rozdiel, cenu, stratenú kombináciu, animáciu a stupeň na karte. Zapojiť overené pravidlá B5–B6.
 - [ ] **Q8.3** Po prehre ukázať chýbajúce HP, štatistiky a konkrétnu radu zo záznamu. Overiť všetky cesty návratu bez opakovaných strát a odmien.
 
