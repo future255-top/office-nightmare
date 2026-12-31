@@ -1,5 +1,12 @@
 # B8 · História zmien
 
+## 31. 12. 2026 · B8.1b
+
+- [Obranca a priemerný hráč](strategies.mjs) sledujú okamžitú výhru, smrteľnú hrozbu a užitočnú ochranu podľa aktuálneho avíza.
+- [Náhľad](run.mjs) využíva jednu akciu B7.1a a jej nové avízo. Neodhaľuje koniec ťahu ani ďalšiu ruku.
+- [Sedem nových testov](protection.test.mjs) zahŕňa nízke HP, správanie pri plošnom zásahu, výber ulti a okamžité dorazenie. [Kontrola dávky](run.test.mjs) teraz overuje štyri stratégie vrátane prehratia všetkých 424 záznamov. [Výsledky](PROGRESS_2.0.md).
+
+
 ## 31. 12. 2026 · B8.1a
 
 - [Dve stratégie](strategies.mjs) vyberajú podľa viditeľných údajov a poradia ruky. Dostupnosť kariet a ulti vychádza z B2 a B3.

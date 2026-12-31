@@ -1,5 +1,14 @@
 # B8 · Porovnanie hráčskych stratégií
 
+## 31. 12. 2026 · B8.1b overený v simulátore
+
+Pri porovnaní štyroch stratégií na Hydre sa obranca a priemerný hráč líšili v prvej karte pri 93 zo 100 rozdaní. Všetky štyri stratégie vyhrali 100/100 súbojov. Záťažové prípady ukázali, kedy sa oplatí najprv oslabiť útok a až potom vybrať príjemcu štítu.
+
+[Pravidlá a výsledky](PROGRESS_2.0.md) · [Testy ochrany](protection.test.mjs) · [Otvorené úlohy](BACKLOG.md)
+
+Nasleduje **B8.1c** s plánovaním aktuálneho ťahu a ohraničeným odhadom ďalších ťahov bez znalosti balíka. Zmerať aj náklady výpočtu. B8.1 a B8.2 zostávajú otvorené.
+
+
 ## 31. 12. 2026 · B8.1a overený v simulátore
 
 Pri rovnakej prvej ruke zvolili začiatočník a útočník odlišnú prvú kartu v 82 zo 100 rozdaní Hydry. Obe stratégie vyhrali všetkých 100 súbojov. Na rozdaní 47 útočník skončil o dva ťahy skôr, ale jeho tímu zostalo spolu o 21 HP menej. Vzorka preveruje postup merania. O obťažnosti pre ľudí zatiaľ nerozhoduje.

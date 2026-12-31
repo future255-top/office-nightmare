@@ -1,12 +1,12 @@
-// B8.1a · B7 owns every transition, including the sole end of turn.
+// B8.1 · B7 owns every transition, including the sole end of turn.
 // Only the runner holds seeds, the draw pile, RNG and replay records.
 import {isDeepStrictEqual as equal} from 'node:util'
 import {pathToFileURL} from 'node:url'
 import {rules, startHydra, hydraIntent, stepHydra, replayHydra} from '../b7-hydra.mjs'
-import {beginner, attacker} from './strategies.mjs'
+import {beginner, attacker, defender, average} from './strategies.mjs'
 
 const controls = [1, 7, 47, 104, 1027, 1028]
-const players = [beginner, attacker]
+export const players = Object.freeze([beginner, attacker, defender, average])
 
 export function observe(state) {
   const {team, boss, maxBoss, ward, fire, energy, charge, usedBy, turn, round, hand} = state.heroes
@@ -21,13 +21,20 @@ export function decide(state, player) {
   const view = observe(state)
   // B7.1a starter spells never draw. Evaluate only a card or ultimate on
   // a detached public copy, without the real pile, discard or generator.
-  function immediateLoss(move) {
+  const {loan, perBlock, intent, ...heroes} = view
+  const copy = {heroes: {...heroes, pile: []}, loan, perBlock, discard: [], outcome: 'active',
+    opening: structuredClone(state.opening)}
+  function preview(move) {
     if (move[0] === 'end') throw Error('End of turn is not a preview')
-    const {loan, perBlock, intent, ...heroes} = view
-    const copy = {heroes: {...heroes, pile: []}, loan, perBlock, discard: [], outcome: 'active'}
-    return view.boss - stepHydra(copy, move).state.heroes.boss
+    return stepHydra(copy, move).state
   }
-  return player.choose(view, immediateLoss)
+  // The announcement can change after a debuff. Pass only the visible
+  // impact, never the simulator state or the result of an enemy turn.
+  function impact(move) {
+    const next = preview(move)
+    return {boss: next.heroes.boss, team: next.heroes.team, intent: hydraIntent(next)}
+  }
+  return player.choose(view, move => view.boss - preview(move).heroes.boss, impact)
 }
 
 function summary(state) {
@@ -71,15 +78,18 @@ export function runFight(seed, player, {maxTurns = 40, maxActions = 240} = {}) {
 export function runPairs(seeds, order = players) {
   return seeds.map(seed => {
     const pair = {seed}
-    for (const player of order) pair[player.id] = runFight(seed, player)
-    if (!equal(pair.beginner.hand, pair.attacker.hand)) throw Error('Opening mismatch on seed ' + seed)
+    for (const player of order) {
+      const row = runFight(seed, player)
+      pair[player.id] = row
+      if (!equal(row.hand, pair[order[0].id].hand)) throw Error('Opening mismatch on seed ' + seed)
+    }
     return pair
   })
 }
 
-export function counts(pairs) {
+export function counts(pairs, order = players) {
   const result = {}
-  for (const {id} of players) {
+  for (const {id} of order) {
     const totals = {win: 0, loss: 0, draw: 0, incomplete: 0}
     for (const pair of pairs) {
       const outcome = pair[id].outcome

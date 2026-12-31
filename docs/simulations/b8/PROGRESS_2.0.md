@@ -1,5 +1,61 @@
 # B8 · Záznamy o overení
 
+## 31. 12. 2026 · B8.1b · Obranca a priemerný hráč
+
+Pred zmenami mala vetva `b8-strategies` aj [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-before-b8-1b-2b980f05) rovnaké SHA [2b980f05d2db0c1ff1013f9b66ee42507f3540dd](https://github.com/future255-top/office-nightmare/commit/2b980f05d2db0c1ff1013f9b66ee42507f3540dd). Všetkých 221 lokálnych súborov súhlasilo s GitHubom.
+
+### Rozhodovanie podľa avíza
+
+[Obe stratégie](strategies.mjs) majú verziu `B8.1b/1`. Zohľadňujú jednu aktuálne dostupnú akciu. [Simulátor](run.mjs) použije `stepHydra` a `hydraIntent` z [B7.1a](../b7-hydra.mjs). Náhľad vracia HP bossa, členov tímu so zdravím a štítmi a aktuálne avízo. Nevykonáva sa koniec ťahu. Výber nemá prístup k číslu rozdania, generátoru, skrytému balíku ani budúcej ruke.
+
+1. Prvá akcia, ktorá okamžite porazí Hydru, má prednosť. Inak obe stratégie najprv maximalizujú počet zachránených. Ohrozený je živý hrdina, ktorému podľa avíza po odpočítaní štítu hrozí zásah aspoň za jeho zostávajúce HP. Za zachráneného sa počíta, ak po akcii už táto hrozba nie je smrteľná.
+2. Ochrana je pokles nekrytej sily ohláseného zásahu plus prípadná obnova HP pri akcii. Zahŕňa aj oslabenie Hydry. Štít nad výšku útoku nepridáva hodnotu. Základná trojica v tomto boji nemá liečivú kartu, takže liečenie tu nebolo overené.
+3. **Obranca** pri rovnakom počte zachránených uprednostní väčšiu ochranu celého tímu, potom väčšiu ochranu hrdinov s nízkym zdravím a potom priamy zásah.
+4. **Priemerný hráč** pri zhode hodnotí dva body za každý okamžite odobratý HP Hydry, jeden bod za jednotku ochrany a ďalší bod za ochranu hrdinu s nízkym zdravím. Pri zhode uprednostní ochranu pri nízkom zdraví a následne zásah. Konečné poradie pre oboch je poradie ruky, živých cieľov a potom ulti ako pri začiatočníkovi.
+
+Nízke zdravie znamená najviac štvrtinu maxima pred akciou. Hranica a váhy sú pracovné predpoklady správania. Pri rovnakom avíze 13 a štíte 6 na Aegis volí priemerný hráč pri 12/48 HP Validáciu dát a pri 13/48 HP Úder štítom. Obranca v oboch situáciách volí ochranu. Ide o samostatný test jednej akcie.
+
+### Záťažové prípady mimo dávky
+
+Na rozdaniach 47 a 104 sme úmyselne sedemkrát ukončili ťah bez akcie. V ôsmom ťahu mali Aegis, Chronos a Ember 6 / 3 / 12 HP a Hydra hlásila zásah 8 na každého. [Testy](protection.test.mjs) porovnali celý priebeh vrátane pokračovania po tomto ťahu s v21.
+
+| Rozdanie | Rozhodnutie | HP po zásahu v 8. ťahu |
+|---|---|---|
+| 47 · obe stratégie | Záložná kópia dá každému 5 štítu. Chronos by prišiel presne o zostávajúce 3 HP, preto dostane aj Validáciu dát. | 3 / 3 / 9 |
+| 104 · obranca | Chybná formula zníži avízo z 8 na 5 pre všetkých. Validácia dát potom chráni Chronosa. | 1 / 3 / 7 |
+| 104 · priemerný hráč | Najskôr chráni Aegis. Potom oslabí Hydru, ale 5 poškodenia stále stačí na vyradenie Chronosa. | 6 / 0 / 7 |
+
+Na rozdaní 104 prvá ochranná akcia odvráti jednu smrteľnú hrozbu v oboch prípadoch. Obranca zvolí celkovú ochranu 9 namiesto 8. Priemerný hráč pri svojej váhe pre nízke zdravie pridelí štítu 16 bodov a oslabeniu 15. Druhú akciu si vopred neplánuje.
+
+### Kontroly a dávka
+
+Výber záchrany je `elixir`, pravidlá `B7.1a/hydra/v21/1`. Kontrolné rozdania 1, 7, 47, 104, 1027, 1028 prešli samostatne. Za počtom ťahov sú HP pred obnovou v poradí Aegis / Chronos / Ember.
+
+| Rozdanie | Obranca · ťahy a HP | Priemerný hráč · ťahy a HP |
+|---|---|---|
+| 1 | 5 · 38 / 32 / 28 | 6 · 25 / 19 / 15 |
+| 7 | 9 · 38 / 24 / 20 | 5 · 38 / 27 / 23 |
+| 47 | 9 · 36 / 27 / 23 | 8 · 20 / 24 / 20 |
+| 104 | 9 · 29 / 24 / 20 | 8 · 24 / 19 / 10 |
+| 1027 | 8 · 35 / 32 / 28 | 7 · 31 / 24 / 20 |
+| 1028 | 6 · 38 / 27 / 23 | 8 · 25 / 19 / 15 |
+
+V samostatnej dávke 1–100 mala každá zo štyroch stratégií 100 výhier, 0 prehier, 0 remíz a 0 nedokončených behov. Obranca a priemerný hráč začali inou kartou v 93 prípadoch. Pri bežnom rozdaní 47 zostalo tímu obrancu 86 HP po deviatich ťahoch a tímu priemerného hráča 64 po ôsmich. Z týchto skúšok sa nedá odhadnúť úspešnosť ľudí ani určiť finálna náročnosť.
+
+### Reprodukcia a testy
+
+V Node.js v24.24.0 z koreňa repozitára najprv nastaviť `export B4_MODELS=docs/simulations/b4/v21`.
+
+| Príkaz | Výsledok |
+|---|---|
+| `node docs/simulations/b8/run.mjs --records` | 24 kontrolných a 400 dávkových záznamov, všetky sa dali prehrať cez `replayHydra` po prenose cez JSON. |
+| `node --test docs/simulations/b8/*.test.mjs` | 19/19 vrátane kontroly všetkých 424 súbojov proti v21. |
+| `node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8}/*.test.mjs` | 447/447 vrátane B8. |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej voľby, oba boje, uloženia, Q0.1 a Q0.2. |
+
+Pôvodných 212 záznamov začiatočníka a útočníka má po oddelení nových stratégií totožný kontrolný súčet ako pred úpravou. Ďalší krok B8.1c sa týka plánovania a ceny výpočtu.
+
+
 ## 31. 12. 2026 · B8.1a · Začiatočník a útočník proti Hydre
 
 Na vetve `b8-strategies` bol vstup [a65e3b56d7ea44b828d424f3fe2a6764419ac0b7](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7). Pred úpravami ukazovala [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-before-b8-1a-a65e3b56) na rovnaký commit. V B8 bolo iba [zadanie](README.md).

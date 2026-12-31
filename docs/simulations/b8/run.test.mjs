@@ -4,7 +4,7 @@ import {loadModels} from '../b4-turns.mjs'
 import {rules, replayHydra, stepHydra} from '../b7-hydra.mjs'
 import {checkHydra} from '../b7-hydra-check.mjs'
 import {attacker, beginner, legalMoves} from './strategies.mjs'
-import {counts, experiment, observe, runFight, runPairs} from './run.mjs'
+import {counts, experiment, observe, players, runFight, runPairs} from './run.mjs'
 
 const [v21] = await loadModels()
 const reload = value => JSON.parse(JSON.stringify(value))
@@ -15,24 +15,27 @@ test('six control pairs and 100 independent batch pairs, without adding the cont
   assert.deepEqual(batch.map(p => p.seed), Array.from({length: 100}, (_,i) => i + 1))
   for (const pairs of [checks, batch]) {
     const totals = counts(pairs)
-    for (const {id} of [beginner, attacker]) {
+    for (const {id} of players) {
       assert.deepEqual(totals[id], {win: pairs.length, loss: 0, draw: 0, incomplete: 0})
     }
-    for (const {beginner: a, attacker: b} of pairs) {
-      assert.deepEqual(a.hand, b.hand)
-      assert.notEqual(a.hand, b.hand)
-      assert.notEqual(a.record.moves, b.record.moves)
+    for (const pair of pairs) {
+      const rows = players.map(p => pair[p.id])
+      for (const row of rows) assert.deepEqual(row.hand, pair.beginner.hand)
+      assert.equal(new Set(rows.map(r => r.hand)).size, 4)
+      assert.equal(new Set(rows.map(r => r.record.moves)).size, 4)
     }
   }
   assert.notEqual(checks[2].attacker.record, batch[46].attacker.record)
   assert.deepEqual(checks[2], batch[46])
-  assert.equal(batch.filter(p => p.attacker.record.moves[0][0] !== p.beginner.record.moves[0][0]).length, 82)
+  const firstKey = row => row.record.moves[0][0]
+  assert.equal(batch.filter(p => firstKey(p.attacker) !== firstKey(p.beginner)).length, 82)
+  assert.equal(batch.filter(p => firstKey(p.defender) !== firstKey(p.average)).length, 93)
 })
 
-test('all 212 JSON records reproduce the full fight and agree with independent v21 checks', () => {
+test('all 424 JSON records reproduce the full fight and agree with independent v21 checks', () => {
   let n = 0
   for (const paired of [...checks, ...batch]) {
-    for (const player of [beginner, attacker]) {
+    for (const player of players) {
       const row = reload(paired[player.id])
       const {record} = row
       assert.deepEqual([row.strategy, row.version, record.rules, record.seed, record.rescue],
@@ -47,7 +50,7 @@ test('all 212 JSON records reproduce the full fight and agree with independent v
       n++
     }
   }
-  assert.equal(n, 212)
+  assert.equal(n, 424)
 })
 
 test('the public preview chooses the same move as immediate scoring on the full B7 position', () => {
@@ -72,7 +75,7 @@ test('the public preview chooses the same move as immediate scoring on the full 
 
 test('order of players, reversed seed order and batch partitions cannot change a record', () => {
   const seeds = batch.map(p => p.seed)
-  const reverse = runPairs(seeds.toReversed(), [attacker, beginner]).reverse()
+  const reverse = runPairs(seeds.toReversed(), players.toReversed()).reverse()
   assert.deepEqual(reverse, batch)
   const split = [seeds.slice(0,1),seeds.slice(1,37),seeds.slice(37)].flatMap(chunk => runPairs(chunk))
   assert.deepEqual(split, batch)
@@ -101,6 +104,6 @@ test('failures keep the seed, valid prefix and failing action, never a false los
   const loss = runFight(1, {id: 'pass', version: 'test', choose: () => ['end',0]})
   assert.deepEqual([loss.outcome, loss.turns, loss.life], ['loss',10,[0,0,0]])
   const outcomes = [checks[0].beginner, loss, {outcome: 'draw'}, invalid]
-  const totals = counts(outcomes.map(row => ({beginner: row, attacker: row})))
+  const totals = counts(outcomes.map(row => ({beginner: row, attacker: row})), [beginner, attacker])
   for (const v of Object.values(totals)) assert.deepEqual(v, {win: 1, loss: 1, draw: 1, incomplete: 1})
 })

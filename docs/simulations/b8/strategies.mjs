@@ -44,3 +44,54 @@ export const attacker = Object.freeze({
     return best ?? ['end', 0]
   }
 })
+
+// B8.1b · Compare the visible warning with existing shields. This is a
+// priority for choosing one action, not a resolution of the enemy turn.
+const exposed = (side, i) => Math.max(0, side.intent.forces[i] - side.team[i].shield)
+
+function priority(view, after, defend) {
+  let saved = 0, protection = 0, low = 0
+  for (const [i, hero] of view.team.entries()) {
+    if (!hero.hp) continue
+    const before = exposed(view, i), remaining = exposed(after, i)
+    const hp = after.team[i].hp
+    if (before >= hero.hp && remaining < hp) saved++
+    const benefit = before - remaining + hp - hero.hp
+    protection += benefit
+    if (4 * hero.hp <= hero.max) low += benefit
+  }
+  const hit = view.boss - after.boss
+  // Average values ordinary protection at half of direct damage and
+  // protection at <= 25% HP at full weight. Integers keep ties exact.
+  return defend ? [saved, protection, low, hit] : [saved, 2 * hit + protection + low, low, hit]
+}
+
+function better(rank, best) {
+  if (!best) return true
+  const i = rank.findIndex((value, index) => value !== best[index])
+  return i !== -1 && rank[i] > best[i]
+}
+
+function chooseProtection(view, impact, defend) {
+  let best, chosen = ['end', 0]
+  for (const move of legalMoves(view)) {
+    const after = impact(move)
+    if (after.boss === 0) return move
+    const rank = priority(view, after, defend)
+    if (better(rank, best)) {
+      best = rank
+      chosen = move
+    }
+  }
+  return chosen
+}
+
+export const defender = Object.freeze({
+  id: 'defender', version: 'B8.1b/1',
+  choose: (view, unused, impact) => chooseProtection(view, impact, true)
+})
+
+export const average = Object.freeze({
+  id: 'average', version: 'B8.1b/1',
+  choose: (view, unused, impact) => chooseProtection(view, impact, false)
+})
