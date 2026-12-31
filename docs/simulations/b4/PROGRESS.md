@@ -1,8 +1,24 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1e · Query Architect
+
+Na vetve `b4-bosses` je otestovaných **5 z 10** modelov. [Query Architect](query.mjs) má v pracovnom návrhu 156 HP. Hráč sa pri druhom útoku rozhoduje, či štítom ochráni aj nasledujúcu ruku. Pri treťom útoku rozhoduje poradie kariet.
+
+| Poradie a avízo | Fáza I · 79–156 HP | Fáza II · 1–78 HP |
+|---|---|---|
+| 1. INNER JOIN | 22 rozdelených medzi dvoch | 26 rozdelených medzi dvoch |
+| 2. DELETE | 16 na jedného | 19 na jedného |
+| 3. ROLLBACK | 12 na jedného, vráti si najviac 10 HP | 15 na jedného, vráti si najviac 14 HP |
+
+INNER JOIN spája dvoch živých hrdinov s najviac HP. Osamelý hrdina dostane iba svoj podiel. Pri DELETE musí príjemca zablokovať aspoň 8 bodov, inak hráč v ďalšom ťahu príde o kartu úplne vpravo. Jediná karta je chránená.
+
+Pri ROLLBACK hráč zastaví liečenie, ak boss stratí HP pri dvoch akciách za sebou. Boss stále zaútočí. V [skúške poradia](PROGRESS_2.0.md#query) zostalo bossovi 81 HP pri zahratí štítu pred oboma útokmi a 91 HP pri zahratí štítu medzi nimi. [Testy](query.test.mjs) overujú pravidlá modelu. Cieľ 45–60 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [B4.1f · SAS Necromancer](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1d · Dashboard Colossus
 
-Na vetve `b4-bosses` sú otestované **4 z 10** modelov. [Dashboard Colossus](dashboard.mjs) má pracovný návrh 150 HP a dva dátové kryštály po 8 HP. Každý funkčný kryštál poskytuje na začiatku ťahu 2 body štítu a posilňuje vlastný útok.
+[Dashboard Colossus](dashboard.mjs) má pracovný návrh 150 HP a dva dátové kryštály po 8 HP. Každý funkčný kryštál poskytuje na začiatku ťahu 2 body štítu a posilňuje vlastný útok.
 
 | Poradie a avízo | Fáza I · 61–150 HP | Fáza II · 1–60 HP |
 |---|---|---|
@@ -13,8 +29,6 @@ Na vetve `b4-bosses` sú otestované **4 z 10** modelov. [Dashboard Colossus](da
 Jednotlivý zásah mieri na najvyššie HP pri avíze. Rozbitie príslušného kryštálu ihneď oslabí avizovaný útok. Ak oba padnú, tretí útok už iba zraní cieľ. Kým jeden funguje, môže pri Obnove dát opraviť aj rozbitý druhý kryštál. Pri prvom avíze so 40 % HP alebo menej sa brána vypne. Poradie útokov pokračuje, ďalšia oprava už nepríde.
 
 [Príklad voľby cieľa a výsledky](PROGRESS_2.0.md#dashboard) · [Testy](dashboard.test.mjs). Čísla sú pracovné. Cieľ 50–65 % výhier na prvý pokus zatiaľ čaká na meranie.
-
-**Ďalej** nasleduje [B4.1e · Query Architect](BACKLOG.md).
 
 ## 31. 12. 2026 · B4.1c · Inbox Overlord
 

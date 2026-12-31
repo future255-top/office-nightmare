@@ -1,5 +1,61 @@
 # B4.1 · Záznamy o overení
 
+<a id="query"></a>
+
+## B4.1e · Query Architect · 31. 12. 2026
+
+Východisko na `b4-bosses` je [d576bfb5c1760e1116588cb986c491748b9d29a7](https://github.com/future255-top/office-nightmare/commit/d576bfb5c1760e1116588cb986c491748b9d29a7). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1e-d576bfb5) s overeným rovnakým SHA. Identifikátory všetkých 52 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** [Piate stretnutie 8A](../../8A_SCENAR_KAMPANE.md#5-the-query-architect) skúša [prerušenie schopností a návratu zdravia](../../BALANS_2.0.md#bossovia). [Námet](../../../BOSSES.md) určuje tri schopnosti. Ich poradie, hodnoty, načasovanie odobratia karty a podmienky prerušenia sú súčasťou [návrhu modelu](query.mjs). Hranica druhej fázy je polovica zo 156 HP pri novom avíze. [Sily útokov a obrana](PROGRESS.md).
+
+### Ako odovzdať ťah
+
+1. Pri prvom avíze nastaviť `turn: 1`, `before: 156`, `boss: 156` a trojicu HP v `life`. Pri ďalších vychádzať z `after`. Počas ťahu zachovať pôvodné HP bossa v `before` a pri liečení hrdinov aj ich `openingLife`. Do `boss`, `life` a `sh` patria aktuálne hodnoty po kartách. [Spoločný výpočet](turn.mjs) vyhodnotí až záverečné horenie, bloky, odrazy a koniec boja.
+2. `intent(state, effects)` vráti náhľad. Pri INNER JOIN vyberie dvoch živých s najviac HP pri avíze, pri zhode skoršie miesto. Oslabenie odpočíta raz zo spoločnej sily. Väčšiu polovicu pri nepárnom súčte dostane prvý cieľ. Druhá časť pri jednom živom zaniká. `force` je sila na prvý cieľ, `forces` udáva presné podiely podľa pozícií. Každý štít kryje iba svoj podiel. Presmerovanie platí len pre DELETE a ROLLBACK, ktoré inak mieria na prvého podľa rovnakého pravidla.
+3. Pri DELETE rozhoduje skutočný blok na príjemcovi zásahu. Aspoň 8 bodov zabráni odobratiu karty. Pri slabšom bloku a pokračujúcom boji prejde do nasledujúceho ťahu `after.pendingDelete: true`, aj keď sa zmení fáza.
+4. Pred prvou akciou zavolať `opening(state, hand)` s pôvodným poradím najviac piatich jedinečných ID. Legálnosť kariet a živých vlastníkov kontroluje simulátor. Hrať z `kept`. ID v `removed` odložiť mimo doberania do konca tohto ťahu, potom kartu presunúť do odkladu. Pri prázdnej alebo jedinej karte je `removed` vždy `null`. Neodoberá sa ďalšia karta pri dobere ani pri opakovanom náhľade z pôvodnej ruky. Príznak zanikne vo výsledku ťahu.
+5. Pri ROLLBACK poslať do náhľadu aj do `resolve(state, effects)` zoznam `effects.actionLoss`. Za každú kartu alebo ulti pridať rozdiel HP bossa pred a po akcii vrátane nuly. Všetky okamžité zásahy jednej akcie tvoria jednu položku. Súčet musí byť `before − boss`. Dve susedné kladné položky natrvalo prerušia liečenie pre tento ťah. Môže ich zahrať aj ten istý hrdina. Pri ďalšom avíze začať s prázdnym zoznamom.
+6. `strike.heal` je avizovaná obnova. `healed` je skutočná obnova až po odpovedi a odraze. Pri neprerušenom ROLLBACK v pokračujúcom boji platí `healed = min(healCap, before − boss)` pre HP po kartách. Takto sa nevráti strata zo záverečného horenia ani odrazu a výsledok neprekročí HP pri avíze. `after.before` už zahŕňa obnovu. Pri konci boja sa ruší liečenie aj odobratie karty. Výsledok `interrupted` je vtedy `null`, rovnako ako pri INNER JOIN.
+
+### Rozdanie 4 · Rovnaké tri karty za štyri energie
+
+Pri avíze ROLLBACK má boss 100 HP. Obe poradia dajú príjemcovi štít 8 proti útoku za 12. Tím stratí 4 HP. Súčet hodnôt zasiahne za 10 a pridá 1 z ozveny. Obe časti sa počítajú do tej istej akcie.
+
+| Poradie | Straty HP po akciách | Liečenie | HP bossa po odpovedi |
+|---|---|---:|---:|
+| Absolútna hodnota → Validácia dát → Súčet hodnôt | 8, 0, 11 | 10 | 91 |
+| Validácia dát → Absolútna hodnota → Súčet hodnôt | 0, 8, 11 | 0 | 81 |
+
+Príklad druhého riadka z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {resolve} from './docs/simulations/b4/query.mjs'
+const s = {turn: 3, before: 100, boss: 81, life: [48, 32, 28], sh: [8, 0, 0]}
+const r = resolve(s, {actionLoss: [0, 8, 11]})
+console.log(r.interrupted, r.healed, r.after.boss, r.loss[0]) // true 0 81 4
+```
+
+### Rozdanie 229 · Vplyv DELETE na ďalší ťah
+
+Po DELETE nasleduje kontrolované rozdanie `['g', 'w', 'a', 'v', 'u']`. Hráč skúsi Absolútnu hodnotu a potom Súčet hodnôt, ak je ešte dostupný. Boss začína so 100 HP.
+
+| Blok pri DELETE | Odobratá karta | Straty HP po akciách | Liečenie | HP bossa po ROLLBACK |
+|---:|---|---|---:|---:|
+| 7 | Súčet hodnôt | 8 | 8 | 100 |
+| 8 | žiadna | 8, 10 | 0 | 82 |
+
+### Skúšky Query Architecta
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 85 z 85, z toho Query 17, Dashboard 15, Inbox 15, Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
+
+[Testy](query.test.mjs) preverili 12 246 dvojíc `1 ≤ boss ≤ before ≤ 156` s jednou akciou a ďalších 11 935 prípadov s dvoma nadväzujúcimi stratami HP. To je 24 181 kontrol obnovy. Samostatne prešli dva cykly, všetky neprázdne kombinácie živých miest pri INNER JOIN, zmena fázy, odraz, smrteľné horenie, prehra a remíza.
+
+Z [kampane](../../../v2/live/combat.mjs) pochádzajú rozdania a výsledky jednotlivých kariet. Piaty súboj v nej ešte chýba. Bloky 7 a 8 sú kontrolované vstupy. Zapojenie odloženej karty do miešania, dostupnosť prerušení v rôznych zostavách a náročnosť pre hráčov treba ešte overiť. Pásmo 45–60 % je cieľ pre prvý pokus priemerného hráča.
+
 <a id="dashboard"></a>
 
 ## B4.1d · Dashboard Colossus · 31. 12. 2026

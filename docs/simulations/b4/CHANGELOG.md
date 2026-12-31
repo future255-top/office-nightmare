@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1e
+
+- [Query Architect](query.mjs) má pracovný model spoločného zásahu, dočasného odstránenia karty a prerušiteľnej obnovy HP.
+- [17 testov](query.test.mjs) zahŕňa dva cykly útokov, blokovanie 7 a 8 bodov, poradie akcií, všetky dvojice HP živého bossa pri liečení a koniec boja.
+- [Odovzdanie](PROGRESS_2.0.md#query) obsahuje dva príklady s kartami z kampane a hranice overenia. Predchádzajúce modely, klient aj živý balans ostali bez zmien.
+
 ## 31. 12. 2026 · B4.1d
 
 - [Dashboard Colossus](dashboard.mjs) má pracovný model dvoch samostatných cieľov popri bossovi, ich ochrany a obnovy. Pri 40 % HP sa od ďalšieho avíza mení tretia akcia.
