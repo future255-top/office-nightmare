@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9c · Prvý cyklus finále
+
+[Simulátor](docs/AUDIT_21.md#b79c--prvý-cyklus-finále) vyhodnotí Ľudskú chybu, Prepočet rizika a Ochranný protokol aj s horením a štítmi.
+
+V 9 484 cykloch sme preverili 28 452 odpovedí bossa. Prešlo 899/899 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.9d](BACKLOG.md#b7) pre krok „Celý súboj s Corporate Nightmare“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2027-01-01 · B7.9a1 · Oddych alebo vylepšenie pred finále
 
 Náhľad tretej kuchynky ukáže obnovu HP, limity, vylepšenú kartu a prvý cieľ Ľudskej chyby. Voľba zmenila prvý cieľ v 477 z 3 600 skúmaných zostáv vrátane opačného poradia. [Podrobnosti](docs/AUDIT_21.md#b79a1--oddych-alebo-vylepšenie-pred-finále)

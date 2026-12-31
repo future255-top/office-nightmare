@@ -1,12 +1,14 @@
 import {isDeepStrictEqual as same} from 'node:util'
 import {byId} from './b2-cards.mjs'
-import {ultimate} from './b3-abilities.mjs'
+import {deal} from './b7-trio.mjs'
+import {ultimate,resolveBossTurn} from './b3-abilities.mjs'
 import * as model from './b4/corporate.mjs'
 import {castModelCard} from './b7-model-cards.mjs'
 import {modelMoves} from './b7-model-moves.mjs'
 import {startCorporate} from './b7-corporate-entry.mjs'
 
 export const rules='B7.9b/corporate-cards/model/1'
+export const cycleRules='B7.9c/corporate-cycle/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard,lastActor:s.lastActor})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -15,8 +17,13 @@ const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
 export function corporateBattle({first,deck}){
  return {...structuredClone(first),deck:structuredClone(deck),lastActor:null,previousHero:null,previousDirect:0}
 }
+// Preview the first dose only. B3 spends it once at the end of the turn.
+function firstDose(h){
+ const bonus=h.team.some(t=>t.id==='ember'&&t.hp)&&!h.round.triggered.includes('ember')
+ return h.fire.length?h.fire[0]+Number(bonus):0
+}
 export function corporateIntent(s){
- return s.outcome==='active'?model.intent(current(s.opening,s.heroes),effects(s)):null
+ return s.outcome==='active'?model.intent(current(s.opening,s.heroes),{...effects(s),tick:firstDose(s.heroes)}):null
 }
 
 // Record the confirmed caster, even when Aegis redirects the actual hit.
@@ -39,10 +46,24 @@ export function stepCorporateCard(s,move){
  return {state:next,result:null}
 }
 
+function advance(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
+ if(!same(move,['end']))return stepCorporateCard(s,move)
+ const {heroes,opening,result}=resolveBossTurn(s.heroes,model,s.opening,effects(s),
+  {energy:4-s.loan,regen:s.regen})
+ const next=deal(heroes,s.rng,s.heroes.pile,s.discard.concat(s.heroes.hand),!!opening)
+ return {state:{...next,opening,deck:s.deck,outcome:result.outcome,
+  lastActor:null,previousHero:null,previousDirect:0},result}
+}
+export function stepCorporateCycle(s,move){
+ if(s.heroes.turn>model.corporate.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ return advance(s,move)
+}
+
 export function replayCorporate(record){
- if(rules!==record?.rules||!Array.isArray(record.moves)||
+ if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam finále')
- const apply=stepCorporateCard
+ const apply=record.rules===cycleRules?stepCorporateCycle:stepCorporateCard
  const initial=corporateBattle(startCorporate(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

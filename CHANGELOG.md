@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9c · Prvý cyklus finále
+
+- Pri nulovej energii zasiahne Prepočet rizika celý tím. Strata aspoň 18 HP v ťahu preruší protokol a zruší bonus KPI.
+- [Kontrola](docs/AUDIT_21.md#b79c--prvý-cyklus-finále). V 9 484 cykloch sme preverili 28 452 odpovedí bossa. Prešlo 899/899 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9a1 · Oddych alebo vylepšenie pred finále
 
 - Náhľad tretej kuchynky ukáže obnovu HP, limity, vylepšenú kartu a prvý cieľ Ľudskej chyby. Voľba zmenila prvý cieľ v 477 z 3 600 skúmaných zostáv vrátane opačného poradia.

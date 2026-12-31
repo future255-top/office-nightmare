@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9c · Prvý cyklus finále
+
+[Východisko c1ae7abe](https://github.com/future255-top/office-nightmare/commit/c1ae7abe79c6fe2303898a814b52639747d1b242) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79c-corporate-c1ae7abe) · [Pravidlá](docs/BALANS_2.0.md#b79c) · [Audit](docs/AUDIT_21.md#b79c--prvý-cyklus-finále)
+
+- Pri nulovej energii zasiahne Prepočet rizika celý tím. Strata aspoň 18 HP v ťahu preruší protokol a zruší bonus KPI.
+- V 9 484 cykloch sme preverili 28 452 odpovedí bossa. Prešlo 899/899 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9d](BACKLOG.md#b7) pre krok „Celý súboj s Corporate Nightmare“. Prepojiť Druhé dvere s potvrdením obrany, overiť druhú fázu a všetky výsledky súboja.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2027-01-01 · B7.9a1 · Oddych alebo vylepšenie pred finále
 
 [Východisko 10ffd4a7](https://github.com/future255-top/office-nightmare/commit/10ffd4a7a04025390607d98ec6bdb85976b8356f) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79a1-corporate-10ffd4a7) · [Audit](docs/AUDIT_21.md#b79a1--oddych-alebo-vylepšenie-pred-finále)

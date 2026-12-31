@@ -695,6 +695,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b79b--karty-proti-corporate-nightmare)
 
+## B7.9c
+
+[Cyklus B7.9c](simulations/b7-corporate.mjs) odovzdáva odpoveď raz cez `resolveBossTurn`. Náhľad zohľadní jednu dávku ohňa vrátane možného bonusu Ember. Úspešný protokol pridá štít minimálne 11 a zachová bonus KPI. Pri nulovej energii stúpne bonus až po plošnom zásahu.
+
+[Merania](AUDIT_21.md#b79c--prvý-cyklus-finále)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
