@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8b · Karty proti Hallucination Engine
+
+[Simulátor](docs/AUDIT_21.md#b78b--karty-proti-hallucination-engine) vyžiada potvrdenie odrazu pred kartou a pri ďalších ťahoch zohľadní odolnosť a príplatok.
+
+V 5 056 rukách prešlo 35 330 samostatných zahraní. Prešlo 866/866 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8c](BACKLOG.md#b7) pre krok „Prvý cyklus ilúzií“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8a · Vstup do deviateho boja
 
 [Simulátor](docs/AUDIT_21.md#b78a--vstup-do-deviateho-boja) po ôsmej výhre pripraví odmenu, zostavu a prvý Falošný odraz proti Hallucination Engine.

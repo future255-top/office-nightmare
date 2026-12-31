@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.8b · Karty proti Hallucination Engine
+
+[Východisko 01ce7b4c](https://github.com/future255-top/office-nightmare/commit/01ce7b4c5cef9cfe0232757be903452f711aba65) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78b-hallucination-01ce7b4c) · [Pravidlá](docs/BALANS_2.0.md#b78b) · [Audit](docs/AUDIT_21.md#b78b--karty-proti-hallucination-engine)
+
+- Nesprávny výber ani preskočenie hádanky nezahodia kartu. Boss sa učí priame zásahy a príplatok sa viaže len na prvú bežnú kartu.
+- V 5 056 rukách prešlo 35 330 samostatných zahraní. Prešlo 866/866 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8c](BACKLOG.md#b7) pre krok „Prvý cyklus ilúzií“. Prejsť tri odpovede bossa, vyčistiť jeho pamäť a otvoriť nový odraz až po rozdaní.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.8a · Vstup do deviateho boja
 
 [Východisko 61466a8d](https://github.com/future255-top/office-nightmare/commit/61466a8d927d0a55aab007657eac108da58503da) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78a-hallucination-61466a8d) · [Pravidlá](docs/BALANS_2.0.md#b78a) · [Audit](docs/AUDIT_21.md#b78a--vstup-do-deviateho-boja)

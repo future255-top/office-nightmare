@@ -647,6 +647,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78a--vstup-do-deviateho-boja)
 
+## B7.8b
+
+[Karty B7.8b](simulations/b7-hallucination.mjs) prijímajú `['mirror', pozície]` s indexmi od nuly vo vzostupnom poradí. Prázdny zoznam znamená vynechanie. Odolnosť sa zaokrúhľuje nadol zo súčtu priamych zásahov jednej karty pred štítom. Horenie a samostatné zásahy pasívnych schopností sa do súčtu nerátajú. Príplatok za prvú kartu sa platí po zľave a započítava sa aj do nabitia.
+
+[Merania](AUDIT_21.md#b78b--karty-proti-hallucination-engine)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

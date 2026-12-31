@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8b · Karty proti Hallucination Engine
+
+- Nesprávny výber ani preskočenie hádanky nezahodia kartu. Boss sa učí priame zásahy a príplatok sa viaže len na prvú bežnú kartu.
+- [Kontrola](docs/AUDIT_21.md#b78b--karty-proti-hallucination-engine). V 5 056 rukách prešlo 35 330 samostatných zahraní. Prešlo 866/866 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8a · Vstup do deviateho boja
 
 - Hádanka kopíruje vzhľad aktuálnych kariet bez zmeny balíčka alebo poradia ďalších rozdaní.
