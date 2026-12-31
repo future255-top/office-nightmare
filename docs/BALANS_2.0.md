@@ -701,6 +701,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b79c--prvý-cyklus-finále)
 
+## B7.9d
+
+[Boj B7.9d](simulations/b7-corporate.mjs) uloží `cover` raz na daný ťah. Voľba tímu alebo živej pozície od nuly neminie kartu ani energiu. [Náhľad](simulations/b7-corporate-options.mjs) porovná obranu pred ďalšou akciou. Hráč môže zahrať kartu aj pred voľbou. Smrteľné horenie zruší nutnosť výberu.
+
+[Merania](AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9d · Celý súboj s Corporate Nightmare
+
+[Východisko a7c74e94](https://github.com/future255-top/office-nightmare/commit/a7c74e94730fedd8aa73231e9f6bf1b2b8b11f72) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79d-corporate-a7c74e94) · [Pravidlá](docs/BALANS_2.0.md#b79d) · [Audit](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare)
+
+- Pri dverách možno zvoliť tím alebo jedného živého obrancu. Obe možnosti vyžadujú potvrdenie, pokiaľ boss nepadne skôr.
+- V 2 372 súbojoch sme overili 1 902 prechodov do druhej fázy a 36 obnovení. Prešlo 904/904 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9e](BACKLOG.md#b7) pre krok „Opakovanie finále“. Overiť opakovanie, zmenu zostavy, návrat z deviatich výziev a ochranu potvrdenia obrany.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2027-01-01 · B7.9b1 · Koho si boss zapamätá
 
 [Východisko f5b89841](https://github.com/future255-top/office-nightmare/commit/f5b8984173b1d4977adad64d5da61f886b5a1b54) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79b1-corporate-f5b89841) · [Audit](docs/AUDIT_21.md#b79b1--koho-si-boss-zapamätá)

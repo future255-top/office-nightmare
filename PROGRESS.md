@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9d · Celý súboj s Corporate Nightmare
+
+[Simulátor](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare) pri prechode na 96 HP alebo menej otvorí Druhé dvere a po obrane začne nový cyklus Ľudskou chybou.
+
+V 2 372 súbojoch sme overili 1 902 prechodov do druhej fázy a 36 obnovení. Prešlo 904/904 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.9e](BACKLOG.md#b7) pre krok „Opakovanie finále“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2027-01-01 · B7.9b1 · Koho si boss zapamätá
 
 Pri Ľudskej chybe náhľad oddeľuje autora poslednej akcie, zapísaného hrdinu a skutočný cieľ útoku. Po presmerovaní môže Aegis prevziať zásah za iného hrdinu. [Podrobnosti](docs/AUDIT_21.md#b79b1--koho-si-boss-zapamätá)

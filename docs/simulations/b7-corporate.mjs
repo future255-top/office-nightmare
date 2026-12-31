@@ -9,7 +9,8 @@ import {startCorporate} from './b7-corporate-entry.mjs'
 
 export const rules='B7.9b/corporate-cards/model/1'
 export const cycleRules='B7.9c/corporate-cycle/model/1'
-const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
+export const fightRules='B7.9d/corporate-fight/model/1'
+const effects=s=>({cover:s.cover,redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard,lastActor:s.lastActor})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
  life:h.team.map(t=>t.hp),sh:h.team.map(t=>t.shield)})
@@ -46,8 +47,18 @@ export function stepCorporateCard(s,move){
  return {state:next,result:null}
 }
 
-function advance(s,move){
+// The door is one decision, not a card. It spends no energy and does
+// not change the actor, card order or RNG. Lethal fire needs no choice.
+export function corporateCovers(s){
+ if(!corporateIntent(s)?.pending)return []
+ return [['cover','team'],...s.heroes.team.flatMap((t,i)=>t.hp?[['cover',i]]:[])]
+}
+export function stepCorporateFight(s,move){
  if(s.outcome!=='active')throw Error('Súboj sa už skončil')
+ if(move?.[0]==='cover'){
+  if(!corporateCovers(s).some(m=>same(m,move)))throw Error('Neplatná obrana dverí')
+  return {state:{...s,cover:move[1]},result:null}
+ }
  if(!same(move,['end']))return stepCorporateCard(s,move)
  const {heroes,opening,result}=resolveBossTurn(s.heroes,model,s.opening,effects(s),
   {energy:4-s.loan,regen:s.regen})
@@ -57,13 +68,13 @@ function advance(s,move){
 }
 export function stepCorporateCycle(s,move){
  if(s.heroes.turn>model.corporate.cycle.length)throw Error('Úvodný cyklus sa už skončil')
- return advance(s,move)
+ return stepCorporateFight(s,move)
 }
 
 export function replayCorporate(record){
- if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,cycleRules,fightRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam finále')
- const apply=record.rules===cycleRules?stepCorporateCycle:stepCorporateCard
+ const apply=record.rules===fightRules?stepCorporateFight:record.rules===cycleRules?stepCorporateCycle:stepCorporateCard
  const initial=corporateBattle(startCorporate(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

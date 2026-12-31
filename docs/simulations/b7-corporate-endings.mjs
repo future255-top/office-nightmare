@@ -1,0 +1,32 @@
+// Seed 47. From turn 29 Aegis and the boss both have 7 HP.
+import {corporateEntry} from './b7-corporate-fixture.mjs'
+export const endingEntry=()=>corporateEntry(['aegis','chronos','ember'])
+export const toTurn29=[['u'],['A'],['p'],['end'],
+ ['h'],['r'],['d'],['v',0],['a'],['end'],
+ ['w'],['u'],['end'],
+ ['v',0],['d'],['w'],['a'],['end'],
+ ['r'],['p'],['A'],['w'],['u'],['end'],
+ ['d'],['p'],['A'],['end'],
+ ['p'],['d'],['v',0],['w'],['end'],
+ ['d'],['A'],['v',0],['end'],
+ ['cover',0],['d'],['v',0],['A'],['end'],
+ ['v',0],['d'],['A'],['end'],
+ ['d'],['v',0],['A'],['end'],
+ ['A'],['v',0],['d'],['end'],
+ ['v',0],['d'],['A'],['end'],
+ ['A'],['v',0],['d'],['end'],
+ ['v',0],['d'],['A'],['end'],
+ ['v',0],['A'],['d'],['end'],
+ ['d'],['v',0],['A'],['end'],
+ ['A'],['d'],['v',0],['end'],
+ ['v',0],['d'],['A'],['end'],
+ ['d'],['v',0],['A'],['end'],
+ ['A'],['v',0],['d'],['end'],
+ ['d'],['A'],['v',0],['end'],
+ ['A'],['v',0],['d'],['end'],
+ ['v',0],['d'],['A'],['end'],
+ ['A'],['v',0],['d'],['end'],
+ ['A'],['d'],['v',0],['end'],
+ ['A'],['d'],['v',0],['end'],
+ ['A'],['v',0],['d'],['end']]
+export const endings={'loss':[['end']],'win':[['v',0],['d'],['!0'],['end']],'draw':[['!0'],['d'],['end']]}

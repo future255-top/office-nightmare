@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9d · Celý súboj s Corporate Nightmare
+
+- Pri dverách možno zvoliť tím alebo jedného živého obrancu. Obe možnosti vyžadujú potvrdenie, pokiaľ boss nepadne skôr.
+- [Kontrola](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare). V 2 372 súbojoch sme overili 1 902 prechodov do druhej fázy a 36 obnovení. Prešlo 904/904 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9b1 · Koho si boss zapamätá
 
 - Pri Ľudskej chybe náhľad oddeľuje autora poslednej akcie, zapísaného hrdinu a skutočný cieľ útoku. Po presmerovaní môže Aegis prevziať zásah za iného hrdinu.
