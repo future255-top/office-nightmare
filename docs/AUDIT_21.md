@@ -1475,6 +1475,20 @@ Dva súbežne doplnené testy B7.6c1 prešli samostatne nad rámec sady 807 test
 
 Prešlo 642 opakovaní a 296 samostatných potvrdení. Všetkých 296 opakovaných potvrdení bolo odmietnutých. Prešlo 807/807 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.6d1 · Tri konce v šestnástom ťahu
+
+Na 15 trasách prešlo 11 552 súbojov a 604 164 krokov. V samostatnej skúške sa tá istá uložená pozícia skončila výhrou, prehrou alebo remízou podľa ďalšieho rozhodnutia.
+
+[Rozdanie 47](simulations/b7-meeting-turn16.mjs) · [Testy](simulations/b7-meeting-turn16.test.mjs) · [Dávka](simulations/b7-meeting-paths-check.mjs)
+
+Po oddychu nastúpili Chronos, Elixir a Aegis. V 16. ťahu zostala Aegis so 6 HP proti 8 HP bossa. Štít a útok ukončili boj výhrou ešte pred odpoveďou. Pri ukončení ťahu tím prehral. Po útoku mal boss 2 HP. Ulti Aegis zachytila 8 zo 16 bodov a vrátila 4. Aegis aj boss padli. Náhľad správne predpovedal remízu a nezmenil stav.
+
+`node docs/simulations/b7-meeting-paths-check.mjs` overí dva pevné spôsoby hrania s prednosťou ulti na 5 776 vstupoch. Prvá dostupná karta priniesla 2 752 výhier a 3 024 prehier. Posledná dostupná priniesla 2 625 výhier a 3 151 prehier. Remíza v tejto dávke nenastala. Rozdiely nehodnotia obťažnosť pre hráča.
+
+V 144 300 odpovediach bolo 1 254 začiatkov ťahu presne na 76 HP, 748 vynulovaní kladného bonusu a 3 379 úspešných hlasovaní posledného hrdinu. Druhú fázu zažilo 11 188 tímov. Medián bol 12 ťahov, maximum 36. Po načítaní sa zhodlo 119 koncových stavov.
+
+Prešlo 812/812 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -158,6 +158,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.6e · Opakovanie siedmeho boja](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja) po prehre obnoví siedmy boj, umožní zmeniť zostavu v rámci zaplatenej voľby a po remíze rovno zopakuje rozdanie.
 
+[B7.6d1 · Tri konce v šestnástom ťahu](docs/AUDIT_21.md#b76d1--tri-konce-v-šestnástom-ťahu) · Na 15 trasách prešlo 11 552 súbojov a 604 164 krokov. V samostatnej skúške sa tá istá uložená pozícia skončila výhrou, prehrou alebo remízou podľa ďalšieho rozhodnutia.
+
 **Ďalej B7.6f · Výhra nad Meeting Puppeteerom.** Overiť siedmu záchranu, zdravie všetkých desiatich hrdinov a oprávnenosť odmeny pred ôsmym bojom.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

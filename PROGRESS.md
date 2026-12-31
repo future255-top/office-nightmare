@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6d1 · Tri konce v šestnástom ťahu
+
+Na 15 trasách prešlo 11 552 súbojov a 604 164 krokov. V samostatnej skúške sa tá istá uložená pozícia skončila výhrou, prehrou alebo remízou podľa ďalšieho rozhodnutia. [Podrobnosti](docs/AUDIT_21.md#b76d1--tri-konce-v-šestnástom-ťahu)
+
+Prešlo 812/812 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.6f](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.6e · Opakovanie siedmeho boja
 
 [Simulátor](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja) po prehre obnoví siedmy boj, umožní zmeniť zostavu v rámci zaplatenej voľby a po remíze rovno zopakuje rozdanie.

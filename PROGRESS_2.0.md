@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6d1 · Tri konce v šestnástom ťahu
+
+[Východisko ca10581c](https://github.com/future255-top/office-nightmare/commit/ca10581c8409b4522b4f54caa33b3b7c19288fc6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76d1-meeting-ca10581c) · [Audit](docs/AUDIT_21.md#b76d1--tri-konce-v-šestnástom-ťahu)
+
+- Na 15 trasách prešlo 11 552 súbojov a 604 164 krokov. V samostatnej skúške sa tá istá uložená pozícia skončila výhrou, prehrou alebo remízou podľa ďalšieho rozhodnutia.
+- Prešlo 812/812 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6f](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.6e · Opakovanie siedmeho boja
 
 [Východisko 095e0e82](https://github.com/future255-top/office-nightmare/commit/095e0e82e57582ae94341bb67010748342d2f664) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76e-meeting-095e0e82) · [Pravidlá](docs/BALANS_2.0.md#b76e) · [Audit](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja)
