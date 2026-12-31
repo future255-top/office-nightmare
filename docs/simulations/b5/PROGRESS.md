@@ -1,5 +1,14 @@
 # B5 · Postup simulácie Medzičasu
 
+## 31. 12. 2026 · B5.3b overený na vetve `b5-economy`
+
+Po prehre sa dá v [simulátore](retry.mjs) zmeniť zostava aj [posledné vylepšenie](revision.mjs). Náhľad ukáže cenu návratu, zdravie, karty a zostatok bodov. Po potvrdení sa nový pokus začne s rovnakým číslom rozdania. Ďalšia výhra predchádzajúce rozhodnutie uzavrie.
+
+Pri Keeperovi sa všetkých 567 porovnaní zhodovalo so samostatnou voľbou po Hydre vo v21. Z toho 176 zahŕňalo zmenu zostavy. Pri opakovaných zmenách sa nepripísali ďalšie body ani nevznikli ďalšie zranenia. [Výsledky a predpoklady](PROGRESS_2.0.md) · [Testy](revision.test.mjs)
+
+**Nasleduje B5.3c.** Overiť odchod na výzvy či do menu a návrat k pokusu po pôvodnej aj zmenenej voľbe. Pravidlá výziev patria do B6. [Úlohy](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+
+
 ## 31. 12. 2026 · B5.3a overený na vetve `b5-economy`
 
 **Kuchynka má schválený základ.** Liečenie alebo vylepšenie kariet zostáva súčasťou modelu. Jej ďalší obsah a míňanie ušetrených bodov sú otvorené.

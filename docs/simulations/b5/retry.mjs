@@ -9,6 +9,8 @@ import {ids as liveIds} from '../k27-rewards.mjs'
 import {cardsForHero} from '../b2-cards.mjs'
 import {applyBattle, deckFor} from './rewards.mjs'
 import {combatVitals} from './recovery.mjs'
+import {validTeam} from './purchases.mjs'
+import {planRevision} from './revision.mjs'
 
 const starters = liveIds.slice(0, 3)
 const uint = n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff
@@ -18,9 +20,17 @@ const fields = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(o
 
 // A swap keeps the original draw key in K1.5. B5 stores the equipped card
 // and its tier in that position, including after a kitchen upgrade.
+const keysFor = team => team.flatMap(id => cardsForHero(id).filter(c => c.kind === 'base').map(c => c.key))
 function slotsFor(economy, team) {
-  const keys = team.flatMap(id => cardsForHero(id).filter(c => c.kind === 'base').map(c => c.key))
+  const keys = keysFor(team)
   return deckFor(economy, team).map((card, i) => ({slot: keys[i], ...card}))
+}
+
+const liveParty = team => parties.findIndex(ids => ids.every((id, i) => liveIds[id] === team[i]))
+function liveBoard(boss, team, hp, seed) {
+  const index = liveParty(team)
+  if (index < 0) return null
+  return arena('B5', 1, {boss, team: index, prize: '', hp}).begin(seed)
 }
 
 function validDeal(s, deck, live, team, seed) {
@@ -31,10 +41,7 @@ function validDeal(s, deck, live, team, seed) {
   if (!live) return true // B7 owns the deal and initial intent for model encounters.
   // v21 retains each draw key even after a swap. The prize changes the
   // active spell, not the first board. Check its full deal and first intent.
-  const index = parties.findIndex(ids => ids.every((id, i) => liveIds[id] === team[i]))
-  if (index < 0) return false
-  const ref = arena('B5', 1, {boss: s.b, team: index, prize: '', hp: s.life})
-  return equal(s, ref.begin(seed))
+  return equal(s, liveBoard(s.b, team, s.life, seed))
 }
 
 // Check the campaign and deal. The saved first turn remains the
@@ -64,16 +71,25 @@ function snapshot(economy, battle, board) {
 
 // Catch accidental damage to the JSON checkpoint, including opaque boss
 // fields supplied by the battle simulator. This is not authentication.
-function checksum({phase, attempt, economy, entry}) {
-  return crc32(JSON.stringify([phase, attempt, economy, entry]))
+function checksum({phase, attempt, economy, entry, origin}) {
+  const parts = [phase, attempt, economy, entry]
+  if (origin) parts.push(origin) // Keep B5.3a checkpoints readable.
+  return crc32(JSON.stringify(parts))
 }
 
 function valid(state) {
-  if (!fields(state, ['phase', 'attempt', 'economy', 'entry', 'check']) ||
+  const keys = ['phase', 'attempt', 'economy', 'entry', 'check']
+  if (state?.origin) keys.push('origin')
+  if (!fields(state, keys) ||
       !['active', 'lost'].includes(state.phase) || !positive(state.attempt) || !state.entry) return false
   try {
     const {battle, board} = state.entry
-    return state.check === checksum(state) && equal(state.entry, snapshot(state.economy, battle, board))
+    if (state.check !== checksum(state) || !equal(state.entry, snapshot(state.economy, battle, board))) return false
+    if (!state.origin) return true
+    const {economy, board: first} = state.origin
+    return fields(state.origin, ['economy', 'board']) && state.attempt > 1 &&
+      economy.entry.roster === state.economy.entry.roster &&
+      !!snapshot(economy, {...battle, team: economy.entry.team}, first)
   } catch {
     return false
   }
@@ -140,4 +156,80 @@ export function stepAttempt(state, action, report) {
   next.phase = 'active'
   next.attempt++
   return playable(next, action.type === 'draw' ? 'draw' : 'retried')
+}
+
+// B5.3b · v21 recomputes the target and signature from the new starting
+// HP. For a model encounter keep the permutation of the nine B2 slots.
+// Only the simulator can supply a new announcement for a changed trio.
+function revisedBoard(state, paid, announce) {
+  const {battle} = state.entry
+  const {team, roster} = paid.entry
+  if (equal(team, battle.team)) return state.entry.board
+  // Always derive a different trio from the same first turn. Intermediate
+  // announcements must not influence the next preview.
+  const board = state.origin?.board ?? state.entry.board
+  const original = state.origin?.economy.entry.team ?? battle.team
+  if (equal(team, original)) return board
+  const hp = team.map(id => paid.health[id].hp)
+  if (roster === 'v21') return liveBoard(board.b, team, hp, battle.seed)
+
+  const before = keysFor(original), after = keysFor(team)
+  const remap = key => after[before.indexOf(key)]
+  const next = {...board, life: hp, hand: board.hand.map(remap), pile: board.pile.map(remap)}
+  if ('startLife' in board) next.startLife = hp.reduce((sum, n) => sum + n, 0)
+  const intent = ['target', 'intent', 'signer', 'prev'].filter(k => Object.hasOwn(board, k))
+  if (intent.length) {
+    if (typeof announce !== 'function') return null
+    const update = announce(structuredClone(next), [...team])
+    if (!fields(update, intent)) return null
+    for (const key of intent) next[key] = update[key]
+  }
+  return next
+}
+
+// Request options for a trio, preview a complete decision, or commit it.
+// No outcome, board, roster, seed or payment comes from the request.
+export function reviseAttempt(state, request, announce) {
+  if (state?.phase === 'won' && fields(state, ['phase', 'economy'])) {
+    return {state: structuredClone(state), result: null, reason: 'finished'}
+  }
+  if (!valid(state)) return invalid('invalid-state')
+  const next = structuredClone(state)
+  const keep = (reason, result = null) => ({state: next, result, reason})
+  if (!request || !['options', 'preview', 'confirm'].includes(request.type)) return keep('invalid-request')
+  const keys = ['type', 'ticket']
+  if (Object.hasOwn(request, 'team')) keys.push('team')
+  if (request.type !== 'options') {
+    for (const k of ['order', 'kitchen']) if (Object.hasOwn(request, k)) keys.push(k)
+  }
+  if (!fields(request, keys)) return keep('invalid-request')
+  if (!equal(request.ticket, ticket(next))) return keep('stale-attempt')
+  if (next.phase !== 'lost') return keep('wrong-phase')
+  if (!next.economy.entry) return keep('no-intermission')
+  const {battle, board} = next.entry
+  const team = Object.hasOwn(request, 'team') ? request.team : battle.team
+  if (!validTeam(team) || (next.economy.entry.roster === 'v21' && liveParty(team) < 0)) {
+    return keep('unavailable-team')
+  }
+
+  const origin = next.origin ?? {economy: next.economy, board}
+  const plan = planRevision(origin.economy, next.economy, team, request)
+  if (!plan.result || request.type === 'options') return keep(plan.reason, plan.result)
+  let first
+  try {
+    first = revisedBoard(next, plan.state, announce)
+  } catch {
+    return keep('invalid-announcement')
+  }
+  if (!first) return keep('invalid-announcement')
+  const ready = beginAttempt(plan.state, {...battle, team}, first)
+  if (!ready.state) return keep(ready.reason)
+  if (request.type === 'preview') return keep('preview', {...ready.state.entry, plan: plan.result})
+  if (!positive(next.attempt + 1)) return keep('attempt-limit')
+  const active = ready.state
+  active.origin = origin
+  active.attempt = next.attempt + 1
+  const confirmed = playable(active, 'revised')
+  confirmed.result.plan = plan.result
+  return confirmed
 }

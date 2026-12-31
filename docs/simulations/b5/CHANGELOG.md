@@ -1,5 +1,12 @@
 # B5 · História zmien
 
+## 31. 12. 2026 · B5.3b
+
+- [Medzičas po prehre](retry.mjs) umožní zobraziť možnosti, vyskúšať novú voľbu bez zápisu a potvrdiť zostavu aj odmenu spolu. Pri zmene zostavy sa pre Keepera prepočíta prvý cieľ aj držiteľ Podpisu.
+- [Prepočet odmeny](revision.mjs) vychádza z pôvodného vstupu do boja. Zohľadní pôvod bodov, oprávnených hrdinov, zranenia, povinné náhrady a cenu návratu. Staršie nákupy zostanú zaplatené aj po zrušení posledného.
+- [Trinásť nových testov](revision.test.mjs) zahŕňa opakovanie zmien, návrat ku skoršej zostave, kontrolu poškodených údajov aj víťazstvo po výmene karty. [Merania](PROGRESS_2.0.md).
+
+
 ## 31. 12. 2026 · B5.3a
 
 - Zaznamenané spresnenie rozsahu kuchynky. Schválený základ tvorí liečenie alebo vylepšenie kariet. Ďalšie možnosti zostávajú otvorené.

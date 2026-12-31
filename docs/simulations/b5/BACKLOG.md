@@ -12,11 +12,12 @@
 - [x] **B5.2b** Overené povinné náhrady a jednorazový prenos 4 HP za nútený návrat. Rozdania 1027 a 1028 zodpovedajú v21. [Výsledky](PROGRESS_2.0.md) · [Audit](../../AUDIT_21.md#keeper-po-vyradení-hrdinu).
 - [x] **B5.2c** Overený základ kuchynky zahŕňa oddych celej družiny alebo jedno vylepšenie I → II po 3., 6. a 9. výhre bez ďalšej bežnej odmeny. [Výsledky](PROGRESS_2.0.md).
 - [x] **B5.3a** Overený rovnaký pokus po prehre. Zachováva rozdanie, karty, zdravie, zranenia, nároky, body aj voľbu v kuchynke. [Výsledky](PROGRESS_2.0.md).
-- [ ] **B5.3b** Overiť návrat do Medzičasu, zmenu zostavy a prehodnotenie posledného vylepšenia do ďalšieho víťazstva.
+- [x] **B5.3b** Overená zmena zostavy a prehodnotenie posledného vylepšenia po prehre až do ďalšej výhry. Pri Keeperovi prešlo 567 porovnaní s v21. [Výsledky](PROGRESS_2.0.md).
 - [ ] **B5.3c** Overiť odchod na výzvy či do menu a návrat bez straty alebo duplikácie stavu. Samotné výzvy patria do B6.
 
 ## Otvorené otázky
 
+- Po prehre model umožňuje zmeniť iba posledný nákup a pri pôvodnom šetrení urobiť jeden nákup. Má sa v kuchynke dať prehodnotiť aj druh voľby? B5.3b ponecháva liečenie a dovoľuje zmeniť cieľ vylepšenia II.
 - **Kuchynka.** Liečenie alebo vylepšenie kariet je schválený základ. Konečný rozsah zatiaľ nie je určený. Ďalšie možnosti a ich cenu posúdiť po spresnení zadania.
 - Ktoré odomknutie III ponechať po meraní náročnosti Inboxu a Dashboardu? Má byť možné použiť ušetrené body aj pred bojom po kuchynke? B5.2c ich zachová do ďalšej bežnej odmeny. V tomto variante sa tak platená III pri odomknutí po 3. výhre odkladá až za Dashboard.
 - Ktoré pravidlo šetrenia zvoliť po porovnaní náročnosti bojov? Overiť najmä rozdiel medzi 2 a 12 dostupnými bodmi pri neskorej posile a správanie po návrate z rezervy.

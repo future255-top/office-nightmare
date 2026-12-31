@@ -1,5 +1,64 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.3b · Medzičas a zmena zostavy po prehre
+
+Vetva `b5-economy` aj [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-3b-ca279c96) pred zásahom ukazovali na [ca279c96c625a38f0ff740e6e12c3f19a14fd3d4](https://github.com/future255-top/office-nightmare/commit/ca279c96c625a38f0ff740e6e12c3f19a14fd3d4). Všetkých 80 súborov pracovnej kópie sa podľa kontrolných súčtov zhodovalo so stromom GitHubu. B5.3a prešiel pred úpravou 76 skúškami.
+
+[Zadanie](../../BALANS_2.0.md#po-prehre) · [Pokus](retry.mjs) · [Prepočet](revision.mjs) · [Testy](revision.test.mjs) · [Kampaň v21](../../../v2/campaign/path.mjs)
+
+### Použitie v simulátore
+
+Po `stepAttempt` s výsledkom `loss` prijíma `reviseAttempt(state, request, announce)` identifikátor `ticket` poslednej prehry. Pri Hydre ešte predchádzajúca odmena neexistuje. Remíza postupuje podľa B5.3a. Prvá výhra uzavrie možnosť meniť nákup z predchádzajúcej zastávky.
+
+| Typ požiadavky | Výsledok |
+|---|---|
+| `options` | Pre zvolenú trojicu ukáže HP pred a po prenose, kto odpočíva, zostatok pred novou voľbou a oprávnené možnosti. |
+| `preview` | Skontroluje celú voľbu. Ukáže aj nový balík, prvý ťah, platbu a zostatok po nákupe. Stav prehry zostáva použiteľný na ďalší náhľad alebo pôvodný pokus. |
+| `confirm` | Potvrdí zostavu aj odmenu spolu a vráti nový aktívny pokus. Ďalšie kroky musia používať posledný vrátený stav a jeho nový identifikátor. |
+
+Príklad pre `lost` po prehre s Keeperom na rozdaní 1028 s Elixir v prvom slote a s vylepšením Chronosa. Zmena zachová kartu.
+
+```js
+import {reviseAttempt} from './retry.mjs'
+
+const team = ['aegis', 'chronos', 'elixir']
+const request = {ticket: lost.result.ticket, team}
+const view = reviseAttempt(lost.state, {...request, type: 'preview'})
+// view.result.plan.rows obsahuje cenu návratu jednotlivých hrdinov.
+const changed = reviseAttempt(lost.state, {...request, type: 'confirm'})
+// changed.result.board.life je [24, 15, 32].
+```
+
+Po prvej zmene sa pri pokuse uchová jediná pôvodná snímka. Ďalšie úpravy vychádzajú z rovnakých HP pred prenosom a z pôvodných nákupov. Opätovným prehraním nákupov sa určia nevyčerpané body a ich pôvod. Prehratý boj nemôže dodať zdravie, odmenu ani novú záchranu. Po výhre sa snímka odstráni.
+
+### Výsledky
+
+| Skúška | Pozorovanie |
+|---|---|
+| Keeper, rozdania 47, 1027, 1028, sedem záchran | 567 zhodných vstupov vrátane 176 zmien zostavy. Z celkového počtu bolo 300 vylepšení II a 267 výmen. Pre každú prípustnú východiskovú trojicu sme zvolili jej prvú možnosť, potom preverili všetky prípustné cieľové trojice a ich odmeny. |
+| 1028 s Elixir | Pri zmene z Elixir / Chronos / Ember na Aegis / Chronos / Elixir sa HP zmenili z 32 / 15 / 14 na 24 / 15 / 32. Chronos vždy odovzdal 2 zo 17 HP. Cieľ a Podpis prešli z prvého na tretí slot. Stav generátora ostal `384624027`. Desať cyklov so spätnou zmenou obnovilo presne pôvodný vstup. |
+| 1027 s Oracle | S rovnakou stratégiou `plan` a rozdaním skončilo `+g` prehrou v 6. ťahu. Keeperovi ostalo 22 HP. Po výmene `*g` prišlo víťazstvo v 11. ťahu s 8 HP Aegis. Z Hydry ostala jediná uplatnená odmena. Ide o jednotlivý príklad. |
+| Tri pravidlá šetrenia | Po štyroch získaných bodoch a staršom nákupe za jeden bod zostal pri III jeden bod, pri zmene na inú II dva, pri výmene jeden a po zrušení tri. Opätovná III čerpala po bode z prvej a druhej výhry. Ďalšie rušenie nevrátilo starší nákup. |
+| Kuchynka a zostavy B3 | Po výhrach 3, 6 a 9 ostalo zvolené liečenie alebo jedna II. Pri zmene karty sa zostatok nezmenil. Pri samostatnom modelovom rozdaní zachovalo všetkých 120 trojíc poradie deviatich pozícií aj po návrate k pôvodnej zostave. |
+| Neplatné vstupy | Starý identifikátor, dvojité potvrdenie, pokus doplniť HP alebo body, nepovolený hrdina aj poškodená pôvodná snímka boli odmietnuté. Trojica bez účastníka poslednej výhry nezíska okamžitú odmenu navyše. |
+
+### Rozdiely oproti v21 a hranice skúšok
+
+- Návrat do Medzičasu po prehre sa skúša v B5. V21 poskytuje samostatnú voľbu po Hydre pre rovnaké rozdanie. Porovnáva sa celý prvý ťah Keepera, maximá HP, vybavené karty a ich úrovne. Pri zmene zostavy sa menia príslušné karty, cieľ aj Podpis. Počet porovnaní nevyjadruje počet odohraných súbojov ani úspešnosť hráčov.
+- Pracovné pravidlo dovoľuje prehodnotiť jednu poslednú voľbu z poslednej zastávky. Bez `order` sa zachová aktuálny nákup, `order: null` ho zruší, ak nevznikne povinná okamžitá voľba. Pri pôvodnom šetrení možno urobiť jeden nákup z dostupných bodov v otvorenom obchode. Pri pevnom staršom nákupe na tej istej zastávke musí jeho majiteľ pokračovať. Zmena majiteľa poslednej voľby vyžaduje novú oprávnenú objednávku.
+- Pri kuchynke sa v tomto variante dá zmeniť cieľ II cez `kitchen`. Už získané liečenie sa nedá vymeniť za kartu ani dodatočne získať namiesto II. Ďalší obsah kuchynky, ceny a konečné pravidlá šetrenia zostávajú otvorené.
+- Pre ostatných bossov sme použili umelé prvé ťahy. Pri zmene zostavy model prenesie poradie pôvodných pozícií podľa B2. Ak vstup obsahuje `target`, `intent`, `signer` alebo `prev`, simulátor musí pre novú trojicu cez `announce(board, team)` určiť presne tieto prítomné polia. Zmenu bez potrebného prepočtu odmietne. Skutočné ťahy ďalších bossov patria do B7.
+
+| Príkaz z koreňa v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/revision.test.mjs` | 13/13 nových skúšok |
+| `node --test docs/simulations/b5/*.test.mjs` | 89/89 vrátane nových skúšok |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej odmeny a zostavy, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Nasleduje B5.3c s odchodom na výzvy alebo do menu a návratom k pokusu. Hra, živý balans a nasadenie zostávajú bez zmeny.
+
+
 ## 31. 12. 2026 · B5.3a · Rovnaký pokus po prehre
 
 Východiskom na vetve `b5-economy` bol [e6ee967dafd9ebadd690c18e89c21928abb34978](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978). Pred úpravami ukazovala [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-3a-e6ee967d) na rovnaký commit. Všetkých 78 súborov pracovnej kópie sa zhodovalo so stromom GitHubu.
