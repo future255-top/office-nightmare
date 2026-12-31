@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Príprava B4.2 · Kontroly pôvodnej trojice
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-controls-bc4a79d) · [Výpočet](docs/simulations/b4-controls.mjs) · [Testy](docs/simulations/b4-controls.test.mjs) · [Merania](docs/AUDIT_21.md#kontrolné-rozdania-b42)
+
+- Východisko [bc4a79d](https://github.com/future255-top/office-nightmare/commit/bc4a79d6dc5bcbc99507ed9b1c28d43c98a0062c). Každé rozdanie prechádza cez Hydru 80 HP, prvú záchranu Elixir a skutočný výber odmeny. Do druhého boja ide pôvodná trojica. Kontrolné vstupy s plným zdravím alebo bez odmeny vznikajú len v pamäti simulátora. Pri plnom zdraví sa opakuje aj prvé avízo.
+- Všetkých 500 rozdaní × 13 variantov pre Keepera 136 HP. Skontrolované súčty, prežitie trojice a otočené výsledky. Pôvodný aj opravený príklad auditu dali rovnaké počty výhier. Stratégia po jednej karte s Absolútnou hodnotou II vyhrala 397-krát, z toho 146-krát bez pádu. Očakávanú úspešnosť ľudí ani kvalitu grafického náhľadu tým nemožno potvrdiť.
+- Prešlo 7/7 nových skúšok vrátane rozdaní 4, 13 a 47, spolu 82/82 testov B1–B3 a kontrol B4, 198/198 testov hry a `node v2/campaign/test.mjs`.
+- Na oddelenej kópii [B4.1c](https://github.com/future255-top/office-nightmare/commit/bc02a1593b8798e0ec7171a99826128ac722905f) prešlo 53/53 testov Hydry, Keepera a pracovného návrhu Inbox Overlorda. Od spoločného základu bolo všetkých 11 súborov v priečinku B4. Vetvy zostávajú samostatné. Ďalšie modely na strane B4.1 určuje [miestny postup](https://github.com/future255-top/office-nightmare/blob/b4-bosses/docs/simulations/b4/PROGRESS.md).
+- Hlavný chat má ďalej preveriť pády, návraty a výmeny na vstupe do druhého súboja. B4.1 aj B4.2 zostávajú otvorené. Žiadny zásah do klienta v tomto kroku, žiadne nasadenie.
+
 ## 2026-12-31 · Zjednotenie názvu pasívnej schopnosti
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-passive-label-79b7f4a) · [Spoločné názvy](v2/live/guide.mjs) · [Test rozhrania](v2/campaign/test-passive-browser.cjs)

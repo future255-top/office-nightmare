@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Kontrolné rozdania pred B4.2
+
+- Pridané porovnanie deviatich odmien II na rovnakých rozdaniach s kontrolami zdravia, odmeny a plánovania ťahu. Samostatne sa počítajú remízy a výhry bez pádu.
+- Opravená reprodukcia plného zdravia v [audite](docs/AUDIT_21.md#kontrolné-rozdania-b42). Pri zmene HP sa nanovo vyhodnotí aj avízo a počiatočný stav.
+- Pridané prípady pre poradie pri Poslednom podpise a zmenu Nadčasu po minutí poslednej energie. Bez zmeny hrateľnej verzie.
+
 ## 2026-12-31 · Názvoslovie schopností
 
 - Zjednotená záložka hrdinu a detail na „Pasívna schopnosť“. Návod aj bojové tlačidlo pre trojicu používajú „Pasívne schopnosti“.

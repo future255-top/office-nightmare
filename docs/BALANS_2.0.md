@@ -119,6 +119,8 @@ B4 určí pre každého HP, útoky, výber cieľa, avízo pred akciou, cyklus, p
 
 Hydru zatiaľ ponechať na 80 HP, Keepera na 136 HP. Od najbližšieho avíza pri 68 HP alebo menej narastie sila zásahov o 3. Pri [Nadčase a Podpise](K1_6_1_KEEPER.md) najskôr overiť náhľad, výučbu a možnosť prípravy po prehre. O prípadnom oslabení rozhodnú merania. Nezvyšovať náročnosť iba pridávaním HP.
 
+**Príprava B4.2.** [Kontrolné rozdania v21](AUDIT_21.md#kontrolné-rozdania-b42) používajú pôvodnú trojicu po Hydre bez pádu, deväť odmien II a rovnaké premiešanie. Pri porovnaní sleduj aj počet výhier so všetkými tromi nažive. Na rozdaní 4 prever držiteľa Podpisu, na rozdaní 13 vplyv poslednej energie. Po doplnení ďalších prípadov a prevzatí B4.1 porovnaj oba modely s rovnakými akciami, cieľmi a avízami kampane.
+
 ## Medzičas
 
 B5 navrhne ekonomiku. Q8 ju prenesie do [jedného prostredia](KVALITA_2.0.md#medzičas). Pri doterajšom pláne zostáva pri troch oddychoch len šesť bežných kartových odmien pred finále. Porovnať pôvodnú jednu voľbu s nasledujúcim variantom.

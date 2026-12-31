@@ -210,6 +210,7 @@ Rovnaké prostredie ako pri Q0.1. Výsledky `a v g h w d u p r` zodpovedajú Abs
 import * as p from './v2/campaign/path.mjs'
 import { context, over, usable } from './v2/live/combat.mjs'
 import { policy } from './docs/simulations/k16-run.mjs'
+import { keeperSeed } from './docs/simulations/k16-match.mjs'
 import assert from 'node:assert/strict'
 
 function play(run, plan = false) {
@@ -255,7 +256,8 @@ for (let seed = 1; seed <= 500; seed++) {
   }
   const control = structuredClone(base), full = structuredClone(base)
   control.prize = ''
-  full.s.life = [48, 32, 28]
+  full.s = { ...context(full).a.begin(1, keeperSeed(full.seed), full.max), loan: 0 }
+  full.entry = structuredClone(full.s)
   trial('noUpgrade', control)
   trial('fullHP', full)
   trial('plan', base, true)
@@ -269,6 +271,32 @@ console.log({ wins, left, shield, any, reverse })
 ```
 
 </details>
+
+## Kontrolné rozdania B4.2
+
+[Spustiteľný výpočet](simulations/b4-controls.mjs) · [Sedem testov](simulations/b4-controls.test.mjs) · [Pravidlá bossov](BALANS_2.0.md#bossovia)
+
+Z koreňa repozitára spusti `node docs/simulations/b4-controls.mjs` a `node --test docs/simulations/b4-controls.test.mjs`. Výpočet vytvorí iba syntetické pokusy v pamäti. Každú voľbu vyhodnotí kampaň cez `action`. Funkcia `keeperControls(seed)` vráti aj postupnosť ťahov Hydry. Funkcia `fight(run, strategy)` zaznamená dvojice kľúč karty a pozícia cieľa vrátane ukončenia ťahu. Pre variant `plan` treba použiť stratégiu `plan`, pre ostatné sa predvolí `greedy`.
+
+**Podmienky.** Rozdania 1 až 500, prvá voľba Elixir, do druhého boja ide pôvodná trojica. Všetkých 500 súbojov s Hydrou skončilo výhrou bez pádu. Pri inom rozsahu sa výpočet zastaví, ak táto podmienka neplatí. Každé rozdanie má deväť skutočne dostupných vylepšení II, tri umelé kontroly a jeden pokus s plánovaním celého ťahu. Spolu 6 500 pokusov s Keeperom, žiadna remíza. Zhoduje sa prvá ruka, zvyšok balíka aj stav generátora. Ďalšie ťahy sa môžu líšiť podľa akcií a vyradení.
+
+**Zdravie a odmena.** V oboch riadkoch vyberá stratégia po jednej karte. V zátvorke sú výhry so všetkými tromi hrdinami nažive. Každá bunka má 500 pokusov.
+
+| Vstup do boja | Bez odmeny | Absolútna hodnota II |
+|---|---:|---:|
+| Skutočné zdravie po obnove | 291 (53) | 397 (146) |
+| Plné zdravie | 442 (188) | 484 (318) |
+
+Plné zdravie a vynechanie odmeny slúžia len na porovnanie. Po zmene HP sa nanovo vyhodnotí aj prvé avízo, predchádzajúci cieľ, držiteľ Podpisu a súčet zdravia. V staršej ukážke sa menila len hodnota zdravia. Opravená ukážka aj spustiteľný výpočet zachovali všetkých 12 pôvodných výsledkov. Prvý cieľ sa v tejto vzorke nezmenil ani raz.
+
+Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynechaniu odmeny o 21,2 percentuálneho bodu. Pri plnom zdraví bol rozdiel 8,4 bodu. S rovnakou kartou, bežnou obnovou a plánovaním celého ťahu vyšla výhra 500-krát, z toho 413-krát bez pádu. Plánovač mení aj výber a ciele kariet. Jeho výsledok sám osebe neizoluje poradie ani prínos náhľadu pre hráča.
+
+**Dve opakovateľné situácie.** V oboch prípadoch ide o pôvodnú zostavu Aegis, Chronos, Ember s Absolútnou hodnotou II. Presné vstupné kroky sú v testoch.
+
+- **Rozdanie 4, šiesty ťah.** Keeper má 42 HP. Chybná formula → Záložná kópia a opačné poradie minú rovnaké 3 energie a dajú každému štít 5. Posledný používateľ preberie Podpis. Pri poslednej Aegis sú zásahy 16/8/8 a tím prežije s 1/10/8 HP. Pri poslednej Ember sú zásahy 8/8/16 a tím ostane na 9/10/0 HP. Pri rovnakom ďalšom spôsobe výberu kariet prvá vetva v deviatom ťahu vyhrá, druhá prehrá s 11 HP bossa.
+- **Rozdanie 13, piaty ťah.** Zostáva 1 energia. Ukončenie ťahu zasiahne Chronosa za 9. Validácia dát na Chronosa dá štít 8 a minie poslednú energiu. Nadčas sa zmení na zásah za 5 každému. Obe predpovede pravidiel sa zhodujú so zásahom. Keeper má už 59 HP, no jeho silnejšia fáza sa prejaví až pri ďalšom avíze.
+
+**Čo ešte chýba.** B4.2 zostáva otvorený. Ide o vstupy na budúce porovnanie s B4.1. Nezmerali sme vplyv zrozumiteľnosti grafického náhľadu na ľudí, iné zostavy, výmeny kariet ani vstup po páde hrdinu na Hydre. Hodnoty 80 a 136 HP ostávajú bez zmeny.
 
 ## Odlišná skúška zostáv
 

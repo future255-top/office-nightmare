@@ -44,7 +44,9 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu](docs/simulations/b4/README.md) ostávajú v platnosti. [B4.1a · Hydra](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb) prešla 19 testami na samostatnej vetve. Nasleduje B4.1b · Keeper. Hlavný chat pripraví kontrolné rozdania podľa v21 mimo priečinka B4. B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov. Potom nasleduje spoločné porovnanie B4.2.
+B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu](docs/simulations/b4/README.md) ostávajú v platnosti. Pri kontrole boli pripravené [tri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/bc02a1593b8798e0ec7171a99826128ac722905f) (Hydra, Keeper a pracovný Inbox Overlord). B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov.
+
+Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) pre pôvodnú trojicu po Hydre bez pádu. Kým pokračuje B4.1, doplniť samostatné prípady s vyradením, núteným návratom, náhradníkom a výmenou karty. Spoločné porovnanie B4.2 nasleduje po začlenení B4.1.
 
 - [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
 - [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.

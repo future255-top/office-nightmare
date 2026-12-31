@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Príprava B4.2 · Rozdania 1 až 500
+
+[Kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) preverili 13 variantov na rovnakom vstupe do boja s Keeperom. Na rozdaní 4 poradie dvoch kariet rozhodlo o prežití Ember. Rozdanie 13 ukazuje dopad poslednej energie. Vyváženie hry sa nemenilo.
+
+[B4](BACKLOG.md#b4) ostáva otvorený. Hlavný chat doplní kontroly po vyradení hrdinu a pri výmenách. Vedľajší chat pokračuje v modeloch bossov. [Stav prípravy](CURRENT_STATE.md#príprava-porovnania-b42).
+
 ## 2026-12-31 · Názov pasívnej schopnosti
 
 V profile hrdinu sa používa **Pasívna schopnosť**, pre tím v návode a súboji **Pasívne schopnosti**. [Pravidlo](AGENTS.md) platí aj pre budúce obrazovky. [Test rozhrania](v2/campaign/test-passive-browser.cjs) prešiel na troch rozlíšeniach. Súkromná 21.0 ostáva bez zmeny. Pokračovať prípravou kontrolných rozdaní pre [B4.2](BACKLOG.md#b4).

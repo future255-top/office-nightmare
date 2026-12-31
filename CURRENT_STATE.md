@@ -8,6 +8,12 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### Príprava porovnania B4.2
+
+Na vývojovej vetve je [zjednotený názov pasívnej schopnosti](https://github.com/future255-top/office-nightmare/commit/bc4a79d6dc5bcbc99507ed9b1c28d43c98a0062c) a [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42). Pri 500 rovnakých rozdaniach sa zopakovalo všetkých 12 výsledkov pôvodného auditu. Pribudla kontrola bez odmeny pri plnom zdraví a dva príklady s rozhodujúcou voľbou v boji. V živej hre sa nič nemenilo.
+
+**Súbežná práca.** Pri kontrole mal vedľajší chat [tri modely na samostatnej vetve](https://github.com/future255-top/office-nightmare/commit/bc02a1593b8798e0ec7171a99826128ac722905f) (53/53 testov). Inbox Overlord je návrh. Modely ostávajú mimo `v2-3d`. Hlavný chat doplní kontroly po páde hrdinu a pri výmene. Spoločné porovnanie čaká na všetkých desať modelov. Stav aktívneho plánu ostáva 10/50.
+
 ### Stav po B3
 
 | Oblasť | Stav po B3 | Zmena od B2.3 |
@@ -20,7 +26,7 @@
 
 **Kvalita.** Prešlo 75 testov simulátora B1–B3, 198 testov hry a kontrola kampane. B3 nemení klienta. Úspešnosť v celej kampani, nový Medzičas, tutorial a výslednú kvalitu na telefóne ešte treba overiť v ďalších blokoch.
 
-**Rozdelenie práce.** Na samostatnej vetve `b4-bosses` je [B4.1a · Hydra](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb) (1/10 modelov, 19/19 testov, zatiaľ bez zlúčenia). Vedľajší chat pokračuje Keeperom. Hlavný chat pripraví kontrolné rozdania podľa v21 mimo priečinka B4. Po začlenení celej B4.1 nasleduje porovnanie B4.2.
+**Pri uzavretí B3** bol na samostatnej vetve `b4-bosses` overený [prvý model Hydry](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb) (19/19 testov, bez zlúčenia).
 
 ### Rozsah k 31. 12. 2026 po B2.3
 
