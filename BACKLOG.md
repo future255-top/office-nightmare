@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.5e](docs/AUDIT_21.md#b75e--opakovanie-šiesteho-boja) pokračovať [B7.5f](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.5f](docs/AUDIT_21.md#b75f--výhra-nad-sas-necromancerom) pokračovať [B7.5g](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -140,7 +140,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.5e · Opakovanie šiesteho boja](docs/AUDIT_21.md#b75e--opakovanie-šiesteho-boja) po prehre v šiestom boji obnoví pôvodný pokus alebo prepočíta piatu odmenu pre zmenený tím. Remíza automaticky spustí rovnaké rozdanie.
 
-**Ďalej B7.5f · Výhra nad SAS Necromancerom.** Overiť šiestu záchranu, zdravie a zranenia podľa posledného víťazného pokusu aj po výmene tímu. Po šiestej výhre otvoriť druhú kuchynku.
+[B7.5f · Výhra nad SAS Necromancerom](docs/AUDIT_21.md#b75f--výhra-nad-sas-necromancerom) po šiestej výhre obnoví zdravie poslednej víťaznej trojice, oslobodí šiesteho hrdinu a otvorí druhú kuchynku.
+
+**Ďalej B7.5g · Druhá kuchynka.** Po šiestej výhre overiť oddych všetkých deviatich hrdinov alebo jedno vylepšenie na II. Zachovať prvú kuchynku, získané karty a presné poradie ďalšej zostavy.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

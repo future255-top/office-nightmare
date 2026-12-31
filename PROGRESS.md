@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.5f · Výhra nad SAS Necromancerom
+
+[Simulátor](docs/AUDIT_21.md#b75f--výhra-nad-sas-necromancerom) po šiestej výhre obnoví zdravie poslednej víťaznej trojice, oslobodí šiesteho hrdinu a otvorí druhú kuchynku.
+
+Vyhodnotili sme 4 208 výhier na siedmich trasách. Prešlo 777/777 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Ďalej [B7.5g](BACKLOG.md#b7) pre krok „Druhá kuchynka“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.5e · Opakovanie šiesteho boja
 
 [Simulátor](docs/AUDIT_21.md#b75e--opakovanie-šiesteho-boja) po prehre v šiestom boji obnoví pôvodný pokus alebo prepočíta piatu odmenu pre zmenený tím. Remíza automaticky spustí rovnaké rozdanie.

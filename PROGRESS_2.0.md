@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.5f · Výhra nad SAS Necromancerom
+
+[Východisko a9865f61](https://github.com/future255-top/office-nightmare/commit/a9865f6188a6e3ebdb7cc2b2e99583d46235cf99) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75f-sas-a9865f61) · [Pravidlá](docs/BALANS_2.0.md#b75f) · [Audit](docs/AUDIT_21.md#b75f--výhra-nad-sas-necromancerom)
+
+- Vyradení členovia oddychujú. Po víťazstve tím prejde do kuchynky bez ďalšej bežnej odmeny.
+- Vyhodnotili sme 4 208 výhier na siedmich trasách. Prešlo 777/777 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.5g](BACKLOG.md#b7) pre krok „Druhá kuchynka“. Po šiestej výhre overiť oddych všetkých deviatich hrdinov alebo jedno vylepšenie na II. Zachovať prvú kuchynku, získané karty a presné poradie ďalšej zostavy.
+- Iba simulátor a dokumentácia. Testy v Node.js, bez skúšky na telefóne a bez nasadenia.
+
 ## 2026-12-31 · B7.5e · Opakovanie šiesteho boja
 
 [Východisko 404d1538](https://github.com/future255-top/office-nightmare/commit/404d1538bb7ecd3ad34caf2d3bce5e06740b961b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75e-sas-404d1538) · [Pravidlá](docs/BALANS_2.0.md#b75e) · [Audit](docs/AUDIT_21.md#b75e--opakovanie-šiesteho-boja)

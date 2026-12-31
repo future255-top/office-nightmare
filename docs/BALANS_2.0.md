@@ -551,6 +551,14 @@ Ponuky cez `sasRewardsAfterLoss` a náhľad cez `previewSasChange` vychádzajú 
 
 [Merania](AUDIT_21.md#b75e--opakovanie-šiesteho-boja)
 
+## B7.5f
+
+[Vyhodnotenie](simulations/b7-sas-retry.mjs) používa `settleSas(record)` iba po dosiahnutí `victory-pending`. Zostavu a HP prepočíta z posledného víťazného pokusu. Záchrana vychádza zo šiestej pozície trasy. Nový hrdina vstúpi s plným zdravím. Vyradení dostanú polovicu svojho základného maxima zaokrúhlenú nahor, zranenie a povinný oddych. Preživší obnovia polovicu chýbajúcich HP zaokrúhlenú nahor.
+
+Výhra má typ `kitchen`, nula bodov a nula bežných ponúk. Pred vstupom do ďalšieho boja treba uzavrieť rozhodnutie v kuchynke. Predchádzajúca kuchynka a už uplatnené odmeny zostávajú v histórii.
+
+[Merania](AUDIT_21.md#b75f--výhra-nad-sas-necromancerom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

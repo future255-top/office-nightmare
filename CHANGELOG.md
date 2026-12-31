@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.5f · Výhra nad SAS Necromancerom
+
+- Vyradení členovia oddychujú. Po víťazstve tím prejde do kuchynky bez ďalšej bežnej odmeny.
+- [Kontrola](docs/AUDIT_21.md#b75f--výhra-nad-sas-necromancerom) · Vyhodnotili sme 4 208 výhier na siedmich trasách. Prešlo 777/777 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Bez zásahu do hráčskej verzie a bez nasadenia.
+
 ## 2026-12-31 · B7.5e · Opakovanie šiesteho boja
 
 - Po zmene tímu zostávajú staršie odmeny, kuchynka aj zranenia zachované. Návrat z výziev zneplatní staré pokyny.
