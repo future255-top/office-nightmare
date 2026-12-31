@@ -683,6 +683,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78g--tretia-kuchynka)
 
+## B7.9a
+
+[Vstup B7.9a](simulations/b7-corporate-entry.mjs) používa `replayThirdKitchen` a skutočný balíček po všetkých troch zastávkach. Boss má pracovne 192 HP. Pred prvou akciou mieri Ľudská chyba za 18 na najzdravšieho člena, pri zhode na skoršie miesto.
+
+[Merania](AUDIT_21.md#b79a--vstup-do-finále)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

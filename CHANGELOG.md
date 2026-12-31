@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9a · Vstup do finále
+
+- Po deviatej výhre určuje zostava a oddych alebo vylepšenie prvú ruku a cieľ Ľudskej chyby.
+- [Kontrola](docs/AUDIT_21.md#b79a--vstup-do-finále). Na siedmich trasách sme preverili 4 742 štartov a 78 obnovení. Prešlo 888/888 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8g · Tretia kuchynka
 
 - Pri oddychu sa do zostavy môžu vrátiť aj padlí. Pri vylepšení zostáva zachované zdravie aj povinná prestávka padlých.

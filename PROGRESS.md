@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9a · Vstup do finále
+
+[Simulátor](docs/AUDIT_21.md#b79a--vstup-do-finále) prenesie potvrdenú voľbu z tretej kuchynky do boja s Corporate Nightmare.
+
+Na siedmich trasách sme preverili 4 742 štartov a 78 obnovení. Prešlo 888/888 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.9b](BACKLOG.md#b7) pre krok „Karty proti Corporate Nightmare“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8g · Tretia kuchynka
 
 [Simulátor](docs/AUDIT_21.md#b78g--tretia-kuchynka) po deviatej výhre ponúkne oddych všetkých desiatich hrdinov alebo jedno oprávnené vylepšenie na II.

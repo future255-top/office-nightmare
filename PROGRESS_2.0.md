@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9a · Vstup do finále
+
+[Východisko 1ade4442](https://github.com/future255-top/office-nightmare/commit/1ade44422b3b984a5dd29e42143052397cfef911) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79a-corporate-1ade4442) · [Pravidlá](docs/BALANS_2.0.md#b79a) · [Audit](docs/AUDIT_21.md#b79a--vstup-do-finále)
+
+- Po deviatej výhre určuje zostava a oddych alebo vylepšenie prvú ruku a cieľ Ľudskej chyby.
+- Na siedmich trasách sme preverili 4 742 štartov a 78 obnovení. Prešlo 888/888 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9b](BACKLOG.md#b7) pre krok „Karty proti Corporate Nightmare“. Prepojiť karty a ulti s posledným aktérom, presmerovaním a zostatkom energie.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.8g · Tretia kuchynka
 
 [Východisko 60061c7c](https://github.com/future255-top/office-nightmare/commit/60061c7ced038a2496d792afb04b5c0631bb7a12) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78g-hallucination-60061c7c) · [Pravidlá](docs/BALANS_2.0.md#b78g) · [Audit](docs/AUDIT_21.md#b78g--tretia-kuchynka)
