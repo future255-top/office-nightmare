@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.5b](docs/AUDIT_21.md#b75b--karty-proti-sas-necromancerovi) pokračovať [B7.5c](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.5c](docs/AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera) pokračovať [B7.5d](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -134,7 +134,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.5b · Karty proti SAS Necromancerovi](docs/AUDIT_21.md#b75b--karty-proti-sas-necromancerovi) započíta prirážku označenému hrdinovi a umožní zamerať útok aj na samostatný obnovený záznam.
 
-**Ďalej B7.5c · Prvý cyklus SAS Necromancera.** Overiť päť odpovedí bossa, nositeľa makra, spojenie účinkov, vznik záznamov a zhodu avíza s útokom.
+[B7.5c · Prvý cyklus SAS Necromancera](docs/AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera) prehrá prvých päť ťahov šiesteho boja vrátane makra, prirážky, spojenia účinkov a útoku Celkový súčet.
+
+**Ďalej B7.5d · Celý súboj so SAS Necromancerom.** Prehrať opakované cykly a prechod cez 80 HP. Overiť výhru, prehru, remízu a návrat z uloženého priebehu. Zachovať hranice starších záznamov.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

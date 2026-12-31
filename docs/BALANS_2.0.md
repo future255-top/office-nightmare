@@ -527,6 +527,14 @@ SAS Necromancer začína so 160 HP. Prvý útok za 13 mieri na najvyššie aktu�
 
 [Merania](AUDIT_21.md#b75b--karty-proti-sas-necromancerovi)
 
+## B7.5c
+
+[Prvý cyklus B7.5c](simulations/b7-sas.mjs) používa `stepSasCycle` a `replaySas` s verziou `cycleRules`. Koniec ťahu spracuje `resolveBossTurn` raz. Po piatom útoku možno skontrolovať novú ruku, ďalšia akcia je mimo rozsahu tejto verzie. Záznam B7.5b ostáva obmedzený na hranie kariet a ulti bez ukončenia ťahu.
+
+Makro zostáva na pôvodnom hrdinovi aj pri presmerovaní útoku. Ak štít pokryje celú priamu časť druhého útoku, prirážka nevznikne ani pri zranení makrom. Ak nositeľ oboch účinkov prežije tretí aj štvrtý útok, boss obnoví dva záznamy a zameria ho. Inak obnoví jeden a zameria preživšieho s najvyššími HP po útoku. Pred piatym útokom vie hráč znížiť silu útoku zničením záznamov. Druhá fáza sa určuje podľa HP bossa na začiatku ťahu.
+
+[Merania](AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

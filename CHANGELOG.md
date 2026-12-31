@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.5c · Prvý cyklus SAS Necromancera
+
+- Avízo pred piatym útokom zohľadní prežitie označeného hrdinu a každý zničený záznam. Po útoku sa účinky cyklu vymažú.
+- [Kontrola](docs/AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera). Prešlo 9 888 cyklov, 49 440 odpovedí bossa a 195 obnovení z JSON. Prešlo 764/764 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.5b · Karty proti SAS Necromancerovi
 
 - Chýbajúca hodnota zdraží iba bežné karty označeného hrdinu. Zničenie záznamu hneď oslabí Celkový súčet o 6.

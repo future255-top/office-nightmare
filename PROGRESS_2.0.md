@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.5c · Prvý cyklus SAS Necromancera
+
+[Východisko 6ba46815](https://github.com/future255-top/office-nightmare/commit/6ba46815a68452bf5642ca7ce1ad866c70a9a5ef) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75c-sas-6ba46815) · [Pravidlá](docs/BALANS_2.0.md#b75c) · [Audit](docs/AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera)
+
+- Avízo pred piatym útokom zohľadní prežitie označeného hrdinu a každý zničený záznam. Po útoku sa účinky cyklu vymažú.
+- Prešlo 9 888 cyklov, 49 440 odpovedí bossa a 195 obnovení z JSON. Prešlo 764/764 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.5d](BACKLOG.md#b7) pre krok „Celý súboj so SAS Necromancerom“. Prehrať opakované cykly a prechod cez 80 HP. Overiť výhru, prehru, remízu a návrat z uloženého priebehu. Zachovať hranice starších záznamov.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.5b · Karty proti SAS Necromancerovi
 
 [Východisko 352a9969](https://github.com/future255-top/office-nightmare/commit/352a99694a5b504c4f176a72dd0a0c7aedf962e6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75b-sas-352a9969) · [Pravidlá](docs/BALANS_2.0.md#b75b) · [Audit](docs/AUDIT_21.md#b75b--karty-proti-sas-necromancerovi)

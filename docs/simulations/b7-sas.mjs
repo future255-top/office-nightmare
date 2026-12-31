@@ -1,11 +1,13 @@
 import {isDeepStrictEqual as same} from 'node:util'
 import {byId} from './b2-cards.mjs'
-import {cardCost,limits,ultimate} from './b3-abilities.mjs'
+import {cardCost,limits,ultimate,resolveBossTurn} from './b3-abilities.mjs'
 import * as model from './b4/sas.mjs'
 import {castModelCard,canAim} from './b7-model-cards.mjs'
+import {deal} from './b7-trio.mjs'
 import {startSas} from './b7-sas-entry.mjs'
 
 export const rules='B7.5b/sas-cards/model/1'
+export const cycleRules='B7.5c/sas-cycle/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -77,13 +79,29 @@ export function stepSasCard(s,move){
  return {state:next,result:null,hits,price}
 }
 
+function respond(s){
+ const {heroes,opening,result}=resolveBossTurn(s.heroes,model,s.opening,effects(s),
+  {energy:4-s.loan,regen:s.regen})
+ const next=deal(heroes,s.rng,s.heroes.pile,s.discard.concat(s.heroes.hand),!!opening)
+ return {state:{...next,opening,deck:s.deck,outcome:result.outcome,
+  previousHero:null,previousDirect:0},result,hits:[]}
+}
+
+export function stepSasCycle(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
+ if(s.heroes.turn>model.sas.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ if(Array.isArray(move)&&move.length===1&&move[0]==='end')return respond(s)
+ return stepSasCard(s,move)
+}
+
 export function replaySas(record){
- if(record?.rules!==rules||!Array.isArray(record.moves)||
+ if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam SAS')
+ const advance=record.rules===cycleRules?stepSasCycle:stepSasCard
  const initial=sasBattle(startSas(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){
-  const step=stepSasCard(final,move)
+  const step=advance(final,move)
   steps.push(step)
   final=step.state
  }

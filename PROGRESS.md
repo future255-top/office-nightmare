@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.5c · Prvý cyklus SAS Necromancera
+
+[Simulátor](docs/AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera) prehrá prvých päť ťahov šiesteho boja vrátane makra, prirážky, spojenia účinkov a útoku Celkový súčet.
+
+Prešlo 9 888 cyklov, 49 440 odpovedí bossa a 195 obnovení z JSON. Prešlo 764/764 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.5d](BACKLOG.md#b7) pre krok „Celý súboj so SAS Necromancerom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.5b · Karty proti SAS Necromancerovi
 
 [Simulátor](docs/AUDIT_21.md#b75b--karty-proti-sas-necromancerovi) započíta prirážku označenému hrdinovi a umožní zamerať útok aj na samostatný obnovený záznam.
