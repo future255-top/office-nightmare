@@ -1,5 +1,12 @@
 # B5 · História zmien
 
+## 31. 12. 2026 · B5.2b
+
+- [Výpočet návratov](returns.mjs) používa zostavy B3 a prenos K2.9. Uvádza darcov, príjemcov, odpočívajúcich, HP a stropy podľa pozície.
+- [Potvrdenie zostavy](rewards.mjs) zapíše naraz odmeny a jednorazovú platbu. Kontroluje rozpis po načítaní z JSON a odmietne ďalší odpočet.
+- [Desať nových testov](returns.test.mjs) pokrýva 2 310 kombinácií zostáv a výsledkov, hranicu 1 HP, chybné objednávky a [porovnanie s v21](PROGRESS_2.0.md) na rozdaniach 1027 a 1028.
+
+
 ## 31. 12. 2026 · B5.2a
 
 - [Simulátor](rewards.mjs) umožňuje pri novej kampani zapnúť sledovanie HP. Prvá výhra potvrdí obnovu a odmenu v jednom kroku.

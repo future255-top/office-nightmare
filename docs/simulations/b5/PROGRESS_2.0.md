@@ -1,5 +1,76 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.2b · Povinné náhrady a prenos HP
+
+- Východisko vetvy `b5-economy` bolo [5d4536eee1bcd1c15d24c44693cc6d670dbdaea7](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7). Pred zmenami mala [záloha `backup/b5-before-b5-2b-5d4536ee`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-2b-5d4536ee) rovnaké SHA. Všetkých 75 súborov pracovnej kópie sa zhodovalo so stromom GitHubu.
+- [Výber zostavy B3](../b3-parties.mjs) · [Pravidlá K2.9](../../K2_9_KUCHYNKA.md#následky-pádu) · [Výpočet](returns.mjs) · [Potvrdenie](rewards.mjs) · [Testy](returns.test.mjs)
+
+### Vstup do boja s Keeperom vo v21
+
+Na oboch [kontrolných rozdaniach](../../AUDIT_21.md#zrozumiteľnosť-návratu) sme zahrali Hydru postupom `firstTwo`. Poradie HP v stĺpci s výsledkom zodpovedá uvedeným bojovým pozíciám. Šesť trás bez hrateľnej posily má rovnaké hodnoty.
+
+| Rozdanie | Zostava proti Keeperovi | Vstupné HP | Kto odovzdá HP | Kto vynechá boj |
+|---|---|---|---|---|
+| 1027 | Aegis, Chronos, Ember | 24 / 16 / 16 | Aegis a Ember po 2 pre Chronosa | Nikto |
+| 1027 | Aegis, Elixir, Ember | 26 / 34 / 18 | Nikto | Chronos |
+| 1028 | Aegis, Chronos, Ember | 24 / 9 / 14 | Chronos po 4 pre Aegis a Ember | Nikto |
+| 1028 | Elixir, Chronos, Ember | 32 / 15 / 14 | Elixir a Chronos po 2 pre Ember | Aegis |
+| 1028 | Aegis, Chronos, Elixir | 24 / 15 / 32 | Chronos a Elixir po 2 pre Aegis | Ember |
+
+- Na rozdaní 1027 mala pôvodná trojica po Hydre 4 / 0 / 7 HP. Obnova nastavila ciele 26 / 16 / 18. Pri nútenom návrate tvorí Chronosových 16 HP jeho vlastných 12 a darované 4.
+- Na rozdaní 1028 prežil jediný Chronos s 2 HP. Po obnove mal 17 HP. Pri dvoch návratoch dal 8 HP. S Elixir stačil jediný návrat a každý z oboch darcov dal 2 HP. Odpočívajúcemu zostáva cieľová obnova aj strop zranenia.
+- Pri všetkých siedmich prvých záchranách sme porovnali povolené zostavy s [kampaňou v21](../../../v2/campaign/path.mjs). Získali sme celkovo 15 prípustných zostáv naprieč trasami a rozdaniami. Prešlo 126 vylepšení II a 112 konkrétnych výmen. Všetkých 238 náhľadov a potvrdení sa zhodlo. HP a stropy pri vstupe aj HP pri [opakovaní](../../../v2/live/combat.mjs) súhlasia s v21. Ide o varianty dvoch rozdaní. Výsledky nemerajú úspešnosť hráčov.
+
+### Overenie pravidiel
+
+Pre každú veľkosť družiny od 3 do 10 sme vyskúšali všetkých sedem neprázdnych kombinácií preživších pôvodnej trojice a všetky trojice z dostupných hrdinov. Nezávislé očakávanie vychádza z počtu padlých zníženého o počet náhradníkov, najmenej však nula.
+
+| Výsledok | Počet kombinácií |
+|---|---:|
+| Bez núdzového návratu | 1 338 |
+| Jeden návrat za 4 HP | 9 |
+| Dva návraty spolu za 8 HP | 3 |
+| Neprípustná zostava | 960 |
+| Spolu | 2 310 |
+
+Pri 12 prípadoch s platbou prešlo všetkých 6 poradí pozícií, spolu 72 kontrol. Syntetický príklad darcu so 4 HP overil minimum 1 HP a rozdelenie dostupných 3 HP medzi dvoch príjemcov v poradí pozícií. Pri ďalšom príklade darca s 1 HP neodovzdal nič. Príjemca dostal len príspevok druhého darcu. Bežná obnova účastníkov na týchto rozdaniach neviedla k nedostatku HP.
+
+### Použitie v simulátore
+
+Príklad z priečinka B5 v režime ESM pre bodový variant so šetrením oboch bodov.
+
+```js
+import {createRewards, withHealth, applyBattle, prepareTeam} from './rewards.mjs'
+
+const start = withHealth(createRewards(1, 'points'))
+const event = {type: 'confirm', campaignNo: 1, boss: 1, seed: 1028,
+  participants: ['aegis', 'chronos', 'ember'], outcome: 'win'}
+const {state} = applyBattle(start, event, {life: [0, 2, 0], rescued: 'elixir'})
+const req = {campaignNo: 1, boss: 1, team: ['elixir', 'chronos', 'ember'], roster: 'v21'}
+const view = prepareTeam(state, {...req, type: 'preview'})
+const paid = prepareTeam(state, {...req, type: 'confirm'})
+// view.state.health.chronos.hp === 17
+// paid.state.health.chronos.hp === 15
+// paid.state.points === 2
+```
+
+- `roster` vyberá dostupnosť postáv nezávisle od režimu odmien. Predvolený `model` počíta aj s odomknutými pracovnými profilmi. Vo `v21` smie pred Keeperom zastupovať len Elixir. Ak bola na rozdaní 1027 zachránená Oracle, v modeli nahradí Chronosa bez platby. Vo v21 sa Chronos musí vrátiť. Po Keeperovi v21 ďalší boj neponúka.
+- `result.rows` ukazuje podľa ID a poradia pozícií cieľ obnovy, odovzdané a prijaté HP, výsledok a strop. `emergency` obsahuje nútené návraty a `rest` povinne odpočívajúcich. Pri náhľade sa stav nemení.
+- Do `orders` možno vložiť objednávky z `rewardOptions` pre tú istú zostavu. Pri okamžitej voľbe vyžaduje potvrdenie jednu odmenu, ak je dostupná. Pri bodoch sa dá šetriť alebo nakupovať. Pre nákupy treba najprv otvoriť obchod cez `openShop`. Chyba v ľubovoľnej objednávke zruší celý krok vrátane prenosu HP. Vo výpočte K2.9 pre bežnú zastávku slúži `II` iba na výber vetvy bez liečenia. Skutočnú odmenu určuje evidencia B5.
+- Potvrdenie uloží `entry` so zostavou a `transfer` s rozpisom HP. Pri obnove z JSON sa prenos prepočíta z pôvodných cieľov a skontroluje oproti zaplateným HP. Neplatný doklad sa odmietne. Dvojité potvrdenie, opakovanie, prehra a remíza zachovajú zaplatený stav. Ďalšia prvá výhra vyžaduje správneho bossa a rovnaké pozície. Potom sa zámok uvoľní. Pri povinnej platbe nemožno preskočiť potvrdenie priamo na ďalšiu výhru.
+- Vstup do kuchynky ani finále tento krok nespoplatňuje. Voľbu v kuchynke overí B5.2c. Návrat do Medzičasu po prehre a zmenu už potvrdenej zostavy preverí B5.3.
+
+### Kontroly z koreňa repozitára
+
+| Príkaz v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/*.test.mjs` | 56/56 vrátane 10 nových testov |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej odmeny, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Bez zmien klienta, živého balansu a nasadenia.
+
+
 ## 31. 12. 2026 · B5.2a · Obnova HP a zranenia
 
 - Vstup na vetve `b5-economy` bol [55b4e0df156f90082bb728a9a07eba704f9bb8ab](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab). Pred úpravami ukazovala [záloha `backup/b5-before-b5-2a-55b4e0df`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-2a-55b4e0df) na rovnaký commit. Kontrolné súčty 73 súborov pracovnej kópie sa zhodovali s GitHubom.

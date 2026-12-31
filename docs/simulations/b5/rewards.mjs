@@ -5,6 +5,7 @@ import {kitchenAfter} from '../k29-injury.mjs'
 import {byId, cardsForHero} from '../b2-cards.mjs'
 import {eligiblePoints, pendingChoice, validPolicy} from './eligibility.mjs'
 import {initialHealth, validHealth, recoverVictory} from './recovery.mjs'
+import {ordersMatch, returnPlan, sameSlots, validEntry} from './returns.mjs'
 
 const validCampaign = n => Number.isSafeInteger(n) && n > 0
 const validMode = mode => mode === 'choice' || mode === 'points'
@@ -56,6 +57,8 @@ function readState(state) {
   if (shopping) fields.push('shop')
   const tracking = state != null && Object.hasOwn(state, 'health')
   if (tracking) fields.push('health')
+  const locked = state != null && Object.hasOwn(state, 'entry')
+  if (locked) fields.push('entry', 'transfer')
   if (state?.mode === 'choice' && Object.hasOwn(state, 'claims')) {
     if (!Array.isArray(state.claims)) return null
     fields.push('claims')
@@ -75,7 +78,13 @@ function readState(state) {
   }
   if (tracking && !validHealth(state.health, wins)) return null
   const book = shopping || mode === 'choice' ? replayPurchases(state, total) : {points: total}
-  return book && book.points === state.points ? book : null
+  if (!book || book.points !== state.points) return null
+  if (locked) {
+    if (!validEntry(state)) return null
+    if (mode === 'choice' && pendingChoice(book) !== null &&
+        listOptions(state, state.entry.team, book).options.length) return null
+  }
+  return book
 }
 
 export function applyBattle(state, event, report) {
@@ -97,6 +106,19 @@ export function applyBattle(state, event, report) {
   // economic fields in wins, keeping old shop and claim replays unchanged.
   const recovery = next.health && recoverVictory(next.health, event, report)
   if ((next.health || report !== undefined) && !recovery) return skip('invalid-report')
+  const last = next.wins.at(-1)
+  if (next.entry) {
+    if (boss !== next.entry.boss + 1 || !sameSlots(participants, next.entry.team)) {
+      return skip('entry-mismatch')
+    }
+    delete next.entry
+    delete next.transfer
+  } else if (next.health && last?.kind === 'ordinary') {
+    // Standalone recovery studies may supply an unpaid, legal party only
+    // when it needs no transfer. Never let a win bypass a forced payment.
+    const plan = returnPlan(next, participants, 'model')
+    if (!plan || plan.emergency.length) return skip('team-required')
+  }
   const result = firstWin(next.mode, boss)
   next.wins.push({campaignNo, boss, seed, participants: [...participants], ...result})
   next.points += result.points
@@ -110,7 +132,7 @@ export function applyBattle(state, event, report) {
 // Attach the III unlock and savings rules to an unspent B5.1a run.
 // A choice is not currency. Opening a second shop would erase prior costs.
 export function openShop(state, unlock, policy = 'origin') {
-  if (!readState(state) || state.mode !== 'points' || state.shop || !validUnlock(unlock) || !validPolicy(policy)) {
+  if (!readState(state) || state.mode !== 'points' || state.shop || state.entry || !validUnlock(unlock) || !validPolicy(policy)) {
     throw new TypeError('Expected an unspent points campaign, tier III rule and savings policy')
   }
   return {...structuredClone(state), shop: {unlock, policy, orders: []}}
@@ -127,6 +149,7 @@ function transact(state, order, type, choice, boss) {
   if (!book) return {state: null, result: null, reason: 'invalid-state'}
   const next = structuredClone(state)
   const skip = reason => ({state: next, result: null, reason})
+  if (state.entry) return skip('team-locked')
   if (choice) {
     const pending = state.mode === 'choice' ? pendingChoice(book) : null
     if (pending === null) return skip('no-choice')
@@ -158,6 +181,11 @@ export function claimChoice(state, boss, order, type) {
 export function rewardOptions(state, team) {
   const book = readState(state)
   if (!book?.slots || !validTeam(team)) throw new TypeError('Invalid reward state or team')
+  if (state.entry) return {boss: null, options: [], available: {}, reason: 'team-locked'}
+  return listOptions(state, team, book)
+}
+
+function listOptions(state, team, book) {
   const choice = state.mode === 'choice'
   const boss = choice ? pendingChoice(book) : null
   const options = []
@@ -186,4 +214,45 @@ export function rewardOptions(state, team) {
   const reason = options.length ? 'available' :
     !choice && state.points === 0 ? 'insufficient-points' : 'no-eligible-card'
   return {boss, available, options, reason}
+}
+
+// Confirm the party, any orders for this stop and the HP transfer together.
+// All work is staged on copies. A late invalid order cancels the entire batch.
+export function prepareTeam(state, request) {
+  if (!readState(state)) return {state: null, result: null, reason: 'invalid-state'}
+  const skip = reason => ({state: structuredClone(state), result: null, reason})
+  if (!request || typeof request !== 'object' || Array.isArray(request) ||
+      Object.keys(request).some(k => !['type', 'campaignNo', 'boss', 'team', 'roster', 'orders'].includes(k))) {
+    return skip('invalid-request')
+  }
+  const {type, campaignNo, boss, team, roster = 'model', orders = []} = request
+  if (!['preview', 'confirm'].includes(type) || !Array.isArray(orders)) return skip('invalid-request')
+  if (campaignNo !== state.campaignNo) return skip('campaign-mismatch')
+  const last = state.wins.at(-1)
+  if (!last || boss !== last.boss) return skip('stale-win')
+  if (last.kind !== 'ordinary') return skip(last.kind === 'finale' ? 'campaign-ended' : 'kitchen')
+  if (!state.health) return skip('health-required')
+  if (state.entry) return skip('team-locked')
+  const plan = returnPlan(state, team, roster)
+  if (!plan) return skip('unavailable-team')
+  if (!ordersMatch(state, team)) return skip('order-team-mismatch')
+
+  let next = structuredClone(state)
+  const purchases = []
+  const choice = state.mode === 'choice'
+  for (const order of orders) {
+    if (!sameSlots(order?.team, team)) return skip('order-team-mismatch')
+    const step = transact(next, order, 'confirm', choice, boss)
+    if (!step.result) return skip(step.reason)
+    purchases.push(step.result)
+    next = step.state
+  }
+  const needsChoice = choice && rewardOptions(next, team).options.length > 0
+  const result = {...plan, purchases, points: next.points, needsChoice}
+  if (type === 'preview') return {state: structuredClone(state), result, reason: 'preview'}
+  if (needsChoice) return skip('choice-required')
+  next.entry = {boss, roster, team: [...team]}
+  next.transfer = plan.rows.map(({id, before, give, receive}) => ({id, before, give, receive}))
+  for (const {id, hp} of plan.rows) next.health[id].hp = hp
+  return {state: next, result, reason: 'team-confirmed'}
 }

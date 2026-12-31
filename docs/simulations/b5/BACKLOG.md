@@ -9,7 +9,7 @@
 ## Ďalšie kroky
 
 - [x] **B5.2a** Overená jednorazová obnova polovice chýbajúcich HP, strop zranenia 75 %, správanie v rezerve a odstránenie zranenia po prežití víťazstva. [Výsledky](PROGRESS_2.0.md).
-- [ ] **B5.2b** Overiť povinné náhrady a jednorazový prenos 4 HP pri nútenom návrate. Prehrať rozdania 1027 a 1028 podľa [auditu](../../AUDIT_21.md#keeper-po-vyradení-hrdinu).
+- [x] **B5.2b** Overené povinné náhrady a jednorazový prenos 4 HP za nútený návrat. Rozdania 1027 a 1028 zodpovedajú v21. [Výsledky](PROGRESS_2.0.md) · [Audit](../../AUDIT_21.md#keeper-po-vyradení-hrdinu).
 - [ ] **B5.2c** Overiť voľbu oddychu alebo vylepšenia v kuchynke po 3., 6. a 9. výhre bez ďalšej bežnej odmeny.
 - [ ] **B5.3** Overiť návrat po prehre, opakovanie, zmenu zostavy, Medzičas, výzvy a menu. Skontrolovať zmenu posledného vylepšenia do ďalšieho víťazstva bez straty alebo duplikácie bodov, zdravia, rozdaní a nárokov.
 

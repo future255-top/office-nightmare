@@ -1,5 +1,14 @@
 # B5 · Postup simulácie Medzičasu
 
+## 31. 12. 2026 · B5.2b overený na vetve `b5-economy`
+
+[Simulátor](rewards.mjs) preverí náhrady a pri potvrdení uzamkne zostavu, odmeny aj [jednorazový prenos HP](returns.mjs). Každý nútený návrat vyžaduje 4 HP z cieľovej obnovy. Náhľad je bezplatný a opakovanie zachová už zaplatený stav.
+
+Na rozdaní 1027 môže Elixir nahradiť Chronosa bez prenosu. Na rozdaní 1028 vstupuje Chronos po obnove zo 17 HP s 9 HP bez náhrady alebo s 15 HP s Elixir. Všetkých 238 variantov odmeny a zostavy súhlasilo s v21. [Výsledky](PROGRESS_2.0.md) · [Testy](returns.test.mjs)
+
+**Nasleduje B5.2c.** Overiť oddych alebo jedno vylepšenie v kuchynke po 3., 6. a 9. výhre. [Úlohy](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+
+
 ## 31. 12. 2026 · B5.2a overený na vetve `b5-economy`
 
 [Obnova zdravia](recovery.mjs) používa pravidlá K2.9 a pôvodné maximá B1. Pri prvej výhre [simulátor](rewards.mjs) spoločne zapíše odmenu a obnovu HP. Sleduje zranenie aj v rezerve. Zranenému, ktorý osobne prežije víťazstvo, vráti pôvodný strop.
