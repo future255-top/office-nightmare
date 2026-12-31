@@ -1230,6 +1230,24 @@ node docs/simulations/b7-sas-entry-check.mjs
 
 Prešlo 4 944 vstupov do šiesteho boja a opätovná kontrola 5 904 vstupov do piateho. Prešlo 743/743 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.4d2 · Porovnanie kariet a ulti
+
+[Výpočet](simulations/b7-query-options.mjs) · [Testy](simulations/b7-query-options.test.mjs) · [Kontrola](simulations/b7-query-options-check.mjs)
+
+Funkcia `queryMoves(state)` vráti prípustné rozhodnutia pred ukončením ťahu. Výber používa rovnaké pravidlá ako kontrolné stratégie. `compareQuery(state)` porovná zdravie po liečení, skutočný rozdiel v zdraví bossa, počet kariet a energiu na nasledujúci ťah. Ak sa niektorá možnosť skončí výhrou, prehrou alebo remízou, rozdiel ďalšieho rozdania nemá hodnotu. Predpoveď posudzuje jedinú ďalšiu akciu. Aj keď každá jednotlivá akcia vedie po ukončení ťahu k prehre, kombinácia viacerých kariet môže stále vyhrať.
+
+Na rozdaní 47 pri DELETE ochráni Validácia dát na Aurore 8 HP aj jednu kartu. Rovnaká karta na inom členovi tímu odobratiu nezabráni. Pri ROLLBACK môže druhý zásah za 5 HP znížiť výsledné zdravie bossa o 10 HP oproti ukončeniu ťahu, pretože preruší aj obnovu predchádzajúcich 5 HP.
+
+Na 5 912 vstupoch sme v prvých troch rukách porovnávali každú voľbu zvlášť. Medzi rukami sme ťah ukončili bez zahrania karty. V 1 794 rukách sme dostupné voľby navyše porovnali so samostatným skúšaním príkazov priamo v boji. V dávke bolo 39 typov kariet. Dodatok vyžaduje aktívnu kliatbu a má vlastný test po zahraní prvej karty. Overenie všetkých 40 kariet používa `node docs/simulations/b7-query-cards-check.mjs`.
+
+V 17 736 rukách sa zhodovalo 120 470 možností vrátane 3 109 prípadov s väčšou ďalšou rukou. Prešlo 747/747 testov simulátora, 198/198 testov hry a tri kontroly kampane. Výsledky sa týkajú simulátora. Hrateľná verzia ostáva bez zmien.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-query-options.test.mjs
+node docs/simulations/b7-query-options-check.mjs
+```
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

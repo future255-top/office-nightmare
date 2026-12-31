@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4d2 · Porovnanie kariet a ulti
+
+[Východisko 1fa93288](https://github.com/future255-top/office-nightmare/commit/1fa93288f59512b2246b569184e5e36ae9c4dbb7) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74d2-options-1fa93288) · [Kontrola](docs/AUDIT_21.md#b74d2--porovnanie-kariet-a-ulti)
+
+- Simulátor vyhodnotí dostupné karty, voľby cieľa a ulti proti okamžitému ukončeniu ťahu. Zapojí aj cenu karty po zľave a následok prerušeného liečenia.
+- V 17 736 rukách sa zhodovalo 120 470 možností vrátane 3 109 prípadov s väčšou ďalšou rukou. Prešlo 747/747 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Aktívny plán ostáva 16/52. Ďalší krok určuje [B7](BACKLOG.md#b7). Testy v Node.js, bez zmien hráčskeho profilu a bez nasadenia.
+
 ## 2026-12-31 · B7.5a · Vstup do šiesteho boja
 
 [Východisko 2a0893b2](https://github.com/future255-top/office-nightmare/commit/2a0893b289c571a3fa5bcb3477ddeaf7c9034bfb) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75a-sas-2a0893b2) · [Pravidlá](docs/BALANS_2.0.md#b75a) · [Audit](docs/AUDIT_21.md#b75a--vstup-do-šiesteho-boja)

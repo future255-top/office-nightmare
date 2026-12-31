@@ -122,6 +122,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.4d1 · Predpoveď útokov Query Architecta](docs/AUDIT_21.md#b74d1--predpoveď-útokov-query-architecta) · Pri piatom bossovi možno preveriť následok jednej akcie a okamžitého ukončenia ťahu. Predpoveď rozlíši zablokovanie DELETE, liečenie pri ROLLBACK aj zásah dvoch hrdinov pri INNER JOIN.
 
+[B7.4d2 · Porovnanie kariet a ulti](docs/AUDIT_21.md#b74d2--porovnanie-kariet-a-ulti) · Simulátor vyhodnotí dostupné karty, voľby cieľa a ulti proti okamžitému ukončeniu ťahu. Zapojí aj cenu karty po zľave a následok prerušeného liečenia.
+
 [B7.4e · Opakovanie piateho boja](docs/AUDIT_21.md#b74e--opakovanie-piateho-boja) po prehre umožní opakovanie, zmenu zostavy alebo návrat cez menu a výzvy. Remíza hneď obnoví rovnaký boj.
 
 [B7.4f · Výhra nad Query Architectom](docs/AUDIT_21.md#b74f--výhra-nad-query-architectom) po výhre nad Query Architectom obnoví zdravie tímu a oslobodí piateho hrdinu podľa trasy.

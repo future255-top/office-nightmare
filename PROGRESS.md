@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4d2 · Porovnanie kariet a ulti
+
+[Simulátor](docs/AUDIT_21.md#b74d2--porovnanie-kariet-a-ulti) · Simulátor vyhodnotí dostupné karty, voľby cieľa a ulti proti okamžitému ukončeniu ťahu. Zapojí aj cenu karty po zľave a následok prerušeného liečenia.
+
+V 17 736 rukách sa zhodovalo 120 470 možností vrátane 3 109 prípadov s väčšou ďalšou rukou. Prešlo 747/747 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## 2026-12-31 · B7.5a · Vstup do šiesteho boja
 
 [Simulátor](docs/AUDIT_21.md#b75a--vstup-do-šiesteho-boja) vyberie piatu odmenu, pripraví prvú ruku proti SAS Necromancerovi a určí cieľ Opakovaného výpočtu.

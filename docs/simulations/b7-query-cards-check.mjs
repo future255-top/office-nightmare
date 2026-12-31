@@ -3,26 +3,14 @@ import {pathToFileURL} from 'node:url'
 import {cards} from './b2-cards.mjs'
 import {cardRecord} from './b2-card-audit.mjs'
 import {cardCost,canUseUltimate} from './b3-abilities.mjs'
+import {movesFor} from './b7-query-options.mjs'
 import {queryBattle,queryIntent,stepQueryCard} from './b7-query.mjs'
 import {checkQuery} from './b7-query-entry-check.mjs'
 import {prepareQuery} from './b7-query-entry.mjs'
 import {reserves,reserveEntry} from './b7-query-fixture.mjs'
 
+export {movesFor}
 const byKey=new Map(cards.map(c=>[c.key,c]))
-export function movesFor(s,key){
- const h=s.heroes
- if(cardCost(h,key)>h.energy)return []
- const card=byKey.get(key)
- if(key==='Oracle-3')return h.hand.filter(k=>k!==key).map(k=>[key,k])
- if(key==='Hex-3'&&h.turn>h.curseUntil)return []
- if(card.effect==='scry'){
-  const n=cardRecord(card.id,s.deck.find(c=>c.key===key).tier).value
-  return h.pile.slice(0,n).map((_,i)=>[key,i])
- }
- if(card.target==='ally')return h.team.flatMap((t,i)=>t.hp?[[key,i]]:[])
- return [[key]]
-}
-
 export function choose(s,last=false){
  const h=s.heroes
  const i=h.team.findIndex(t=>canUseUltimate(h,t.id))

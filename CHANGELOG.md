@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4d2 · Porovnanie kariet a ulti
+
+- Simulátor vyhodnotí dostupné karty, voľby cieľa a ulti proti okamžitému ukončeniu ťahu. Zapojí aj cenu karty po zľave a následok prerušeného liečenia.
+- [Overenie](docs/AUDIT_21.md#b74d2--porovnanie-kariet-a-ulti) · V 17 736 rukách sa zhodovalo 120 470 možností vrátane 3 109 prípadov s väčšou ďalšou rukou. Bez nasadenia.
+
 ## 2026-12-31 · B7.5a · Vstup do šiesteho boja
 
 - Piaty a šiesty boj používajú spoločný výber odmeny. Zostávajú zachované aj staršie zranenia, výmeny kariet a predchádzajúce vylepšenia.
