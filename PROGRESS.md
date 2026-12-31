@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Príprava B4.2 · Keeper pri 68 HP
+
+Overili sme [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza). Upozornenie „Útok +3 od ďalšieho ťahu“ sa zobrazí pri poklese na polovicu zdravia. Obnovenie použije silu platnú pri začiatku ťahu. V 6 500 kontrolných bojoch s Keeperom sa oproti pôvodnej verzii zhodovali všetky akcie, ciele aj konečné stavy. Zmena ostáva bez nasadenia.
+
+[B4](BACKLOG.md#b4) ostáva otvorený. Pripraviť záznamy ťahov Hydry a Keepera pre porovnanie s B4.1. Zachytiť stav pri avíze, poradie akcií, ciele a výsledok zásahu. Na samostatných vetvách sú overené [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) s ôsmimi bossmi a [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab) s pravidlami šetrenia odmien.
+
 ## 2026-12-31 · Príprava B4.2 · Náhľad zásahu
 
 [Kontrola na šiestich rozdaniach](docs/AUDIT_21.md#náhľad-zásahu) porovnala predpoveď s 50 830 výsledkami akcií. V detaile karty aj ulti vidno budúci zámer bossa. Pri ťuknutí na avízo bez výberu vidno účinok okamžitého ukončenia ťahu. Ochrana dát zohľadňuje aj prerušenie a horenie. Bez zmeny balansu a bez nasadenia.

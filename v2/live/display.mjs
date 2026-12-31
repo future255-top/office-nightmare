@@ -1,5 +1,5 @@
 import {explain,paintGuide,offerGuide,fallenBossLabel} from './guide.mjs'
-import {attackHeader} from './forecast.mjs'
+import {attackHeader,phaseBox,phaseNotice} from './forecast.mjs'
 import {healthFrame,columns,vitality,bossInsignia} from './health.mjs'
 import {ribbon} from '../../docs/simulations/k27-cards.mjs'
 import {register} from './ambient.mjs'
@@ -88,7 +88,10 @@ function boss(g,s,a,hp,ward,fx){
  if(hp>0){text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165)}
  else text(fallenBossLabel(s),1344,38,23,'#ffe599',167)
  g.restore()
+}
+function status(g,s,notice){
  if(s.fire.length)block(g,978,83,166,43,'Oheň  '+s.fire.join(' + '))
+ if(notice)block(g,...phaseBox,notice)
 }
 export function prepared({floor,rig,packed}){
  const tile=([x,y,w,h,u,v])=>g=>g.drawImage(rig,u,v,w,h,x,y,w,h)
@@ -117,9 +120,10 @@ export function display(make,Path,art,layers){
  const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
  v.scale(plate.width/W,plate.height/H)
  let last=null
- const header=(s,a,hp,ward,fx)=>{
+ const header=(s,a,hp,ward,fx,notice)=>{
   v.drawImage(art.floor,0,0,W,79,0,0,W,79)
   boss(v,s,a,hp,ward,fx)
+  status(v,s,notice)
  }
  // A lifted card reaches above the tray into the boss-specific floor.
  // Both full and clipped redraws must use the same floor at that seam.
@@ -130,7 +134,7 @@ export function display(make,Path,art,layers){
    v.save();v.clip(cut);v.drawImage(art.floor,0,0);v.restore()
   }
  }
- function hud(ui,s,hp,ward){
+ function hud(ui,s,hp,ward,notice){
   const {ctx:{a},key,ult,run}=ui
   const r=run.reward
   const group=groupFor(ui.ctx),{order,pos}=group
@@ -149,7 +153,9 @@ export function display(make,Path,art,layers){
    return
   }
   backdrop(s)
+  const tip=explain(ui)
   captions(v,ids);boss(v,s,a,hp,ward,ui.fx);bars(v,sort(s.life),sort(a.life),ids)
+  if(tip||!ui.info||ui.fx)status(v,s,notice)
   const target=selectionTarget(ui)
   guardUI(v,order.map(i=>s.life[i]?s.sh[i]:0),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
   const m=gauge(a,s)
@@ -172,7 +178,6 @@ export function display(make,Path,art,layers){
    v.save();v.fillStyle='#020c1bc2';v.fillRect(0,705,W,233);v.restore()
   }
   if(s.loan)block(v,1385,606,234,64,'Ďalší ťah  −1 ⚡')
-  const tip=explain(ui)
   if(tip)paintGuide(v,tip)
   else if(ui.info&&!ui.fx)block(v,459,86,754,75,...ui.info)
  }
@@ -191,8 +196,7 @@ export function display(make,Path,art,layers){
   v.restore()
  }
  let previousPulse=null
- function animate(ui,s,hp,t){
-  const current=ui.run.reward?null:healthFrame(ui.fx,t,ui.reduced)
+ function animate(ui,s,hp,current){
   if(!current&&!previousPulse)return false
   const {a}=ui.ctx
   const bossBar=g=>vitality(g,829.5,53,hp,s.b?136:80,4,current?.[3])
@@ -219,6 +223,8 @@ export function display(make,Path,art,layers){
   }
   const {run,fx:a,reduced}=ui
   const {state:s,hp,ward}=visibleState(run,a,t)
+  const health=run.reward?null:healthFrame(a,t,reduced)
+  const notice=phaseNotice(ui.ctx.a,s,hp,health)
   // The combat state is immutable between actions. A boss hit changes
   // only the top strip. The hand is not redrawn on impact or at idle.
   // An insufficient-energy notice queued during a spell first becomes
@@ -229,28 +235,33 @@ export function display(make,Path,art,layers){
   const partial=!invalid&&last.s!==s&&a&&a===last.fx&&!a.strike&&!ui.key&&ui.ult===null&&
    !run.reward&&sameTray(last.s,s)
   const changed=invalid||last.s!==s&&!partial
-  const hit=!changed&&(partial||hp!==last.hp||ward!==last.ward)
+  const hit=!changed&&(partial||hp!==last.hp||ward!==last.ward||notice!==last.notice)
   if(changed){
    const friends=['team','ally'].includes(selectionTarget(ui))
    const local=last&&last.s===s&&last.ctx===ui.ctx&&last.field===ui.ctx.field&&
     !run.reward&&!last.reward&&ui.ult===null&&last.ult===null&&last.friends===friends&&
     (!info||info[2])&&(!last.info||last.info[2])&&last.hp===hp&&last.ward===ward&&
-    !ui.ctx.field&&!over(s)&&!s.loan&&last.fx===a
+    !ui.ctx.field&&!over(s)&&!s.loan&&last.fx===a&&last.notice===notice
    v.save()
    if(local)refocus(ui,s)
-   else hud(ui,s,hp,ward)
+   else hud(ui,s,hp,ward,notice)
    v.restore()
-   last={s,hp,ward,fx:a,friends,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
+   last={s,hp,ward,notice,fx:a,friends,ctx:ui.ctx,field:ui.ctx.field,key:ui.key,ult:ui.ult,info,next:ui.next,reward:run.reward}
   }else if(hit){
    v.save();v.beginPath();v.rect(0,0,W,79)
    if(partial&&!same(last.s.fire,s.fire)){
     v.clearRect(970,80,183,55)
     v.rect(970,80,183,55)
    }
-   v.clip();header(s,ui.ctx.a,hp,ward,a);v.restore()
-   last.s=s;last.hp=hp;last.ward=ward
+   if(last.notice!==notice){
+    const [x,y,w,h]=phaseBox
+    v.clearRect(x-3,y-3,w+6,h+6)
+    v.rect(x-3,y-3,w+6,h+6)
+   }
+   v.clip();header(s,ui.ctx.a,hp,ward,a,notice);v.restore()
+   last.s=s;last.hp=hp;last.ward=ward;last.notice=notice
   }
-  const pulse=animate(ui,s,hp,t)
+  const pulse=animate(ui,s,hp,health)
   // Fixed small overlays are an optimisation for the default camera only.
   const movable=!!a?.field
   if(!run.reward)actors(g,s,a,t,time,reduced,selectionTarget(ui),!!layers&&!movable,ui.ctx)

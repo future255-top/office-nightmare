@@ -1,5 +1,5 @@
 import {explain,offerGuide,fallenBossLabel} from './guide.mjs'
-import {attackHeader} from './forecast.mjs'
+import {attackHeader,phaseBox,phaseNotice} from './forecast.mjs'
 import {healthFrame} from './health.mjs'
 import {groupFor,feetAt,liftAt,profile,bossShift,home} from './space.mjs'
 import {imageLabels} from './lettering.mjs'
@@ -115,7 +115,7 @@ export function imageBoard(root,art,book){
   if(tip.forecast)lines.push(tip.forecast)
   text(x,165-extra,310,252+extra,[...lines,tip.prompt].join('\n'),21,'guide19')
  }
- function hud(view,s,hp,ward){
+ function hud(view,s,hp,ward,notice){
   const {run,key,ult,ctx:{a}}=view,r=run.reward
   ui.replaceChildren();bars.length=0;moving=false
   const life=r?(r.prize?r.healed:r.before):s.life
@@ -147,7 +147,6 @@ export function imageBoard(root,art,book){
    text(1033,0,119,38,'◆ '+ward,25)
    text(795+dx,209+dy,196,138,'',12,'ward142')
   }
-  if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
   counter=null
   if(target==='boss')text(489+dx,357+dy,685,65,'',12,s.b?'ring142 foe142':'ring142 foe142 emerald20')
   team.forEach((hero,i)=>{
@@ -178,6 +177,10 @@ export function imageBoard(root,art,book){
   guide(tip)
   if(s.loan)text(1371,606,254,64,'Ďalší ťah  −1 ⚡',23)
   if(!tip&&view.info&&!view.fx)text(414,83,844,116,view.info.join('\n'),23)
+  else{
+   if(s.fire.length)text(986,84,184,47,'Oheň '+s.fire.join('+'),24)
+   if(notice)text(...phaseBox,notice,24)
+  }
  }
  function simple(a){
   const enemy=a.owner<0,ultimate=a.code?.startsWith('!')
@@ -251,9 +254,10 @@ export function imageBoard(root,art,book){
    enemy.style.transform='translateY('+u*(s.b?7:29)+'%) rotate('+u*(s.b?8:-4)+'deg)'
    enemy.style.filter=hot?'sepia(.44) saturate(2) hue-rotate(-27deg) drop-shadow(0 0 .65cqw red)':''
   }
-  const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,hp,ward,s.sh,s.life,s.e,s.fire,view.reduced])
-  if(stamp!==key){stamp=key;hud(view,s,hp,ward)}
   const pulse=healthFrame(fx,t,view.reduced)
+  const notice=phaseNotice(view.ctx.a,s,hp,pulse)
+  const key=JSON.stringify([view.seq,view.next,view.key,view.ult,view.info,run.reward,s===run.s,s.turn,hp,ward,notice,s.sh,s.life,s.e,s.fire,view.reduced])
+  if(stamp!==key){stamp=key;hud(view,s,hp,ward,notice)}
   if(!run.reward&&(moving||pulse)){
    bars.forEach(({n,hp,max},i)=>{
     const value=pulse?.[i]?.value??hp

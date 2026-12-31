@@ -16,7 +16,9 @@ Doplnili sme [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu
 
 [Náhľad zásahu](docs/AUDIT_21.md#náhľad-zásahu) na vývojovej vetve rozlišuje útok pri ukončení ťahu a po vybranej schopnosti. Ťuknutie na avízo pri prázdnom výbere ukazuje straty HP po štítoch a hroziaci pád. Pri výbere cieľa ešte chýba porovnanie strát pre každú možnosť. Tieto zmeny nie sú v súkromnej 21.0.
 
-**Súbežná práca.** Hlavný chat preverí avízo pri zmene fázy Keepera a po obnove. Na vetve druhého chatu pri [B4.1f.1](https://github.com/future255-top/office-nightmare/commit/359582a33c05845501ec3614b99a44735e4a27ef) prešlo 103/103 testov šiestich bossov. Na vetve tretieho chatu pri [B5.1a](https://github.com/future255-top/office-nightmare/commit/7f13cf2d75e9fdaa09c3e98bc2eeca8d4a1b4106) prešlo 13/13 testov odmien. Ďalšie sú nákupy B5.1b. Vetvy zostávajú samostatné. Stav aktívneho plánu ostáva 10/50.
+Na rozdaní 6 sme overili [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza). Pri poklese zo 69 na 68 HP sa zobrazí upozornenie. Aktuálny Nadčas za 5 každému sa nezosilní ani po obnovení pozície. V ďalšom ťahu je Posledný podpis za 11 každému a ďalších 8 držiteľovi. Oprava je iba na vývojovej vetve.
+
+**Súbežná práca.** Hlavný chat pripraví záznamy ťahov pre B4.2. Na samostatných kópiách prešlo pri [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) 140/140 testov ôsmich bossov a pri [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab) 36/36 testov ekonomiky Medzičasu. Tieto zmeny zatiaľ zostávajú na vetvách druhého a tretieho chatu. Na vetve `v2-3d` je v aktívnom pláne naďalej splnených 10/50 úloh.
 
 ### Stav po B3
 

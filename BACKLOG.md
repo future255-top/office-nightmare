@@ -44,9 +44,9 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-Druhý chat pripravuje [modely B4.1](docs/simulations/b4/README.md) na `b4-bosses`. Pri kontrole [B4.1f.1](https://github.com/future255-top/office-nightmare/commit/359582a33c05845501ec3614b99a44735e4a27ef) bolo pripravených šesť modelov vrátane pracovného návrhu SAS Necromancera. B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov.
+Druhý chat pripravuje [modely B4.1](docs/simulations/b4/README.md) na `b4-bosses`. Pri kontrole [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) bolo otestovaných osem modelov až po Grand Auditora. Chýbajú Hallucination Engine, Corporate Nightmare a spoločná kontrola pred začlenením.
 
-Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42), [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) a [porovnanie náhľadov a zásahov](docs/AUDIT_21.md#náhľad-zásahu). Nasleduje kontrola avíza pri prechode Keepera do druhej fázy na 69 a 68 HP aj po obnove pozície. Spoločné porovnanie B4.2 čaká na začlenenie B4.1.
+Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) a [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Overil [náhľady zásahov](docs/AUDIT_21.md#náhľad-zásahu) aj [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza) vrátane obnovenia. **Ďalší krok.** Pripraviť záznamy ťahov Hydry a Keepera pre porovnanie s B4.1. Zachytiť stav pri avíze, poradie akcií, ciele a výsledok zásahu. Spoločné porovnanie B4.2 čaká na začlenenie B4.1.
 
 - [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
 - [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.
@@ -55,7 +55,7 @@ Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-roz
 
 **[Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas)**
 
-Tretí chat má na vetve [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) pridelené [zadanie B5](docs/simulations/b5/README.md). V [B5.1a](https://github.com/future255-top/office-nightmare/commit/7f13cf2d75e9fdaa09c3e98bc2eeca8d4a1b4106) otestoval prideľovanie a šetrenie odmien. Pokračuje nákupmi B5.1b. Zmeny zostávajú v jeho priečinku na vlastnej vetve. B5.1 ostáva otvorený.
+Tretí chat overil v samostatnom [modeli Medzičasu](docs/simulations/b5/README.md) na vetve [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) prideľovanie, nákupy a tri pravidlá šetrenia po [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab). Výber pravidla a spoločná kontrola sú otvorené. Nasleduje B5.2a s obnovou zdravia a zraneniami.
 
 - [ ] **B5.1** Porovnať jednu voľbu s modelom 2 odkladateľných bodov za prvú bežnú výhru. Otestovať ceny 1/2/2 pre II, III a novú kartu. Vyriešiť oprávnenosť pri šetrení a návrate.
 - [ ] **B5.2** Overiť regeneráciu, zranenia, núdzový návrat a kuchynku po 3., 6., 9. výhre. Žiadne dvojité účtovanie.

@@ -2,6 +2,7 @@ import {groupFor,feetAt,bossShift} from './space.mjs'
 import {layout,W,H} from '../../docs/simulations/k25-hand.mjs'
 import {goal,over,usable} from './combat.mjs'
 import {visibleState} from './presentation.mjs'
+import {onNotice} from './forecast.mjs'
 import {gauge} from '../../docs/simulations/k26-ulti.mjs'
 
 // Cards and ultimates use the same arena coordinates in every renderer.
@@ -48,7 +49,7 @@ export function ultiTap(ui,x,y,cast){
   if(m.choices.includes(slot))ui.ult=slot
   return
  }
- if(!m.choices.includes(ui.ult)||onGuide(x,y))return
+ if(!m.choices.includes(ui.ult)||onGuide(x,y)||onNotice(ui.ctx,s,x,y))return
  const key='!'+ui.ult
  if(aimAt(goal(a,key),s,x,y,ui.ctx)!==null)cast(key)
 }
@@ -86,7 +87,7 @@ export function handTap(ui,slot,x,y,cast){
  if(!ui.key||y>=693)return false
  // The guide overlaps the edge of the rightmost ally's generous touch area.
  // Reading or touching it must never commit a paid action behind the text.
- if(onGuide(x,y))return true
+ if(onGuide(x,y)||onNotice(ctx,s,x,y)||ui.fx?.before&&onNotice(ctx,ui.fx.before,x,y))return true
  const key=ui.key,aim=aimAt(goal(ctx.a,key),s,x,y,ctx)
  if(aim===null){ui.key=ui.next=null;return true}
  if(ui.fx)ui.next={key,aim}

@@ -18,6 +18,8 @@ async function test(){
    '12 → Chronos','Po karte · 8 → všetci','8 → všetci','Chronos −4'],
   [1,'*w','h a p end u !0 end a h v_1 end u d v_1 end u a r p end','w',0,
    '11 + 8 Chronos','Podpis +8 → Ember','11 + 8 Ember','Aegis −4 (pád) · Chronos −19 · Ember −7 (pád)'],
+  [6,'*a','a g end u !0 end g a end u v w end u','a',0,
+   '9 → Ember','Po karte · 5 → všetci','5 → všetci','Ember −9'],
   [1,'','h a p end g !1 end u','a',0,'10/18 · štít 11','Po karte · 18/18','18/18','Na prerušenie treba ubrať ešte 8 HP.']
  ]
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined})
@@ -94,7 +96,43 @@ async function test(){
     else await tap(837,231)
     await expectText(after)
     if(!prize)await expectText('Prerušené')
-    assert.deepEqual((await read()).run.s,action(ctx,run.s,slot,aim).after)
+    const paid=action(ctx,run.s,slot,aim).after
+    assert.deepEqual((await read()).run.s,paid)
+    if(seed===6){
+     const notice='Útok +3 od ďalšieho ťahu'
+     await expectText(notice)
+     if(frames){
+      const badge=page.locator('.image142 .tab142').filter({hasText:notice})
+      assert(await badge.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1))
+     }
+     // Load a stale phase cache after the two hits. The menu must not
+     // change storage. Only ending the turn can replace the paid hand.
+     const damaged=await read()
+     Object.assign(damaged.run.s,{late:true,base:12})
+     await page.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify(s)),[p.checkpoint,damaged])
+     await page.reload()
+     assert.deepEqual(await read(),damaged)
+     await page.locator('[data-act=continue]').tap()
+     await board.waitFor()
+     await expectText(after)
+     await expectText(notice)
+     await tap(1250,106)
+     await expectText('Strata HP teraz · '+notice)
+     await expectText('Aegis −5 · Chronos −5 · Ember −5')
+     await tap(1496,815)
+     await expectText('11 + 8 Ember')
+     const expected=action(ctx,paid,'end').after
+     assert.deepEqual((await read()).run.s,expected)
+     assert.deepEqual(expected.life,[18,12,20])
+     await page.reload()
+     await page.locator('[data-act=continue]').tap()
+     await board.waitFor()
+     await expectText('11 + 8 Ember')
+     await tap(1344,46)
+     await expectText('Strata HP · bonus +3 už započítaný')
+     await expectText('Aegis −11 · Chronos −11 · Ember −19')
+     assert.deepEqual((await read()).run.s,expected)
+    }
     console.log('PASS',width,height,frames?'frames':'canvas',before,line,after)
    }
    assert.deepEqual(errors,[])

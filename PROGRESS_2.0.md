@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Príprava B4.2 · Keeper pri 68 HP
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-phase-065ba81) · [Východisko 065ba81](https://github.com/future255-top/office-nightmare/commit/065ba81e77d756394eb64812c420ce2eced3eeab) · [Obnovenie](v2/live/keeper-phase.mjs) · [Testy](docs/simulations/b4-phase.test.mjs) · [Meranie](docs/AUDIT_21.md#keeperova-druhá-fáza)
+
+- Opravené načítanie chybnej fázy a základnej sily Keepera. Na rozdaní 6 má Nadčas po prekročení hranice stále silu 5 proti všetkým. Aj po obnove sa útok zosilní až v ďalšom ťahu. Posledný podpis zasiahne každého za 11 a Ember dostane ďalších 8. Hráč vidí, odkedy bonus platí.
+- Prešlo 8/8 nových skúšok, spolu 107/107 testov simulátora, 198/198 testov hry a `node v2/campaign/test.mjs`. Obe verzie na 500 rozdaniach Hydry poskytli zhodné vstupy. V 6 500 bojoch s Keeperom sa zhodovalo 212 296 akcií aj konečné stavy.
+- V lokálnom Chromium prešlo osem dotykových skúšok avíza aj regresie remízy, ukladania a názvu pasívnej schopnosti. Na plátne 844 × 390 a s obrázkami 740 × 360 sme pri bežnej rýchlosti zopakovali aj prechod cez 69 na 68 HP a obnovu pred zmenou aj po zmene fázy. Náhradné obrázky neoverujú produkčné médiá ani výkon telefónu. Bez nasadenia.
+- Izolované kópie [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) a [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab) prešli kontrolou súborov. Prešlo 140/140 skúšok bossov a 36/36 skúšok odmien. Oproti spoločným predkom sa menilo 21 súborov v priečinku B4 a 10 v priečinku B5. Obe vetvy ostávajú samostatné.
+- **Ďalší krok B4.2.** Pripraviť záznamy ťahov Hydry a Keepera pre porovnanie s B4.1. Zachytiť stav pri avíze, poradie akcií, ciele a výsledok zásahu. Po odovzdaní B4.1 porovnať obe vetvy, preveriť desať modelov so spoločnými pravidlami a až potom ich začleniť.
+
 ## 2026-12-31 · Príprava B4.2 · Náhľad a skutočný zásah
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-preview-d365c74) · [Východisko d365c74](https://github.com/future255-top/office-nightmare/commit/d365c747c221d41ff3040b954d80713728a5298f) · [Výpočet](v2/live/forecast.mjs) · [Skúšky](docs/simulations/b4-forecast.test.mjs) · [Dotyková kontrola](v2/campaign/test-forecast-browser.cjs) · [Audit](docs/AUDIT_21.md#náhľad-zásahu)

@@ -141,7 +141,7 @@ test('Attack details use screen order and pre-healing losses, including full blo
  const s=action(ctx,run.s,'w',1).after
  ctx.field={party:[[1232,572],[816,572],[433,572]]}
  const before=structuredClone(s)
- assert.deepEqual(attackDetails(ctx,s),['Strata HP pri ukončení ťahu','Ember −8 · Chronos blok · Aegis −8'])
+ assert.deepEqual(attackDetails(ctx,s),['Strata HP · bonus +3 už započítaný','Ember −8 · Chronos blok · Aegis −8'])
  assert.deepEqual(s,before)
  const sign=position(1,'*w','h a p end u !0 end a h v_1 end u d v_1 end u a r p end')
  assert.equal(attackDetails(sign.ctx,sign.run.s)[1],'Aegis −4 (pád) · Chronos −19 · Ember −7 (pád)')

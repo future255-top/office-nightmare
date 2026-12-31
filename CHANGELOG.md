@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Keeper pri polovici zdravia
+
+- Pri poklese na 68 HP alebo menej počas prvej fázy sa zobrazí [upozornenie na silnejší útok](docs/AUDIT_21.md#keeperova-druhá-fáza). Po zmene fázy detail avíza vysvetlí, že bonus +3 už je zahrnutý.
+- Ťuknutie na upozornenie bez vybratej karty otvorí detail. Vybraná karta ani ulti sa pri dotyku na texte nepoužijú.
+- Obnova opraví chýbajúce alebo chybné hodnoty fázy a sily podľa začiatku ťahu. Pri nejednoznačnom stave skúsi zálohu. Bez zmeny balansu a bez nasadenia.
+
 ## 2026-12-31 · Avízo útoku a predpoveď pri výbere
 
 - V detaile vybranej karty alebo ulti sa ukazuje [budúci útok](docs/AUDIT_21.md#náhľad-zásahu) vrátane zmeny Nadčasu, Podpisu a prerušenia Ochrany dát. Výpočet používa vybavenú kartu po výmene.

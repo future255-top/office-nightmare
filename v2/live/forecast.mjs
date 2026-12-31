@@ -1,12 +1,31 @@
 import {names,over,usable} from './combat.mjs'
 import {groupFor} from './space.mjs'
+import {keeperBoost} from '../../docs/simulations/k15-rules.mjs'
+import {threshold} from './keeper-phase.mjs'
+
+function burn(a,s){
+ const ember=a.slots.indexOf(2)
+ const fire=s.fire[0]||0
+ return fire+Number(!!fire&&!s.ignited&&s.life[ember]>0)
+}
+
+export const phaseBox=[1178,86,310,43]
+// Wait for the number on the health bar. A multi-hit card may already
+// have resolved while the player is still looking at 69 HP.
+export function phaseNotice(a,s,hp=s.boss,pulse=null){
+ if(!s.b||s.late||hp>threshold||Math.round(pulse?.[3]?.value??hp)>threshold||
+  hp<=burn(a,s)||!s.life.some(Boolean))return ''
+ return 'Útok +'+keeperBoost+' od ďalšieho ťahu'
+}
+export function onNotice(ctx,s,x,y){
+ const [left,top,w,h]=phaseBox
+ return x>=left&&x<=left+w&&y>=top&&y<=top+h&&!!phaseNotice(ctx.a,s)
+}
 
 // Read the announced attack, before next-turn healing or a fresh deal.
 // The first burn precedes the strike. A counter or reflection comes after it.
 function incoming(a,s){
- const ember=a.slots.indexOf(2)
- const fire=s.fire[0]||0
- const tick=Math.min(s.boss,fire+Number(!!fire&&!s.ignited&&s.life[ember]>0))
+ const tick=Math.min(s.boss,burn(a,s))
  const stopped=s.boss===tick
  const move=a.intent(s)
  const target=stopped?[]:move.target.slice()
@@ -71,7 +90,10 @@ export function attackDetails(ctx,s){
   const loss=v.loss[i]
   return names[ctx.a.slots[i]]+' '+(loss?'−'+loss+(loss===s.life[i]?' (pád)':''):'blok')
  })
- return ['Strata HP pri ukončení ťahu',hits.join(' · ')]
+ const notice=phaseNotice(ctx.a,s)
+ const title=notice?'Strata HP teraz · '+notice:s.b&&s.late?
+  'Strata HP · bonus +'+keeperBoost+' už započítaný':'Strata HP pri ukončení ťahu'
+ return [title,hits.join(' · ')]
 }
 
 export function previewLine({ctx,run,key,ult,next}){

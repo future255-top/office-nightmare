@@ -2,6 +2,7 @@ import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,retryRu
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
 import {victory,roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
+import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
@@ -52,12 +53,20 @@ function valid(p){
  return true
 }
 const drawn=p=>battle(p)&&outcome(p.run.s)==='draw'
-export const ready=p=>valid(p)&&!drawn(p)
+function keeperTurn(p){
+ if(p.phase!=='keeper'&&p.phase!=='04a')return p
+ const {run}=p,s=restoreAnnouncement(run.s)
+ if(!s)return null
+ const entry=run.entry==null?run.entry:restoreAnnouncement(run.entry)
+ if(run.entry!=null&&!entry&&!Array.isArray(p.pool))return null
+ return s===run.s&&entry===run.entry?p:{...p,run:{...run,s,entry}}
+}
+export const ready=p=>valid(p)&&!drawn(p)&&keeperTurn(p)===p
 // Repair old 0/0 saves in memory. Loading the menu must never overwrite
 // any storage slot. A malformed entry can fall back to another copy.
 function restore(p){
  if(!valid(p))return null
- return drawn(p)?saveTurn(p,p.run):p
+ return keeperTurn(drawn(p)?saveTurn(p,p.run):p)
 }
 export function go(p,to){
  if(!steps.includes(to))throw Error('Chybná kapitola')

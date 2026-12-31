@@ -1,5 +1,5 @@
 import {action,cards,outcome,finish,context,over,names,heroes,byKey} from './combat.mjs'
-import {attackDetails} from './forecast.mjs'
+import {attackDetails,onNotice} from './forecast.mjs'
 import {passivesLabel} from './guide.mjs'
 
 import {display,W,H} from './display.mjs'
@@ -396,7 +396,7 @@ export function install({packed,book,audio,full,store,back,onWin,retry,settings,
   }
   if(ui.key)return handTap(ui,slot,x,y,cast)
   const i=a.slots[memberAt(ui.ctx,x,y)]
-  if(x>1150&&y<84){ui.info=attackDetails(ui.ctx,s);return}
+  if(x>1150&&y<84||onNotice(ui.ctx,s,x,y)){ui.info=attackDetails(ui.ctx,s);return}
   if(i!=null)ui.info=[names[i]+'  ·  '+heroes[i].passive,heroes[i].trigger.join(' ')]
  }
  function readBoard(){

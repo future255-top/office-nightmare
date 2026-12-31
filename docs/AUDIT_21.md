@@ -298,6 +298,25 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 
 **Čo ešte chýba.** B4.2 zostáva otvorený. Ide o vstupy na budúce porovnanie s B4.1. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
 
+## Keeperova druhá fáza
+
+[Pravidlá](simulations/k15-rules.mjs) · [Obnovenie](../v2/live/keeper-phase.mjs) · [Skúšky](simulations/b4-phase.test.mjs) · [Dotyková kontrola](../v2/campaign/test-forecast-browser.cjs)
+
+**Pravidlo.** Rozhoduje zdravie pri oznámení útoku na začiatku ťahu. Pokles na 68 zo 136 HP počas ťahu ponechá silu prebiehajúceho útoku. Naďalej záleží na energii, oslabení, poslednom zosielateľovi a štítoch. Nové avízo dostane bonus iba vtedy, keď boj pokračuje.
+
+| Nové avízo bez oslabenia | Začiatok pri 69 HP | Začiatok pri 68 HP |
+|---|---:|---:|
+| Tlak termínu | 15 | 18 |
+| Nadčas pri zostávajúcej energii | 9 | 12 |
+| Nadčas pri nulovej energii | 5 každému | 8 každému |
+| Posledný podpis | 8 každému, držiteľ spolu 16 | 11 každému, držiteľ spolu 19 |
+
+**Rozdanie 6, piaty ťah.** Pôvodná trojica, odmena Časová ozvena. Keeper začal s 92 HP. Po prvom útoku mu ostalo 82 HP. Ozvena znížila zdravie na 69 a pasívna schopnosť na 68. V oboch spôsoboch vykresľovania bolo pri prvom pokuse upozornenie viditeľné už počas dobiehania počítadla na 69. Po oprave čaká na zobrazených 68 HP. Ťuknutie bez výberu otvorí detail. Pri zvolenej karte alebo ulti nesmie dotyk na texte zasiahnuť bossa pod ním.
+
+**Obnova.** V zdravej pozícii pri nulovej energii zasiahol Nadčas za 5 každého. Pri zámernej zmene uloženého príznaku fázy a základnej sily na hodnoty druhej fázy pôvodný klient účtoval 8. Po odstránení oboch údajov vzniklo `NaN`. Oprava odvodí fázu a silu z HP na začiatku ťahu. Pri chýbajúcom údaji v staršej pozícii pripustí len jednoznačnú možnosť. Inak skúsi ďalšiu uloženú kópiu. Otvorenie menu nič neprepisuje. Výsledkom po Nadčase je 18/12/20 HP v poradí Aegis, Chronos, Ember. V šiestom ťahu avízo ukazuje 11 + 8 na Ember.
+
+**Kontrola.** `node --test docs/simulations/b4-phase.test.mjs` pokrýva šesť prechodov presne na 69 a 68 HP, horenie, ozvenu štítu, odraz, koniec boja, remízu 47, opakovanie, obnovu v14 aj v21 a dotyk nad cieľom. Porovnanie s [pôvodným kódom](https://github.com/future255-top/office-nightmare/commit/065ba81e77d756394eb64812c420ce2eced3eeab) cez `keeperControls` a `fight` overilo 500 rozdaní Hydry a 13 možností pre každé z nich. Pri všetkých 6 500 bojoch s Keeperom sa zhodovala postupnosť 212 296 akcií vrátane cieľov a ukončení ťahu, konečné stavy aj výsledky. Hodnoty útokov a obťažnosť sa nemenili.
+
 ## Náhľad zásahu
 
 [Výpočet](../v2/live/forecast.mjs) · [Porovnanie s údermi](simulations/b4-forecast.test.mjs) · [Dotyková skúška](../v2/campaign/test-forecast-browser.cjs)
@@ -316,7 +335,7 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 
 **Rozsah merania.** Spusti `node --test docs/simulations/b4-forecast.test.mjs`. Rozdania 1, 2, 13, 47, 1027 a 1028 dávajú 6 priechodov Hydrou a 272 vstupov pred Keepera. Posledné dve používajú [záťažové otvorenie](#keeper-po-vyradení-hrdinu). Pre každú zo štyroch zostáv sa zahrnú dostupné odmeny, celkovo 51 rôznych dvojíc zostava a odmena. Na 9 458 stavoch sa overí ukončenie aj každá dostupná nasledujúca akcia vrátane voľby spojenca a ulti. Všetkých 50 830 porovnaní sa zhodovalo s výsledkom kampane vrátane cieľov, sily, blokov a strát HP. Z toho 20 149 porovnaní obsahovalo výber konkrétneho spojenca. Ide o rozhodnutia pozdĺž vybraných priechodov. Všetky možné sledy kariet ani úspešnosť ľudí tým nepokrývame.
 
-**Rozhranie.** `node v2/campaign/test-forecast-browser.cjs dist` používa lokálny zostavený klient. S náhradnou grafikou v Chromium prešlo 6 skúšok pri 844 × 390 na plátne a 740 × 360 s obrázkami. Overené sú texty pred výberom, po prepnutí medzi kartami, po potvrdení aj stav pozície. Fyzický telefón, produkčná grafika, čitateľnosť pre nového hráča a úplný náhľad budúcich strát podľa príjemcu ešte čakajú na [Q6.2](../BACKLOG.md#q6). Pri kartách hraných okamžite jedným dotykom sa ovládanie nemení.
+**Rozhranie.** `node v2/campaign/test-forecast-browser.cjs dist` používa lokálny zostavený klient. S náhradnou grafikou v Chromium prešlo 8 skúšok pri 844 × 390 na plátne a 740 × 360 s obrázkami. Pri rozdaní 6 sme navyše zopakovali prechod s plnou animáciou v oboch režimoch. Overené sú texty pred výberom, po prepnutí medzi kartami, po potvrdení aj stav pozície. Fyzický telefón, produkčná grafika, čitateľnosť pre nového hráča a úplný náhľad budúcich strát podľa príjemcu ešte čakajú na [Q6.2](../BACKLOG.md#q6). Pri kartách hraných okamžite jedným dotykom sa ovládanie nemení.
 
 ## Keeper po vyradení hrdinu
 

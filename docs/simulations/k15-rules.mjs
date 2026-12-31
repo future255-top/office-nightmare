@@ -6,6 +6,12 @@ export const parties=[[0,1,2],[3,1,2],[0,3,2],[0,1,3]]
 export const tradable=k=>k!=='d'&&k!=='x'
 export const sum=xs=>xs.reduce((a,b)=>a+b,0)
 export const over=s=>!s.boss||!sum(s.life)
+// Lock the phase at announcement. Damage during this turn cannot change it.
+export const keeperBoost=3
+export function keeperAnnouncement(startHP,move,{hp,pressure,sweep}){
+ const late=startHP<=Math.floor(hp/2)
+ return {late,base:[pressure,9,sweep][move]+(late?keeperBoost:0)}
+}
 export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1,keeper=null,matrixPower=9,guardPower=11,rememberRedirect=false,sparkPower=2,regenPower=4}={}){
  // Optional K1.6.1 Keeper profile. Omitted in the earlier studies.
  const {hp=112,pressure=15,sweep=9+area,move='normal',delta=0}=keeper||{}
@@ -52,8 +58,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
   s.recover=[0,0,0];s.mended=-1
   base.announce(s,handSize)
   if(s.b){
-   s.late=s.boss<=Math.floor(hp/2)
-   s.base=[pressure,9,sweep][s.t]+(s.late?3:0)
+   Object.assign(s,keeperAnnouncement(s.before,s.t,{hp,pressure,sweep}))
    s.attended=0
    s.signer=indices(s).sort((i,j)=>s.life[j]-s.life[i])[0]
   }
