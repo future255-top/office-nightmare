@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1l overené v simulátore
+
+[Výber pred bojom](slots.mjs) podporuje porovnanie jedného, dvoch a troch slotov. Po Keeperovi možno z dvojice Hydra a Keeper vytvoriť iba jednu dvojicu. Tretí slot vtedy nepridá ďalšiu možnosť. Z deviatich fragmentov pred finále vznikne 36 dvojíc a 84 trojíc. Pri návrate so všetkými desiatimi je to 45 dvojíc a 120 trojíc.
+
+Prešlo 146/146 testov B6 vrátane [11 nových](slots.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Výsledky a rozhranie pre B7](PROGRESS_2.0.md) pokrývajú výber a obnovu. Boj zatiaľ používa jeden fragment. Počet slotov aj termín ich odomknutia zostávajú otvorené.
+
 ## 31. 12. 2026 · B6.1k overené v simulátore
 
 **Oprava odhadu** je pracovný účinok [fragmentu Corporate Nightmare](effects.mjs). Po výhre nad Architektom môže hráč pri návrate k porazenému bossovi raz za súboj presunúť 1 až 4 body štítu medzi dvoma živými hrdinami. Presun potvrdí pri ukončení ťahu. Zachová celkovú ochranu a nemení záznam posledného aktéra.
@@ -76,4 +82,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1l · Dva a tri sloty.** Začať porovnaním povolených zostáv fragmentov a overiť výber, duplicity aj obnovu. Súbeh účinkov preveriť po menších krokoch. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1m · Hydra a Keeper v jednom boji.** Overiť prvý súbeh účinkov, samostatnú evidenciu ich použitia a obnovu bez opätovného pridania energie alebo odrazu. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

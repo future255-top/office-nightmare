@@ -5,19 +5,10 @@ import {intent as inboxIntent} from '../b4/inbox.mjs'
 import {resolve as hydra21} from '../b4/v21/hydra.mjs'
 import {resolve as keeper21} from '../b4/v21/keeper.mjs'
 import {fragmentSlot} from './fragments.mjs'
+import {checkReturn} from './slots.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
 const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
-
-// The Corporate fragment itself proves the first win over the final boss.
-// The simulator supplies the encounter, independently of the player's choice.
-function checkReturn(ledger, encounter) {
-  if (encounter?.mode !== 'challenge' || encounter.campaignId !== ledger.campaignId ||
-      !ledger.owned.includes(encounter.bossId) || typeof encounter.battleId !== 'string' ||
-      !encounter.battleId || encounter.battleId.trim() !== encounter.battleId) {
-    throw new RangeError('Expected a challenge return to a defeated boss')
-  }
-}
 
 // Inspect the committed B4 block count, never the number of shields or targets.
 function trigger(fragment, turn, result) {

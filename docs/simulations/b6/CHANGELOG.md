@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1l
+
+- [Výber zostavy](slots.mjs) pre jeden až tri sloty prijíma pôvodnú voľbu a ukladá samostatný výber. Pred bojom možno vymeniť celú zostavu. Pri odmietnutí zostáva predošlá voľba zachovaná.
+- Príprava a [boj](effects.mjs) používajú rovnakú kontrolu návratu k porazenému bossovi. Fragment Architekta je dostupný iba po výhre nad ním pri takomto návrate.
+- [Jedenásť nových testov](slots.test.mjs) overilo aj 58 368 výberov s obnovou z JSON. [Porovnanie pre B7](PROGRESS_2.0.md) zatiaľ neurčuje počet slotov pre hru. Súbeh účinkov, klient a živý balans ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1k
 
 - [Corporate Nightmare](effects.mjs) uzatvára desať pracovných účinkov. Oprava odhadu umožní pri dobrovoľnom návrate po finále prerozdeliť existujúci štít. Každý nový pokus vyžaduje vlastný identifikátor.

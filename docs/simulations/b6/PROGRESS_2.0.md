@@ -1,5 +1,54 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1l · Porovnanie slotov pred bojom · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1l-b58c1e2e). Všetkých 16 miestnych súborov súhlasilo s GitHubom. Vstupných 135 testov B6 prešlo.
+
+### Povolené zostavy
+
+Z `n` dostupných fragmentov vzniká `n × (n − 1) / 2` dvojíc a `n × (n − 1) × (n − 2) / 6` trojíc. Pri voľných slotoch sa sčítajú počty všetkých neprázdnych zostáv do danej kapacity. Prázdny výber je prípustný a v tabuľke sa nepočíta.
+
+| Okamih | Jeden slot | Plné dvojice | Plné trojice | Najviac dva | Najviac tri |
+|---|---:|---:|---:|---:|---:|
+| Po Hydre a Keeperovi | 2 | 1 | 0 | 3 | 3 |
+| Pred prvým finále s deviatimi fragmentmi | 9 | 36 | 84 | 45 | 129 |
+| Návrat po finále so všetkými fragmentmi | 10 | 45 | 120 | 55 | 175 |
+
+Hneď po Keeperovi by dva sloty dovolili vziať oba dostupné fragmenty naraz. Pri jednom si hráč vyberá medzi energiou a odrazom. Pôvodný jeden slot preto zostáva východiskom. Hodnotu ďalších slotov treba zmerať v boji.
+
+### Rozhranie pre B7
+
+[Plán experimentu](slots.mjs) dodáva simulátor. `ledger` je stav z [B6.1a a B6.1b](fragments.mjs), `capacity` je 1, 2 alebo 3. Pri bežnej príprave vynechaj `encounter`. Iba pri návrate ho vyplň podľa B6.1k a pošli v žiadosti zhodné `battleId`. Návrat vyžaduje vlastníctvo cieľového fragmentu. Na zaradenie `corporate` musí tím vlastniť aj tento fragment.
+
+```js
+import {bossIds} from './fragments.mjs'
+import {fragmentLoadouts, initialLoadout, equipLoadout, restoreLoadout} from './slots.mjs'
+
+const ledger = {campaignId: 'A', owned: [...bossIds], equipped: 'keeper'}
+const encounter = {campaignId: 'A', mode: 'challenge', bossId: 'hydra', battleId: 'return-1'}
+const plan = {ledger, capacity: 3, encounter}
+const options = fragmentLoadouts(plan)
+const start = initialLoadout(plan)
+const request = {campaignId: 'A', battleId: 'return-1', selected: ['corporate', 'keeper', 'hydra']}
+const chosen = equipLoadout(plan, start, request, 'before-battle')
+const loaded = restoreLoadout(plan, JSON.parse(JSON.stringify(chosen.after)))
+const blocked = equipLoadout(plan, loaded, {...request, selected: []}, 'active')
+```
+
+- `initialLoadout` spusti iba pri založení variantu. Prevezme pôvodné `equipped` alebo začne naprázdno. Potom ukladaj `after` oddelene od evidencie vlastníctva. Pri obnove použi `restoreLoadout` vrátane úmyselne prázdnej voľby. Iná kapacita, cudzia kampaň či poškodená zostava vyvolá `RangeError`. Zachovaj pôvodné údaje.
+- `equipLoadout` prijíma celú zostavu len pred bojom. `[]` zruší výber. O výsledku informuje `reason`. V príklade je `chosen.reason` rovné `equipped`, po obnove zostane `['hydra', 'keeper', 'corporate']` a pokus počas boja vráti `not-before-battle`. Poradie podľa `bossIds` zjednocuje zápis, neurčuje poradie účinkov.
+- Zostavy sú vstup pre budúce simulácie. [Bojové funkcie](effects.mjs) naďalej prijímajú pôvodný stav s jedným slotom. Viacčlennú zostavu neskracuj na prvý fragment ani nevyhodnocuj odpoveď bossa pre každý fragment samostatne.
+
+### Skúšky B6.1l
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Výber](slots.test.mjs) a [návrat](corporate.test.mjs) | 24/24 vrátane 11 nových testov. Každá zo 120 trojíc vznikla zo šiestich rôznych poradí kliknutí. |
+| Nezávislé bitové masky a obnova z JSON | 1 024 množín vlastníctva, z toho 1 023 aj s cieľom návratu. Pri kapacitách 1, 2 a 3 prešlo 2 560, 8 192 a 15 360 výberov bez návratu a 2 816, 9 728 a 19 712 pri návrate. Spolu 58 368 prípadov vrátane opakovaní zostáv v rôznych stavoch. |
+| Všetky testy B6 | 146/146, bez preskočení. |
+| B1 až B4 s kompatibilnými modelmi v21 | 305/305, bez preskočení. |
+| [Kampaň](../../../v2/campaign/test.mjs) | Tri úspešné kontroly vrátane Q0.1 a Q0.2. |
+
 ## B6.1k · Corporate Nightmare · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [e3936449b706e20698814ad7ac763c90b24f7406](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1k-e3936449). Pätnásť miestnych súborov súhlasilo s GitHubom. Vstupných 122 testov B6 prešlo.
