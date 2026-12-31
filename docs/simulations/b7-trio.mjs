@@ -3,14 +3,14 @@
 import {makeArena} from './k14-arena.mjs'
 import {cards} from './b2-cards.mjs'
 import {cardRecord} from './b2-card-audit.mjs'
-import {resolveCard,ultimate,resolveBossTurn} from './b3-abilities.mjs'
+import {cardCost,resolveCard,ultimate,resolveBossTurn} from './b3-abilities.mjs'
 
 export const party=Object.freeze(['aegis','chronos','ember'])
 const arena=makeArena()
-const starters=new Map(cards.filter(c=>party.includes(c.heroId)&&c.kind==='base')
- .map(c=>[c.key,cardRecord(c.id)]))
-const upgrades=new Map([...starters].map(([key,c])=>[key,cardRecord(c.id,'II')]))
-export const trioCard=(key,upgrade)=>(key===upgrade?upgrades:starters).get(key)
+const trio=cards.filter(c=>party.includes(c.heroId))
+const deckCards=new Map(trio.map(c=>[c.key,cardRecord(c.id)]))
+const upgrades=new Map(trio.filter(c=>c.kind==='base').map(c=>[c.key,cardRecord(c.id,'II')]))
+export const trioCard=(key,upgrade)=>(key===upgrade?upgrades:deckCards).get(key)
 
 export function initialDeal(seed,heroes){
  const {rng,discard}=arena.begin(0,seed)
@@ -23,7 +23,7 @@ const handSize=5
 // the old hand in the discard pile. A terminal response never draws again.
 function deal(heroes,rng,pile,discard,active){
  const live=new Set(heroes.team.filter(h=>h.hp).map(h=>h.id))
- const keep=key=>live.has(starters.get(key).heroId)
+ const keep=key=>live.has(deckCards.get(key).heroId)
  const deck={rng,hand:[],pile:pile.filter(keep),discard:discard.filter(keep)}
  if(active)arena.draw(deck,handSize)
  heroes.hand=deck.hand
@@ -33,7 +33,7 @@ function deal(heroes,rng,pile,discard,active){
 
 // Resolve primary effects from the original B2 cards. B3 pays the cost,
 // handles the passive triggers and owns the charge, shields and fire queue.
-function playCard(state,card,aim){
+function playCard(state,card,aim,model,effects){
  const {heroes}=state
  const {key,effect,value,params}=card
  const hit=amount=>({type:'hit',amount})
@@ -49,6 +49,24 @@ function playCard(state,card,aim){
   }
   case 'shield':parts=[shield(heroes.team[aim])];break
   case 'shieldAll':parts=heroes.team.filter(h=>h.hp).map(shield);break
+  case 'redirect':
+   next.redirect=party.indexOf(card.heroId)
+   parts=[shield(heroes.team[next.redirect])]
+   break
+  case 'echo':
+   parts=[hit(value+Math.min(params.echoCap,state.previousDirect??0))]
+   break
+  case 'coverFire':{
+   // Payment may spread Overtime. Preview only the targets, never resolve
+   // the attack here. The selected ally must live even for a single target.
+   if(!heroes.team[aim].hp)throw Error('Neplatný cieľ')
+   const e=heroes.energy-cardCost(heroes,key)
+   if(e<0)throw Error('Kartu nemožno použiť')
+   const attack=model.intent({...state.opening,boss:heroes.boss,e},effects)
+   parts=[{type:'ignite',amount:value}]
+   if(attack.target.length>1)parts.push({type:'shield',target:heroes.team[aim].id,amount:params.areaShield})
+   break
+  }
   case 'weaken':next.opening={...state.opening,weak:true};break
   case 'burn':parts=Array.from({length:params.doses},()=>({type:'ignite',amount:value}));break
   case 'detonate':parts=[hit(value),{type:'burn',amount:heroes.fire.length}];break
@@ -63,6 +81,9 @@ function playCard(state,card,aim){
   default:throw Error('Chýba pravidlo karty '+key)
  }
  next.heroes=resolveCard(heroes,key,parts)
+ // B3's lastAttack can survive a support card. Echo looks back exactly
+ // one play and ignores absorption, burning and passive damage.
+ if(state.swap?.key==='B')next.previousDirect=parts.find(p=>p.type==='hit')?.amount??0
  return next
 }
 
@@ -87,10 +108,13 @@ export function stepTrio(state,move,model,upgrade=null,effects={}){
  if(/^![012]$/.test(key)){
   actor=Number(key[1])
   next={...state,heroes:ultimate(heroes,party[actor])}
+  if(state.swap?.key==='B')next.previousDirect=0
  }else{
   if(!card)throw Error('Neznáma karta '+key)
+  if(key===state.swap?.replace||(!upgrades.has(key)&&key!==state.swap?.key))
+   throw Error('Karta nie je v aktívnej sade')
   actor=party.indexOf(card.heroId)
-  next=playCard(state,card,aim)
+  next=playCard(state,card,aim,model,effects)
  }
  // A lethal card wins immediately, before any end-of-turn fire or attack.
  if(!next.heroes.boss){

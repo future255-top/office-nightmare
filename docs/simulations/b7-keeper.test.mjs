@@ -136,12 +136,13 @@ test('B7.1c · all nine upgrades match in intact and mandatory one- and two-retu
  assert.deepEqual([forced.fights,forced.loss,forced.byDown[1].deals,forced.byDown[2].deals],[18,18,1,1])
 })
 
-test('B7.1c · reject incorrect versions, injected HP, other lineups, swaps and invalid actions',()=>{
+test('B7.1c · reject incorrect versions, injected HP, other lineups, legacy swaps and invalid actions',()=>{
  for(const bad of [{...draw,rules:'old'},{...draw,moves:{}},{...draw,hp:[1,2,3]},
   {...draw,entry:{...entry47,rules:'old'}},{...draw,entry:{...entry47,hand:[]}}])
   assert.throws(()=>replayKeeper(bad))
- for(const change of [{team:['elixir','chronos','ember']},{reward:{kind:'NEW',key:'A',replace:'v'}}])
-  assert.throws(()=>startKeeperFight({...entry47,...change}),/B7.1c/)
+ assert.throws(()=>startKeeperFight({...entry47,team:['elixir','chronos','ember']}),/pôvodnú trojicu/)
+ const swap={...entry47,reward:{kind:'NEW',key:'A',replace:'v'}}
+ assert.throws(()=>replayKeeper({rules:'B7.1c/keeper/v21/1',entry:swap,moves:[]}),/verzia/)
  const start=startKeeperFight(entry47)
  for(const move of [['a'],['!1'],['v',3],['v',-1],[],['x'],['end',0,1]])
   assert.throws(()=>stepKeeper(start,move))

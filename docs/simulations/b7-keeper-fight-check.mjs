@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import {commitReward,next} from '../../v2/campaign/path.mjs'
+import {context} from '../../v2/live/combat.mjs'
 import {afterHydra,fight,upgrades} from './b4-controls.mjs'
 import {loadModels} from './b4-turns.mjs'
 import {rules as hydraRules} from './b7-hydra.mjs'
@@ -13,16 +14,27 @@ import {keeperIntent,replayKeeper,rules} from './b7-keeper.mjs'
 export function fightRecord(run,hydraMoves,moves){
  const hydra={rules:hydraRules,seed:run.seed,rescue:run.rescue.toLowerCase(),moves:hydraMoves}
  assert.equal(run.team,0)
- assert.match(run.prize,/^\+.$/)
- const reward={kind:'II',key:run.prize[1]}
+ assert.match(run.prize,/^[+*].$/)
+ const slot=run.prize[1]
+ const swap=run.prize[0]==='*'
+ const reward=swap?{kind:'NEW',replace:slot,key:context(run).a.active(slot)}:{kind:'II',key:slot}
+ // v21 plays the original slot. B7 replays only the active key in hand.
+ if(swap)moves=moves.map(([k,...args])=>[k===slot?reward.key:k,...args])
  return {rules,entry:{rules:entryRules,hydra,team:['aegis','chronos','ember'],reward},moves}
 }
 
 export function checkKeeper(run,record,model,simulation=replayKeeper(record,model)){
  const label=['Keeper',run.seed,run.rescue,run.prize].join(' · ')
- assert.equal('+'+simulation.initial.upgrade,run.prize,label)
+ const {swap,upgrade}=simulation.initial
+ let moves=record.moves
+ if(swap){
+  assert.equal(upgrade,null,label)
+  assert.equal('*'+swap.replace,run.prize,label)
+  assert.equal(swap.key,context(run).a.active(swap.replace),label)
+  moves=moves.map(([k,...args])=>[k===swap.key?swap.replace:k,...args])
+ }else assert.equal('+'+upgrade,run.prize,label)
  assert.deepEqual(simulation.initial.heroes.team.map(h=>h.max),run.max,label)
- return checkTrio(run,record.moves,simulation,keeperIntent,model,label)
+ return checkTrio(run,moves,simulation,keeperIntent,model,label)
 }
 
 export function compareKeeper(model,first,count,strategy){

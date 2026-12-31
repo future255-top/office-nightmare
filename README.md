@@ -4,7 +4,7 @@ Fantasy kartové RPG v kancelárskom prostredí. Aktuálna vetva [v2-3d](https:/
 
 ## Kde pokračovať
 
-**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. Po [B5](CURRENT_STATE.md#stav-po-b5), [B7.1c](BACKLOG.md#b7) a [prevzatí stratégií Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) pokračujeme výmenami kariet proti Keeperovi. Súbežne majú vlastné vetvy [B6](BACKLOG.md#b6) a [dávky simulácií](docs/simulations/b8-batches/README.md). Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) sú na vývojovej vetve overené. [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
+**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. Po [prevzatí stratégií Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) a [overení výmen proti Keeperovi](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) pokračujeme [zostavami s Elixir](BACKLOG.md#b7). Súbežne majú vlastné vetvy [B6](BACKLOG.md#b6) a [dávky simulácií](docs/simulations/b8-batches/README.md). Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) sú na vývojovej vetve overené. [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
 
 | Potrebujem | Otvorím |
 |---|---|

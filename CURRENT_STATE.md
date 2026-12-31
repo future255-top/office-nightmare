@@ -10,15 +10,21 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### B7.1d · Výmeny proti Keeperovi
+
+[Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) preverilo všetkých 8 výmen v 5 600 súbojoch. Spolu s 9 vylepšeniami II má pôvodná trojica v simulátore overených 17 možností prvej odmeny. Pri dvoch núdzových návratoch zostáva otvorené riziko neprimeranej náročnosti. Ďalej [B7.1e · zostavy s Elixir](BACKLOG.md#b7), potom opakovanie po zmene voľby. B7.1 ostáva otvorený, spolu 15/51. Bez nového nasadenia.
+
+Vedľajšie vetvy prešli skúškou kompatibility v samostatnej kópii. Druhý chat má v [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) desať pracovných účinkov fragmentov, ešte treba viac slotov a výzvy. Tretí v [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) overil rozdelenie dávok, pokračuje obnovou po prerušení. Prevzatie oboch vetiev čaká na odovzdanie.
+
 ### B8 na Hydre
 
 [Prevzaté B8.1a až B8.2a](https://github.com/future255-top/office-nightmare/commit/56dd36a0f23e9bcee6ee21e90a7c2085ab19c5d8) pokrývajú 6 zo 7 plánovaných stratégií na 1 z 10 bossov. [Kontrola Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) potvrdila 600 bojov a 36 kontrol. Najrýchlejší bol expert, najviac HP ostalo obrancovi. Všetci traja hrdinovia prežili celú výsledkovú vzorku. Z toho neodhadujeme úspešnosť hráčov. B8.1 aj B8.2 ostávajú otvorené, spolu 15/51 úloh.
 
-Hlavný chat pokračuje B7.1d. Druhý má `b6-fragments` s deviatimi pracovnými účinkami pri skúške [B6.1j](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406). Tretí má na `b8-batches` pridelené [dávky simulácií](docs/simulations/b8-batches/README.md). Ďalší bossovia, experimentátor, odmeny, zranenia a celý priechod v B8 čakajú na zapojenie B6 a B7.
+Pri preberaní Hydry bolo ďalším krokom B7.1d. Druhý chat mal `b6-fragments` s deviatimi pracovnými účinkami pri skúške [B6.1j](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406). Tretí má na `b8-batches` pridelené [dávky simulácií](docs/simulations/b8-batches/README.md). Ďalší bossovia, experimentátor, odmeny, zranenia a celý priechod v B8 čakajú na zapojenie B6 a B7.
 
 ### B7.1c · Keeper s pôvodnou trojicou
 
-[Simulátor druhého boja](docs/simulations/b7-keeper.mjs) podporuje všetkých deväť volieb vylepšenia II pre Aegis, Chronosa a Ember. [Kontrola](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) prešla v 6 300 bojoch. Rozdanie 47 končí pri kontrolnej postupnosti remízou. Pri dvoch núdzových návratoch po Hydre ostáva otvorené riziko neprimeranej náročnosti. Za ďalší krok je určený B7.1d pre výmeny kariet, potom zostavy s Elixir. B7.1 ostáva otvorený. Spolu 15/51 úloh a bez nového nasadenia.
+[Simulátor druhého boja](docs/simulations/b7-keeper.mjs) podporuje všetkých deväť volieb vylepšenia II pre Aegis, Chronosa a Ember. [Kontrola](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) prešla v 6 300 bojoch. Rozdanie 47 končí pri kontrolnej postupnosti remízou. Pri dvoch núdzových návratoch po Hydre ostáva otvorené riziko neprimeranej náročnosti. Výmeny kariet sú overené v [B7.1d](#b71d--výmeny-proti-keeperovi). B7.1 ostáva otvorený. Spolu 15/51 úloh a bez nového nasadenia.
 
 ### Stav po B5
 

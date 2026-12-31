@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.1d · Výmeny proti Keeperovi
+
+Pôvodná trojica v simulátore odohrá druhý boj so Zastupovaním, Časovou ozvenou aj Krycím ohňom. [Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) potvrdilo zhodu s v21 vo všetkých 5 600 bojoch. Na rozdaní 1028 v záťažovej vzorke uspela kontrolná stratégia iba pri výmene Validácie dát za Zastupovanie.
+
+Ďalej [B7.1e · zostavy s Elixir](BACKLOG.md#b7). B7.1 ostáva otvorený. Bez zmeny balansu, hráčskej verzie a nasadenia.
+
 ## 2026-12-31 · B8 na Hydre
 
 [Kontrola Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) potvrdila šesť stratégií na 100 rovnakých rozdaniach. Expert skončil v priemere najskôr, obranca zachoval najviac HP. Prevzaté [B8.1a až B8.2a](docs/simulations/b8/ODOVZDANIE.md) pokrývajú iba prvý boj. B8.1 aj B8.2 pokračujú po zapojení B6 a B7.

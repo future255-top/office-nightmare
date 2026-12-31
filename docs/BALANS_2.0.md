@@ -244,11 +244,21 @@ JS
 
 [Prehratie boja s Keeperom](simulations/b7-keeper.mjs) · [Merania](AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) · [Testy](simulations/b7-keeper.test.mjs)
 
-`replayKeeper({rules,entry,moves})` očakáva verziu `B7.1c/keeper/v21/1`, záznam [B7.1b](#b71b) a rozhodnutia druhého boja v rovnakom formáte ako pri Hydre. Podporuje pôvodnú trojicu s jednou kartou II. Výmena a Elixir sa v tejto verzii odmietnu. Samotné otvorenie B7.1b ich už podporuje.
+Pôvodný `replayKeeper({rules,entry,moves})` používa verziu `B7.1c/keeper/v21/1`, záznam [B7.1b](#b71b) a rozhodnutia druhého boja v rovnakom formáte ako pri Hydre. Podporuje pôvodnú trojicu s jednou kartou II. Výmena a Elixir sa v tejto verzii odmietnu. Samotné otvorenie B7.1b ich už podporuje.
 
 - `startKeeperFight(entry)` vypočíta prvé rozdanie po Hydre. `stepKeeper(state,move)` vráti nový stav a prípadnú odpoveď bossa. Pri prerušení možno pokračovať z konca prehratej postupnosti. Prípadný návrat po remíze sa pripraví z rovnakého vstupu.
 - `keeperIntent(state)` zachová fázu určenú na začiatku ťahu. Prechod na 68 HP či menej sa prejaví v ďalšom avíze. Nadčas reaguje na zostávajúcu energiu. Časová pečiatka sleduje posledného zosielateľa vrátane ulti. Ak ešte nikto nekonal, rozhoduje najvyššie zdravie na začiatku ťahu.
 - [Spoločný výpočet trojice](simulations/b7-trio.mjs) číta hodnoty z B2, využíva pravidlá B3 a pri ukončení volá `resolveBossTurn` iba raz. Priamy smrteľný zásah boj uzavrie hneď. Smrteľné horenie pred útokom zruší zásah. Odraz pri poslednom zásahu môže vytvoriť remízu. O odmene rozhoduje až výsledok celého ťahu.
+
+## B7.1d
+
+[Výmeny proti Keeperovi](AUDIT_21.md#b71d--výmeny-proti-keeperovi) · [Testy](simulations/b7-keeper-swaps.test.mjs)
+
+`B7.1d/keeper/v21/1` prijíma odmenu II alebo NEW z B7.1b pre pôvodnú trojicu. Staršie záznamy B7.1c ostávajú prehrateľné iba s II. Pri výmene `{kind:'NEW',key:'B',replace:'r'}` sa na mieste Požičaného času hrá Časová ozvena cez `['B',0]`. V ruke, zvyšku balíka, odhodených kartách aj rozhodnutiach používa B7 aktívny kľúč. Na pôvodnú pozíciu ho prevádza len porovnanie s v21. Pri vyradení vlastníka sa odstráni aj jeho nová karta.
+
+- **Zastupovanie** dá Aegis 11 štítu a presmeruje na ňu zásah na jediný cieľ v danom ťahu. Nadčas si pamätá skutočného príjemcu Tlaku termínu. Plošné zásahy ostávajú plošné.
+- **Časová ozvena** spôsobí 8 a pridá najviac 5 z priameho útoku bezprostredne predchádzajúcej karty pred pohltením štítom. Horenie a pasívny bonus sa nekopírujú. Po podpore, Požičanom čase, ulti alebo novom ťahu je prídavok nulový.
+- **Krycí oheň** pridá jednu dávku za 4 do limitu štyroch. Po zaplatení energie zistí počet cieľov. Pri viacerých dostane zvolený živý hrdina štít 4 aj pri plnom zásobníku ohňa. Neskoršia zmena avíza nič spätne nepridá.
 
 ## Overovanie
 

@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Prevzatie B5](#prevzatie-b5) · [Ďalší krok B7.1d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Ďalší krok B7.1e](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -501,6 +501,60 @@ node --test v2/tests/*.test.js
 ```
 
 Po vyčlenení spoločného výpočtu sme porovnali celé výsledky `replayHydra` s [pôvodnou verziou](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7) na rovnakých rozhodnutiach pre tri vzorky B7.1a. Zhodných 1 600 súbojov a 53 387 rozhodnutí. Výsledky 36 580 vstupov B7.1b sa nezmenili. S oddelenou kópiou [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) prešlo 495 testov. B7.1 ostáva otvorený pre výmeny, Elixir a nadväzujúce opakovanie.
+
+## B7.1d · Výmeny proti Keeperovi
+
+[Pravidlá výmen](BALANS_2.0.md#b71d) · [Párová kontrola](simulations/b7-keeper-swaps-check.mjs) · [Hraničné prípady](simulations/b7-keeper-swaps.test.mjs)
+
+**31. 12. 2026.** Z rovnakých víťazstiev nad Hydrou ako v [B7.1c](#b71c--keeper-s-pôvodnou-trojicou) sme pre pôvodnú trojicu skúsili všetkých osem legálnych výmen. Kampaň pracuje s pozíciou, B7 s aktívnou kartou. Overili sme aj poradie po ďalších miešaniach, odhodené karty, vyradenie vlastníka, avíza pred každou akciou a odpoveď bossa. Pri každej výmene sa celý priebeh zhodoval s v21.
+
+| Trasa na Hydre | Výhry nad Hydrou | Boje s Keeperom | Ťahy | Rozhodnutia | Výhry | Prehry |
+|---|---:|---:|---:|---:|---:|---:|
+| 1–500 · Elixir v rezerve | 500 | 4 000 | 36 135 | 129 869 | 2 685 | 1 315 |
+| 1001–2000 · Oracle, najviac dve akcie za ťah na Hydre | 200 | 1 600 | 11 150 | 40 436 | 59 | 1 541 |
+| **Spolu** | **700** | **5 600** | **47 285** | **170 305** | **2 744** | **2 856** |
+
+### Rovnaké miesto v balíku
+
+Prvých 500 rozdaní s celou trojicou. Na každom mieste porovnávame výmenu za novú kartu I s vylepšením pôvodnej na II. Obe alternatívy majú rovnaké zdravie, úvodné rozloženie a stratégiu `greedy`. Posledné dva stĺpce zachytávajú prípady, v ktorých uspela len jedna z dvojice možností.
+
+| Pôvodná karta | Nová karta | Výhry II | Výhry po výmene | Iba výmena | Iba II |
+|---|---|---:|---:|---:|---:|
+| Validácia dát | Zastupovanie | 391 | 404 | 56 | 43 |
+| Záložná kópia | Zastupovanie | 358 | 436 | 119 | 41 |
+| Absolútna hodnota | Časová ozvena | 397 | 177 | 27 | 247 |
+| Požičaný čas | Časová ozvena | 332 | 348 | 103 | 87 |
+| Súčet hodnôt | Časová ozvena | 381 | 285 | 35 | 131 |
+| Chybná formula | Krycí oheň | 363 | 337 | 68 | 94 |
+| Prehriatie | Krycí oheň | 358 | 369 | 92 | 81 |
+| Tepelná poistka | Krycí oheň | 352 | 329 | 62 | 85 |
+
+Zo 17 možností (9 vylepšení a 8 výmen) mala stratégia aspoň jednu výhru na každom z 500 rozdaní. Na štyroch uspela iba s výmenou, na troch iba s vylepšením. Prínos Časovej ozveny závisí aj od toho, o ktorú kartu hráč príde. V B9 zopakovať porovnanie s iným výberom ťahov a na nezávislých rozdaniach.
+
+**Záťažová vzorka.** S dvoma vyradenými po Hydre neuspela stratégia na 79 z 82 rozdaní so žiadnou kartou II. Výmena pomohla v desiatich z nich. V 69 prípadoch neuspela ani jedna zo 17 volieb. Na rozdaní 1028 vyhralo iba Zastupovanie namiesto Validácie dát. Z počiatočných 24/9/14 HP zostalo po deviatich ťahoch 5/1/0. Táto vzorka zámerne obmedzuje hranie na Hydre. Ďalšie skúšky majú porovnať záchranu Elixir a iné rozhodnutia pred posúdením obtiažnosti.
+
+### Kontrolné príklady výmen
+
+- **1 · Zastupovanie.** Po troch vynechaných ťahoch mieri Tlak termínu na Chronosa. Zastupovanie z pozície Validácie dát presmeruje útok na Aegis. Tá so štítom 11 stratí 4 HP a Nadčas zohľadní skutočnú príjemkyňu.
+- **4 · Časová ozvena.** Výmena za Súčet hodnôt. Úder štítom bez ochrany prispeje 4, s ochranou najviac 5. Po vloženej podpornej karte sa bonus vynuluje.
+- **13 · Krycí oheň.** Výmena za Tepelnú poistku. Po vynechaní prvého ťahu zahraj Záložnú kópiu, Úder štítom a Krycí oheň na Chronosa. Zaplatením poslednej energie sa Nadčas rozšíri na celú trojicu. Štíty sú 5/9/5. Pri Krycom ohni na začiatku rovnakého ťahu sú 5/5/5.
+
+### Zopakovanie B7.1d
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-keeper{,-swaps}.test.mjs
+node docs/simulations/b7-keeper-swaps-check.mjs
+node docs/simulations/b7-keeper-fight-check.mjs
+node docs/simulations/b7-keeper-check.mjs
+node docs/simulations/b7-hydra-check.mjs
+node docs/simulations/b8-audit.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+Dva behy výmen vrátili rovnaký výsledok. Výstupy B7.1a až B7.1c aj všetkých 636 záznamov Hydry z B8 sa zhodujú so [vstupným commitom](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd). Pri skúške kompatibility na dočasnej kópii s [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) a [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) prešlo 626/626 testov so skupinou `b{4,5,6,8,8-batches}`. Zmeny z týchto vetiev sa nepreberajú.
 
 ## Prevzatie B8 pre Hydru
 

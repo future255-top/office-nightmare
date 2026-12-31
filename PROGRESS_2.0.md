@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.1d · Osem výmen pôvodnej trojice
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-swaps-47585eb3) · [Východisko 47585eb](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd) · [Pravidlá](docs/BALANS_2.0.md#b71d) · [Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) · [Zopakovanie](docs/AUDIT_21.md#zopakovanie-b71d)
+
+- [Keeper](docs/simulations/b7-keeper.mjs) prehráva záznamy s odmenou NEW aj II. Staršie záznamy B7.1c ostávajú platné pre II. Nová karta zachováva miesto počas miešania a odchádza pri vyradení vlastníka.
+- [Desať nových testov](docs/simulations/b7-keeper-swaps.test.mjs) pokrýva prevzatie útoku a pamäť Nadčasu, bonus Ozveny, čas vyhodnotenia Krycieho ohňa a platnosť odmeny aj cieľa. Zhoda s v21 pri 5 600 bojoch, 47 285 ťahoch a 170 305 rozhodnutiach. Rozdiely pri náhrade kariet zapísané do [B9](BACKLOG.md#b9).
+- Prešlo 21/21 cielených testov Keepera, 480/480 simulátora, 198/198 hry a tri kontroly kampane. Výstupy pre 1 600 bojov s Hydrou, 36 580 vstupov ku Keeperovi, 6 300 bojov s kartou II a 636 záznamov B8 sa nezmenili. V oddelenej kópii s [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) a [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) prešlo 626/626 bez prevzatia vedľajších vetiev.
+- **Ďalej B7.1e.** Overiť priebeh druhého boja s Elixir na všetkých troch miestach. Pri dvoch núdzových návratoch po Hydre zostalo 69 z 82 záťažových rozdaní bez výhry aj po zohľadnení všetkých výmen. Vzorka používa jedinú stratégiu proti Keeperovi. B7.1 je otvorený. Klient, balans a nasadenie bez zmien.
+
 ## 2026-12-31 · Prevzatie B8.1a až B8.2a pre Hydru
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-hydra-16af736a) · [Východisko 16af736](https://github.com/future255-top/office-nightmare/commit/16af736a7671e11752a680f3ab910cb8aacd8bc6) · [Odovzdanie 56dd36a](https://github.com/future255-top/office-nightmare/commit/56dd36a0f23e9bcee6ee21e90a7c2085ab19c5d8) · [Kontrola Hydry](docs/AUDIT_21.md#prevzatie-b8-pre-hydru)

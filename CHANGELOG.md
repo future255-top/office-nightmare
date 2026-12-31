@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.1d · Výmeny kariet v simulátore
+
+- [Osem povolených výmen](docs/BALANS_2.0.md#b71d) po Hydre funguje počas celého súboja pôvodnej trojice s Keeperom. Zachované prehratie starších rozhodnutí s kartou II.
+- [Porovnanie s v21](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) sleduje aj situácie, keď uspeje iba jedna z dvojice možností. Bez úprav živého balansu, grafiky alebo nasadenia.
+
 ## 2026-12-31 · B8 · Prvé porovnanie stratégií na Hydre
 
 - [Šesť stratégií](docs/simulations/b8/ODOVZDANIE.md) a párové porovnanie na rovnakých rozdaniach v simulátore. [Samostatná kontrola](docs/simulations/b8-audit.mjs) overuje pôvodnú dávku cez kampaň v21.
