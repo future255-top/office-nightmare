@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6d · Celý súboj s Meeting Puppeteerom
+
+[Východisko 004c15bd](https://github.com/future255-top/office-nightmare/commit/004c15bde9515f4b4de454ef309d38716f07db34) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76d-meeting-004c15bd) · [Pravidlá](docs/BALANS_2.0.md#b76d) · [Audit](docs/AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom)
+
+- Druhá fáza sa riadi HP bossa na začiatku ťahu. Bonus námietky rastie po 3 najviac na 6 a úplný blok ho vynuluje.
+- Prešlo 2 312 bojov a 121 789 akcií na siedmich trasách. Prešlo 802/802 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6e](BACKLOG.md#b7) pre krok „Opakovanie siedmeho boja“. Overiť remízu, návrat z výziev, opravu zostavy po prehre a zachovanie typu druhej kuchynky.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.6c · Prvý cyklus Meeting Puppeteera
 
 [Východisko 7cca5342](https://github.com/future255-top/office-nightmare/commit/7cca5342f00da0048984734bc52c6ed26d5d6fc0) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76c-meeting-7cca5342) · [Pravidlá](docs/BALANS_2.0.md#b76c) · [Audit](docs/AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera)

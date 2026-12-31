@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.6d · Celý súboj s Meeting Puppeteerom
+
+- Druhá fáza sa riadi HP bossa na začiatku ťahu. Bonus námietky rastie po 3 najviac na 6 a úplný blok ho vynuluje.
+- [Kontrola](docs/AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom). Prešlo 2 312 bojov a 121 789 akcií na siedmich trasách. Prešlo 802/802 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.6c · Prvý cyklus Meeting Puppeteera
 
 - Pri hlasovaní sa započíta každý hrdina len raz. Povinná účasť prepočíta dostupných hrdinov po každej akcii.

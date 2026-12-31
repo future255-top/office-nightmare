@@ -587,6 +587,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera)
 
+## B7.6d
+
+[Boj](simulations/b7-meeting.mjs) používa `fightRules` a `stepMeetingFight`. Po každom treťom útoku sa hlasuje znova. Pri najviac 76 HP na začiatku ťahu je každý útok silnejší o 2. [Porovnanie](simulations/b7-meeting-options.mjs) ukáže, čo by sa stalo po jednej voľbe a ukončení ťahu, vrátane hlasov, odrazu a ďalšieho bonusu. Staršie záznamy zostávajú obmedzené na karty alebo prvý cyklus.
+
+[Merania](AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

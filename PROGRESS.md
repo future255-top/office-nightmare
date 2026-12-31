@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6d · Celý súboj s Meeting Puppeteerom
+
+[Simulátor](docs/AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom) prehrá poradu až po výhru, prehru alebo remízu a ukáže dôsledok každej dostupnej akcie oproti ukončeniu ťahu.
+
+Prešlo 2 312 bojov a 121 789 akcií na siedmich trasách. Prešlo 802/802 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.6e](BACKLOG.md#b7) pre krok „Opakovanie siedmeho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.6c · Prvý cyklus Meeting Puppeteera
 
 [Simulátor](docs/AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera) spája karty a ulti s hlasovaním, poradím útokov a úľavou za účasť.

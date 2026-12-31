@@ -9,6 +9,7 @@ import {startMeeting} from './b7-meeting-entry.mjs'
 
 export const rules='B7.6b/meeting-cards/model/1'
 export const cycleRules='B7.6c/meeting-cycle/model/1'
+export const fightRules='B7.6d/meeting-fight/model/1'
 const owners=new Map(cards.map(c=>[c.key,c.heroId]))
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,perBlock:s.perBlock,guard:s.guard})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -60,7 +61,7 @@ export function stepMeetingCard(s,move){
  return {state:next,result:null,speaker:slot}
 }
 
-function advance(s,move){
+export function stepMeetingFight(s,move){
  if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(!same(move,['end']))return stepMeetingCard(s,move)
  const {heroes,opening,result}=resolveBossTurn(s.heroes,model,s.opening,effects(s),
@@ -71,12 +72,12 @@ function advance(s,move){
 }
 export function stepMeetingCycle(s,move){
  if(s.heroes.turn>model.meeting.cycle.length)throw Error('Úvodný cyklus sa už skončil')
- return advance(s,move)
+ return stepMeetingFight(s,move)
 }
 export function replayMeeting(record){
- if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,cycleRules,fightRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam porady')
- const step=record.rules===cycleRules?stepMeetingCycle:stepMeetingCard
+ const step=record.rules===fightRules?stepMeetingFight:record.rules===cycleRules?stepMeetingCycle:stepMeetingCard
  const initial=meetingBattle(startMeeting(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){
