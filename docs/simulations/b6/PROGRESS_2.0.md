@@ -1,5 +1,54 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1c · Hydra a Keeper · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [af3d7be80cb89c99003a28dbbd4117d077fb7965](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965). Pred úpravami bola vytvorená a overená [záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1c-af3d7be8). Miestne súbory súhlasili s GitHubom a pôvodných 19 testov B6 prešlo.
+
+### Ako zapojiť účinok do jedného súboja
+
+1. Pre nový súboj zavolaj [beginFragmentBattle](effects.mjs) s evidenciou B6, zostavou a voľbami pre [B3](../b3-abilities.mjs). Keeper pridá 1 k zadanej základnej energii pred prvou kartou, bez zvýšenia nabitia ulti. Pri obnove načítaj spoločne `heroes`, `fragment` a avízo. Opakované volanie začína nový súboj.
+2. Na karty a ulti použi aktuálne `heroes`. Zachovaj záznam `fragment` vrátane kampane, vybaveného ID, ťahu a `triggeredAt`. B7 priradí túto dvojicu ku konkrétnemu pokusu. Stav dvoch rôznych súbojov v tej istej kampani sa nesmie zamieňať.
+3. Na odpoveď bossa zavolaj `resolveFragmentTurn(ledger, battle, model, opening, effects, next)`. Odovzdaj celý modul B4 vrátane profilu a prípadnej funkcie `start`. B6 vnútri volá spoločný `resolveBossTurn` raz. Po tomto kroku už nevolaj `endTurn` ani ďalšie vyhodnotenie útoku.
+4. Výstup obsahuje `heroes`, `result`, ďalšie `opening` alebo `null`, aktualizovaný `fragment` a záznam `activation` alebo `null`. Energia a poškodenie sú započítané. Náhľad pôvodný stav nemení. B7 preberie iba potvrdený výsledok a pri opakovaní používa najnovší stav.
+
+Príklad z priečinka B6 so syntetickým vstupom pre dva po sebe idúce ťahy. V prvom ťahu Aegis nechá prejsť zásah. V druhom použije ulti proti trom zásahom.
+
+```js
+import {beginFragmentBattle, resolveFragmentTurn} from './effects.mjs'
+import {ultimate} from '../b3-abilities.mjs'
+import * as hydra from '../b4/hydra.mjs'
+
+const ledger = {campaignId: 'run-1', owned: ['hydra', 'keeper'], equipped: 'hydra'}
+const battle = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {charge: 6, fire: [4, 4]})
+const opening = {turn: 1, before: 80, life: battle.heroes.team.map(h => h.hp)}
+const first = resolveFragmentTurn(ledger, battle, hydra, opening)
+const guard = {...first, heroes: ultimate(first.heroes, 'aegis')}
+const second = resolveFragmentTurn(ledger, guard, hydra, first.opening, {perBlock: 4})
+// Po dvoch dávkach ohňa, ozvene, odraze a fragmente zostane Hydre 47 HP.
+```
+
+### Pracovné rozhodnutia o poradí
+
+- Hydra reaguje na prvý úplný blok nenulového zásahu podľa `result.fullBlocks`. Stačí jeden hrdina aj pri čiastočnom zásahu ostatných. Ak boj po ohni, ozvene alebo odraze už skončil, ďalšia reakcia sa nevykoná.
+- Protiútok má silu 3 spolu za celý súboj. Najprv ho pohlcuje zostávajúci štít bossa pri zásahu. Aj úplné pohltenie spotrebuje účinok. Záznam odlišuje silu, pohltené body a skutočný úbytok HP.
+- Pri Colossovi sa použije štít pred dobitím a pri Query HP pred ROLLBACK. Smrteľný zásah zruší obnovu aj ďalší ťah. Pri prechode fázy sa upraví avízo SAS, vylepšenie Hallucination Engine alebo nástup scény Druhé dvere. Pri zmene poradia v B4 treba znovu overiť tieto väzby.
+- Prázdny slot ponecháva pôvodný výpočet. Vybavený fragment bez implementovaného účinku zatiaľ vyvolá `RangeError`. V B6.1c sú funkčné dva fragmenty proti desiatim bossom.
+
+### Skúšky B6.1c
+
+Node.js v24.24.0, Bash, všetky tri [predpísané príkazy](README.md) v samostatnej pracovnej kópii so zdrojmi z jediného overeného SHA.
+
+| Kontrola | Výsledok |
+|---|---|
+| B6 | 34/34 vrátane [15 nových testov](effects.test.mjs), žiadne preskočené. |
+| Jeden úplný blok, 10 bossov × 5 hodnôt HP × 4 štíty | 200/200 zhôd s paralelným výpočtom B4 zo zhodného vstupu. Pri jedinom bloku má ozvena za 3 rovnaký číselný účinok. Kontrola odlišuje zdroj poškodenia a porovná stav tímu, výsledok i avízo. |
+| Plošný útok Hydry | 2 688/2 688 kombinácií podľa počtu a rozloženia blokov, HP, štítu, ohňa, odrazu a ozveny. V samostatnom ťahu z 80 HP zostalo 52 po odpočítaní 5 za oheň, 12 za ozvenu, 8 za odraz a 3 za fragment. |
+| Keeper | Pri základe 0 umožnil zahrať kartu za 1. Pri základe 4 a ulti Aurory boli úvodné energie po ťahoch 5, 5 a 4. Opätovné načítanie energiu nepridalo. |
+| B1 až B4 s názvami v21 | 305/305, bez preskočených testov. |
+| Pôvodná kampaň | Prešli tri kontroly vrátane Q0.1 a Q0.2. |
+
+Účinky sú pracovné pravidlá simulátora. Tieto skúšky nemerajú úspešnosť kampane, dostupnosť konkrétnej kombinácie kariet ani vhodnosť hodnôt pre živú hru.
+
 ## B6.1b · Jeden slot po Keeperovi · 31. 12. 2026
 
 Na vetve `b6-fragments` bola pred úpravami overená [verzia 95b1cb7ddeb2660ba6ae1881d867edf9ba13d439](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) a [samostatná záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1b-95b1cb7d). Všetkých šesť miestnych súborov súhlasilo s GitHubom. Pred úpravou prešlo 11/11 pôvodných testov B6.

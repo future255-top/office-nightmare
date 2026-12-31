@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1c
+
+- [Bojové účinky](effects.mjs) vyhodnocujú vybavený fragment Hydry alebo Keepera raz za súboj. Prázdny slot zachováva pôvodné správanie B3 a B4.
+- Spúšťač Hydry používa počet úplných blokov z jediného spoločného výpočtu. Jej protiútok rešpektuje štít pri zásahu, odraz, obnovu kryštálov, liečenie a prechod do ďalšej fázy. Keeper pridá energiu pred prvou kartou.
+- [15 nových testov](effects.test.mjs) zahŕňa 200 porovnaní s desiatimi modelmi B4 a 2 688 kombinácií plošného útoku. [Výsledky](PROGRESS_2.0.md) platia pre simulátor. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1b
 
 - [Jeden slot](fragments.mjs) sa odomkne získaním fragmentu Keepera. Pred bojom možno vybrať alebo vymeniť jeden vlastnený fragment. Opakovaná voľba ani návrat k porazenému bossovi nevytvoria druhý slot.
