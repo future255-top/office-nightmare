@@ -4,37 +4,57 @@ import {isDeepStrictEqual as equal} from 'node:util'
 import {pathToFileURL} from 'node:url'
 import {rules, startHydra, hydraIntent, stepHydra, replayHydra} from '../b7-hydra.mjs'
 import {beginner, attacker, defender, average} from './strategies.mjs'
+import {experienced, expert} from './planning.mjs'
 
-const controls = [1, 7, 47, 104, 1027, 1028]
-export const players = Object.freeze([beginner, attacker, defender, average])
+export const controls = Object.freeze([1, 7, 47, 104, 1027, 1028])
+export const deals = Object.freeze(Array.from({length: 100}, (_, i) => i + 1))
+export const players = Object.freeze([beginner, attacker, defender, average, experienced, expert])
+
+function visible(state) {
+  const {team, boss, maxBoss, ward, fire, energy, charge, usedBy, turn, round, hand} = state.heroes
+  return {
+    team, boss, maxBoss, ward, fire, energy, charge, usedBy, turn, round, hand,
+    loan: state.loan, perBlock: state.perBlock, before: state.opening?.before, intent: hydraIntent(state)
+  }
+}
 
 export function observe(state) {
-  const {team, boss, maxBoss, ward, fire, energy, charge, usedBy, turn, round, hand} = state.heroes
-  return structuredClone({
-    team, boss, maxBoss, ward, fire, energy, charge, usedBy, turn, round, hand,
-    loan: state.loan, perBlock: state.perBlock, intent: hydraIntent(state)
-  })
+  return structuredClone(visible(state))
+}
+
+function publicCopy(state) {
+  if (state.outcome !== 'active') throw Error('Fight finished')
+  const {loan, perBlock, intent, before, ...heroes} = observe(state)
+  return {heroes: {...heroes, pile: []}, loan, perBlock, discard: [], outcome: 'active',
+    opening: structuredClone(state.opening)}
+}
+
+function preview(copy, move) {
+  if (move[0] === 'end') throw Error('End of turn is not a preview')
+  return stepHydra(copy, move).state
+}
+
+// Each branch is immutable in B7. Only the runner has access to a state.
+// No branch has a seed, RNG, draw pile contents or original discard.
+function branch(copy) {
+  return {view: visible(copy), advance: move => branch(preview(copy, move))}
+}
+
+export function planTurn(state, player) {
+  return player.plan(branch(publicCopy(state)))
 }
 
 export function decide(state, player) {
-  if (state.outcome !== 'active') throw Error('Fight finished')
-  const view = observe(state)
-  // B7.1a starter spells never draw. Evaluate only a card or ultimate on
-  // a detached public copy, without the real pile, discard or generator.
-  const {loan, perBlock, intent, ...heroes} = view
-  const copy = {heroes: {...heroes, pile: []}, loan, perBlock, discard: [], outcome: 'active',
-    opening: structuredClone(state.opening)}
-  function preview(move) {
-    if (move[0] === 'end') throw Error('End of turn is not a preview')
-    return stepHydra(copy, move).state
-  }
+  if (player.plan) return planTurn(state, player).moves[0]
+  const copy = publicCopy(state)
+  const view = visible(copy)
   // The announcement can change after a debuff. Pass only the visible
   // impact, never the simulator state or the result of an enemy turn.
   function impact(move) {
-    const next = preview(move)
+    const next = preview(copy, move)
     return {boss: next.heroes.boss, team: next.heroes.team, intent: hydraIntent(next)}
   }
-  return player.choose(view, move => view.boss - preview(move).heroes.boss, impact)
+  return player.choose(view, move => view.boss - preview(copy, move).heroes.boss, impact)
 }
 
 function summary(state) {
@@ -48,6 +68,8 @@ export function runFight(seed, player, {maxTurns = 40, maxActions = 240} = {}) {
   const record = {rules, rescue: 'elixir', seed, moves: []}
   const run = {strategy: player.id, version: player.version, record}
   let state, move, stage = 'start'
+  const pending = []
+  if (player.plan) run.search = {plans: 0, previews: 0, lines: 0, peak: 0}
   try {
     state = startHydra(seed)
     run.hand = [...state.heroes.hand]
@@ -55,7 +77,17 @@ export function runFight(seed, player, {maxTurns = 40, maxActions = 240} = {}) {
       stage = 'limit'
       if (state.heroes.turn > maxTurns || record.moves.length >= maxActions) throw Error('Fight limit')
       stage = 'choose'
-      move = decide(state, player)
+      // Keep the chosen line local to this fight and this turn. Commit
+      // its actions individually through B7, including one real end.
+      if (player.plan && !pending.length) {
+        const {moves, previews, lines} = planTurn(state, player)
+        pending.push(...moves)
+        run.search.plans++
+        run.search.previews += previews
+        run.search.lines += lines
+        run.search.peak = Math.max(run.search.peak, previews)
+      }
+      move = player.plan ? pending.shift() : decide(state, player)
       stage = 'step'
       state = stepHydra(state, move).state
       record.moves.push([...move])
@@ -103,7 +135,7 @@ export function counts(pairs, order = players) {
 
 export function experiment() {
   const checks = runPairs(controls)
-  const batch = runPairs(Array.from({length: 100}, (_, i) => i + 1))
+  const batch = runPairs(deals)
   return {checks, batch}
 }
 

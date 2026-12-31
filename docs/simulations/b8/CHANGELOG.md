@@ -1,5 +1,12 @@
 # B8 · História zmien
 
+## 31. 12. 2026 · B8.1c
+
+- [Plánovanie](planning.mjs) skúša poradie kariet, živých cieľov a ulti v aktuálnom ťahu. Pre experta pribudol dvojťahový odhad založený na viditeľných účinkoch.
+- [Vykonanie](run.mjs) drží jeden plán iba v konkrétnom ťahu. Náhľad neukončuje ťah. Záznam obsahuje aj počty plánov, náhľadov a vyhodnotených postupov. [Meranie času](cost.mjs) beží samostatne.
+- [Sedem nových testov](planning.test.mjs) pokrýva nedostupné skryté údaje, poradie kúziel, dobitie ulti, okamžité víťazstvo aj záťažové rozdanie 104. [Spoločná dávka](run.test.mjs) a [porovnanie na 47](protection.test.mjs) zahŕňajú šesť stratégií. [Výsledky](PROGRESS_2.0.md).
+
+
 ## 31. 12. 2026 · B8.1b
 
 - [Obranca a priemerný hráč](strategies.mjs) sledujú okamžitú výhru, smrteľnú hrozbu a užitočnú ochranu podľa aktuálneho avíza.

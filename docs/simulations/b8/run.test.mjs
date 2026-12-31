@@ -15,14 +15,15 @@ test('six control pairs and 100 independent batch pairs, without adding the cont
   assert.deepEqual(batch.map(p => p.seed), Array.from({length: 100}, (_,i) => i + 1))
   for (const pairs of [checks, batch]) {
     const totals = counts(pairs)
+    assert.equal(players.length, 6)
     for (const {id} of players) {
       assert.deepEqual(totals[id], {win: pairs.length, loss: 0, draw: 0, incomplete: 0})
     }
     for (const pair of pairs) {
       const rows = players.map(p => pair[p.id])
       for (const row of rows) assert.deepEqual(row.hand, pair.beginner.hand)
-      assert.equal(new Set(rows.map(r => r.hand)).size, 4)
-      assert.equal(new Set(rows.map(r => r.record.moves)).size, 4)
+      assert.equal(new Set(rows.map(r => r.hand)).size, players.length)
+      assert.equal(new Set(rows.map(r => r.record.moves)).size, players.length)
     }
   }
   assert.notEqual(checks[2].attacker.record, batch[46].attacker.record)
@@ -30,9 +31,10 @@ test('six control pairs and 100 independent batch pairs, without adding the cont
   const firstKey = row => row.record.moves[0][0]
   assert.equal(batch.filter(p => firstKey(p.attacker) !== firstKey(p.beginner)).length, 82)
   assert.equal(batch.filter(p => firstKey(p.defender) !== firstKey(p.average)).length, 93)
+  assert.equal(batch.filter(p => firstKey(p.experienced) !== firstKey(p.expert)).length, 14)
 })
 
-test('all 424 JSON records reproduce the full fight and agree with independent v21 checks', () => {
+test('all 636 JSON records reproduce the full fight and agree with independent v21 checks', () => {
   let n = 0
   for (const paired of [...checks, ...batch]) {
     for (const player of players) {
@@ -50,7 +52,7 @@ test('all 424 JSON records reproduce the full fight and agree with independent v
       n++
     }
   }
-  assert.equal(n, 424)
+  assert.equal(n, 636)
 })
 
 test('the public preview chooses the same move as immediate scoring on the full B7 position', () => {

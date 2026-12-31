@@ -137,7 +137,7 @@ test('public impact matches B7 on the same action and cannot read an end, pile o
   }
 })
 
-test('all four choose from the identical opening of 47 and finish with independently replayable HP', () => {
+test('all six choose from the identical opening of 47 and finish with independently replayable HP', () => {
   const [pair] = runPairs([47])
   assert.deepEqual(players.map(({id}) => {
     const row = pair[id]
@@ -146,6 +146,8 @@ test('all four choose from the identical opening of 47 and finish with independe
     ['beginner','w',8,[28,21,17]],
     ['attacker','u',6,[17,16,12]],
     ['defender','g',9,[36,27,23]],
-    ['average','u',8,[20,24,20]]
+    ['average','u',8,[20,24,20]],
+    ['experienced','p',4,[40,24,20]],
+    ['expert','w',6,[33,21,17]]
   ])
 })

@@ -1,5 +1,14 @@
 # B8 · Porovnanie hráčskych stratégií
 
+## 31. 12. 2026 · B8.1c overený v simulátore
+
+[Skúsený hráč a expert](planning.mjs) plánujú celý aktuálny ťah. Expert navyše odhaduje prínos už viditeľných účinkov v dvoch ďalších ťahoch. Pri 14 zo 100 rozdaní sa líšila prvá akcia. Obaja vyhrali 100/100 súbojov. Na záťažovom rozdaní 104 obaja zachránili trojicu v ôsmom ťahu, ale v trinástom prehrali.
+
+[Výsledky a cena výpočtu](PROGRESS_2.0.md) · [Testy plánovania](planning.test.mjs) · [Otvorené otázky](BACKLOG.md)
+
+Nasleduje **B8.2a** s párovým porovnaním šiestich stratégií na Hydre a odovzdaním hlavnému chatu. Experimentátor s výmenami zostavy a ďalší bossovia čakajú na spoločnú kampaň. B8.1 a B8.2 zostávajú v celkovom pláne otvorené.
+
+
 ## 31. 12. 2026 · B8.1b overený v simulátore
 
 Pri porovnaní štyroch stratégií na Hydre sa obranca a priemerný hráč líšili v prvej karte pri 93 zo 100 rozdaní. Všetky štyri stratégie vyhrali 100/100 súbojov. Záťažové prípady ukázali, kedy sa oplatí najprv oslabiť útok a až potom vybrať príjemcu štítu.

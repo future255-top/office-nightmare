@@ -1,5 +1,60 @@
 # B8 · Záznamy o overení
 
+## 31. 12. 2026 · B8.1c · Plánovanie ťahu a odhad ďalších dvoch
+
+Vstup vetvy `b8-strategies` a [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-before-b8-1c-a038abc2) pred zásahom mali SHA [a038abc21ba75cdf0f591935fe3ba76185b81bea](https://github.com/future255-top/office-nightmare/commit/a038abc21ba75cdf0f591935fe3ba76185b81bea). Všetkých 222 súborov pracovnej kópie súhlasilo s GitHubom.
+
+### Čo stratégie poznajú
+
+[Skúsený hráč a expert](planning.mjs) používajú verziu `B8.1c/1` a pravidlá [B7.1a](../b7-hydra.mjs) `B7.1a/hydra/v21/1`. Záchrana je `elixir`. Vidia aktuálnu ruku, zostavu a jej stav, HP Hydry na začiatku ťahu aj teraz, štíty, energiu, nabitie, známe účinky a avízo. Skryté karty, odhodené karty, seed ani generátor nevstupujú do plánu.
+
+[Vykonávacia časť](run.mjs) skúša jednu kartu alebo ulti cez `stepHydra` na oddelenej kópii bez skrytých kariet. Po každom kroku sprístupní len viditeľné údaje a aktualizované avízo. Obe stratégie prejdú legálne pokračovania až po okamžité víťazstvo alebo vyčerpanie možností. Každý krok spotrebuje kartu alebo jedinú ulti. Pri piatich kartách má plán najviac šesť takýchto akcií. Skutočný koniec ťahu vykoná B7 iba pri potvrdení, ak boj ešte trvá. Ďalšiu ruku plánovač nedostáva.
+
+1. Prednosť má najkratšia okamžitá výhra. Pri nájdení výhry sa preskočia vetvy, ktoré už nemôžu priniesť kratšiu. Pri rovnosti platí prvé nájdené poradie podľa ruky, živých cieľov a ulti.
+2. Bez okamžitého dorazenia má prednosť najmenej hrdinov ohrozených smrteľným zásahom podľa avíza. Ďalej obaja hodnotia aktuálny stav. Dva body má jednotka úbytku HP Hydry, prvá dávka ohňa a potenciálny protiútok za úplné bloky. Jeden bod má jednotka odstráneného štítu Hydry alebo pokrytej sily ohláseného útoku. Sú to odhady pred zásahom.
+3. **Expert** navyše hodnotí viditeľné následky na dva ďalšie ťahy. Prvý odhad tvorí druhá dávka ohňa mínus dvojnásobok dlhu energie a riziko štítu pri avíze Ochrany dát. Riziko vychádza z aktuálneho poklesu HP a hranice prerušenia podľa [B4](../b4/hydra.mjs). Druhý odhad tvorí tretia dávka a hodnota nabitia, ak ulti ešte nebola použitá. Prvý odhad má dvojnásobnú váhu oproti druhému. Ide o pracovné váhy. Neodhaľujú budúce karty ani skutočné výsledky ďalších ťahov.
+
+### Výsledky
+
+V dávke 1–100 všetkých šesť stratégií vyhralo po 100 súbojov. Každá mala 0 prehier, 0 remíz a 0 nedokončených behov. Pri 14 rozdaniach sa líšila prvá akcia skúseného hráča a experta. V oddelenej kontrole je za počtom ťahov uvedené zdravie pred obnovou v poradí Aegis / Chronos / Ember.
+
+| Rozdanie | Skúsený hráč · ťahy a HP | Expert · ťahy a HP |
+|---|---|---|
+| 1 | 4 · 30 / 24 / 20 | 4 · 30 / 24 / 20 |
+| 7 | 4 · 35 / 24 / 20 | 4 · 35 / 24 / 20 |
+| 47 | 4 · 40 / 24 / 20 | 6 · 33 / 21 / 17 |
+| 104 | 5 · 33 / 32 / 28 | 5 · 33 / 32 / 28 |
+| 1027 | 5 · 40 / 32 / 28 | 5 · 28 / 24 / 20 |
+| 1028 | 5 · 38 / 27 / 23 | 5 · 36 / 27 / 23 |
+
+**Rozdanie 47.** Skúsený hráč otvoril postupom `p g r u`, expert zvolil `w p u`. Obaja znížili HP Hydry na 66. Skúsený hráč mal pred zásahom nekrytú silu 8, plné nabitie a dlh jednej energie. Expert mal nekrytú silu 10, nabitie 4 a žiadny dlh. Po započítaní odhadu dostali oba postupy u experta rovnaké skóre. Rozhodlo poradie ruky. V tomto prípade expert potreboval o dva ťahy viac a tímu zostalo o 13 HP menej. Výsledok závisí aj od neskorších rozhodnutí.
+
+**Záťažová skúška 104 mimo dávky.** Po siedmich vynechaných ťahoch z B8.1b mali hrdinovia 6 / 3 / 12 HP a hrozil zásah 8 na každého. Obaja naplánovali `h w r p v` so štítom pre Chronosa. Oslabenie znížilo avízo na 5 a Požičaný čas umožnil zahrať všetkých päť kariet. Po zásahu zostalo 1 / 3 / 7 HP. Obaja v 13. ťahu prehrali. Celý priebeh súhlasil s v21. Bežné rozdanie 104 začína bez vynechania ťahov.
+
+### Cena výpočtu a overenie
+
+[Meranie](cost.mjs) najskôr zahreje obe stratégie na šiestich kontrolách. Potom zopakuje dávku 1–100 trikrát s obráteným poradím pri druhom behu. Overí zhodu záznamov. Čas zahŕňa celý priebeh aj prehratie v B7, bez kontrol v21 a bez výpisu. Medián platí pre toto pracovné prostredie s Node.js v24.24.0.
+
+| Stratégia | Plány | Náhľady akcií | Vyhodnotené postupy | Najviac náhľadov na ťah | Medián za 100 bojov |
+|---|---:|---:|---:|---:|---:|
+| Skúsený hráč | 467 | 114 481 | 67 242 | 1 534 | 1 108 ms |
+| Expert | 440 | 112 452 | 66 278 | 1 534 | 1 046 ms |
+
+Expert v tejto dávke odohral menej ťahov. Z času celej dávky sa nedá určiť, či je rýchlejší pri rovnakej pozícii. Plán sa počíta raz na ťah. Časy sú mimo opakovateľných záznamov.
+
+Z koreňa repozitára v Bash nastaviť `export B4_MODELS=docs/simulations/b4/v21`.
+
+| Príkaz | Výsledok |
+|---|---|
+| `node docs/simulations/b8/cost.mjs` | Zhodné záznamy vo všetkých troch behoch, časy vyššie. |
+| `node docs/simulations/b8/run.mjs --records` | 36 kontrolných a 600 dávkových záznamov prešlo prehratím po prenose cez JSON. |
+| `node --test docs/simulations/b8/*.test.mjs` | 26/26 vrátane kontroly všetkých 636 záznamov proti v21. |
+| `node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8}/*.test.mjs` | 454/454 vrátane B8. |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej voľby, oba boje, uloženia, Q0.1 a Q0.2. |
+
+[Nové testy](planning.test.mjs) overujú aj zákaz čítania skrytých údajov, dobíjanie ulti uprostred ťahu a neplatné predčasné ukončenie náhľadu. Kontrolný súčet pôvodných 424 záznamov sa oproti B8.1b nezmenil. Výsledky neodhadujú úspešnosť ľudí. Ďalej B8.2a podľa [zadania](README.md).
+
+
 ## 31. 12. 2026 · B8.1b · Obranca a priemerný hráč
 
 Pred zmenami mala vetva `b8-strategies` aj [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-before-b8-1b-2b980f05) rovnaké SHA [2b980f05d2db0c1ff1013f9b66ee42507f3540dd](https://github.com/future255-top/office-nightmare/commit/2b980f05d2db0c1ff1013f9b66ee42507f3540dd). Všetkých 221 lokálnych súborov súhlasilo s GitHubom.
