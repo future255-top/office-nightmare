@@ -140,7 +140,8 @@ test('B7.1c · reject incorrect versions, injected HP, other lineups, legacy swa
  for(const bad of [{...draw,rules:'old'},{...draw,moves:{}},{...draw,hp:[1,2,3]},
   {...draw,entry:{...entry47,rules:'old'}},{...draw,entry:{...entry47,hand:[]}}])
   assert.throws(()=>replayKeeper(bad))
- assert.throws(()=>startKeeperFight({...entry47,team:['elixir','chronos','ember']}),/pôvodnú trojicu/)
+ const substitute={...entry47,team:['elixir','chronos','ember']}
+ assert.throws(()=>replayKeeper({rules:'B7.1c/keeper/v21/1',entry:substitute,moves:[]}),/verzia/)
  const swap={...entry47,reward:{kind:'NEW',key:'A',replace:'v'}}
  assert.throws(()=>replayKeeper({rules:'B7.1c/keeper/v21/1',entry:swap,moves:[]}),/verzia/)
  const start=startKeeperFight(entry47)

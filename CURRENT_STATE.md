@@ -10,11 +10,17 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### B7.1e · Elixir proti Keeperovi
+
+[Kontrola](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) potvrdila zhodu s v21 v 21 365 súbojoch s Elixir na všetkých troch miestach. Po dvoch pádoch na Hydre sa aspoň jedna výhra pri rovnakej stratégii našla v 81/82 rozdaniach s Elixir a v 13/82 s pôvodnou trojicou. Zostavy majú rôzne možnosti odmien aj náklady na návrat. Pri troch preživších mala výmena Aegis najhorší výsledok. Vplyv na obťažnosť ostáva na [B9](BACKLOG.md#b9).
+
+Ďalej [B7.1f · opakovanie po zmene voľby](BACKLOG.md#b7). B7.1 ostáva otvorený, spolu 15/51 úloh. Iba simulátor a dokumentácia, bez nasadenia.
+
+V oddelenej kópii prešlo 676/676 testov s [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) a [D2](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4). Druhý chat overil súčasné použitie fragmentov Hydry a Keepera, tretí obnovu dávok po prerušení. Obe vetvy čakajú na odovzdanie a audit.
+
 ### B7.1d · Výmeny proti Keeperovi
 
-[Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) preverilo všetkých 8 výmen v 5 600 súbojoch. Spolu s 9 vylepšeniami II má pôvodná trojica v simulátore overených 17 možností prvej odmeny. Pri dvoch núdzových návratoch zostáva otvorené riziko neprimeranej náročnosti. Ďalej [B7.1e · zostavy s Elixir](BACKLOG.md#b7), potom opakovanie po zmene voľby. B7.1 ostáva otvorený, spolu 15/51. Bez nového nasadenia.
-
-Vedľajšie vetvy prešli skúškou kompatibility v samostatnej kópii. Druhý chat má v [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) desať pracovných účinkov fragmentov, ešte treba viac slotov a výzvy. Tretí v [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) overil rozdelenie dávok, pokračuje obnovou po prerušení. Prevzatie oboch vetiev čaká na odovzdanie.
+[Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) preverilo všetkých 8 výmen v 5 600 súbojoch. Spolu s 9 vylepšeniami II má pôvodná trojica v simulátore overených 17 možností prvej odmeny.
 
 ### B8 na Hydre
 

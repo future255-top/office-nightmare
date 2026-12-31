@@ -8,9 +8,9 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Po [B7.1d](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) pokračovať B7.1e pre zostavy s Elixir proti Keeperovi, spravovať spoločné dokumenty, prevziať B6 a dávky po audite. |
+| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Po [B7.1e](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) pokračovať B7.1f pre opakovanie Keepera po zmene voľby, spravovať spoločné dokumenty, prevziať B6 a dávky po audite. |
 | Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
-| Tretí | `b8-batches` | [B8 · delenie a obnova dávok](docs/simulations/b8-batches/README.md), iba `docs/simulations/b8-batches/`. Po [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) pokračovať podľa miestneho backlogu. Pôvodný priečinok `docs/simulations/b8/` a vetva `b8-strategies` ostávajú bez zmien. |
+| Tretí | `b8-batches` | [B8 · delenie a obnova dávok](docs/simulations/b8-batches/README.md), iba `docs/simulations/b8-batches/`. Po [D2](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4) pokračovať D3 podľa miestneho backlogu. Pôvodný priečinok `docs/simulations/b8/` a vetva `b8-strategies` ostávajú bez zmien. |
 
 Druhý a tretí chat vedú `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md` a `CHANGELOG.md` vo vlastnom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 zabezpečuje odchod na výzvy a návrat k pokusu. B6 vyhodnocuje výzvy a eviduje fragmenty a odmeny. Tretí chat používa šesť prevzatých stratégií iba na Hydre. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod v B8 čakajú na spoločné zapojenie B6 a B7. Prepájanie systémov a spoločné uloženie kampane rieši hlavný chat.
 

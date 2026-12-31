@@ -20,6 +20,9 @@ function compareState(battle,s,result,label,active){
   rng:s.rng,outcome:outcome(s)
  },label)
  if(battle.outcome==='active'){
+  const patient=h.team.findIndex(hero=>hero.id===h.round.heal)
+  assert.equal(patient,s.mended,label)
+  assert.deepEqual(h.team.map((_,i)=>Number(i===patient)),s.recover,label)
   if(battle.swap?.key==='A')assert.equal(battle.redirect??null,s.guard?0:null,label)
   if(battle.swap?.key==='B')assert.equal(battle.previousDirect??0,
    s.watchTurn===s.turn&&s.atLoan===s.loan?s.direct:0,label)

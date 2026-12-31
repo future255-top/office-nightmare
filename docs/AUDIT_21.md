@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Ďalší krok B7.1e](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Ďalší krok B7.1f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -555,6 +555,65 @@ node --test v2/tests/*.test.js
 ```
 
 Dva behy výmen vrátili rovnaký výsledok. Výstupy B7.1a až B7.1c aj všetkých 636 záznamov Hydry z B8 sa zhodujú so [vstupným commitom](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd). Pri skúške kompatibility na dočasnej kópii s [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) a [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) prešlo 626/626 testov so skupinou `b{4,5,6,8,8-batches}`. Zmeny z týchto vetiev sa nepreberajú.
+
+## B7.1e · Elixir proti Keeperovi
+
+[Pravidlá](BALANS_2.0.md#b71e) · [Meranie](simulations/b7-keeper-elixir-check.mjs) · [Hraničné prípady](simulations/b7-keeper-elixir.test.mjs) · [Ďalší krok](../BACKLOG.md#b7)
+
+**31. 12. 2026.** Simulátor prehral 21 365 bojov s Elixir, spolu 227 995 ťahov a 777 345 rozhodnutí vrátane ukončení ťahu. Všetky sa zhodujú s v21. Zo záznamu rozhodnutí B7 samostatne vytvorí zostavu, odmenu, zdravie, balík a každú odpoveď bossa. Porovnanie sleduje aj poradie hrdinov, vlastníka akcie, avízo a čakajúci cieľ pasívnej schopnosti počas aktívneho boja. Prehratie starších verzií má pôvodné obmedzenia.
+
+### Keď Hydru prežili všetci traja
+
+Rozdania 1 až 500. Stratégia `greedy` hrá oba boje. Záchrana Elixir sprístupní po Hydre tri výmeny člena tímu. Nová hrdinka ešte nemá nárok na odmenu. Pre každú zostavu sa porovnáva výsledok so základnou trojicou pri rovnakom rozdaní a presne tej istej odmene. Príslušná odmena sa musí dať uplatniť v oboch tímoch.
+
+| Koho nahradila Elixir | Odmien na rozdanie | Párov | Výhry pôvodnej trojice | Výhry s Elixir | Vyhrala iba pôvodná | Vyhrala iba zostava s Elixir |
+|---|---:|---:|---:|---:|---:|---:|
+| Aegis | 12 | 6 000 | 4 028 (67,1 %) | 1 949 (32,5 %) | 2 652 | 573 |
+| Chronosa | 11 | 5 500 | 4 067 (73,9 %) | 4 877 (88,7 %) | 401 | 1 211 |
+| Ember | 11 | 5 500 | 3 879 (70,5 %) | 4 652 (84,6 %) | 464 | 1 237 |
+
+Pri výmene Aegis ubudlo 2 079 výhier. V každom riadku sú odlišné prípustné odmeny. Jedna odmena pôvodnej trojice sa môže objaviť vo viacerých riadkoch. Všetkých 500 rozdaní dovoľovalo aspoň jednu výhru pôvodnej trojice aj aspoň jednu výhru s Elixir, ak odmenu vyberieme spätne podľa výsledku.
+
+### Po obmedzenej hre na Hydre
+
+Na rozdaniach 1001 až 2000 vykonal postup `firstTwo` najviac dve akcie za ťah na Hydre. Ku Keeperovi sa dostalo 200 víťazných tímov. Na Keeperovi sa vždy použil postup `greedy`. Stĺpce s výhrami rátajú rozdanie raz, ak uspela ľubovoľná povolená voľba. Pri dvoch pádoch môže Elixir nahradiť jedného z dvoch vyradených. Posledný stĺpec už ráta jednotlivé boje so všetkými legálnymi voľbami.
+
+| Vyradení na Hydre | Rozdaní | Obe možnosti vyhrali | Iba pôvodná trojica | Iba s Elixir | Ani jedna | Výhry s Elixir / boje |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 51 | 26 | 0 | 25 | 0 | 643 / 1 734 |
+| 1 | 67 | 19 | 4 | 35 | 9 | 258 / 761 |
+| 2 | 82 | 13 | 0 | 68 | 1 | 394 / 1 870 |
+
+Pri páde a záchrane Elixir v21 vyžaduje náhradu. Pôvodnú trojicu preto porovnávame cez záchranu Oracle ako v [B7.1d](#b71d--výmeny-proti-keeperovi). Priebeh Hydry je zhodný. Elixir zníži počet núdzových návratov o jeden. Spolu s tým sa menia prenášané HP, karty, počet volieb aj možné ciele bossa.
+
+**Pri dvoch pádoch mala pôvodná trojica výhru v 13/82 rozdaniach a zostavy s Elixir v 81/82.** V 68 zo 69 pôvodne neúspešných rozdaní sa našla aspoň jedna výhra. Pri jednotlivých bojoch s Elixir to bolo iba 394/1 870 (21,1 %). Hráč si odmenu volí vopred. Odhad náročnosti v [B9](../BACKLOG.md#b9) musí sledovať aj takýto výber, cenu návratu a ďalšie stratégie na nových rozdaniach.
+
+### Kontrolné situácie
+
+- **1987.** Po páde Aegis a Ember neuspela jednoduchá stratégia ani raz. Plánovanie celého ťahu cez `plan` vyhralo s Elixir na prvom mieste a odmenou `+a` v 8. ťahu s 0/9/3 HP. Na treťom mieste s `+v` vyhralo v 10. ťahu so 4/0/8 HP. Obe postupnosti prešli porovnaním s v21.
+- **1209, 1232, 1593 a 1842.** Po jednom páde uspela pri `greedy` len pôvodná trojica. Pri plánovaní celého ťahu sme v každom našli aj výhru s Elixir. Tieto dodatočné skúšky nevstupujú do tabuliek.
+- **47.** Overených všetkých 34 kombinácií s Elixir, prenos prebytku liečenia do štítu, sérum s ohňom aj bez ohňa a výber pri rovnakých HP. Pri výmene `r` za `B` mal Chronos na začiatku štvrtého ťahu 18 HP. Po liečení prežil zásah za 18 s dvoma HP.
+- **1028.** Delená dávka na Chronosa zmenila zdravie 24/15/32 na 26/20/34. Po sére a protiútoku mal tím 26/22/19. Druhá dávka pridala 1 HP iba Aegis ako prvej liečenej v poradí.
+
+V oboch vzorkách pribudlo priamym liečením 962 781 HP a pasívnou schopnosťou 125 849 HP. V 15 579 bojoch aspoň jeden hrdina prežil zásah, ktorého strata po odpočítaní štítu dosiahla alebo prekročila jeho HP zo začiatku ťahu. Ide o miestnu kontrolu pri rovnakom zásahu a štíte. Z nej nemožno určiť, koľko celých súbojov by tím prehral bez liečenia.
+
+### Zopakovanie B7.1e
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-keeper{,-swaps,-elixir}.test.mjs
+node docs/simulations/b7-keeper-elixir-check.mjs
+node docs/simulations/b7-keeper-swaps-check.mjs
+node docs/simulations/b7-keeper-fight-check.mjs
+node docs/simulations/b7-keeper-check.mjs
+node docs/simulations/b7-hydra-check.mjs
+node docs/simulations/b8-audit.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+Meranie Elixir možno rozdeliť argumentmi `normal` a `stress`. Obe časti sa pri opakovaní v jednom behu zhodovali. Cielené testy Keepera 35/35, simulátor 494/494, hra 198/198, kampaň vrátane Q0.1 a Q0.2 bez chyby. V samostatnej kópii s [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) a [D2](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4) prešlo 676/676 testov vrátane spoločného základu. Vedľajšie vetvy ostávajú oddelené.
 
 ## Prevzatie B8 pre Hydru
 

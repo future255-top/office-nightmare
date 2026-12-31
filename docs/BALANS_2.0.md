@@ -260,6 +260,20 @@ Pôvodný `replayKeeper({rules,entry,moves})` používa verziu `B7.1c/keeper/v21
 - **Časová ozvena** spôsobí 8 a pridá najviac 5 z priameho útoku bezprostredne predchádzajúcej karty pred pohltením štítom. Horenie a pasívny bonus sa nekopírujú. Po podpore, Požičanom čase, ulti alebo novom ťahu je prídavok nulový.
 - **Krycí oheň** pridá jednu dávku za 4 do limitu štyroch. Po zaplatení energie zistí počet cieľov. Pri viacerých dostane zvolený živý hrdina štít 4 aj pri plnom zásobníku ohňa. Neskoršia zmena avíza nič spätne nepridá.
 
+## B7.1e
+
+[Elixir proti Keeperovi](AUDIT_21.md#b71e--elixir-proti-keeperovi) · [Priebeh](simulations/b7-trio.mjs) · [Testy](simulations/b7-keeper-elixir.test.mjs)
+
+`B7.1e/keeper/v21/1` prehrá pôvodnú zostavu aj tri zostavy so zachránenou Elixir podľa ponuky [B7.1b](#b71b). Pôvodní hrdinovia si zachovajú pozície. Odmenu z Hydry dostane iba účastník prvého boja, ktorý ide aj na Keepera. Elixir vstupuje s tromi základnými kartami. Staršie záznamy zostávajú viazané na pôvodnú trojicu a pravidlá verzie [B7.1c](#b71c) alebo [B7.1d](#b71d).
+
+- **Prenos zostatku** obnoví vybranému živému hrdinovi až 7 HP. Nevyužitá časť sa zmení na štít.
+- **Delená dávka** doplní každému živému až 2 HP a zvolenému až 3 navyše. Výber vyradeného hrdinu sa odmietne.
+- **Dvojité sérum** spôsobí 6 poškodenia a doplní až 2 HP živému zranenému s najnižším aktuálnym zdravím. Pri zhode rozhoduje poradie v zostave. Ak boss horí, dostane 16 bez liečenia. Dávky ohňa ostávajú.
+- **Núdzová obnova** ako spoločné ulti doplní každému živému až 8 HP. Prebytok poskytne najviac 5 štítu každému zvlášť. Aj tu platí znížené maximum zraneného.
+- **Druhá dávka** je pasívna schopnosť. Prvý skutočne liečený hrdina v ťahu dostane na začiatku ďalšieho ťahu až 1 HP, ak prežil. Pri súčasnom liečení rozhoduje poradie zostavy. Samotný štít bonus nespotrebuje.
+
+B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôvodne ohlásený cieľ aj po liečení. Pri Časovej pečiatke rozhoduje pozícia posledného konajúceho hrdinu. Liečenie spojenca teda vystaví dodatočnému zásahu Elixir, ak po nej nikto ďalší nehrá.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

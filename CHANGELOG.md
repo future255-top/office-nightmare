@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.1e · Liečenie proti Keeperovi v simulátore
+
+- [Tri zostavy s Elixir](docs/BALANS_2.0.md#b71e) podporujú Prenos zostatku, Delenú dávku, Dvojité sérum, pasívnu schopnosť Druhá dávka aj ulti Núdzová obnova. Pri liečení platia limity zranených. Vyradený hrdina nemôže byť cieľom.
+- [Porovnanie s v21](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) sleduje aj prežitie zásahu po liečení a porovnáva rovnaké odmeny s pôvodnou trojicou. Hra, vizuály, balans a nasadenie ostali bez zmien.
+
 ## 2026-12-31 · B7.1d · Výmeny kariet v simulátore
 
 - [Osem povolených výmen](docs/BALANS_2.0.md#b71d) po Hydre funguje počas celého súboja pôvodnej trojice s Keeperom. Zachované prehratie starších rozhodnutí s kartou II.

@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.1e · Elixir na všetkých troch miestach proti Keeperovi
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-elixir-f063dbc4) · [Východisko f063dbc](https://github.com/future255-top/office-nightmare/commit/f063dbc44c25bd6d975f59ee2bd15e374491e827) · [Pravidlá](docs/BALANS_2.0.md#b71e) · [Párové porovnanie](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) · [Zopakovanie](docs/AUDIT_21.md#zopakovanie-b71e)
+
+- [Keeper](docs/simulations/b7-keeper.mjs) prijíma legálne zostavy s Elixir. Vlastníka karty, príjemcu liečenia a používateľa ulti určuje skutočné poradie. Záznamy B7.1c a B7.1d ostávajú obmedzené na pôvodnú zostavu.
+- [Štrnásť cielených testov](docs/simulations/b7-keeper-elixir.test.mjs) zahŕňa rozdania 47, 1028 a 1987. [Meranie](docs/simulations/b7-keeper-elixir-check.mjs) súhlasilo s v21 v 21 365 bojoch, 227 995 ťahoch a 777 345 rozhodnutiach. Rozdelený a spoločný beh dali rovnaké výsledky. Riziko závislosti od výmeny Aegis, ceny návratu a stratégie je zapísané v [B9](BACKLOG.md#b9).
+- Prešlo 35/35 testov Keepera, 494/494 simulátora, 198/198 hry a tri kontroly kampane. V porovnaní s východiskom sa nezmenili výstupy pre 1 600 bojov s Hydrou, 36 580 vstupov ku Keeperovi, 6 300 bojov s II, 5 600 s výmenami ani 636 záznamov B8. V samostatnej kópii s [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) a [D2](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4) prešlo 676/676 vrátane spoločného základu, bez zlúčenia vetiev.
+- **Ďalej [B7.1f](BACKLOG.md#b7).** Prepojiť opakovanie a zmenu odmeny či zostavy po prehre s [B5](docs/simulations/b5/ODOVZDANIE.md), preveriť návrat po remíze 47 a zabrániť dvojitému započítaniu. B7.1 je otvorený, spolu 15/51. Bez zmeny klienta, živého balansu a nasadenia.
+
 ## 2026-12-31 · B7.1d · Osem výmen pôvodnej trojice
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-swaps-47585eb3) · [Východisko 47585eb](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd) · [Pravidlá](docs/BALANS_2.0.md#b71d) · [Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) · [Zopakovanie](docs/AUDIT_21.md#zopakovanie-b71d)

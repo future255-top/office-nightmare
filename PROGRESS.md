@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.1e · Elixir proti Keeperovi
+
+[Overili sme všetky tri pozície Elixir](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) v 21 365 súbojoch. Po dvoch pádoch na Hydre našla jednoduchá stratégia s Elixir výhru v 68 zo 69 rozdaní, kde pôvodná trojica neuspela. Na rozdaní 1987 pomohlo plánovanie celého ťahu. Pri troch preživších bola výmena Aegis naopak často nevýhodná.
+
+Ďalej [B7.1f · opakovanie po zmene voľby](BACKLOG.md#b7). B7.1 je otvorený. Hrateľná verzia, balans a nasadenie bez zmien.
+
 ## 2026-12-31 · B7.1d · Výmeny proti Keeperovi
 
 Pôvodná trojica v simulátore odohrá druhý boj so Zastupovaním, Časovou ozvenou aj Krycím ohňom. [Párové porovnanie](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) potvrdilo zhodu s v21 vo všetkých 5 600 bojoch. Na rozdaní 1028 v záťažovej vzorke uspela kontrolná stratégia iba pri výmene Validácie dát za Zastupovanie.

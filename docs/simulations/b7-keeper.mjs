@@ -5,12 +5,11 @@ import {startKeeper} from './b7-keeper-entry.mjs'
 import {party,stepTrio,trioCard} from './b7-trio.mjs'
 import * as keeper from './b4/keeper.mjs'
 
-export const rules='B7.1d/keeper/v21/1'
-const legacy='B7.1c/keeper/v21/1'
+export const rules='B7.1e/keeper/v21/1'
+const original='B7.1c/keeper/v21/1',swaps='B7.1d/keeper/v21/1'
 
 export function startKeeperFight(record){
- const {team,reward,first}=startKeeper(record)
- if(!same(team,party))throw Error('Keeper zatiaľ podporuje iba pôvodnú trojicu')
+ const {reward,first}=startKeeper(record)
  if(reward.kind==='NEW')return {...first,upgrade:null,swap:reward,lastActor:null}
  return {...first,upgrade:reward.key,lastActor:null}
 }
@@ -38,8 +37,9 @@ export function stepKeeper(state,move,model=keeper){
 }
 
 export function replayKeeper(record,model=keeper){
- if((record?.rules!==rules&&record?.rules!==legacy)||!Array.isArray(record.moves)||
-    (record.rules===legacy&&record.entry?.reward?.kind!=='II')||
+ if(![rules,original,swaps].includes(record?.rules)||!Array.isArray(record.moves)||
+    (record.rules!==rules&&!same(record.entry?.team,party))||
+    (record.rules===original&&record.entry?.reward?.kind!=='II')||
     !same(Object.keys(record).sort(),['entry','moves','rules']))
   throw Error('Neplatný záznam alebo verzia pravidiel')
  const initial=startKeeperFight(record.entry),steps=[]
