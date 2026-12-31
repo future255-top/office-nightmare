@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B2.2 · Audit kariet a spoločný read model
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b2-2-6b626f) · [Audit](docs/simulations/b2-card-audit.mjs) · [Kontrola](docs/simulations/b2-card-audit.test.mjs) · [Aktívny backlog](BACKLOG.md#b3)
+
+**Simulátor.** Audit prešiel všetkých 40 kariet a tri úrovne. Presná signatúra kontroluje náklad, cieľ, efekt, trvanie, hodnotu a text; nenašla duplicitu. Kontrola odhalí aj prázdny záznam alebo kartu, ktorá sa medzi I/II/III vôbec nemení. `cardRecord` a `viewModels` tvoria jediný zdroj pre simuláciu, náhľad, odmenu a archív.
+
+**Kontrola.** 3 testy B2.2 a všetky predchádzajúce B1/B2 testy prešli (13/13). Regresia kampane aj kompletné `v2` testy 198/198 PASS. Read model zatiaľ nie je napojený na klient; hodnoty rezerv a III ostávajú `provisional`.
+
+**Ďalší krok [B3.1](BACKLOG.md#b3).** Určiť spúšťače, poradie a limity desiatich pasívok a ulti.
+
 ## 2026-12-31 · B2.1 · Katalóg kariet I–III
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b2-1-142aff1) · [Katalóg](docs/simulations/b2-cards.mjs) · [Kontrola](docs/simulations/b2-cards.test.mjs) · [Aktívny backlog](BACKLOG.md#b2)

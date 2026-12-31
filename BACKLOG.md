@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [B2.2](#b2)** skontroluje nadbytočné schopnosti a spoločný zdroj popisov. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Najbližší krok [B3.1](#b3)** určí spúšťače, poradie a limity pasívok a ulti. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -30,7 +30,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 **[Karty I–III](docs/BALANS_2.0.md#príklady-tretieho-stupňa)**
 
 - [x] **B2.1** Popísať 30 základných a 10 dodatočných kariet vrátane nákladov, cieľov, účinkov, trvania, pravidiel výmeny a troch úrovní. III má priniesť taktickú zmenu. [Katalóg a kontrola](docs/BALANS_2.0.md#b21--katalóg-kariet) prešli v simulátore.
-- [ ] **B2.2** Skontrolovať nadbytočné schopnosti pred grafikou. Odvodiť popisy, záchrany, profily, náhľady, odmeny a archív z rovnakých dát ako výpočet.
+- [x] **B2.2** Skontrolovať nadbytočné schopnosti pred grafikou. Odvodiť popisy, záchrany, profily, náhľady, odmeny a archív z rovnakých dát ako výpočet. [Audit a read model](docs/BALANS_2.0.md#b22--audit-a-spoločný-read-model) prešli v simulátore.
 
 ### B3
 

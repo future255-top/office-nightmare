@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok B2.2](../BACKLOG.md#b2) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok B3.1](../BACKLOG.md#b3) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -81,6 +81,19 @@ Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné v
 | [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba súboje, druhá odmena a Q0.1–Q0.2. |
 
 Táto kontrola nepredstavuje overenie fyzického Androidu ani zmenu nasadenej 21.0. Matematický model kariet a bossov sa týmto krokom nemení.
+
+## Kontrola B2.2 · audit duplicít a spoločný read model
+
+[Audit](simulations/b2-card-audit.mjs) prechádza všetkých 40 kariet a úrovne I–III. Presná signatúra nákladu, cieľa, efektu, trvania, hodnoty a textu nenašla duplicitu. Kontroluje aj neúplné záznamy a kartu bez taktickej zmeny medzi úrovňami. `cardRecord` a `viewModels` odvodzujú simuláciu, náhľad, odmenu a archív z jedného zdroja.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| `node --test docs/simulations/b2-card-audit.test.mjs` | 3/3. Bez neúplných kariet, duplicít a prázdnych volieb; zhodný read model pre všetky pohľady. |
+| Cielené testy B1/B2 | 13/13 PASS. |
+| [Regresia kampane](../v2/campaign/test.mjs) | PASS. |
+| Kompletné `v2` testy | 198/198 PASS. |
+
+Read model zatiaľ nie je zapojený do klienta. Rezervné hodnoty a úrovne III zostávajú `provisional`; nasadená 21.0 a `main` sa nemenili.
 
 ## Kontrola B2.1 · katalóg kariet I–III
 

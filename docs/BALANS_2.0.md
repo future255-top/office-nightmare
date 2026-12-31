@@ -41,6 +41,12 @@ Kontrola [b1-routes.test.mjs](simulations/b1-routes.test.mjs) prechádza všetk�
 
 Šestnásť kariet existujúceho živého modelu používa stabilné ID a overené hodnoty I/II zo zdrojov `k21-cards.mjs` až `k24-cards.mjs`. Hodnoty III pri nich a všetkých 24 kariet šiestich rezerv sú pracovné návrhy `provisional`, určené iba na ďalšie meranie. [Test](simulations/b2-cards.test.mjs) kontroluje počet, jedinečnosť, všetky povinné polia, tri úrovne, výmenu a zhodu so živými I/II. Katalóg sa zatiaľ nepoužíva v klientovi, odmenách ani vykresľovaní.
 
+### B2.2 · audit a spoločný read model
+
+[Audit](simulations/b2-card-audit.mjs) kontroluje úplnosť a presné duplicity naprieč všetkými tromi úrovňami. `cardRecord(id,tier)` je jediný normalizovaný záznam a `viewModels` z neho odvodzuje rovnaké údaje pre simuláciu, náhľad, odmenu a archív. Tým sa zabráni tomu, aby sa neskôr menil text, cieľ, náklad alebo pravidlo výmeny iba v jednom okne.
+
+Audit B2.2 nenašiel duplicity ani kartu, ktorá by bola v I/II/III úplne bez zmeny. Toto je kontrola dát, nie schválenie balansu: rezervy a III sa ešte musia premerať v B8–B10. Read model ostáva mimo `v2/live`.
+
 - Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri skorej aj neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
 - Pre 30 základných a 10 dodatočných kariet určiť cenu, cieľ, poradie účinkov, trvanie, súbeh efektov, limity, výnimky a tri úrovne. Rovnako popísať 10 pasívok a 10 ulti. Všetko musí fungovať aj bez konkrétneho spojenca. Preveriť duplicity a karty, ktoré sa neoplatí hrať.
 - Nastaviť spoločný zdroj pravidiel pre simuláciu, hru, vysvetlenia, náhľady, výmenu, záchranu a archív. Hodnoty nezapekať do videí. Zmenené karty musia aktualizovať všetky miesta, kde ich hráč vidí.

@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B2.2 · Audit duplicít a spoločný read model
+
+Pridaný [audit kariet](docs/simulations/b2-card-audit.mjs), ktorý kontroluje neúplné záznamy, presné duplicity v úrovniach I–III a schopnosti bez zmeny medzi úrovňami. Z jedného `cardRecord` odvodzuje read model pre simuláciu, náhľad, odmenu aj archív; žiadny z pohľadov nevytvára vlastný text, cieľ, náklad ani pravidlo výmeny. Klient a živý balans ostali bez zmien.
+
+Prešlo 13/13 cielených testov B1/B2, `node v2/campaign/test.mjs` a kompletné `v2` testy **198/198**. Audit nenašiel neúplné karty, presné duplicity ani prázdne voľby. Ďalej nasleduje [B3.1](BACKLOG.md#b3).
+
 ## 2026-12-31 · B2.1 · Katalóg 40 kariet v simulátore
 
 V simulátore vznikol izolovaný [katalóg kariet I–III](docs/simulations/b2-cards.mjs): 30 základných kariet a 10 dodatočných kariet, po jednej dodatočnej pre každého hrdinu. Každá položka má náklad, cieľ, efekt, trvanie, pravidlo výmeny a tri úrovne. Šestnásť kariet súčasného živého modelu má zachované hodnoty I/II; tretia úroveň a všetkých 24 rezervných kariet sú označené ako pracovné návrhy. Klient, živý balans a nasadenie ostali bez zmien.

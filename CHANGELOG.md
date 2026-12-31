@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B2.2 · Audit duplicít a spoločný read model
+
+- Pridaný audit všetkých 40 kariet a troch úrovní; neboli nájdené neúplné záznamy, presné duplicity ani prázdne voľby.
+- `cardRecord` a `viewModels` odvodzujú simuláciu, náhľad, odmenu a archív z jedného katalógu.
+- Doplnené tri testy B2.2. Klient, živý balans, nasadenie a `main` zostali bez zmien.
+
 ## 2026-12-31 · B2.1 · Katalóg kariet I–III v simulátore
 
 - Pridaný izolovaný katalóg 40 kariet pre desať hrdinov: 30 základných a 10 dodatočných.
