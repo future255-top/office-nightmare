@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1j
+
+- [Hallucination Engine](effects.mjs) umožní v tom istom ťahu raz zopakovať úspešné dobratie. Zachová poradie balíka, pôvodnú zľavu Oracle a miesto pre spam. Náhľad neodhalí karty.
+- [Trinásť nových testov](hallucination.test.mjs) zahŕňa 1 121 číselných prípadov aj poslednú ruku vyradeného tímu. [Kontrola nepodporovaného fragmentu](effects.test.mjs) teraz používa Corporate Nightmare.
+- [Rozhranie a výsledky pre B7](PROGRESS_2.0.md) platia pre simulátor. Modely B4, klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1i
 
 - [Grand Auditor](effects.mjs) pridá tímu štíty po tretej rôznej schopnosti v ťahu. Boss aj fragment čítajú rovnaký zoznam akcií. Opakovanie sa naďalej ráta do prehreškov.

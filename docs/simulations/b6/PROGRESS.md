@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1j overené v simulátore
+
+Vybavený fragment [Hallucination Engine](effects.mjs) umožní raz za súboj dobrovoľne zopakovať posledné úspešné dobratie navyše v aktuálnom ťahu. Berie ďalšie karty z vrchu balíka. Pri plnej ruke alebo prázdnom balíku ostáva nepoužitý. Pri čiastočnom úspechu sa spotrebuje.
+
+Prešlo 122/122 testov B6 vrátane [13 nových](hallucination.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Rozhranie pre B7, Oracle a miesto pre spam](PROGRESS_2.0.md). Pracovné účinky má 9 z 10 fragmentov.
+
 ## 31. 12. 2026 · B6.1i overené v simulátore
 
 Vybavený fragment [Grand Auditora](effects.mjs) po tretej rôznej schopnosti v jednom ťahu pridá raz za súboj každému živému hrdinovi 2 body štítu. Hodnota je pracovná. Všetky tri schopnosti môže použiť aj jediný hrdina. Ulti sa počíta raz bez ohľadu na počet zásahov.
@@ -64,4 +70,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1j · Hallucination Engine.** Preveriť jednorazové zopakovanie posledného dobratia pri rôznom počte kariet na ruke a v balíku. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).
+**B6.1k · Corporate Nightmare.** Navrhnúť a preveriť využitie fragmentu po finále pri dobrovoľnom návrate k bossom. Zachovať prvé víťazstvo, stav kampane a jednorazové odmeny. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).

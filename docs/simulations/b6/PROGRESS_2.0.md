@@ -1,5 +1,58 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1j · Hallucination Engine · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [eef67f12025f14efcfe5432f62aa071e0d98f9c3](https://github.com/future255-top/office-nightmare/commit/eef67f12025f14efcfe5432f62aa071e0d98f9c3). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1j-eef67f12). Štrnásť miestnych súborov súhlasilo s GitHubom. Vstupných 109 testov B6 prešlo.
+
+### Čo sa zopakuje
+
+[Zadanie](../../BALANS_2.0.md#fragmenty-a-výzvy) povoľuje jedno zopakovanie posledného dobratia za súboj. Pracovne môže hráč počkať, kým si v tom istom ťahu uvoľní miesto. Rozhoduje posledné úspešné dobratie navyše po karte alebo ulti. Úvodné rozdanie, náhľad, odhalenie kópie v zrkadle ani nulový dober sa nezapočítajú.
+
+- Pri viacerých častiach `draw` v jednej akcii si fragment pamätá počet kariet z poslednej časti, ktorá skutočne pridala aspoň jednu kartu. Nová úspešná akcia s dobratím nahradí predošlú. Na začiatku ďalšieho ťahu záznam zanikne.
+- Počet nových kariet je minimum z počtu skutočne dobratých kariet, voľných miest a zostatku v balíku. Karty sa vezmú zvrchu v poradí. Ak hráč získa aspoň jednu, fragment sa spotrebuje. Pri nulovom výsledku ostáva k dispozícii.
+- Pôvodná akcia sa znovu nehrá. Štít z Predtuchy a zľava z Druhej budúcnosti sa nezdvoja. Karta so zľavou si ju ponechá podľa pravidiel B3. Samotné opakovanie nevytvorí ďalší záznam dobratia.
+
+### Vstup a obnova pre B7
+
+Použi [resolveFragmentCard alebo resolveFragmentUltimate](effects.mjs) s reálnym poradím doberania. Výber pri Veštbe a vrátenie karty pri Dvoch cestách spracuje B7. B6 pracuje s potvrdenými časťami `draw` a dostupným balíkom B3. Miešanie odhodených kariet zostáva na B7.
+
+Ak existuje `fragment.lastDraw`, na náhľad aj potvrdenie pošli rovnaké ID kampane, ťah a poradové číslo úspešnej akcie s dobratím. Náhľad oznámi počet bez kľúčov kariet. Potvrdenie prepočíta miesto na ruke. Starší výber po novom dobratí sa odmietne. Pri `step: null` zachovaj pôvodný stav. Po úspechu ulož celý `step` vrátane ruky, balíka a `fragment.triggeredAt`.
+
+Pri [Inbox Overlordovi](../b4/inbox.mjs) zohľadni spam už pri pôvodnom doberaní v B7. Pri opakovaní sa bez odhodenia rezervujú všetky miesta podľa `opening.spam`. Po odhodení odovzdaj pôvodnú `opening.openingHand` a ako štvrtý argument `{discard}` s rovnakou voľbou ako pre B4. Platný limit vypočíta B4.
+
+```js
+import {beginFragmentBattle, resolveFragmentUltimate, repeatLastDraw} from './effects.mjs'
+
+const ledger = {
+  campaignId: 'run-1', equipped: 'hallucination',
+  owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor', 'hallucination']
+}
+const ready = beginFragmentBattle(ledger, ['oracle', 'aegis', 'chronos'], {
+  charge: 6, hand: ['Oracle-0', 'a', 'v'], pile: ['g', 'r', 'u', 'd', 'Oracle-1', 'Oracle-2']
+})
+const first = resolveFragmentUltimate(ledger, ready, 'oracle')
+const request = {
+  campaignId: ledger.campaignId, turn: first.heroes.turn,
+  sequence: first.fragment.lastDraw.sequence, confirmed: false
+}
+const preview = repeatLastDraw(ledger, first, request)
+const {step} = repeatLastDraw(ledger, first, {...request, confirmed: true})
+// Oracle dobrala g a r. Fragment pridal u a d. Zľava ostala len na g.
+```
+
+### Skúšky B6.1j
+
+Node.js v24.24.0, Bash. Prebehli `node --test docs/simulations/b6/hallucination.test.mjs` aj všetky [predpísané príkazy](README.md).
+
+| Kontrola | Výsledok |
+|---|---|
+| [Hallucination Engine](hallucination.test.mjs) a celý B6 | 13/13 nových, spolu 122/122 bez preskočených testov. |
+| Dobratia z kariet | 1 069/1 069 prípadov s rukou 1 až 7, požiadavkou 0 až 8 a najviac dvoma ďalšími zahraniami. Z 294 úspešných opakovaní bolo 141 čiastočných. |
+| Ulti Oracle | 52/52 prípadov vrátane plnej a prázdnej ruky. Z 25 úspešných opakovaní bolo 7 čiastočných. |
+| B1 až B4 s názvami v21 a pôvodná kampaň | 305/305 bez preskočených testov. Prešli tri kontroly kampane vrátane Q0.1 a Q0.2. |
+
+**Otvorené pre balans.** V zostave bez ďalšieho dobratia fragment nemá spúšťač. Overiť dostupnosť príležitostí po deviatom bossovi aj pri návrate k výzvam. Počty riadených prípadov nevyjadrujú šancu na aktiváciu v kampani.
+
 ## B6.1i · Grand Auditor · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [0216e999f0a8cfca0a045fa1193e8a4299b771e7](https://github.com/future255-top/office-nightmare/commit/0216e999f0a8cfca0a045fa1193e8a4299b771e7). Pred úpravou vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1i-0216e999). Trinásť miestnych súborov súhlasilo s GitHubom. Vstupných 95 testov B6 prešlo.

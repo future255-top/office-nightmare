@@ -1,6 +1,7 @@
 // B6.1 · Offline rules. The ledger lasts a campaign, the trigger a single fight.
 import {cards} from '../b2-cards.mjs'
 import {begin, limits, resolveBossTurn, resolveCard, ultimate} from '../b3-abilities.mjs'
+import {intent as inboxIntent} from '../b4/inbox.mjs'
 import {fragmentSlot} from './fragments.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
@@ -8,7 +9,8 @@ const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').ma
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor'].includes(equipped)) {
+  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas', 'meeting',
+    'auditor', 'hallucination'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -32,6 +34,7 @@ export function beginFragmentBattle(ledger, party, options) {
   const heroes = begin(party, options)
   const fragment = {campaignId: ledger.campaignId, id, turn: heroes.turn, triggeredAt: null}
   if (id === 'auditor') fragment.actions = []
+  if (id === 'hallucination') fragment.lastDraw = null
   const activation = trigger(fragment, heroes.turn)
   if (activation) {
     heroes.energy += activation.energy
@@ -51,11 +54,12 @@ function checkBattle(ledger, {heroes, fragment}) {
   const priorImpact = (id === 'hydra' || id === 'sas' || id === 'meeting') &&
     Number.isSafeInteger(used) && used > 0 && used < fragment.turn
   const firstSwap = id === 'inbox' && used === 1
-  const priorAction = (id === 'dashboard' || id === 'query' || id === 'auditor') &&
+  const priorAction = ['dashboard', 'query', 'auditor', 'hallucination'].includes(id) &&
     Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
   const valid = id === 'keeper' ? used === 1 : used === null || priorImpact || firstSwap || priorAction
   if (!valid) throw new RangeError('Invalid fragment trigger history')
   if (id === 'auditor') checkAudit(fragment, heroes)
+  if (id === 'hallucination') checkDrawHistory(fragment, heroes)
   if (id === 'query' && (!Number.isSafeInteger(heroes.ward) || heroes.ward < 0 ||
       !Number.isSafeInteger(heroes.boss) || heroes.boss < 0)) {
     throw new RangeError('Invalid boss HP or ward')
@@ -165,6 +169,10 @@ function applyAuditShield(step, event) {
 function afterAction(battle, heroes, key, parts) {
   const step = {heroes, fragment: {...battle.fragment}, activation: null}
   if (battle.opening) step.opening = structuredClone(battle.opening)
+  if (step.fragment.id === 'hallucination') {
+    rememberDraw(step, battle.heroes, parts)
+    return step
+  }
   if (step.fragment.id === 'auditor') {
     const event = auditorTrigger(step, key)
     if (event) applyAuditShield(step, event)
@@ -208,6 +216,81 @@ function checkDeal({hand, pile, team, round}) {
       (round.discount !== null && !hand.includes(round.discount))) {
     throw new RangeError('Invalid card identity, owner or discount')
   }
+}
+
+// B6.1j · A draw is an extra batch from B3, never the deal or a mirror.
+function checkDrawHistory({lastDraw, triggeredAt}, heroes) {
+  // B3 keeps the final hand on a terminal impact, including fallen owners.
+  if (heroes.boss && heroes.team.some(h => h.hp > 0)) checkDeal(heroes)
+  if (lastDraw === null) return
+  const casts = Object.values(heroes.round.played).reduce((n, count) => n + count, 0)
+  if (!lastDraw || triggeredAt !== null || !Number.isSafeInteger(lastDraw.sequence) ||
+      lastDraw.sequence < 1 || lastDraw.sequence > casts + Number(heroes.usedBy === 'oracle') ||
+      !Number.isSafeInteger(lastDraw.count) || lastDraw.count < 1 || lastDraw.count > limits.hand) {
+    throw new RangeError('Invalid draw history')
+  }
+}
+
+function rememberDraw({heroes, fragment}, previous, parts) {
+  const prior = fragment.lastDraw
+  fragment.lastDraw = heroes.boss && prior ? {...prior} : null
+  if (fragment.triggeredAt !== null || !heroes.boss) return
+  // B3 removes the cast card first. Only draw parts can then increase the
+  // hand. Allocate actual gains in order and keep the last nonempty batch.
+  let gained = heroes.hand.length - previous.hand.length + (parts ? 1 : 0)
+  if (gained <= 0) return
+  let count = gained
+  if (parts) {
+    for (const part of parts) {
+      if (part.type !== 'draw' || !part.amount) continue
+      count = Math.min(gained, part.amount)
+      gained -= count
+      if (!gained) break
+    }
+  }
+  fragment.lastDraw = {sequence: (prior?.sequence ?? 0) + 1, count}
+}
+
+function repeatStatus(ledger, {heroes, fragment, opening}, request, effects) {
+  if (!request || typeof request !== 'object' || Array.isArray(request) ||
+      !['campaignId', 'turn', 'sequence', 'confirmed'].every(key => Object.hasOwn(request, key)) ||
+      typeof request.campaignId !== 'string' || !request.campaignId || request.campaignId.trim() !== request.campaignId ||
+      !Number.isSafeInteger(request.turn) || request.turn < 1 ||
+      !Number.isSafeInteger(request.sequence) || request.sequence < 1 ||
+      typeof request.confirmed !== 'boolean') throw new RangeError('Invalid draw request')
+  if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
+  if (fragment.id !== 'hallucination') return 'not-equipped'
+  if (request.turn !== heroes.turn) return 'stale-turn'
+  if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
+  if (fragment.triggeredAt !== null) return 'already-used'
+  if (!fragment.lastDraw) return 'no-draw'
+  if (fragment.lastDraw.sequence !== request.sequence) return 'stale-draw'
+  // Inbox spam takes physical slots. Only B4 can validate opening discards.
+  const spam = opening?.spam ?? 0
+  if (!Number.isSafeInteger(spam) || spam < 0 || spam > limits.hand) throw new RangeError('Invalid spam count')
+  const limit = spam && effects.discard !== undefined
+    ? inboxIntent(opening, effects).hand.cardLimit : limits.hand - spam
+  if (heroes.hand.length >= limit) return 'full-hand'
+  if (!heroes.pile.length) return 'empty-pile'
+  return Math.min(fragment.lastDraw.count, limit - heroes.hand.length, heroes.pile.length)
+}
+
+// No card identities in the preview. Oracle has already reacted to the
+// original draw. Move real cards without replaying the source or its discount.
+export function repeatLastDraw(ledger, battle, request, effects = {}) {
+  checkBattle(ledger, battle)
+  const count = repeatStatus(ledger, battle, request, effects)
+  if (typeof count === 'string') return {reason: count, count: 0, step: null}
+  if (!request.confirmed) return {reason: 'preview', count, step: null}
+  const {heroes, fragment, opening} = structuredClone(battle)
+  const drawn = heroes.pile.splice(0, count)
+  heroes.hand.push(...drawn)
+  fragment.triggeredAt = heroes.turn
+  fragment.lastDraw = null
+  const activation = {id: fragment.id, turn: heroes.turn, drawn}
+  const step = {heroes, fragment, activation}
+  if (opening) step.opening = opening
+  return {reason: 'repeated', count, step}
 }
 
 function exchangeStatus(ledger, {heroes, fragment}, request) {
@@ -424,6 +507,7 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
   const step = resolveBossTurn(heroes, adapter, opening, effects, next)
   const triggeredAt = activation?.turn ?? fragment.triggeredAt
   const battleAfter = {...step, fragment: {...fragment, turn: step.heroes.turn, triggeredAt}, activation}
+  if (fragment.id === 'hallucination') battleAfter.fragment.lastDraw = null
   if (fragment.id === 'auditor') {
     battleAfter.fragment.actions = step.opening ? [] : structuredClone(fragment.actions)
   }
