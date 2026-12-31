@@ -1,5 +1,13 @@
 # B8.2b · Využitie kariet a ulti na Hydre
 
+## 31. 12. 2026 · U3 overený v simulátore
+
+**U1 až U3 sú pripravené na kontrolu hlavným agentom.** [Odovzdanie s tabuľkami, príkazmi a návrhmi pre B9](ODOVZDANIE.md) · [Výsledky](PROGRESS_2.0.md) · [Ďalší krok](BACKLOG.md)
+
+[Porovnanie](compare-samples.mjs) potvrdilo zhodu s D3 v počtoch aj výsledkoch jednotlivých stratégií na 600 a samostatne 1 200 bojoch. Najväčšie rozdiely zo vzorky 1–100 sa zachovali aj na 10 001–10 200. Medzi pôvodne vybranými stratégiami bol rozdiel pri Záložnej kópii 54,3 a pri Požičanom čase 49,4 percentuálneho bodu v druhej vzorke.
+
+Prešlo 19/19 miestnych a 542/542 spoločných testov vrátane miestnych, oba audity B8 a kampaň. Prevzatie hlavným agentom zatiaľ nie je potvrdené. B8.1 a B8.2 ostávajú otvorené.
+
 ## 31. 12. 2026 · U2 overený v simulátore
 
 [Porovnanie šiestich stratégií](batch-usage.mjs) na rozdaniach 1–100 zaznamenalo 600 bojov, 9 858 zahraní kariet, 500 ulti a 2 943 ukončení ťahu. Spolu 13 301 rozhodnutí. Ďalších 889 rozhodnutí v 36 kontrolných bojoch sa eviduje oddelene.

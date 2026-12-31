@@ -1,5 +1,31 @@
 # B8.2b · Overenie využitia kariet a ulti
 
+## 31. 12. 2026 · U3 · Nezávislá vzorka a odovzdanie
+
+Vstup [b844d221ffc4984bfe895ec1b396a519e95379a1](https://github.com/future255-top/office-nightmare/commit/b844d221ffc4984bfe895ec1b396a519e95379a1) a [záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/b8-card-usage-before-u3-b844d221) mali zhodné SHA. S touto revíziou sa zhodovalo všetkých 250 súborov samostatnej pracovnej kópie pre testy. [Odovzdanie](ODOVZDANIE.md) obsahuje postup, verzie, úplné tabuľky využitia za obe vzorky, obmedzenia a návrhy pre B9.
+
+### Postup a kontroly
+
+- [U3](compare-samples.mjs) spracúva dve oddelené merania po siedmich rozdaniach. Z prvej vzorky sa pred spracovaním druhej vyberú dve karty s najväčším rozdielom využitia a zodpovedajúce dvojice stratégií. Poradie pri zhode určujú stabilné ID kariet a poradie stratégií B8. Záporný výsledok na druhej vzorke by nezmenil výber.
+- [U2](batch-usage.mjs) spočíta možnosti a použitia. D3 samostatne zhrnie časti načítané cez D2. Odlišné pravidlá, záchrana, stratégie, verzie, počty bojov, výhry, prehry, remízy či nedokončené prípady zastavia výstup. V reálnych vzorkách boli iba výhry. [Testy](compare-samples.test.mjs) zahŕňajú aj syntetické odchýlky s rovnakým počtom bojov a zmeneným výsledkom.
+- Prvá vzorka sa presne zhodovala s uloženým výstupom kontroly U2. Pri opakovanom načítaní oboch meraní bol celý výpis bajtovo zhodný. Nezávislý prepočet v Pythone z dočasných záznamov overil čísla rozdaní, výsledky a počty použití všetkých 13 kľúčov pri každej stratégii v oboch vzorkách.
+- Štyri príklady prvého rozhodnutia sa zopakovali priamym volaním B8 a prehratím cez B7. Rovnaké ruky v pároch umožňujú ukázať rozdiel voľby. Samy osebe nevysvetľujú celý výsledok boja.
+
+| Kontrola | Výsledok |
+|---|---|
+| 1–100 | 15 častí, 600 bojov, 13 301 rozhodnutí, zhoda s D3 |
+| 10 001–10 200 | 29 častí, 1 200 bojov, 26 855 rozhodnutí, zhoda s D3 |
+| U1 + U2 + U3 | 19/19, z toho 4 nové |
+| Oba audity pôvodného B8 | 36 kontrolných a 600 samostatných bojov, 1 500 párov, 315 zhôd dĺžky a HP kratšieho boja 371 / 29 / 785 |
+| Spoločná sada vrátane miestnych testov | 542/542 bez preskočených testov |
+| Kampaň | Prešlo 7 trás, 108 variantov prvej voľby, oba boje, uloženia, Q0.1 a Q0.2 |
+
+### Interpretácia
+
+Oproti expertovi využíval obranca Záložnú kópiu na oboch vzorkách častejšie. Rozdiel sa zmenil z 55,8 na 54,3 percentuálneho bodu. Pri Požičanom čase rozdiel medzi skúseným a priemerným hráčom klesol z 51,5 na 49,4 bodu. V novej vzorke ho obranca využíval menej často než priemerný hráč.
+
+V 506 z 522 a v 1 028 z 1 055 bojov ukončených kartou bolo ešte možné zvoliť inú kartu. Sledovala sa iba dostupnosť bez simulácie alternatívnej voľby. Nižší podiel použití preto nemožno automaticky pripísať sile karty. Obmedzenia a otázky pre ďalšie merania sú v [odovzdaní](ODOVZDANIE.md).
+
 ## 31. 12. 2026 · U2 · Šesť stratégií na rovnakých rozdaniach
 
 Vstup [6536406d36202de143e5141f664ac1dbd749bc84](https://github.com/future255-top/office-nightmare/commit/6536406d36202de143e5141f664ac1dbd749bc84) a [záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/b8-card-usage-before-u2-6536406d) mali zhodné SHA. Všetkých 248 súborov samostatnej pracovnej kópie pre testy sa zhodovalo so vstupom. [Výpočet](batch-usage.mjs) používa B7.1a/hydra/v21/1 so záchranou `elixir`, pôvodné verzie stratégií B8.1a/1 až B8.1c/1 a overené časti D2.

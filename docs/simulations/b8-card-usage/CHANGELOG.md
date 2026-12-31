@@ -1,5 +1,11 @@
 # B8.2b · História zmien
 
+## 31. 12. 2026 · U3
+
+- [Porovnanie](compare-samples.mjs) vyhodnocuje rozdania 1–100 a 10 001–10 200 oddelene. Overuje počty a výsledky proti D3, zachováva výber kariet a dvojíc z prvej vzorky a hľadá rovnaké úvodné ruky s rozdielnou voľbou.
+- Pridaná kontrola inej dostupnej karty pri dorazení Hydry a [štyri testy U3](compare-samples.test.mjs). Miestne testy 19/19, spoločné 542/542, oba audity aj kampaň prešli.
+- [Odovzdanie U1 až U3](ODOVZDANIE.md) je pripravené pre hlavného agenta. Bez zmien stratégií, klienta alebo balansu. Výsledkové súbory ostali mimo repozitára.
+
 ## 31. 12. 2026 · U2
 
 - [Vyhodnotenie dávok](batch-usage.mjs) oddeľuje kontrolné rozdania od hlavnej vzorky. Spracúva vždy jednu časť D2 a podiely počíta až z úplných súčtov. U1 sprístupňuje pôvodnú inicializáciu počítadiel.
