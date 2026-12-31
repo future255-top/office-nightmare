@@ -1,5 +1,59 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2a · Excel Hydra · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [fdf38c3baf5e957371dd07e3469c2ae17b30d82d](https://github.com/future255-top/office-nightmare/commit/fdf38c3baf5e957371dd07e3469c2ae17b30d82d). Pred úpravami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2a-fdf38c3b). Všetkých 29 miestnych súborov súhlasilo s GitHubom. Vstupných 283 testov prešlo.
+
+### Tri výzvy v jednom boji
+
+Hydra pri Trojitom hodnotení útočí na celý tím. Hráč sa môže rozhodnúť, či energiu venuje spoločnej obrane, alebo si pripraví útok na prerušenie Ochrany dát. [Pravidlá výziev](hydra-challenges.mjs) používajú cyklus a výsledok zásahu. Vo v21 sa spoločný útok volá Trojitý výdych.
+
+| Výzva | Podmienka v potvrdenej výhre | Kedy prevzatá odmena posilní prvý protiútok Hydry |
+|---|---|---|
+| Bez straty kolegu | Na konci boja sú všetci traja nažive. | Zásah smeroval na jediný cieľ a všetci traja žijú. |
+| Chyba odstránená | B4 potvrdí aspoň jedno prerušenie Ochrany dát. | Bossovi po ozvene a odraze ostáva štít. |
+| Dokonalá obrana | Pri jednom Trojitom hodnotení štít každého z troch hrdinov úplne pokryje kladný zásah. | Plošný útok zasiahne aspoň dvoch hrdinov a všetky zásahy sú úplne kryté. |
+
+Pri Ochrane dát musí Hydra od avíza stratiť aspoň 18 HP a dožiť sa svojej akcie. Dávka ohňa môže hranicu doplniť. Ak ju zabije, ochrana sa nespustí. Rovnako sa pri smrti pred spoločným útokom nezapočítajú bloky. Keď ju dorazí ozvena, odraz alebo protiútok fragmentu až po zásahu, vykonané bloky platia. Po prvej neúspešnej obrane možno uspieť v ďalšom cykle. Pád spojenca po splnení druhej alebo tretej podmienky ich pri výhre neruší.
+
+V [skúške prvého priechodu](hydra-challenges.test.mjs) majú Aegis, Chronos a Ember základné karty I, 4 energie, nulové počiatočné nabitie a žiadne fragmenty. Rozdania sú pevné.
+
+| Ťah | Rozhodnutie | HP Hydry po kroku |
+|---|---|---:|
+| 1 | Absolútna hodnota, Súčet hodnôt, Úder štítom | 58 |
+| 2 | Chybná formula zníži tri zásahy z 8 na 5. Záložná kópia pokryje všetky tri. Tepelná poistka pridá 3 priamo a 12 za bloky. | 43 |
+| 3 | Absolútna hodnota a Súčet hodnôt zoberú presne 18 HP. Validácia dát minie poslednú energiu. Ochrana dát je prerušená. | 25 |
+| 4 | Rovnaké tri útoky ako v prvom ťahu | 3 |
+| 5 | Absolútna hodnota ukončí boj pred odpoveďou Hydry. Všetci traja prežijú. | 0 |
+
+Tento príklad dokladá splniteľnosť pri jednom rozdaní. Frekvenciu pri náhodnom doberaní a primeranosť bonusu treba ešte zmerať.
+
+### Zápis pre B7
+
+1. Na začiatku kampane vytvoriť samostatnú evidenciu cez `createChallenges(ledger)`. Pri obnove použiť `restoreChallenges(ledger, saved)`. Neplatné dáta neprepisovať prázdnymi. B7 pridelí každému pokusu jedinečné `battleId`.
+2. Pripraviť [zostavu](slots.mjs) vrátane prázdnej a do `setup` pridať `bossId: 'hydra'`, `battleId` a stav `challenges` pred bojom. Pri návrate dodať aj `encounter` s režimom `challenge`, rovnakou kampaňou, bossom a pokusom. Návrat vyžaduje už získaný fragment.
+3. Do `steps` ukladať po poradí jednu dokončenú odpoveď z [rozhrania pre 1 až 3 sloty](effects.mjs) za ťah. Pri usmrtení bossa priamo kartou či ulti pridať ako posledný krok výsledok tejto akcie bez odpovede bossa. Vynechať náhľady aj ostatné medzikroky. Pri obnove pokračovať s rovnakou históriou. Zdrojom je dôveryhodný simulátor B7.
+4. [settleChallenges(setup, saved, steps, confirmed)](challenges.mjs) spracuje aj prvý fragment cez B6.1a. Volajúci ho už neprideľuje samostatne. Uložiť spoločne výsledné `ledger` a `challenges`. Výstup `completed` uvádza len nové splnenia. Pri náhľade, nedokončenom boji, prehre a remíze sa nič nepripíše. Návrat môže doplniť chýbajúce úlohy. B6 nemení XP, zdravie, kľúče, body ani rozpracovaný pokus. Odchod a návrat k pokusu ostávajú v B5.
+5. Hráč prevzatie každej odmeny potvrdí osobitne. Pred ďalšou požiadavkou uložiť `after`. V nasledujúcom súboji odovzdať aktuálne `setup.challenges`. Uložený boj sa obnovuje s pôvodnými odmenami. Staršie rozhranie jedného fragmentu ostáva referenciou so základnou silou.
+
+Príklad obnovy po uvedenom víťazstve a opakovaného potvrdenia tej istej odmeny z priečinka B6.
+
+```js
+import {restoreChallenges, claimChallenge} from './challenges.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra']}
+const saved = {campaignId: 'A', completed: ['hydra-team', 'hydra-error', 'hydra-defense'], claimed: []}
+const request = {campaignId: 'A', id: 'hydra-defense', confirmed: true}
+const first = claimChallenge(ledger, restoreChallenges(ledger, saved), request)
+const resumed = restoreChallenges(ledger, JSON.parse(JSON.stringify(first.after)))
+const repeat = claimChallenge(ledger, resumed, request)
+```
+
+### Sila odmien a overenie
+
+Prevzatie neodomkne slot pred Keeperom. Pri vybavenej Hydre a prvom úplnom bloku v pokračujúcom boji stačí jedna z prevzatých podmienok na zvýšenie sily z 3 na 4. Bonusy sa nesčítavajú. Ak prvý blok nespĺňa žiadnu podmienku, odohrá sa bežný protiútok za 3 a ďalší už nepríde. Zvyšný štít bossa pohltí aj posilnený zásah. Ide o pracovné hodnoty iba v simulátore.
+
+Prešlo 16/16 nových testov vrátane 120 kombinácií ôsmich množín odmien, piatich hodnôt štítu a troch spôsobov obrany. Kontroly pokryli aj prevzatie v šiestich poradiach, návrat po dve chýbajúce výzvy, obnovenie z JSON, odmietnutie cudzích a rozporných záznamov, hranicu 17/18/19 HP, odraz, ozvenu a smrteľný protiútok. Prešlo 299/299 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Spojenie s B5 a pravdepodobnosti úspechu v celej kampani zostávajú otvorené.
+
 ## B6.1v · Audit súbehu a porovnanie slotov · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [0cd60cf2223584747a28fd8fced1e0c61f5c074c](https://github.com/future255-top/office-nightmare/commit/0cd60cf2223584747a28fd8fced1e0c61f5c074c). Pred zmenami vznikla [overená záloha toho istého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1v-0cd60cf2). Všetkých 27 miestnych súborov súhlasilo s GitHubom. Vstupných 276 testov B6 prešlo.

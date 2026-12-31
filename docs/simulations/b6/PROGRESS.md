@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.2a overené v simulátore
+
+Hotové sú 3 z 30 dobrovoľných výziev. Aegis, Chronos a Ember v jednom [päťťahovom boji](hydra-challenges.test.mjs) splnili Bez straty kolegu, Chyba odstránená aj Dokonalá obrana. Použili základné karty I a pevné rozdania bez fragmentov. Ďalší test doplnil pri návrate dve chýbajúce výzvy bez druhého fragmentu.
+
+[Pravidlá pre B7](PROGRESS_2.0.md) vyžadujú potvrdenú výhru. Odmenu možno prevziať raz za výzvu v kampani. Podmienené posilnenie protiútoku z 3 na 4 je pracovný návrh. Prešlo 16/16 nových testov, 299/299 B6, 305/305 B1 až B4 a tri kontroly kampane. Klient, živý balans a spoločné súbory ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1v overené v simulátore
 
 [Audit desiatich fragmentov](slot-audit.test.mjs) preveril 176 rôznych zostáv vrátane prázdnej. Pri 933 spôsoboch výberu sa po obnove každého kroku zhodovalo poradie aktivácií aj stav boja. Prešlo 7/7 nových skúšok, 283/283 B6, 305/305 B1 až B4 a tri kontroly kampane.
@@ -142,4 +148,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.2a · Excel Hydra.** Dopracovať a otestovať výzvy Bez straty kolegu, Chyba odstránená a Dokonalá obrana. Overiť prvý priechod, remízu, súbeh efektov, návrat bez posunu kampane a jednorazové prevzatie odmeny. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.2b · Deadline Keeper.** Dopracovať a otestovať výzvy Pred termínom, Bez nadčasov a Zodpovedná osoba. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

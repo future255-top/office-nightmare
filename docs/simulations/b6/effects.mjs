@@ -6,17 +6,19 @@ import {resolve as hydra21} from '../b4/v21/hydra.mjs'
 import {resolve as keeper21} from '../b4/v21/keeper.mjs'
 import {fragmentSlot} from './fragments.mjs'
 import {checkReturn, restoreLoadout} from './slots.mjs'
+import {hydraRewards} from './challenges.mjs'
+import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
 const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
 
 // Inspect the committed B4 block count, never the number of shields or targets.
-function trigger(fragment, turn, result) {
+function trigger(fragment, turn, result, rewards) {
   if (fragment.triggeredAt !== null) return null
   const {id} = fragment
   if (id === 'keeper' && turn === 1 && !result) return {id, turn, energy: 1}
   if (id === 'hydra' && result?.outcome === 'active' && result.fullBlocks > 0) {
-    return {id, turn, power: 3}
+    return {id, turn, power: hydraCounterPower(rewards, result)}
   }
   return null
 }
@@ -518,7 +520,7 @@ function finishImpact(model, result, turn) {
   result.outcome = life.some(hp => hp > 0) ? 'win' : 'draw'
 }
 
-// The three points land after echo/reflection, against the remaining ward at
+// The counter lands after echo/reflection, against the remaining ward at
 // impact. Colossus recharges and Query heals only if it survives that impact.
 function applyCounter(model, result, activation) {
   const {after, strike} = result
@@ -614,7 +616,7 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
 
 // One B4 result, even when several fragments are equipped. Apply counters
 // before B3 decides whether to advance the turn, heal or deal again.
-function resolveImpact(heroes, fragments, model, opening, effects, next) {
+function resolveImpact(heroes, fragments, model, opening, effects, next, rewards) {
   const activations = []
   const hydra = fragments.find(f => f.id === 'hydra')
   const sas = fragments.find(f => f.id === 'sas')
@@ -634,7 +636,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
       const result = model.resolve(input, modifiers)
       // The counter may end combat. Only a surviving penalty can spend SAS,
       // regardless of the order in which the player equipped the fragments.
-      const counter = hydra && trigger(hydra, heroes.turn, result)
+      const counter = hydra && trigger(hydra, heroes.turn, result, rewards)
       if (counter) activations.push(applyCounter(model, result, counter))
       const penalty = sas && shortenPenalty(sas, model, input, result)
       if (penalty) activations.push(penalty)
@@ -654,7 +656,12 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
+  const identity = {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
+  if (selected.includes('hydra') && setup.challenges !== undefined) {
+    const rewards = hydraRewards(setup)
+    if (rewards.length) identity.hydraRewards = rewards
+  }
+  return identity
 }
 
 export function beginLoadoutBattle(setup, party, options) {
@@ -716,8 +723,13 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 }
 
 function checkLoadoutBattle(setup, battle) {
-  const {selected, campaignId, capacity, battleId, bossId} = checkedSetup(setup)
+  const {selected, campaignId, capacity, battleId, bossId, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
+  const actual = state?.hydraRewards
+  if (expected ? !Array.isArray(actual) || actual.length !== expected.length ||
+    expected.some((id, i) => actual[i] !== id) : actual !== undefined) {
+    throw new RangeError('Mismatched Hydra rewards')
+  }
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId ||
       state.bossId !== bossId || state.capacity !== capacity ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
@@ -827,7 +839,7 @@ export function resolveLoadoutUltimate(setup, battle, id) {
 function advanceLoadoutTurn(battle, model, opening, effects, next) {
   const state = structuredClone(battle.state)
   if (state.bossId) checkReturnModel(state.bossId, model)
-  const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next)
+  const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next, state.hydraRewards)
   state.turn = step.heroes.turn
   const audit = state.fragments.find(f => f.id === 'auditor')
   if (audit && step.opening) audit.actions = []

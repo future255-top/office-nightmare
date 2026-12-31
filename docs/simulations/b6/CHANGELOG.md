@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2a
+
+- [Excel Hydra](hydra-challenges.mjs) má tri dobrovoľné výzvy. [Evidencia kampane](challenges.mjs) rozlišuje získanie fragmentu, splnenie úlohy a prevzatie odmeny. Pri návrate možno doplniť chýbajúce úlohy.
+- [Simulátor zostáv](effects.mjs) použije prevzatú odmenu len s vybaveným fragmentom Hydry. Pri splnení jednej alebo viacerých podmienok zosilní jediný protiútok z 3 na 4 body.
+- [Šestnásť skúšok](hydra-challenges.test.mjs) zahŕňa víťazstvo bez vylepšení, rozdiel medzi smrteľným a nesmrteľným horením, odraz, obnovu aj opakovanie. [Výsledky pre B7](PROGRESS_2.0.md) oddeľujú otestované správanie a otvorený balans.
+
 ## 31. 12. 2026 · B6.1v
 
 - [Porovnanie slotov](slot-audit.mjs) meria dva úvodné ťahy so štartovacou trojicou aj so zostavou s Oracle. Pri rovnakých vstupoch porovnáva obranu a útok od prázdnej výbavy po tri sloty.
