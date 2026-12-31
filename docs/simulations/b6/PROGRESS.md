@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1t overené v simulátore
+
+[Hallucination Engine](effects.mjs) môže raz za boj zopakovať posledné úspešné dobratie v aktuálnom ťahu. Berie reálne karty z vrchu balíka. Hráč si môže najprv uvoľniť miesto alebo zmeniť poradie výmenou cez Inbox. Čiastočný úspech fragment spotrebuje. Ak sa nezmestí žiadna karta, možnosť zostane dostupná.
+
+Prešlo 258/258 testov B6 vrátane [18 nových](hallucination-loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. Z prvých deviatich fragmentov vzniklo 130 zostáv do troch slotov vrátane prázdnej. V 37 z nich bol Hallucination Engine. [Výsledky pre B7](PROGRESS_2.0.md) zahŕňajú 15 910 prípadov dobratia a opravu obnovy starého záznamu.
+
 ## 31. 12. 2026 · B6.1s overené v simulátore
 
 [Grand Auditor](effects.mjs) pridá raz za boj každému živému hrdinovi 2 body štítu po tretej rôznej schopnosti v ťahu. Ak je to prvý štít tímu, Dashboard pridá prvému živému ďalšie 3 body. Ulti sa počíta raz. Výmena cez Inbox a prenos cez Meeting počet schopností nemenia.
@@ -124,4 +130,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1t · Hallucination Engine vo viacerých slotoch.** Overiť zopakovanie posledného úspešného dobratia pri výmene a prenose karty, limitoch ruky, zľave Oracle a obnove. Zabrániť ďalšej akcii pre Auditora. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1u · Corporate Nightmare vo viacerých slotoch.** Overiť Opravu odhadu pri návrate po finále, zachovanie súčtu štítov, spoločné potvrdenie s Meetingom a jedinú odpoveď bossa. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

@@ -1,5 +1,67 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1t · Hallucination Engine vo viacerých slotoch · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [c2edbd9b199063761b349611ae4727d8d94a12f0](https://github.com/future255-top/office-nightmare/commit/c2edbd9b199063761b349611ae4727d8d94a12f0). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1t-c2edbd9b). Všetkých 25 miestnych súborov súhlasilo s GitHubom. Vstupných 240 testov B6 prešlo.
+
+### Kedy sa oplatí počkať
+
+V skúške so štyrmi kartami na začiatku pridala Druhá budúcnosť od Oracle dve karty. Hráč má na ruke šesť kariet a v balíku zostali tri. Rozhoduje načasovanie.
+
+| Rozhodnutie | Karty získané z fragmentu | Ďalšie použitie |
+|---|---|---|
+| Potvrdiť pri šiestich kartách | Úder štítom | Spotrebované aj pri čiastočnom úspechu |
+| Najprv zahrať Absolútnu hodnotu a potom potvrdiť | Úder štítom a Zlé znamenie | Spotrebované po dobratí oboch |
+
+Ak sa pri pôvodnom dobratí zmestila iba jedna karta, ani uvoľnenie dvoch miest nezvýši opakovanie nad jednu. Pri úplne plnej ruke alebo prázdnom balíku sa fragment nespotrebuje.
+
+### Výmena medzi náhľadom a potvrdením v B7
+
+V tomto príklade má tím na začiatku tri karty. Oracle doberie Záložnú kópiu a Požičaný čas. Predtucha spolu s Dashboardom dá Oracle štít 5. Náhľad oznámi dve voľné miesta. Inbox následne vymení Validáciu dát za Súčet hodnôt. [Potvrdenie](effects.mjs) preto vezme ďalšie dve karty v novom poradí. Štít zostane 5 a zľavu si ponechá iba Záložná kópia.
+
+```js
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutUltimate, exchangeLoadoutCard,
+  repeatLoadoutDraw, restoreLoadoutBattle} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: [
+  'hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor', 'hallucination'
+]}
+const attempt = {campaignId: 'A', battleId: 'return-9'}
+const plan = {ledger, capacity: 3, encounter: {...attempt, mode: 'challenge', bossId: 'hydra'}}
+const choice = {...attempt, selected: ['hallucination', 'inbox', 'dashboard']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const start = beginLoadoutBattle(setup, ['oracle', 'aegis', 'chronos'], {
+  charge: 6, hand: ['Oracle-0', 'a', 'v'], pile: ['g', 'r', 'u', 'd', 'Oracle-1', 'Oracle-2']
+})
+const first = resolveLoadoutUltimate(setup, start, 'oracle')
+const {turn, sequence} = first.state.fragments.find(f => f.id === 'hallucination').lastDraw
+const request = {...attempt, turn, sequence, confirmed: false}
+const preview = repeatLoadoutDraw(setup, first, request)
+const swap = exchangeLoadoutCard(setup, first, {...attempt, key: 'v', confirmed: true})
+const saved = restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(swap.step)))
+const result = repeatLoadoutDraw(setup, saved, {...request, confirmed: true})
+```
+
+Pri `step: null` zachovaj pôvodný stav. Pri úspechu ulož celý krok vrátane ruky, balíka a `triggeredAt`. V príklade sa pridajú `d` a `Oracle-1`. Auditorovi nepribudne akcia. Ak je vybavený Meeting, možno vybrať aj práve dobratú kartu.
+
+Záznam `lastDraw` obsahuje ťah, poradové číslo úspešnej akcie s dobratím a veľkosť jej poslednej neprázdnej dávky. Nové úspešné dobratie zneplatní staré potvrdenie. Pri výmene cez Inbox sa zmení poradie balíka, poradové číslo ostáva rovnaké. Záznam zanikne pri použití, skončení ťahu aj skončení boja.
+
+B7 naďalej zabezpečuje poradie po výbere a vrátení kariet, miešanie a obmedzenie pôvodného dobratia pri spame. Pri opakovaní s odhodením pošli vo štvrtom argumente `{discard}` zhodné s voľbou pre B4. [Inbox](../b4/inbox.mjs) ho overí voči pôvodnej `opening.openingHand`. Bez odhodenia sa rezervujú všetky miesta spamu.
+
+### Skúšky B6.1t
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Výber a obnova](hallucination-loadout.test.mjs) | Pri kapacite 1, 2 a 3 bolo dostupných 10, 46 a 130 zostáv vrátane prázdnej. S fragmentom Hallucination Engine ich bolo 1, 9 a 37. Samostatný fragment sa zhodoval s B6.1j. |
+| Dobratia cez karty | 37 zostáv × 42 kombinácií veľkosti ruky a balíka × 9 požadovaných počtov = 13 986 prípadov. Z 2 849 úspešných opakovaní bolo 1 147 čiastočných. |
+| Ulti Oracle | 37 zostáv × 52 kombinácií ruky a balíka = 1 924 prípadov. Z 925 úspešných opakovaní bolo 259 čiastočných. |
+| Hranice súboja | Overené vyradenie tímu, remíza, smrteľný bonus Query a protiútok Hydry. Skúška so starým záznamom pri rovnakom počte zahraných kariet najskôr odhalila chybu. Po pridaní čísla ťahu obnova takýto stav odmietla. |
+| Testy | 125/125 cielených vrátane 18 nových, 258/258 B6 a 305/305 B1 až B4 s profilmi v21 bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
+Počty úspechov opisujú kontrolované vstupy vrátane prázdneho balíka a nulového dobratia. Využiteľnosť fragmentu počas kampane a optimálny počet slotov ostávajú otvorené.
+
 ## B6.1s · Grand Auditor vo viacerých slotoch · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [cbc1171de1feeeea782687bc1ae4064fc9e9ef99](https://github.com/future255-top/office-nightmare/commit/cbc1171de1feeeea782687bc1ae4064fc9e9ef99). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1s-cbc1171d). Všetkých 24 miestnych súborov súhlasilo s GitHubom. Vstupných 224 testov B6 prešlo.

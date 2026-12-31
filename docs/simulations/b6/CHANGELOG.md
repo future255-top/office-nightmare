@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1t
+
+- [Hallucination Engine v zostavách](effects.mjs) zopakuje skutočný počet dobratých kariet do limitu ruky a balíka. Náhľad oznámi iba počet. Potvrdenie znova overí pokus, ťah, poradové číslo dobratia a dostupné miesto.
+- [Osemnásť nových testov](hallucination-loadout.test.mjs) pokrýva aj výmenu medzi náhľadom a potvrdením, prenos čerstvej karty, zľavu Oracle a počítanie schopností. Obnova odmietne záznam z iného ťahu aj pri rovnakom počte zahraných kariet.
+- [Kontrola kombinácií](loadout.test.mjs) povoľuje prvých deväť fragmentov do troch slotov. [Príklad pre B7](PROGRESS_2.0.md) ukazuje zmenu poradia po výmene cez Inbox. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1s
 
 - [Grand Auditor v zostavách](effects.mjs) počíta rôzne schopnosti v ťahu a odovzdá B4 aj opakovania. Pri obnove overí vlastníkov, počty kariet, ťah ulti a použitie Dashboardu. Ak boj ukončí bonus Query, ďalší štít sa nepridelí.

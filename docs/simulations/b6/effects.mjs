@@ -67,7 +67,10 @@ function checkBattle(ledger, {heroes, fragment}) {
   if (!valid) throw new RangeError('Invalid fragment trigger history')
   if (id === 'corporate') checkReturn(ledger, fragment)
   if (id === 'auditor') checkAudit(fragment, heroes)
-  if (id === 'hallucination') checkDrawHistory(fragment, heroes)
+  if (id === 'hallucination') {
+    if (heroes.boss && heroes.team.some(h => h.hp > 0)) checkDeal(heroes)
+    checkDrawHistory(fragment, heroes)
+  }
   if (id === 'query' && (!Number.isSafeInteger(heroes.ward) || heroes.ward < 0 ||
       !Number.isSafeInteger(heroes.boss) || heroes.boss < 0)) {
     throw new RangeError('Invalid boss HP or ward')
@@ -250,13 +253,19 @@ function checkDeal({hand, pile, team, round}) {
 
 // B6.1j · A draw is an extra batch from B3, never the deal or a mirror.
 function checkDrawHistory({lastDraw, triggeredAt}, heroes) {
-  // B3 keeps the final hand on a terminal impact, including fallen owners.
-  if (heroes.boss && heroes.team.some(h => h.hp > 0)) checkDeal(heroes)
   if (lastDraw === null) return
-  const casts = Object.values(heroes.round.played).reduce((n, count) => n + count, 0)
-  if (!lastDraw || triggeredAt !== null || !Number.isSafeInteger(lastDraw.sequence) ||
-      lastDraw.sequence < 1 || lastDraw.sequence > casts + Number(heroes.usedBy === 'oracle') ||
-      !Number.isSafeInteger(lastDraw.count) || lastDraw.count < 1 || lastDraw.count > limits.hand) {
+  const {played, triggered} = heroes.round
+  if (!played || typeof played !== 'object' || Array.isArray(played) || !Array.isArray(triggered) ||
+      Object.entries(played).some(([id, n]) => !Number.isSafeInteger(n) || n < 1 ||
+        !heroes.team.some(h => h.id === id && h.hp > 0))) throw new RangeError('Invalid draw source')
+  const casts = Object.values(played).reduce((n, count) => n + count, 0)
+  const oracle = heroes.team.some(h => h.id === 'oracle' && h.hp > 0)
+  const extra = Number(oracle && heroes.usedBy === 'oracle')
+  if (!lastDraw || triggeredAt !== null || !heroes.boss || !Number.isSafeInteger(casts) ||
+      (oracle && !triggered.includes('oracle')) || !Number.isSafeInteger(lastDraw.sequence) ||
+      lastDraw.sequence < 1 || lastDraw.sequence > casts + extra ||
+      !Number.isSafeInteger(lastDraw.count) || lastDraw.count < 1 || lastDraw.count > limits.hand ||
+      lastDraw.count > heroes.hand.length + casts || (!casts && lastDraw.count > 2)) {
     throw new RangeError('Invalid draw history')
   }
 }
@@ -281,15 +290,17 @@ function rememberDraw({heroes, fragment}, previous, parts) {
   fragment.lastDraw = {sequence: (prior?.sequence ?? 0) + 1, count}
 }
 
-function repeatStatus(ledger, {heroes, fragment, opening}, request, effects) {
+function repeatStatus(ledger, {heroes, fragment, opening}, request, effects, battleId) {
   if (!request || typeof request !== 'object' || Array.isArray(request) ||
       !['campaignId', 'turn', 'sequence', 'confirmed'].every(key => Object.hasOwn(request, key)) ||
       typeof request.campaignId !== 'string' || !request.campaignId || request.campaignId.trim() !== request.campaignId ||
       !Number.isSafeInteger(request.turn) || request.turn < 1 ||
       !Number.isSafeInteger(request.sequence) || request.sequence < 1 ||
       typeof request.confirmed !== 'boolean') throw new RangeError('Invalid draw request')
+  if (battleId !== undefined) checkRequestBattleId(request)
   if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
-  if (fragment.id !== 'hallucination') return 'not-equipped'
+  if (battleId !== undefined && request.battleId !== battleId) return 'stale-battle'
+  if (fragment?.id !== 'hallucination') return 'not-equipped'
   if (request.turn !== heroes.turn) return 'stale-turn'
   if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
   if (fragment.triggeredAt !== null) return 'already-used'
@@ -305,19 +316,23 @@ function repeatStatus(ledger, {heroes, fragment, opening}, request, effects) {
   return Math.min(fragment.lastDraw.count, limit - heroes.hand.length, heroes.pile.length)
 }
 
-// No card identities in the preview. Oracle has already reacted to the
-// original draw. Move real cards without replaying the source or its discount.
+// Oracle has already reacted to the original draw. Move real cards without
+// replaying the source, the discount or any other action triggers.
+function applyRepeat(heroes, fragment, count) {
+  const drawn = heroes.pile.splice(0, count)
+  heroes.hand.push(...drawn)
+  fragment.triggeredAt = heroes.turn
+  fragment.lastDraw = null
+  return {id: fragment.id, turn: heroes.turn, drawn}
+}
+
 export function repeatLastDraw(ledger, battle, request, effects = {}) {
   checkBattle(ledger, battle)
   const count = repeatStatus(ledger, battle, request, effects)
   if (typeof count === 'string') return {reason: count, count: 0, step: null}
   if (!request.confirmed) return {reason: 'preview', count, step: null}
   const {heroes, fragment, opening} = structuredClone(battle)
-  const drawn = heroes.pile.splice(0, count)
-  heroes.hand.push(...drawn)
-  fragment.triggeredAt = heroes.turn
-  fragment.lastDraw = null
-  const activation = {id: fragment.id, turn: heroes.turn, drawn}
+  const activation = applyRepeat(heroes, fragment, count)
   const step = {heroes, fragment, activation}
   if (opening) step.opening = opening
   return {reason: 'repeated', count, step}
@@ -344,8 +359,12 @@ function checkCardRequest(request, requireBattleId = false) {
       typeof request.key !== 'string' || !request.key.trim() || typeof request.confirmed !== 'boolean') {
     throw new RangeError('Expected campaignId, card key and confirmation')
   }
-  if (requireBattleId && (!Object.hasOwn(request, 'battleId') || typeof request.battleId !== 'string' ||
-      !request.battleId || request.battleId !== request.battleId.trim())) {
+  if (requireBattleId) checkRequestBattleId(request)
+}
+
+function checkRequestBattleId(request) {
+  if (!Object.hasOwn(request, 'battleId') || typeof request.battleId !== 'string' ||
+      !request.battleId || request.battleId !== request.battleId.trim()) {
     throw new RangeError('Expected the battle ID for the card choice')
   }
 }
@@ -622,7 +641,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–s · Compare up to three of the first eight fragments. The simulator
+// B6.1m–t · Compare up to three of the first nine fragments. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -631,7 +650,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor'].includes(id))) {
+  if (selected.includes('corporate')) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -640,9 +659,12 @@ function checkedSetup(setup) {
 export function beginLoadoutBattle(setup, party, options) {
   const {selected, ...identity} = checkedSetup(setup)
   const heroes = begin(party, options)
-  const fragments = selected.map(id => id === 'auditor'
-    ? {id, triggeredAt: null, actions: [], ultimateAt: null}
-    : {id, triggeredAt: null})
+  const fragments = selected.map(id => {
+    const fragment = {id, triggeredAt: null}
+    if (id === 'auditor') Object.assign(fragment, {actions: [], ultimateAt: null})
+    if (id === 'hallucination') fragment.lastDraw = null
+    return fragment
+  })
   const activations = fragments.map(f => activateStart(f, heroes)).filter(Boolean)
   return {heroes, state: {...identity, turn: heroes.turn, fragments}, activations}
 }
@@ -651,7 +673,7 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   if (id === 'keeper') return used === 1
   if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
-  if (id === 'dashboard' || id === 'query' || id === 'auditor') {
+  if (id === 'dashboard' || id === 'query' || id === 'auditor' || id === 'hallucination') {
     return used === null || (recorded && used <= state.turn)
   }
   // Both need combat to continue past the impact turn.
@@ -704,6 +726,11 @@ function checkLoadoutBattle(setup, battle) {
     if (fragment?.id !== id) throw new RangeError('Mismatched loadout fragment')
     if (!validTrigger(fragment, battle)) throw new RangeError('Invalid loadout trigger history')
     if (id === 'auditor') checkLoadoutAudit(fragment, battle)
+    if (id === 'hallucination') {
+      // Cast counts can coincide across turns. A saved draw must belong to this one.
+      if (fragment.lastDraw && fragment.lastDraw.turn !== state.turn) throw new RangeError('Stale draw history')
+      checkDrawHistory(fragment, heroes)
+    }
   }
   // Reports may be omitted on restore, but cannot contradict the saved triggers.
   if (!Array.isArray(activations) || activations.some(event =>
@@ -733,6 +760,20 @@ export function exchangeLoadoutCard(setup, battle, request) {
   return {reason, step}
 }
 
+// B6.1t · Confirm against the latest real draw and the current pile. An
+// intervening Inbox exchange can change the next cards without being a draw.
+export function repeatLoadoutDraw(setup, battle, request, effects = {}) {
+  checkLoadoutBattle(setup, battle)
+  const index = battle.state.fragments.findIndex(f => f.id === 'hallucination')
+  const current = {heroes: battle.heroes, opening: battle.opening, fragment: battle.state.fragments[index]}
+  const count = repeatStatus(setup.ledger, current, request, effects, setup.battleId)
+  if (typeof count === 'string') return {reason: count, count: 0, step: null}
+  if (!request.confirmed) return {reason: 'preview', count, step: null}
+  const step = structuredClone(battle)
+  step.activations = [applyRepeat(step.heroes, step.state.fragments[index], count)]
+  return {reason: 'repeated', count, step}
+}
+
 // One resolved B3 action may grant a shield and damage a ward. Record both
 // bonuses independently, preserving the original announcement for B4.
 function actionStep(battle, heroes, key, parts) {
@@ -755,6 +796,11 @@ function actionStep(battle, heroes, key, parts) {
       if (bonus) step.activations.push(bonus)
     }
   }
+  const mirror = step.state.fragments.find(f => f.id === 'hallucination')
+  if (mirror) {
+    rememberDraw({heroes, fragment: mirror}, battle.heroes, parts)
+    if (mirror.lastDraw) mirror.lastDraw.turn = heroes.turn
+  }
   return step
 }
 
@@ -776,6 +822,8 @@ function advanceLoadoutTurn(battle, model, opening, effects, next) {
   state.turn = step.heroes.turn
   const audit = state.fragments.find(f => f.id === 'auditor')
   if (audit && step.opening) audit.actions = []
+  const mirror = state.fragments.find(f => f.id === 'hallucination')
+  if (mirror) mirror.lastDraw = null
   for (const event of step.activations) {
     state.fragments.find(f => f.id === event.id).triggeredAt = event.turn
   }
