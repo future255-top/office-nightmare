@@ -1,4 +1,4 @@
-// Shared B5 choice at the fourth and fifth victories. Explicit null is
+// Shared B5 choice after ordinary victories. Explicit null is
 // valid only for a legal party with no eligible orders at that stop.
 import {isDeepStrictEqual as same} from 'node:util'
 import {partyOptions} from './b3-parties.mjs'
@@ -7,7 +7,8 @@ import {dealModel} from './b7-model-entry.mjs'
 import {rewardFor} from './b7-inbox-entry.mjs'
 
 export function prepareChoiceEntry({economy,route},after,maxHp,opening){
- const teams=partyOptions(route,after,{health:economy.health}).map(t=>t.members)
+ // The route ends after seven rescues, but victory numbers keep advancing.
+ const teams=partyOptions(route,Math.min(after,route.length),{health:economy.health}).map(t=>t.members)
  function offers(team){
   if(!Array.isArray(team)||team.length!==3||!teams.some(ids=>ids.every(id=>team.includes(id))))
    throw Error('Neplatná zostava')

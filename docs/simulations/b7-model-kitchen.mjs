@@ -8,7 +8,8 @@ export function kitchenStop({economy,route},boss){
  if(economy.wins.length!==boss||economy.wins.at(-1)?.kind!=='kitchen'||economy.entry)
   throw Error('Neplatná zastávka v kuchynke')
  // Include the lineups that only become legal with a full rest.
- const teams=partyOptions(route,boss).map(t=>t.members)
+ // The route ends after seven rescues, but victory numbers keep advancing.
+ const teams=partyOptions(route,Math.min(boss,route.length)).map(t=>t.members)
  function choices(team){
   if(!Array.isArray(team)||team.length!==3||!teams.some(ids=>ids.every(id=>team.includes(id))))
    throw Error('Neplatná zostava v kuchynke')

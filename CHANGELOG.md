@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7f · Výhra nad Grand Auditorom
+
+- Opravený výber zostavy po poslednej záchrane. Počet odomknutých hrdinov sa už nezvyšuje po ôsmej výhre ani v tretej kuchynke.
+- [Kontrola](docs/AUDIT_21.md#b77f--výhra-nad-grand-auditorom). Prešlo všetkých 257 výhier zo vzorky B7.7d a 1 044 samostatných potvrdení odmeny. Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7c1 · Poradie kariet v prvom cykle
 
 - Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis.

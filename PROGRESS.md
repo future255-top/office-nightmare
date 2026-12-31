@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7f · Výhra nad Grand Auditorom
+
+[Simulátor](docs/AUDIT_21.md#b77f--výhra-nad-grand-auditorom) po ôsmej výhre prepočíta zdravie, zachová desať hrdinov a umožní vybrať ôsmu odmenu.
+
+Prešlo všetkých 257 výhier zo vzorky B7.7d a 1 044 samostatných potvrdení odmeny. Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8a](BACKLOG.md#b7) pre krok „Vstup do deviateho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.7c1 · Poradie kariet v prvom cykle
 
 Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis. [Podrobnosti](docs/AUDIT_21.md#b77c1--poradie-kariet-v-prvom-cykle)

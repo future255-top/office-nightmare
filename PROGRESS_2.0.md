@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7f · Výhra nad Grand Auditorom
+
+[Východisko e6d8dfe6](https://github.com/future255-top/office-nightmare/commit/e6d8dfe6f449370b3cc1c3fd867d6a872c2f8e6c) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77f-auditor-e6d8dfe6) · [Pravidlá](docs/BALANS_2.0.md#b77f) · [Audit](docs/AUDIT_21.md#b77f--výhra-nad-grand-auditorom)
+
+- Opravený výber zostavy po poslednej záchrane. Počet odomknutých hrdinov sa už nezvyšuje po ôsmej výhre ani v tretej kuchynke.
+- Prešlo všetkých 257 výhier zo vzorky B7.7d a 1 044 samostatných potvrdení odmeny. Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8a](BACKLOG.md#b7) pre krok „Vstup do deviateho boja“. Prepojiť `settleAuditor` s otvorením Hallucination Engine. Overiť prvú ruku, Falošný odraz a oddelenie zrkadlovej úlohy od kariet v ruke.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.7c1 · Poradie kariet v prvom cykle
 
 [Východisko 528029da](https://github.com/future255-top/office-nightmare/commit/528029dabda63bfb2e93ef3b7224187047e604af) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77c1-auditor-528029da) · [Audit](docs/AUDIT_21.md#b77c1--poradie-kariet-v-prvom-cykle)
