@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B2.3 · Kontrola vstupov simulátora pred B3
+
+Opravil som prehodené maximá zdravia na **Aegis 48 HP a Chronos 32 HP**, šesť starých kariet a cenu Veštby na 1 energiu. Simulátor odmietne aj trasu s duplicitnou záchranou. Pôvodných 13 testov porovnávalo zdravie podľa poradia a karty so staršími návrhmi. [Nová kontrola](docs/AUDIT_21.md#kontrola-b23) spája hrdinov podľa identity, berie karty z aktuálnych profilov a overuje účinky 16 hrateľných kariet na I a II priamo v boji.
+
+Prešlo 36/36 testov B1/B2, `node v2/campaign/test.mjs` a 198/198 testov hry. Šesť rezervných sád a úroveň III sú pracovné návrhy. Nasleduje [B3.1](BACKLOG.md#b3) v simulátore. Klient a nasadenie ostali bez zmien.
+
 ## 2026-12-31 · B2.2 · Audit duplicít a spoločný read model
 
 Pridaný [audit kariet](docs/simulations/b2-card-audit.mjs), ktorý kontroluje neúplné záznamy, presné duplicity v úrovniach I–III a schopnosti bez zmeny medzi úrovňami. Z jedného `cardRecord` odvodzuje read model pre simuláciu, náhľad, odmenu aj archív; žiadny z pohľadov nevytvára vlastný text, cieľ, náklad ani pravidlo výmeny. Klient a živý balans ostali bez zmien.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 · B2.3 · Oprava referenčných údajov simulátora
+
+- Opravené maximá HP Aegis a Chronosa. Neúplná trasa ani opakovaná záchrana už nevytvoria chybné trojice.
+- Katalóg používa aktuálnych šesť náhrad kariet, cenu Veštby a popisy I/II zo všetkých desiatich profilov. Cieľ výberu sa kontroluje aj po výmene.
+- Všetkých 40 návrhov III je označených ako pracovných. Pribudli údaje pre profil a záchranu, kontrola oboch prechodov medzi úrovňami a [skúšky v bojovom engine](docs/simulations/b2-combat.test.mjs).
+- [Výsledky](docs/AUDIT_21.md#kontrola-b23) platia pre vývojovú vetvu. Bez zmeny hráčskej verzie, uložených pozícií a nasadenia.
+
 ## 2026-12-31 · B2.2 · Audit duplicít a spoločný read model
 
 - Pridaný audit všetkých 40 kariet a troch úrovní; neboli nájdené neúplné záznamy, presné duplicity ani prázdne voľby.

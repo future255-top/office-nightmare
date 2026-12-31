@@ -1,5 +1,17 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B2.3 · Zhoda simulátora s kampaňou
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b2-3-170ff6e) · [Merania](docs/AUDIT_21.md#kontrola-b23) · [Katalóg](docs/simulations/b2-cards.mjs) · [Bojové skúšky](docs/simulations/b2-combat.test.mjs)
+
+**Dôvod opravy pred B3.** Na `170ff6e` prešlo 13/13 testov B1/B2 aj s prehodenými HP a starými kartami. Staršie záznamy B1.1 a B2.1 preto nadhodnotili rozsah overenia. Poradie profilov sa líši od bojového poradia. Statické návrhy K2.1 až K2.4 navyše predchádzali šiestim zmenám pravidiel.
+
+**Zmeny v simulátore.** Aegis má 48 HP, Chronos 32, Ember 28 a Elixir 34. Trasa vyžaduje všetkých sedem rôznych záchran. Karty sa párujú podľa kľúča, pri hrateľných kartách sa kontroluje aj ID. Opravené sú Požičaný čas, Časová ozvena, Úder štítom, Krycí oheň, Delená dávka a Dvojité sérum. Veštba stojí 1 energiu. Na každej úrovni sa eviduje pôvod údajov a stav návrhu. Profil a záchrana využívajú tie isté údaje ako ostatné výstupy simulátora.
+
+**Kontrola.** 36/36 testov B1/B2 vrátane 40 profilových kariet, 120 záznamov I–III, štyroch zostáv a bojových skúšok 16 hrateľných kariet na I aj II. Na dodatočných kartách sa II overilo testovacím prepínačom. Prešla kampaň s rozdaním 47, obnovou a oboma odmenami aj 198/198 regresií hry. Bez zásahu do hráčskeho klienta a živého balansu.
+
+**Ďalej [B3.1](BACKLOG.md#b3).** Overiť spúšťače, poradie a limity desiatich pasívok a desiatich ulti, vrátane pádu spojenca a zmeny cieľa. Účinky rezerv a návrhov III ešte treba prepočítať.
+
 ## 2026-12-31 · B2.2 · Audit kariet a spoločný read model
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b2-2-6b626f) · [Audit](docs/simulations/b2-card-audit.mjs) · [Kontrola](docs/simulations/b2-card-audit.test.mjs) · [Aktívny backlog](BACKLOG.md#b3)

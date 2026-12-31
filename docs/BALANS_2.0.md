@@ -25,13 +25,13 @@ Východisko pre B1–B3 tvorí [katalóg v21](../v2/campaign/catalog.mjs), [prav
 
 ### B1.1 · pracovný katalóg hrdinov
 
-Simulátor používa izolovaný [katalóg B1.1](simulations/b1-heroes.mjs), ktorý obsahuje všetkých desať hrdinov, zdravie, úlohu, slabinu, okamih dostupnosti a odhad prínosu pri skorej aj neskorej záchrane. Prvé štyri maximá zdravia zostávajú zhodné s `k16-match.mjs` v21.0. Zdravie a prínosy šiestich rezerv sú výslovne označené ako pracovné hypotézy. Tento krok nemení `v2/live`, `v2/campaign` ani živý balans.
+Simulátor používa izolovaný [katalóg B1.1](simulations/b1-heroes.mjs), ktorý obsahuje všetkých desať hrdinov, zdravie, úlohu, slabinu, okamih dostupnosti a odhad prínosu pri skorej aj neskorej záchrane. Po oprave B2.3 sa maximá párujú podľa identity v boji. Aegis má 48 HP, Chronos 32 HP, Ember 28 HP a Elixir 34 HP. Zdravie a prínosy šiestich rezerv sú výslovne označené ako pracovné hypotézy. Tento krok nemení `v2/live`, `v2/campaign` ani živý balans.
 
-Kontrola [b1-heroes.test.mjs](simulations/b1-heroes.test.mjs) vyžaduje desať jedinečných identifikátorov, presné poradie odomknutia `Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`, tri postavy na začiatku a desať po siedmich záchranách. B1.2 overí trasy a zdravím prípustné zostavy.
+Kontrola [b1-heroes.test.mjs](simulations/b1-heroes.test.mjs) vyžaduje desať jedinečných identifikátorov, presné poradie odomknutia `Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`, tri postavy na začiatku a desať po siedmich záchranách. Trasy overuje B1.2.
 
 ### B1.2 · trasy a prípustné zostavy
 
-[Simulátor trás](simulations/b1-routes.mjs) oddeľuje poradie prvej voľby od hráčskeho klienta. Pre každého zo siedmich hrdinov vytvorí vlastnú trasu s rovnakou sadou rezerv, ale s vybraným hrdinom na prvom mieste. `unlockedFor(route, rescueCount)` vracia základnú trojicu a presný prefix trasy; teda 3 hrdinovia pred záchranou, 4 po prvej a 10 po siedmej. `validParties` potom vypočíta len trojice z dostupného rosteru a kontroluje kladné maximálne zdravie.
+[Simulátor trás](simulations/b1-routes.mjs) oddeľuje poradie prvej voľby od hráčskeho klienta. Pre každého zo siedmich hrdinov vytvorí vlastnú trasu s rovnakou sadou rezerv, ale s vybraným hrdinom na prvom mieste. `unlockedFor(route, rescueCount)` vracia základnú trojicu a presný prefix trasy; teda 3 hrdinovia pred záchranou, 4 po prvej a 10 po siedmej. `validParties` potom vypočíta len trojice z dostupného rosteru s kladným maximálnym zdravím. Aktuálne zranenia pri výbere zostavy zostávajú na B3.2.
 
 Kontrola [b1-routes.test.mjs](simulations/b1-routes.test.mjs) prechádza všetkých sedem trás, ich jedinečnosť, rast rosteru pri každom kroku a počet všetkých zdravím prípustných trojíc. Ide o matematický model pre B1–B10; živé hodnoty, uloženia a zobrazená dostupnosť postáv sa týmto krokom nemenia. Hypotetické zdravie šiestich rezerv ostáva označené `provisional`.
 
@@ -39,13 +39,28 @@ Kontrola [b1-routes.test.mjs](simulations/b1-routes.test.mjs) prechádza všetk�
 
 [Izolovaný katalóg](simulations/b2-cards.mjs) obsahuje 30 základných kariet a 10 dodatočných kariet, presne štyri na každého hrdinu. Každá karta nesie náklad, cieľ (`boss`, `team`, `ally` alebo `none`), typ účinku, trvanie, úrovne I/II/III a pravidlo výmeny. Základná karta sa nemení odmenou; dodatočná karta môže po odmene nahradiť jednu kartu rovnakého hrdinu pri zachovaní veľkosti balíka.
 
-Šestnásť kariet existujúceho živého modelu používa stabilné ID a overené hodnoty I/II zo zdrojov `k21-cards.mjs` až `k24-cards.mjs`. Hodnoty III pri nich a všetkých 24 kariet šiestich rezerv sú pracovné návrhy `provisional`, určené iba na ďalšie meranie. [Test](simulations/b2-cards.test.mjs) kontroluje počet, jedinečnosť, všetky povinné polia, tri úrovne, výmenu a zhodu so živými I/II. Katalóg sa zatiaľ nepoužíva v klientovi, odmenách ani vykresľovaní.
+Pri 16 hrateľných kartách sa kontrolujú stabilné ID, výber cieľa a [účinky I/II](simulations/b2-combat.test.mjs). Pôvodný [test](simulations/b2-cards.test.mjs) používal staršie návrhy K2.1 až K2.4. B2.3 ho nahradil kontrolou údajov celej kampane. Katalóg je oddelený od hráčskeho klienta.
 
 ### B2.2 · audit a spoločný read model
 
 [Audit](simulations/b2-card-audit.mjs) kontroluje úplnosť a presné duplicity naprieč všetkými tromi úrovňami. `cardRecord(id,tier)` je jediný normalizovaný záznam a `viewModels` z neho odvodzuje rovnaké údaje pre simuláciu, náhľad, odmenu a archív. Tým sa zabráni tomu, aby sa neskôr menil text, cieľ, náklad alebo pravidlo výmeny iba v jednom okne.
 
 Audit B2.2 nenašiel duplicity ani kartu, ktorá by bola v I/II/III úplne bez zmeny. Toto je kontrola dát, nie schválenie balansu: rezervy a III sa ešte musia premerať v B8–B10. Read model ostáva mimo `v2/live`.
+
+### B2.3 · Kontrolný variant pred pasívkami a ulti
+
+[Meranie](AUDIT_21.md#kontrola-b23) porovnáva simulátor s [profilmi kampane](../v2/campaign/catalog.mjs) po úpravách v [bojovom engine](../v2/live/combat.mjs). Simulátor neimportuje klienta. Spojenie s hráčskou verziou je iba v testoch. Kľúč určuje kartu po výmene, ID hrateľnej karty je stále aj pri zmene názvu. Cieľ v údajoch zodpovedá voľbe hráča. Účinok môže zasiahnuť aj ďalšie postavy.
+
+| Karta | I → II | Podmienka overená v boji |
+|---|---|---|
+| Požičaný čas | 2 → 3 energie späť | Cena 1, ďalší ťah o 1 energiu menej. |
+| Časová ozvena | 8 → 10 | Pridá najviac 5 z priameho útoku bezprostredne predchádzajúcej karty. Pôžička nadviazanie preruší. |
+| Úder štítom | 4 → 6 | Vlastný štít pridá 3 a ostane zachovaný. |
+| Krycí oheň | 4 → 5 | Jedna dávka ohňa do limitu štyroch. Pri plošnom útoku po zaplatení dostane vybraný hrdina štít 4. |
+| Delená dávka | 2 → 3 HP | Lieči živých, vybraný získa navyše až 3 HP. |
+| Dvojité sérum | 6 → 8 | Bez horenia doplní až 2 HP zranenému s najmenej HP. Pri horení pridá 10 k útoku, nelieči a oheň ponechá. |
+
+Veštba v profile Oracle stojí 1 energiu. Putá pri kliatbe štít obídu a ponechajú ho na mieste. Obe sú súčasťou 24 rezervných návrhov. Všetky úrovne III sú označené `provisional`, vrátane variantov upravených po výmene kariet. Ich číselné a taktické účinky treba zmerať. Rovnaké údaje vracia aj simulovaný profil a predstavenie pri záchrane.
 
 - Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri skorej aj neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
 - Pre 30 základných a 10 dodatočných kariet určiť cenu, cieľ, poradie účinkov, trvanie, súbeh efektov, limity, výnimky a tri úrovne. Rovnako popísať 10 pasívok a 10 ulti. Všetko musí fungovať aj bez konkrétneho spojenca. Preveriť duplicity a karty, ktoré sa neoplatí hrať.

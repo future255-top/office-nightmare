@@ -1,5 +1,5 @@
 // B2.2 · kontrola duplicít a spoločný textový read model kariet.
-// Je to jediný zdroj pre simuláciu, náhľad, odmenu a archív v ďalších krokoch.
+// Simulátor a jeho textové výstupy sú oddelené od hráčskeho klienta.
 
 import {cards,byId} from './b2-cards.mjs'
 
@@ -12,46 +12,53 @@ const freeze=value=>{
 }
 
 const targetLabel={boss:'Boss',team:'Celý tím',ally:'Spojenec',none:'Tím'}
-const tierName={I:'I',II:'II',III:'III'}
+const specialTarget={r:'Energia tímu',A:'Aegis',t:'Spojenec aj tím',C:'Spojenec a boss'}
+const durationLabel={
+ instant:'ihneď',turn:'tento ťah',nextTurn:'aj ďalší ťah',nextAttack:'najbližší útok',
+ fire:'do vyhorenia alebo odpálenia',throughNextTurn:'do konca ďalšieho ťahu',extendTurn:'predĺženie o 1 ťah'
+}
 
 export function cardRecord(id,tier='I'){
  const card=byId.get(id)
- if(!card||!tierName[tier])throw Error('Neznáma karta alebo úroveň '+id+' '+tier)
+ if(!card||!Object.hasOwn(card.tiers,tier))throw Error('Neznáma karta alebo úroveň '+id+' '+tier)
  const t=card.tiers[tier]
  return freeze({
-  id:card.id,heroId:card.heroId,name:card.name,tier,
-  cost:card.cost,target:card.target,targetLabel:targetLabel[card.target],
-  effect:card.effect,duration:card.duration,value:t.value,description:t.text,
-  replacement:card.replacement,source:card.source,status:card.status
+  id:card.id,key:card.key,heroId:card.heroId,name:card.name,tier,
+  cost:card.cost,target:card.target,targetLabel:specialTarget[card.key]??targetLabel[card.target],
+  effect:card.effect,duration:t.duration,value:t.value,description:t.text,params:t.params,
+  replacement:card.replacement,source:t.source,status:t.status
  })
 }
 
-export function cardText(id,tier='I'){
- const c=cardRecord(id,tier)
- return `${c.name} ${c.tier} · ${c.cost} energia · ${c.targetLabel} · ${c.description} · ${c.duration}`
+function format(c){
+ const energy=c.cost===1?'energia':'energie'
+ return `${c.name} ${c.tier} · ${c.cost} ${energy} · ${c.targetLabel} · ${c.description} · ${durationLabel[c.duration]}`
 }
+export const cardText=(id,tier='I')=>format(cardRecord(id,tier))
 
 // All consumer views are derived from cardRecord; no view may invent a second
 // value, description, target or replacement rule.
 export function viewModels(id,tier='I'){
  const c=cardRecord(id,tier)
- const text=cardText(id,tier)
+ const details={
+  id:c.id,heroId:c.heroId,title:c.name,tier:c.tier,cost:c.cost,target:c.targetLabel,
+  description:c.description,duration:c.duration,text:format(c),status:c.status
+ }
  return freeze({
-  simulation:{...c},
-  preview:{id:c.id,title:c.name,tier:c.tier,cost:c.cost,target:c.targetLabel,effect:c.description,duration:c.duration,text},
-  reward:{id:c.id,title:c.name,tier:c.tier,cost:c.cost,comparison:`${c.name} ${c.tier}`,replacement:c.replacement,text},
-  archive:{id:c.id,heroId:c.heroId,title:c.name,tier:c.tier,description:c.description,target:c.targetLabel,duration:c.duration,text}
+  simulation:c,profile:details,rescue:details,archive:details,
+  preview:{...details,effect:c.description},
+  reward:{...details,comparison:`${c.name} ${c.tier}`,replacement:c.replacement}
  })
 }
 
 const signature=(card,tier)=>[
- card.cost,card.target,card.effect,card.duration,
+ card.cost,card.target,card.effect,card.tiers[tier].duration,
  card.tiers[tier].value,card.tiers[tier].text.trim().toLowerCase()
 ].join('|')
 
-function duplicateGroups(tier){
+function duplicateGroups(catalog,tier){
  const groups=new Map()
- for(const card of cards){
+ for(const card of catalog){
   const key=signature(card,tier)
   const list=groups.get(key)||[]
   list.push(card.id);groups.set(key,list)
@@ -59,11 +66,16 @@ function duplicateGroups(tier){
  return [...groups.values()].filter(list=>list.length>1)
 }
 
-export function auditCards(){
- const incomplete=cards.filter(c=>!c.id||!c.name||!c.effect||!c.duration||!c.replacement||['I','II','III'].some(t=>!c.tiers[t]?.text))
- const duplicates=Object.fromEntries(['I','II','III'].map(t=>[t,duplicateGroups(t)]))
- const nonProgressing=cards.filter(c=>c.tiers.I.value===c.tiers.II.value&&c.tiers.I.text===c.tiers.II.text&&c.tiers.II.value===c.tiers.III.value&&c.tiers.II.text===c.tiers.III.text).map(c=>c.id)
- return freeze({total:cards.length,incomplete:incomplete.map(c=>c.id),duplicates,nonProgressing,ok:!incomplete.length&&!Object.values(duplicates).some(groups=>groups.length)&&!nonProgressing.length})
+export function auditCards(catalog=cards){
+ const tiers=['I','II','III']
+ const incomplete=catalog.filter(c=>!c.id||!c.name||!c.effect||!c.replacement||tiers.some(t=>{
+  const level=c.tiers?.[t]
+  return typeof level?.text!=='string'||!level.text.trim()||!Object.hasOwn(durationLabel,level.duration)
+ }))
+ const complete=catalog.filter(c=>!incomplete.includes(c))
+ const duplicates=Object.fromEntries(tiers.map(t=>[t,duplicateGroups(complete,t)]))
+ const nonProgressing=complete.filter(c=>signature(c,'I')===signature(c,'II')||signature(c,'II')===signature(c,'III')).map(c=>c.id)
+ return freeze({total:catalog.length,incomplete:incomplete.map(c=>c.id),duplicates,nonProgressing,ok:!incomplete.length&&!Object.values(duplicates).some(groups=>groups.length)&&!nonProgressing.length})
 }
 
 export const audit=freeze(auditCards())

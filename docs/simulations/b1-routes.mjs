@@ -11,7 +11,10 @@ const BASE_IDS=Object.freeze(heroes
  .filter(hero=>hero.availability.rescue===0)
  .map(hero=>hero.id))
 
-const sameSet=(a,b)=>a.length===b.length&&a.every(id=>b.includes(id))
+// Check every required ID. Checking only the incoming entries accepts
+// duplicates or sparse arrays that omit one of the seven heroes.
+const validRoute=route=>Array.isArray(route)&&route.length===FIRST_RESCUES.length&&
+ FIRST_RESCUES.every(id=>route.includes(id))
 
 export function routeFor(firstId){
  if(!FIRST_RESCUES.includes(firstId))throw Error('Neplatná prvá záchrana '+firstId)
@@ -21,7 +24,7 @@ export function routeFor(firstId){
 export const firstRoutes=Object.freeze(FIRST_RESCUES.map(routeFor))
 
 export function unlockedFor(route,rescueCount){
- if(!Array.isArray(route)||route.length!==FIRST_RESCUES.length||!sameSet(route,FIRST_RESCUES))throw Error('Neplatná trasa záchrany')
+ if(!validRoute(route))throw Error('Neplatná trasa záchrany')
  if(!Number.isInteger(rescueCount)||rescueCount<0||rescueCount>7)throw Error('Neplatný počet záchran')
  const ids=[...BASE_IDS,...route.slice(0,rescueCount)]
  return Object.freeze(ids.map(id=>byId.get(id)))
@@ -41,7 +44,7 @@ export function validParties(route,rescueCount){
 export function validateRoutes(){
  if(firstRoutes.length!==7)throw Error('Musí existovať sedem prvých trás')
  for(const route of firstRoutes){
-  if(route.length!==7||new Set(route).size!==7||!sameSet(route,FIRST_RESCUES))throw Error('Trasa nemá sedem jedinečných záchran')
+  if(!validRoute(route))throw Error('Trasa nemá sedem jedinečných záchran')
   if(unlockedFor(route,0).length!==3||unlockedFor(route,1).length!==4||unlockedFor(route,7).length!==10)throw Error('Trasa má nesprávny počet odomknutých hrdinov')
   for(let count=0;count<=7;count++){
    const parties=validParties(route,count)

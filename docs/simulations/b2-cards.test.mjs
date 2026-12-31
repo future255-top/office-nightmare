@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {cards,byId,BASE_CARD_COUNT,ADDITIONAL_CARD_COUNT,cardsForHero,validate} from './b2-cards.mjs'
-import {cards as chronos} from './k21-cards.mjs'
-import {cards as aegis} from './k22-cards.mjs'
-import {cards as ember} from './k23-cards.mjs'
-import {cards as elixir} from './k24-cards.mjs'
+import {info,order} from '../../v2/campaign/catalog.mjs'
+import {context,goal,names} from '../../v2/live/combat.mjs'
+import {tradable} from './k15-rules.mjs'
 
 test('B2.1 contains 30 base and 10 additional cards for ten heroes',()=>{
  assert.equal(validate(),true)
@@ -32,22 +31,53 @@ test('B2.1 records cost, target, effect, duration, replacement and I/II/III tier
  }
 })
 
-test('B2.1 preserves the sixteen live I/II card identities and values',()=>{
- const live=[...chronos,...aegis,...ember,...elixir]
- for(const old of live){
-  const c=[...cards].find(v=>v.heroId===old.heroId&&v.name===old.name)
-  assert(c,old.id)
-  assert.equal(c.cost,old.cost)
-  assert.equal(c.tiers.I.value,old.value)
-  assert.equal(c.tiers.II.value,old.upgraded)
-  assert.equal(c.status,'live-baseline')
+test('B2.3 matches all 40 effective campaign cards by key, including both profile descriptions',()=>{
+ const seen=new Set()
+ for(const name of order){
+  const profile=info(name)
+  for(const entry of profile.deck){
+   const c=cards.find(card=>card.key===entry.key)
+   assert(c,entry.key)
+   assert(!seen.has(c.id),c.id)
+   seen.add(c.id)
+   assert.equal(c.heroId,name.toLowerCase())
+   if(profile.action)assert.equal(c.id,entry.id)
+   else assert.equal(c.target,{'Boss':'boss','Spojenec':'ally','Celý tím':'team','Tím':'none'}[entry.who])
+   assert.equal(c.kind,entry.starter?'base':'additional')
+   assert.equal(c.name,entry.name,c.id)
+   assert.equal(c.cost,entry.cost,c.id)
+   assert.deepEqual([c.tiers.I.value,c.tiers.II.value],[entry.value,entry.upgraded],c.id)
+   assert.deepEqual([c.tiers.I.text,c.tiers.II.text],[entry.desc,entry.improved],c.id)
+   assert.equal(c.status,profile.action?'live-baseline':'provisional')
+  }
  }
+ assert.equal(seen.size,40)
  assert.equal(byId.size,40)
+})
+
+test('B2.3 checks owner, cost and actual input target in every legal v21 slot, including swaps',()=>{
+ const seen=new Set()
+ for(const team of [0,1,2,3]){
+  const {a}=context({team})
+  for(const slot of a.deck){
+   for(const engine of tradable(slot)?[a,context({team,prize:'*'+slot}).a]:[a]){
+    const key=engine.active(slot)
+    const c=cards.find(card=>card.key===key)
+    assert(c,key)
+    assert.equal(c.heroId,names[engine.slots[engine.owner(slot)]].toLowerCase())
+    assert.equal(c.kind,key===slot?'base':'additional')
+    assert.equal(c.target,goal(engine,slot),key)
+    assert.equal(c.cost,engine.cost(slot),key)
+    seen.add(c.id)
+   }
+  }
+ }
+ assert.equal(seen.size,16)
 })
 
 test('B2.1 keeps reserve card tiers provisional and replacement-only additions explicit',()=>{
  const reserves=cards.filter(c=>c.status==='provisional')
  assert.equal(reserves.length,24)
- assert(reserves.every(c=>c.source==='B2.1 pracovný návrh'))
+ assert(reserves.every(c=>c.source==='v2/campaign/catalog.mjs'))
  assert.equal(cards.filter(c=>c.kind==='additional'&&c.replacement.allowed).length,10)
 })

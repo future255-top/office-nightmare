@@ -82,6 +82,23 @@ Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné v
 
 Táto kontrola nepredstavuje overenie fyzického Androidu ani zmenu nasadenej 21.0. Matematický model kariet a bossov sa týmto krokom nemení.
 
+## Kontrola B2.3
+
+**Oprava záverov B1.1 a B2.1.** Pred opravou na [170ff6e](https://github.com/future255-top/office-nightmare/commit/170ff6e7453dc597c9989d90d4de41fd1a2cf75d) prešlo všetkých 13 testov B1/B2. Test HP porovnával polia v rôznom poradí hrdinov. Test kariet porovnával názvy a čísla so staršími návrhmi bez neskorších úprav v [bojových pravidlách](../v2/live/combat.mjs). Historické výsledky nižšie dokumentujú iba vtedy vykonané skúšky.
+
+| Kontrola | Výsledok po oprave |
+|---|---|
+| [Zdravie](simulations/b1-heroes.test.mjs) | V úvodnom rozdaní aj v štyroch zostavách sa maximá podľa identity zhodujú. Aegis 48, Chronos 32, Ember 28, Elixir 34. |
+| [Trasy](simulations/b1-routes.test.mjs) | Pred opravou pri dvojitej Elixir namiesto Nox vzniklo 8 trojíc s rovnakou postavou dvakrát. Všetkých 7 základných trás prešlo. Duplicita, chýbajúca položka aj cudzí hrdina sú odmietnutí. |
+| [Profily a výmeny](simulations/b2-cards.test.mjs) | 40/40 zhodných kľúčov, vlastníkov, názvov, cien, zaradení, hodnôt a popisov I/II. Predtým sa líšilo šesť hrateľných kariet a cena Veštby. Pri 16 hrateľných kartách sa kontroluje ID aj cieľ podľa `goal` vo všetkých prípustných slotoch. |
+| [Účinky](simulations/b2-combat.test.mjs) | Obe úrovne 16 kariet v konkrétnych situáciách. Zahŕňa splatenie dlhu, prerušenie ozveny, vlastný štít, Nadčas po minutí energie, limit ohňa, výber živého cieľa aj liečenie bez spotreby horenia. II dodatočných kariet sa skúša cez `trialII`. |
+| [Šesť výstupov](simulations/b2-card-audit.test.mjs) | Pre všetkých 120 záznamov sa preveruje simulácia, profil, záchrana, náhľad, odmena a archív. Skúška s úmyselne chybnými dátami zachytila chýbajúcu úroveň, presnú duplicitu aj nezmenený prechod I → II alebo II → III. |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36/36. |
+| `node v2/campaign/test.mjs` | Prešlo 7 trás, 108 variantov prvej odmeny a zostavy, druhá odmena, rozdanie 47, remízy a bezpečná obnova vrátane starých pozícií. |
+| `node --test v2/tests/*.test.js` | 198/198. |
+
+Overené v Node.js 24.24.0. Testy používajú aj modul `@napi-rs/canvas` z existujúcich podkladov kampane. Pracovné návrhy III a 24 rezervných kariet nemajú potvrdený balans. Tento krok nemení klienta ani nasadenie a nezahŕňa skúšku na telefóne.
+
 ## Kontrola B2.2 · audit duplicít a spoločný read model
 
 [Audit](simulations/b2-card-audit.mjs) prechádza všetkých 40 kariet a úrovne I–III. Presná signatúra nákladu, cieľa, efektu, trvania, hodnoty a textu nenašla duplicitu. Kontroluje aj neúplné záznamy a kartu bez taktickej zmeny medzi úrovňami. `cardRecord` a `viewModels` odvodzujú simuláciu, náhľad, odmenu a archív z jedného zdroja.
@@ -106,7 +123,7 @@ Read model zatiaľ nie je zapojený do klienta. Rezervné hodnoty a úrovne III 
 | [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba bossovia a Q0.1–Q0.2. |
 | Kompletné `v2` testy | 198/198 PASS. |
 
-Šestnásť kariet súčasného modelu má overené ID, náklady a hodnoty I/II. Tretie úrovne a všetkých 24 rezervných kariet sú `provisional`; nejde o schválený živý balans. Klient, uloženia, nasadená 21.0 a `main` zostali bez zmien.
+Neskoršia [kontrola B2.3](#kontrola-b23) odhalila odlišnosti od aktuálnych pravidiel. Pôvodný test porovnával iba údaje K2.1 až K2.4. Klient, uloženia, nasadená 21.0 a `main` zostali bez zmien.
 
 ## Kontrola B1.2 · sedem trás a prípustné zostavy
 
@@ -121,7 +138,7 @@ Model zostáva iba v simulátore. Neprenáša hypotetické zdravie rezerv do `v2
 
 ## Kontrola B1.1 · katalóg hrdinov
 
-[Zdroj simulátora](simulations/b1-heroes.mjs) a [test](simulations/b1-heroes.test.mjs) obsahujú desať jedinečných hrdinov. Prvé štyri maximá zdravia zodpovedajú existujúcemu modelu v21.0. Šesť rezerv má pracovné, explicitne označené hodnoty, ktoré sa nesmú preniesť do klienta bez ďalšieho merania.
+Pôvodný [test](simulations/b1-heroes.test.mjs) porovnával štyri maximá bez správneho priradenia k menám. [B2.3](#kontrola-b23) opravil prehodené HP prvých dvoch hrdinov. Šesť rezerv má pracovné hodnoty bez prenosu do klienta.
 
 | Kontrola | Výsledok na vývojovej vetve |
 |---|---|

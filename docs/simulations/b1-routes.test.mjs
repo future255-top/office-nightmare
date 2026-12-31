@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {FIRST_RESCUES,firstRoutes,routeFor,unlockedFor,validParties,validateRoutes} from './b1-routes.mjs'
+import {rescuable} from '../../v2/campaign/catalog.mjs'
+
+test('B2.3 requires each campaign rescue exactly once, even before unlocking the last hero',()=>{
+ assert.deepEqual(FIRST_RESCUES,rescuable.map(name=>name.toLowerCase()))
+ for(const route of firstRoutes){
+  const duplicate=[...route.slice(0,6),route[0]]
+  const sparse=[...route]
+  delete sparse[6]
+  for(const invalid of [duplicate,sparse,[...route.slice(0,6),'aegis']]){
+   assert.throws(()=>unlockedFor(invalid,1),/Neplatná trasa/)
+   assert.throws(()=>validParties(invalid,7),/Neplatná trasa/)
+  }
+ }
+})
 
 test('B1.2 enumerates all seven first-rescue routes',()=>{
  assert.equal(validateRoutes(),true)

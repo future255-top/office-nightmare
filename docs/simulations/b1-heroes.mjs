@@ -17,10 +17,10 @@ const entry=(id,name,maxHp,role,weakness,rescue,status,early,late,healthSource)=
 })
 
 export const heroes=freeze([
- entry('chronos','Chronos',48,'Čas a energia','Slabší tlak po minutí poslednej energie.',0,'live',
+ entry('chronos','Chronos',32,'Čas a energia','Slabší tlak po minutí poslednej energie.',0,'live',
   'Plný prínos od prvého súboja cez energiu a presné poradie kariet.',
   'Stabilný plánovač ťahu, ale bez priamej ochrany tímu.','k16-match.mjs'),
- entry('aegis','Aegis',32,'Obrana','Nízky priamy tlak, ak tím nepotrebuje štít.',0,'live',
+ entry('aegis','Aegis',48,'Obrana','Nízky priamy tlak, ak tím nepotrebuje štít.',0,'live',
   'Najsilnejší prínos pri prvom učení štítov a prerušení útoku.',
   'Ochrana zostáva dôležitá, no súperi s prierazom znižujú jej náskok.','k16-match.mjs'),
  entry('ember','Ember',28,'Oheň a odraz','Potrebuje čas na oheň a je zraniteľná bez ochrany.',0,'live',

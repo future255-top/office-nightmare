@@ -31,6 +31,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 - [x] **B2.1** Popísať 30 základných a 10 dodatočných kariet vrátane nákladov, cieľov, účinkov, trvania, pravidiel výmeny a troch úrovní. III má priniesť taktickú zmenu. [Katalóg a kontrola](docs/BALANS_2.0.md#b21--katalóg-kariet) prešli v simulátore.
 - [x] **B2.2** Skontrolovať nadbytočné schopnosti pred grafikou. Odvodiť popisy, záchrany, profily, náhľady, odmeny a archív z rovnakých dát ako výpočet. [Audit a read model](docs/BALANS_2.0.md#b22--audit-a-spoločný-read-model) prešli v simulátore.
+- [x] **B2.3** Pred B3 overiť HP podľa identity, každú záchranu práve raz, aktuálne karty I/II a ich skutočné ciele po výmene. Doplniť profil a záchranu, oddeliť návrhy III a zahrať všetkých 16 hrateľných kariet v teste. [Kontrola B2.3](docs/AUDIT_21.md#kontrola-b23) prešla v simulátore.
 
 ### B3
 
