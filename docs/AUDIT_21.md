@@ -1883,6 +1883,18 @@ V samostatnej kópii s 44 súbormi simulátora z [B6](https://github.com/future2
 
 Prešlo 926/926 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.1d · Rovnaké rozdanie pred Keeperom
+
+Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
+
+[Vstupy](simulations/b8-paired/entries.mjs) · [Testy](simulations/b8-paired/entries.test.mjs)
+
+`keeperEntries` prehrá rozhodnutia proti Hydre cez B7. Zoskupí povolené odmeny podľa tímu a skontroluje pre každý variant poradie piatich kariet v ruke aj štyroch zostávajúcich miest. Porovnanie používa poradie v balíčku v21 vrátane odlišného poradia kariet Aegis. Pri rovnakej zostave musia súhlasiť aj HP a ich stropy.
+
+Na rozdaní 47 po záchrane Elixir prešli štyri trojice, 51 kombinácií s odmenou a 24 dvojíc výmena proti II. Obmedzeným postupom na 1027 a 1028 zostali spolu tri povolené zostavy. Pri prehre na 1001 nevznikol žiadny vstup. Táto príprava pre B8 pokrýva prechod v21 bez fragmentov, kým B6 pokračuje samostatne.
+
+Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

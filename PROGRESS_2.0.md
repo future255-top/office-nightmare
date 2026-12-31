@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.1d · Rovnaké rozdanie pred Keeperom
+
+[Východisko dcfb0ea2](https://github.com/future255-top/office-nightmare/commit/dcfb0ea22c3ad21c8f591c0f5daca9e1b2446891) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-paired-start-dcfb0ea2) · [Audit](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom)
+
+- Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
+- Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B7.9e1 · Náhľad finále po obnovení pokusu
 
 [Východisko 6e3809be](https://github.com/future255-top/office-nightmare/commit/6e3809beef44b90a64590790837e13a912640a25) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79e1-corporate-6e3809be) · [Audit](docs/AUDIT_21.md#b79e1--náhľad-finále-po-obnovení-pokusu)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.1d · Rovnaké rozdanie pred Keeperom
+
+- Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
+- [Kontrola](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9e1 · Náhľad finále po obnovení pokusu
 
 - Po obnovení pokusu vychádza náhľad z potvrdených krokov. Zohľadní aj ďalšie cykly po Druhých dverách a po zmene zostavy ponúkne akcie nového tímu.
