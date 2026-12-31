@@ -3,7 +3,7 @@
 ## B5.1 · Odmeny a nákupy
 
 - [x] **B5.1a** Prvé výhry, šetrenie, oddelenie kuchynky a finále, pôvod odmien a ochrana pred opakovaným pripísaním. [Výsledky](PROGRESS_2.0.md).
-- [ ] **B5.1b** Otestovať pracovné ceny 1 bod za I → II, 2 za II → III a 2 za novú kartu s výmenou u toho istého hrdinu. Porovnať dostupnosť III od Dashboardu. Overiť nedostatok bodov, strop III, veľkosť balíka, zákaz výmeny posledného útoku za podporu a varovanie pri strate posledného štítu.
+- [x] **B5.1b** Otestované pracovné ceny 1/2/2, tri termíny sprístupnenia III, ochrana útoku, upozornenie pri strate štítu a zachovanie balíka. [Porovnanie a hranice skúšok](PROGRESS_2.0.md).
 - [ ] **B5.1c** Pri okamžitej voľbe skontrolovať účasť vo víťaznom boji a pokračovanie v zostave. Posila zachránená po boji nemá dostať jeho okamžitú odmenu. Porovnať použitie ušetrených bodov po zmene zostavy, neskorej záchrane a bez oprávnenej karty.
 
 ## Ďalšie kroky
@@ -13,7 +13,7 @@
 
 ## Otvorené otázky
 
-- Ako sa zmení dostupnosť III pri obmedzení od štvrtého bossa?
+- Ktoré odomknutie III ponechať po meraní náročnosti Inboxu a Dashboardu? Má byť možné použiť ušetrené body aj pred bojom po kuchynke?
 - Smie neskôr zachránený hrdina použiť body získané pred jeho záchranou? Čo s bodmi, ak už nikto z pôvodnej trojice nemá vhodnú kartu?
 
 Rozhodnutie o cenách a konečnom balanse čaká na spoločné meranie. [Zadanie a rozdelenie práce](README.md).
