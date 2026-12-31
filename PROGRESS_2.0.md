@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.1e · Šesť stratégií proti Keeperovi
+
+[Východisko cca20da2](https://github.com/future255-top/office-nightmare/commit/cca20da28b62153c8e469c174cc9ae6370573828) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-keeper-policy-cca20da2) · [Audit](docs/AUDIT_21.md#b81e--šesť-stratégií-proti-keeperovi)
+
+- Šesť stratégií z Hydry vie hrať proti Keeperovi vrátane výmen a Elixir. Kontrola zopakuje záznam od začiatku Hydry v kóde v21.
+- Prešlo 93/93 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.1d · Rovnaké rozdanie pred Keeperom
 
 [Východisko dcfb0ea2](https://github.com/future255-top/office-nightmare/commit/dcfb0ea22c3ad21c8f591c0f5daca9e1b2446891) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-paired-start-dcfb0ea2) · [Audit](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom)

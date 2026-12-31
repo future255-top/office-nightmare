@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.1e · Šesť stratégií proti Keeperovi
+
+Šesť stratégií z Hydry vie hrať proti Keeperovi vrátane výmen a Elixir. Kontrola zopakuje záznam od začiatku Hydry v kóde v21. [Podrobnosti](docs/AUDIT_21.md#b81e--šesť-stratégií-proti-keeperovi)
+
+Prešlo 93/93 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B8.1d · Rovnaké rozdanie pred Keeperom
 
 Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste. [Podrobnosti](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom)

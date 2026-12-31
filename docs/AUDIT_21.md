@@ -1895,6 +1895,18 @@ Na rozdaní 47 po záchrane Elixir prešli štyri trojice, 51 kombinácií s odm
 
 Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.1e · Šesť stratégií proti Keeperovi
+
+Šesť stratégií z Hydry vie hrať proti Keeperovi vrátane výmen a Elixir. Kontrola zopakuje záznam od začiatku Hydry v kóde v21.
+
+[Súboj](simulations/b8-paired/fight.mjs) · [Testy](simulations/b8-paired/fight.test.mjs) · [Kontrola v21](simulations/b8-paired/live-check.mjs) · [Testy kontroly](simulations/b8-paired/live-check.test.mjs)
+
+`keeperFight` poskytne stratégii aktuálne karty, hrdinov, energiu, účinky a avízo. Náhľady povoľujú len hranie v aktuálnom ťahu. Poradie balíčka, odhad ďalšieho rozdania cez generátor a skutočná odpoveď bossa sú nedostupné. Skúsený a expert zachovávajú pôvodný spôsob hľadania až po vyčerpanie možností. Expert zohľadňuje budúce dávky a dlh, no ani on nepreskočí dostupnú akciu len preto, aby zadržal poslednú energiu pri Nadčase. Toto obmedzenie patrí do hodnotenia B8.5.
+
+Na rozdaní 47 prešlo 48 priebehov šiestich stratégií pri štyroch zostavách a dvoch odmenách. Nezávislá skúška `verifyLive` pokryla všetkých 51 možností na 47, ďalších 11 a 23 pri zraneniach na 1027 a 1028, aj sedem chybných záznamov. Kontroluje skutočné príkazy, ciele, náklady, priebeh, HP a výsledok v21. Dosiahnutie limitu krokov alebo ťahov ponechá prehrateľný začiatok v kategórii `incomplete`.
+
+Prešlo 93/93 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
