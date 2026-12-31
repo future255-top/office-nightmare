@@ -8,11 +8,11 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [využitia kariet a ulti U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Po [B7.2c1](docs/AUDIT_21.md#b72c1--hex-a-aurora) pokračovať [B7.2c2](BACKLOG.md#b7) kartami Volt, Nexus a Nox. Spravovať spoločné dokumenty a prevziať dokončené vetvy po audite. |
+| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8), [využitia kariet a ulti U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) a [načasovania T1 až T3](docs/AUDIT_21.md#prevzatie-b82c) sú prevzaté. Po [B7.2c1](docs/AUDIT_21.md#b72c1--hex-a-aurora) pokračovať [B7.2c2](BACKLOG.md#b7) kartami Volt, Nexus a Nox. Spravovať spoločné dokumenty a prevziať dokončené vetvy po audite. |
 | Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
-| Tretí | `b8-ulti-timing` | [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md), iba `docs/simulations/b8-ulti-timing/`. Začať T1, potom T2 a T3. Pôvodný priebeh bojov aj limit ulti ostávajú zachované. |
+| Tretí | `b8-ulti-timing` | [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté vrátane T1 až T3. Vetva zostáva uložená. Bez ďalšej pridelenej úlohy. |
 
-Po dokončení B6 a B8.2c skontroluj odovzdania priamo na GitHube. Každú vetvu prever samostatne vrátane rozdielov, zálohy a spoločných regresií. Po prevzatí oboch blokov koordinuj ďalšie paralelné úlohy z hlavného chatu počas aktívneho behu. Každý pomocný agent má oddelený rozsah súborov. Zápis spoločných zmien na `v2-3d` vedie hlavný chat. Nevytváraj ďalšie automatizácie.
+Po dokončení B6 skontroluj odovzdanie priamo na GitHube. Pred prevzatím over rozdiely, zálohu a spoločné regresie. Po prevzatí B6 koordinuj ďalšie paralelné úlohy z hlavného chatu počas aktívneho behu. Každý pomocný agent má oddelený rozsah súborov. Zápis spoločných zmien na `v2-3d` vedie hlavný chat. Nevytváraj ďalšie automatizácie.
 
 Druhý a tretí chat vedú `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md` a `CHANGELOG.md` vo vlastnom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 zabezpečuje odchod na výzvy a návrat k pokusu. B6 vyhodnocuje výzvy a eviduje fragmenty a odmeny. Prevzaté merania využitia kariet a ulti pokrývajú šesť stratégií na Hydre. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod v B8 čakajú na spoločné zapojenie B6 a B7. Prepájanie systémov a spoločné uloženie kampane rieši hlavný chat.
 

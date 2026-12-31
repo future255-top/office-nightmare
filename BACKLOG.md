@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [kartách Hex a Aurory](docs/AUDIT_21.md#b72c1--hex-a-aurora) pokračovať [B7.2c2](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. Tretí chat má pridelené [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [kartách Hex a Aurory](docs/AUDIT_21.md#b72c1--hex-a-aurora) pokračovať [B7.2c2](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -84,7 +84,7 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 **Ďalej B7.2c2 · Volt, Nexus a Nox.** Doplniť zvyšných deväť základných kariet podľa [B2](docs/simulations/b2-cards.mjs). Začať rozlíšením zásahov a kariet Volt, kontrolou plného bloku Hromozvodu a súbehu s odrazom Aegis. Overiť ciele po odhodení, liečenie, poradie pasívnych schopností, štíty aj obnovenie prehrávania. Potom prehrať celý boj vrátane opakovaní a overiť prvú kuchynku.
 
-Po dokončení [B6](#b6) a [B8.2c](docs/simulations/b8-ulti-timing/README.md) samostatne overiť a prevziať oba bloky podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
+Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 
 - [x] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča. Pre [spoločný ťah](docs/simulations/b4-bridge.test.mjs) používať `resolveBossTurn`. Nepúšťať na rovnakom výsledku ďalší `endTurn`. Doplniť spracovanie kariet a osobitných akcií podľa [vstupov B4](docs/simulations/b4/ODOVZDANIE.md).
 - [ ] **B7.2** Simulovať celých desať bossov, sedem rôznych záchran a prenášanie všetkých stavov vrátane alternatívnych rozhodnutí po prehre.
@@ -95,7 +95,7 @@ Po dokončení [B6](#b6) a [B8.2c](docs/simulations/b8-ulti-timing/README.md) sa
 
 [B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Prešlo U1 pre jeden boj, U2 pre 100 rozdaní a U3 pre ďalších 200 rozdaní. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch. [Odovzdanie](docs/simulations/b8-card-usage/ODOVZDANIE.md) obsahuje tabuľky a kontrolné príklady. Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
 
-**Tretí chat** má na vetve `b8-ulti-timing` pridelené [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md). V T1 oddeliť nabitie, príležitosť a použitie. V T2 mimo bojového stavu odhadnúť ďalšiu príležitosť po použití prvej ulti. V T3 porovnať šesť stratégií na dvoch vzorkách a odovzdať výsledky pre [B8.5](#b85). Bez zmien pravidiel a bez odohrania druhej ulti.
+**Prevzaté T1 až T3.** [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) rozlišuje nabitie, príležitosť a použitie. Pri [diskusii B8.5](#b85) oddeliť 1 025 príležitostí pred posledným ťahom od 330 v poslednom ťahu. Z nich 157 prišlo až tesne pred víťaznou kartou. Zopakovať meranie pre ďalších bossov. Limit ulti ostáva otvorenou otázkou.
 
 Pre [B8.5](#b85) vyhodnotiť aj ostatných bossov po dokončení simulácií kampane. Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.md#využitie-kariet-a-ulti-na-hydre) pre Záložnú kópiu, Požičaný čas a poradie volieb začiatočníka.
 

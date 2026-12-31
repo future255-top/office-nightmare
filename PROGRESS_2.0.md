@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B8.2c · Prevzatie T1 až T3
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-ulti-timing-289b0181) · Východisko [289b0181](https://github.com/future255-top/office-nightmare/commit/289b0181a0b9f158eaa3e916fd8eda91103c9839) · Odovzdanie [da8c9b40](https://github.com/future255-top/office-nightmare/commit/da8c9b4065416735f198769f2d1aab3a8c8b7463) · [Merania](docs/AUDIT_21.md#prevzatie-b82c)
+
+- Prevzatý celý [priečinok B8.2c](docs/simulations/b8-ulti-timing/ODOVZDANIE.md) vrátane T1, T2 a T3. Tri commity od spoločného predka menili iba túto zložku.
+- [Nezávislý audit v21](docs/simulations/b8-ulti-timing-audit.mjs) potvrdil 40 156 rozhodnutí v tých istých 1 800 bojoch ako U1 až U3. Bez zmeny ťahov by po prvej ulti vznikla ďalšia možnosť v 449 z 500 a 906 z 1 000 bojov. V 157 prípadoch až pred víťaznou kartou. Obnovený výstup je totožný.
+- Prešlo 582/582 testov zdroja, 610/610 po integrácii vrátane 25 cielených, 198/198 testov hry, štyri audity B8, kontrola Inboxu a kampaň vrátane Q0.1 a Q0.2. Samostatná skúška s [B6.2a](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8) prešla 909/909 bez prevzatia B6.
+- Plán ostáva 16/52. B8.1 a B8.2 čakajú na ďalších bossov a celú kampaň. Pokračovať [B7.2c2](BACKLOG.md#b7) kartami Volt, Nexus a Nox. Po dokončení B6 overiť odovzdanie a zorganizovať ďalšiu paralelnú prácu. Bez zmeny klientskej hry, balansu a nasadenia.
+
 ## 2026-12-31 · B7.2c1 · Hex a Aurora
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72c1-hex-aurora-090feb77) · [Východisko 090feb77](https://github.com/future255-top/office-nightmare/commit/090feb77c8270bc6cfd5a2e9b106c1f6cb29d63f) · [Pravidlá](docs/BALANS_2.0.md#b72c1) · [Merania](docs/AUDIT_21.md#b72c1--hex-a-aurora)

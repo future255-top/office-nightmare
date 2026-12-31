@@ -874,6 +874,24 @@ node --test v2/tests/*.test.js
 
 Na odovzdanej vetve prešlo 542/542 spoločných testov. Po doplnení 7 testov B7.1f a 8 testov B7.2a zo spoločnej vetvy prešlo 557/557. Miestnych 19 testov je zahrnutých v oboch počtoch. V oddelenej kópii s [B6.1p](https://github.com/future255-top/office-nightmare/commit/abf88e09223ed5cad20d7ba44a940eb72c012415) prešlo 754/754 testov. B6 sa tým nepreberá.
 
+## Prevzatie B8.2c
+
+**Načasovanie ulti na Hydre.** [Odovzdanie T1 až T3](simulations/b8-ulti-timing/ODOVZDANIE.md) obsahuje rozdelenia pre všetkých šesť stratégií. Od spoločného predka [5e38a738](https://github.com/future255-top/office-nightmare/commit/5e38a738921820a684f6ee64a78ce2dc7a4945be) po [da8c9b40](https://github.com/future255-top/office-nightmare/commit/da8c9b4065416735f198769f2d1aab3a8c8b7463) pridali tri commity desať súborov výhradne do `docs/simulations/b8-ulti-timing/`. Pôvodné zadanie ostalo zhodné. Kontrola proti [289b0181](https://github.com/future255-top/office-nightmare/commit/289b0181a0b9f158eaa3e916fd8eda91103c9839) potvrdila, že B7.2b ani B7.2c1 do tejto zložky nezasiahli.
+
+[Nezávislá skúška](simulations/b8-ulti-timing-audit.mjs) prehrala 40 156 rozhodnutí z uložených dávok v pôvodnom bojovom systéme v21. Pri každej skutočnej akcii porovnala moment nabitia, prvú možnosť, voľbu hrdinu a odklad. Po prvej ulti sčítala cenu bežných kariet podľa v21. Iba na kópii stavu s plným nábojom overila, či by na začiatku niektorého zo zostávajúcich rozhodnutí mohol aspoň jeden hrdina použiť ulti. Priebeh bojov zostal nezmenený. Rozdelenia, mediány aj počty podľa hrdinu sa zhodujú s T3. Obnova z rovnakých 44 dávok vrátila bajtovo totožný výstup.
+
+| Rozdania | Boje | S prvou ulti | Ďalšie nabitie | Ďalšia možnosť | Až v poslednom ťahu | Z toho až pred víťaznou kartou |
+|---|---:|---:|---:|---:|---:|---:|
+| 1–100 | 600 | 500 | 482 | 449 | 123 | 56 |
+| 10 001–10 200 | 1 200 | 1 000 | 959 | 906 | 207 | 101 |
+| Spolu | 1 800 | 1 500 | 1 441 | 1 355 | 330 | 157 |
+
+Z 1 500 použití prvej ulti chýbalo v 59 bojoch ďalšie nabitie. V 64 sa ukazovateľ naplnil až pri poslednej akcii a v 22 po nabití chýbala energia. Iná situácia nastala v 157 bojoch, keď už **pred** poslednou kartou boli splnené obe podmienky. Ak má po vzniku možnosti nasledovať ešte jeden ťah, vyhovelo 1 025 bojov (68,3 %). Pri započítaní posledného ťahu vyhovelo 1 355 bojov (90,3 %). Ide o možnosť pri pôvodných rozhodnutiach. Prínos a výsledok zahrania druhej ulti ostávajú pre [B8.5](BALANS_2.0.md#počet-ulti-v-boji).
+
+Kontrolu možno zopakovať z koreňa na Node.js 24 príkazom `node docs/simulations/b8-ulti-timing-audit.mjs`. Dočasné dávky vzniknú mimo repozitára a po kontrole sa odstránia.
+
+Na zdrojovej vetve prešlo 582/582 testov. Po zapojení do B7.2c1 prešlo 610/610 vrátane 25 testov T1 až T3. Prešlo tiež 198/198 testov hry, štyri audity B8, 16 044 variantov odhadzovania pri Inboxe a tri kontroly kampane vrátane Q0.1 a Q0.2. V oddelenej kópii s [B6.2a](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8) prešlo 909/909 testov. B6 sa do spoločnej vetvy zatiaľ nezapojilo.
+
 ## Keeperova druhá fáza
 
 [Pravidlá](simulations/k15-rules.mjs) · [Obnovenie](../v2/live/keeper-phase.mjs) · [Skúšky](simulations/b4-phase.test.mjs) · [Dotyková kontrola](../v2/campaign/test-forecast-browser.cjs)

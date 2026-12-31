@@ -379,7 +379,9 @@ Po rozhodnutí zosúladiť [výučbu](KVALITA_2.0.md#q7-výučba), ponuku Medzi�
 
 ### Počet ulti v boji
 
-V rámci [B8.2c](simulations/b8-ulti-timing/README.md) tretí chat zmeria načasovanie ulti na Hydre podľa pôvodných rozhodnutí šiestich stratégií. Porovnanie variantov ostáva otvorené až do vyhodnotenia kampane.
+[B8.2c](AUDIT_21.md#prevzatie-b82c) prešlo kontrolou na Hydre. Pri nezmenených rozhodnutiach by druhá ulti bola použiteľná v 1 355 z 1 500 bojov s prvou ulti (90,3 %). Ak požadujeme aspoň jeden ďalší ťah po vzniku príležitosti, zostáva 1 025 z 1 500 (68,3 %). V 157 bojoch by prvá taká možnosť prišla až pred víťaznou kartou. Začiatočník nepoužil ani prvú ulti v žiadnom z 300 bojov, preto do menovateľa nevstupuje.
+
+Pri vyhodnotení celej kampane sledovať aj čas do konca boja a to, čo by hráč použitím druhej ulti získal. Pôvodný záznam nevie určiť výsledok po výmene karty za ulti. Varianty preto zostávajú otvorené do B8.5.
 
 | Variant na diskusiu | Pravidlo |
 |---|---|

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B8.2c · Načasovanie ulti na Hydre
+
+- Prevzaté [T1 až T3](docs/simulations/b8-ulti-timing/ODOVZDANIE.md) pre šesť stratégií. Merania rozlišujú nabitie, príležitosť a skutočné použitie.
+- [Nezávislá kontrola v21](docs/AUDIT_21.md#prevzatie-b82c) rozlišuje aj možnosť až tesne pred poslednou kartou od nabitia pri ukončení boja. Limit jednej ulti v hre zostáva zachovaný.
+
 ## 2026-12-31 · B7.2c1 · Hex a Aurora
 
 - Simulátor v [prvom cykle Inbox Overlorda](docs/AUDIT_21.md#b72c1--hex-a-aurora) vyhodnocuje kliatbu, prienik štítom, oslabenie, liečenie, obranu a bonus prvej karty. Pribudlo overenie súbehu s pasívnymi schopnosťami aj obnovy starších záznamov.
