@@ -98,6 +98,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.3b · Cielenie na kryštály a bossa](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa) pri každom priamom zásahu prepočíta zdravie cieľa, štít a avízo. Prebytok po rozbití kryštálu sa neprenesie na bossa.
 
+[B7.3b1 · Náhľad cieľov](docs/AUDIT_21.md#b73b1--náhľad-cieľov) · Pred zahraním karty možno porovnať následky pre bossa, Filter a DAX bez minutia energie a bez odkrytia budúcich kariet.
+
 [B7.3c · Prvý cyklus útokov](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov) po troch odpovediach Dashboard Colossa zachová preživších, poradie kariet a stav kryštálov do štvrtej ruky.
 
 **Ďalej B7.3d · Druhá fáza a celý boj.** Pokračovať od štvrtej ruky až po výsledok. Skontrolovať hranicu 60 HP aj potlačenie prvého bonusu kombinácie a zachovať staršie verzie záznamov.

@@ -974,6 +974,22 @@ Na rozdaní 47 po zničení Filtra a DAX ostalo Aegis, Chronosovi a Ember 13, 25
 
 V 6 966 behoch prešlo 20 898 odpovedí. Prešlo 670/670 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.3b1 · Náhľad cieľov
+
+[Výpočet](simulations/b7-dashboard-preview.mjs) · [Testy](simulations/b7-dashboard-preview.test.mjs) · [Kontrola](simulations/b7-dashboard-preview-check.mjs)
+
+`dashboardTargets(state,key)` vráti možnosti priameho útoku len na živé ciele a len pri dostupnej karte alebo útočnej ulti. `previewDashboard(state,move)` overí konkrétnu voľbu vrátane podpory. Náhľad ukáže zásahy, zostávajúce HP, štíty, energiu, náplň, oheň a nové avízo. Potvrdenie musí znova vyhodnotiť rozhodnutie nad aktuálnym stavom.
+
+Na 2 322 vstupoch z B7.3a sme oddelene od výpočtu B4 odvodili z údajov B2 poškodenie a štít po prvej útočnej karte. Z 13 typov kariet vyšlo 4 626 možností na každý cieľ. Zhodovali sa aj jednotlivé zásahy, pasívne poškodenie a ukončenie reťaze po zničení kryštálu. V 2 424 prípadoch sa kryštál rozbil. Z toho v 2 240 prípadoch zostala ďalšia dostupná útočná karta a pokus zasiahnuť rozbitý cieľ bol vždy odmietnutý. Vzorka sa prekrýva s B7.3b.
+
+Všetkých 13 878 náhľadov súhlasilo s potvrdením aj kontrolným výpočtom. Prešlo 674/674 testov simulátora, 198/198 testov hry a tri kontroly kampane. Výsledky sa týkajú simulátora. Hrateľná verzia ostáva bez zmien.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-dashboard-preview.test.mjs
+node docs/simulations/b7-dashboard-preview-check.mjs
+```
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

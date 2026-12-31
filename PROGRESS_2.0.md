@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3b1 · Náhľad cieľov
+
+[Východisko 26b9992b](https://github.com/future255-top/office-nightmare/commit/26b9992b0d9a413aa90d9dabf783be47925ae008) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73b1-preview-26b9992b) · [Kontrola](docs/AUDIT_21.md#b73b1--náhľad-cieľov)
+
+- Pred zahraním karty možno porovnať následky pre bossa, Filter a DAX bez minutia energie a bez odkrytia budúcich kariet.
+- Všetkých 13 878 náhľadov súhlasilo s potvrdením aj kontrolným výpočtom. Prešlo 674/674 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Aktívny plán ostáva 16/52. Ďalší krok určuje [B7](BACKLOG.md#b7). Testy v Node.js, bez zmien hráčskeho profilu a bez nasadenia.
+
 ## 2026-12-31 · B7.3c · Prvý cyklus útokov
 
 [Východisko 2be1a36c](https://github.com/future255-top/office-nightmare/commit/2be1a36c207f9f1da24f318d3dd3fa4243f23ff4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73c-dashboard-2be1a36c) · [Pravidlá](docs/BALANS_2.0.md#b73c) · [Audit](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov)

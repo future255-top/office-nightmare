@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3b1 · Náhľad cieľov
+
+[Simulátor](docs/AUDIT_21.md#b73b1--náhľad-cieľov) · Pred zahraním karty možno porovnať následky pre bossa, Filter a DAX bez minutia energie a bez odkrytia budúcich kariet.
+
+Všetkých 13 878 náhľadov súhlasilo s potvrdením aj kontrolným výpočtom. Prešlo 674/674 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## 2026-12-31 · B7.3c · Prvý cyklus útokov
 
 [Simulátor](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov) po troch odpovediach Dashboard Colossa zachová preživších, poradie kariet a stav kryštálov do štvrtej ruky.

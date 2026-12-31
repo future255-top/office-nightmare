@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3b1 · Náhľad cieľov
+
+- Pred zahraním karty možno porovnať následky pre bossa, Filter a DAX bez minutia energie a bez odkrytia budúcich kariet.
+- [Overenie](docs/AUDIT_21.md#b73b1--náhľad-cieľov) · Všetkých 13 878 náhľadov súhlasilo s potvrdením aj kontrolným výpočtom. Bez nasadenia.
+
 ## 2026-12-31 · B7.3c · Prvý cyklus útokov
 
 - Prvý cyklus Dashboard Colossa vyhodnotí oslabenie, blokovanie, horenie, opravu aj cenu ďalšieho ťahu. Rozbitie oboch kryštálov preruší obnovu.
