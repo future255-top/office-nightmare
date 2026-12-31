@@ -629,6 +629,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom)
 
+## B7.7e
+
+[Opakovanie](simulations/b7-auditor-retry.mjs) používa `replayAuditorAttempts`. Po prehre sprístupní iba výzvy 1 až 7. Možno prepočítať zostavu a siedmu odmenu. [Potvrdenie](simulations/b7-auditor-turn.mjs) pridá iba overenú voľbu. Rovnako dlhý priebeh s inými rozhodnutiami sa odmietne.
+
+[Merania](AUDIT_21.md#b77e--opakovanie-ôsmeho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7e · Opakovanie ôsmeho boja
+
+[Simulátor](docs/AUDIT_21.md#b77e--opakovanie-ôsmeho-boja) po prehre umožní návrat k ôsmemu boju aj zmenu zostavy so siedmou odmenou. Remíza hneď spustí rovnaké rozdanie.
+
+Prešlo 652 opakovaní a 411 samostatných potvrdení. Všetkých 411 duplicitných potvrdení bolo odmietnutých. Prešlo 844/844 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.7f](BACKLOG.md#b7) pre krok „Výhra nad Grand Auditorom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.7d · Celý súboj s Grand Auditorom
 
 [Simulátor](docs/AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom) prehrá ôsmy boj až po výsledok a porovná dostupné akcie s okamžitým ukončením ťahu.

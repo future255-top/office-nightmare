@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7e · Opakovanie ôsmeho boja
+
+[Východisko 8291ef6d](https://github.com/future255-top/office-nightmare/commit/8291ef6daa34ac517cb2a7a7022133bea9c427f2) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77e-auditor-8291ef6d) · [Pravidlá](docs/BALANS_2.0.md#b77e) · [Audit](docs/AUDIT_21.md#b77e--opakovanie-ôsmeho-boja)
+
+- Pri opakovaní sa vynuluje história auditu. Každé potvrdenie kontroluje aktuálny pokus a postupnosť akcií.
+- Prešlo 652 opakovaní a 411 samostatných potvrdení. Všetkých 411 duplicitných potvrdení bolo odmietnutých. Prešlo 844/844 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7f](BACKLOG.md#b7) pre krok „Výhra nad Grand Auditorom“. Oddeliť počet výhier od siedmich záchran a overiť zdravie aj výber odmeny pred deviatym bojom.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.7d · Celý súboj s Grand Auditorom
 
 [Východisko 3fce73e7](https://github.com/future255-top/office-nightmare/commit/3fce73e7e732d144d1debcdbe94546ea45d5c23b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77d-auditor-3fce73e7) · [Pravidlá](docs/BALANS_2.0.md#b77d) · [Audit](docs/AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom)

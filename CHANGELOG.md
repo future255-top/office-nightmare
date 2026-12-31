@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7e · Opakovanie ôsmeho boja
+
+- Pri opakovaní sa vynuluje história auditu. Každé potvrdenie kontroluje aktuálny pokus a postupnosť akcií.
+- [Kontrola](docs/AUDIT_21.md#b77e--opakovanie-ôsmeho-boja). Prešlo 652 opakovaní a 411 samostatných potvrdení. Všetkých 411 duplicitných potvrdení bolo odmietnutých. Prešlo 844/844 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7d · Celý súboj s Grand Auditorom
 
 - Pri najviac 84 HP na začiatku ťahu sa aktivuje druhá fáza. História zostáva zachovaná medzi kontrolami. Náhľad rozlíši odobratý štít, blok a stratené HP.
