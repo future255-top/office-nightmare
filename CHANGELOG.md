@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.5a · Vstup do šiesteho boja
+
+- Piaty a šiesty boj používajú spoločný výber odmeny. Zostávajú zachované aj staršie zranenia, výmeny kariet a predchádzajúce vylepšenia.
+- [Kontrola](docs/AUDIT_21.md#b75a--vstup-do-šiesteho-boja). Prešlo 4 944 vstupov do šiesteho boja a opätovná kontrola 5 904 vstupov do piateho. Prešlo 743/743 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4d1 · Predpoveď útokov Query Architecta
 
 - Pri piatom bossovi možno preveriť následok jednej akcie a okamžitého ukončenia ťahu. Predpoveď rozlíši zablokovanie DELETE, liečenie pri ROLLBACK aj zásah dvoch hrdinov pri INNER JOIN.

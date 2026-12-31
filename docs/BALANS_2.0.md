@@ -513,6 +513,14 @@ Pri zmene zostavy B5 znova otvorí iba výber po štvrtej výhre. Ak zostava nem
 
 [Merania](AUDIT_21.md#b74f--výhra-nad-query-architectom)
 
+## B7.5a
+
+[Vstup B7.5a](simulations/b7-sas-entry.mjs) používa `prepareSas` po potvrdení výhry cez `settleQuery`. Záznam pre `startSas` obsahuje verziu, priebeh piateho boja, tím a odmenu. [Spoločný výber](simulations/b7-choice-entry.mjs) povoľuje prázdnu voľbu iba pri zostave bez oprávnenej karty.
+
+SAS Necromancer začína so 160 HP. Prvý útok za 13 mieri na najvyššie aktuálne HP a pri zhode rozhodne poradie. Hrdinovia začínajú bez nových účinkov bossa.
+
+[Merania](AUDIT_21.md#b75a--vstup-do-šiesteho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

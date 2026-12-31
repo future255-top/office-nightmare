@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.5a · Vstup do šiesteho boja
+
+[Simulátor](docs/AUDIT_21.md#b75a--vstup-do-šiesteho-boja) vyberie piatu odmenu, pripraví prvú ruku proti SAS Necromancerovi a určí cieľ Opakovaného výpočtu.
+
+Prešlo 4 944 vstupov do šiesteho boja a opätovná kontrola 5 904 vstupov do piateho. Prešlo 743/743 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.5b](BACKLOG.md#b7) pre krok „Karty proti SAS Necromancerovi“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.4d1 · Predpoveď útokov Query Architecta
 
 [Simulátor](docs/AUDIT_21.md#b74d1--predpoveď-útokov-query-architecta) · Pri piatom bossovi možno preveriť následok jednej akcie a okamžitého ukončenia ťahu. Predpoveď rozlíši zablokovanie DELETE, liečenie pri ROLLBACK aj zásah dvoch hrdinov pri INNER JOIN.

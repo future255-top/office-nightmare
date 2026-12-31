@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.5a · Vstup do šiesteho boja
+
+[Východisko 2a0893b2](https://github.com/future255-top/office-nightmare/commit/2a0893b289c571a3fa5bcb3477ddeaf7c9034bfb) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75a-sas-2a0893b2) · [Pravidlá](docs/BALANS_2.0.md#b75a) · [Audit](docs/AUDIT_21.md#b75a--vstup-do-šiesteho-boja)
+
+- Piaty a šiesty boj používajú spoločný výber odmeny. Zostávajú zachované aj staršie zranenia, výmeny kariet a predchádzajúce vylepšenia.
+- Prešlo 4 944 vstupov do šiesteho boja a opätovná kontrola 5 904 vstupov do piateho. Prešlo 743/743 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.5b](BACKLOG.md#b7) pre krok „Karty proti SAS Necromancerovi“. Prepojiť cenu so stavom Chýbajúca hodnota. Oddeliť zásah bossa od útoku na obnovený záznam a skontrolovať viacnásobné zásahy aj ulti.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.4d1 · Predpoveď útokov Query Architecta
 
 [Východisko 057df873](https://github.com/future255-top/office-nightmare/commit/057df8739792a7118de2c41633499c8e1c01ef4a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74d1-forecast-057df873) · [Kontrola](docs/AUDIT_21.md#b74d1--predpoveď-útokov-query-architecta)
