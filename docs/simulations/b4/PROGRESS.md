@@ -1,8 +1,24 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1c · Inbox Overlord
+
+Na vetve `b4-bosses` sú otestované **3 z 10** modelov. [Inbox Overlord](inbox.mjs) je prvý pracovný návrh mimo hrateľnej kampane. Všetky jeho hodnoty majú stav `provisional`. Navrhovaných 144 HP delí hranica 72 HP pri novom avíze.
+
+| Poradie a avízo | Fáza I · 73–144 HP | Fáza II · 1–72 HP |
+|---|---|---|
+| 1. Záplava spamu | 15 na jedného, 1 spam do ďalšej ruky | 17 na jedného, 2 spamy |
+| 2. Odpovedať všetkým | 7 každému živému a ďalšie 3 za každý zvyšný spam | 8 každému živému a ďalšie 3 za každý zvyšný spam |
+| 3. Urgentná požiadavka | 20 na označeného, po odhodení jeho karty 15 | 22 na označeného, po odhodení jeho karty 17 |
+
+Záplava zasiahne hrdinu s najviac HP. Spam obsadí voľné miesta až po rozdaní bežných kariet. Pred prvou akciou môže hráč za každú odhodenú kartu odstrániť jeden spam. Zvyšok vyprší po plošnom útoku. Urgentná požiadavka označí hrdinu s najviac kartami v úvodnej ruke. Pri zhode rozhodujú HP a potom poradie v tíme.
+
+[Príklad obrany a výsledky](PROGRESS_2.0.md#inbox) · [Testy](inbox.test.mjs). Cieľ 60–70 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [B4.1d · Dashboard Colossus](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1b · Deadline Keeper
 
-Na vetve `b4-bosses` sú pripravené a otestované **2 z 10** modelov. [Keeper](keeper.mjs) začína so 136 HP. Fázu určí počet HP pri avíze. Pokles na 68 HP počas ťahu zvýši silu až od ďalšieho avíza.
+[Keeper](keeper.mjs) začína so 136 HP. Fázu určí počet HP pri avíze. Pokles na 68 HP počas ťahu zvýši silu až od ďalšieho avíza.
 
 | Avízo | Fáza I · 69–136 HP | Fáza II · 1–68 HP |
 |---|---|---|
@@ -11,9 +27,7 @@ Na vetve `b4-bosses` sú pripravené a otestované **2 z 10** modelov. [Keeper](
 | Nadčas pri nule | 5 každému živému | 8 každému živému |
 | Posledný podpis | 16 držiteľovi, 8 ostatným | 19 držiteľovi, 11 ostatným |
 
-Tlak mieri na najvyššie HP. Nadčas s energiou vynechá skutočného príjemcu Tlaku, ak má iný živý cieľ. Podpis začína na živom hrdinovi s najviac HP a po každej karte alebo ulti ho preberie jej používateľ. Držiteľ dostane jediný silnejší zásah. [Príklad zmeny poradia, vstupy a testy](PROGRESS_2.0.md).
-
-**Ďalej** nasleduje [B4.1c · Inbox Overlord](BACKLOG.md). Integrácia, meranie úspešnosti a ladenie ostávajú otvorené.
+Tlak mieri na najvyššie HP. Nadčas s energiou vynechá skutočného príjemcu Tlaku, ak má iný živý cieľ. Podpis začína na živom hrdinovi s najviac HP a po každej karte alebo ulti ho preberie jej používateľ. Držiteľ dostane jediný silnejší zásah. [Príklad zmeny poradia, vstupy a testy](PROGRESS_2.0.md#keeper).
 
 ## 31. 12. 2026 · B4.1a · Excel Hydra
 

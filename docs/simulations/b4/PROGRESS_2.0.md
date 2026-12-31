@@ -1,5 +1,63 @@
 # B4.1 · Záznamy o overení
 
+<a id="inbox"></a>
+
+## B4.1c · Inbox Overlord · 31. 12. 2026
+
+Východiskom je [974359599d7e4a42eada83c5de300cb88bbc5983](https://github.com/future255-top/office-nightmare/commit/974359599d7e4a42eada83c5de300cb88bbc5983) na `b4-bosses`. Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1c-97435959) s rovnakým SHA. Overených bolo všetkých 48 súborov pracovnej kópie.
+
+**Pracovný návrh.** [Tretie stretnutie 8A](../../8A_SCENAR_KAMPANE.md#3-the-inbox-overlord) skúša [správu ruky](../../BALANS_2.0.md#bossovia). [Model](inbox.mjs) používa 144 HP, polovicu pri 72 HP a [tri avíza](PROGRESS.md). V porovnaní s Keeperom pridáva 8 HP. Hlavná voľba spočíva v tom, ktoré karty si hráč ponechá na obranu a útok. Každú hodnotu treba ešte preveriť v spoločnom simulátore.
+
+### Ako odovzdať ruku
+
+1. Pri novom avíze dodať `turn`, `before`, `boss`, `life` a prípadne `openingLife` ako pri [Keeperovi](#keeper). Fázu určí `before`. Z minulého výsledku preniesť `after.spam`. Prechod do druhej fázy už odoslanú jednu správu nezdvojnásobí. Zablokovanie zásahu nezastaví odoslanie. Po konci boja sa prenáša nula.
+2. Simulátor rozdá najviac päť dostupných bežných kariet. `openingHand` je nemenná snímka pred prvou akciou. Každá položka má jedinečné reťazcové `id` a index živého vlastníka `owner` od 0 do 2. Jeden vlastník má najviac tri karty. Platnosť ID voči balíku kontroluje volajúci. Spam zaberá jedno alebo dve miesta navyše v limite sedem.
+3. `intent(state).hand` vráti povolené ID v `eligible` a najvyšší počet odhodení v `maxDiscard`. Pred hraním možno raz vybrať `effects.discard`, aj prázdny zoznam. Za odhodenie sa neplatí energia, nepridá sa náboj a nenastane účinok karty. V neprázdnej ruke musí ostať aspoň jedna bežná karta.
+4. Pri plošnom útoku každá odhodená karta odstráni jeden spam. Pri Urgentnej požiadavke možno odhodiť jednu kartu označeného hrdinu. Označenie sa po výbere nemení. Pri úplne prázdnej ruke sa vyberie živý hrdina s najviac HP. Presmerovanie mení príjemcu zásahu, označenie ostáva pôvodné.
+5. Po potvrdení výberu volajúci presunie `hand.discarded` do odkladu presne raz. Hrať možno z `hand.kept` a následných doberov. `drawSlots` udáva voľné miesta ihneď po výbere. Ďalšie dobery rešpektujú `cardLimit = 7 − remainingSpam`. Spam sa nedá zahrať, vymeniť ani zamiešať do balíka.
+6. Pre ďalšie náhľady a `resolve(state, effects)` zachovať pôvodnú snímku a potvrdenú voľbu. Aktualizovať HP, štíty a účinky po kartách. Výpočet ruku nemení. Po plošnom zásahu zvyšný spam vyprší. Vstupy pre oslabenie, horenie a odraz sú rovnaké ako pri Keeperovi.
+
+### Príklad obrany
+
+Pri kontrolovanom rozdaní 2 má tím 48, 32 a 28 HP. Na ruke je päť kariet a dva spamy. V tomto príklade sa hrá iba Záložná kópia, ak zostala v ruke. Kampaň poskytla rozdanie a hodnotu štítu 5 pre každého. Útok počíta výhradne návrh Inboxu.
+
+| Odhodené karty | Spam | Sila na hrdinu | Štít na hrdinu | Strata HP tímu |
+|---|---:|---:|---:|---:|
+| Žiadna | 2 | 14 | 5 | 27 |
+| Záložná kópia | 1 | 11 | 0 | 33 |
+| Prehriatie | 1 | 11 | 5 | 18 |
+| Prehriatie a Požičaný čas | 0 | 8 | 5 | 9 |
+
+Posledný riadok možno zopakovať z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {intent, resolve} from './docs/simulations/b4/inbox.mjs'
+const openingHand = [{id:'g', owner:0}, {id:'h', owner:2}, {id:'r', owner:1},
+                     {id:'w', owner:2}, {id:'a', owner:1}]
+const state = {turn:2, before:72, boss:72, life:[48,32,28], spam:2, openingHand}
+const effects = {discard:['h', 'r']}
+const {hand} = intent(state, effects)
+console.log(hand.kept, hand.drawSlots) // ['g', 'w', 'a'], 4
+const result = resolve({...state, sh:[5,5,5]}, effects)
+console.log(result.loss, result.after.spam) // [3, 3, 3], 0
+```
+
+### Skúšky Inboxu
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 53 z 53, z toho Inbox 15, Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane obnovy a ukladania. |
+
+[Testy](inbox.test.mjs) prešli všetkých 126 výberov piatich z deviatich kariet základnej trojice pri plných HP. Pre každú ruku sa overilo 6 volieb pri jednom spame v každej fáze a 16 volieb pri dvoch spamoch v druhej fáze. Spolu 3 528 prípadov. Ďalších 846 prípadov pokrylo obe fázy Urgentnej požiadavky a všetky prípustné voľby odhodenia.
+
+Pri troch živých hrdinoch a nezmenenej fáze je súčet ohlásených zásahov za cyklus bez oslabenia 51–65 vo fáze I a 58–81 vo fáze II. V kontrolovanom prípade so silou 81 tím skutočne stratil 77 HP, pretože zásah presiahol zvyšné HP cieľa o 4. Ďalšie skúšky overili krátku ruku, remízu, smrteľné horenie a zachovanie vstupu.
+
+V kampani zatiaľ tretí súboj chýba. Skúšky nekontrolovali plnú integráciu s doberaním, ostatné zostavy ani dosiahnutie cieľovej úspešnosti 60–70 %. Výsledky popisujú matematiku návrhu. Živý balans ostáva bez zmeny.
+
+<a id="keeper"></a>
+
 ## B4.1b · Deadline Keeper · 31. 12. 2026
 
 Vetva `b4-bosses` začínala na [3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb). Pred zásahom vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1b-3148fcb4) s overeným rovnakým SHA. Identifikátory všetkých 45 súborov pracovnej kópie zodpovedali tomuto commitu.
