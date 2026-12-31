@@ -8,7 +8,7 @@ const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').ma
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard'].includes(equipped)) {
+  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -49,9 +49,14 @@ function checkBattle(ledger, {heroes, fragment}) {
   const used = fragment.triggeredAt
   const priorBlock = id === 'hydra' && Number.isSafeInteger(used) && used > 0 && used < fragment.turn
   const firstSwap = id === 'inbox' && used === 1
-  const priorShield = id === 'dashboard' && Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
-  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock || firstSwap || priorShield
+  const priorAction = (id === 'dashboard' || id === 'query') &&
+    Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
+  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock || firstSwap || priorAction
   if (!valid) throw new RangeError('Invalid fragment trigger history')
+  if (id === 'query' && (!Number.isSafeInteger(heroes.ward) || heroes.ward < 0 ||
+      !Number.isSafeInteger(heroes.boss) || heroes.boss < 0)) {
+    throw new RangeError('Invalid boss HP or ward')
+  }
 }
 
 // B6.1e · B3 has already applied the action, including passives. For a team
@@ -93,9 +98,28 @@ function boostShield(step, previous, key, parts) {
   return step
 }
 
+// B6.1f · Only a direct attack that spent ward qualifies. A card may
+// consume ward through a passive alone, e.g. Volt's second support card.
+// For an ultimate, B3 spends ward here only on its direct hits.
+function queryTrigger({heroes, fragment}, previous, parts) {
+  if (fragment.id !== 'query' || fragment.triggeredAt !== null || !heroes.boss) return null
+  if (previous.ward <= heroes.ward) return null
+  if (parts && !parts.some(p => p.type === 'hit' && p.amount > 0 && !p.pierce)) return null
+  return {id: fragment.id, turn: heroes.turn, power: 3}
+}
+
 function afterAction(battle, heroes, key, parts) {
   const step = {heroes, fragment: {...battle.fragment}, activation: null}
   if (battle.opening) step.opening = structuredClone(battle.opening)
+  // B3 finishes the whole action first, including Volt's shield-break check.
+  // This is additional HP loss on that action, never another hit or cast.
+  const event = queryTrigger(step, battle.heroes, parts)
+  if (event) {
+    const damage = Math.min(heroes.boss, event.power)
+    heroes.boss -= damage
+    step.fragment.triggeredAt = event.turn
+    step.activation = {...event, damage}
+  }
   return boostShield(step, battle.heroes, key, parts)
 }
 

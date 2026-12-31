@@ -1,5 +1,19 @@
 # B6 · Fragmenty moci a dobrovoľné výzvy
 
+## Pravidlá práce pre ďalšie podbloky B6
+
+- Približne každých 60 sekúnd stručne oznámiť aktuálny krok a prípadnú prekážku. Na správu „Stav?“ odpovedať hneď a pokračovať v pôvodnej úlohe.
+- Dodržať povinné načítanie podľa [zadania](README.md) a pravidiel projektu. Ďalšie súbory a časti dokumentácie čítať len podľa potreby. Pri zhodných identifikátoroch súborov neopakovať analýzu nezmeneného kódu.
+- Pracovať po malých overiteľných podblokoch. Počas vývoja spúšťať cielené skúšky. Pred dokončením vždy vykonať všetky predpísané regresie. Výpisy obmedziť na počty, zlyhania a údaje potrebné na opravu.
+- Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
+- Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
+
+## 31. 12. 2026 · B6.1f overené v simulátore
+
+Vybavený fragment [Query Architecta](effects.mjs) pri prvom priamom útoku, ktorý spotrebuje aspoň jeden bod štítu bossa, po skončení akcie odoberie najviac 3 HP. Štít môže pôvodný zásah aj úplne pohltiť. Pri obídení štítu ostáva bonus k dispozícii. Hodnota a spôsob zásahu sú pracovné.
+
+Prešlo 69/69 testov B6 vrátane [13 nových](query.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Rozhranie pre B7 a výsledky](PROGRESS_2.0.md). Pracovné účinky má 5 z 10 fragmentov.
+
 ## 31. 12. 2026 · B6.1e overené v simulátore
 
 Vybavený fragment bossa [Dashboard Colossus](effects.mjs) pridá raz za súboj 3 body k prvému skutočne získanému štítu. Pri cielenej ochrane dostane bonus zvolený hrdina. Pri súčasnej ochrane viacerých ho dostane prvý živý príjemca v poradí zostavy. Nulový prírastok bonus nespotrebuje.
@@ -32,4 +46,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1f · Query Architect.** Určiť, kedy sa prvý útok proti štítu kvalifikuje na dodatočné poškodenie a aký bude jeho pracovný rozsah. Overiť úplné pohltenie, prelomenie štítu, obídenie a viac zásahov jednej akcie. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).
+**B6.1g · SAS Necromancer.** Určiť, ktoré negatívne účinky na tím majú trvanie v ťahoch, a preveriť skrátenie prvého z nich o jeden ťah. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).

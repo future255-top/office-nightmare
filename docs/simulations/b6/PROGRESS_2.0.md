@@ -1,5 +1,43 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1f · Query Architect · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [ff018451ce691db1eac26e290ba2de8a77fd2ca3](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1f-ff018451). Desať miestnych súborov súhlasilo s GitHubom. Prešlo pôvodných 56 testov B6.
+
+### Pracovné pravidlo a zapojenie do B7
+
+[Zadanie](../../BALANS_2.0.md#fragmenty-a-výzvy) neurčuje silu bonusu. Pre simulátor má Query silu 3, rovnako ako Hydra. Priamy útok kartou alebo ulti musí spotrebovať aspoň bod štítu bossa. Pri úplnom pohltení, presnom rozbití aj zásahu cez zvyšok štítu sa po celej akcii živému bossovi odpočíta menšia z hodnôt 3 a zostávajúce HP. Zvyšok štítu ostane na mieste. Smrteľná akcia ďalší zásah nespustí.
+
+- Obídenie štítu, nulový úder, samotná pasívna schopnosť, horenie, ozvena a odraz bonus neminú. Dobitie štítu ani obnova súboja ho nevrátia.
+- Použi [resolveFragmentCard alebo resolveFragmentUltimate](effects.mjs) s aktuálnym stavom B3. Pri kartách odovzdaj priame zásahy ako `hit` a pri obídení štítu nastav `pierce: true`. Rozbitie štítu prvým úderom Volt vyhodnocuje B3 pred uplatnením bonusu.
+- Do `effects.actionLoss` pre [ROLLBACK](../b4/query.mjs) vlož za každú potvrdenú akciu jediný rozdiel HP pred akciou a po nej vrátane núl. `activation.damage` je v tomto rozdiele už započítané. Pri náhľade zachovaj pôvodný stav. Pri obnove načítaj s hrdinami aj `fragment.triggeredAt`.
+
+```js
+import {beginFragmentBattle, resolveFragmentCard} from './effects.mjs'
+
+const ledger = {
+  campaignId: 'run-1', owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query'], equipped: 'query'
+}
+const ready = beginFragmentBattle(ledger, ['volt', 'chronos', 'nox'], {ward: 11, hand: ['a']})
+const attack = resolveFragmentCard(ledger, ready, 'a', [{type: 'hit', amount: 8}])
+const actionLoss = [ready.heroes.boss - attack.heroes.boss]
+// Po zásahu zostane štít 3 a zdravie 77 z 80. Do záznamu patrí jediná hodnota 3.
+```
+
+### Skúšky B6.1f
+
+Node.js v24.24.0, Bash, overená pracovná kópia z uvedeného SHA. Prebehli `node --test docs/simulations/b6/query.test.mjs` aj všetky [predpísané príkazy](README.md).
+
+| Kontrola | Výsledok |
+|---|---|
+| [Query](query.test.mjs) a celý B6 | 13/13 nových, spolu 69/69 bez preskočených testov. |
+| Priamy útok | 4 284/4 284 prípadov pre 6 hodnôt HP, štíty 0 až 16, silu 0 až 20 a obe nastavenia obídenia. |
+| Ulti Volt | 4 800/4 800 prípadov pre HP 1 až 192 a štíty 0 až 24. Pri 80 HP a štíte 6 zostalo 59 HP, pri štíte 7 zostalo 66 HP. Bonus sa uplatnil raz. |
+| ROLLBACK | Pri syntetickom štíte 4 spôsobil útok za 7 spolu s bonusom stratu 6 HP. Jednu akciu boss vyliečil. Pri dvoch akciách so stratami 6 a 8 sa liečenie prerušilo. |
+| B1 až B4 s názvami v21 a pôvodná kampaň | 305/305, bez preskočených testov. Prešli aj tri kontroly kampane vrátane Q0.1 a Q0.2. |
+
+Overená je mechanika na štíte bossa v B3. Zásahy na vedľajšie ciele musí B7 viesť oddelene. Vhodnosť hodnoty 3 a prínos proti bossom bez štítu zostávajú otvorené pre meranie obťažnosti.
+
 ## B6.1e · Dashboard Colossus · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [d07141c87ffd488126b2740b971e322c408a155c](https://github.com/future255-top/office-nightmare/commit/d07141c87ffd488126b2740b971e322c408a155c). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1e-d07141c8). Všetkých deväť miestnych súborov súhlasilo s GitHubom. Prešlo pôvodných 44 testov B6.

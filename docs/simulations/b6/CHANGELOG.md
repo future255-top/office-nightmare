@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1f
+
+- [Query Architect](effects.mjs) pridá raz za súboj poškodenie priamo do HP po útoku, ktorý zasiahol štít. Zachová pôvodné vyhodnotenie všetkých zásahov Volt aj počítanie akcií pre ROLLBACK.
+- [Trinásť nových testov](query.test.mjs) vrátane 9 084 číselných prípadov. [Výsledky](PROGRESS_2.0.md) platia pre simulátor. Klient, živý balans a nasadenie ostali bez zmeny.
+- [Miestne pravidlá práce](PROGRESS.md) upravujú priebežné správy, reakciu na „Stav?“, rozsah čítania a stručné výpisy pri zachovaní záloh, dokumentácie, bezpečného zápisu a úplných regresií.
+
 ## 31. 12. 2026 · B6.1e
 
 - [Dashboard Colossus](effects.mjs) posilní prvý kladný štít v súboji o 3. Aj pri tímovej karte alebo ulti sa bonus uplatní iba raz.
