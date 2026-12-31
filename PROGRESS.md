@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7c1 · Poradie kariet v prvom cykle
+
+Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis. [Podrobnosti](docs/AUDIT_21.md#b77c1--poradie-kariet-v-prvom-cykle)
+
+Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.7f](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.7e · Opakovanie ôsmeho boja
 
 [Simulátor](docs/AUDIT_21.md#b77e--opakovanie-ôsmeho-boja) po prehre umožní návrat k ôsmemu boju aj zmenu zostavy so siedmou odmenou. Remíza hneď spustí rovnaké rozdanie.

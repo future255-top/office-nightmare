@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7c1 · Poradie kariet v prvom cykle
+
+- Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis.
+- [Kontrola](docs/AUDIT_21.md#b77c1--poradie-kariet-v-prvom-cykle) · Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7e · Opakovanie ôsmeho boja
 
 - Pri opakovaní sa vynuluje história auditu. Každé potvrdenie kontroluje aktuálny pokus a postupnosť akcií.

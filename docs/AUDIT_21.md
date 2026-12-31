@@ -1610,6 +1610,20 @@ Výhru, prehru, remízu a výhru po opakovaní sme prehrali aj po jednotlivých 
 
 Prešlo 652 opakovaní a 411 samostatných potvrdení. Všetkých 411 duplicitných potvrdení bolo odmietnutých. Prešlo 844/844 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.7c1 · Poradie kariet v prvom cykle
+
+Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis.
+
+[Porovnanie](simulations/b7-auditor-orders.mjs) · [Testy](simulations/b7-auditor-orders.test.mjs) · [Dávka](simulations/b7-auditor-orders-check.mjs)
+
+`compareAuditorOrders` preverí každú platbu aj cieľ v príslušnom poradí. Výsledkom sú dokončené postupy a počet nedostupných poradí. Budúca ruka ostáva skrytá. Záznam rozhodnutí sa nemení.
+
+Na rozdaní 47 po prvej Absolútnej hodnote a dvoch ukončeniach ťahu znamená jej okamžité zopakovanie silu správy 22 a pád Aegis. Ak najprv zahrá Nox dve iné schopnosti, sila klesne na 18. Aegis ostanú 4 HP pri rovnakej energii a rovnakom poškodení bossa.
+
+`node docs/simulations/b7-auditor-orders-check.mjs` preveril 1 107 ťahov z 369 vstupov. Z prvých ponúknutých akcií vzniklo 5 258 dokončiteľných a 384 nedostupných poradí. V 60 ťahoch sa medzi poradiami líšili výsledné HP tímu. V tejto vzorke sa sila útoku ani počet preživších nezmenili. Hraničný príklad z rozdania 47 je osobitný test.
+
+Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

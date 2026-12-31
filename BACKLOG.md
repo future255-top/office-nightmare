@@ -178,6 +178,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.7e · Opakovanie ôsmeho boja](docs/AUDIT_21.md#b77e--opakovanie-ôsmeho-boja) po prehre umožní návrat k ôsmemu boju aj zmenu zostavy so siedmou odmenou. Remíza hneď spustí rovnaké rozdanie.
 
+[B7.7c1 · Poradie kariet v prvom cykle](docs/AUDIT_21.md#b77c1--poradie-kariet-v-prvom-cykle) · Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis.
+
 **Ďalej B7.7f · Výhra nad Grand Auditorom.** Oddeliť počet výhier od siedmich záchran a overiť zdravie aj výber odmeny pred deviatym bojom.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

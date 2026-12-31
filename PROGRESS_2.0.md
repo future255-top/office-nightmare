@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7c1 · Poradie kariet v prvom cykle
+
+[Východisko 528029da](https://github.com/future255-top/office-nightmare/commit/528029dabda63bfb2e93ef3b7224187047e604af) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77c1-auditor-528029da) · [Audit](docs/AUDIT_21.md#b77c1--poradie-kariet-v-prvom-cykle)
+
+- Simulátor porovná poradia dvoch alebo troch zvolených akcií pri rovnakých cieľoch. Na rozdaní 47 rozhoduje neskorší útok Chronosa o prežití Aegis.
+- Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7f](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.7e · Opakovanie ôsmeho boja
 
 [Východisko 8291ef6d](https://github.com/future255-top/office-nightmare/commit/8291ef6daa34ac517cb2a7a7022133bea9c427f2) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77e-auditor-8291ef6d) · [Pravidlá](docs/BALANS_2.0.md#b77e) · [Audit](docs/AUDIT_21.md#b77e--opakovanie-ôsmeho-boja)
