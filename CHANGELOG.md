@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Q0.2 · Bezpečné uloženia vo vývojovej vetve
+
+- Kampaň uchováva samostatnú pozíciu pred bojom a pri výbere odmeny. Obnova chráni pôvodné karty, zdravie, zostavu a už zaplatené oživenie.
+- Ak hlavný zápis odmeny zlyhá, výber ostane otvorený a dá sa potvrdiť znova. Pri zlyhaní kópie hra upozorní hráča. Potvrdená voľba sa po korektnom obnovení už neponúkne.
+- Doplnená [kontrola poškodených pozícií a skúšky v prehliadači](docs/AUDIT_21.md#kontrola-q02). Nasadená 21.0 a vetva `main` ostali bez zmien.
+
 ## 2026-12-31 · Q0.1 · Oprava remízy vo vývojovej vetve
 
 - Ak posledný hrdina padne a odraz súčasne vyradí bossa, hra ponúkne „Zopakovať súboj“. Nevydá odmenu ani nezachráni ďalšiu postavu.

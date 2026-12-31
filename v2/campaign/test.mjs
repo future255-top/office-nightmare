@@ -155,3 +155,4 @@ for(const start of [roundtrip(hydra),keeper]){
  }
 }
 console.log('PASS Q0.1 · deal 47, both bosses, draws, reflection, burning, losses, retries, v14/v21 recovery')
+await import('./test-saves.mjs')

@@ -4,7 +4,7 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B10 → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve je dokončená [oprava remízy Q0.1](docs/AUDIT_21.md). Ďalej nasledujú [bezpečné uloženia Q0.2](BACKLOG.md#q0). Súkromná 21.0 ešte opravu neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B10 → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [oprava remízy Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01) a [ochrana uložených pozícií Q0.2](docs/AUDIT_21.md#kontrola-q02). Ďalej nasleduje [ovládanie počas animácií Q0.3](BACKLOG.md#q0). Súkromná 21.0 ešte tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 

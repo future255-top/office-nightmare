@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Q0.2 · Obnova súboja a potvrdenie odmeny
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-q0-2-b68a324f) · [Testy](docs/AUDIT_21.md#kontrola-q02) · [Aktívny backlog](BACKLOG.md#q0)
+
+**Vývojová vetva.** [Ukladanie kampane](v2/campaign/path.mjs) zachováva hlavný zápis a priebežnú kópiu `:backup`. Tretia pozícia `:safe` uchová vstup do súboja aj pri obnovení staršieho rozohraného boja. Zahrávanie kariet ju neposúva. Pri výhre sa uloží záchrana, pri výbere nepotvrdená odmena a po potvrdení nový stav s kartou a zdravím družiny. Číslo kampane odlišuje novú hru od staršej kópie pri výpadku jedného zápisu. Formáty 14 a 21 zostali čitateľné.
+
+**Kontrola.** V oboch výberoch sa po chybe hlavného zápisu zachovala voľba karty. Následné potvrdenie pridalo po jednej odmene. Pri poškodení oboch priebežných kópií sa vrátili pôvodné HP aj karty. Prešli testy kampane, 108 možností zostavy a odmeny, skúšky dotykom v Chromium 158, 178 súborov offline balíka aj kontrolné porovnanie 500 rozdaní. Fyzický Android nebol testovaný. Bez nasadenia a zmeny balansu.
+
+**Ďalší krok [Q0.3](BACKLOG.md#q0).** Pred zásahom overiť aktuálny koniec vetvy a zálohovať ho. V [ovládači](v2/live/campaign-controller.mjs) a [spracovaní dotykov](v2/live/input.mjs) overiť, čo hráč môže urobiť počas kúzla. Otestovať rýchle karty s cieľom, Ukončiť ťah, pauzu a návrat. Prijatá akcia sa má vykonať raz. Zachovať okamžitý zápis zaplatenej akcie a bezpečný bod obnovy. Ďalej B1 podľa [roadmapy](ROADMAP_2.0.md).
+
 ## 2026-12-31 · Q0.1 · Remíza a návrat do súboja
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-q0-1-592ac17b) · [Pôvodná chyba a kontrola opravy](docs/AUDIT_21.md#kontrola-opravy-q01) · [Aktívny backlog](BACKLOG.md#q0)

@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [Q0.2](#q0)** chráni poslednú bezpečnú pozíciu v kampani. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Najbližší krok [Q0.3](#q0)** rieši ovládanie počas animácií. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -13,7 +13,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 **[Stabilita a obnova kampane](docs/AUDIT_21.md)**
 
 - [x] **Q0.1** P0 · Na rozdaní 47 reprodukovať remízu 0 HP na oboch stranách, pridať regresný test, zjednotiť rozhodnutie enginu, obrazovky a uloženia. Ponúknuť opakovanie bez odmeny. Opraviť aj návrat zo starého stavu `keeper` s nulovými HP. [Testy opravy](docs/AUDIT_21.md#kontrola-opravy-q01) prešli na vývojovej vetve.
-- [ ] **Q0.2** Uložiť samostatný posledný bezpečný stav pred súbojom a pred pridelením odmeny. Overiť prehru, odraz, horenie, výhru, zlyhanie zápisu, staré pozície, reload a presne jednu odmenu.
+- [x] **Q0.2** Uložiť samostatný posledný bezpečný stav pred súbojom a pred pridelením odmeny. Overiť prehru, odraz, horenie, výhru, zlyhanie zápisu, staré pozície, reload a presne jednu odmenu. [Kontrola Q0.2](docs/AUDIT_21.md#kontrola-q02) prešla na vývojovej vetve.
 - [ ] **Q0.3** Odstrániť ignorované vstupy počas animácie. Overiť rýchle karty, Ukončiť ťah, pauzu a návrat bez duplicitnej akcie.
 
 ## Matematický model celej kampane

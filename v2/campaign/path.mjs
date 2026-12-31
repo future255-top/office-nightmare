@@ -5,25 +5,56 @@ import {rescuable,info} from './catalog.mjs'
 export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
-export function fresh(){return {v:21,phase:'01',route:[],rescued:[],seen:[],claims:[],run:null,elapsed:0}}
+export function fresh(previous){
+ // Older v21 saves have no campaign number. Increment only on New Game,
+ // independently of the seed, which is chosen later in the prologue.
+ const campaignNo=(previous?.campaignNo??0)+1
+ return {v:21,campaignNo,phase:'01',route:[],rescued:[],seen:[],claims:[],run:null,elapsed:0}
+}
 export const sequence=name=>rescuable.includes(name)?[name,...rescuable.filter(n=>n!==name)]:[]
 export function choose(p,name,seed=1+Math.floor(Math.random()*1e8)){
  if(p.phase!=='02'||p.route.length||!rescuable.includes(name))return p
  return {...p,route:sequence(name),run:dealt(seed,name),elapsed:0,branch:'outro'}
 }
 const battle=p=>p.phase==='hydra'||p.phase==='keeper'
+const health=hp=>Array.isArray(hp)&&hp.length===3&&hp.every(n=>Number.isInteger(n)&&n>=0)
+function validClaim(c){
+ if(!byKey.has(c?.key))return false
+ if(c.kind==='II')return !c.replace
+ return c.kind==='NEW'&&!byKey.get(c.key).starter&&byKey.get(c.replace)?.starter&&
+  tradable(c.replace)&&prize.owner(c.key)===prize.owner(c.replace)
+}
 function valid(p){
  if(!p||p.v!==21||index(p.phase)<0||![p.route,p.rescued,p.claims,p.seen].every(Array.isArray))return false
+ if(p.campaignNo!=null&&(!Number.isSafeInteger(p.campaignNo)||p.campaignNo<1))return false
+ const keeper=index(p.phase)>=index('04a')
+ if(p.claims.length!==Number(keeper)+Number(p.phase==='done')||!p.claims.every(validClaim))return false
+ if(p.claims.length===2&&p.claims[0].kind===p.claims[1].kind&&p.claims[0].key===p.claims[1].key)return false
  if(!p.route.length)return index(p.phase)<2&&!p.rescued.length&&!p.run
  const s=p.run?.s
- if(!Array.isArray(s?.hand)||!p.run.seed||!Array.isArray(s.life)||s.life.length!==3||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
- if(battle(p)&&(!!s.b!==(p.phase==='keeper')||!Number.isInteger(s.boss)||s.boss<0||!s.life.every(hp=>Number.isInteger(hp)&&hp>=0)))return false
- return p.rescued.every((n,i)=>n===p.route[i])&&p.rescued.length===Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
+ if(!s||!p.run.seed||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
+ if(!!s.b!==keeper||!Number.isInteger(s.boss)||s.boss<0||!health(s.life)||![s.hand,s.pile,s.discard,s.sh,s.fire].every(Array.isArray))return false
+ const won=outcome(s)==='win'
+ const rescues=Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
+ if(p.rescued.length!==rescues||!p.rescued.every((n,i)=>n===p.route[i]))return false
+ if(keeper){
+  const c=p.claims[0]
+  if(p.run.prize!==(c.kind==='II'?'+'+c.key:'*'+c.replace)||!parties[p.run.team??0])return false
+ }
+ // A won fight and a claim move to their next phase in the same save.
+ // Reject half-written transitions before offering a reward a second time.
+ const afterVictory=rescues===(keeper?2:1)
+ if(won!==afterVictory)return false
+ if(won&&!keeper){
+  const reward=p.run.reward
+  if(!health(reward?.before)||reward.prize||!reward.before.every((hp,i)=>hp===s.life[i]))return false
+ }
+ return true
 }
 const drawn=p=>battle(p)&&outcome(p.run.s)==='draw'
 export const ready=p=>valid(p)&&!drawn(p)
 // Repair old 0/0 saves in memory. Loading the menu must never overwrite
-// either storage slot. A malformed entry can fall back to the other slot.
+// any storage slot. A malformed entry can fall back to another copy.
 function restore(p){
  if(!valid(p))return null
  return drawn(p)?saveTurn(p,p.run):p
@@ -51,6 +82,7 @@ export function saveTurn(p,run){
 export const viewed=(p,id)=>p.seen.includes(id)||p.phase===id&&p.elapsed>0
 export const partyFor=(p,team)=>parties[team??p.run?.team??0].map(i=>heroes[i].name)
 export const checkpoint='office-nightmares:21:campaign'
+export const safeCheckpoint=checkpoint+':safe'
 export function migrate(r){
  if(!r?.s?.hand||!r.seed||r.s.life?.length!==3||r.training||r.trialII)return null
  if(!rescuable.includes(r.rescue))return null
@@ -73,22 +105,52 @@ export function migrate(r){
  }
  return restore(p)
 }
-export function readSave(storage){
- const get=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}}
- for(const k of [checkpoint,checkpoint+':backup']){
-  try{
-   const val=restore(get(k))
-   if(val)return val
-  }catch{ /* Try the backup if a legacy entry cannot be reconstructed. */ }
- }
- try{return migrate(get('office-nightmares:14:campaign'))}catch{return null}
+const backup=checkpoint+':backup'
+function readSlot(storage,key,decode=restore){
+ try{return decode(JSON.parse(storage.getItem(key)))}catch{return null}
 }
-export function writeSave(storage,p){
+export const sameRun=(a,b)=>a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
+export function readSave(storage){
+ const current=readSlot(storage,checkpoint)
+ if(current)return current
+ const copy=readSlot(storage,backup),safe=readSlot(storage,safeCheckpoint)
+ // If the mirror write failed when a reward was confirmed, the safe
+ // position can already include the claim. Never reopen the older offer.
+ if(copy&&safe){
+  if((safe.campaignNo??0)>(copy.campaignNo??0))return safe
+  if(sameRun(copy,safe)&&index(safe.phase)>index(copy.phase))return safe
+ }
+ return copy||safe||readSlot(storage,'office-nightmares:14:campaign',migrate)
+}
+function writeSlot(storage,key,value){
+ storage.setItem(key,value)
+ if(storage.getItem(key)!==value)throw Error('Zápis sa nepodarilo overiť.')
+}
+function protect(storage,p,value){
+ if(battle(p)){
+  const old=readSlot(storage,safeCheckpoint)
+  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize)return
+  // Reconstruct from the locked entry even on a first load halfway through
+  // a legacy fight. A card played on turn one is already a paid action.
+  const start={...p,run:retryRun(p.run,p.pool)}
+  delete start.retry
+  value=JSON.stringify(start)
+ }else if(!['01','03b','prize1','04a','04b','prize2','done'].includes(p.phase)||p.elapsed>0)return
+ // The pending choice is safe until the primary contains the confirmed
+ // result. Then 04a / done replace it, including healing and claims.
+ if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
+}
+export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
- try{let value=JSON.stringify(p);storage.setItem(checkpoint,value)
-  try{storage.setItem(checkpoint+':backup',value)}catch{}
-  return true
- }catch{return false}
+ let value
+ // One atomic localStorage write commits the entire transition. A failed
+ // primary must not advance any recovery copy or consume a pending reward.
+ try{value=JSON.stringify(p);writeSlot(storage,checkpoint,value)}catch{return false}
+ let degraded=false
+ try{writeSlot(storage,backup,value)}catch{degraded=true}
+ try{protect(storage,p,value)}catch{degraded=true}
+ if(degraded)onDegraded?.()
+ return true
 }
 export function equipment(p,i){
  let deck=prize.slotsFor(i).map(key=>({key,rank:1}))

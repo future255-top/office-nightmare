@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Q0.2 · Bezpečné uloženia
+
+Na `v2-3d` má kampaň samostatný bod obnovy pred súbojom a pri výbere odmeny. Pri zlyhaní hlavného zápisu môže hráč znova potvrdiť vybranú kartu. Prešli [testy obnovy a oboch potvrdení](docs/AUDIT_21.md#kontrola-q02) aj regresie Q0.1. Nasadená 21.0 ostáva bez zmeny.
+
+Ďalej [Q0.3](BACKLOG.md#q0) podľa [checkpointu 2.0](PROGRESS_2.0.md). Otvorených zostáva 47 zo 49 úloh aktuálneho plánu.
+
 ## 2026-12-31 · Q0.1 · Remíza v súboji
 
 Na `v2-3d` sa boj s nulovým zdravím na oboch stranách končí remízou bez odmeny. Hráč si môže súboj zopakovať s pôvodnou zostavou, zdravím aj kartami. Starú pozíciu z rozdania 47 možno znova otvoriť. Prešli [testy oboch bossov a obnovy](docs/AUDIT_21.md#kontrola-opravy-q01). Nasadená 21.0 ostáva bez zmeny.

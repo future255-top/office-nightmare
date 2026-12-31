@@ -34,7 +34,26 @@ function soundIcon(){let b=$('[data-act="sound"]')
 track.onplay=track.onpause=soundIcon
 document.addEventListener('pointerdown',e=>{userReady=true;if(!e.target.closest('[data-act="sound"]'))music(tune)},true)
 document.addEventListener('visibilitychange',()=>music(tune))
-function save(s=state){if(preview)return true;state=s;const warn=unsaved;unsaved=!Path.writeSave(storage,s)||volatile;if(unsaved&&!warn)notice('Úložisko nie je dostupné. Postup ostane v pamäti len do odchodu.');return !unsaved}
+let missingCopy=false
+function save(s=state,{claim=false}={}){
+ if(preview)return true
+ let degraded=false
+ const stored=Path.writeSave(storage,s,()=>{degraded=true})
+ if(claim&&!stored){
+  notice('Odmenu sa nepodarilo uložiť. Výber ostal zachovaný. Skús ho potvrdiť znova.')
+  return false
+ }
+ state=s
+ if(claim&&stored&&!volatile&&!degraded){
+  clearTimeout(noteTimer)
+  $('#note').hidden=true
+ }
+ if((!stored||volatile)&&!unsaved)notice('Úložisko nie je dostupné. Postup ostane v pamäti len do odchodu.')
+ else if(degraded&&!missingCopy)notice('Postup sa uložil. Záložnú kópiu sa nepodarilo obnoviť.')
+ unsaved=!stored||volatile
+ missingCopy=degraded
+ return stored
+}
 let noteTimer
 function notice(s){const node=$('#note');node.hidden=false;node.textContent=s;clearTimeout(noteTimer);noteTimer=setTimeout(()=>node.hidden=true,4700)}
 async function full(){
@@ -104,7 +123,7 @@ function newGame(){
  if(!state)return begin()
  modalOpen(`<div class="popup confirm"><h2>Začať odznova?</h2><p>Nová hra nahradí uloženú kampaň aj jej odomknuté scény.</p><div>${frame('close','Späť')}${frame('begin','Nová hra',true)}</div></div>`)
 }
-function begin(){save(Path.fresh());prizePick=null;resume()}
+function begin(){save(Path.fresh(state));prizePick=null;resume()}
 function guide(){layer('guide',`${header('Ako hrať','Príručka pre súboj')}
  <div class="guide-grid">${[
  ['Ťah a energia','Vyber kartu a potom jej cieľ na bojisku. Cena v rohu karty určuje spotrebu energie. Ťah môžeš ukončiť aj so zvyškom energie.'],
@@ -302,12 +321,20 @@ function changeTeam(){
  }).join('')}</div></div>`)
 }
 function commit(){
+ if(!prizePick||prizePick.stage!==state.phase)return
  let {t,owner,key,out}=prizePick
  let choice=Path.offers(state,t,owner).find(d=>d.key===key)
  if(!choice)return
+ // Another open tab may already have confirmed this offer.
+ const latest=Path.readSave(storage)
+ if(latest&&!unsaved&&(latest.phase!==state.phase||!Path.sameRun(latest,state))){
+  state=latest;prizePick=null;home()
+  notice('Postup sa medzitým zmenil. Načítali sme posledné uloženie.')
+  return
+ }
  const newer=Path.commitReward(state,t,{...choice,replace:out})
- if(newer===state)return
- save(newer);prizePick=null;resume()
+ if(newer===state||!save(newer,{claim:true}))return
+ prizePick=null;resume()
 }
 function ending(){
  music('menu')
@@ -319,7 +346,7 @@ function ending(){
 function initBattle(){
  if(!battle)battle=install({packed,book,audio:{unlock(){},setScene:music},full,back:home,settings,progress:()=>archive(true),
   retry:()=>state.retry==='draw'?state.run:retryRun(state.run,state.pool),
-  store:run=>save(Path.saveTurn(state,run)),onWin:run=>{save(Path.saveTurn(state,run));battle.clear();resume()}})
+  store:run=>save(Path.saveTurn(state,run))&&!volatile,onWin:run=>{save(Path.saveTurn(state,run));battle.clear();resume()}})
  return battle
 }
 async function fight(first){
@@ -348,6 +375,8 @@ async function resume(first=false){
    save({...state,introduced:[...(state.introduced||[]),name]})
    music('menu');return profile(name,award)
   }
+  // An old v21 save can open directly on an already introduced reward.
+  save(state)
   return award()
  }
  if(s==='02')return choice()
@@ -389,7 +418,9 @@ document.addEventListener('click',e=>{
  case 'home':home();break
  case 'new':newGame();break
  case 'begin':begin();break
- case 'continue':resume();break
+ case 'continue':
+  if(!unsaved)state=Path.readSave(storage)??state
+  resume();break
  case 'guide':guide();break
  case 'heroes':heroesPage();break
  case 'hero':profile(n,page==='heroes'?heroesPage:page==='finish'?ending:award);break

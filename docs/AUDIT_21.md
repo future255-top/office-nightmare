@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok Q0.2](../BACKLOG.md#q0) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok Q0.3](../BACKLOG.md#q0) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -52,7 +52,21 @@ Skript vyššie teraz na `v2-3d` vypíše `keeper [ 31, 27, 23 ] 136 true`. Kone
 | [Offline kontrola](../v2/campaign/test-worker.cjs) · `node v2/campaign/test-worker.cjs dist` | Lokálna zostava, 178 súborov, výpadok úložiska pri ukladaní filmov a čítanie častí videa. |
 | Porovnanie 500 rozdaní nižšie | S Absolútnou hodnotou II znovu vyšlo 397 výhier. V 68 z jej 103 prehier pomohla zmena na Validáciu dát II. |
 
-Pre skúšky s `dist` treba lokálnu zostavu so súkromnými podkladmi. Dotykový test používa Playwright a izolovaný profil, voliteľne `CHROMIUM_EXECUTABLE`. Pri Hydre vznikla remíza z pripravenej hraničnej situácie. Tieto skúšky nepokrývajú fyzický telefón ani nezávislý bod obnovy plánovaný v Q0.2.
+Pre skúšky s `dist` treba lokálnu zostavu so súkromnými podkladmi. Dotykový test používa Playwright a izolovaný profil, voliteľne `CHROMIUM_EXECUTABLE`. Pri Hydre vznikla remíza z pripravenej hraničnej situácie. Tieto skúšky nepokrývajú fyzický telefón.
+
+### Kontrola Q0.2
+
+**Pred opravou** už prvá zahraná karta prepísala obe kópie vstupnej pozície. Ak boli obe poškodené, bez staršieho uloženia sa kampaň nedala obnoviť. Stav `prize1` so zapísanou prvou odmenou prešiel overením, hoci ďalšie potvrdenie už nebolo prípustné.
+
+**Po oprave** má prednosť platné priebežné uloženie. Pri jeho poškodení sa použije zrkadlová kópia alebo bezpečná pozícia. Ak jedna z kópií zaostala pri potvrdení, uprednostní sa novšia fáza tej istej kampane. Pri novej hre rozhodne číslo kampane. Obnova po strate oboch priebežných kópií počas boja znamená návrat na začiatok konkrétneho súboja.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| [Testy ukladania](../v2/campaign/test-saves.mjs) cez `node v2/campaign/test.mjs` | Prvá karta, prehra, odraz, horenie, opakovanie, obnova poškodenej pozície, staršie formáty 14 a 21, obe odmeny, zlyhanie každého zápisu a nová hra. Pri vynútenom oživení sa po obnove zachovalo 32, 16 a 15 HP bez druhého presunu zdravia. |
+| [Dotyková skúška](../v2/campaign/test-saves-browser.cjs) cez `node v2/campaign/test-saves-browser.cjs dist` | Chromium 158, 844 × 390. Pri oboch odmenách simulované vyčerpanie úložiska. Výber aj tlačidlo zostali dostupné. Nové potvrdenie uložilo jednu odmenu a odstránilo upozornenie. Overený aj zastaraný výber a návrat pred Keepera po poškodení oboch priebežných kópií. |
+| Regresie Q0.1 | Zopakované dotykové skúšky oboch bossov, vykresľovanie bez Canvasu, lokálny balík so 178 súbormi a 500 porovnávacích rozdaní bez zmeny výsledkov. |
+
+Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné vymazanie dát stránky odstráni aj bezpečnú pozíciu. Výpadky sa simulovali v izolovanom profile. Fyzický Android zostáva na overenie.
 
 ## Východiskové hodnotenie
 
