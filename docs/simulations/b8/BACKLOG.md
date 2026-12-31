@@ -5,10 +5,15 @@
 - [x] **B8.1a** Začiatočník a útočník na rovnakých rozdaniach. Overené oddelenie skrytých údajov, prehratie rozhodnutí a samostatná dávka 1–100. [Výsledky](PROGRESS_2.0.md).
 - [x] **B8.1b** Obranca a priemerný hráč na rovnakých rozdaniach. Overené nízke zdravie, smrteľný zásah aj okamžité dorazenie. [Výsledky](PROGRESS_2.0.md).
 - [x] **B8.1c** Skúsený hráč a expert preverení na rovnakých rozdaniach, vrátane zákazu skrytých údajov a merania nákladov. [Výsledky](PROGRESS_2.0.md).
-- [ ] **B8.2a** Vyhodnotiť párové rozdiely, rozdelenie dĺžky bojov a prežitie hrdinov. Pripraviť odovzdanie s príkazmi, výsledkami a limitmi.
+- [x] **B8.2a** Porovnané všetky dvojice na rovnakých rozdaniach, dĺžka, HP aj prežitie hrdinov. [Podrobné výsledky](PROGRESS_2.0.md) a [odovzdanie na kontrolu](ODOVZDANIE.md).
+
+## Ďalšie kroky
+
+- [ ] Hlavný agent preverí SHA, rozsah, reprodukciu a integráciu B8 pre Hydru. Prevzatie zatiaľ nie je potvrdené.
+- [ ] Po spoločnej kampani B7 doplniť experimentátora s výmenami, ďalšie súboje a vplyv zranení na nasledujúci boj. B8.1 zostáva otvorené.
+- [ ] Po prepojení B6 a B7 zmerať opakovania, odmeny, výzvy, fragmenty a priechod bez voliteľného zbierania. B8.2 zostáva otvorené.
 
 ## Otvorené otázky
 
-- V ktorých pároch vedie odhad experta k dlhšiemu boju alebo horšiemu zdraviu tímu? V B8.2a zohľadniť aj prípad 47. Hranica 25 % HP pri priemernom hráčovi aj váhy experta sú pracovné.
-- Ako často kratší súboj zanechá horší stav družiny? Príklad 47 sa bude dať posúdiť v širšom porovnaní B8.2a.
-- Experimentátor, ďalší bossovia a priechod bez bonusov čakajú na spoločnú kampaň B7 a zapojenie B6. [Rozsah práce](README.md).
+- Prenesie sa výhoda vyššieho zdravia obrancu aj do ďalšieho boja po obnove HP? Na Hydre prežili všetci, vplyv vyradení v tejto dávke nevidno.
+- Ako sa v ďalších súbojoch prejaví hranica 25 % HP pri priemernom hráčovi a pracovné váhy experta? Prípady 9, 47 a 73 zachovať na porovnanie. Bez zmeny živého balansu.

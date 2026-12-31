@@ -1,5 +1,13 @@
 # B8 · Porovnanie hráčskych stratégií
 
+## 31. 12. 2026 · B8.2a overený v simulátore
+
+[Odovzdanie hlavnému agentovi](ODOVZDANIE.md) · [Rozdelenie dĺžky a 15 dvojíc](PROGRESS_2.0.md) · [Otvorené otázky](BACKLOG.md)
+
+Každá zo šiestich stratégií vyhrala všetkých 100 súbojov Hydry s celou trojicou. Expert skončil v priemere najskôr (4,40 ťahu), obrancovi zostalo najviac zdravia (89,07 HP). V 371 z 1 185 párov s rôznou dĺžkou zostalo rýchlejšiemu tímu menej HP. Úspešnosť ľudí sa z tejto vzorky nedá určiť.
+
+Prešlo 31/31 skúšok B8, 459/459 spoločných vrátane B8 a regresie kampane. Ďalší krok je kontrola hlavným agentom. Rozsah pre Hydru je pripravený na prevzatie. B8.1 a B8.2 ako celok zostávajú otvorené.
+
 ## 31. 12. 2026 · B8.1c overený v simulátore
 
 [Skúsený hráč a expert](planning.mjs) plánujú celý aktuálny ťah. Expert navyše odhaduje prínos už viditeľných účinkov v dvoch ďalších ťahoch. Pri 14 zo 100 rozdaní sa líšila prvá akcia. Obaja vyhrali 100/100 súbojov. Na záťažovom rozdaní 104 obaja zachránili trojicu v ôsmom ťahu, ale v trinástom prehrali.

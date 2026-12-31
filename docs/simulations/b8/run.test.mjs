@@ -4,6 +4,7 @@ import {loadModels} from '../b4-turns.mjs'
 import {rules, replayHydra, stepHydra} from '../b7-hydra.mjs'
 import {checkHydra} from '../b7-hydra-check.mjs'
 import {attacker, beginner, legalMoves} from './strategies.mjs'
+import {summarize} from './compare.mjs'
 import {counts, experiment, observe, players, runFight, runPairs} from './run.mjs'
 
 const [v21] = await loadModels()
@@ -108,4 +109,34 @@ test('failures keep the seed, valid prefix and failing action, never a false los
   const outcomes = [checks[0].beginner, loss, {outcome: 'draw'}, invalid]
   const totals = counts(outcomes.map(row => ({beginner: row, attacker: row})), [beginner, attacker])
   for (const v of Object.values(totals)) assert.deepEqual(v, {win: 1, loss: 1, draw: 1, incomplete: 1})
+})
+
+test('B8.2a covers 15 distinct matchups on the batch alone, before recovery', () => {
+  const {strategies, pairs, shorterHp} = summarize(reload(batch))
+  const results = Object.values(strategies)
+  assert.deepEqual(results.map(r => [r.meanTurns, r.medianTurns, r.meanTeamHp]),
+    [[7.66, 8, 61.29], [5.34, 5, 63.24], [6.77, 6, 89.07],
+     [5.81, 5, 72.7], [4.67, 5, 85.6], [4.4, 4, 84.32]])
+  for (const [id, r] of Object.entries(strategies)) {
+    assert.equal(r.allAlive, 100)
+    assert.deepEqual(r.alive, {aegis: 100, chronos: 100, ember: 100})
+    for (const [t, n] of Object.entries(r.histogram)) {
+      assert.equal(n, batch.filter(pair => pair[id].turns === Number(t)).length)
+    }
+    assert.equal(Object.values(r.histogram).reduce((a, b) => a + b), 100)
+  }
+  assert.equal(pairs.length, 15)
+  assert.equal(new Set(pairs.map(p => [p.left, p.right].sort().join('/'))).size, 15)
+  const sum = xs => xs.reduce((a, b) => a + b, 0)
+  for (const p of pairs) {
+    assert.notEqual(p.left, p.right)
+    assert.deepEqual([p.bothWon, p.excluded, p.survivors], [100, 0, [0, 100, 0]])
+    assert.deepEqual(p.joint.map(sum), p.turns)
+    assert.deepEqual([0, 1, 2].map(i => sum(p.joint.map(row => row[i]))), p.teamHp)
+    assert.equal(sum(p.shorterHp) + p.turns[1], 100)
+  }
+  assert.deepEqual(shorterHp, [371, 29, 785])
+  const p = pairs.find(p => p.left === 'experienced' && p.right === 'expert')
+  assert.deepEqual(p.joint, [[13, 1, 16], [17, 45, 6], [1, 0, 1]])
+  assert.deepEqual([p.meanTurnDelta, p.meanHpDelta], [-0.27, -1.28])
 })

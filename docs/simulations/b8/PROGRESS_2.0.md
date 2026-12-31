@@ -1,5 +1,65 @@
 # B8 · Záznamy o overení
 
+## 31. 12. 2026 · B8.2a · Rovnaké rozdania Hydry
+
+[Odovzdanie s priemermi, mediánmi, príkazmi a obmedzeniami](ODOVZDANIE.md) · [Výpočet](compare.mjs) · [Kontroly párovania](compare.test.mjs)
+
+Pred úpravou sa všetkých 225 súborov pracovnej kópie zhodovalo s overeným vstupom `0330f6c5fc6233734fc08efb80bc34fa1366616c`. Ten istý commit chráni [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-before-b8-2a-0330f6c5). Šesť stratégií B8.1a až B8.1c zostalo bez zmeny.
+
+### Koľko bojov trvalo daný počet ťahov
+
+Každý riadok má 100 ukončených bojov so záchranou `elixir`. Aegis, Chronos aj Ember prežili všetkých 600 súbojov. Počet preživších bol v každom páre rovnaký. HP sme zaznamenali pred obnovou. Šesť kontrolných rozdaní sa do dávky nepripočítava.
+
+| Stratégia | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Začiatočník | 0 | 0 | 2 | 19 | 24 | 27 | 22 | 6 | 0 | 0 |
+| Útočník | 0 | 13 | 49 | 32 | 3 | 3 | 0 | 0 | 0 | 0 |
+| Obranca | 0 | 0 | 14 | 39 | 20 | 15 | 9 | 2 | 0 | 1 |
+| Priemerný | 0 | 3 | 51 | 24 | 8 | 12 | 2 | 0 | 0 | 0 |
+| Skúsený | 0 | 43 | 47 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Expert | 1 | 65 | 27 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Porovnanie každej dvojice na 100 rozdaniach
+
+Prvé dva stĺpce s počtami porovnávajú **pravú stratégiu s ľavou**. Každá trojica čísel udáva menej / rovnako / viac. Posledný stĺpec porovnáva HP kratšieho boja s dlhším v oboch smeroch a vynecháva rovnakú dĺžku.
+
+| Ľavá | Pravá | Ťahy pravej | HP pravej | HP pri kratšom boji |
+|---|---|---:|---:|---:|
+| Začiatočník | Útočník | 90 / 8 / 2 | 38 / 5 / 57 | 31 / 4 / 57 |
+| Začiatočník | Obranca | 60 / 22 / 18 | 3 / 0 / 97 | 18 / 0 / 60 |
+| Začiatočník | Priemerný | 82 / 12 / 6 | 20 / 3 / 77 | 12 / 3 / 73 |
+| Začiatočník | Skúsený | 100 / 0 / 0 | 5 / 1 / 94 | 5 / 1 / 94 |
+| Začiatočník | Expert | 99 / 1 / 0 | 3 / 0 / 97 | 3 / 0 / 96 |
+| Útočník | Obranca | 6 / 17 / 77 | 4 / 0 / 96 | 73 / 0 / 10 |
+| Útočník | Priemerný | 14 / 47 / 39 | 16 / 9 / 75 | 23 / 2 / 28 |
+| Útočník | Skúsený | 55 / 35 / 10 | 7 / 3 / 90 | 6 / 2 / 57 |
+| Útočník | Expert | 68 / 28 / 4 | 7 / 3 / 90 | 5 / 1 / 66 |
+| Obranca | Priemerný | 70 / 18 / 12 | 89 / 3 / 8 | 60 / 3 / 19 |
+| Obranca | Skúsený | 88 / 11 / 1 | 54 / 4 / 42 | 45 / 3 / 41 |
+| Obranca | Expert | 93 / 7 / 0 | 56 / 4 / 40 | 51 / 4 / 38 |
+| Priemerný | Skúsený | 67 / 28 / 5 | 15 / 5 / 80 | 9 / 3 / 60 |
+| Priemerný | Expert | 83 / 13 / 4 | 19 / 3 / 78 | 16 / 2 / 69 |
+| Skúsený | Expert | 30 / 68 / 2 | 31 / 46 / 23 | 14 / 1 / 17 |
+
+V JSON sú trojice `turns`, `teamHp` a `survivors` usporiadané rovnako. Matica `joint` má riadky podľa rozdielu ťahov, stĺpce podľa rozdielu HP. Pri `shorterHp` rozhoduje rýchlejšia strana. Z celkových 1 500 porovnaní sa dĺžka líšila v 1 185. V 371 z nich mala rýchlejšia družina menej zdravia. Každý boj vstupuje do piatich porovnaní, výsledky preto nie sú nezávislé.
+
+### Skúsený hráč a expert
+
+Expertovi stačilo v priemere o 0,27 ťahu menej a zostalo mu o 1,28 HP menej. Pri 68 rovnako dlhých bojoch mal 17-krát menej HP, 45-krát rovnako a 6-krát viac. Z 30 kratších skončil s nižším zdravím na rozdaniach 9, 20, 30, 31, 37, 52, 53, 54, 69, 77, 89, 96 a 99. Dlhšie bojoval iba na 47 a 73.
+
+| Rozdanie | Skúsený · ťahy / HP | Expert · ťahy / HP | Rozdiel experta |
+|---|---:|---:|---|
+| 9 | 5 / 90 | 4 / 79 | O ťah skôr, o 11 HP menej |
+| 47 | 4 / 84 | 6 / 71 | O dva ťahy neskôr, o 13 HP menej |
+| 73 | 5 / 72 | 6 / 90 | O ťah neskôr, o 18 HP viac |
+
+### Kontrola merania
+
+- Porovnanie odmietne duplicitné číslo rozdania, inú prvú ruku oproti B7, zámenu stratégie, verzie, pravidiel či záchrany a neplatné počty ťahov alebo HP.
+- Súhrn stratégie používa dokončené boje. Párová tabuľka počíta len prípady, keď obe strany vyhrali. Ostatné eviduje v `excluded`. Chýbajúci priemer alebo medián je `null`. Pri nedokončenom behu príkaz ohlási chybu a skončí neúspešne.
+- [Regresia celej dávky](run.test.mjs) a štyri cielené testy doplnili B8 na 31/31. Spoločná sada 459/459 vrátane B8. Kampaň, Q0.1 a Q0.2 prešli.
+- Nezávislý prepočet z výpisu `run.mjs --records` v Pythone potvrdil výsledky 636 behov, rozdelenia a prežitie pre šesť stratégií, počty pre všetkých 15 dvojíc a všetkých 1 500 rozdielov. Stručný výstup súhlasil s podrobným po odobratí zoznamov rozdielov. Veľké výpisy sa neukladajú.
+
 ## 31. 12. 2026 · B8.1c · Plánovanie ťahu a odhad ďalších dvoch
 
 Vstup vetvy `b8-strategies` a [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-before-b8-1c-a038abc2) pred zásahom mali SHA [a038abc21ba75cdf0f591935fe3ba76185b81bea](https://github.com/future255-top/office-nightmare/commit/a038abc21ba75cdf0f591935fe3ba76185b81bea). Všetkých 222 súborov pracovnej kópie súhlasilo s GitHubom.

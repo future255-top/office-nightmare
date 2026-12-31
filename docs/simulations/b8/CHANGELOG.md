@@ -1,5 +1,11 @@
 # B8 · História zmien
 
+## 31. 12. 2026 · B8.2a
+
+- [Porovnanie](compare.mjs) vyhodnocuje rozdelenie dĺžky, zdravie a prežitie pre šesť stratégií, všetkých 15 dvojíc aj cenu kratšieho boja v HP. Prepínač `--details` pridá rozdiely po rozdaniach.
+- [Testy porovnania](compare.test.mjs) a [regresia dávky](run.test.mjs) kontrolujú aj zámenu vstupov, vylúčené prípady a oba smery rozdielu.
+- [Odovzdanie](ODOVZDANIE.md) obsahuje postup kontroly, výsledky a limity. B8 31/31, spoločná sada 459/459 a kampaň prešli. Bez zmeny stratégií, bojových pravidiel alebo hry.
+
 ## 31. 12. 2026 · B8.1c
 
 - [Plánovanie](planning.mjs) skúša poradie kariet, živých cieľov a ulti v aktuálnom ťahu. Pre experta pribudol dvojťahový odhad založený na viditeľných účinkoch.
