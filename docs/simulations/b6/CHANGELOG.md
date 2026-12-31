@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1v
+
+- [Porovnanie slotov](slot-audit.mjs) meria dva úvodné ťahy so štartovacou trojicou aj so zostavou s Oracle. Pri rovnakých vstupoch porovnáva obranu a útok od prázdnej výbavy po tri sloty.
+- [Sedem skúšok](slot-audit.test.mjs) kontroluje poradie volieb a aktivácií, obnovu po každom kroku, dostupnosť, využitie aj výber zostavy bez znalosti konkrétneho poradia balíka.
+- [Výsledky a návrh pre ďalšie merania](PROGRESS_2.0.md) rozlišujú prvý postup a návraty. Pravidlá účinkov, klient a živý balans ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1u
 
 - [Oprava odhadu v zostavách](effects.mjs) presunie existujúci štít pred odpoveďou bossa. Spoločná voľba s Meetingom overí aj kartu pred potvrdením. Náhľad neodhalí ďalšie rozdanie.

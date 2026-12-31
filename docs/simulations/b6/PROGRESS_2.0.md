@@ -1,5 +1,64 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1v · Audit súbehu a porovnanie slotov · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [0cd60cf2223584747a28fd8fced1e0c61f5c074c](https://github.com/future255-top/office-nightmare/commit/0cd60cf2223584747a28fd8fced1e0c61f5c074c). Pred zmenami vznikla [overená záloha toho istého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1v-0cd60cf2). Všetkých 27 miestnych súborov súhlasilo s GitHubom. Vstupných 276 testov B6 prešlo.
+
+### Odporúčanie pre ďalšie meranie
+
+Po Keeperovi ponechať jeden slot. Druhý skúsiť po Dashboarde, keď má hráč štyri fragmenty a pred Query už musí voliť medzi šiestimi dvojicami. Tretí zatiaľ skúšať samostatne pri návratoch po finále. Pri obrane tam poklesla priemerná strata tímu z 3,96 na 2,08 HP za prvé dva ťahy. Prínos sa ukázal s oboma tímami a môže príliš uľahčiť výzvy. Žiadny slot neviazať na opakované získavanie odmien.
+
+Presný okamih odomknutia treba porovnať v celých bojoch. Nasledujúce meranie skúša jednotlivé kapacity od prvého dostupného výberu. Nezavádza postupné odomykanie do hry.
+
+### Rovnaké vstupy pre každú kapacitu
+
+[Meranie](slot-audit.mjs) sa dá spustiť z koreňa repozitára príkazom `node docs/simulations/b6/slot-audit.mjs`. Jedna skupina znamená jedného bossa, jednu trojicu a jeden stupeň Validácie dát. Každú prípustnú výbavu v skupine skúša šesťkrát so všetkými poradiami troch vrchných kariet. Štvrtá karta je pevná. Výber vychádza zo súčtu za všetkých šesť poradí. Hráč si nemôže vybrať inú výbavu pre každé skryté poradie.
+
+- Pri postupe sú dostupné len fragmenty predchádzajúcich bossov. Od Inboxu po Corporate vzniklo 32 skupín a 9 168 skúšok. Pri návratoch po finále má hráč všetkých desať fragmentov vrátane Corporate. Desať bossov dalo 40 skupín a 42 240 skúšok. Hydra a Keeper používajú rozhranie v21.
+- Aegis a Chronos bojujú s Ember alebo Oracle. Všetci začínajú s plným HP, tím má 4 energie, nulové nabitie a 5 kariet na ruke. Karty sú na stupni I, iba Validácia dát sa skúša aj na II. Druhé rozdanie je pevný vstup pre každú trojicu pred prenosom cez Meeting.
+- Prvý ťah otvára Záložná kópia alebo Súhvezdie. Druhý využíva ulti Aegis. Ak Meeting prenesie Tepelnú poistku, Ember jej dá prednosť pred Chybnou formulou. Oracle môže preniesť Záložnú kópiu, ak tomu nebráni Povinná účasť. Corporate prenáša len prebytok štítu podľa avizovaného útoku. Útoky smerujú na bossa, odraz v hádanke je rozpoznaný správne.
+- Limit zahŕňa aj menšie zostavy a prázdnu výbavu. Rovnakú výbavu simulujeme iba raz na vstup. Pri obrane má prednosť najnižšia strata HP tímu, potom najvyššie poškodenie bossa. Pri útoku platí opačné poradie. Zhodu rozhodne menej obsadených slotov, potom poradie bossov. Obe priority vyberajú medzi rovnakými odohranými možnosťami.
+
+### Priemery za prvé dva ťahy
+
+Pri postupe má každý riadok 192 vstupov, pri návratoch 240. Každá dvojica stĺpcov patrí jednej priorite. Strata tímu aj poškodenie bossa sú v HP. Menšia strata a vyššie poškodenie sú priaznivé. Všetkých 1 528 spoločných kombinácií skupiny a výbavy sa v oboch režimoch zhodovalo v súčtoch za šesť poradí vrátane blokov a aktivácií.
+
+| Režim | Limit | Obrana · strata | Obrana · poškodenie | Útok · strata | Útok · poškodenie |
+|---|---:|---:|---:|---:|---:|
+| Postup | 0 | 11,94 | 29,35 | 11,94 | 29,35 |
+| Postup | 1 | 9,35 | 29,08 | 11,94 | 35,42 |
+| Postup | 2 | 8,02 | 29,42 | 11,56 | 37,73 |
+| Postup | 3 | 7,80 | 33,50 | 9,56 | 37,79 |
+| Návraty | 0 | 11,16 | 29,53 | 11,16 | 29,53 |
+| Návraty | 1 | 7,08 | 27,65 | 11,21 | 37,87 |
+| Návraty | 2 | 3,96 | 26,95 | 10,83 | 40,47 |
+| Návraty | 3 | 2,08 | 27,18 | 7,42 | 40,92 |
+
+Pri postupe druhý slot znížil najmenšiu stratu v 22 z 32 skupín a zvýšil najvyšší útok v 26 z 32. Tretí vylepšil tieto ukazovatele v 7 a 2 skupinách. Pri návratoch to bolo pri treťom slote 35 a 8 zo 40. Ani pri troch slotoch sa pri návratoch v žiadnej skupine nepodarilo jednou výbavou dosiahnuť súčasne obe optimá. Pri postupe sa to podarilo v 6 skupinách.
+
+### Príklad pre B7
+
+Proti Grand Auditorovi s Ember na stupni I pribudol k Inboxu a Dashboardu Meeting. V šiestich poradiach ostala celková strata tímu na 32 HP. Vďaka prenesenej Tepelnej poistke stúplo poškodenie zo 168 na 264 HP, teda o 16 HP na jeden vstup. Takýto prínos tretieho slotu by samotné porovnanie straty tímu nezachytilo.
+
+```js
+import {measureSlots, summarizeSlots} from './slot-audit.mjs'
+const story = measureSlots(false)
+const report = summarizeSlots(story)
+const example = story.rows.find(r => r.id === 'auditor' && r.ally === 'ember' && r.tier === 'I')
+const [pair, trio] = example.defense.slice(2)
+const extraDamage = (trio.damage - pair.damage) / story.orders
+```
+
+`results` obsahuje všetky výbavy v skupine. `loss`, `damage` a `blocks` sú súčty straty tímu, čistého úbytku HP bossa a úplných blokov. V súhrne `primary` počíta skupiny s lepším hlavným ukazovateľom oproti predošlému limitu. `improved` zahŕňa aj zlepšenie druhého ukazovateľa pri zhode prvého. `both` počíta súčasné optimá. `usage` porovnáva vybavenie a spustenie fragmentu naprieč všetkými skúšanými výbavami.
+
+### Audit a hranice výsledku
+
+[Sedem skúšok](slot-audit.test.mjs) zahŕňa aj samostatný boj proti SAS s vloženým štítom bossa za 4 body pre Query. Táto úprava platí iba v skúške poradia. Pri 176 výbavách vrátane prázdnej sa každý zvolený fragment aktivoval raz. Všetkých 933 možností poradia a kapacity (11, 101, 821) po obnove cez JSON súhlasilo s neprerušeným priebehom po každom kroku, po odhliadnutí od počtu voľných slotov. Skúška nezávisle počíta štíty, dobratia, presun pred úderom, skrátenie postihu, prenos karty a jeden úplný blok s protiútokom Hydry.
+
+V meraní so štandardnými štítmi bossov sa Query pri postupe aktivoval v 0 z 2 760 vybavení, pri návratoch v 1 104 z 11 040. Účinok skrátenia makra SAS na ďalší útok presahuje dva ťahy. Pevná taktika, dve trojice a riadené rozdania nestačia na odhad úspešnosti kampane, dlhších bojov ani výziev. V B7 preveriť neskoršie fázy, zranené tímy, iné poradia a skutočný priebeh doberania.
+
+Prešlo 7/7 cielených testov, 283/283 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Bez zásahu do B4, klienta alebo živého balansu.
+
 ## B6.1u · Corporate Nightmare vo viacerých slotoch · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [40d1382f1a62b7a57d29552dcd2f77e7f3b53041](https://github.com/future255-top/office-nightmare/commit/40d1382f1a62b7a57d29552dcd2f77e7f3b53041). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1u-40d1382f). Všetkých 26 miestnych súborov súhlasilo s GitHubom. Vstupných 258 testov B6 prešlo.

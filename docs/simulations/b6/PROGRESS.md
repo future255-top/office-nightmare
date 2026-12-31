@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1v overené v simulátore
+
+[Audit desiatich fragmentov](slot-audit.test.mjs) preveril 176 rôznych zostáv vrátane prázdnej. Pri 933 spôsoboch výberu sa po obnove každého kroku zhodovalo poradie aktivácií aj stav boja. Prešlo 7/7 nových skúšok, 283/283 B6, 305/305 B1 až B4 a tri kontroly kampane.
+
+[Porovnanie slotov](PROGRESS_2.0.md) zahŕňa 9 168 dvojťahových skúšok pri postupe a 42 240 pri návratoch. Pri priorite obrany druhý slot pri postupe znížil stratu HP v 22 z 32 skupín. Tretí pomohol v 7 z 32, pri návratoch v 35 zo 40. Pre ďalšie meranie navrhujem jeden slot po Keeperovi, druhý po Dashboarde a tretí skúšať samostatne pri návratoch po finále. Načasovanie a vplyv na obťažnosť celých bojov ostávajú otvorené. Živý balans sa nemenil.
+
 ## 31. 12. 2026 · B6.1u overené v simulátore
 
 [Corporate Nightmare](effects.mjs) pri návrate po finále umožňuje raz za boj presunúť 1 až 4 body štítu medzi dvoma živými hrdinami. Presun a prenos karty cez Meeting možno potvrdiť spoločne. Boss odpovie raz. Ak vlastník karty padne alebo boj skončí, presun zostáva platný a Meeting sa nespotrebuje.
@@ -136,4 +142,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1v · Audit súbehu účinkov.** Overiť poradie aktivácií a obnovu v zostavách zo všetkých desiatich fragmentov. Pri porovnaní jedného, dvoch a troch slotov oddeliť bežný postup od návratov po finále. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.2a · Excel Hydra.** Dopracovať a otestovať výzvy Bez straty kolegu, Chyba odstránená a Dokonalá obrana. Overiť prvý priechod, remízu, súbeh efektov, návrat bez posunu kampane a jednorazové prevzatie odmeny. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
