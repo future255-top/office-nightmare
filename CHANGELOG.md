@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8d · Celý súboj s Hallucination Engine
+
+- Pri 88 HP alebo menej na začiatku ťahu ponúkne ďalší Falošný odraz dve kópie. Každá prehliadnutá kópia zvýši silu o päť.
+- [Kontrola](docs/AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine). Prešlo 2 528 súbojov, 1 785 dvojitých odrazov a 38 obnovení. Prešlo 873/873 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8c · Prvý cyklus ilúzií
 
 - Po druhom ťahu boss zabudne naučené karty. Ďalší odraz vznikne až po vyradení kariet padlých hrdinov a rozdaní novej ruky.

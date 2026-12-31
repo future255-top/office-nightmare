@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.8d · Celý súboj s Hallucination Engine
+
+[Východisko f1516fad](https://github.com/future255-top/office-nightmare/commit/f1516fadae4bee88875a63d336f824be16049bcf) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78d-hallucination-f1516fad) · [Pravidlá](docs/BALANS_2.0.md#b78d) · [Audit](docs/AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine)
+
+- Pri 88 HP alebo menej na začiatku ťahu ponúkne ďalší Falošný odraz dve kópie. Každá prehliadnutá kópia zvýši silu o päť.
+- Prešlo 2 528 súbojov, 1 785 dvojitých odrazov a 38 obnovení. Prešlo 873/873 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8e](BACKLOG.md#b7) pre krok „Opakovanie deviateho boja“. Overiť zmeny zostavy a odmeny po prehre, výzvy, remízu a ochranu potvrdenia pred opakovaním.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.8c · Prvý cyklus ilúzií
 
 [Východisko c2a0ec37](https://github.com/future255-top/office-nightmare/commit/c2a0ec37fdef0e2714b9a5ca1541bf442e25a0a5) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78c-hallucination-c2a0ec37) · [Pravidlá](docs/BALANS_2.0.md#b78c) · [Audit](docs/AUDIT_21.md#b78c--prvý-cyklus-ilúzií)

@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8d · Celý súboj s Hallucination Engine
+
+[Simulátor](docs/AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine) prehrá celý deviaty boj vrátane druhej fázy, porovná karty po potvrdení odrazu a rozlíši tri výsledky.
+
+Prešlo 2 528 súbojov, 1 785 dvojitých odrazov a 38 obnovení. Prešlo 873/873 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8e](BACKLOG.md#b7) pre krok „Opakovanie deviateho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8c · Prvý cyklus ilúzií
 
 [Simulátor](docs/AUDIT_21.md#b78c--prvý-cyklus-ilúzií) vyrieši Falošný odraz, Naučený vzorec aj Cenu ilúzie a pripraví štvrtý ťah.

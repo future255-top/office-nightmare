@@ -10,6 +10,7 @@ import {startHallucination} from './b7-hallucination-entry.mjs'
 
 export const rules='B7.8b/hallucination-cards/model/1'
 export const cycleRules='B7.8c/hallucination-cycle/model/1'
+export const fightRules='B7.8d/hallucination-fight/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -73,7 +74,7 @@ export function stepHallucinationCard(s,move){
  return {state:next,result:null}
 }
 
-function advance(s,move){
+export function stepHallucinationFight(s,move){
  if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(!same(move,['end']))return stepHallucinationCard(s,move)
  if(hallucinationIntent(s).pending)throw Error('Najprv potvrď výber odrazov')
@@ -85,13 +86,13 @@ function advance(s,move){
 }
 export function stepHallucinationCycle(s,move){
  if(s.heroes.turn>model.hallucination.cycle.length)throw Error('Úvodný cyklus sa už skončil')
- return advance(s,move)
+ return stepHallucinationFight(s,move)
 }
 
 export function replayHallucination(record){
- if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,cycleRules,fightRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam deviateho boja')
- const apply=record.rules===cycleRules?stepHallucinationCycle:stepHallucinationCard
+ const apply=record.rules===fightRules?stepHallucinationFight:record.rules===cycleRules?stepHallucinationCycle:stepHallucinationCard
  const initial=hallucinationBattle(startHallucination(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

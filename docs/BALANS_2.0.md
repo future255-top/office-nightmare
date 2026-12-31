@@ -659,6 +659,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78c--prvý-cyklus-ilúzií)
 
+## B7.8d
+
+[Boj B7.8d](simulations/b7-hallucination.mjs) používa `fightRules`. [Náhľad](simulations/b7-hallucination-options.mjs) počas odrazu ukáže iba hádanku. Po potvrdení porovná legálne akcie s ukončením ťahu bez odhalenia budúcej ruky. Staršie záznamy zostávajú obmedzené na pôvodný rozsah.
+
+[Merania](AUDIT_21.md#b78d--celý-súboj-s-hallucination-engine)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
