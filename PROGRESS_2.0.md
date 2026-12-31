@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Pridelenie práce na modeloch bossov
+
+[Záloha pred rozdelením](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-split-823ee11) · [Zadanie B4.1](docs/simulations/b4/README.md) · [Stav hry](CURRENT_STATE.md)
+
+Východisko `823ee11` po B2.3. Hlavný chat vlastní B3.1 a B3.2 na `v2-3d` a spoločné záznamy. Na `b4-bosses` patrí vedľajšiemu chatu iba `docs/simulations/b4/`. Prvou úlohou je porovnať tri avíza Hydry a prerušenie ochrany s bojovým enginom. B4.1 je otvorený až do kontroly všetkých desiatich modelov. Spoločné vyhodnotenie B4.2 nasleduje po B3 a B4.1.
+
+Overená zhoda počtu úloh vo všetkých 25 blokoch plánu s backlogom aj údaje profilov. Prešlo 36/36 testov B1/B2, 198/198 testov hry a `node v2/campaign/test.mjs`. Bez zmien hráčskeho klienta. [Najbližší krok hlavného chatu](BACKLOG.md#b3) ostáva rovnaký.
+
 ## 2026-12-31 · B2.3 · Zhoda simulátora s kampaňou
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b2-3-170ff6e) · [Merania](docs/AUDIT_21.md#kontrola-b23) · [Katalóg](docs/simulations/b2-cards.mjs) · [Bojové skúšky](docs/simulations/b2-combat.test.mjs)

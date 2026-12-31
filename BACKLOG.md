@@ -44,6 +44,8 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
+B4.1 má pridelený vedľajší chat na `b4-bosses`. [Samostatné zadanie a hranice zápisu](docs/simulations/b4/README.md) začínajú Hydrou. Hlavný chat ponechá B4.1 otvorený až do kontroly a začlenenia všetkých desiatich bossov. B4.2 ostáva spoločným krokom po B3 a B4.1.
+
 - [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
 - [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.
 

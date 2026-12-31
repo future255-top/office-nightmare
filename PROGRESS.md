@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Súbežná práca na B3 a B4.1
+
+Hlavný chat pokračuje v [B3.1](BACKLOG.md#b3) na `v2-3d`. Vedľajší chat má [samostatnú vetvu a zadanie B4.1](docs/simulations/b4/README.md) od Hydry. [Prehľad rozsahu](CURRENT_STATE.md#rozsah-k-31-12-2026-po-b23) počíta 8 z 50 splnených úloh aktívneho plánu. Stav hry sa rozdelením práce nemení.
+
 ## 2026-12-31 · B2.3 · Kontrola vstupov simulátora pred B3
 
 Opravil som prehodené maximá zdravia na **Aegis 48 HP a Chronos 32 HP**, šesť starých kariet a cenu Veštby na 1 energiu. Simulátor odmietne aj trasu s duplicitnou záchranou. Pôvodných 13 testov porovnávalo zdravie podľa poradia a karty so staršími návrhmi. [Nová kontrola](docs/AUDIT_21.md#kontrola-b23) spája hrdinov podľa identity, berie karty z aktuálnych profilov a overuje účinky 16 hrateľných kariet na I a II priamo v boji.

@@ -4,6 +4,8 @@
 
 **Pokračovať [B3.1](BACKLOG.md#b3).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. Ďalej určiť pasívky a ulti bez prenosu do klienta. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
+**Súbežná práca.** Na `v2-3d` pokračuje B3.1 → B3.2. Na `b4-bosses` sa samostatne pripravuje [model útokov a fáz B4.1](docs/simulations/b4/README.md). Po oboch častiach nasleduje spoločné porovnanie B4.2. Hráčske dáta ostávajú bez zmeny.
+
 Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 
 1. **Q0.** Zabezpečiť vstup, výsledok súboja a uloženie pred zásahmi do ekonomiky.
@@ -20,7 +22,7 @@ Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvis
 |---|---|---:|
 | [Q0](BACKLOG.md#q0) | [Stabilita a obnova kampane](docs/AUDIT_21.md) | 3 |
 | [B1](BACKLOG.md#b1) | [Desať hrdinov](docs/BALANS_2.0.md#hrdinovia) | 2 |
-| [B2](BACKLOG.md#b2) | [Karty I–III](docs/BALANS_2.0.md#príklady-tretieho-stupňa) | 2 |
+| [B2](BACKLOG.md#b2) | [Karty I–III](docs/BALANS_2.0.md#príklady-tretieho-stupňa) | 3 |
 | [B3](BACKLOG.md#b3) | [Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia) | 2 |
 | [B4](BACKLOG.md#b4) | [Desať bossov](docs/BALANS_2.0.md#bossovia) | 2 |
 | [B5](BACKLOG.md#b5) | [Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas) | 3 |

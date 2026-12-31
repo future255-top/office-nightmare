@@ -8,6 +8,17 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### Rozsah k 31. 12. 2026 po B2.3
+
+| Oblasť | Overený rozsah | Čo zostáva |
+|---|---|---|
+| Príbeh | [Scenár celej kampane](docs/8A_SCENAR_KAMPANE.md) a [19 plánovaných častí](docs/8A_PLAN_SCEN.md) | Vo v21 sú časti 01 až 04. Obe polovice 04 čaká prepracovanie. |
+| Súboje | 2 z 10 bossov, 4 z 10 hrdinov, 16 zo 40 kariet | Šesť sád je v profiloch. Návrhy III sú iba v simulátore. |
+| Záchrany | 7 prvých volieb, najviac 2 zo 7 záchran v jednom prechode v21 | Pokračovanie za druhou odmenou |
+| Aktívny plán | Q0 má 3 z 3 úloh, B1–B10 majú 5 z 20, Q1–Q14 majú 0 z 27 | Súčet 8 z 50 počíta položky aktuálneho plánu. Rozsah jednotlivých úloh sa líši. |
+
+**Rozdelenie práce.** Hlavný chat pokračuje v B3 na `v2-3d`. Vedľajší chat má [zadanie pre bossov](docs/simulations/b4/README.md) na `b4-bosses`. B4.1 čaká na implementáciu a kontrolu.
+
 ---
 
 ## Archív 1.x · Overený stav zdroja 27. 12. 2026

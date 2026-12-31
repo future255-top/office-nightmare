@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · Oddelenie práce na hrdinoch a bossoch
+
+- [Rozdelenie práce](docs/simulations/b4/README.md) medzi `v2-3d` a `b4-bosses` vrátane pravidiel zápisu, testovania a odovzdania.
+- Doplnený prehľad rozpracovanosti. Po oprave B2.3 obsahuje B2 tri úlohy. B3 aj B4 zostávajú otvorené.
+
 ## 2026-12-31 · B2.3 · Oprava referenčných údajov simulátora
 
 - Opravené maximá HP Aegis a Chronosa. Neúplná trasa ani opakovaná záchrana už nevytvoria chybné trojice.
