@@ -274,6 +274,16 @@ Pôvodný `replayKeeper({rules,entry,moves})` používa verziu `B7.1c/keeper/v21
 
 B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôvodne ohlásený cieľ aj po liečení. Pri Časovej pečiatke rozhoduje pozícia posledného konajúceho hrdinu. Liečenie spojenca teda vystaví dodatočnému zásahu Elixir, ak po nej nikto ďalší nehrá.
 
+## B7.1f
+
+[Opakovanie Keepera](simulations/b7-keeper-retry.mjs) · [Audit a príklady](AUDIT_21.md#b71f--opakovanie-keepera)
+
+`replayAttempts({rules,campaignNo,entry,events})` používa `B7.1f/keeper/v21/1`, číslo kampane, vstup [B7.1b](#b71b) a postupnosť rozhodnutí. Znovu odohrá Hydru, cez B5 prizná jednu voľbu a uzamkne zostavu v režime v21. Vráti priebeh pokusov, ekonomiku, fázu a identifikátor `ticket`. Po prerušení stačí prehrať rozhodnutia od začiatku. Ide o simuláciu bez prístupu k hráčskemu uloženiu.
+
+- `{type:'play',ticket,from,moves}` použije neprázdny zoznam akcií. `from` musí zodpovedať počtu odohraných akcií aktuálneho pokusu. Výsledok určí výhradne boj. Pri remíze sa hneď obnoví začiatok toho istého boja s novým identifikátorom.
+- Po prehre sa čaká na `{type:'retry',ticket}` alebo `{type:'revise',ticket,team,reward}`. Obe voľby vyžadujú aktuálny identifikátor z fázy `lost`. Druhá prepočíta odmenu, zostavu a náklady z pôvodného stavu cez [B5](simulations/b5/retry.mjs). `previewChange(record,decision)` vráti prvý stav navrhnutého boja bez záväzného výberu.
+- Pri výhre použije B5 zostavu a konečné HP z posledného pokusu. Druhá záchrana sa riadi trasou [B1.2](simulations/b1-routes.mjs). Zostávajú dve výhry a jedna uplatnená odmena. Fáza `won` ďalší pokyn neprijme. Výber druhej odmeny, úplný zoznam hrdinov a pokračovanie k Inbox Overlordovi patria do B7.2.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

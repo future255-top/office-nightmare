@@ -9,7 +9,10 @@ export const rules='B7.1e/keeper/v21/1'
 const original='B7.1c/keeper/v21/1',swaps='B7.1d/keeper/v21/1'
 
 export function startKeeperFight(record){
- const {reward,first}=startKeeper(record)
+ return keeperBattle(startKeeper(record))
+}
+
+export function keeperBattle({reward,first}){
  if(reward.kind==='NEW')return {...first,upgrade:null,swap:reward,lastActor:null}
  return {...first,upgrade:reward.key,lastActor:null}
 }

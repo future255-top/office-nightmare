@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Ďalší krok B7.1f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Ďalší krok B7.2a](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -614,6 +614,45 @@ node --test v2/tests/*.test.js
 ```
 
 Meranie Elixir možno rozdeliť argumentmi `normal` a `stress`. Obe časti sa pri opakovaní v jednom behu zhodovali. Cielené testy Keepera 35/35, simulátor 494/494, hra 198/198, kampaň vrátane Q0.1 a Q0.2 bez chyby. V samostatnej kópii s [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) a [D2](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4) prešlo 676/676 testov vrátane spoločného základu. Vedľajšie vetvy ostávajú oddelené.
+
+## B7.1f · Opakovanie Keepera
+
+[Simulátor](simulations/b7-keeper-retry.mjs) · [Pravidlá záznamu](BALANS_2.0.md#b71f) · [Porovnanie s v21](simulations/b7-keeper-retry-check.mjs) · [Cielené testy](simulations/b7-keeper-retry.test.mjs)
+
+Po víťazstve nad Hydrou sa hráč môže v simulátore vrátiť ku Keeperovi s rovnakou odmenou alebo zmeniť kartu či zostavu. Pri zmene sa náklady na návrat vyradených členov prepočítajú zo stavu po Hydre. Pri opakovaní sa znovu nestrhnú. Náhľad nič nepotvrdí. Až víťazstvo nad Keeperom zapíše druhú výhru, zotavenie a druhú záchranu. Druhá odmena zostáva na výber.
+
+### Ako sme porovnali pokusy
+
+Použili sme rozdania 47, 1027 a 1028, sedem možností prvej záchrany a všetky prípustné zostavy v21. Na Hydre sme použili stratégiu `greedy` pre 47 a `firstTwo` pre zvyšné dve rozdania. Prvú prehru s Keeperom sme dosiahli ukončovaním ťahov bez útoku. Ďalší pokus použil `greedy`. Záznam pre B7 obsahoval rozhodnutia, všetky stavy vypočítal simulátor.
+
+| Skúška | Počet | Kontrola |
+|---|---:|---|
+| Opakovanie bez zmeny | 391 | Obnova cez `retryRun` vo v21, rovnaké zdravie, odmena, poradie kariet a avízo. |
+| Opätovný výber po prehre | 567 | Z prvej ponuky každej povolenej zostavy na každú platnú voľbu vrátane pôvodnej. Náhľad sa zhodoval s potvrdením. |
+| Z toho iná zostava | 176 | Prepočet nákladov, pozícií a cieľa útoku. |
+| Z toho výmena karty | 267 | Nové kúzlo zostalo na pôvodnom mieste v balíku. Táto skupina sa prekrýva so zmenami zostavy. |
+| Akcie v 958 ďalších pokusoch | 29 856 | Zhoda úvodnej ruky, avíz, ťahov, výsledku a stavu po každej akcii. |
+
+**Hranica porovnania.** v21 neponúka revíziu odmeny po prehre. Referenčný boj sme preto začali novým výberom odmeny a zostavy po tej istej výhre nad Hydrou. Zo 958 ďalších pokusov bolo 405 výhier a 553 prehier. Pri všetkých výhrach sme navyše porovnali zotavenie spoločných hrdinov podľa ID po potvrdení druhej odmeny vo v21. B5 počíta zotavenie už pri výhre. Vynútené prehry, výber rozdaní a opakované voľby vylučujú odhad hráčskej úspešnosti.
+
+- **Remíza 47** sa overuje osobitne. Pred poslednou odpoveďou má Keeper 4 HP a tím 1/0/0. Po súčasnom vyradení sa otvorí presne jeden ďalší pokus. Zostáva jedna výhra nad Hydrou a jedna uplatnená odmena. Prehratie po prerušení tesne pred odpoveďou dá totožný výsledok.
+- **Rozdanie 1028.** Po Hydre zostalo 0/2/0 HP. Presun Elixir z prvého na tretie miesto zmení vstup z 32/15/14 na 24/15/32 HP. S výmenou `g → A` sa podarilo vyhrať s 21/0/9 HP. Opakovaná zmena späť vráti pôvodný vstup bez ďalšieho liečenia alebo platby.
+- Záznam odmietne pokyn z iného pokusu, opakovanú dávku akcií, nedostupnú odmenu, vnútené HP aj ďalší pokyn po výhre. Staršie kontroly B7.1b až B7.1e vrátili po zdieľaní úvodného rozdania rovnaké výstupy ako pred zmenou.
+
+### Zopakovanie B7.1f
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-keeper-retry.test.mjs
+node docs/simulations/b7-keeper-retry-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8,8-batches}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+node docs/simulations/b8-audit.mjs
+node docs/simulations/b8-batches-audit.mjs
+```
+
+B7.1 je uzavreté pre dva súboje v21. [B7.2a](../BACKLOG.md#b7) sa začne druhou odmenou a prípravou tímu na tretieho bossa. Bez zásahu do hráčskej verzie a živého balansu.
 
 ## Prevzatie B8 pre Hydru
 

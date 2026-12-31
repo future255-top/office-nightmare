@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.1f · Opakovanie Keepera
+
+[Simulátor](docs/AUDIT_21.md#b71f--opakovanie-keepera) vie po prehre zopakovať pôvodný pokus alebo zmeniť odmenu a zostavu. Pri remíze 47 sa úvod boja obnoví automaticky. V 391 opakovaniach a 567 výberoch sa priebeh zhodoval s referenčnými bojmi v21. Prešlo 530/530 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+B7.1 je uzavreté. [B7.2a](BACKLOG.md#b7) začne druhou odmenou a prípravou na tretieho bossa. Bez nasadenia a zmeny balansu.
+
 ## 2026-12-31 · Zaradenie diskusie B8.5
 
 Po dokončení výpočtov B8 sa pred ladením zastavíme. [B8.5](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) zahŕňa počet ulti aj [postupné odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností) naprieč desiatimi bossmi. Po B10 nasleduje potvrdenie mechaník a samostatná voľba vizuálneho štýlu. Najbližší krok ostáva [B7.1f](BACKLOG.md#b7). Bez zmeny hry a nasadenia.

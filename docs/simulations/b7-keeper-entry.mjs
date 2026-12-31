@@ -41,12 +41,17 @@ function deal(seed,slots,team,reward,pool){
   hp[id]=pool[id].hp
   maxHp[id]=limit(pool[id])
  }
+ const first=keeperOpening(team,hp,maxHp,draw,active)
+ return {deck,first,announcement:intent(first.opening)}
+}
+
+// Use the original slot order for both a fresh deal and a B5 restart.
+export function keeperOpening(team,hp,maxHp,draw,active){
  const boss=keeper.maxHp
  const heroes=begin(team,{hp,maxHp,boss,maxBoss:boss,hand:draw.hand.map(active),pile:draw.pile.map(active)})
  const opening={turn:heroes.turn,boss,before:boss,life:heroes.team.map(h=>h.hp),
   sh:heroes.team.map(h=>h.shield),e:heroes.energy,ward:heroes.ward,weak:false}
- const first={heroes,opening,rng:draw.rng,discard:draw.discard,loan:0,perBlock:0,outcome:'active'}
- return {deck,first,announcement:intent(opening)}
+ return {heroes,opening,rng:draw.rng,discard:[...draw.discard],loan:0,perBlock:0,outcome:'active'}
 }
 
 // One won Hydra may be compared across many independent reward choices.

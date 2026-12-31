@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.1f · Uzavretie dvoch súbojov v21 v simulátore
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-retry-0a821b36) · [Východisko 0a821b3](https://github.com/future255-top/office-nightmare/commit/0a821b367adcf0222afe964fd7dcfdbef7876a7c) · [Postup kontroly](docs/AUDIT_21.md#b71f--opakovanie-keepera) · [Formát rozhodnutí](docs/BALANS_2.0.md#b71f)
+
+- [Prehratie pokusov](docs/simulations/b7-keeper-retry.mjs) odvodí výsledok z akcií. B5 spracuje výhru, prehru alebo remízu. Pôvodný aj zmenený vstup používajú tú istú funkciu pre rozdanie a úvod Keepera. Na rozdaní 47 sa po súčasnom vyradení obnoví jeden nový pokus bez nového účtovania.
+- Prešli porovnania so zapnutým `B4_MODELS=docs/simulations/b4/v21`. Spolu 391 opakovaní a 567 rozhodnutí po prehre, z nich 176 so zmenou tímu a 267 s výmenou karty. V 958 ďalších pokusoch sa zhodovalo 29 856 akcií. Pri 405 výhrach sme navyše porovnali zotavenie spoločných hrdinov. Pre zmenu voľby slúžil ako referencia nový výber po tej istej Hydre.
+- Cielené testy 7/7, Keeper 42/42, simulátor 530/530, hra 198/198, `node v2/campaign/test.mjs` 3/3 vrátane Q0.1 a Q0.2. Výstupy B7.1b až B7.1e zostali zhodné. Oba audity B8 potvrdili 600 bojov a 1 500 párových porovnaní na Hydre. V samostatnej kópii prešlo 712/712 testov s [B6.1n](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6) a [B8.2b U1](https://github.com/future255-top/office-nightmare/commit/6536406d36202de143e5141f664ac1dbd749bc84). Obe vetvy ostávajú oddelené a čakajú na odovzdanie a audit.
+- Aktívny plán sa posunul z 15/52 na 16/52. Q0 má 3/3, B1 až B10 vrátane B8.5 majú 13/21, Q1 až Q14 majú 0/28. B7.1 je hotové, B7.2 a celá kampaň zostávajú otvorené. **Ďalej [B7.2a](BACKLOG.md#b7)** od druhej odmeny po vstup k Inbox Overlordovi. Klient, balans a nasadenie bez zmien.
+
 ## 2026-12-31 · Plán B8.5 · Herný dizajn a vyhodnotenie simulácií
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b85-plan-a0f48baa) · [Východisko a0f48ba](https://github.com/future255-top/office-nightmare/commit/a0f48baa763516c75ac9be8410fc1f252b20d8c7) · [Otvorená úloha](BACKLOG.md#b85) · [Podklady na diskusiu](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)

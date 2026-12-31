@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.1f · Opakovanie Keepera v simulátore
+
+- [Opakovanie a zmena voľby](docs/AUDIT_21.md#b71f--opakovanie-keepera) po prehre používajú pravidlá Medzičasu B5. Náhľad nemení pôvodný pokus. Remíza obnoví tú istú zostavu, odmenu aj prvú ruku.
+- Záznam odmietne oneskorený alebo opakovaný pokyn. Pri výhre spracuje konečné zdravie tímu a druhú záchranu raz. [Regresné skúšky](docs/simulations/b7-keeper-retry.test.mjs) zahŕňajú rozdania 47 a 1028. Bez nasadenia a zmeny živého balansu.
+
 ## 2026-12-31 · Plánovanie B8.5
 
 - Pred B9 pribudla [spoločná diskusia o hrateľnosti](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií). Posúdi aj päť možností pre ulti a [tempo odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) od Hydry po finále. Výučba sa má riadiť skutočnou dostupnosťou možností.
