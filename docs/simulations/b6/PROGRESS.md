@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.2h overené v simulátore
+
+Hotových je 24 z 30 dobrovoľných výziev. Grand Auditor si pamätá dve schopnosti aj po uzavretí správy. Pri pevnom rozdaní tím splnil všetky tri výzvy v dvanástich kolách bez fragmentov. Aegis zostali 3 HP, Chronosovi 20 a Ember 16.
+
+Prešlo 11/11 nových skúšok, 373/373 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. [Výsledky a rozhranie pre B7](PROGRESS_2.0.md).
+
 ## 31. 12. 2026 · B6.2g overené v simulátore
 
 Hotových je 21 z 30 dobrovoľných výziev. Meeting Puppeteer zmenil poradie programu po hlasovaní jedinej hrdinky. Tím tak splnil všetky tri výzvy v jednom jedenásťkolovom boji bez fragmentov. V prvých šiestich kolách nestratil ani bod HP.
@@ -184,4 +190,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.2h · Grand Auditor.** Overiť pamäť dvoch schopností, ochranu dôkazov a uzavretie správy aj pri zmene cyklu. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.2i · Hallucination Engine.** Overiť rozpoznanie kópie podľa hodín, zmenu naučeného vzorca a cenu ilúzie vrátane dvojitej projekcie. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

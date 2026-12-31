@@ -1,5 +1,49 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2h · Grand Auditor · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [f936da531644a38551dcad04f54c09fc02978bb0](https://github.com/future255-top/office-nightmare/commit/f936da531644a38551dcad04f54c09fc02978bb0). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2h-f936da53). S GitHubom súhlasilo všetkých 46 miestnych súborov. Vstupných 362 testov prešlo.
+
+### Podmienky pri potvrdenom víťazstve
+
+[Pravidlá Auditora](auditor-challenges.mjs) kontrolujú poradie po každom použití schopnosti. Ak si boss pamätá `v, d`, pokračovanie `v, d` zapíše dve pochybenia. Pri `d, v` prvá akcia vytlačí staré `v` a vznikne iba jedno pochybenie. Pochybenia sa po správe vynulujú, dvojica kľúčov zostáva.
+
+- **Zmena postupu** vyžaduje, aby si Auditor pri kontrole po správe pamätal dve schopnosti. Tím v kole kontroly použije aspoň dve rôzne schopnosti bez jediného opakovania a cieľ úderu prežije.
+- **Úplný spis** vyžaduje pri Nedostatku dôkazov aspoň tri rôzne schopnosti a úplné bloky všetkých troch hrdinov. Môže ich zahrať aj jeden hrdina. Odobratá ochrana sa do blokov neráta.
+- **Bez výhrad** vyžaduje aspoň jednu akciu v každom z troch kôl jedného cyklu, nula pochybení vrátane poslednej akcie a prežitie cieľa Záverečnej správy.
+
+Predčasné ukončenie ohňom vynechá odpoveď bossa. Pri víťaznom odraze sa počíta skutočný zásah vrátane prežitia jeho cieľa. Prehra a remíza zrušia nárok aj po čistej správe. Pri návrate možno doplniť chýbajúce výzvy a každú odmenu prevziať najviac raz.
+
+Pri prvom priechode bez fragmentov zostalo po prvej správe bossovi 130 HP. Pamätal si `d, p`, preto Aegis otvorila ďalšiu kontrolu Zastupovaním a až po druhej odlišnej schopnosti mohla bezpečne zopakovať predchádzajúce karty. Pri pevnom rozdaní mal tím po dvanástich kolách ešte 39 HP zo 108.
+
+### Rozhranie pre B7
+
+Pri boji s Auditorom bez jeho fragmentu odovzdať do `effects.actions` postupnosť potvrdených dvojíc `{owner, key}` za dané kolo. Políčko `owner` je index od nuly. Pri nasadenom fragmente sa rovnaký zoznam skladá automaticky. Pri archivovaní krokov zachovať `step.audit` aj po obnove. Slúži na kontrolu počtov kariet, vlastníkov, ulti, štítov a predpovede podľa B4 bez ďalšieho zásahu. Staršie záznamy bez týchto údajov nedokladajú splnenie nových výziev.
+
+Pred bojom možno po prevzatí odmeny zvoliť `auditorRule`. Pri tretej rôznej schopnosti v kole raz za boj dostane prednosť prvý aktér (`lead`), živý nezapojený hrdina s najmenej HP (`reserve`, pri zhode skoršia pozícia) alebo aktér, ktorý doplnil tretiu rôznu schopnosť (`sign`). Každý ďalší živý odovzdá jeden bod zo svojho bonusu vybranému. Výsledok je 4/1/1, 3/1 alebo 2. Bez voľby či vhodnej rezervy ostávajú každému dva body.
+
+```js
+import * as auditor from '../b4/auditor.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard, resolveLoadoutTurn} from './effects.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra','keeper','inbox','dashboard','query','sas','meeting','auditor']}
+const challenges = {campaignId: 'A', completed: ['auditor-clean'], claimed: ['auditor-clean']}
+const encounter = {campaignId: 'A', bossId: 'auditor', mode: 'challenge', battleId: 'return-auditor'}
+const plan = {ledger, challenges, capacity: 1, encounter, battleId: encounter.battleId}
+const choice = {campaignId: 'A', battleId: encounter.battleId, selected: ['auditor']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, loadout, auditorRule: 'sign'}
+let b = beginLoadoutBattle(setup, ['aegis','chronos','ember'],
+  {boss: 168, maxBoss: 168, hand: ['a','u','d']})
+const opening = auditor.start(b.heroes.team.map(h => h.hp))
+for (const [key, amount] of [['a',8],['u',10],['d',4]]) {
+  b = resolveLoadoutCard(setup, b, key, [{type: 'hit', amount}])
+}
+const step = resolveLoadoutTurn(setup, b, auditor, opening)
+```
+
+[Skúšky](auditor-challenges.test.mjs) overili aj odmietnutie cudzích a rozporných záznamov. Prešlo 11/11 nových skúšok, 373/373 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Hodnoty odmien sú pracovné. Pevné rozdania dokladajú splniteľnosť, frekvenciu úspechu musí zmerať B7.
+
 ## B6.2g · Meeting Puppeteer · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [1a6ca32b5746f2a15ed21d3a89613d3125dd2643](https://github.com/future255-top/office-nightmare/commit/1a6ca32b5746f2a15ed21d3a89613d3125dd2643). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2g-1a6ca32b). S GitHubom súhlasilo všetkých 44 miestnych súborov. Vstupných 352 testov prešlo.

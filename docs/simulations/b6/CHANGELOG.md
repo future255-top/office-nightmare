@@ -1,5 +1,10 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2h
+
+- [Grand Auditor](auditor-challenges.mjs) overuje poradie schopností aj cez hranicu správy a odlišuje odobratý štít od bloku. Odmeny menia rozdelenie štítu za tretiu rôznu schopnosť.
+- [Skúšky](auditor-challenges.test.mjs) pokrývajú prvý priechod, návrat, obnovu a jednorazové odmeny. Zmeny ostali v simulátore B6.
+
 ## 31. 12. 2026 · B6.2g
 
 - [Meeting Puppeteer](meeting-challenges.mjs) zohľadňuje kvórum, úľavu pre jednotlivých rečníkov a predčasnú námietku. Vybraná odmena chráni vlastníka prenesenej karty.
