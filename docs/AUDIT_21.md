@@ -1653,6 +1653,20 @@ V 21. ťahu na rozdaní 47 má Aegis 1 HP a boss 8 HP. Po `g` a ulti sa odrazí 
 
 Prešlo 855/855 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.7e1 · Náhľad po obnovení pokusu
+
+Porovnanie poradí vychádza z aktuálneho pokusu a umožní potvrdiť vždy len jednu akciu. Po opakovaní nemožno použiť potvrdenie zo starého pokusu.
+
+[Náhľad](simulations/b7-auditor-turn.mjs) · [Testy](simulations/b7-auditor-plan.test.mjs) · [Dávka](simulations/b7-auditor-plan-check.mjs)
+
+`auditorPlan(record,moves)` načíta zaplatený pokus, zobrazí históriu, výsledok okamžitého ukončenia ťahu a pokiaľ sú vybrané akcie, aj ich uskutočniteľné poradia. Náhľad nevytvára udalosti v kampani. `confirmAuditorMove` overí aktuálny pokus a postupnosť akcií. Po potvrdení treba ďalšie poradie odvodiť z novej pozície. Pri prehre, výzve a čakajúcej výhre nie je dostupné potvrdenie. Remíza začína s čistou históriou.
+
+`node docs/simulations/b7-auditor-plan-check.mjs` preveril výhru, remízu, prehru a následnú výhru po návrate zo siedmej výzvy. V 411 krokoch sa s pôvodným náhľadom zhodlo 1 942 dostupných volieb. Všetkých 411 duplicitných potvrdení bolo zamietnutých. Po obnovení sa zhodoval úplný priebeh každého zo štyroch záznamov. Opakovaná kontrola prvého cyklu po rozšírení na celý súboj potvrdila rovnakých 5 258 dokončených poradí.
+
+V samostatnej kópii so súbormi [B6](https://github.com/future255-top/office-nightmare/tree/8d0faa3fce510219755581b86d094739b16b3699/docs/simulations/b6) prešlo všetkých 1 231 testov vrátane spoločných kontrol. Vetva B6 ostáva oddelená.
+
+Prešlo 858/858 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -184,6 +184,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.7d1 · Dôsledky poradia v celom súboji](docs/AUDIT_21.md#b77d1--dôsledky-poradia-v-celom-súboji) · V 29 z 1 683 skúmaných ťahov sa pri rovnakých zvolených akciách zmenil počet preživších podľa poradia. Náhľad rozlišuje blok, odobratý štít a odraz.
 
+[B7.7e1 · Náhľad po obnovení pokusu](docs/AUDIT_21.md#b77e1--náhľad-po-obnovení-pokusu) · Porovnanie poradí vychádza z aktuálneho pokusu a umožní potvrdiť vždy len jednu akciu. Po opakovaní nemožno použiť potvrdenie zo starého pokusu.
+
 **Ďalej B7.8a · Vstup do deviateho boja.** Prepojiť `settleAuditor` s otvorením Hallucination Engine. Overiť prvú ruku, Falošný odraz a oddelenie zrkadlovej úlohy od kariet v ruke.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

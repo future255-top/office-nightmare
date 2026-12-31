@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7e1 · Náhľad po obnovení pokusu
+
+[Východisko f7231f12](https://github.com/future255-top/office-nightmare/commit/f7231f124b90d2f10f53be691050b90cdc3c61f9) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77e1-auditor-f7231f12) · [Audit](docs/AUDIT_21.md#b77e1--náhľad-po-obnovení-pokusu)
+
+- Porovnanie poradí vychádza z aktuálneho pokusu a umožní potvrdiť vždy len jednu akciu. Po opakovaní nemožno použiť potvrdenie zo starého pokusu.
+- Prešlo 858/858 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8a](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.7d1 · Dôsledky poradia v celom súboji
 
 [Východisko c32b3abf](https://github.com/future255-top/office-nightmare/commit/c32b3abf4932535c25bcb93d338dbef493786f6b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77d1-auditor-c32b3abf) · [Audit](docs/AUDIT_21.md#b77d1--dôsledky-poradia-v-celom-súboji)
