@@ -7,7 +7,7 @@ import {legalMoves} from '../b8/strategies.mjs'
 const base = cards.filter(c => c.kind === 'base')
 const byKey = new Map(base.map(c => [c.key, c.id]))
 
-function emptyCounters(team) {
+export function emptyCounters(team) {
   const heroes = team.map(h => h.id)
   const deck = base.filter(c => heroes.includes(c.heroId))
   return {

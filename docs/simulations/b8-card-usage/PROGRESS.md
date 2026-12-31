@@ -1,5 +1,15 @@
 # B8.2b · Využitie kariet a ulti na Hydre
 
+## 31. 12. 2026 · U2 overený v simulátore
+
+[Porovnanie šiestich stratégií](batch-usage.mjs) na rozdaniach 1–100 zaznamenalo 600 bojov, 9 858 zahraní kariet, 500 ulti a 2 943 ukončení ťahu. Spolu 13 301 rozhodnutí. Ďalších 889 rozhodnutí v 36 kontrolných bojoch sa eviduje oddelene.
+
+Začiatočník mal v každom boji príležitosť použiť ulti, vždy však mohol zahrať aj bežnú kartu a uprednostnil ju. Zvyšných päť stratégií použilo jednu ulti v každom boji. Namerané rozdiely platia pre pravidlá týchto stratégií.
+
+[Tabuľky, limity a príkazy](PROGRESS_2.0.md) · [Testy](batch-usage.test.mjs) · [Ďalší krok](BACKLOG.md)
+
+Prešlo 15/15 miestnych a 538/538 spoločných testov vrátane miestnych, oba audity B8 a kampaň. Nasleduje U3 so samostatnou vzorkou, kontrolou voči D3 a odovzdaním hlavnému agentovi.
+
 ## 31. 12. 2026 · U1 overený v simulátore
 
 [Analýza jedného boja](usage.mjs) zachytáva ruku a platné možnosti pred každým skutočným rozhodnutím vrátane ukončenia ťahu. Pre deväť kariet rozlišuje prítomnosť v ruke, príležitosť a zahranie. Zaznamenáva aj použitia, ciele Validácie dát, možnosti troch ulti a zostávajúcu energiu pri ukončeniach.
