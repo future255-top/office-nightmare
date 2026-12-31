@@ -599,6 +599,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b76e--opakovanie-siedmeho-boja)
 
+## B7.6f
+
+[Uzavretie porady](simulations/b7-meeting-retry.mjs) používa `settleMeeting` až po prehratí posledného víťazného pokusu. Zdravie prepočíta B5. Nový hrdina vstupuje s plným zdravím, odmenu môže dostať iba pokračujúci účastník poslednej výhry. Po páde dvoch, jedného alebo žiadneho hrdinu ostáva 56, 84 alebo 120 možných trojíc. Pri voľbe bez oprávnenej karty nevzniká náhradný nákup.
+
+[Merania](AUDIT_21.md#b76f--výhra-nad-meeting-puppeteerom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

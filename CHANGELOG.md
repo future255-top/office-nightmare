@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.6f · Výhra nad Meeting Puppeteerom
+
+- Siedma záchrana doplní tím na desať hrdinov. Pri voľbe odmeny sa zohľadnia padlí hrdinovia, zostava aj obsadené pozície kariet.
+- [Kontrola](docs/AUDIT_21.md#b76f--výhra-nad-meeting-puppeteerom). Na siedmich trasách prešlo všetkých 1 056 výhier a kontrola 5 244 možností odmeny. Prešlo 816/816 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.6d1 · Tri konce v šestnástom ťahu
 
 - Na 15 trasách prešlo 11 552 súbojov a 604 164 krokov. V samostatnej skúške sa tá istá uložená pozícia skončila výhrou, prehrou alebo remízou podľa ďalšieho rozhodnutia.

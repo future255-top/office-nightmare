@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6f · Výhra nad Meeting Puppeteerom
+
+[Východisko 9a8f286f](https://github.com/future255-top/office-nightmare/commit/9a8f286f24995860344c46aeef299f6b7b2e0af4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76f-meeting-9a8f286f) · [Pravidlá](docs/BALANS_2.0.md#b76f) · [Audit](docs/AUDIT_21.md#b76f--výhra-nad-meeting-puppeteerom)
+
+- Siedma záchrana doplní tím na desať hrdinov. Pri voľbe odmeny sa zohľadnia padlí hrdinovia, zostava aj obsadené pozície kariet.
+- Na siedmich trasách prešlo všetkých 1 056 výhier a kontrola 5 244 možností odmeny. Prešlo 816/816 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7a](BACKLOG.md#b7) pre krok „Vstup do ôsmeho boja“. Cez `settleMeeting` a `prepareChoiceEntry` preniesť výber po siedmej výhre ku Grand Auditorovi. Overiť aj pokračovanie bez oprávnenej karty, ak je balík už vylepšený.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.6d1 · Tri konce v šestnástom ťahu
 
 [Východisko ca10581c](https://github.com/future255-top/office-nightmare/commit/ca10581c8409b4522b4f54caa33b3b7c19288fc6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76d1-meeting-ca10581c) · [Audit](docs/AUDIT_21.md#b76d1--tri-konce-v-šestnástom-ťahu)
