@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1r overené v simulátore
+
+[Meeting Puppeteer](effects.mjs) prenesie jednu nezahranú kartu na prvé miesto ďalšej ruky aj v kombináciách. Hráč si ju vyberie pred odpoveďou bossa. Po výmene cez Inbox môže vybrať získanú kartu. Ak vlastník padne alebo boj skončí, prenos sa nespotrebuje.
+
+Prešlo 224/224 testov B6 vrátane [14 nových](meeting-loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. Zo 64 zostáv s najviac tromi zo siedmich podporovaných fragmentov vrátane prázdnej obsahuje 22 Meeting. [Kontroly pre B7](PROGRESS_2.0.md) zahŕňajú 11 880 prípadov poradia kariet. Počet slotov aj vplyv prvého miesta na obťažnosť ostávajú otvorené.
+
 ## 31. 12. 2026 · B6.1q overené v simulátore
 
 [SAS Necromancer](effects.mjs) skracuje prvý nový postih tímu o jeden ťah aj v kombináciách. Po odpovedi bossa sa najprv vyhodnotí protiútok Hydry. Ak boj pokračuje, SAS môže skrátiť postih ešte pred pridelením energie. Až v ďalšom ťahu môže Dashboard posilniť nový štít Aegis.
@@ -112,4 +118,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1r · Meeting vo viacerých slotoch.** Overiť dobrovoľný prenos jednej karty po výmene cez Inbox, pri vyradení vlastníka a pri ukončení boja protiútokom Hydry. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1s · Grand Auditor vo viacerých slotoch.** Overiť tri rôzne schopnosti, súbeh tímového štítu s Dashboardom a obnovu histórie akcií. Výmenu a prenos karty nezapočítať ako zahrané schopnosti. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

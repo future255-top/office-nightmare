@@ -325,13 +325,17 @@ function exchangeStatus(ledger, {heroes, fragment}, request, battleId) {
   return request.confirmed ? 'exchanged' : 'preview'
 }
 
-function checkCardRequest(request) {
+function checkCardRequest(request, requireBattleId = false) {
   if (!request || typeof request !== 'object' || Array.isArray(request) ||
       !['campaignId', 'key', 'confirmed'].every(field => Object.hasOwn(request, field)) ||
       typeof request.campaignId !== 'string' || !request.campaignId ||
       request.campaignId.trim() !== request.campaignId ||
       typeof request.key !== 'string' || !request.key.trim() || typeof request.confirmed !== 'boolean') {
     throw new RangeError('Expected campaignId, card key and confirmation')
+  }
+  if (requireBattleId && (!Object.hasOwn(request, 'battleId') || typeof request.battleId !== 'string' ||
+      !request.battleId || request.battleId !== request.battleId.trim())) {
+    throw new RangeError('Expected the battle ID for the card choice')
   }
 }
 
@@ -357,13 +361,14 @@ export function exchangeInboxCard(ledger, battle, request) {
 
 // B6.1h · Choose an unplayed card before seeing the boss response or deal.
 // The request belongs to this turn even if the same key is dealt again.
-function meetingStatus(ledger, {heroes, fragment}, request) {
-  checkCardRequest(request)
+function meetingStatus(ledger, {heroes, fragment}, request, battleId) {
+  checkCardRequest(request, battleId !== undefined)
   if (!Object.hasOwn(request, 'turn') || !Number.isSafeInteger(request.turn) || request.turn < 1) {
     throw new RangeError('Expected the turn of the card choice')
   }
   if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
-  if (fragment.id !== 'meeting') return 'not-equipped'
+  if (battleId !== undefined && request.battleId !== battleId) return 'stale-battle'
+  if (fragment?.id !== 'meeting') return 'not-equipped'
   if (request.turn !== heroes.turn) return 'stale-turn'
   if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
   if (fragment.triggeredAt !== null) return 'already-used'
@@ -384,23 +389,32 @@ function carryCard({hand, pile}, key) {
   if (hand.length > openingSize) pile.unshift(hand.pop())
 }
 
+function checkOpeningDeal(next) {
+  if (!next || typeof next !== 'object' || Array.isArray(next) ||
+      !Array.isArray(next.hand ?? []) || !Array.isArray(next.pile ?? []) ||
+      next.hand?.length > openingSize) throw new RangeError('Invalid opening deal')
+}
+
+function applyCarry(step, fragment, {key, turn}) {
+  if (!step.opening) return 'finished'
+  const owner = cardOwner.get(key)
+  if (!step.heroes.team.some(h => h.id === owner && h.hp > 0)) return 'owner-fell'
+  carryCard(step.heroes, key)
+  fragment.triggeredAt = turn
+  return 'carried'
+}
+
 // Use instead of resolveFragmentTurn for a requested carry. Only a non-null
 // step has advanced combat. No pending selection is needed in a saved game.
 export function resolveMeetingTurn(ledger, battle, model, opening, request, effects = {}, next = {}) {
   checkBattle(ledger, battle)
-  const reason = meetingStatus(ledger, battle, request)
-  if (reason !== 'confirmed') return {reason, step: null}
-  if (!Array.isArray(next.hand ?? []) || !Array.isArray(next.pile ?? []) ||
-      next.hand?.length > openingSize) throw new RangeError('Invalid opening deal')
+  const status = meetingStatus(ledger, battle, request)
+  if (status !== 'confirmed') return {reason: status, step: null}
+  checkOpeningDeal(next)
   const step = resolveFragmentTurn(ledger, battle, model, opening, effects, next)
-  if (!step.opening) return {reason: 'finished', step}
-  const {key, turn} = request
-  const owner = cardOwner.get(key)
-  if (!step.heroes.team.some(h => h.id === owner && h.hp > 0)) return {reason: 'owner-fell', step}
-  carryCard(step.heroes, key)
-  step.fragment.triggeredAt = turn
-  step.activation = {id: 'meeting', turn, key}
-  return {reason: 'carried', step}
+  const reason = applyCarry(step, step.fragment, request)
+  if (reason === 'carried') step.activation = {id: 'meeting', turn: request.turn, key: request.key}
+  return {reason, step}
 }
 
 // B6.1k · Oprava odhadu. Spend one correction at turn end. Moving existing
@@ -596,7 +610,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–q · Compare up to three of the first six fragments. The simulator
+// B6.1m–r · Compare up to three of the first seven fragments. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -605,7 +619,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas'].includes(id))) {
+  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting'].includes(id))) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -624,8 +638,8 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
   if (id === 'dashboard' || id === 'query') return used === null || (recorded && used <= state.turn)
-  // SAS shortens only a post-impact penalty. A full block can leave it unused.
-  if (id === 'sas') return used === null || (recorded && used < state.turn)
+  // Both need combat to continue past the impact turn.
+  if (id === 'sas' || id === 'meeting') return used === null || (recorded && used < state.turn)
   // Hydra fires on the first complete block with combat still active.
   // A lethal counter leaves B3 on the impact turn.
   if (used === null) return !(result?.outcome === 'active' && result.fullBlocks > 0)
@@ -671,11 +685,7 @@ export function restoreLoadoutBattle(setup, saved) {
 // deal on confirmation. Keep B4's opening hand separate from the live hand.
 export function exchangeLoadoutCard(setup, battle, request) {
   checkLoadoutBattle(setup, battle)
-  checkCardRequest(request)
-  if (!Object.hasOwn(request, 'battleId') || typeof request.battleId !== 'string' ||
-      !request.battleId || request.battleId !== request.battleId.trim()) {
-    throw new RangeError('Expected the battle ID for the exchange')
-  }
+  checkCardRequest(request, true)
   const index = battle.state.fragments.findIndex(f => f.id === 'inbox')
   const current = {heroes: battle.heroes, fragment: battle.state.fragments[index]}
   const reason = exchangeStatus(setup.ledger, current, request, setup.battleId)
@@ -709,8 +719,7 @@ export function resolveLoadoutUltimate(setup, battle, id) {
   return actionStep(battle, ultimate(battle.heroes, id))
 }
 
-export function resolveLoadoutTurn(setup, battle, model, opening, effects, next) {
-  checkLoadoutBattle(setup, battle)
+function advanceLoadoutTurn(battle, model, opening, effects, next) {
   const state = structuredClone(battle.state)
   if (state.bossId) checkReturnModel(state.bossId, model)
   const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next)
@@ -718,9 +727,32 @@ export function resolveLoadoutTurn(setup, battle, model, opening, effects, next)
   for (const event of step.activations) {
     state.fragments.find(f => f.id === event.id).triggeredAt = event.turn
   }
-  // Both impact events precede any fresh shield granted at the turn boundary.
-  const dashboard = state.fragments.find(f => f.id === 'dashboard')
+  return {...step, state}
+}
+
+function applyTurnStart(step) {
+  const dashboard = step.state.fragments.find(f => f.id === 'dashboard')
   const bonus = boostTurnStart(step, dashboard)
   if (bonus) step.activations.push(bonus)
-  return {...step, state}
+  return step
+}
+
+export function resolveLoadoutTurn(setup, battle, model, opening, effects, next) {
+  checkLoadoutBattle(setup, battle)
+  return applyTurnStart(advanceLoadoutTurn(battle, model, opening, effects, next))
+}
+
+// B6.1r · Recheck the live hand after any exchange or cast. The old turn's
+// carry follows the impact and precedes Dashboard's new-turn shield.
+export function resolveLoadoutMeetingTurn(setup, battle, model, opening, request, effects = {}, next = {}) {
+  checkLoadoutBattle(setup, battle)
+  const index = battle.state.fragments.findIndex(f => f.id === 'meeting')
+  const current = {heroes: battle.heroes, fragment: battle.state.fragments[index]}
+  const status = meetingStatus(setup.ledger, current, request, setup.battleId)
+  if (status !== 'confirmed') return {reason: status, step: null}
+  checkOpeningDeal(next)
+  const step = advanceLoadoutTurn(battle, model, opening, effects, next)
+  const reason = applyCarry(step, step.state.fragments[index], request)
+  if (reason === 'carried') step.activations.push({id: 'meeting', turn: request.turn, key: request.key})
+  return {reason, step: applyTurnStart(step)}
 }

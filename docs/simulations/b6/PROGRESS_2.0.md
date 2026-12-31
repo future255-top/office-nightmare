@@ -1,5 +1,55 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1r · Meeting vo viacerých slotoch · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [fd08b1d541779e3769ab8cea02598b99e0f1b94a](https://github.com/future255-top/office-nightmare/commit/fd08b1d541779e3769ab8cea02598b99e0f1b94a). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1r-fd08b1d5). Všetkých 23 miestnych súborov súhlasilo s GitHubom. Vstupných 210 testov B6 prešlo.
+
+### Ako prenos zmení rozhodnutie hráča
+
+Pri návrate ku [Query Architectovi](../b4/query.mjs) hrozí po druhom útoku DELETE. V overenom rozdaní by z ruky `v d w a p` odstránil kartu `p`. Ak hráč ešte pred útokom zvolí prenos nezahranej karty `p`, dostane poradie `p v d w a`. DELETE odstráni `a`. Hráč si tak môže ochrániť jednu kartu, stále však o jednu príde. Prínos tejto voľby pre obťažnosť treba zmerať.
+
+### Výmena a prenos v B7
+
+Bez výberu ukonči ťah cez `resolveLoadoutTurn`. Pri výbere volaj iba [resolveLoadoutMeetingTurn](effects.mjs). Náhľad s `confirmed: false` nečíta nové rozdanie ani nespustí útok. Pri potvrdení musí sedieť kampaň, pokus, ťah aj karta v aktuálnej ruke. Po výmene cez Inbox možno preniesť práve získanú kartu.
+
+```js
+import * as hydra from '../b4/v21/hydra.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, exchangeLoadoutCard, resolveLoadoutMeetingTurn, restoreLoadoutBattle} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting']}
+const attempt = {campaignId: 'A', battleId: 'return-6'}
+const plan = {ledger, capacity: 3, encounter: {...attempt, mode: 'challenge', bossId: 'hydra'}}
+const choice = {...attempt, selected: ['meeting', 'inbox', 'keeper']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const start = beginLoadoutBattle(setup, ['aegis', 'chronos', 'ember'], {
+  hand: ['a', 'w', 'h', 'v', 'p'], pile: ['g', 'd', 'r', 'u']
+})
+const opening = {turn: 1, before: start.heroes.boss, life: start.heroes.team.map(h => h.hp)}
+const swap = exchangeLoadoutCard(setup, start, {...attempt, key: 'w', confirmed: true})
+const request = {...attempt, turn: 1, key: 'g', confirmed: true}
+const next = {hand: ['v', 'd', 'w', 'a', 'p'], pile: ['r', 'h', 'g', 'u']}
+const {reason, step} = resolveLoadoutMeetingTurn(setup, swap.step, hydra, opening, request, {}, next)
+const saved = step && restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(step)))
+```
+
+Pri `carried` je nová ruka `g v d w a` a balík `p r h u`. B7 dodá bežné rozdanie pre preživších. Prenášanú kartu môže ponechať v ruke či balíku alebo ju držať bokom. Pri plnej ruke ide vytlačená karta navrch balíka. Zľava Oracle z pôvodného ťahu zanikne.
+
+Ak je `step` prázdny (`null`), boj sa neposunul. Každý vrátený krok ulož aj pri `owner-fell` alebo `finished`. Vtedy už útok prebehol a Meeting zostal nepoužitý. Pri obnove vychádzaj z uloženého poradia a `state.fragments`, výmenu ani prenos neopakuj.
+
+### Skúšky B6.1r
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Výber a obnova](meeting-loadout.test.mjs) | Pri kapacite 1, 2 a 3 bolo dostupných 8, 29 a 64 zostáv vrátane prázdnej. Meeting obsahovala 1, 7 a 22 z nich. Samostatný Meeting zodpovedal B6.1h pri prenose, smrti vlastníka aj ukončení boja. |
+| Poradie kariet | 22 zostáv × 9 kariet × 10 polôh vrátane odloženia bokom × 6 veľkostí novej ruky = 11 880 prípadov bez duplicít či straty karty. |
+| Jedna odpoveď bossa | Pri pripravenom štíte 13 na Aegis Hydra vrátila 3 body. Meeting preniesol kartu v ťahu 1 a Dashboard zvýšil nový štít na 4 v ťahu 2. Pri 3 HP bossa sa aktivovala iba Hydra. |
+| Vyradenie vlastníka | Ak Ember pri plošnom zásahu SAS padla, jej kartu nebolo možné preniesť. Protiútok Hydry aj skrátenie postihu zostali platné. V samostatnej skúške po páde Aegis sa podaril prenos v ďalšom ťahu. |
+| Testy | 79/79 cielených vrátane 14 nových, 224/224 B6 a 305/305 B1 až B4 s profilmi v21 bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
+Pracovné pravidlo jedného úspešného prenosu za boj a konečný počet slotov ostávajú otvorené do meraní obťažnosti.
+
 ## B6.1q · SAS vo viacerých slotoch · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [abf88e09223ed5cad20d7ba44a940eb72c012415](https://github.com/future255-top/office-nightmare/commit/abf88e09223ed5cad20d7ba44a940eb72c012415). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1q-abf88e09). Všetkých 22 miestnych súborov súhlasilo s GitHubom. Vstupných 197 testov B6 prešlo.

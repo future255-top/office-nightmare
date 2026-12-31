@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1r
+
+- [Meeting v zostavách](effects.mjs) pri potvrdení znova kontroluje kampaň, pokus, ťah a aktuálnu ruku. Prenos vyhodnotí po protiútoku Hydry a skrátení postihu cez SAS, pred novým štítom Dashboardu.
+- [Štrnásť nových testov](meeting-loadout.test.mjs) pokrýva aj odmietnutie odloženej karty, smrť vlastníka, posledný zásah, zľavu Oracle a DELETE. [Kontrola podporovaných kombinácií](loadout.test.mjs) povoľuje prvých sedem fragmentov do troch slotov.
+- [Príklad pre B7](PROGRESS_2.0.md) ukazuje výmenu, prenos a obnovu bez ďalšej odpovede bossa. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1q
 
 - [SAS v zostavách](effects.mjs) skracuje postih až po protiútoku Hydry. Poradie nezávisí od výberu slotov. Smrteľný protiútok zabráni spotrebovaniu SAS aj posilneniu nového štítu.
