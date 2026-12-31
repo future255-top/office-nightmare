@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7a1 · Komu patrí siedma odmena
+
+[Východisko 6b27d900](https://github.com/future255-top/office-nightmare/commit/6b27d9005328ca407836ba33bbd622cd8bc56484) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77a1-auditor-6b27d900) · [Audit](docs/AUDIT_21.md#b77a1--komu-patrí-siedma-odmena)
+
+- Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu.
+- Prešlo 829/829 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7c](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.7b · Karty proti Grand Auditorovi
 
 [Východisko 6518a76f](https://github.com/future255-top/office-nightmare/commit/6518a76f097a9a681d84e03775a340bf20e3d983) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77b-auditor-6518a76f) · [Pravidlá](docs/BALANS_2.0.md#b77b) · [Audit](docs/AUDIT_21.md#b77b--karty-proti-grand-auditorovi)

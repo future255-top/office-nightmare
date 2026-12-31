@@ -168,6 +168,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.7b · Karty proti Grand Auditorovi](docs/AUDIT_21.md#b77b--karty-proti-grand-auditorovi) zapisuje do auditu jednu potvrdenú schopnosť za každú kartu alebo ulti. Zohľadní aj predchádzajúce dve schopnosti.
 
+[B7.7a1 · Komu patrí siedma odmena](docs/AUDIT_21.md#b77a1--komu-patrí-siedma-odmena) · Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu.
+
 **Ďalej B7.7c · Prvý cyklus Grand Auditora.** Overiť odstránenie štítov, tri rôzne schopnosti, silu správy a históriu na ďalšiu kontrolu.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

@@ -1544,6 +1544,18 @@ Preverili sme všetky použiteľné akcie na úvodných rukách zo vzorky B7.7a.
 
 Prešlo 62 816 zahraní kariet na 8 472 úvodných rukách. Prešlo 827/827 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.7a1 · Komu patrí siedma odmena
+
+Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu.
+
+[Náhľad](simulations/b7-auditor-review.mjs) · [Testy](simulations/b7-auditor-review.test.mjs) · [Dávka](simulations/b7-auditor-review-check.mjs)
+
+`prepareAuditor(meeting).review(team)` zobrazí HP, limit, presuny HP, vybavené karty a ponuky pre každého člena pred potvrdením. Ruka a poradie doberania ostávajú skryté. Pri potvrdení sa ponuka znova overí.
+
+`node docs/simulations/b7-auditor-review-check.mjs` porovnal 2 640 náhľadov s 8 472 vstupmi. Odmena bola povinná v 1 394 zostavách. V 1 120 prípadoch nebol v zostave žiaden účastník predošlej výhry a v 126 mali všetci pokračujúci hrdinovia vyčerpané vylepšenia. Zhodovali sa aj životy a limity pri 196 výskytoch zraneného hrdinu.
+
+Prešlo 829/829 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7a1 · Komu patrí siedma odmena
+
+- Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu.
+- [Kontrola](docs/AUDIT_21.md#b77a1--komu-patrí-siedma-odmena) · Prešlo 829/829 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7b · Karty proti Grand Auditorovi
 
 - Reťazový útok a pasívny zásah nevytvoria ďalšie záznamy. Vylepšenie zachová identitu karty a výmena ju zmení.

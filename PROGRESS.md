@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7a1 · Komu patrí siedma odmena
+
+Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu. [Podrobnosti](docs/AUDIT_21.md#b77a1--komu-patrí-siedma-odmena)
+
+Prešlo 829/829 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.7c](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.7b · Karty proti Grand Auditorovi
 
 [Simulátor](docs/AUDIT_21.md#b77b--karty-proti-grand-auditorovi) zapisuje do auditu jednu potvrdenú schopnosť za každú kartu alebo ulti. Zohľadní aj predchádzajúce dve schopnosti.

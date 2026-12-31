@@ -3,6 +3,7 @@ import {auditor,start,intent} from './b4/auditor.mjs'
 import {modelParty} from './b7-model-entry.mjs'
 import {prepareChoiceEntry} from './b7-choice-entry.mjs'
 import {settleMeeting} from './b7-meeting-retry.mjs'
+import {reviewFor} from './b7-auditor-review.mjs'
 
 export const rules='B7.7a/auditor-entry/model/1'
 export function auditorOpening(entry){
@@ -17,7 +18,9 @@ export function auditorOpening(entry){
 }
 
 export function prepareAuditor(meeting){
- return prepareChoiceEntry(settleMeeting(meeting),7,auditor.maxHp,auditorOpening)
+ const win=settleMeeting(meeting)
+ const stop=prepareChoiceEntry(win,7,auditor.maxHp,auditorOpening)
+ return {...stop,review:reviewFor(win,stop)}
 }
 
 export function startAuditor(record){
