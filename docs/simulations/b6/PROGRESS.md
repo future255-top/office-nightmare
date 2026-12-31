@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1g overené v simulátore
+
+Vybavený fragment [SAS Necromancera](effects.mjs) raz za súboj skráti prvý nový postih tímu o ťah. Opakovaný výpočet zasiahne ešte raz. Pri jednoťahovom postihu účinok zanikne pred ďalším ťahom. Pôvodný zásah aj blok zostávajú zachované.
+
+Prešlo 82/82 testov B6 vrátane [13 nových](sas.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Rozhranie pre B7, rozsah postihov a zmena cieľa pri Celkovom súčte](PROGRESS_2.0.md). Pracovné účinky má 6 z 10 fragmentov.
+
 ## 31. 12. 2026 · B6.1f overené v simulátore
 
 Vybavený fragment [Query Architecta](effects.mjs) pri prvom priamom útoku, ktorý spotrebuje aspoň jeden bod štítu bossa, po skončení akcie odoberie najviac 3 HP. Štít môže pôvodný zásah aj úplne pohltiť. Pri obídení štítu ostáva bonus k dispozícii. Hodnota a spôsob zásahu sú pracovné.
@@ -46,4 +52,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1g · SAS Necromancer.** Určiť, ktoré negatívne účinky na tím majú trvanie v ťahoch, a preveriť skrátenie prvého z nich o jeden ťah. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).
+**B6.1h · Meeting Puppeteer.** Overiť prenos jednej karty do ďalšieho ťahu. Preveriť poradie doberania, limity ruky, vyradenie vlastníka a obnovu. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).

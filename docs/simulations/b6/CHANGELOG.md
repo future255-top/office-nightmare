@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1g
+
+- [Fragment SAS Necromancera](effects.mjs) skracuje prvý nový postih o ťah. Zachová prvú dávku Opakovaného výpočtu aj prípadné ďalšie zdraženie karty. Pri obnove sa riadi uloženým ťahom aktivácie.
+- [Trinásť nových testov](sas.test.mjs) vrátane 3 888 číselných prípadov a porovnania celého cyklu s fragmentom aj bez neho. [Kontrola nepodporovaného fragmentu](effects.test.mjs) teraz používa Meeting.
+- [Výsledky a pracovné rozhodnutia](PROGRESS_2.0.md) sa týkajú iba simulátora. Modely B4, klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1f
 
 - [Query Architect](effects.mjs) pridá raz za súboj poškodenie priamo do HP po útoku, ktorý zasiahol štít. Zachová pôvodné vyhodnotenie všetkých zásahov Volt aj počítanie akcií pre ROLLBACK.

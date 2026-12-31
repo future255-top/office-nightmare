@@ -8,7 +8,7 @@ const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').ma
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query'].includes(equipped)) {
+  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -47,11 +47,12 @@ function checkBattle(ledger, {heroes, fragment}) {
     throw new RangeError('Mismatched fragment, campaign or turn')
   }
   const used = fragment.triggeredAt
-  const priorBlock = id === 'hydra' && Number.isSafeInteger(used) && used > 0 && used < fragment.turn
+  const priorImpact = (id === 'hydra' || id === 'sas') &&
+    Number.isSafeInteger(used) && used > 0 && used < fragment.turn
   const firstSwap = id === 'inbox' && used === 1
   const priorAction = (id === 'dashboard' || id === 'query') &&
     Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
-  const valid = id === 'keeper' ? used === 1 : used === null || priorBlock || firstSwap || priorAction
+  const valid = id === 'keeper' ? used === 1 : used === null || priorImpact || firstSwap || priorAction
   if (!valid) throw new RangeError('Invalid fragment trigger history')
   if (id === 'query' && (!Number.isSafeInteger(heroes.ward) || heroes.ward < 0 ||
       !Number.isSafeInteger(heroes.boss) || heroes.boss < 0)) {
@@ -239,6 +240,49 @@ function applyCounter(model, result, activation) {
   return {...activation, absorbed, damage}
 }
 
+// B6.1g · Inspect newly applied team penalties after impact. A carried
+// marker, the boss's own memory and changes to a deal are not new debuffs.
+function sasTrigger(model, input, {after, next}) {
+  if (model.sas) {
+    for (const effect of ['macro', 'overflow', 'merged']) {
+      if (input[effect] === null && after[effect] !== null) {
+        return {effect, slot: after[effect], duration: effect === 'macro' ? 2 : 1}
+      }
+    }
+  }
+  // Starting energy is applied before the first combo can be played.
+  if (model.dashboard && next.energyPenalty > 0) return {effect: 'energyPenalty', duration: 1}
+  if (model.dashboard && next.blockFirstCombo) return {effect: 'blockFirstCombo', duration: 1}
+  // Read the upcoming fee without asking B4 to generate a new mirror puzzle.
+  if (model.hallucination && !after.paid) {
+    const {cycle} = model.hallucination
+    if (cycle[(after.turn - 1) % cycle.length].extra > 0) return {effect: 'surcharge', duration: 1}
+  }
+  return null
+}
+
+function shortenPenalty(fragment, model, input, result) {
+  if (result.outcome !== 'active') return null
+  const {after, next} = result
+  const turn = input.turn
+  if (fragment.triggeredAt !== null) {
+    // The first Macro tick has already hit its original slot. Expire the
+    // marker before the merge check, without clearing the new surcharge.
+    if (model.sas && fragment.triggeredAt === turn - 1 && input.macro !== null) {
+      after.macro = null
+    }
+    return null
+  }
+  const event = sasTrigger(model, input, result)
+  if (!event) return null
+  // Only Macro keeps a turn. A waived fee counts as settled in B4.
+  if (event.effect === 'overflow' || event.effect === 'merged') after[event.effect] = null
+  if (event.effect === 'energyPenalty') next.energyPenalty = 0
+  if (event.effect === 'blockFirstCombo') next.blockFirstCombo = false
+  if (event.effect === 'surcharge') after.paid = true
+  return {id: fragment.id, turn, ...event, remaining: event.duration - 1}
+}
+
 // One joint turn. The adapter runs inside resolveBossTurn, before B3 can
 // grant delayed healing, energy or a fresh hand after a lethal counter.
 export function resolveFragmentTurn(ledger, battle, model, opening, effects, next) {
@@ -248,6 +292,10 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
   const adapter = {
     resolve(input, modifiers) {
       const result = model.resolve(input, modifiers)
+      if (fragment.id === 'sas') {
+        activation = shortenPenalty(fragment, model, input, result)
+        return result
+      }
       const event = trigger(fragment, heroes.turn, result)
       if (event) activation = applyCounter(model, result, event)
       return result

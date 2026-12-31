@@ -1,5 +1,54 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1g · SAS Necromancer · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [ec02b65a603ce11823c7a34d616ebfa2db8f7c42](https://github.com/future255-top/office-nightmare/commit/ec02b65a603ce11823c7a34d616ebfa2db8f7c42). Pred úpravou vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1g-ec02b65a). Jedenásť miestnych súborov súhlasilo s GitHubom. Vstupných 69 testov B6 prešlo.
+
+### Kedy skrátiť postih
+
+Podľa [zadania](../../BALANS_2.0.md#fragmenty-a-výzvy) trvá prvý negatívny účinok na tím o ťah kratšie. [Simulátor](effects.mjs) ho vyberá po zásahu B4 a pred pridelením energie v B3. Počíta sa aj postih jedného živého člena. Ak zásah postih neuložil alebo sa boj skončil, fragment zostáva nepoužitý.
+
+| Pracovné zaradenie | Výsledok po aktivácii |
+|---|---|
+| [SAS](../b4/sas.mjs) · Opakovaný výpočet | Z dvoch dávok ostane prvá. Po nej zmizne `macro` ešte pred Spojením tabuliek. Nový príplatok `overflow` môže ďalej platiť. |
+| Chýbajúca hodnota alebo značka po Spojení tabuliek | Jednoťahový postih zanikne. Pri prenesenom staršom postihu sa posudzuje iba nový. Samostatnú značku sme overili zo syntetického vstupu do tretieho ťahu. |
+| [Dashboard](../b4/dashboard.mjs) · energia alebo blok kombinácie | Zanikne príslušný postih v `result.next`. Pri umelom súbehu má energia prednosť, lebo sa určí pred hraním kombinácie. V aktuálnom B4 ide o rôzne fázy. |
+| [Hallucination Engine](../b4/hallucination.mjs) · Cena ilúzie | Prvý príplatok zanikne. B4 dostane `paid: true`, takže už nežiada doplatok. Energia sa nestrháva ani nevracia. Ďalší cyklus má pôvodnú cenu. |
+
+Pracovne vylučujeme priame poškodenie, odstránenie štítu, zmeny rozdania vrátane spamu a DELETE, poradie vystúpení, výber cieľa a pamäť či posilnenie bossa. Pri tejto voľbe z bossov 7 až 10 reaguje na fragment iba Hallucination Engine. Využiteľnosť po získaní fragmentu zostáva otvorená pre meranie obťažnosti.
+
+### Vstup a obnova pre B7
+
+Odovzdaj celý modul B4. Pri náhľade zachovaj pôvodný stav a potvrdenú odpoveď ulož spolu s `heroes`, `opening` a `fragment`. Pole `fragment.triggeredAt` označuje ťah zásahu. `activation` vysvetľuje zmenu trvania a pri jednotlivcovi uvádza jeho pozíciu od nuly. Účinok už spracoval simulátor. Pri obnove, ručnom očistení ani prechode do ďalšieho cyklu sa neopakuje.
+
+```js
+import * as sas from '../b4/sas.mjs'
+import {beginFragmentBattle, resolveFragmentTurn} from './effects.mjs'
+
+const ledger = {
+  campaignId: 'run-1', owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas'], equipped: 'sas'
+}
+const ready = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {boss: 160, maxBoss: 160})
+const opening = sas.start(ready.heroes.team.map(h => h.hp))
+const first = resolveFragmentTurn(ledger, ready, sas, opening)
+const saved = JSON.parse(JSON.stringify(first))
+const second = resolveFragmentTurn(ledger, saved, sas, saved.opening)
+// Aegis stratila v druhom ťahu 6 + 3 HP. Karty zdraželi, oba postihy už nemožno spojiť.
+```
+
+### Skúšky B6.1g
+
+Node.js v24.24.0, Bash. Prebehli `node --test docs/simulations/b6/sas.test.mjs` aj všetky [predpísané príkazy](README.md).
+
+| Kontrola | Výsledok |
+|---|---|
+| [SAS](sas.test.mjs) a celý B6 | 13/13 nových, spolu 82/82 bez preskočených testov. |
+| Hranice poškodenia a blokov | 3 888/3 888 prípadov. Dva stavy bossa pri 81 a 80 HP × dva útoky × tri pozície × 18 hodnôt zdravia × 18 hodnôt štítu. |
+| B1 až B4 s názvami v21 | 305/305 bez preskočených testov. |
+| Pôvodná kampaň | Prešli tri kontroly vrátane Q0.1 a Q0.2. |
+
+**Taktický dôsledok.** V päťťahovej skúške bez kariet mieril Celkový súčet bez fragmentu na Aegis za 28. S fragmentom ostal iba jeden prisluhovač. Boss po zániku značky vybral Chronosa s 21 HP a zaútočil za 22. V samostatnej skúške dva body štítu zachránili Chronosovi posledný bod života. Pri návrhu obrany treba použiť aktuálne avízo po štvrtom ťahu.
+
 ## B6.1f · Query Architect · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [ff018451ce691db1eac26e290ba2de8a77fd2ca3](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1f-ff018451). Desať miestnych súborov súhlasilo s GitHubom. Prešlo pôvodných 56 testov B6.

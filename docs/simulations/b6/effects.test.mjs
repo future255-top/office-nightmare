@@ -257,7 +257,7 @@ test('B6.1c · reject stale or corrupt trigger state, unmodelled fragments and i
   invalid.fragment.triggeredAt = 2
   assert.throws(() => resolveFragmentTurn(H, invalid, hydra, announce(invalid)), RangeError)
   assert.throws(() => resolveFragmentTurn(H, ready, hydra, opening), RangeError)
-  assert.throws(() => beginFragmentBattle(equip('sas', win(owned, 'sas')), party), /not modelled/)
+  assert.throws(() => beginFragmentBattle(equip('meeting', win(owned, 'meeting')), party), /not modelled/)
   for (const effects of [{tick: 1}, {reflectCap: 8}]) {
     assert.throws(() => resolveFragmentTurn(K, ready, hydra, opening, effects), /Dávku/)
   }
