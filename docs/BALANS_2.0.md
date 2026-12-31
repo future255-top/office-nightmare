@@ -417,6 +417,27 @@ Pri aktívnom spojení stojí obnova jednu energiu ďalšieho ťahu aj pri plný
 
 [Merania](AUDIT_21.md#b73c--prvý-cyklus-útokov)
 
+## B7.3d
+
+Verzia `B7.3d/dashboard-fight/model/1` prehrá [rozhodnutia](simulations/b7-dashboard.mjs) od potvrdenej kuchynky až po výsledok. Formáty B7.3b a B7.3c naďalej končia pred prvou odpoveďou a po tretej odpovedi.
+
+Keď má boss na začiatku ťahu najviac 60 HP, jeho útoky zosilnejú o 3. Zásah pod túto hranicu nemení fázu už ohláseného útoku. Pri treťom útoku druhej fázy sa kryštály neopravia a energia sa za ne nestrháva. Ak prežije aspoň jeden, Prerušený vzťah v nasledujúcom ťahu potlačí prvý dostupný bonus kombinácie. Nevyužitý blok na konci ťahu vyprší.
+
+**Pracovný výklad pre [B8.5](../BACKLOG.md#b85)**
+
+| Karta alebo ulti | Čo sa potlačí |
+|---|---|
+| Úder štítom, Pulz | Útok navyše zo štítov |
+| Časová ozvena, Zlé znamenie | Bonus z predchádzajúceho zásahu alebo doberania |
+| Súčet hodnôt | Okamžité odpálenie. Dávky ohňa ostanú v poradí. |
+| Dvojité sérum | Bonus pri horení. Alternatívne liečenie pri horení nevznikne. |
+| Putá | Obídenie existujúceho štítu prekliateho bossa |
+| Veľká uzávierka, Zakázaná kapitola | Bonus za spojencov alebo opakovanie posledného útoku pri kliatbe |
+
+Cena, základný účinok aj pasívky ostávajú. Samostatné podmienky ako poradie prvej karty, plné zdravie, cieľ útoku, odraz po obrane alebo zásahy vnútri jednej reťaze blok nespotrebujú. Pri prázdnej dávke, nulovom bonuse alebo už zničenom cieli zostáva blok dostupný.
+
+[Merania](AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

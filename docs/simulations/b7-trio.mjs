@@ -39,6 +39,7 @@ export function deal(heroes,rng,pile,discard,active,size=handSize){
 export function playTrioCard(state,card,aim,actor,model,effects,combat){
  const {heroes}=state
  const {key,effect,value,params}=card
+ const combo=combat?.combo??(n=>n)
  const target=heroes.team[aim]
  if(card.target==='ally'&&!target.hp)throw Error('Neplatný cieľ')
  const hit=amount=>({type:'hit',amount})
@@ -50,7 +51,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
   case 'attack':parts=[hit(value)];break
   case 'bash':{
    const owner=heroes.team.find(h=>h.id===card.heroId)
-   parts=[hit(value+(owner.shield?params.shieldBonus:0))]
+   parts=[hit(value+combo(owner.shield?params.shieldBonus:0))]
    break
   }
   case 'shield':parts=[shield(target)];break
@@ -60,7 +61,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
    parts=[shield(heroes.team[next.redirect])]
    break
   case 'echo':
-   parts=[hit(value+Math.min(params.echoCap,state.previousDirect??0))]
+   parts=[hit(value+combo(Math.min(params.echoCap,state.previousDirect??0)))]
    break
   case 'coverFire':{
    // Payment may spread Overtime. Preview only the targets, never resolve
@@ -89,7 +90,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
    // Preserve the burn queue. With no fire, equal HP favours the first
    // living, wounded ally in party order, even when Elixir is that ally.
    const burning=heroes.fire.length>0
-   parts=[hit(value+(burning?params.burnBonus:0))]
+   parts=[hit(value+combo(burning?params.burnBonus:0))]
    if(!burning){
     const patient=heroes.team.filter(h=>h.hp>0&&h.hp<h.max).sort((a,b)=>a.hp-b.hp)[0]
     if(patient)parts.push(heal(patient,params.heal))
@@ -98,7 +99,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
   }
   case 'weaken':next.opening={...state.opening,weak:true};break
   case 'burn':parts=Array.from({length:params.doses},()=>({type:'ignite',amount:value}));break
-  case 'detonate':parts=[hit(value),{type:'burn',amount:heroes.fire.length}];break
+  case 'detonate':parts=[hit(value),{type:'burn',amount:combo(heroes.fire.length)}];break
   case 'counter':
    parts=[hit(value)]
    next.perBlock=params.perBlock

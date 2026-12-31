@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3d · Celý súboj s Dashboard Colossom
+
+[Východisko dbdf44d2](https://github.com/future255-top/office-nightmare/commit/dbdf44d24bcd9c536495e20b0e5ff04632d6a4b3) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73d-dashboard-dbdf44d2) · [Pravidlá](docs/BALANS_2.0.md#b73d) · [Audit](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom)
+
+- Na rozdaní 47 vedú tri pokračovania z rovnakého 11. ťahu k výhre, prehre a remíze. Staršie záznamy si zachovali pôvodné hranice.
+- Prešlo 6 966 celých súbojov, 690/690 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.3e](BACKLOG.md#b7) pre krok „Opakovanie štvrtého boja“. Po prehre a remíze preveriť návrat cez B5, uzamknutú voľbu v kuchynke a obnovenie po návšteve menu alebo výziev. Odmietnuť staré pokusy a duplicitné akcie.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.3c1 · Predpoveď odpovede bossa
 
 [Východisko 11626d65](https://github.com/future255-top/office-nightmare/commit/11626d6599e07067cd11977e82f3f00b8711727a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73c1-forecast-11626d65) · [Kontrola](docs/AUDIT_21.md#b73c1--predpoveď-odpovede-bossa)

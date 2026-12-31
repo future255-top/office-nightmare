@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3d · Celý súboj s Dashboard Colossom
+
+- Na rozdaní 47 vedú tri pokračovania z rovnakého 11. ťahu k výhre, prehre a remíze. Staršie záznamy si zachovali pôvodné hranice.
+- [Kontrola](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom). Prešlo 6 966 celých súbojov, 690/690 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.3c1 · Predpoveď odpovede bossa
 
 - Simulátor porovná okamžitý koniec ťahu s jednou ďalšou akciou. Oddelí škodu pri zásahu, zdravie po liečení a cenu nasledujúceho ťahu.

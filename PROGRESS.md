@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3d · Celý súboj s Dashboard Colossom
+
+[Simulátor](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom) dokončí štvrtý súboj vrátane druhej fázy, odrazu a súčasného vyradenia oboch strán.
+
+Prešlo 6 966 celých súbojov, 690/690 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.3e](BACKLOG.md#b7) pre krok „Opakovanie štvrtého boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.3c1 · Predpoveď odpovede bossa
 
 [Simulátor](docs/AUDIT_21.md#b73c1--predpoveď-odpovede-bossa) · Simulátor porovná okamžitý koniec ťahu s jednou ďalšou akciou. Oddelí škodu pri zásahu, zdravie po liečení a cenu nasledujúceho ťahu.

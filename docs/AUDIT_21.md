@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [Ďalší krok B7.3d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [Ďalší krok B7.3e](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -1007,6 +1007,34 @@ export B4_MODELS=docs/simulations/b4/v21
 node --test docs/simulations/b7-dashboard-forecast.test.mjs
 node docs/simulations/b7-dashboard-forecast-check.mjs
 ```
+
+## B7.3d · Celý súboj s Dashboard Colossom
+
+[Pravidlá](BALANS_2.0.md#b73d)
+
+[Hraničné testy](simulations/b7-dashboard-fight.test.mjs) · [Tri koncovky](simulations/b7-dashboard-fixture.mjs) · [Dávka](simulations/b7-dashboard-fight-check.mjs)
+
+```sh
+node --test docs/simulations/b7-dashboard-fight.test.mjs
+node docs/simulations/b7-dashboard-fight-check.mjs
+node docs/simulations/b7-inbox-fight-check.mjs
+```
+
+Na každom z 2 322 vstupov sa použila prvá dostupná ulti, inak prvá hrateľná karta. Menilo sa iba poradie cieľov. Vstupy zdieľajú 11 priechodov a tri rozdania. Výsledky preto opisujú správanie tejto voľby kariet a na odhad obťažnosti pre hráčov treba ďalšie stratégie a nezávislé rozdania.
+
+| Poradie útokov | Výhry | Prehry | Remízy |
+|---|---:|---:|---:|
+| Iba boss | 29 | 2 293 | 0 |
+| Filter → DAX → boss | 832 | 1 490 | 0 |
+| DAX → Filter → boss | 858 | 1 464 | 0 |
+
+Zo 402 351 rozhodnutí bolo 99 582 ukončení ťahu. Do druhej fázy prešlo 3 988 súbojov. Z 569 blokov zasiahlo 524 Úder štítom, 8 Súčet hodnôt a po jednom Pulz a Putá. Ďalších 35 vypršalo. Víťazstvá ukončila akcia hráča 1 665-krát, dávka ohňa 48-krát a protiútok 6-krát. Prehratie 75 záznamov po prevode cez JSON zachovalo konečný stav. Kontrolná dávka Inboxu zachovala 343 výhier a 1 673 prehier.
+
+**Samostatný test rozdania 47.** Na začiatku 11. ťahu má boss 23 HP, Aegis 3, Chronos 0 a Ember 5. Validácia dát na Aegis, Úder štítom a ulti Ember ukončia boj horením pred útokom bossa. Okamžité ukončenie ťahu znamená prehru. Pri tretej postupnosti v 12. ťahu padne posledná Aegis a jej odraz dorazí bossa. Pre túto remízu sa overilo obnovenie po každom rozhodnutí. Tieto tri pokračovania sú mimo tabuľky.
+
+Na hranici fázy sa overil pokles zo 61 na 55 HP aj začiatok pri 60 HP. Samostatné testy kontrolujú deväť podmienených bonusov, zachovanie pasívok a expiráciu bloku. Pri chránenom Údere štítom v druhej fáze sa overila zhoda náhľadu s potvrdením na všetkých troch cieľoch. Náhľad nevyčerpá blok. Samostatná predpoveď B7.3c1 si zachováva hranicu prvého cyklu.
+
+Prešlo 6 966 celých súbojov, 690/690 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
 ## Prevzatie B8 pre Hydru
 

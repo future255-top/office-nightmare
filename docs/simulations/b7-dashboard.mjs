@@ -9,6 +9,7 @@ import {castModelCard} from './b7-model-cards.mjs'
 
 export const rules='B7.3b/dashboard-cards/model/1'
 export const cycleRules='B7.3c/dashboard-cycle/model/1'
+export const fightRules='B7.3d/dashboard-fight/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,perBlock:s.perBlock,guard:s.guard})
 const health=h=>h.team.map(t=>t.hp)
 const current=(opening,h)=>({...opening,boss:h.boss,ward:h.ward,life:health(h),e:h.energy,sh:h.team.map(t=>t.shield)})
@@ -47,7 +48,17 @@ function play(s,move){
   h.boss=after.boss
   h.ward=after.ward
  }
+ let blockedCombo=null
  const combat={
+  // Suppress only the first positive synergy. Standalone effects, hero
+  // passives and the cost of the action still resolve normally.
+  combo(value){
+   if(!value||!s.blockFirstCombo||blockedCombo)return value
+   // A first hit may already have shattered the selected crystal.
+   if(attack&&aim!=='boss'&&!opening.crystals[aim])return 0
+   blockedCombo=key
+   return 0
+  },
   crystal:attack&&aim!=='boss',
   strike:(h,n,pierce)=>impact(h,aim,n,pierce),
   secondary:(h,n,pierce)=>impact(h,'boss',n,pierce)
@@ -64,7 +75,8 @@ function play(s,move){
   next.opening=null
   next.outcome='win'
  }
- return {state:next,result:null,hits}
+ if(blockedCombo)next.blockFirstCombo=false
+ return {state:next,result:null,hits,...(blockedCombo?{blockedCombo}:{})}
 }
 
 export function stepDashboardCard(s,move){
@@ -87,14 +99,20 @@ function respond(s){
 export function stepDashboardCycle(s,move){
  if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(s.heroes.turn>model.dashboard.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ return stepDashboardFight(s,move)
+}
+
+export function stepDashboardFight(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(Array.isArray(move)&&move.length===1&&move[0]==='end')return respond(s)
  return stepDashboardCard(s,move)
 }
 
 export function replayDashboard(record){
- if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,cycleRules,fightRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam Dashboardu')
- const advance=record.rules===cycleRules?stepDashboardCycle:stepDashboardCard
+ const advance=record.rules===fightRules?stepDashboardFight:
+  record.rules===cycleRules?stepDashboardCycle:stepDashboardCard
  const initial=dashboardBattle(startDashboard(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

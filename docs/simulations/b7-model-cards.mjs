@@ -7,6 +7,7 @@ import {playTrioCard} from './b7-trio.mjs'
 // last attack used by Hex. Echo sees only the immediately preceding card.
 function playReserve(s,card,index,intent,combat){
  let h=s.heroes,parts
+ const combo=combat?.combo??(n=>n)
  const {key,value,params}=card
  const ally=h.team[index]
  if(card.target==='ally'&&!ally.hp)throw Error('Neplatný cieľ')
@@ -17,14 +18,14 @@ function playReserve(s,card,index,intent,combat){
   h={...h,pile}
   parts=[{type:'draw',amount:1}]
  }else if(key==='Oracle-1'){
-  parts=[{type:'hit',amount:value+(h.round.triggered.includes('oracle')?3:0)}]
+  parts=[{type:'hit',amount:value+combo(h.round.triggered.includes('oracle')?3:0)}]
  }else if(key==='Oracle-2'){
   parts=h.team.filter(t=>t.hp).map(t=>({type:'shield',target:t.id,amount:value}))
   parts.push({type:'draw',amount:1})
  }else if(key==='Hex-0'){
   parts=[{type:'hit',amount:value},{type:'curse',amount:params.turns}]
  }else if(key==='Hex-2'){
-  parts=[{type:'hit',amount:value,pierce:h.turn<=h.curseUntil}]
+  parts=[{type:'hit',amount:value,pierce:h.turn<=h.curseUntil&&(!h.ward||!!combat?.crystal||!!combo(1))}]
  }else if(key==='Aurora-0'){
   parts=[{type:ally.hp===ally.max?'shield':'heal',target:ally.id,amount:value}]
  }else if(key==='Aurora-1'){
@@ -54,7 +55,7 @@ function playReserve(s,card,index,intent,combat){
   }))
  }else if(key==='Nexus-2'){
   const allies=h.team.filter(t=>t.hp&&t.id!==card.heroId&&t.shield)
-  parts=[{type:'hit',amount:value+params.perAlly*allies.length}]
+  parts=[{type:'hit',amount:value+combo(params.perAlly*allies.length)}]
  }else if(key==='Nox-0'){
   parts=[{type:'hit',amount:value,pierce:true}]
  }else if(key==='Nox-1'){

@@ -196,6 +196,7 @@ export function canUseUltimate(s,id){
 // Pure transition: preview by retaining state, confirm by using the result.
 // Read targets and resources again at confirmation, never from a cached preview.
 export function ultimate(state,id,combat={}){
+ const combo=combat.combo??(n=>n)
  const strike=combat.strike??hit
  requireState(canUseUltimate(state,id),'Ulti nie je dostupná')
  const s=structuredClone(state),r=s.round,team=living(s)
@@ -205,7 +206,7 @@ export function ultimate(state,id,combat={}){
  switch(id){
   case 'chronos':{
    const allies=Object.keys(r.played).filter(actor=>actor!==id)
-   strike(s,14+4*allies.length)
+   strike(s,14+combo(4*allies.length))
    break
   }
   case 'aegis':
@@ -223,7 +224,7 @@ export function ultimate(state,id,combat={}){
   case 'oracle':draw(s,2,true);break
   case 'hex':
    strike(s,10)
-   if(s.boss&&s.turn<=s.curseUntil)strike(s,Math.floor(s.lastAttack/2))
+   if(s.boss&&s.turn<=s.curseUntil)strike(s,combo(Math.floor(s.lastAttack/2)))
    break
   case 'aurora':
    for(const h of team)heal(h,5)
