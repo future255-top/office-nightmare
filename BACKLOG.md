@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Po prvých pokusoch preveriť opakovania Keepera a zranenia vrátane zmien zostavy a odmeny po prehre. Oddeliť opakovanie rovnakých krokov od novej voľby. Po odovzdaní B6 najprv preveriť spoločnú identitu kampane, obnovu pokusu a odmeny s fragmentmi.
+**Ďalej B8.1 · Párované meranie stratégií.** Porovnať priechody bez voliteľného zbierania s meraním zo spoločných vstupov do bojov 3 až 10. Po odovzdaní B6 preveriť identitu kampane, obnovu a odmeny.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -242,6 +242,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.2d · Vplyv odmeny na súboj s Keeperom](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom) · Pri pôvodnej trojici a priemernej stratégii malo Zastupovanie namiesto Záložnej kópie 245 výhier z 300. Záložná kópia II ich mala 62. Výsledok platí pre túto zostavu a spôsob hrania.
 
 [B8.2e · Načasovanie ulti proti Keeperovi](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi) · V 2 100 prvých pokusoch bolo 1 831 použití ulti. Pri rovnakých rozhodnutiach by druhá ulti bola dostupná v 1 800 bojoch, z toho v 1 797 ešte pred posledným ťahom.
+
+[B8.2f · Opakovanie Keepera a zranenia](docs/AUDIT_21.md#b82f--opakovanie-keepera-a-zranenia) · Zo 233 prehier pomohla zmena taktiky na obrancu 147-krát, Elixir namiesto Ember 149-krát a Zastupovanie namiesto Záložnej kópie 188-krát. Rovnaké kroky zopakovali prehru vo všetkých prípadoch.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

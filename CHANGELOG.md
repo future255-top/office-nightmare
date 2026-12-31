@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.2f · Opakovanie Keepera a zranenia
+
+- Zo 233 prehier pomohla zmena taktiky na obrancu 147-krát, Elixir namiesto Ember 149-krát a Zastupovanie namiesto Záložnej kópie 188-krát. Rovnaké kroky zopakovali prehru vo všetkých prípadoch.
+- [Kontrola](docs/AUDIT_21.md#b82f--opakovanie-keepera-a-zranenia) · Prešlo 106/106 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2e · Načasovanie ulti proti Keeperovi
 
 - V 2 100 prvých pokusoch bolo 1 831 použití ulti. Pri rovnakých rozhodnutiach by druhá ulti bola dostupná v 1 800 bojoch, z toho v 1 797 ešte pred posledným ťahom.

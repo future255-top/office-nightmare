@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2f · Opakovanie Keepera a zranenia
+
+[Východisko 43f7ef22](https://github.com/future255-top/office-nightmare/commit/43f7ef2260c424f8f228f72336c538d2108e4dcc) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-keeper-retries-43f7ef22) · [Audit](docs/AUDIT_21.md#b82f--opakovanie-keepera-a-zranenia)
+
+- Zo 233 prehier pomohla zmena taktiky na obrancu 147-krát, Elixir namiesto Ember 149-krát a Zastupovanie namiesto Záložnej kópie 188-krát. Rovnaké kroky zopakovali prehru vo všetkých prípadoch.
+- Prešlo 106/106 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2e · Načasovanie ulti proti Keeperovi
 
 [Východisko d8b4d935](https://github.com/future255-top/office-nightmare/commit/d8b4d93571e5e72b5271dafcf4ca2775b457825f) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-keeper-ulti-d8b4d935) · [Audit](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi)

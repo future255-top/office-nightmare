@@ -1999,6 +1999,18 @@ Samostatná kontrola cez v21 potvrdila počty použití, dobití a príležitost
 
 Prešlo 944/944 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2f · Opakovanie Keepera a zranenia
+
+Zo 233 prehier pomohla zmena taktiky na obrancu 147-krát, Elixir namiesto Ember 149-krát a Zastupovanie namiesto Záložnej kópie 188-krát. Rovnaké kroky zopakovali prehru vo všetkých prípadoch.
+
+[Meranie a tabuľky](simulations/b8-paired/RETRY.md) · [Druhé pokusy](simulations/b8-paired/retry.json) · [Zranenia](simulations/b8-paired/retry-injuries.json)
+
+Každá zmena vychádza z rovnakej prvej prehry, vždy na samostatnej vetve. Overená je obnova cez B5 a B7. Zmenu odmeny po prehre sme v jadre v21 kontrolovali novým výberom po pôvodnej výhre nad Hydrou. Hrateľné vydanie túto revíziu ešte neponúka.
+
+V samostatnej záťažovej vzorke 1 000 rozdaní postúpilo po obmedzenej hre 200 tímov. Pri rovnakom tíme, odmene a poradí kariet bolo po bežnej Hydre 59 výhier nad Keeperom a po obmedzenej 17. Všetkých 82 dvojíc s dvoma padlými vyžadovalo presun štyroch HP. Meranie zahŕňa rozdiely v HP aj zraneniach.
+
+Prešlo 106/106 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
