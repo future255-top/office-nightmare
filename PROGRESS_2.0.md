@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4d1 · Predpoveď útokov Query Architecta
+
+[Východisko 057df873](https://github.com/future255-top/office-nightmare/commit/057df8739792a7118de2c41633499c8e1c01ef4a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74d1-forecast-057df873) · [Kontrola](docs/AUDIT_21.md#b74d1--predpoveď-útokov-query-architecta)
+
+- Pri piatom bossovi možno preveriť následok jednej akcie a okamžitého ukončenia ťahu. Predpoveď rozlíši zablokovanie DELETE, liečenie pri ROLLBACK aj zásah dvoch hrdinov pri INNER JOIN.
+- V 11 824 súbojoch sa zhodovalo všetkých 163 810 odpovedí a 1 674 ukončení pred odpoveďou. Prešlo 739/739 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Aktívny plán ostáva 16/52. Ďalší krok určuje [B7](BACKLOG.md#b7). Testy v Node.js, bez zmien hráčskeho profilu a bez nasadenia.
+
 ## 2026-12-31 · B7.4f · Výhra nad Query Architectom
 
 [Východisko dc8c55c6](https://github.com/future255-top/office-nightmare/commit/dc8c55c66f1029045b20d317ed6f9d16bce768ea) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74f-query-dc8c55c6) · [Pravidlá](docs/BALANS_2.0.md#b74f) · [Audit](docs/AUDIT_21.md#b74f--výhra-nad-query-architectom)

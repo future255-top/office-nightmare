@@ -1197,6 +1197,24 @@ node docs/simulations/b7-query-win-check.mjs
 
 Zhodovalo sa 1 751 výhier na siedmich trasách. Prešlo 735/735 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.4d1 · Predpoveď útokov Query Architecta
+
+[Výpočet](simulations/b7-query-forecast.mjs) · [Testy](simulations/b7-query-forecast.test.mjs) · [Kontrola](simulations/b7-query-forecast-check.mjs)
+
+[Spoločný výpočet](simulations/b7-model-forecast.mjs) používa existujúci krok boja aj pre Dashboard Colossa. Pri `forecastQuery(state,move)` je akcia voliteľná. Výstup oddeľuje zásah, následné liečenie a ďalšie avízo. Ukáže veľkosť ďalšej ruky bez odhalenia doberaných kariet. Cenu nasledujúceho ťahu ani avízo po konci súboja neponúka.
+
+V rovnakej vzorke ako pri B7.4d sme skontrolovali straty HP, štíty, horenie a odrazy samostatným výpočtom. Predpoveď po poslednej akcii pred koncom každého ťahu súhlasila aj so stavom po jeho odohraní. V 20 416 prípadoch tím zabránil odobratiu karty, v 30 519 sa ruka zmenšila. Pri ROLLBACK sme zachytili 27 066 liečení a 10 493 prerušení. Na rozdaní 47 od 19. ťahu prešli oddelene výhra, prehra a remíza.
+
+Po vyčlenení spoločného výpočtu sa zhodovalo aj 99 582 odpovedí Dashboard Colossa v 6 966 súbojoch. Na zopakovanie použi `node docs/simulations/b7-dashboard-forecast-check.mjs --whole`.
+
+V 11 824 súbojoch sa zhodovalo všetkých 163 810 odpovedí a 1 674 ukončení pred odpoveďou. Prešlo 739/739 testov simulátora, 198/198 testov hry a tri kontroly kampane. Výsledky sa týkajú simulátora. Hrateľná verzia ostáva bez zmien.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-query-forecast.test.mjs
+node docs/simulations/b7-query-forecast-check.mjs
+```
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

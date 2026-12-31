@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4d1 · Predpoveď útokov Query Architecta
+
+- Pri piatom bossovi možno preveriť následok jednej akcie a okamžitého ukončenia ťahu. Predpoveď rozlíši zablokovanie DELETE, liečenie pri ROLLBACK aj zásah dvoch hrdinov pri INNER JOIN.
+- [Overenie](docs/AUDIT_21.md#b74d1--predpoveď-útokov-query-architecta) · V 11 824 súbojoch sa zhodovalo všetkých 163 810 odpovedí a 1 674 ukončení pred odpoveďou. Bez nasadenia.
+
 ## 2026-12-31 · B7.4f · Výhra nad Query Architectom
 
 - Piata odmena patrí účastníkom posledného víťazného pokusu, ktorí pokračujú v ďalšom boji. Vyradení oddychujú.
