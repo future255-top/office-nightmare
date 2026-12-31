@@ -1569,6 +1569,18 @@ Na rozdaní 47 po zahraní `a` v prvom ťahu a vynechaní druhého sa pri porad�
 
 Prešlo 16 944 prvých cyklov a 50 832 odpovedí bossa. Prešlo 833/833 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.7b1 · Pamäť posledných dvoch schopností
+
+Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba.
+
+[Náhľad](simulations/b7-auditor-history.mjs) · [Testy](simulations/b7-auditor-history.test.mjs) · [Dávka](simulations/b7-auditor-history-check.mjs)
+
+`inspectHand` prepočíta legálne voľby z aktuálnej ruky a energie. `inspectAbility` oddelí opakovanie od prírastku zistení. Schopnosť z predošlého ťahu môže byť prvou rôznou schopnosťou v tomto ťahu. Po dosiahnutí limitu troch zistení sa ďalšie opakovanie stále rozpozná. Pri rozhodujúcom údere už náhľad nehlási čakajúci útok. Výstup neobsahuje poradie ďalšieho rozdania.
+
+`node docs/simulations/b7-auditor-history-check.mjs` preveril na 446 rukách s pripravenou dvojicou kľúčov a nabitou ulti 13 974 možností. Z toho bolo 4 014 možností ulti, 4 092 opakovaní a 1 364 opakovaní pri plnom limite. Ide o cielenú kontrolu hraníc, skutočný priebeh boja má vlastný záznam.
+
+Prešlo 836/836 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

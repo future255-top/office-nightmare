@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7b1 · Pamäť posledných dvoch schopností
+
+[Východisko ed2cbc9b](https://github.com/future255-top/office-nightmare/commit/ed2cbc9b5c8802f2906e6065cd769963d685327a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77b1-auditor-ed2cbc9b) · [Audit](docs/AUDIT_21.md#b77b1--pamäť-posledných-dvoch-schopností)
+
+- Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba.
+- Prešlo 836/836 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7d](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.7c · Prvý cyklus Grand Auditora
 
 [Východisko df32e187](https://github.com/future255-top/office-nightmare/commit/df32e187ead0a92a293183b4f274476502a1efd0) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77c-auditor-df32e187) · [Pravidlá](docs/BALANS_2.0.md#b77c) · [Audit](docs/AUDIT_21.md#b77c--prvý-cyklus-grand-auditora)

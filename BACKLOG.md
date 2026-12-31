@@ -172,6 +172,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.7c · Prvý cyklus Grand Auditora](docs/AUDIT_21.md#b77c--prvý-cyklus-grand-auditora) prehrá všetky tri útoky auditu, odstránenie štítov a zosilnenie Záverečnej správy.
 
+[B7.7b1 · Pamäť posledných dvoch schopností](docs/AUDIT_21.md#b77b1--pamäť-posledných-dvoch-schopností) · Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba.
+
 **Ďalej B7.7d · Celý súboj s Grand Auditorom.** Preveriť fázu pri 84 HP, opakované kontroly, limit troch zistení, náhľady a všetky tri výsledky.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

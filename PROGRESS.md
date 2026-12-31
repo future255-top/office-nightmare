@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7b1 · Pamäť posledných dvoch schopností
+
+Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba. [Podrobnosti](docs/AUDIT_21.md#b77b1--pamäť-posledných-dvoch-schopností)
+
+Prešlo 836/836 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.7d](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.7c · Prvý cyklus Grand Auditora
 
 [Simulátor](docs/AUDIT_21.md#b77c--prvý-cyklus-grand-auditora) prehrá všetky tri útoky auditu, odstránenie štítov a zosilnenie Záverečnej správy.

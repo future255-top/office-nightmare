@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7b1 · Pamäť posledných dvoch schopností
+
+- Pri každej dostupnej akcii simulátor ukáže, či zopakuje jednu z posledných dvoch schopností, či pribudne zistenie a koľko rôznych schopností ešte chýba.
+- [Kontrola](docs/AUDIT_21.md#b77b1--pamäť-posledných-dvoch-schopností) · Prešlo 836/836 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7c · Prvý cyklus Grand Auditora
 
 - Tri rôzne schopnosti ochránia štíty pred odobratím. Po správe sa zistenia vynulujú a posledné dve schopnosti ostanú v histórii.
