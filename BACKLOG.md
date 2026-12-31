@@ -222,6 +222,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 [B7.9d1 · Poradie obrany pri Druhých dverách](docs/AUDIT_21.md#b79d1--poradie-obrany-pri-druhých-dverách) · Náhľad porovná obranu tímom a jednotlivými hrdinami, aj keď kartu či ulti zahráme pred výberom obrany alebo po ňom.
 
+[B7.9e1 · Náhľad finále po obnovení pokusu](docs/AUDIT_21.md#b79e1--náhľad-finále-po-obnovení-pokusu) · Po obnovení pokusu vychádza náhľad z potvrdených krokov. Zohľadní aj ďalšie cykly po Druhých dverách a po zmene zostavy ponúkne akcie nového tímu.
+
 - [x] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča. Pre [spoločný ťah](docs/simulations/b4-bridge.test.mjs) používať `resolveBossTurn`. Nepúšťať na rovnakom výsledku ďalší `endTurn`. Doplniť spracovanie kariet a osobitných akcií podľa [vstupov B4](docs/simulations/b4/ODOVZDANIE.md).
 - [x] **B7.2** Simulovať celých desať bossov, sedem rôznych záchran a prenášanie všetkých stavov vrátane alternatívnych rozhodnutí po prehre.
 

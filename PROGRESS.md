@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9e1 · Náhľad finále po obnovení pokusu
+
+Po obnovení pokusu vychádza náhľad z potvrdených krokov. Zohľadní aj ďalšie cykly po Druhých dverách a po zmene zostavy ponúkne akcie nového tímu. [Podrobnosti](docs/AUDIT_21.md#b79e1--náhľad-finále-po-obnovení-pokusu)
+
+Prešlo 926/926 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B7.9d1 · Poradie obrany pri Druhých dverách
 
 Náhľad porovná obranu tímom a jednotlivými hrdinami, aj keď kartu či ulti zahráme pred výberom obrany alebo po ňom. [Podrobnosti](docs/AUDIT_21.md#b79d1--poradie-obrany-pri-druhých-dverách)

@@ -1869,6 +1869,20 @@ Z každej trinástej štartovej možnosti vznikla vzorka 365 pokusov. Pri rovnak
 
 Prešlo 202/202 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.9e1 · Náhľad finále po obnovení pokusu
+
+Po obnovení pokusu vychádza náhľad z potvrdených krokov. Zohľadní aj ďalšie cykly po Druhých dverách a po zmene zostavy ponúkne akcie nového tímu.
+
+[Náhľad](simulations/b7-corporate-plan.mjs) · [Testy](simulations/b7-corporate-plan.test.mjs) · [Celý priebeh](simulations/b7-corporate-plan-check.mjs)
+
+`corporatePlan(record)` prehrá históriu pokusu raz. Doplní porovnanie kariet o aktuálny cieľ, riziko pri poslednej energii, prerušenie protokolu alebo možnosti obrany pri dverách. Výpočet rizika a protokolu už pokrýva aj ďalšie cykly oboch fáz. `confirmCorporateMove` stále prijme iba jeden krok. Po ňom treba vyhodnotiť aktuálny stav znova. Pri prehre, výzve a uzatváraní výhry je náhľad bez dostupných akcií.
+
+Na rozdaní 47 sme prešli spoločnú cestu po 29. ťah a všetky tri konce. V 126 krokoch sa náhľad zhodoval s `corporateTurn` a opakované potvrdenie bolo vždy odmietnuté. Jednotlivé kroky aj hromadné prehratie vrátili rovnakú históriu pokusov. Po výhre súhlasili aj záverečné HP pred obnovou. Overili sme aj zmenu zostavy, návrat z deviatej výzvy a obe poradia Úkrytu. Opakovanie merania z B7.9c1 zachovalo výsledok v 250 prvých cykloch.
+
+V samostatnej kópii s 44 súbormi simulátora z [B6](https://github.com/future255-top/office-nightmare/tree/8d0faa3fce510219755581b86d094739b16b3699/docs/simulations/b6) prešlo 1 299 z 1 299 testov vrátane spoločného základu. Vetva B6 zostala samostatná. Prevzatie fragmentov a overenie spoločného zápisu ešte čakajú na odovzdanie.
+
+Prešlo 926/926 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
