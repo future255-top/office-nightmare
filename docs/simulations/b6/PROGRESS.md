@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 1. 1. 2027 · B6.2i · Hallucination Engine
+
+Overených 27/30 výziev. Hráč rozozná jednu aj dve kópie, zmení naučený útok a zaplatí príplatok pred ďalšou kartou.
+
+Prešlo 6/6 cielených skúšok, 379/379 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.2j · Corporate Nightmare.
+
 ## 31. 12. 2026 · B6.2h overené v simulátore
 
 Hotových je 24 z 30 dobrovoľných výziev. Grand Auditor si pamätá dve schopnosti aj po uzavretí správy. Pri pevnom rozdaní tím splnil všetky tri výzvy v dvanástich kolách bez fragmentov. Aegis zostali 3 HP, Chronosovi 20 a Ember 16.

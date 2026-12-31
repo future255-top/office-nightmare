@@ -12,6 +12,8 @@ import {sasChallenges, evaluateSas} from './sas-challenges.mjs'
 import {meetingChallenges, evaluateMeeting} from './meeting-challenges.mjs'
 import {auditorChallenges, evaluateAuditor} from './auditor-challenges.mjs'
 
+import {hallucinationChallenges, evaluateHallucination} from './hallucination-challenges.mjs'
+
 const rules = new Map([
   ['hydra', {goals: hydraChallenges, evaluate: evaluateHydra}],
   ['keeper', {goals: keeperChallenges, evaluate: evaluateKeeper}],
@@ -20,7 +22,8 @@ const rules = new Map([
   ['query', {goals: queryChallenges, evaluate: evaluateQuery}],
   ['sas', {goals: sasChallenges, evaluate: evaluateSas}],
   ['meeting', {goals: meetingChallenges, evaluate: evaluateMeeting}],
-  ['auditor', {goals: auditorChallenges, evaluate: evaluateAuditor}]
+  ['auditor', {goals: auditorChallenges, evaluate: evaluateAuditor}],
+  ['hallucination', {goals: hallucinationChallenges, evaluate: evaluateHallucination}]
 ])
 const owners = new Map([...rules].flatMap(([boss, rule]) => rule.goals.map(g => [g.id, boss])))
 const validId = id => typeof id === 'string' && id.length > 0 && id.trim() === id

@@ -1,5 +1,15 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.2i · Hallucination Engine
+
+[Vstup 8d0faa3f](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2i-8d0faa3f)
+
+[Výzvy](hallucination-challenges.mjs) použijú záznam `effects.actions` s vlastníkmi, kľúčmi a `extra` každej bežnej karty. Pri zrkadle treba aj `effects.puzzle` s pôvodnými kľúčmi a pozíciami vlastníkov, rozložením, sekundou a označením. B4 znovu vypočíta len rozpoznanie a avízo. SAS môže príplatok zrušiť, vtedy sa platba neráta. Pracovné alternatívy `hallucinationRule` sú druhá, najlacnejšia alebo posledná karta navrch pred opakovaním dobratia. Počet sa nemení.
+
+V [pevnom rozdaní](late-fixtures.mjs) ostali po 15 ťahoch bez fragmentov 2, 8 a 1 HP. Kontrola používa B3 a B4 s priamo určeným poradím kariet a účinkov, nie generátor kampane. Kontroly hraníc so zadanými HP sú samostatné.
+
+Prešlo 6/6 cielených skúšok, 379/379 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.2j · Corporate Nightmare.
+
 ## B6.2h · Grand Auditor · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [f936da531644a38551dcad04f54c09fc02978bb0](https://github.com/future255-top/office-nightmare/commit/f936da531644a38551dcad04f54c09fc02978bb0). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2h-f936da53). S GitHubom súhlasilo všetkých 46 miestnych súborov. Vstupných 362 testov prešlo.

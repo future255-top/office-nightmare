@@ -1,3 +1,5 @@
+import {capture} from './late-evidence.mjs'
+import {hallucinationChallenges, reorderDraw} from './hallucination-challenges.mjs'
 // B6.1 · Offline rules. The ledger lasts a campaign, the trigger a single fight.
 import {cards} from '../b2-cards.mjs'
 import {begin, limits, resolveBossTurn, resolveCard, ultimate} from '../b3-abilities.mjs'
@@ -673,6 +675,9 @@ function resolveImpact(heroes, fragments, model, opening, effects = {}, next, st
       weak: opening.weak ?? false, weakPower: effects.weakPower ?? 3, redirect: effects.redirect ?? null
     }
   }
+  if (state && model.hallucination && step.result.strike && (effects.actions || effects.puzzle)) {
+    step.evidence = capture(heroes, opening, effects)
+  }
   return {...step, activations}
 }
 
@@ -689,7 +694,8 @@ function checkedSetup(setup) {
   const options = claimedOptions(setup, selected)
   if (options.length) identity.options = options
   for (const [field, goals] of [['dashboardRule', dashboardChallenges], ['queryRule', queryChallenges],
-    ['sasRule', sasChallenges], ['meetingRule', meetingChallenges], ['auditorRule', auditorChallenges]]) {
+    ['sasRule', sasChallenges], ['meetingRule', meetingChallenges], ['auditorRule', auditorChallenges],
+    ['hallucinationRule', hallucinationChallenges]]) {
     if (setup[field] === undefined) continue
     const goal = goals.find(g => g.rule === setup[field])
     if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable fragment rule')
@@ -786,7 +792,7 @@ function checkLoadoutBattle(setup, battle) {
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
       state.bossId !== bossId || state.capacity !== capacity ||
       state.dashboardRule !== dashboardRule || state.queryRule !== queryRule || state.sasRule !== sasRule ||
-      state.meetingRule !== meetingRule || state.auditorRule !== auditorRule ||
+      state.hallucinationRule !== setup.hallucinationRule || state.meetingRule !== meetingRule || state.auditorRule !== auditorRule ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
       ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
@@ -857,6 +863,7 @@ export function repeatLoadoutDraw(setup, battle, request, effects = {}) {
   if (typeof count === 'string') return {reason: count, count: 0, step: null}
   if (!request.confirmed) return {reason: 'preview', count, step: null}
   const step = structuredClone(battle)
+  reorderDraw(step.heroes.pile, step.state.hallucinationRule)
   step.activations = [applyRepeat(step.heroes, step.state.fragments[index], count)]
   return {reason: 'repeated', count, step}
 }

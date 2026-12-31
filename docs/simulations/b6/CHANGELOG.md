@@ -1,5 +1,9 @@
 # B6 · História zmien
 
+## 1. 1. 2027 · B6.2i · Hallucination Engine
+
+- Overených 27/30 výziev. Hráč rozozná jednu aj dve kópie, zmení naučený útok a zaplatí príplatok pred ďalšou kartou.
+
 ## 31. 12. 2026 · B6.2h
 
 - [Grand Auditor](auditor-challenges.mjs) overuje poradie schopností aj cez hranicu správy a odlišuje odobratý štít od bloku. Odmeny menia rozdelenie štítu za tretiu rôznu schopnosť.
