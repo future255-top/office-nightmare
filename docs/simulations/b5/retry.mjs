@@ -69,22 +69,41 @@ function snapshot(economy, battle, board) {
   return {battle, board, deck, max: team.map(id => maxHp[id]), points: economy.points}
 }
 
+// B5.3c · The campaign stays on its failed attempt during a visit.
+// A sparse simulation may have skipped a boss. Only actual wins count.
+const away = ['menu', 'challenges', 'challenge']
+const routes = {
+  menu: ['lost', 'challenges', 'challenge'],
+  challenges: ['lost', 'challenge'],
+  select: ['challenges'],
+  resume: away
+}
+const defeated = state => state.economy.wins.map(w => w.boss).filter(b => b < state.entry.battle.boss)
+
 // Catch accidental damage to the JSON checkpoint, including opaque boss
 // fields supplied by the battle simulator. This is not authentication.
-function checksum({phase, attempt, economy, entry, origin}) {
+function checksum({phase, attempt, economy, entry, origin, visit, selected}) {
   const parts = [phase, attempt, economy, entry]
-  if (origin) parts.push(origin) // Keep B5.3a checkpoints readable.
+  if (origin) parts.push(origin) // Keep B5.3a and B5.3b checkpoints readable.
+  if (visit) parts.push({visit, selected})
   return crc32(JSON.stringify(parts))
 }
 
 function valid(state) {
   const keys = ['phase', 'attempt', 'economy', 'entry', 'check']
   if (state?.origin) keys.push('origin')
+  if (away.includes(state?.phase) || state?.visit !== undefined) {
+    if (!positive(state?.visit) || state.phase === 'active') return false
+    keys.push('visit')
+  }
+  if (state?.phase === 'challenge') keys.push('selected')
   if (!fields(state, keys) ||
-      !['active', 'lost'].includes(state.phase) || !positive(state.attempt) || !state.entry) return false
+      !['active', 'lost', ...away].includes(state.phase) || !positive(state.attempt) || !state.entry) return false
   try {
     const {battle, board} = state.entry
     if (state.check !== checksum(state) || !equal(state.entry, snapshot(state.economy, battle, board))) return false
+    if (state.phase === 'challenges' && !defeated(state).length) return false
+    if (state.phase === 'challenge' && !defeated(state).includes(state.selected)) return false
     if (!state.origin) return true
     const {economy, board: first} = state.origin
     return fields(state.origin, ['economy', 'board']) && state.attempt > 1 &&
@@ -98,7 +117,44 @@ function valid(state) {
 function ticket(state) {
   const {campaignNo, boss, seed} = state.entry.battle
   // Bind the action to this precise team and reward, even on the same seed.
-  return {campaignNo, boss, seed, attempt: state.attempt, check: state.check}
+  const id = {campaignNo, boss, seed, attempt: state.attempt, check: state.check}
+  if (state.visit) id.visit = state.visit
+  return id
+}
+
+// Rebuild the view and current ticket from a JSON checkpoint alone.
+// B6 gets only a campaign number and boss ID, never a writable ledger.
+function pauseView(state) {
+  const result = {phase: state.phase, ticket: ticket(state)}
+  if (state.phase === 'challenges') result.bosses = defeated(state)
+  if (state.phase === 'challenge') {
+    result.challenge = {campaignNo: state.economy.campaignNo, boss: state.selected}
+  }
+  return result
+}
+
+export function readPause(state) {
+  return valid(state) && state.phase !== 'active' ? pauseView(state) : null
+}
+
+function navigate(next, {type, boss}, skip) {
+  if (!routes[type].includes(next.phase)) return skip('wrong-phase')
+  if (type === 'challenges' && !defeated(next).length) return skip('no-challenges')
+  if (type === 'select' && !defeated(next).includes(boss)) return skip('unavailable-boss')
+  const visit = (next.visit ?? 0) + 1
+  if (!positive(visit)) return skip('visit-limit')
+  // Reopening the same screen must not reactivate an old selection,
+  // resume, revision or retry. Only a genuine restart advances attempt.
+  next.visit = visit
+  delete next.selected
+  if (type === 'select') {
+    next.phase = 'challenge'
+    next.selected = boss
+  } else {
+    next.phase = type === 'resume' ? 'lost' : type
+  }
+  next.check = checksum(next)
+  return {state: next, result: pauseView(next), reason: type === 'resume' ? 'resumed' : next.phase}
 }
 
 function playable(state, reason) {
@@ -133,9 +189,13 @@ export function stepAttempt(state, action, report) {
   if (!valid(state)) return invalid('invalid-state')
   const next = structuredClone(state)
   const skip = reason => ({state: next, result: null, reason})
-  if (!fields(action, ['type', 'ticket']) || !['loss', 'draw', 'win', 'retry'].includes(action.type) ||
+  const keys = action?.type === 'select' ? ['type', 'ticket', 'boss'] : ['type', 'ticket']
+  if (!fields(action, keys) || typeof action.type !== 'string' ||
       (action.type !== 'win' && report !== undefined)) return skip('invalid-action')
+  const navigation = Object.hasOwn(routes, action.type)
+  if (!navigation && !['loss', 'draw', 'win', 'retry'].includes(action.type)) return skip('invalid-action')
   if (!equal(action.ticket, ticket(next))) return skip('stale-attempt')
+  if (navigation) return navigate(next, action, skip)
   const required = action.type === 'retry' ? 'lost' : 'active'
   if (next.phase !== required) return skip('wrong-phase')
 
@@ -154,6 +214,7 @@ export function stepAttempt(state, action, report) {
   // A draw restarts immediately as in v21. A loss waits for an explicit retry.
   if (!positive(next.attempt + 1)) return skip('attempt-limit')
   next.phase = 'active'
+  delete next.visit
   next.attempt++
   return playable(next, action.type === 'draw' ? 'draw' : 'retried')
 }

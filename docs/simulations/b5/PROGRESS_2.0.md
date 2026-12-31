@@ -1,5 +1,59 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.3c · Návrat z menu a výziev
+
+Na vetve `b5-economy` bol vstup [47c95d806fe1daee72264b4abf62e0c1050fdebc](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc). Pred úpravami ukazovala [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-3c-47c95d80) na rovnaký commit. Kontrolné súčty všetkých 82 lokálnych súborov súhlasili s GitHubom. Vstupné kontroly prešli pri 89 testoch B5, 91 testoch B1 až B4 a kampani v21.
+
+[Voľby po prehre](../../BALANS_2.0.md#po-prehre) · [Model](retry.mjs) · [Testy](navigation.test.mjs) · [Kampaň v21](../../../v2/campaign/path.mjs) · [Odovzdanie](ODOVZDANIE.md)
+
+### Priebeh
+
+Po prehre sa v `stepAttempt` dá otvoriť `menu` alebo `challenges`. Výber `select` vyžaduje číslo skutočne porazeného bossa pred aktuálnym bojom. Ak v zázname chýba výhra, samotné číslo aktuálneho bossa ju nenahrádza. Pri prvej Hydre vráti výber dôvod `no-challenges` a pokus ostáva zachovaný.
+
+Pracovné rozhodnutie pre simulátor je, že `resume` obnoví voľbu po prehre. Pokus sa spustí až po `retry` alebo potvrdení cez `reviseAttempt`. Počas návštevy sú výsledky bojov, nákupy aj zmeny zostavy hlavnej kampane zablokované. B6 dostane v `result.challenge` iba číslo kampane a bossa. B5 neprijíma pri návrate žiadne ďalšie údaje.
+
+Príklad pre `lost` po prehre s Keeperom, keď už je Hydra porazená.
+
+```js
+import {stepAttempt, readPause} from './retry.mjs'
+
+const list = stepAttempt(lost.state, {type: 'challenges', ticket: lost.result.ticket})
+const visit = stepAttempt(list.state, {type: 'select', boss: 1, ticket: list.result.ticket})
+const saved = JSON.parse(JSON.stringify(visit.state))
+const view = readPause(saved)
+const back = stepAttempt(saved, {type: 'resume', ticket: view.ticket})
+const again = stepAttempt(back.state, {type: 'retry', ticket: back.result.ticket})
+```
+
+Každý prechod zmení číslo návštevy `visit` a kontrolný súčet. Opätovné otvorenie rovnakého výberu neprijme staré potvrdenie. Počet pokusov zostáva počas návštevy rovnaký. Kontrola vyžaduje vždy posledný vrátený stav. CRC32 odhalí náhodné poškodenie, ale sama nedokáže rozpoznať nahradenie celého stavu staršou platnou kópiou. Simulátor nepracuje s hráčskym úložiskom.
+
+### Merania
+
+| Skúška | Výsledok |
+|---|---|
+| Hydra na rozdaní 47 | Sedem trás. Návrat z menu a následné opakovanie obnovili rovnaký prvý ťah ako v21. Žiadny skorší boss nebol dostupný. |
+| Keeper na rozdaniach 47, 1027, 1028 | 391/391 zhodných vstupov po návšteve menu, výbere Hydry a návrate. Z toho 207 vylepšení II a 184 výmen. Celý vstup aj ekonomika súhlasili s priamym opakovaním B5. Prvý ťah súhlasil s opakovaním v21 po obnove z pamäte. |
+| Zmenená zostava na 1028 | Po desiatich cykloch cez výzvy, Hydru a menu zostal druhý pokus s 24 / 15 / 32 HP, cieľom a Podpisom v treťom slote. Návrat k pôvodnej zostave obnovil 32 / 15 / 14 HP aj pôvodné náklady. |
+| Výmena na 1027 | Po prehre s `+g` a návrate z výberu Hydry bolo možné zmeniť odmenu na `*g` a vyhrať s rovnakou stratégiou `plan`. Zostal jediný nárok z Hydry a jediná výhra nad Keeperom. |
+| Osem modelových kampaní | Okamžitá voľba a tri pravidlá šetrenia, každé s liečením alebo II na všetkých troch zastávkach. V každej kampani prešlo 45 výberov skoršieho bossa, spolu 360. Po desiatich dodaných výhrach zostalo 6 bežných volieb alebo pri šetrení 12 bodov. |
+| Opakované rušenie | Pri všetkých troch pravidlách ostal po zrušení druhého nákupu jeden bod aj po troch ďalších prechodoch cez menu, výber výziev a úpravu. Prvý nákup zostal zaplatený. |
+| Chybné vstupy | Model odmietol cudziu kampaň, oneskorené aj dvojité potvrdenia, neprístupného bossa, dodané HP, body a výsledok výzvy. Poškodená návšteva neotvorila nový pokus. |
+
+V21 poskytuje referenčný priebeh cez `saveTurn`, `writeSave`, `readSave` a `retryRun` pri skutočnej prehre vyvolanej ukončovaním ťahov. Testy použili dočasnú mapu v pamäti. Samotný výber výziev je rozšírením B5. Pre ďalšie stretnutia boli dodané umelé prvé ťahy a výsledky. Úspešnosť hráčov, plnenie výziev a ich odmeny sa tu nemerali.
+
+| Príkaz z koreňa v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/navigation.test.mjs` | 9/9 nových skúšok |
+| `node --test docs/simulations/b5/*.test.mjs` | 98/98 vrátane nových skúšok |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 na tejto vetve |
+| `node --test docs/simulations/b[1234]-*.test.mjs docs/simulations/b5/*.test.mjs` | 189/189 v spoločnom behu |
+| `node v2/campaign/test.mjs` | PASS pre 10 profilov, 16 živých kariet, 7 trás, 108 variantov prvej voľby, oba boje, druhú odmenu, uloženia, Q0.1 a Q0.2 |
+
+### Stav pri odovzdaní
+
+Miestny plán B5 sa posunul z 8/9 na 9/9 podblokov. B5.1, B5.2 aj B5.3 sú na tejto vetve overené v simulátore. Koreňový plán na vstupnom SHA bez archívu uvádza Q0 3/3, B1 až B10 7/20 a Q1 až Q14 0/27. Je to snímka pri oddelenom vývoji B5. Novšie zmeny iných vetiev sem nevstupujú. Celkový stav hry a prevzatie B5 vyhodnotí hlavný chat nad spoločnou vetvou. Žiadne nasadenie.
+
+
 ## 31. 12. 2026 · B5.3b · Medzičas a zmena zostavy po prehre
 
 Vetva `b5-economy` aj [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-3b-ca279c96) pred zásahom ukazovali na [ca279c96c625a38f0ff740e6e12c3f19a14fd3d4](https://github.com/future255-top/office-nightmare/commit/ca279c96c625a38f0ff740e6e12c3f19a14fd3d4). Všetkých 80 súborov pracovnej kópie sa podľa kontrolných súčtov zhodovalo so stromom GitHubu. B5.3a prešiel pred úpravou 76 skúškami.

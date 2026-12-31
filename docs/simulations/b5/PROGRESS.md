@@ -1,5 +1,14 @@
 # B5 · Postup simulácie Medzičasu
 
+## 31. 12. 2026 · B5.3c overený na vetve `b5-economy`
+
+**B5 má všetkých 9 podblokov pripravených na prevzatie.** [Odovzdanie hlavnému agentovi](ODOVZDANIE.md) · [Merania](PROGRESS_2.0.md) · [Otvorené otázky](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+
+[Simulátor](retry.mjs) po prehre zachová pokus pri odchode do menu aj na výzvy. Výber obsahuje iba porazených bossov danej kampane. Návrat obnoví rozhodnutie po prehre. Až opakovanie alebo potvrdenie novej voľby otvorí ďalší pokus. [Testy](navigation.test.mjs) overili 7 trás Hydry, 391 vstupov ku Keeperovi a 360 výberov bossa v ôsmich umelých kampaniach.
+
+**Ďalší krok pre hlavný chat.** Pred začlenením skontrolovať rozdiel od spoločného východiska a zopakovať testy so spoločnými zmenami. Samotné výzvy a fragmenty patria do B6. Na tejto vetve sa nezmenila hra ani nasadenie.
+
+
 ## 31. 12. 2026 · B5.3b overený na vetve `b5-economy`
 
 Po prehre sa dá v [simulátore](retry.mjs) zmeniť zostava aj [posledné vylepšenie](revision.mjs). Náhľad ukáže cenu návratu, zdravie, karty a zostatok bodov. Po potvrdení sa nový pokus začne s rovnakým číslom rozdania. Ďalšia výhra predchádzajúce rozhodnutie uzavrie.

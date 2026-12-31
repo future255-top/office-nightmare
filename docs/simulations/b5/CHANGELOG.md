@@ -1,5 +1,12 @@
 # B5 · História zmien
 
+## 31. 12. 2026 · B5.3c
+
+- [Simulátor pokusu](retry.mjs) po prehre podporuje menu, výber porazeného bossa a návrat. Po obnove z JSON sa dá získať čerstvý pohľad na uložený stav cez `readPause`.
+- Výber pre B6 obsahuje iba číslo kampane a bossa. Návrat neprijíma výsledok boja, odmeny ani liečenie. Staré potvrdenia po otvorení tej istej obrazovky znova neplatia.
+- [Deväť nových testov](navigation.test.mjs) porovnáva návraty s v21, preveruje opakované návštevy aj poškodené údaje. [Výsledky](PROGRESS_2.0.md) · [Odovzdanie B5](ODOVZDANIE.md).
+
+
 ## 31. 12. 2026 · B5.3b
 
 - [Medzičas po prehre](retry.mjs) umožní zobraziť možnosti, vyskúšať novú voľbu bez zápisu a potvrdiť zostavu aj odmenu spolu. Pri zmene zostavy sa pre Keepera prepočíta prvý cieľ aj držiteľ Podpisu.
