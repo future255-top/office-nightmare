@@ -4,6 +4,7 @@ import {validTeam, validUnlock, replayPurchases, resolvePurchase, teamDeck} from
 import {kitchenAfter} from '../k29-injury.mjs'
 import {byId, cardsForHero} from '../b2-cards.mjs'
 import {eligiblePoints, pendingChoice, validPolicy} from './eligibility.mjs'
+import {initialHealth, validHealth, recoverVictory} from './recovery.mjs'
 
 const validCampaign = n => Number.isSafeInteger(n) && n > 0
 const validMode = mode => mode === 'choice' || mode === 'points'
@@ -11,6 +12,15 @@ const validMode = mode => mode === 'choice' || mode === 'points'
 export function createRewards(campaignNo, mode) {
   if (!validCampaign(campaignNo) || !validMode(mode)) throw new TypeError('Invalid campaign or reward mode')
   return {campaignNo, mode, points: 0, wins: []}
+}
+
+// Keep reward-only comparisons available. Enable HP tracking once, before
+// the first win, so opening the same campaign cannot refill injured heroes.
+export function withHealth(state, reserves = []) {
+  if (!readState(state) || state.wins.length || state.health) {
+    throw new TypeError('Expected a fresh campaign without health')
+  }
+  return {...structuredClone(state), health: initialHealth(reserves)}
 }
 
 // These are deltas. Only points carry over. A past offer in the history
@@ -44,6 +54,8 @@ function readState(state) {
   const fields = ['campaignNo', 'mode', 'points', 'wins']
   const shopping = state != null && Object.hasOwn(state, 'shop')
   if (shopping) fields.push('shop')
+  const tracking = state != null && Object.hasOwn(state, 'health')
+  if (tracking) fields.push('health')
   if (state?.mode === 'choice' && Object.hasOwn(state, 'claims')) {
     if (!Array.isArray(state.claims)) return null
     fields.push('claims')
@@ -61,11 +73,12 @@ function readState(state) {
     seen.add(win.boss)
     total += expected.points
   }
+  if (tracking && !validHealth(state.health, wins)) return null
   const book = shopping || mode === 'choice' ? replayPurchases(state, total) : {points: total}
   return book && book.points === state.points ? book : null
 }
 
-export function applyBattle(state, event) {
+export function applyBattle(state, event, report) {
   if (!readState(state)) return {state: null, result: null, reason: 'invalid-state'}
   const next = structuredClone(state)
   const skip = reason => ({state: next, result: null, reason})
@@ -80,9 +93,17 @@ export function applyBattle(state, event) {
   // A different deal or line-up must not create another first victory.
   const {campaignNo, boss, seed, participants} = event
   if (next.wins.some(win => win.boss === boss)) return skip('repeat-win')
+  // Validate both halves before issuing either HP or a reward. Only store
+  // economic fields in wins, keeping old shop and claim replays unchanged.
+  const recovery = next.health && recoverVictory(next.health, event, report)
+  if ((next.health || report !== undefined) && !recovery) return skip('invalid-report')
   const result = firstWin(next.mode, boss)
   next.wins.push({campaignNo, boss, seed, participants: [...participants], ...result})
   next.points += result.points
+  if (recovery) {
+    next.health = recovery.health
+    result.recovery = recovery.changes
+  }
   return {state: next, result, reason: 'first-win'}
 }
 

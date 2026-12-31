@@ -1,5 +1,11 @@
 # B5 · História zmien
 
+## 31. 12. 2026 · B5.2a
+
+- [Simulátor](rewards.mjs) umožňuje pri novej kampani zapnúť sledovanie HP. Prvá výhra potvrdí obnovu a odmenu v jednom kroku.
+- [Obnova](recovery.mjs) využíva K2.9 pre všetkých desať hrdinov podľa ID. Odlišuje pretrvávajúce zranenie od pádu v poslednom víťaznom boji a poskytuje stropy pre B3.
+- [Desať nových testov](recovery.test.mjs) preverilo zaokrúhľovanie, opakovaný pád, rezervu, náhľady, obnovu z JSON aj zhodu s v21. [Merania](PROGRESS_2.0.md) sú pred núteným prenosom HP, ktorý patrí do B5.2b.
+
 ## 31. 12. 2026 · B5.1c
 
 - [Okamžitú voľbu](rewards.mjs) možno použiť raz na kartu účastníka výhry, ktorý pokračuje. Náhľad aj potvrdenie preverujú vlastníka, kampaň a bossa.

@@ -1,12 +1,20 @@
 # B5 · Postup simulácie Medzičasu
 
+## 31. 12. 2026 · B5.2a overený na vetve `b5-economy`
+
+[Obnova zdravia](recovery.mjs) používa pravidlá K2.9 a pôvodné maximá B1. Pri prvej výhre [simulátor](rewards.mjs) spoločne zapíše odmenu a obnovu HP. Sleduje zranenie aj v rezerve. Zranenému, ktorý osobne prežije víťazstvo, vráti pôvodný strop.
+
+Na rozdaní 47 sa po oboch bojoch zhodovali HP a zranenia so stavom v21. Na rozdaní 1028 má Chronos po obnove 17 HP pred odovzdaním zdravia. [Výsledky](PROGRESS_2.0.md) · [Testy](recovery.test.mjs)
+
+**Nasleduje B5.2b.** Overiť povinné náhrady a jednorazový prenos 4 HP za nútený návrat vrátane rozdaní 1027 a 1028. [Úlohy](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+
 ## 31. 12. 2026 · B5.1c overený na vetve `b5-economy`
 
 [Okamžitú odmenu](rewards.mjs) môže získať iba účastník víťazného boja, ktorý zostáva v zostave. Na rozdaní 47 sa výsledné balíky zhodli s v21 pri 81 vylepšeniach a 72 výmenách po Hydre. Pri chýbajúcej oprávnenej karte model ponechá ušetrené body v kampani.
 
 [Tri pravidlá šetrenia](eligibility.mjs) sa líšia najmä pri neskorej záchrane a návrate z rezervy. Na siedmich trasách mala posledná posila pred prvou výhrou prístup k 0 bodom, po výhre nad ôsmym bossom k 2 alebo 12 bodom podľa pravidla. [Podmienky merania](PROGRESS_2.0.md) · [Testy](eligibility.test.mjs)
 
-**B5.1a až B5.1c sú overené v simulátore.** Konečný výber pravidla zostáva otvorený. **Nasleduje B5.2a** so skúškami obnovy HP a zranení. [Ďalšie kroky](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+**B5.1a až B5.1c sú overené v simulátore.** Konečný výber pravidla zostáva otvorený. [Ďalšie kroky](BACKLOG.md) · [Zmeny](CHANGELOG.md)
 
 ## 31. 12. 2026 · B5.1b overený na vetve `b5-economy`
 

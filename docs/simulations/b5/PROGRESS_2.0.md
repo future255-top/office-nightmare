@@ -1,5 +1,60 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.2a · Obnova HP a zranenia
+
+- Vstup na vetve `b5-economy` bol [55b4e0df156f90082bb728a9a07eba704f9bb8ab](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab). Pred úpravami ukazovala [záloha `backup/b5-before-b5-2a-55b4e0df`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-2a-55b4e0df) na rovnaký commit. Kontrolné súčty 73 súborov pracovnej kópie sa zhodovali s GitHubom.
+- [Pravidlá K2.9](../../K2_9_KUCHYNKA.md#následky-pádu) · [Výpočet K2.9](../k29-injury.mjs) · [Zapojenie do B5](recovery.mjs) · [Skúšky](recovery.test.mjs)
+
+### Pravidlá a príklady
+
+Pri prvej výhre nad bossom sa každému účastníkovi obnoví polovica chýbajúcich HP zaokrúhlená nahor z pôvodného maxima. Pri 0 HP platí po obnove strop 75 % pôvodného maxima zaokrúhlený nahor. Opätovný pád strop neznižuje. V rezerve sa HP a zranenie nemenia. Po ďalšom víťazstve tímu sa skončí povinná prestávka. Keď zranený osobne prežije víťazstvo, zranenie zmizne a obnovu opäť počítame z pôvodného maxima.
+
+| Prípad | HP po boji | Obnova | Cieľové HP / strop |
+|---|---:|---:|---:|
+| Aegis s nepárnou stratou | 27 | +11 | 38 / 48 |
+| Chronos po páde | 0 | +16 | 16 / 24 |
+| Zranený Chronos prežil na svojom strope | 24 | +4 | 28 / 32 |
+| Hex po páde | 0 | +15 | 15 / 22 |
+| Nox po páde | 0 | +14 | 14 / 21 |
+
+### Meranie
+
+- **590 prípadov pre 10 hrdinov.** Pre každý povolený počet HP vrátane nuly sme porovnali výsledok so samostatným výpočtom cez zostávajúcu stratu zaokrúhlenú nadol. Prešlo 334 zdravých a 256 zranených vstupov.
+- **5 040 zostáv a výsledkov.** Prešlo 120 trojíc × 6 poradí × 7 neprázdnych kombinácií preživších. Kontrola podľa ID zahŕňala aj rezervy. Na všetkých 7 trasách sa nové posily pridali s plným zdravím.
+- **Liečenie v boji B3.** Po páde a jednom víťazstve v rezerve mal Chronos 16/24 HP. Po liečení o 7 a použití ulti Elixir zostal na 24/24 HP. Po vlastnom víťazstve dosiahol 28/32 HP.
+- **Rozdanie 47 vo v21.** Po potvrdení odmeny za Hydru mala Aegis 31, Chronos 27, Ember 23 a nová Elixir 34 HP. Po Keeperovi sa Aegis v rezerve udržala na 31 HP. Chronos sa zo 6 dostal na 19 HP. Elixir a Ember padli a po obnove mali 17/26 a 14/21 HP. V oboch prípadoch sa zhodovali HP a zranenia všetkých štyroch hrateľných postáv. V21 zapíše tieto hodnoty pri voľbe odmeny. B5 eviduje cieľové HP už pri potvrdení výhry.
+- **Rozdania 1027 a 1028.** Pri kontrolnom postupe `firstTwo` na Hydre prešla trojica Aegis, Chronos, Ember zo 4/0/7 na 26/16/18 a z 0/2/0 na 24/17/14 HP. Hodnoty sú pred platbou. [Vstupné HP po náhrade a platbe](../../AUDIT_21.md#keeper-po-vyradení-hrdinu) overí B5.2b.
+
+### Rozhranie a hranice
+
+Príklad z priečinka B5 v režime ESM.
+
+```js
+import {createRewards, withHealth, applyBattle} from './rewards.mjs'
+import {combatVitals} from './recovery.mjs'
+
+const start = withHealth(createRewards(1, 'points'))
+const event = {type: 'confirm', campaignNo: 1, boss: 1, seed: 1028,
+  participants: ['aegis', 'chronos', 'ember'], outcome: 'win'}
+const step = applyBattle(start, event, {life: [0, 2, 0], rescued: 'elixir'})
+const vitals = combatVitals(step.state.health)
+// vitals.hp.chronos === 17, vitals.maxHp.aegis === 36, step.state.points === 2
+```
+
+- `withHealth` zapína sledovanie raz pred prvou výhrou. Pôvodné skúšky samotnej ekonomiky fungujú bez zmeny. `life` kopíruje poradie `participants`. Volajúci dodáva legálnu zostavu, výsledok boja a prípadné ID zachránenej postavy podľa trasy. `state.health` používa trvalé ID pre B3.2. `combatVitals` pripraví mapy HP a stropov pre B3.1.
+- `wound` je trvajúce zranenie a `down` pád v poslednom vyhratom boji. `result.recovery` vracia vstup, prírastok, cieľové HP a strop. Chybný výsledok vrátane výhry s tromi nulami vráti `invalid-report` bez pripísania odmeny a zdravia. Poškodený stav vráti `invalid-state`.
+- Náhľad, dvojité potvrdenie, opakovanie s iným rozdaním, načítanie z JSON, prehra, remíza ani nákup neobnovia zdravie druhýkrát. Výber náhrad, nútené presuny HP a liečenie v kuchynke zostávajú v [ďalších krokoch](BACKLOG.md).
+
+### Kontroly z koreňa repozitára
+
+| Príkaz v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/*.test.mjs` | 46/46 vrátane 10 nových skúšok obnovy |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej odmeny, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Bez zmien klienta, živého balansu a nasadenia.
+
 ## 31. 12. 2026 · B5.1c · Kto môže získať odmenu
 
 - Vstup na vetve `b5-economy` bol [9d7a364dcb93d6b2f8045498ccbd36cd6b0db6bd](https://github.com/future255-top/office-nightmare/commit/9d7a364dcb93d6b2f8045498ccbd36cd6b0db6bd). Pred úpravami mala [záloha `backup/b5-before-b5-1c-9d7a364d`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-1c-9d7a364d) rovnaké SHA. Pri kontrole všetkých 71 súborov pracovnej kópie sa zhodovali kontrolné súčty Git.
