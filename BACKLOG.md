@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.3a](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja) pokračovať [B7.3b](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.3b](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa) pokračovať [B7.3c](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -96,7 +96,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.3a · Vstup do štvrtého boja](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja) prenesie potvrdenú voľbu v kuchynke do štvrtého boja. Zostava, zdravie a karty určia prvú ruku a avízo Dashboard Colossa.
 
-**Ďalej B7.3b · Cielenie na kryštály a bossa.** Prepojiť zahranie kariet so skutočným cieľom, štítom a zmenou avíza. Overiť zásahy do oboch kryštálov, prebytočné poškodenie a odmietnutie zničeného cieľa. Potom nadviazať prvým cyklom a obnovou dát.
+[B7.3b · Cielenie na kryštály a bossa](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa) pri každom priamom zásahu prepočíta zdravie cieľa, štít a avízo. Prebytok po rozbití kryštálu sa neprenesie na bossa.
+
+**Ďalej B7.3c · Prvý cyklus útokov.** Zapojiť prvé tri odpovede, obnovu kryštálov, cenu ďalšieho ťahu a pokračovanie so správnym balíkom.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

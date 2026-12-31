@@ -397,9 +397,17 @@ Po výhre sa doplní polovica chýbajúcich HP zaokrúhlená nahor. Vyradený hr
 
 [Spoločné rozdávanie](simulations/b7-model-entry.mjs) posunie pôvodné číslo rozdania na tretiu bitku dvakrát a na štvrtú trikrát cez `keeperSeed`. Poradie deviatich pozícií vznikne pred dosadením vymenených alebo vylepšených kariet. Päť ide do ruky a štyri zostávajú v balíku. V B5 ostáva pôvodné číslo kampane aj rozdania.
 
-Model B4 začína na 150 HP s dvoma kryštálmi po 8 HP a štítom 4. Pri oboch neporušených kryštáloch ohlási Filter ohrozených zásah za 20 na hrdinu s najvyšším aktuálnym zdravím. Pri zhode má prednosť skoršia pozícia. Čísla sú pracovné. Výber cieľa pri zahraní karty na kryštál zatiaľ čaká na B7.3b.
+Model B4 začína na 150 HP s dvoma kryštálmi po 8 HP a štítom 4. Pri oboch neporušených kryštáloch ohlási Filter ohrozených zásah za 20 na hrdinu s najvyšším aktuálnym zdravím. Pri zhode má prednosť skoršia pozícia. Čísla sú pracovné. Výber cieľa rieši [B7.3b](#b73b).
 
 [Merania](AUDIT_21.md#b73a--vstup-do-štvrtého-boja)
+
+## B7.3b
+
+[Pravidlá cielenia](simulations/b7-dashboard.mjs) používajú záznam `{rules,entry,moves}` s verziou `B7.3b/dashboard-cards/model/1`. Záznam B7.3b povoľuje iba rozhodnutia pred prvou odpoveďou. Pri priamom útoku pridaj ku kľúču karty cieľ `boss`, `filter` alebo `dax`. Po každom zásahu sa cez B4 vypočíta zostávajúci štít aj sila avíza. Ak sa napríklad štít už vyčerpal, rozbitie Filtra ho nedoplní.
+
+Pracovné pravidlá pre B8.5 držia všetky údery jednej karty na tom istom cieli. Po jeho zničení reťaz skončí. Účinky na bossa vrátane horenia, kliatby a samostatného poškodenia z pasívnych schopností ostávajú na bossovi. Cena aj nabitie sa počítajú raz cez B3. Podpora a oslabenie neprijmú názov kryštálu.
+
+[Merania](AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa)
 
 ## Overovanie
 

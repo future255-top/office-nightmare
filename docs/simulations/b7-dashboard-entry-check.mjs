@@ -86,7 +86,7 @@ function verify(entry,prior,team,choice,stats){
  stats.targets[target]++
 }
 
-export function checkDashboard(){
+export function checkDashboard(visit){
  const stats={campaigns:0,orders:0,heal:0,upgrades:0,swaps:0,ties:0,targets:[0,0,0],reloads:0}
  const logs=[
   ...rescuable.map(id=>winInbox(inboxLog(id))),
@@ -106,6 +106,7 @@ export function checkDashboard(){
     for(const choice of options){
      const result=stop.start(team,choice)
      verify(result,economy,team,choice,stats)
+     visit?.(result,{rules,kitchen:{rules:kitchenRules,inbox,team,choice}})
      if(first===trio[0]&&team[1]===trio[1]&&options.indexOf(choice)<2){
       const record={rules,kitchen:{rules:kitchenRules,inbox,team,choice}}
       assert.deepEqual(startDashboard(reload(record)),result)

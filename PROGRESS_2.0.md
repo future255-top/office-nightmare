@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3b · Cielenie na kryštály a bossa
+
+[Východisko b7155e28](https://github.com/future255-top/office-nightmare/commit/b7155e2845f64fefee3aacf15f92394782805b29) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73b-dashboard-b7155e28) · [Pravidlá](docs/BALANS_2.0.md#b73b) · [Audit](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa)
+
+- Dashboard Colossus, Filter a DAX sú tri samostatné ciele. Pri rozbití Filtra v prvom ťahu klesne sila útoku z 20 na 14.
+- Prešlo 26 794 skúšok zahrania karty, 665/665 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.3c](BACKLOG.md#b7) pre krok „Prvý cyklus útokov“. Zapojiť prvé tri odpovede, obnovu kryštálov, cenu ďalšieho ťahu a pokračovanie so správnym balíkom.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.3a · Vstup do štvrtého boja
 
 [Východisko 8dc4fbbe](https://github.com/future255-top/office-nightmare/commit/8dc4fbbe7f005d1a2e674e5de2fadbced295d7c3) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73a-dashboard-8dc4fbbe) · [Pravidlá](docs/BALANS_2.0.md#b73a) · [Audit](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja)

@@ -92,10 +92,11 @@ function hit(s,n,pierce=false){
  s.ward-=block
  s.boss=Math.max(0,s.boss-n+block)
 }
-function direct(s,id,n,pierce=false){
+function direct(s,id,n,pierce,combat){
  if(!n||!s.boss)return
- const bonus=id==='nox'&&!s.ward&&trigger(s,'nox')?2:0
- hit(s,n+bonus,pierce)
+ const bonus=!combat.crystal&&id==='nox'&&!s.ward&&trigger(s,'nox')?2:0
+ const strike=combat.strike??hit
+ strike(s,n+bonus,pierce)
 }
 function takeFire(s,count){
  // Detonation spends its queue even if the same card's direct hit was
@@ -104,8 +105,8 @@ function takeFire(s,count){
  const power=s.fire.splice(0,count).reduce((a,b)=>a+b,0)
  return power+(trigger(s,'ember')?1:0)
 }
-function burn(s,count){
- hit(s,takeFire(s,count),true)
+function burn(s,count,strike=hit){
+ strike(s,takeFire(s,count),true)
 }
 function ignite(s,n){
  if(n&&s.fire.length<limits.fire)s.fire.push(n)
@@ -146,7 +147,8 @@ export function cardCost(s,key){
 
 // Inputs are already evaluated primary effects, in resolution order, e.g.
 // [{type:'hit',amount:4},{type:'curse',amount:2}]. Hooks never replay a card.
-export function resolveCard(state,key,effects){
+export function resolveCard(state,key,effects,combat={}){
+ const secondary=combat.secondary??hit
  const id=byKey.get(key)?.heroId
  const cost=cardCost(state,key)
  requireState(active(state)&&alive(state,id)&&state.energy>=cost,'Kartu nemožno použiť')
@@ -163,24 +165,24 @@ export function resolveCard(state,key,effects){
   switch(part.type){
    case 'hit':
     if(n&&s.boss)s.lastAttack=n
-    direct(s,id,n,part.pierce)
+    direct(s,id,n,part.pierce,combat)
     break
    case 'shield':shield(s,id,target,n);break
    case 'heal':heal(target,n);break
    case 'energy':s.energy+=n;break
    case 'draw':draw(s,n);break
    case 'ignite':ignite(s,n);break
-   case 'burn':burn(s,n);break
+   case 'burn':burn(s,n,secondary);break
    case 'curse':
     requireState(n>0,'Neplatné trvanie kliatby')
     s.curseUntil=Math.max(s.curseUntil,s.turn+n-1)
-    if(trigger(s,'hex'))hit(s,1,true)
+    if(trigger(s,'hex'))secondary(s,1,true)
     break
    default:throw Error('Neznámy účinok karty')
   }
  }
- if(id==='chronos'&&cost>0&&s.energy===0)hit(s,1)
- if(id==='volt'&&r.played.volt===2&&trigger(s,'volt'))hit(s,3)
+ if(id==='chronos'&&cost>0&&s.energy===0)secondary(s,1)
+ if(id==='volt'&&r.played.volt===2&&trigger(s,'volt'))secondary(s,3)
  scheduleHealing(s,state)
  return s
 }
@@ -193,7 +195,8 @@ export function canUseUltimate(s,id){
 
 // Pure transition: preview by retaining state, confirm by using the result.
 // Read targets and resources again at confirmation, never from a cached preview.
-export function ultimate(state,id){
+export function ultimate(state,id,combat={}){
+ const strike=combat.strike??hit
  requireState(canUseUltimate(state,id),'Ulti nie je dostupná')
  const s=structuredClone(state),r=s.round,team=living(s)
  s.energy-=limits.cost
@@ -202,7 +205,7 @@ export function ultimate(state,id){
  switch(id){
   case 'chronos':{
    const allies=Object.keys(r.played).filter(actor=>actor!==id)
-   hit(s,14+4*allies.length)
+   strike(s,14+4*allies.length)
    break
   }
   case 'aegis':
@@ -210,7 +213,7 @@ export function ultimate(state,id){
    r.reflect=true
    break
   case 'ember':
-   hit(s,12)
+   strike(s,12)
    ignite(s,4)
    ignite(s,4)
    break
@@ -219,8 +222,8 @@ export function ultimate(state,id){
    break
   case 'oracle':draw(s,2,true);break
   case 'hex':
-   hit(s,10)
-   if(s.boss&&s.turn<=s.curseUntil)hit(s,Math.floor(s.lastAttack/2))
+   strike(s,10)
+   if(s.boss&&s.turn<=s.curseUntil)strike(s,Math.floor(s.lastAttack/2))
    break
   case 'aurora':
    for(const h of team)heal(h,5)
@@ -228,10 +231,10 @@ export function ultimate(state,id){
    break
   case 'volt':{
    const ward=s.ward
-   hit(s,6)
-   const broken=ward>0&&s.ward===0
-   if(s.boss)hit(s,6)
-   if(s.boss)hit(s,broken?12:6)
+   strike(s,6)
+   const broken=!combat.crystal&&ward>0&&s.ward===0
+   if(s.boss)strike(s,6)
+   if(s.boss)strike(s,broken?12:6)
    break
   }
   case 'nexus':{
@@ -240,7 +243,7 @@ export function ultimate(state,id){
    heal(weakest,6)
    break
   }
-  case 'nox':direct(s,id,2*s.boss<s.maxBoss?20:15,true);break
+  case 'nox':direct(s,id,2*s.boss<s.maxBoss?20:15,true,combat);break
   default:throw Error('Chýba pravidlo ulti')
  }
  scheduleHealing(s,state)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3b · Cielenie na kryštály a bossa
+
+- Dashboard Colossus, Filter a DAX sú tri samostatné ciele. Pri rozbití Filtra v prvom ťahu klesne sila útoku z 20 na 14.
+- [Kontrola](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa). Prešlo 26 794 skúšok zahrania karty, 665/665 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.3a · Vstup do štvrtého boja
 
 - Prvý ťah Dashboard Colossa vychádza z potvrdenej kuchynky. Vstupy do tretieho a štvrtého boja používajú spoločné rozdávanie. Overená je aj prvá odpoveď bossa po ukončení ťahu bez zahrania karty.

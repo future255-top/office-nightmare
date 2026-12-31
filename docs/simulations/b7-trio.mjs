@@ -36,7 +36,7 @@ export function deal(heroes,rng,pile,discard,active,size=handSize){
 
 // Resolve primary effects from the original B2 cards. B3 pays the cost,
 // handles the passive triggers and owns the charge, shields and fire queue.
-export function playTrioCard(state,card,aim,actor,model,effects){
+export function playTrioCard(state,card,aim,actor,model,effects,combat){
  const {heroes}=state
  const {key,effect,value,params}=card
  const target=heroes.team[aim]
@@ -109,7 +109,7 @@ export function playTrioCard(state,card,aim,actor,model,effects){
    break
   default:throw Error('Chýba pravidlo karty '+key)
  }
- next.heroes=resolveCard(heroes,key,parts)
+ next.heroes=resolveCard(heroes,key,parts,combat)
  // B3's lastAttack can survive a support card. Echo looks back exactly
  // one play and ignores absorption, burning and passive damage.
  if(state.swap?.key==='B'||state.previousDirect!==undefined)

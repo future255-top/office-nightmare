@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3b · Cielenie na kryštály a bossa
+
+[Simulátor](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa) pri každom priamom zásahu prepočíta zdravie cieľa, štít a avízo. Prebytok po rozbití kryštálu sa neprenesie na bossa.
+
+Prešlo 26 794 skúšok zahrania karty, 665/665 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.3c](BACKLOG.md#b7) pre krok „Prvý cyklus útokov“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.3a · Vstup do štvrtého boja
 
 [Simulátor](docs/AUDIT_21.md#b73a--vstup-do-štvrtého-boja) prenesie potvrdenú voľbu v kuchynke do štvrtého boja. Zostava, zdravie a karty určia prvú ruku a avízo Dashboard Colossa.
