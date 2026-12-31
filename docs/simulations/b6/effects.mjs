@@ -6,10 +6,12 @@ import {resolve as hydra21} from '../b4/v21/hydra.mjs'
 import {resolve as keeper21} from '../b4/v21/keeper.mjs'
 import {fragmentSlot} from './fragments.mjs'
 import {checkReturn, restoreLoadout} from './slots.mjs'
-import {hydraRewards, keeperTurns} from './challenges.mjs'
+import {hydraRewards, keeperTurns, claimedOptions} from './challenges.mjs'
+import {inboxChallenges} from './inbox-challenges.mjs'
 import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
+const printedCost = new Map(cards.map(card => [card.key, card.cost]))
 const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
 
 // Inspect the committed B4 block count, never the number of shields or targets.
@@ -373,8 +375,8 @@ function checkRequestBattleId(request) {
 
 // Only modify the confirmed copy. A one-for-one exchange is neither a cast
 // nor an extra draw, so it must not replay Oracle or consume Dashboard.
-function applyExchange(heroes, fragment, outgoing) {
-  const incoming = heroes.pile.shift()
+function applyExchange(heroes, fragment, outgoing, index = 0) {
+  const [incoming] = heroes.pile.splice(index, 1)
   heroes.hand[heroes.hand.indexOf(outgoing)] = incoming
   heroes.pile.push(outgoing)
   if (heroes.round.discount === outgoing) heroes.round.discount = null
@@ -657,6 +659,8 @@ function checkedSetup(setup) {
     throw new RangeError('Invalid loadout battle ID')
   }
   const identity = {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
+  const options = claimedOptions(setup, selected)
+  if (options.length) identity.options = options
   if (setup.keeperTurn !== undefined) {
     if (!selected.includes('keeper') || (setup.keeperTurn !== 1 &&
         !keeperTurns(setup.ledger, setup.challenges).includes(setup.keeperTurn))) {
@@ -733,9 +737,13 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 }
 
 function checkLoadoutBattle(setup, battle) {
-  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, hydraRewards: expected} = checkedSetup(setup)
+  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, options, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
   const actual = state?.hydraRewards
+  if (options ? !Array.isArray(state?.options) || state.options.length !== options.length ||
+    options.some((id, i) => state.options[i] !== id) : state?.options !== undefined) {
+    throw new RangeError('Mismatched challenge options')
+  }
   if (expected ? !Array.isArray(actual) || actual.length !== expected.length ||
     expected.some((id, i) => actual[i] !== id) : actual !== undefined) {
     throw new RangeError('Mismatched Hydra rewards')
@@ -784,10 +792,21 @@ export function exchangeLoadoutCard(setup, battle, request) {
   const index = battle.state.fragments.findIndex(f => f.id === 'inbox')
   const current = {heroes: battle.heroes, fragment: battle.state.fragments[index]}
   const reason = exchangeStatus(setup.ledger, current, request, setup.battleId)
-  if (reason !== 'exchanged') return {reason, step: null}
+  if (reason !== 'exchanged' && reason !== 'preview') return {reason, step: null}
+  let position = 0
+  if (request.route !== undefined) {
+    const goal = inboxChallenges.find(g => g.route === request.route)
+    if (!goal || !battle.state.options?.includes(goal.id)) return {reason: 'locked-route', step: null}
+    if (reason === 'preview') return {reason, step: null}
+    const price = printedCost.get(request.key)
+    const direction = {cheaper: -1, equal: 0, dearer: 1}[goal.route]
+    position = battle.heroes.pile.findIndex(k => Math.sign(printedCost.get(k) - price) === direction)
+    if (position < 0) return {reason: 'no-match', step: null}
+  }
+  if (reason === 'preview') return {reason, step: null}
 
   const step = structuredClone(battle)
-  step.activations = [applyExchange(step.heroes, step.state.fragments[index], request.key)]
+  step.activations = [applyExchange(step.heroes, step.state.fragments[index], request.key, position)]
   return {reason, step}
 }
 

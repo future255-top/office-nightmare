@@ -1,5 +1,10 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2c
+
+- [Inbox Overlord](inbox-challenges.mjs) získal tri výzvy a voliteľný filter ceny pri prvej výmene. Spoločná kontrola odpovedí overuje skutočné ciele, bloky a stratu HP.
+- [Skúšky](inbox-challenges.test.mjs) pokrývajú prvý priechod, návrat, obnovu a jednorazové odmeny. Zmeny ostali v simulátore B6.
+
 ## 31. 12. 2026 · B6.2b
 
 - [Deadline Keeper](keeper-challenges.mjs) vyhodnocuje výhru do siedmeho ťahu, vyhnutie sa plošnému Nadčasu a krytie držiteľa Časovej pečiatky. [Evidencia výziev](challenges.mjs) zachová aj splnenia a odmeny Hydry.

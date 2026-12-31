@@ -1,5 +1,46 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2c · Inbox Overlord · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [08976b5a7778f52cc21ed02ee2b50261e2c42d1d](https://github.com/future255-top/office-nightmare/commit/08976b5a7778f52cc21ed02ee2b50261e2c42d1d). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2c-08976b5a). S GitHubom súhlasilo všetkých 34 miestnych súborov. Vstupných 316 testov prešlo.
+
+### Tri rozhodnutia pri preposielaní záznamu
+
+[Pravidlá](inbox-challenges.mjs) vyžadujú potvrdenú výhru. Spoločný postup zápisu ostáva rovnaký ako pri Hydre. V každej vlne rozhoduje počet správ skutočne odoslaných pri Duplicitných správach, aj keď medzičasom začne druhá fáza.
+
+| Výzva | Podmienka počas boja | Voľba pri výmene |
+|---|---|---|
+| Čisté vlákno | Pri Odpovedať všetkým odhodiť po jednej vlastnej karte za každú správu spamu. | Lacnejšia karta, `cheaper` |
+| Všetky prílohy | Pri inej odpovedi si ponechať všetky karty a zablokovať všetky zásahy so spamom. Aspoň dvaja adresáti a neprázdna ruka. | Drahšia karta, `dearer` |
+| Incident uzavretý | Odhodiť kartu pôvodne označeného hrdinu a na ňom úplne pokryť zoslabené Hlásenie o incidente. Presmerovanie na kolegu nestačí. | Rovnaká cena, `equal` |
+
+Prvý priechod so základnými kartami I bez vybavených fragmentov trval osem ťahov. V druhom tím odhodil Požičaný čas. V treťom Aegis odhodila Úder štítom a po oslabenej formule ju chránili Záložná kópia a Validácia dát. V piatom si tím ponechal všetky prílohy. Chybná formula znížila silu z 10 na 7 a ulti Aegis poskytla každému 8 bodov štítu. Tepelná poistka a odraz pridali spolu 20 poškodenia po blokoch. HP bossa po jednotlivých krokoch boli 122, 107, 107, 82, 59, 41, 19 a 0.
+
+### Rozhranie pre B7
+
+Pri `bossId: 'inbox'` zachovať pre B4 pôvodné rozdanie vrátane vlastníkov a zoznam odhodených kariet. Do hrateľnej ruky zaradiť iba ponechané karty. Smrteľné horenie pred odpoveďou zruší jej vyhodnotenie. Bloky pred smrteľnou ozvenou alebo odrazom platia. Remíza a prehra nedajú splnenia.
+
+Po samostatnom prevzatí odmeny možno s vybaveným Inboxom v prvom ťahu požiadať o prvú kartu v balíku s vybraným vzťahom k základnej cene vymieňanej karty. Zľava cenu pre filter nemení. Pri vynechaní filtra ostáva výmena za vrchnú kartu. Náhľad neukáže obsah balíka. Pri `no-match` ostáva voľba k dispozícii. Preskočené karty si držia poradie, odoslaná karta ide naspodok. Počet výmen je stále jedna.
+
+Príklad obnovenej kampane po prevzatí Čistého vlákna.
+
+```js
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, exchangeLoadoutCard} from './effects.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper', 'inbox']}
+const challenges = {campaignId: 'A', completed: ['inbox-clean'], claimed: ['inbox-clean']}
+const plan = {ledger, challenges, capacity: 1, battleId: 'next', bossId: 'dashboard'}
+const choice = {campaignId: 'A', selected: ['inbox']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, loadout}
+const ready = beginLoadoutBattle(setup, ['aegis','chronos','ember'],
+  {boss: 150, maxBoss: 150, hand: ['u','d'], pile: ['g','a','w']})
+const swap = exchangeLoadoutCard(setup, ready,
+  {campaignId: 'A', battleId: 'next', key: 'u', route: 'cheaper', confirmed: true})
+```
+
+[Skúšky](inbox-challenges.test.mjs) overili aj odmietnutie cudzích a rozporných záznamov. Prešlo 8/8 nových skúšok, 324/324 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Hodnoty odmien sú pracovné. Pevné rozdania dokladajú splniteľnosť, frekvenciu úspechu musí zmerať B7.
+
 ## B6.2b · Deadline Keeper · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [208693d3be2e938b7ce13520654031745554e7a8](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2b-208693d3). Všetkých 32 miestnych súborov súhlasilo s GitHubom. Vstupných 299 testov prešlo.
