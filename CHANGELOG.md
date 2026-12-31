@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B1.2 · Trasy prvej záchrany v simulátore
+
+- Pridaných sedem izolovaných poradí prvej voľby; každá trasa začína zvoleným hrdinom a obsahuje všetkých sedem rezerv bez duplicít.
+- Overené postupné odomknutie 3 → 4 → 10 a všetky jedinečné trojčlenné zostavy s kladným zdravím.
+- Doplnili sa tri cielené testy. Hráčsky klient, živý balans, nasadenie a `main` zostali bez zmien.
+
 ## 2026-12-31 · B1.1 · Katalóg hrdinov pre simulátor
 
 - Pridaný izolovaný katalóg všetkých desiatich hrdinov so zdravím, úlohou, slabinou, poradím záchrany a skorým aj neskorým prínosom.

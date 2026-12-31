@@ -82,6 +82,17 @@ Všetky tri pozície sú lokálne v tom istom úložisku prehliadača. Úplné v
 
 Táto kontrola nepredstavuje overenie fyzického Androidu ani zmenu nasadenej 21.0. Matematický model kariet a bossov sa týmto krokom nemení.
 
+## Kontrola B1.2 · sedem trás a prípustné zostavy
+
+[Model trás](simulations/b1-routes.mjs) vytvára sedem možných poradí prvej záchrany bez importu hráčskej dostupnosti. Každá trasa začína zvoleným hrdinom, obsahuje všetkých sedem rezerv práve raz a zvyšuje dostupný roster z troch na štyri a po siedmich záchranách na desať. Pre každý krok sa enumerujú iba jedinečné trojice z dostupných hrdinov s kladným maximálnym zdravím.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| `node --test docs/simulations/b1-routes.test.mjs` | 3/3. Sedem prvých volieb, sedem jedinečných poradí, rast rosteru 3 → 4 → 10 a všetky zdravím prípustné trojice. |
+| [Regresia kampane](../v2/campaign/test.mjs) | PASS. 10 profilov, 16 živých kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba bossovia a Q0.1–Q0.2. |
+
+Model zostáva iba v simulátore. Neprenáša hypotetické zdravie rezerv do `v2/live`, nemení uloženia, nasadenú 21.0 ani `main`.
+
 ## Kontrola B1.1 · katalóg hrdinov
 
 [Zdroj simulátora](simulations/b1-heroes.mjs) a [test](simulations/b1-heroes.test.mjs) obsahujú desať jedinečných hrdinov. Prvé štyri maximá zdravia zodpovedajú existujúcemu modelu v21.0. Šesť rezerv má pracovné, explicitne označené hodnoty, ktoré sa nesmú preniesť do klienta bez ďalšieho merania.

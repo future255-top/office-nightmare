@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B1.2 · Trasy prvej voľby a odomykanie
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b1-2-7cc6ce2) · [Model trás](docs/simulations/b1-routes.mjs) · [Kontrola](docs/simulations/b1-routes.test.mjs) · [Aktívny backlog](BACKLOG.md#b2)
+
+**Simulátor.** Pre všetkých sedem prvých záchran vznikla trasa s vlastným poradím, bez importu hráčskeho katalógu. Každá trasa zachováva základnú trojicu, po záchranách postupne pridá vybraného hrdinu a po siedmej záchrane obsahuje všetkých desať. Funkcia prípustných zostáv enumeruje iba jedinečné trojice dostupných hrdinov s kladným maximálnym zdravím.
+
+**Kontrola.** Prešli tri cielené testy B1.2: všetkých sedem volieb, rast rosteru 3 → 4 → 10 a počet aj zdravie všetkých prípustných trojíc na každej trase. Regresia `node v2/campaign/test.mjs` ostala PASS. Model je iba podklad pre ďalšie výpočty a nemení `v2/live`, uloženia ani živý balans.
+
+**Ďalší krok [B2.1](BACKLOG.md#b2).** Zostaviť izolovaný katalóg 30 základných a 10 dodatočných kariet s tromi úrovňami.
+
 ## 2026-12-31 · B1.1 · Katalóg desiatich hrdinov
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b1-1-94f007b) · [Katalóg](docs/simulations/b1-heroes.mjs) · [Kontrola](docs/simulations/b1-heroes.test.mjs) · [Aktívny backlog](BACKLOG.md#b1)

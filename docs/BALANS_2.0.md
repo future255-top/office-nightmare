@@ -29,6 +29,12 @@ Simulátor používa izolovaný [katalóg B1.1](simulations/b1-heroes.mjs), ktor
 
 Kontrola [b1-heroes.test.mjs](simulations/b1-heroes.test.mjs) vyžaduje desať jedinečných identifikátorov, presné poradie odomknutia `Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`, tri postavy na začiatku a desať po siedmich záchranách. B1.2 overí trasy a zdravím prípustné zostavy.
 
+### B1.2 · trasy a prípustné zostavy
+
+[Simulátor trás](simulations/b1-routes.mjs) oddeľuje poradie prvej voľby od hráčskeho klienta. Pre každého zo siedmich hrdinov vytvorí vlastnú trasu s rovnakou sadou rezerv, ale s vybraným hrdinom na prvom mieste. `unlockedFor(route, rescueCount)` vracia základnú trojicu a presný prefix trasy; teda 3 hrdinovia pred záchranou, 4 po prvej a 10 po siedmej. `validParties` potom vypočíta len trojice z dostupného rosteru a kontroluje kladné maximálne zdravie.
+
+Kontrola [b1-routes.test.mjs](simulations/b1-routes.test.mjs) prechádza všetkých sedem trás, ich jedinečnosť, rast rosteru pri každom kroku a počet všetkých zdravím prípustných trojíc. Ide o matematický model pre B1–B10; živé hodnoty, uloženia a zobrazená dostupnosť postáv sa týmto krokom nemenia. Hypotetické zdravie šiestich rezerv ostáva označené `provisional`.
+
 - Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri skorej aj neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
 - Pre 30 základných a 10 dodatočných kariet určiť cenu, cieľ, poradie účinkov, trvanie, súbeh efektov, limity, výnimky a tri úrovne. Rovnako popísať 10 pasívok a 10 ulti. Všetko musí fungovať aj bez konkrétneho spojenca. Preveriť duplicity a karty, ktoré sa neoplatí hrať.
 - Nastaviť spoločný zdroj pravidiel pre simuláciu, hru, vysvetlenia, náhľady, výmenu, záchranu a archív. Hodnoty nezapekať do videí. Zmenené karty musia aktualizovať všetky miesta, kde ich hráč vidí.

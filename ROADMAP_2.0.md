@@ -2,7 +2,7 @@
 
 ## Schválený plán z 31. 12. 2026
 
-**Pokračovať [B1.2](BACKLOG.md#b1).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03) a B1.1 prešli kontrolou na vývojovej vetve. Katalóg desiatich hrdinov je pripravený v simulátore. Ďalej overiť sedem trás, odomknutie a prípustné zostavy. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+**Pokračovať [B2.1](BACKLOG.md#b2).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03) a B1.1–B1.2 prešli kontrolou na vývojovej vetve. Katalóg desiatich hrdinov, sedem trás a prípustné zostavy sú pripravené v simulátore. Ďalej popísať karty bez prenosu do klienta. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
 Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 

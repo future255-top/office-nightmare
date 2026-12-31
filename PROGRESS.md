@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B1.2 · Sedem trás a prípustné zostavy
+
+V simulátore vzniklo oddelenie [trás prvej záchrany](docs/simulations/b1-routes.mjs) od hráčskej dostupnosti. Každá zo siedmich volieb (`Elixir → Oracle → Hex → Aurora → Volt → Nexus → Nox`) je samostatná trasa, pričom sa v nej postupne odomkne 3 → 4 → 10 hrdinov. Pre každý krok sú vypočítané iba jedinečné trojice z dostupných hrdinov s kladným zdravím. Klient, živý balans a nasadenie ostali bez zmien.
+
+Prešla [kontrola B1.2](docs/AUDIT_21.md#kontrola-b12), `node v2/campaign/test.mjs` aj cielené testy simulátora. Ďalej nasleduje [B2.1](BACKLOG.md#b2), popis kariet ostáva oddelený od klienta.
+
 ## 2026-12-31 · B1.1 · Katalóg desiatich hrdinov v simulátore
 
 V simulátore vznikol izolovaný [pracovný katalóg](docs/simulations/b1-heroes.mjs) všetkých desiatich hrdinov. Prvé štyri maximá zdravia sa zhodujú s v21.0, šesť rezerv má explicitne označené pracovné hypotézy. Overené sú úlohy, slabiny, okamihy dostupnosti, prínos pri skorej aj neskorej záchrane a odomknutie troch → štyroch → desiatich postáv. Klient, živý balans a nasadenie ostali bez zmien.
