@@ -1,5 +1,10 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2d
+
+- [Dashboard Colossus](dashboard-challenges.mjs) získal tri výzvy a výber príjemcov bonusu pri tímovej ochrane. Bonus ostáva 3 body spolu.
+- [Skúšky](dashboard-challenges.test.mjs) pokrývajú prvý priechod, návrat, obnovu a jednorazové odmeny. Zmeny ostali v simulátore B6.
+
 ## 31. 12. 2026 · B6.2c
 
 - [Inbox Overlord](inbox-challenges.mjs) získal tri výzvy a voliteľný filter ceny pri prvej výmene. Spoločná kontrola odpovedí overuje skutočné ciele, bloky a stratu HP.

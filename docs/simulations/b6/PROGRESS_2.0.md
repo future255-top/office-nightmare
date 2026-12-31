@@ -1,5 +1,48 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2d · Dashboard Colossus · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [659e68a3156978cf81acf04fa566bb645617c5f6](https://github.com/future255-top/office-nightmare/commit/659e68a3156978cf81acf04fa566bb645617c5f6). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2d-659e68a3). S GitHubom súhlasilo všetkých 38 miestnych súborov. Vstupných 324 testov prešlo.
+
+### Kedy ponechať kryštál aktívny
+
+[Pravidlá Dashboardu](dashboard-challenges.mjs) vyžadujú potvrdenú výhru. Rozhodujú ciele dostupné v okamihu skutočného zásahu. Po porážke bossa oba kryštály automaticky zmiznú. Takéto vyčistenie boja sa za rozbitie neráta.
+
+| Výzva | Podmienka počas boja | Voľba pre prvý tímový štít |
+|---|---|---|
+| Falošný poplach | V ťahu Filtra ohrozených znič jeho kryštál medzi avízom a útokom. Musí byť na začiatku ťahu aktívny. | Všetky 3 body príjemcovi s najvyšším HP, `highest` |
+| Nulové riziko | Nechaj DAX aktívny pri Miere rizika a úplne pokry všetky tri zosilnené zásahy. Oslabenie je dovolené. | Rozdeľ 3 body medzi príjemcov, `split` |
+| Odpojený zdroj | Oba kryštály vyraď včas, aby B4 potvrdil prerušenie Obnovy dát v prvej fáze. | Všetky 3 body príjemcovi s najnižším HP, `lowest` |
+
+Prerušený vzťah v druhej fáze nie je Obnova dát. Smrteľné horenie pred útokom nevytvorí blok ani prerušenie. Ozvena a odraz môžu ukončiť boj po vykonaných blokoch. Ak boss zomrie pred vyhodnotením obnovy, prerušenie sa nepripíše. Pri prehre a remíze sa priebežné úspechy nezapíšu.
+
+### Prvý priechod a rozhranie pre B7
+
+Aegis, Chronos a Ember použili základné karty I a ulti Aegis bez fragmentov. Chronos hneď rozbil filter Absolútnou hodnotou za 8. V druhom ťahu DAX ešte fungoval. Chybná formula znížila silu z 10 na 7, ulti Aegis pokryla všetky tri zásahy a Tepelná poistka s odrazom pridali 20 poškodenia po blokoch. V treťom ťahu Chronos rozbil DAX a prerušil obnovu. HP bossa po jednotlivých krokoch boli 138, 117, 100, 78, 56, 34, 12 a 0.
+
+Pre `bossId: 'dashboard'` zachovať stav kryštálov a štítu z B4. Pri útoku na kryštál zúčtovať cenu v B3 a poškodenie cez `dashboard.applyHit` presne raz. Nadbytočné poškodenie neprechádza na bossa. Pred bojom možno nastaviť `setup.dashboardRule` podľa prevzatej odmeny. Zvolený režim platí iba s vybaveným fragmentom Dashboardu. Všetky voľby ovplyvňujú prvý bonus. Po jeho spotrebovaní sa už neuplatnia.
+
+Bez voľby ostáva pôvodné poradie. Pri zhode HP rozhodne poradie tímu. Rozdelenie dá trom príjemcom po bode, dvom 2 a 1. Pri jedinom príjemcovi dostane všetky 3 body on. Udalosť pri rozdelení obsahuje zoznam `shares`. Pri obnove nemožno zmeniť zvolenú voľbu.
+
+Príklad rozdelenia bonusu pri Záložnej kópii v ďalšom boji.
+
+```js
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard} from './effects.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra','keeper','inbox','dashboard']}
+const challenges = {campaignId: 'A', completed: ['dashboard-risk'], claimed: ['dashboard-risk']}
+const plan = {ledger, challenges, capacity: 1, battleId: 'next', bossId: 'query'}
+const choice = {campaignId: 'A', selected: ['dashboard']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, loadout, dashboardRule: 'split'}
+const party = ['aegis','chronos','ember']
+const ready = beginLoadoutBattle(setup, party, {boss: 156, maxBoss: 156, hand: ['g']})
+const step = resolveLoadoutCard(setup, ready, 'g',
+  party.map(target => ({type: 'shield', target, amount: 5})))
+```
+
+[Skúšky](dashboard-challenges.test.mjs) overili aj odmietnutie cudzích a rozporných záznamov. Prešlo 8/8 nových skúšok, 332/332 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Hodnoty odmien sú pracovné. Pevné rozdania dokladajú splniteľnosť, frekvenciu úspechu musí zmerať B7.
+
 ## B6.2c · Inbox Overlord · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [08976b5a7778f52cc21ed02ee2b50261e2c42d1d](https://github.com/future255-top/office-nightmare/commit/08976b5a7778f52cc21ed02ee2b50261e2c42d1d). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2c-08976b5a). S GitHubom súhlasilo všetkých 34 miestnych súborov. Vstupných 316 testov prešlo.

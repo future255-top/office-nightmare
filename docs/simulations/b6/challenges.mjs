@@ -6,11 +6,13 @@ import {checkParty, points} from '../b4/turn.mjs'
 import {hydraChallenges, evaluateHydra} from './hydra-challenges.mjs'
 import {keeperChallenges, evaluateKeeper} from './keeper-challenges.mjs'
 import {inboxChallenges, evaluateInbox} from './inbox-challenges.mjs'
+import {dashboardChallenges, evaluateDashboard} from './dashboard-challenges.mjs'
 
 const rules = new Map([
   ['hydra', {goals: hydraChallenges, evaluate: evaluateHydra}],
   ['keeper', {goals: keeperChallenges, evaluate: evaluateKeeper}],
-  ['inbox', {goals: inboxChallenges, evaluate: evaluateInbox}]
+  ['inbox', {goals: inboxChallenges, evaluate: evaluateInbox}],
+  ['dashboard', {goals: dashboardChallenges, evaluate: evaluateDashboard}]
 ])
 const owners = new Map([...rules].flatMap(([boss, rule]) => rule.goals.map(g => [g.id, boss])))
 const validId = id => typeof id === 'string' && id.length > 0 && id.trim() === id

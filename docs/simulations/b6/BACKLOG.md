@@ -25,6 +25,7 @@
 - [x] **B6.2a · Excel Hydra** [Tri výzvy](hydra-challenges.mjs) splnené v jednom prvom priechode bez fragmentov. [Overené](hydra-challenges.test.mjs) aj návraty, remíza, prepísanie uložených údajov, opakované potvrdenie a strop protiútoku. V B7 preveriť frekvenciu a silu podmieneného bonusu.
 - [x] **B6.2b · Deadline Keeper** [Tri výzvy](keeper-challenges.mjs) splnené v siedmom ťahu bez fragmentov. [Overené](keeper-challenges.test.mjs) obe fázy, zrušený aj vykonaný Nadčas, posledný aktívny hrdina a presun jedného bodu energie. V B7 zmerať využiteľnosť siedmeho ťahu a cenu odkladu.
 - [x] **B6.2c · Inbox Overlord** [Skúšky](inbox-challenges.test.mjs) potvrdili všetky tri výzvy aj výmenu podľa ceny. Pri meraní skontrolovať ponuku vhodných kariet pri krátkom balíku.
-- [ ] **B6.2d · Dashboard Colossus** Pripraviť tri výzvy okolo filtra, miery rizika a prerušenia obnovy kryštálov.
-- [ ] **B6.2 · 9/30** Zostáva 21 výziev podľa [pravidiel](../../BALANS_2.0.md#fragmenty-a-výzvy). Pri každom bossovi overiť prvý priechod, súbeh účinkov, remízu, jednorazové prevzatie a návrat bez posunu kampane a opakovania bežných odmien.
+- [x] **B6.2d · Dashboard Colossus** [Skúšky](dashboard-challenges.test.mjs) potvrdili rozlíšenie zásahu kryštálu, jeho opravy a zániku po porážke bossa. Pri meraní porovnať rozdelenie štítu podľa zostavy.
+- [ ] **B6.2e · Query Architect** Pripraviť tri výzvy o rozdelení zásahu INNER JOIN, ochrane karty pred DELETE a prerušení ROLLBACK.
+- [ ] **B6.2 · 12/30** Zostáva 18 výziev podľa [pravidiel](../../BALANS_2.0.md#fragmenty-a-výzvy). Pri každom bossovi overiť prvý priechod, súbeh účinkov, remízu, jednorazové prevzatie a návrat bez posunu kampane a opakovania bežných odmien.
 - [ ] **Odovzdanie pre B7** Overiť zdroj ID kampane a ukladanie výsledkov v poradí. Po dokončení B6 pripraviť `ODOVZDANIE.md` a porovnanie vetiev pre hlavného agenta.

@@ -8,6 +8,7 @@ import {fragmentSlot} from './fragments.mjs'
 import {checkReturn, restoreLoadout} from './slots.mjs'
 import {hydraRewards, keeperTurns, claimedOptions} from './challenges.mjs'
 import {inboxChallenges} from './inbox-challenges.mjs'
+import {dashboardChallenges} from './dashboard-challenges.mjs'
 import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
@@ -107,11 +108,31 @@ function firstShield(heroes, previous, key, parts) {
 
 // Only write to the newly resolved step. The extra three points do not
 // trigger another card, passive, block or reflection.
-function boostShield(heroes, fragment, previous, key, parts) {
+function boostShield(heroes, fragment, previous, key, parts, rule) {
   if (fragment?.id !== 'dashboard' || fragment.triggeredAt !== null) return null
-  const target = firstShield(heroes, previous, key, parts)
+  let target = firstShield(heroes, previous, key, parts)
   if (!target) return null
   const bonus = 3
+  // Only a simultaneous team grant can be redistributed. Ignore an unrelated
+  // passive or an earlier shield on a hero outside this grant.
+  if (rule && previous && (!parts || (teamShields.has(key) && parts[0]?.type === 'shield'))) {
+    const recipients = heroes.team.filter((h, i) => h.hp > 0 && h.shield > previous.team[i].shield &&
+      (!parts || parts.some(p => p.type === 'shield' && p.target === h.id && p.amount > 0)))
+    if (recipients.length > 1 && recipients.includes(target)) {
+      if (rule === 'split') {
+        const shares = recipients.map((h, i) => {
+          const amount = Math.floor(bonus / recipients.length) + Number(i < bonus % recipients.length)
+          if (!Number.isSafeInteger(h.shield + amount)) throw new RangeError('Invalid shield total')
+          h.shield += amount
+          return {target: h.id, amount}
+        })
+        fragment.triggeredAt = heroes.turn
+        return {id: fragment.id, turn: heroes.turn, shares, shield: bonus}
+      }
+      target = recipients.reduce((best, h) =>
+        (rule === 'highest' ? h.hp > best.hp : h.hp < best.hp) ? h : best)
+    }
+  }
   if (!Number.isSafeInteger(target.shield + bonus)) throw new RangeError('Invalid shield total')
   target.shield += bonus
   fragment.triggeredAt = heroes.turn
@@ -139,8 +160,8 @@ function queryTrigger(heroes, fragment, previous, parts) {
 
 // B3 finishes the entire action, including Volt's shield-break check, first.
 // Query changes the HP loss of that action without another hit or cast.
-function actionBonus(heroes, fragment, previous, key, parts) {
-  if (fragment.id === 'dashboard') return boostShield(heroes, fragment, previous, key, parts)
+function actionBonus(heroes, fragment, previous, key, parts, rule) {
+  if (fragment.id === 'dashboard') return boostShield(heroes, fragment, previous, key, parts, rule)
   const event = queryTrigger(heroes, fragment, previous, parts)
   if (!event) return null
   const damage = Math.min(heroes.boss, event.power)
@@ -661,6 +682,11 @@ function checkedSetup(setup) {
   const identity = {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
   const options = claimedOptions(setup, selected)
   if (options.length) identity.options = options
+  if (setup.dashboardRule !== undefined) {
+    const goal = dashboardChallenges.find(g => g.rule === setup.dashboardRule)
+    if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable Dashboard rule')
+    identity.dashboardRule = goal.rule
+  }
   if (setup.keeperTurn !== undefined) {
     if (!selected.includes('keeper') || (setup.keeperTurn !== 1 &&
         !keeperTurns(setup.ledger, setup.challenges).includes(setup.keeperTurn))) {
@@ -737,7 +763,8 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 }
 
 function checkLoadoutBattle(setup, battle) {
-  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, options, hydraRewards: expected} = checkedSetup(setup)
+  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, dashboardRule,
+    options, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
   const actual = state?.hydraRewards
   if (options ? !Array.isArray(state?.options) || state.options.length !== options.length ||
@@ -749,7 +776,7 @@ function checkLoadoutBattle(setup, battle) {
     throw new RangeError('Mismatched Hydra rewards')
   }
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
-      state.bossId !== bossId || state.capacity !== capacity ||
+      state.bossId !== bossId || state.capacity !== capacity || state.dashboardRule !== dashboardRule ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
       ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
@@ -830,7 +857,7 @@ function actionStep(battle, heroes, key, parts) {
   const step = {heroes, state: structuredClone(battle.state), activations: []}
   if (battle.opening) step.opening = structuredClone(battle.opening)
   for (const fragment of step.state.fragments) {
-    const event = actionBonus(heroes, fragment, battle.heroes, key, parts)
+    const event = actionBonus(heroes, fragment, battle.heroes, key, parts, step.state.dashboardRule)
     if (event) step.activations.push(event)
   }
   // B6.1s · Count the whole cast after Query can end combat. A shield from
@@ -842,7 +869,7 @@ function actionStep(battle, heroes, key, parts) {
     if (event) {
       step.activations.push(applyAuditShield({heroes, fragment}, event))
       const dashboard = step.state.fragments.find(f => f.id === 'dashboard')
-      const bonus = boostShield(heroes, dashboard, battle.heroes)
+      const bonus = boostShield(heroes, dashboard, battle.heroes, undefined, undefined, step.state.dashboardRule)
       if (bonus) step.activations.push(bonus)
     }
   }

@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.2d overené v simulátore
+
+Hotových je 12 z 30 dobrovoľných výziev. V jednom osemťahovom boji tím rozbil filter pri jeho avíze, nechal DAX zosilniť Mieru rizika a až potom prerušil Obnovu dát. Výzvy Falošný poplach, Nulové riziko a Odpojený zdroj sa dajú spojiť bez fragmentov.
+
+Prešlo 8/8 nových skúšok, 332/332 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. [Výsledky a rozhranie pre B7](PROGRESS_2.0.md).
+
 ## 31. 12. 2026 · B6.2c overené v simulátore
 
 Hotových je 9 z 30 dobrovoľných výziev. Aegis, Chronos a Ember v jednom osemťahovom boji splnili Čisté vlákno, Všetky prílohy a Incident uzavretý. Na prvú vlnu spamu odpovedali odhodením karty, na ďalšiu úplným blokom bez odhodenia.
@@ -160,4 +166,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.2d · Dashboard Colossus.** Pripraviť tri výzvy okolo filtra, miery rizika a prerušenia obnovy kryštálov. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.2e · Query Architect.** Pripraviť tri výzvy o rozdelení zásahu INNER JOIN, ochrane karty pred DELETE a prerušení ROLLBACK. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
