@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.2b · Prvý cyklus Inbox Overlorda
+
+- Simulátor prehrá [prvé tri útoky Inbox Overlorda](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda) z rozhodnutí hráča. Potvrdené odhodenie nezmení pôvodné označenie hrdinu. Zvyšný spam obmedzí aj dober Oracle.
+- Vstup s vymenenými kartami zohľadňuje ich skutočnú úroveň. Odložené liečenie Automatickej obnovy dostane iba preživší. Bez zmeny hráčskej verzie a živého balansu.
+
 ## 2026-12-31 · B8.2c · Zadanie pre tretí chat
 
 - Pridané [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md) s kontrolným príkladom na rozdaní 47 a pravidlami pre odhad ďalšieho nabitia. Práca tretieho chatu je oddelená od B6 a B7.2b.

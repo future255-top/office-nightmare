@@ -295,6 +295,17 @@ B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôv
 - **Pracovné pravidlo miešania.** Číslo kampane a pôvodné rozdanie ostávajú v zázname. Pre tretí boj použijeme dvakrát `keeperSeed` od rozdania Hydry a potom miešanie K1.4. Na poradie pozícií nevplýva dĺžka skorších bojov, počet pokusov ani výmena karty. Pri budúcej zmene postupu treba zachovať verziu záznamu.
 - Pokračovanie boja má používať [pravidlá Inboxu](simulations/b4/PROGRESS_2.0.md#inbox). Pracovné čísla bossa, bodový obchod a fragmenty ostávajú otvorené.
 
+## B7.2b
+
+[Prvý cyklus Inboxu](simulations/b7-inbox.mjs) · [Pravidlá ruky](simulations/b4/PROGRESS_2.0.md#inbox) · [Audit](AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda)
+
+`replayInbox({rules,entry,moves})` očakáva verziu `B7.2b/inbox-cycle/model/1`, vstup [B7.2a](#b72a) a rozhodnutia. Vstup sa zakaždým prepočíta z predchádzajúcich bojov. `startInboxFight(entry)` otvorí súboj, `inboxIntent(state)` ukáže avízo a `stepInbox(state,move)` vykoná jedno rozhodnutie. Po treťom útoku možno skontrolovať novú ruku. Verzia zastaví ďalšie hranie aj v prípade, že súboj zostal aktívny.
+
+- Pred prvou kartou alebo ulti možno raz odhodiť vybrané karty cez `['discard',['v']]`. Prázdny zoznam potvrdí ponechanie všetkých. Prvá zahraná karta či ulti túto možnosť uzavrie. Vyhodnotenie `['end']` už odložené karty druhýkrát nepridáva.
+- Bežná karta používa aktívny kľúč, napríklad `['w']`. Spojenecká karta vyžaduje miesto v tíme, napríklad `['v',0]`. Pre Veštbu `['Oracle-0',1]` zvolí druhú kartu z vrchu. Čísla miest a kariet začínajú od nuly. `['!2']` znamená ulti tretieho člena.
+- Spam sa do balíka nedostane. Až do konca plošného útoku zníži voľné miesta o počet správ, ktoré zostali po odhodení. Zľava Oracle platí len na prvú skutočne dobratú kartu. Dodatočný dober používa iba zostávajúci balík podľa B3, odklad sa zamieša pri ďalšom rozdávaní podľa K1.4.
+- Cyklus spracuje pôvodné štyri sady vrátane výmen a vylepšení z B7.2a a tri základné karty Oracle. Odhadzovať možno karty všetkých hrdinov. Zahranie bežnej karty Hex, Aurory, Volt, Nexus či Nox sa do doplnenia ich osobitných účinkov v B7.2c výslovne odmietne. Počet víťazstiev ani obtiažnosť zatiaľ nevyhodnocovať.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

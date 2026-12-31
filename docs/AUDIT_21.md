@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Ďalší krok B7.2b](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Ďalší krok B7.2c](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -686,7 +686,44 @@ node docs/simulations/b7-inbox-entry-check.mjs
 node --test docs/simulations/b7-*.test.mjs
 ```
 
-Počty opisujú vstupy do boja. Hrateľnosť a obťažnosť tretieho bossa ostávajú neoverené. [B7.2b](../BACKLOG.md#b7) sa začne spracovaním rúk a spamu počas úvodného cyklu.
+Počty opisujú vstupy do boja. Hrateľnosť a obťažnosť tretieho bossa ostávajú neoverené. Na vstup nadväzuje [kontrola prvých troch útokov](#b72b--prvý-cyklus-inbox-overlorda).
+
+## B7.2b · Prvý cyklus Inbox Overlorda
+
+[Simulátor](simulations/b7-inbox.mjs) · [Rozhranie a limity](BALANS_2.0.md#b72b) · [Cielené testy](simulations/b7-inbox.test.mjs) · [Porovnanie odhadzovania](simulations/b7-inbox-check.mjs)
+
+**Kontrola z rozhodnutí v kampani.** Pre rozdanie 47 na každej zo siedmich trás bojovala s Keeperom pôvodná trojica s kartou Záložná kópia II. Po výhre sme vyskúšali všetkých desať prípustných trojíc na trase, šesť poradí každej a prvú platnú voľbu každého druhu odmeny. Z týchto 840 vstupov sme rozvetvili všetky prípustné rozhodnutia o odhodení bez hrania kariet a ulti. Kontrola odvodila cieľ z pôvodnej ruky a HP. Samostatne počítala straty, liečenie Aurory na začiatku tretieho ťahu, poradie kariet a stav generátora po vyradení hrdinu a miešaní.
+
+| Skúška | Počet | Význam |
+|---|---:|---|
+| Odpovede bossa | 21 924 | Spoločný začiatok viacerých pokračovaní sa kontroluje raz. |
+| Dokončené trojice útokov | 16 044 | Iba rozhodnutia o odhadzovaní na jednom rozdaní. |
+| Z nich s vyradením aspoň jedného člena | 10 836 | Bez aktivovanej obrany. Táto vzorka nemeria obťažnosť. |
+| Obnovenia zo záznamu rozhodnutí | 140 | Jedno poradie každej trojice pre oba druhy odmeny na všetkých trasách. |
+
+**Príklad 1028.** Po víťazstve z [B7.2a](#b72a--vstup-do-tretieho-boja) končí prvý zásah na 20/14/30 HP. V oboch postupoch dostala Aegis v treťom ťahu Validáciu dát za 8 štítu a ostala cieľom útoku.
+
+| Postup | Zásah na každého v 2. ťahu | Sila 3. útoku pred štítom | HP po 3. útoku |
+|---|---:|---:|---|
+| Ponechať všetky karty | 10 | 20 | 0 / 4 / 20 |
+| Odhodiť `v` v 2. a `d` v 3. ťahu | 7 | 15 | 6 / 7 / 23 |
+
+Karta `v` sa do tretieho ťahu vrátila pri miešaní. Ruka pred rozhodnutím bola v oboch prípadoch rovnaká. V ďalšej skúške použila Oracle ulti v 2. ťahu. Po úplnom bloku Aegis získala v ďalšom ťahu štít 1. Zastupovanie II pridalo 13 a prevzalo zásah 15 namiesto Oracle. Aegis stratila práve 1 HP.
+
+**Hranice skúšky.** Cielené testy používajú aj osobitne pripravené stavy pre hranicu 72 HP, dve správy, plnú ruku, remízu a koniec boja. Neklasifikujú ich ako prirodzené priechody z kampane. Jeden spoločný výpočet B3 a B4 vyrieši horenie, bloky, Tepelnú poistku a odraz. Pri nasledujúcom ťahu sa neprenáša starý cieľ ani kapacita znížená spamom. B7.2 ostáva otvorené pre ďalšie karty, celý boj, kuchynku a pokračovanie kampane.
+
+### Zopakovanie B7.2b
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-inbox.test.mjs
+node docs/simulations/b7-inbox-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8,8-batches,8-card-usage}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+Prešlo 16/16 cielených testov zahrnutých v 573/573 spoločných testoch simulátora, 198/198 testov hry, tri kontroly kampane aj tri audity B8. V izolovanej kópii s [B6.1s](https://github.com/future255-top/office-nightmare/commit/c2edbd9b199063761b349611ae4727d8d94a12f0) prešlo 813/813 testov. Ide o skúšku kompatibility. B6 sa touto zmenou nepreberá.
 
 ## Prevzatie B8 pre Hydru
 

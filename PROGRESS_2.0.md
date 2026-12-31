@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2b · Prvý cyklus Inbox Overlorda
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72b-inbox-5e38a738) · [Východisko 5e38a738](https://github.com/future255-top/office-nightmare/commit/5e38a738921820a684f6ee64a78ce2dc7a4945be) · [Rozhranie](docs/BALANS_2.0.md#b72b) · [Merania](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda)
+
+- [B7.2b](docs/simulations/b7-inbox.mjs) nadväzuje na druhú odmenu. Spracuje voľbu pred hraním, zásahy a ďalšiu ruku. Hranicu 72 HP vyhodnocuje od nasledujúceho avíza. B3 používa rovnakú kapacitu pri ponuke aj použití ulti Oracle.
+- [Nezávislá kontrola](docs/simulations/b7-inbox-check.mjs) na rozdaní 47 prešla 840 vstupov, 21 924 odpovedí, 16 044 rôznych priebehov bez hrania kariet a 140 obnovení. [Cielené testy](docs/simulations/b7-inbox.test.mjs) doplnili hranie kariet vrátane odrazu, ohňa, presmerovania, doberu a konca súboja.
+- Prešlo 16/16 cielených testov v 573/573 testoch simulátora, 198/198 testov hry, tri kontroly kampane a tri audity B8. Zopakované všetky porovnania B7 od 1 600 bojov s Hydrou cez 33 265 bojov s Keeperom, 391 opakovaní a 567 výberov po prehre po 25 422 vstupov do tretieho boja. V samostatnej kópii s [B6.1s](https://github.com/future255-top/office-nightmare/commit/c2edbd9b199063761b349611ae4727d8d94a12f0) prešlo 813/813 testov.
+- Aktívny plán ostáva 16/52. Ďalej [B7.2c](BACKLOG.md#b7), začať základnými kartami Hex a Aurory. B7.2, B8.1 aj B8.2 ostávajú otvorené. Bez zmeny klienta, balansu a nasadenia.
+
 ## 2026-12-31 · B8.2c · Zadanie pre tretí chat
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-ulti-brief-6704ad0f) · [Východisko 6704ad0f](https://github.com/future255-top/office-nightmare/commit/6704ad0fabf042df4b60e10d8def0d4f92bca3de) · [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md)

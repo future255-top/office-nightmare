@@ -6,7 +6,7 @@
 
 **Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](BACKLOG.md#b6) pokračuje samostatne. Tretí chat má pripravené zadanie [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md). Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
-**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 16/52 dokončených úloh. Najbližší krok je [B7.2b](BACKLOG.md#b7).
+**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 16/52 dokončených úloh. Najbližší krok je [B7.2c](BACKLOG.md#b7).
 
 **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
@@ -17,6 +17,10 @@
 [Kontrola vo v21](docs/AUDIT_21.md#prevzatie-b82b) overila všetkých 40 156 rozhodnutí v 1 800 bojoch. Na rozdaniach 10 001–10 200 mohol začiatočník použiť ulti v každom boji. Vždy si vybral bežnú kartu. Ostatných päť stratégií použilo po jednej ulti v každom boji. Všetci vyhrali. Zatiaľ to vymedzuje rozdiely v rozhodovaní stratégií iba na Hydre. O počte ulti rozhodneme po výpočtoch v [B8.5](docs/BALANS_2.0.md#počet-ulti-v-boji).
 
 Po odovzdaní U1 až U3 má tretí chat na `b8-ulti-timing` začať T1. T2 má odhadnúť ďalšiu príležitosť bez odohrania druhej ulti. T3 má porovnať dve vzorky. Druhý chat pokračuje na B6. B8.1 aj B8.2 čakajú na zvyšok kampane, experimentátora, odmeny a zranenia. Hrateľná verzia zostáva bez zmeny.
+
+### B7.2b · Prvý cyklus Inbox Overlorda
+
+[Kontrola](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda) porovnala 21 924 odpovedí bossa v 16 044 variantoch odhadzovania na rozdaní 47. Na všetkých siedmich trasách sa zhodujú cieľ, sila útoku, HP, miešanie aj vyradenie kariet. Cielené skúšky overili aj dober Oracle so spamom a obnovenie z rozhodnutí. Ďalších 15 základných kariet čaká na [B7.2c](BACKLOG.md#b7). Tretí boj zatiaľ končí v simulátore po tretej odpovedi. Hrateľná verzia zostáva na dvoch súbojoch z desiatich.
 
 ### B7.2a · Druhá odmena a vstup do tretieho boja
 

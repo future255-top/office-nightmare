@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2b · Prvý cyklus Inbox Overlorda
+
+[Prvé tri útoky](docs/AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda) v simulátore zachovajú pôvodný cieľ aj pri odhadzovaní a doberoch. V 16 044 variantoch odhadzovania sme skontrolovali aj poradie kariet a HP. Prešlo 16/16 cielených testov, 573/573 spoločných a 198/198 testov hry.
+
+Ďalej [B7.2c](BACKLOG.md#b7) pre základné karty piatich zostávajúcich hrdinov. Celý súboj aj kuchynka sú otvorené. Bez úpravy balansu a nasadenia.
+
 ## 2026-12-31 · B8.2c · Zadanie pre tretí chat
 
 Na samostatnej vetve `b8-ulti-timing` je pripravené [B8.2c · načasovanie ulti na Hydre](docs/simulations/b8-ulti-timing/README.md). Cieľom je zmerať odklad prvej ulti a odhadnúť ďalšiu príležitosť. Implementácia T1 až T3 ešte čaká. Hlavný chat pokračuje [prvým cyklom Inbox Overlorda](BACKLOG.md#b7), druhý chat rieši [B6](BACKLOG.md#b6).

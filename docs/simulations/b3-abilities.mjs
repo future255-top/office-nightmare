@@ -124,9 +124,12 @@ function scheduleHealing(s,before){
  const first=s.team.find((h,i)=>h.hp>before.team[i].hp)
  if(first&&trigger(s,'elixir'))s.round.heal=first.id
 }
+// Temporary obstacles occupy slots, never physical cards. Availability and
+// the actual draw must use the same cap. freshTurn clears it on a new deal.
+const handLimit=s=>Math.min(limits.hand,s.round.handLimit??limits.hand)
 function draw(s,count,discount=false){
  let drawn=0
- while(drawn<count&&s.hand.length<limits.hand&&s.pile.length){
+ while(drawn<count&&s.hand.length<handLimit(s)&&s.pile.length){
   const key=s.pile.shift()
   if(!alive(s,byKey.get(key).heroId))continue
   if(discount&&!drawn)s.round.discount=key
@@ -185,7 +188,7 @@ export function resolveCard(state,key,effects){
 export function canUseUltimate(s,id){
  if(!active(s)||!alive(s,id)||s.usedBy||s.charge!==limits.charge||s.energy<limits.cost)return false
  // A completely blocked draw must not spend the team's one ultimate.
- return id!=='oracle'||(s.hand.length<limits.hand&&s.pile.some(k=>alive(s,byKey.get(k).heroId)))
+ return id!=='oracle'||(s.hand.length<handLimit(s)&&s.pile.some(k=>alive(s,byKey.get(k).heroId)))
 }
 
 // Pure transition: preview by retaining state, confirm by using the result.
@@ -301,6 +304,10 @@ function advanceTurn(s,blocked,next,penalty=0){
  for(const h of s.team)h.shield=0
  const patient=alive(s,previous.heal)
  if(patient)heal(patient,1)
+ if(next.regen){
+  const recipient=alive(s,next.regen.id)
+  if(recipient)heal(recipient,amount(next.regen.amount))
+ }
  const aegis=alive(s,'aegis')
  if(blocked&&aegis)aegis.shield=1
  if(s.turn%3===0&&trigger(s,'aurora')){

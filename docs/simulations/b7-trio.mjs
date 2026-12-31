@@ -20,14 +20,15 @@ export function initialDeal(seed,heroes){
 }
 
 const handSize=5
+const owners=new Map(cards.map(c=>[c.key,c.heroId]))
 
 // Draw only after the casualties are known. Used cards precede the rest of
 // the old hand in the discard pile. A terminal response never draws again.
-function deal(heroes,rng,pile,discard,active){
+export function deal(heroes,rng,pile,discard,active,size=handSize){
  const live=new Set(heroes.team.filter(h=>h.hp).map(h=>h.id))
- const keep=key=>live.has(deckCards.get(key).heroId)
+ const keep=key=>live.has(owners.get(key))
  const deck={rng,hand:[],pile:pile.filter(keep),discard:discard.filter(keep)}
- if(active)arena.draw(deck,handSize)
+ if(active)arena.draw(deck,size)
  heroes.hand=deck.hand
  heroes.pile=deck.pile
  return {heroes,rng:deck.rng,discard:deck.discard,loan:0,perBlock:0}
@@ -35,7 +36,7 @@ function deal(heroes,rng,pile,discard,active){
 
 // Resolve primary effects from the original B2 cards. B3 pays the cost,
 // handles the passive triggers and owns the charge, shields and fire queue.
-function playCard(state,card,aim,actor,model,effects){
+export function playTrioCard(state,card,aim,actor,model,effects){
  const {heroes}=state
  const {key,effect,value,params}=card
  const target=heroes.team[aim]
@@ -80,6 +81,10 @@ function playCard(state,card,aim,actor,model,effects){
   case 'splitHeal':
    parts=heroes.team.filter(h=>h.hp).map(h=>heal(h,value+(h===target?params.targetBonus:0)))
    break
+  case 'regen':
+   parts=[heal(target,value)]
+   next.regen={id:target.id,amount:value}
+   break
   case 'serum':{
    // Preserve the burn queue. With no fire, equal HP favours the first
    // living, wounded ally in party order, even when Elixir is that ally.
@@ -107,7 +112,8 @@ function playCard(state,card,aim,actor,model,effects){
  next.heroes=resolveCard(heroes,key,parts)
  // B3's lastAttack can survive a support card. Echo looks back exactly
  // one play and ignores absorption, burning and passive damage.
- if(state.swap?.key==='B')next.previousDirect=parts.find(p=>p.type==='hit')?.amount??0
+ if(state.swap?.key==='B'||state.previousDirect!==undefined)
+  next.previousDirect=parts.find(p=>p.type==='hit')?.amount??0
  return next
 }
 
@@ -139,7 +145,7 @@ export function stepTrio(state,move,model,upgrade=null,effects={}){
    throw Error('Karta nie je v aktívnej sade')
   actor=heroes.team.findIndex(h=>h.id===card.heroId)
   if(actor<0)throw Error('Vlastník karty nie je v zostave')
-  next=playCard(state,card,aim,actor,model,effects)
+  next=playTrioCard(state,card,aim,actor,model,effects)
  }
  // A lethal card wins immediately, before any end-of-turn fire or attack.
  if(!next.heroes.boss){
