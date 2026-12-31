@@ -491,6 +491,14 @@ Pri ROLLBACKU musia dve po sebe idúce akcie znížiť zdravie bossa. Inak si ob
 
 [Merania](AUDIT_21.md#b74c--prvý-cyklus-query-architecta)
 
+## B7.4d
+
+[Prehrávanie](simulations/b7-query.mjs) vo verzii `B7.4d/query-fight/model/1` pokračuje až do výsledku. B7.4b naďalej končí pred prvou odpoveďou a B7.4c po tretej. Ak má boss na začiatku ťahu 78 HP alebo menej, útoky zosilnejú. INNER JOIN rozdeľuje 26 bodov, DELETE má silu 19 a ROLLBACK silu 15 s liečením najviac 14. Prekročenie hranice počas ťahu už ohlásenú fázu nezmení.
+
+Pri jedinom preživšom druhá časť INNER JOIN prepadne. Vyradenie bossa kartou ukončí boj hneď, smrteľné horenie zruší odpoveď. Ak zásah vyradí posledného hrdinu a jeho odraz aj bossa, výsledok je remíza. Prechod do ďalšieho pokusu ostáva samostatný krok.
+
+[Merania](AUDIT_21.md#b74d--celý-súboj-s-query-architectom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

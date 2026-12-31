@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4d · Celý súboj s Query Architectom
+
+[Simulátor](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom) dokončí piaty súboj vrátane druhej fázy, výhry, prehry a remízy.
+
+Prešlo 11 824 celých bojov, 726/726 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.4e](BACKLOG.md#b7) pre krok „Opakovanie piateho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.4c · Prvý cyklus Query Architecta
 
 [Simulátor](docs/AUDIT_21.md#b74c--prvý-cyklus-query-architecta) vyhodnotí prvé tri odpovede Query Architecta a rozdá štvrtú ruku.

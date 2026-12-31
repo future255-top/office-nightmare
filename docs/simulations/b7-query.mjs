@@ -8,6 +8,7 @@ import {startQuery} from './b7-query-entry.mjs'
 
 export const rules='B7.4b/query-cards/model/1'
 export const cycleRules='B7.4c/query-cycle/model/1'
+export const fightRules='B7.4d/query-fight/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard,actionLoss:s.actionLoss})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -63,14 +64,20 @@ function respond(s){
 export function stepQueryCycle(s,move){
  if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(s.heroes.turn>model.query.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ return stepQueryFight(s,move)
+}
+
+export function stepQueryFight(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(Array.isArray(move)&&move.length===1&&move[0]==='end')return respond(s)
  return stepQueryCard(s,move)
 }
 
 export function replayQuery(record){
- if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,cycleRules,fightRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam Query')
- const advance=record.rules===cycleRules?stepQueryCycle:stepQueryCard
+ const advance=record.rules===fightRules?stepQueryFight:
+  record.rules===cycleRules?stepQueryCycle:stepQueryCard
  const initial=queryBattle(startQuery(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

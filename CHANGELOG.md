@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4d · Celý súboj s Query Architectom
+
+- Na rozdaní 47 vedú tri pokračovania od 19. ťahu ku všetkým trom výsledkom. Remízový záznam sa dá obnoviť po každom rozhodnutí.
+- [Kontrola](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom). Prešlo 11 824 celých bojov, 726/726 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4c · Prvý cyklus Query Architecta
 
 - INNER JOIN rozdelí oslabený útok, DELETE odloží jednu kartu a ROLLBACK zohľadní aj akcie bez poškodenia. Odložená karta sa nedá doberať pred koncom ťahu.

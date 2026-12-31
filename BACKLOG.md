@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.4c](docs/AUDIT_21.md#b74c--prvý-cyklus-query-architecta) pokračovať [B7.4d](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.4d](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom) pokračovať [B7.4e](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -118,7 +118,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.4c · Prvý cyklus Query Architecta](docs/AUDIT_21.md#b74c--prvý-cyklus-query-architecta) vyhodnotí prvé tri odpovede Query Architecta a rozdá štvrtú ruku.
 
-**Ďalej B7.4d · Celý súboj s Query Architectom.** Overiť opakované cykly, hranicu 78 HP, výsledky a obnovu z rozhodnutí. Zachovať pôvodné hranice starších záznamov.
+[B7.4d · Celý súboj s Query Architectom](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom) dokončí piaty súboj vrátane druhej fázy, výhry, prehry a remízy.
+
+**Ďalej B7.4e · Opakovanie piateho boja.** Prepojiť prehru, remízu a návrat z menu či výziev s B5. Pri výmene zostavy preveriť zmenu alebo stratu nároku na štvrtú odmenu a zachovať voľbu v kuchynke.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 
@@ -141,6 +143,8 @@ Pre [B8.5](#b85) vyhodnotiť aj ostatných bossov po dokončení simulácií kam
 ### B8.5
 
 **[Herný dizajn a vyhodnotenie simulácií](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)**
+
+Pri Query Architectovi zmerať [dlhé súboje](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom) a účinok ROLLBACKU pri vedomom plánovaní dvojice zásahov. Osobitne preveriť zostavy so štítmi a liečením.
 
 Pri Hex preveriť [výmenu Zápisu do knihy za Dodatok](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi). Porovnať vylúčenie tejto výmeny s vlastným účinkom Dodatku bez kliatby. Pri Dvoch cestách posúdiť zánik zľavy po vrátení karty.
 
