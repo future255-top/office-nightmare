@@ -127,7 +127,7 @@ Hydru zatiaľ ponechať na 80 HP, Keepera na 136 HP. Od najbližšieho avíza pr
 
 ## Medzičas
 
-B5 navrhne ekonomiku. Q8 ju prenesie do [jedného prostredia](KVALITA_2.0.md#medzičas). Pri doterajšom pláne zostáva pri troch oddychoch len šesť bežných kartových odmien pred finále. Porovnať pôvodnú jednu voľbu s nasledujúcim variantom.
+[B5](simulations/b5/ODOVZDANIE.md) je [overený v simulátore](AUDIT_21.md#prevzatie-b5). Q8 ho prenesie do [jedného prostredia](KVALITA_2.0.md#medzičas) po výbere pravidiel. Pred finále ostáva šesť bežných odmien a tri návštevy kuchynky. Porovnávame jednu okamžitú voľbu a model s odložiteľnými bodmi. Ceny aj výsledný balans sú otvorené.
 
 | Udalosť | Pracovné pravidlo |
 |---|---|
@@ -141,6 +141,12 @@ B5 navrhne ekonomiku. Q8 ju prenesie do [jedného prostredia](KVALITA_2.0.md#med
 Odmenu viazať na účastníkov vyhratého boja, ktorí pokračujú. Čerstvá posila môže nastúpiť do ďalšieho súboja, za minulý boj kartu nedostane. Pri odložených bodoch otestovať, ako zachovať oprávnenosť a zmysluplný rast neskoro získaných postáv. Neumožniť výmenu posledného útoku za podporu. Pri strate posledného štítu varovať. Preveriť aj stav, keď už niet oprávnenej karty.
 
 Po výhre raz doplniť polovicu chýbajúcich HP zaokrúhlenú nahor. Preto 27/48 → +11 → 38/48. Zobraziť strop 75 % pri zranení, odpočinok pri dostupnej náhrade a jednorazový prenos 4 HP pri vynútenom návrate podľa K2.9. Náhľad, návrat, prehra a opakovaný pokus nesmú liečenie či úhradu zdvojiť.
+
+### Prepojenie Medzičasu s bojom
+
+- Pri víťazstve použije `stepAttempt` raz `applyBattle`. Do ďalšieho kroku preniesť vrátené `state.economy`. Pri náhľade, prehre a remíze sa odmena ani obnova nepripisujú. Zostavu a nákup potvrdzuje spolu `prepareTeam`. V režime `v21` sú povolené iba pevné poradia. Režim `model` podporuje aj iné poradia.
+- B5 uchováva pôvodné pozície kariet, B7 pracuje s aktívnymi kľúčmi. Pri kontrole porovnať kartu cez `slot`, vrátane ID a úrovne. [Spoločná skúška](simulations/b7-economy.test.mjs) počíta obnovu v oboch modeloch nezávisle. Pri prepojení kampane použiť zaplatené HP iba raz.
+- V kuchynke je schválené liečenie alebo vylepšenie kariet. Celotímový oddych a jedna oprávnená II sú skúšané varianty. Ďalší obsah, použitie úspor, termín odomknutia III a výber z troch pravidiel šetrenia ponechať na [merania a rozhodnutie](simulations/b5/BACKLOG.md#otvorené-otázky).
 
 ### Príklady tretieho stupňa
 
@@ -237,6 +243,6 @@ JS
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
-2. **B8.** Desiatky až stovky tisíc súbojov v dávkach. Rovnaké rozdania pre porovnávané varianty. Začiatočník hrá jednoduché dostupné karty, útočník maximalizuje škodu, obranca štíty a liečenie, priemerný hráč hodnotí aktuálnu situáciu, skúsený plánuje ťah, expert aj ďalšie ťahy a experimentátor strieda zostavy. Zaznamenať, aké informácie poznajú. Porovnať aj cestu bez bonusov.
+2. **B8.** [Samostatné porovnanie na Hydre](simulations/b8/README.md) pripraví tretí chat. Po zapojení celej kampane rozšíriť meranie na ďalšie súboje. Desiatky až stovky tisíc súbojov v dávkach. Rovnaké rozdania pre porovnávané varianty. Začiatočník hrá jednoduché dostupné karty, útočník maximalizuje škodu, obranca štíty a liečenie, priemerný hráč hodnotí aktuálnu situáciu, skúsený plánuje ťah, expert aj ďalšie ťahy a experimentátor strieda zostavy. Zaznamenať, aké informácie poznajú. Porovnať aj cestu bez bonusov.
 3. **B9.** Merať výhry na prvý pokus, opakované pokusy, dĺžku, zostatky HP, prežitie trojice, prínos výmen, záchran, kariet, úrovní a zostáv. Hľadať dominantné kombinácie, nevyužité alebo zameniteľné karty, skoky náročnosti, opakované odmeny a nevyhrateľné uloženia. Meniť po jednom parametri a overovať vedľajšie účinky.
 4. **B10.** Zopakovať na nových rozdaniach, uložiť odchýlky, pravidlá, kontrolné príklady, výsledky a limity. Oddeliť odhad od správania ľudí. Pred plošnou výrobou vyhodnotiť model a v Q14 preveriť zrozumiteľnosť na nových hráčoch bez pomoci.

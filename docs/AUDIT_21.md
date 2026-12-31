@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok B5](../BACKLOG.md#b5) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Prevzatie B5](#prevzatie-b5) · [Ďalší krok B7.1c](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -350,6 +350,49 @@ Na oddelenej kópii s [B5.2b](https://github.com/future255-top/office-nightmare/
 1. Na Hydre použiť [`afterHydra`](simulations/b4-controls.mjs) s `firstTwo` pre rozdania 1001 až 2000. Pri 200 víťazstvách otestovať každú zo siedmich záchran. Zahrnúť aj 51 výhier bez pádu.
 2. V režime `choice` pre každú platnú zostavu porovnať kľúče možností B5 s [`rewardEntries`](simulations/b4-returns.mjs). Po potvrdení každej odmeny porovnať HP a stropy so vstupom kampane. Zhoda pri 13 563 vylepšeniach a 12 069 výmenách.
 3. V režime `points` uschovať oba body a potvrdiť zostavu bez nákupu. Pri všetkých 1 635 vstupoch z 1 400 kombinácií výhry a záchrany sedeli HP aj stropy. Opätovné potvrdenie a opakovaný zápis výhry nezmenili stav. Záchrany s rovnakou zostavou sú v tejto kontrole započítané osobitne. Ide o kontrolu účtovania. Výhodnosť šetrenia treba merať v ďalších bojoch.
+
+## Prevzatie B5
+
+**31. 12. 2026.** [Odovzdanie](simulations/b5/ODOVZDANIE.md) · [Podrobné merania](simulations/b5/PROGRESS_2.0.md) · [Otvorené otázky](simulations/b5/BACKLOG.md) · [Kontrola B5 a B7](simulations/b7-economy.test.mjs)
+
+Od spoločného predka [d365c74](https://github.com/future255-top/office-nightmare/commit/d365c747c221d41ff3040b954d80713728a5298f) pokračovalo na `v2-3d` 20 commitov po [dbc4f0c](https://github.com/future255-top/office-nightmare/commit/dbc4f0c94fd0acf4a00387e9eb05553406b15918). Na `b5-economy` vzniklo deväť commitov po [0a6d8b6](https://github.com/future255-top/office-nightmare/commit/0a6d8b6a5dc18d58e76e0544c98098ed5e418301). V každom boli zmeny iba v `docs/simulations/b5/`. Pribudlo 21 súborov. Na vývojovej vetve sa tento priečinok od rozdelenia nezmenil. [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b5-integration-dbc4f0c) zachováva stav pred prevzatím.
+
+### Čo odhalila integrácia
+
+B5 kontroloval členov tímu pri odchode z Medzičasu, ale poradie až pri spustení súboja. Pri rozdaní 47 sa dala potvrdiť zostava Chronos, Aegis, Ember. Medzičas označil odmenu za využitú a následne `beginAttempt` odmietol vstup. Test najprv zlyhal na prehodení Ember a Chronosa. [Príprava zostavy](simulations/b5/returns.mjs) aj [opakovanie](simulations/b5/retry.mjs) teraz používajú rovnakú kontrolu poradia v21.
+
+- Zdravá trojica so zachránenou Elixir má vo v21 štyri povolené poradia. Zvyšných 20 z 24 sa zamietne už pri náhľade a tiež pri potvrdení, bez platby. Plný model povoľuje všetkých 24.
+- Pri rozdaní 1028 s Oracle zostane po zamietnutí Chronosovi 17 HP a tímu 2 body. Až povolený návrat dvoch hrdinov zníži HP na 9. Druhé potvrdenie už platbu nezopakuje.
+- Na rozdaniach 47, 1027 a 1028 sme pre všetkých sedem možností záchrany spojili výsledok Hydry z B7 s odmenou B5. Pri 391 voľbách vrátane 184 výmen sa zhodujú HP, stropy, presuny, cieľ, náhoda a karty v ruke aj balíku. Pri porovnaní sa páruje pôvodná pozícia karty s aktívnym ID a úrovňou.
+
+### Výsledky regresií B5
+
+| Kontrola | Výsledok |
+|---|---|
+| Pôvodný [0a6d8b6](https://github.com/future255-top/office-nightmare/commit/0a6d8b6a5dc18d58e76e0544c98098ed5e418301) | 98/98 B5, 189/189 so skoršími testami B1–B4, všetky tri kontroly kampane |
+| Prevzaté B5.1 | 1 080 výmen, z toho 900 prípustných a 180 zamietnutých pre stratu posledného útoku |
+| Prevzaté B5.2 | 590 overení obnovy HP, 2 520 prípadov zostáv v kuchynke |
+| Prevzaté B5.3 | 567 porovnaní po zmene voľby, 391 návratov ku Keeperovi, 360 výberov porazeného bossa |
+| `v2-3d` po oprave | 428/428 vrátane 98 testov B5 a troch nových spoločných testov, 198/198 testov hry a tri kontroly kampane |
+| B4 a B7 | Bez rozdielu oproti kontrole pred opravou v 63 838 ťahoch B4, 59 040 skúškach B3/B4, 1 600 súbojoch s Hydrou a 36 580 vstupoch ku Keeperovi |
+
+**Kontrola B6 na oddelených kópiách.** S [B6.1d](https://github.com/future255-top/office-nightmare/commit/d07141c87ffd488126b2740b971e322c408a155c) prešlo 472/472 testov. Po doplnení Dashboardu v [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) prešlo 484/484 vrátane 56 testov B6. Doplnková skúška prešla cez prehru s Keeperom, výber Hydry, obnovu z JSON a opakovanie v 391 prípadoch. V 227 z nich bol zaplatený núdzový návrat. Prvý ťah aj ekonomika ostali zachované, opakovaná výhra nad Hydrou nedala druhý fragment a po prehre s Keeperom ostal slot zamknutý. Skúška prevádzala číslo kampane na reťazec a číslo bossa na ID cez poradie B6. Spoločný trvalý zápis a skutočné plnenie výziev ostávajú otvorené. Kód B6 ostáva na vlastnej vetve.
+
+### Zopakovanie kontroly B5
+
+Na pôvodnom SHA použite postup v [odovzdaní](simulations/b5/ODOVZDANIE.md#kontrola-pred-prevzatím). Na integrovanej vetve spustite z koreňa v Bash s Node.js 24.24.0 nasledujúce kontroly.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b5/*.test.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+node docs/simulations/b4-turns.mjs docs/simulations/b4/v21 500
+node docs/simulations/b4/check-heroes.mjs docs/simulations
+node docs/simulations/b7-hydra-check.mjs
+node docs/simulations/b7-keeper-check.mjs
+```
 
 ## B7.1a · Prehratie Hydry
 

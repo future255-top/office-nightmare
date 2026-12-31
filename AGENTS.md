@@ -8,11 +8,11 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [B4 prevzatý](CURRENT_STATE.md#stav-po-b4). Overovať nadväznosť B5 na kampaň, viesť spoločnú dokumentáciu a po odovzdaní skontrolovať a začleniť B5. |
-| Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Začni B6.1a. [B4](docs/simulations/b4/ODOVZDANIE.md) je odovzdaný a pôvodná vetva `b4-bosses` zostáva zachovaná. |
-| Tretí | `b5-economy` | [B5 · ekonomika Medzičasu](docs/simulations/b5/README.md), iba `docs/simulations/b5/`. Pokračovať podľa vlastného backlogu. |
+| Hlavný | `v2-3d` | [B4 a B5 prevzaté](CURRENT_STATE.md#stav-po-b5). Pokračovať B7.1c pre Keepera, spravovať spoločné dokumenty, prevziať B6 a B8 po kontrole. |
+| Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
+| Tretí | `b8-strategies` | [B8 · stratégie na Hydre](docs/simulations/b8/README.md), iba `docs/simulations/b8/`. Začať B8.1a. [B5](docs/simulations/b5/ODOVZDANIE.md) je odovzdaný, pôvodná vetva zostáva zachovaná. |
 
-Druhý a tretí chat vedú štyri povinné záznamy o postupe, úlohách a zmenách vo svojom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. Tretí chat v B5 zabezpečuje odchod na výzvy a návrat k pokusu. Druhý chat v B6 vyhodnocuje výzvy a eviduje fragmenty a jednorazové odmeny. Spojenie oboch častí overuje hlavný chat.
+Druhý a tretí chat vedú `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md` a `CHANGELOG.md` vo vlastnom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 zabezpečuje odchod na výzvy a návrat k pokusu. B6 vyhodnocuje výzvy a eviduje fragmenty a odmeny. B8 číta hotové rozhranie Hydry z B7.1a a porovnáva stratégie. Prepájanie systémov a spoločné uloženie kampane rieši hlavný chat.
 
 Pri porovnaní s pôvodnou kampaňou používaj `B4_MODELS=docs/simulations/b4/v21`. V príbehu platia [názvy B4](docs/simulations/b4/PROGRESS.md#nazvy). Spoločný ťah ukončuje iba [resolveBossTurn](docs/simulations/b3-abilities.mjs). Samostatný výpočet `endTurn` používa na porovnanie pôvodný vstup. Zreťazenie oboch by druhýkrát účtovalo horenie, blok alebo odraz. Údaje bossov 3 až 10 ostávajú pracovné do meraní obťažnosti.
 

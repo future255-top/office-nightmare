@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B5 · Prevzatie ekonomiky Medzičasu
+
+Na `v2-3d` je začlenených všetkých [deväť podblokov B5](docs/simulations/b5/ODOVZDANIE.md) z [0a6d8b6](https://github.com/future255-top/office-nightmare/commit/0a6d8b6a5dc18d58e76e0544c98098ed5e418301). Pri [spoločnej kontrole](docs/AUDIT_21.md#prevzatie-b5) sa opravilo potvrdenie prehodených pozícií, ktoré by znemožnilo štart Keepera. Prešlo 428/428 testov simulátora, 198/198 testov hry a kampaň v21.
+
+[Stav po B5](CURRENT_STATE.md#stav-po-b5) je 15/51 splnených úloh. Na hlavnej vývojovej vetve nasleduje B7.1c. Druhý chat pokračuje v B6, pre tretí je pripravené [porovnanie stratégií na Hydre](docs/simulations/b8/README.md). Živý balans, vzhľad a nasadenie sú bez zmeny.
+
 ## 2026-12-31 · B7.1b · Od Hydry k prvému ťahu Keepera
 
 [Simulátor](docs/simulations/b7-keeper-entry.mjs) pripraví druhý boj z rozhodnutí hráča. Zohľadní zranenia, povinnú náhradu, jednorazový prenos HP aj kartu z Medzičasu. [Všetkých 36 580 vstupov](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) sa zhodovalo s v21 vrátane prvého cieľa a oboch ciest opakovania.

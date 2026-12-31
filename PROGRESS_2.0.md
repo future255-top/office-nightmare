@@ -1,5 +1,16 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B5 · Prevzatie deviatich podblokov Medzičasu
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b5-integration-dbc4f0c) · [Stav po B5](CURRENT_STATE.md#stav-po-b5) · [Odovzdanie](docs/simulations/b5/ODOVZDANIE.md) · [Merania a postup kontroly](docs/AUDIT_21.md#prevzatie-b5)
+
+- Spoločný predok [d365c74](https://github.com/future255-top/office-nightmare/commit/d365c747c221d41ff3040b954d80713728a5298f). Zálohovaný prvý rodič [dbc4f0c](https://github.com/future255-top/office-nightmare/commit/dbc4f0c94fd0acf4a00387e9eb05553406b15918) má od rozdelenia 20 commitov. Druhý rodič [0a6d8b6](https://github.com/future255-top/office-nightmare/commit/0a6d8b6a5dc18d58e76e0544c98098ed5e418301) má deväť commitov v rozsahu B5. Zmeny ostatných častí vývojovej vetvy ostali zachované. Prebraté zdroje sme overili cez identifikátory Git objektov.
+- Na pôvodnom SHA prešlo 98/98 testov B5, 189/189 so skoršími B1–B4 aj kampaň. Na spoločnej kópii najprv prešlo 425 testov. Pri dodatočnej kontrole v21 prijal Medzičas prehodené pozície, ktoré spustenie Keepera odmietlo. Prvý z nových testov pred opravou zlyhal. Kontrola je teraz pred platbou aj pri obnove. Voľné poradie v plnom modeli zostáva funkčné.
+- Po oprave prešlo 428/428 testov B1–B5 a doterajšieho B7 vrátane [troch skúšok prepojenia](docs/simulations/b7-economy.test.mjs). K tomu 198/198 skúšok hry, všetky tri kontroly kampane vrátane Q0.1 a Q0.2, 63 838 ťahov B4, 59 040 skúšok B3/B4, 1 600 súbojov s Hydrou a 36 580 vstupov ku Keeperovi. Výstupy týchto štyroch porovnaní sú zhodné pred aj po oprave.
+- Na oddelených kópiách prešlo 472/472 s [B6.1d](https://github.com/future255-top/office-nightmare/commit/d07141c87ffd488126b2740b971e322c408a155c) a 484/484 s [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3). Na oboch sme navyše overili 391 návratov po výbere Hydry. Na prepojenie výziev treba zjednotiť číslo kampane s ID v B6 aj číslo bossa s jeho označením. Po začlenení B6 overiť prerušenie zápisu uprostred priznania odmeny. B6 sa týmto krokom nepreberá.
+- **Zmena od B4.** B5 stúpol na 3/3 začlenené úlohy, spolu 9/9 podblokov. Pribudol aj celý prvý boj B7.1a a prvá ruka B7.1b. Kým sa nedá prehrať aj Keeper, B7.1 zostáva otvorený. Q0 má 3/3, B1–B10 sa posunuli z 9/20 na 12/20, Q1–Q14 ostávajú 0/28. Spolu 12/51 → 15/51 (29,4 %). Hrateľná verzia naďalej obsahuje dvoch bossov a štyroch bojujúcich hrdinov. Žiadne nasadenie.
+- Ceny, oprávnenosť úspor, termín III a obsah kuchynky nad rámec liečenia alebo vylepšenia kariet sú otvorené. Vizuálne rozhodnutie zostáva v Q1.0. Nasleduje B7.1c na `v2-3d`. Druhý chat pokračuje v B6. [B8.1a](docs/simulations/b8/README.md) pre tretí chat použije iba stabilné rozhranie Hydry na vetve `b8-strategies`. Príprava zadania neuzatvára B8.
+
 ## 2026-12-31 · B7.1b · Vstup ku Keeperovi
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-entry-63146f1) · [Východisko 63146f1](https://github.com/future255-top/office-nightmare/commit/63146f19fe6b3e73cabd980b8ab982f5975db239) · [Simulátor](docs/simulations/b7-keeper-entry.mjs) · [Testy](docs/simulations/b7-keeper-entry.test.mjs) · [Ako zopakovať výsledky](docs/AUDIT_21.md#zopakovanie-b71b)

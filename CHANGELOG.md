@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B5 · Ekonomika Medzičasu v simulátore
+
+- [Prevzatých deväť podblokov](docs/simulations/b5/ODOVZDANIE.md) zahŕňa odmeny, šetrenie, zranenia, kuchynku aj návraty po prehre. Ceny ostávajú pracovné.
+- Pri [integrácii](docs/AUDIT_21.md#prevzatie-b5) sa zjednotilo overenie pozícií pri výbere tímu aj štarte boja. Neplatné poradie v21 už nedokáže uzamknúť využitú odmenu. Pridané [tri regresné testy](docs/simulations/b7-economy.test.mjs).
+- [Prehľad vývoja](CURRENT_STATE.md#stav-po-b5) aktualizovaný a [B8.1a](docs/simulations/b8/README.md) pripravený samostatne pre tretí chat. Klient, vzhľad a nasadenie sú bez zmeny.
+
 ## 2026-12-31 · B7.1b · Príprava druhého súboja v simulátore
 
 - [Vstup ku Keeperovi](docs/simulations/b7-keeper-entry.mjs) obnoví zdravie po Hydre, zohľadní strop zranených, nutné náhrady a cenu návratu. Nová karta zachová pôvodné miesto v balíku.

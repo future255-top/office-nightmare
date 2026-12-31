@@ -1,5 +1,7 @@
 # B5 · Ekonomika Medzičasu
 
+**B5 je prevzatý na `v2-3d`.** [Odovzdanie](ODOVZDANIE.md) · [Výsledky prevzatia](../../AUDIT_21.md#prevzatie-b5) · [Nové zadanie tretieho chatu](../b8/README.md). Nižšie je pôvodné zadanie B5 pre zachovanie histórie.
+
 Tretí chat pripraví samostatný výpočet odmien, návratov a opakovaných pokusov. Prvý krok je **B5.1a**. Čísla sú pracovné varianty na porovnanie. Konečné vyváženie patrí do spoločnej simulácie po overení bossov. Vytvorenie tejto vetvy neuzatvára žiadnu úlohu B5.
 
 ## Správa na spustenie tretieho chatu
