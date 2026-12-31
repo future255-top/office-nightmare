@@ -4,17 +4,18 @@
 
 **Pokračovať [B4](BACKLOG.md#b4).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívnych schopností a 10 ulti v simulátore. [B3.2](docs/BALANS_2.0.md#b32) preveril 45 dvojíc, 120 trojíc a výber pred Keeperom. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
-**Súbežná práca.** Druhý chat pokračuje podľa [zadania B4.1](docs/simulations/b4/README.md) na `b4-bosses`. Pri [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) bolo overených osem bossov. Hlavný chat má na `v2-3d` [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) a [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Overil [náhľady útokov](docs/AUDIT_21.md#náhľad-zásahu) aj [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza). Pred prevzatím B4.1 pripraví záznamy ťahov z kampane. Spoločné porovnanie B4.2 nasleduje po kontrole a začlenení desiatich modelov.
+**Súbežná práca.** Na `b4-bosses` je pri [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a) desať samostatných modelov. V dočasnej kópii prešlo [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) Hydry a Keepera s kampaňou. Po odovzdaní B4.1 skontrolovať konečný rozdiel vetiev, zopakovať spoločné testy a prevziať overené modely. Až potom uzavrieť porovnanie B4.2.
 
-Tretí chat na `b5-economy` pripravuje [pravidlá Medzičasu](docs/simulations/b5/README.md). Po [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab) nasleduje B5.2a s obnovou HP a zraneniami. Pred prevzatím B5 overíme nadväznosť na B4. Pravidlá odmien v hranej kampani ostávajú bez zmeny.
+Tretí chat overil na `b5-economy` [pravidlá Medzičasu](docs/simulations/b5/README.md) cez [B5.2a](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7). Nasleduje kontrola náhrad a núdzového návratu B5.2b. Pred prevzatím B5 overíme nadväznosť na B4.
 
-Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
+Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → voľba štýlu → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 
 1. **Q0.** Zabezpečiť vstup, výsledok súboja a uloženie pred zásahmi do ekonomiky.
 2. **B1–B10.** Prepočítať naraz celý rozsah desiatich hrdinov a desiatich bossov, po malých overiteľných častiach. V simulátore bez grafickej výroby či nasadenia porovnať v21 s novými odmenami, zraneniami, výzvami a návratmi.
-3. **Q1–Q8.** Najprv originálne predlohy a zdieľané komponenty. Pripraviť ucelenú cestu od prvého otvorenia cez menu, výber Elixir, Hydru a Medzičas po Keepera.
-4. **Q9–Q10.** Najprv skúška jednej záchrany s Elixir a nadväznosti do oboch častí Keepera. Ďalších šesť oslobodení vyrábať až po kontrole tejto cesty. Na všetkých siedmich vetvách overiť aj druhú záchranu.
-5. **Q11–Q14.** Zladiť zvyšné rozhranie, zvuk, offline režim a výkon. Každú oblasť dostať samostatne aspoň na 9,5/10. Prvá kapitola sa po overení stane vzorom pre ďalšie. Až potom vyrábať 05 s tretím bossom podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md).
+3. **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle).** Po B10, prípadne ešte pred skorším zásahom do vzhľadu, sa zastaviť. Spolu s používateľom posúdiť polygonálny štýl aj iné návrhy. Výroba čaká na výslovné rozhodnutie o smere a rozsahu.
+4. **Q1.1 až Q8.** Najprv originálne predlohy a zdieľané komponenty. Pripraviť ucelenú cestu od prvého otvorenia cez menu, výber Elixir, Hydru a Medzičas po Keepera.
+5. **Q9–Q10.** Najprv skúška jednej záchrany s Elixir a nadväznosti do oboch častí Keepera. Ďalších šesť oslobodení vyrábať až po kontrole tejto cesty. Na všetkých siedmich vetvách overiť aj druhú záchranu.
+6. **Q11–Q14.** Zladiť zvyšné rozhranie, zvuk, offline režim a výkon. Každú oblasť dostať samostatne aspoň na 9,5/10. Prvá kapitola sa po overení stane vzorom pre ďalšie. Až potom vyrábať 05 s tretím bossom podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md).
 
 ### Poradie a odkazy
 
@@ -33,7 +34,7 @@ Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvis
 | [B8](BACKLOG.md#b8) | [Porovnanie stratégií](docs/BALANS_2.0.md#overovanie) | 2 |
 | [B9](BACKLOG.md#b9) | [Vyváženie](docs/BALANS_2.0.md#overovanie) | 1 |
 | [B10](BACKLOG.md#b10) | [Kontrola modelu](docs/BALANS_2.0.md#overovanie) | 1 |
-| [Q1](BACKLOG.md#q1) | [Výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy) | 1 |
+| [Q1](BACKLOG.md#q1) | [Rozhodnutie o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) a [výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy) | 2 |
 | [Q2](BACKLOG.md#q2) | [Dizajnový systém](docs/KVALITA_2.0.md#q2-spoločný-vizuálny-katalóg) | 2 |
 | [Q3](BACKLOG.md#q3) | [Úvod a živé menu](docs/KVALITA_2.0.md#q3-spustenie-a-menu) | 3 |
 | [Q4](BACKLOG.md#q4) | [Réžia a prvá záchrana](docs/KVALITA_2.0.md#q4-od-filmu-k-rozhodnutiu) | 2 |
@@ -53,7 +54,7 @@ Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvis
 - Oddeliť schválený návrh, implementáciu, výsledok testu a nasadenie. Nevyrábať celý backlog v jednom kroku.
 - Pred zásahom záloha. Po podbloku testy a opakovaná kontrola v kontexte hry. Zapísať výsledok, neoverené miesta a ďalší krok. Pridať commit.
 - Po poslednom overenom podbloku každého hlavného bloku priložiť [súhrn pre používateľa](AGENTS.md#súhrn-po-dokončení-hlavného-bloku) s tabuľkami, posunom oproti minulému stavu a ďalšou prácou.
-- Zachovať existujúci engine, príbeh 8A, súkromie podkladov, poradie záchran v uloženiach a samostatný playtest 1.x. Dizajn z 01 a ovládanie z R6 majú prednosť pred staršími variantmi.
+- Zachovať existujúci engine, príbeh 8A, súkromie podkladov, poradie záchran v uloženiach a samostatný playtest 1.x. 01 a R6 sú podklady na porovnanie pri Q1.0. Samostatné návrhy neznamenajú schválenie nového štýlu.
 - Rozsah B zahŕňa model všetkých 10 súbojov. Rozsah výroby Q sa sústredí na prvé dve kapitoly. Poradie nasadenia sa určí osobitne.
 
 ---

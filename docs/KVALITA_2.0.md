@@ -2,7 +2,22 @@
 
 [Roadmapa](../ROADMAP_2.0.md) · [Backlog](../BACKLOG.md#q1) · [Audit v21](AUDIT_21.md) · [Pravidlá súbojov](BALANS_2.0.md)
 
-**Schválené 31. 12. 2026.** Prológ č. 1 V4 R4 je výtvarnou a filmovou referenciou. Menu R6 je základ spoločných ovládacích prvkov. Zachovať [scenár](8A_SCENAR_KAMPANE.md), pôvodné identity a fungujúce mechaniky. Nevyhovujúci výstup vyrobiť znova podľa originálu. Samotné prefarbenie, filter či ďalšia dekorácia nestačia.
+**31. 12. 2026.** Prológ č. 1 V4 R4 zostáva referenciou kvality, filmovej réžie a identity postáv. Menu R6 je východiskom ovládania. Zachovať [scenár](8A_SCENAR_KAMPANE.md), pôvodné identity a fungujúce mechaniky. Nevyhovujúci výstup vyrobiť znova podľa originálu. Samotné prefarbenie, filter či ďalšia dekorácia nestačia.
+
+## Rozhodnutie o vizuálnom štýle
+
+**Q1.0 je otvorené.** Po B10 a vždy pred prvým vizuálnym zásahom do hry sa zastaviť a spoločne vybrať smer. Aj ponechanie súčasného polygonálneho štýlu je rozhodnutie, ktoré musí používateľ potvrdiť. Samostatné koncepty možno hodnotiť mimo hry. Dovtedy zostáva podoba klienta aj jeho grafika bez zmien. Simulátor môže pokračovať nezávisle.
+
+Porovnať súčasný štýl s vybranými návrhmi na rovnakej situácii. Vhodný je súboj pôvodnej trojice s Hydrou na šírku telefónu, s piatimi kartami a rovnakým avízom. Pri hodnotení oddeliť viditeľné vlastnosti návrhov od toho, čo bude treba overiť v pohybe.
+
+| Otázka na rozhodnutie | Čo skontrolovať |
+|---|---|
+| Čo hráč prečíta počas útoku? | Cieľ, avízo, HP, energia a cena karty pri skutočnej veľkosti obrazovky. |
+| Vynikne kúzlo aj v najjasnejšom zábere? | Silueta zosielateľa, dráha kúzla, zásah, čitateľnosť postáv a kontrast pozadia. |
+| Udržíme jednotnú podobu celej hry? | Tie isté postavy v prológu, menu, boji, na kartách a pri záchrane. Pri zmene vyčísliť rozsah prerábok vrátane hotových scén. |
+| Dá sa štýl spoľahlivo animovať na mobile? | Rozdelenie na vrstvy, opakovateľnosť pre desať hrdinov a bossov, pamäť a plynulosť na A36. Čo sa nedá posúdiť zo statického návrhu, označiť ako neoverené. |
+
+Po výslovnej voľbe zapísať smer, rozsah, referencie a zoznam zachovaných alebo nahrádzaných častí. Až potom začať Q1.1. Konkrétne výtvarné pokyny nižšie opisujú súčasnú verziu a pri zmene smeru ich treba najprv zosúladiť s rozhodnutím. Zachovať príbeh, rozpoznateľnosť hrdinov a fungujúce mechaniky. Súkromné predlohy zostanú mimo repozitára.
 
 **Názvoslovie.** V profile zobraz „Pasívna schopnosť“, v zozname pre tím „Pasívne schopnosti“. Pracovnú skratku vynechaj aj v príručke, výučbe, odmenách a scénach. Po každej zmene štýlu over dlhší názov v oboch vykresleniach boja a v profile zamknutého aj odomknutého hrdinu.
 

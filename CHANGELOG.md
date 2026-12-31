@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Overenie priebehu ťahov a rozhodnutie pred výtvarnou výrobou
+
+- Pridané [porovnanie kampane s nezávislými modelmi](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi). Oddeľuje avízo, zmeny po každej karte alebo ulti, zásah a liečenie pri ďalšom rozdaní.
+- Pridaná povinná [voľba štýlu pred výtvarnou výrobou](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) do pravidiel, oboch plánov a backlogu. Zatiaľ ostávajú otvorené obe možnosti.
+- Bez zmeny klienta, grafiky, balansu či nasadenia. Vedľajšie vetvy ostávajú samostatné.
+
 ## 2026-12-31 · Keeper pri polovici zdravia
 
 - Pri poklese na 68 HP alebo menej počas prvej fázy sa zobrazí [upozornenie na silnejší útok](docs/AUDIT_21.md#keeperova-druhá-fáza). Po zmene fázy detail avíza vysvetlí, že bonus +3 už je zahrnutý.

@@ -119,7 +119,7 @@ B4 určí pre každého HP, útoky, výber cieľa, avízo pred akciou, cyklus, p
 
 Hydru zatiaľ ponechať na 80 HP, Keepera na 136 HP. Od najbližšieho avíza pri 68 HP alebo menej narastie sila zásahov o 3. Pri [Nadčase a Podpise](K1_6_1_KEEPER.md) najskôr overiť náhľad, výučbu a možnosť prípravy po prehre. O prípadnom oslabení rozhodnú merania. Nezvyšovať náročnosť iba pridávaním HP.
 
-**Príprava B4.2.** [Kontrolné rozdania v21](AUDIT_21.md#kontrolné-rozdania-b42) používajú pôvodnú trojicu po Hydre bez pádu, deväť odmien II a rovnaké premiešanie. Pri porovnaní sleduj aj počet výhier so všetkými tromi nažive. Na rozdaní 4 prever držiteľa Podpisu, na rozdaní 13 vplyv poslednej energie. Po prevzatí B4.1 porovnaj oba modely s rovnakými akciami, cieľmi a avízami kampane.
+**Príprava B4.2.** [Kontrolné rozdania v21](AUDIT_21.md#kontrolné-rozdania-b42) používajú pôvodnú trojicu po Hydre bez pádu, deväť odmien II a rovnaké premiešanie. V [porovnaní ťahov](AUDIT_21.md#porovnanie-ťahov-s-modelmi) sa zhodoval držiteľ Podpisu na rozdaní 4 aj účinok minutia poslednej energie na rozdaní 13. Po prevzatí B4.1 zopakuj porovnanie a skontroluj aj počet výhier so všetkými tromi nažive. O náročnosti rozhodnú ďalšie merania.
 
 **Skúška zranení.** [Vstupy po vyradení](AUDIT_21.md#keeper-po-vyradení-hrdinu) oddeľujú cenu núteného návratu od celkovej zmeny zostavy. Pri posudzovaní vyhrateľnosti uchovať aj deväť príkladov, v ktorých plánovanie jedného ťahu výhru nenašlo. Kontrolovať ponuku odmien, opätovný vstup, výsledné HP a počet preživších. O cene návratu ani sile kariet zatiaľ nerozhodovať podľa záťažovej vzorky.
 

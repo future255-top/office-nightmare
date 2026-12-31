@@ -4,7 +4,9 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B10 → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). Nasleduje [B4](BACKLOG.md#b4). Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B10 → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). Nasleduje [B4](BACKLOG.md#b4). Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+
+**[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
@@ -18,7 +20,9 @@ Doplnili sme [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu
 
 Na rozdaní 6 sme overili [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza). Pri poklese zo 69 na 68 HP sa zobrazí upozornenie. Aktuálny Nadčas za 5 každému sa nezosilní ani po obnovení pozície. V ďalšom ťahu je Posledný podpis za 11 každému a ďalších 8 držiteľovi. Oprava je iba na vývojovej vetve.
 
-**Súbežná práca.** Hlavný chat pripraví záznamy ťahov pre B4.2. Na samostatných kópiách prešlo pri [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) 140/140 testov ôsmich bossov a pri [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab) 36/36 testov ekonomiky Medzičasu. Tieto zmeny zatiaľ zostávajú na vetvách druhého a tretieho chatu. Na vetve `v2-3d` je v aktívnom pláne naďalej splnených 10/50 úloh.
+Prvé [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) prešlo pri 7 242 skúšobných súbojoch Hydry a Keepera. Na dočasnej spoločnej kópii s [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a) prešlo 291/291 testov simulátora. Druhý chat má pripravených desať modelov. Bossovia 3 až 10 sú pracovné návrhy. Po odovzdaní B4.1 skontrolovať konečný rozdiel vetiev, zopakovať spoločné testy a prevziať overené modely. Až potom uzavrieť porovnanie B4.2.
+
+**Súbežná práca.** Na samostatnej vetve tretieho chatu prešlo pri [B5.2a](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7) 46/46 testov ekonomiky a obnovy zdravia. Obe vedľajšie vetvy ostávajú oddelené. Po pridaní Q1.0 má aktívny plán 10/51 splnených úloh. Q0 má 3/3, B1–B10 majú 7/20 a Q1–Q14 majú 0/28. Nižšie sú historické počty pri uzavretí jednotlivých blokov.
 
 ### Stav po B3
 

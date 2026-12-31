@@ -296,7 +296,39 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 - **Rozdanie 4, šiesty ťah.** Keeper má 42 HP. Chybná formula → Záložná kópia a opačné poradie minú rovnaké 3 energie a dajú každému štít 5. Posledný používateľ preberie Podpis. Pri poslednej Aegis sú zásahy 16/8/8 a tím prežije s 1/10/8 HP. Pri poslednej Ember sú zásahy 8/8/16 a tím ostane na 9/10/0 HP. Pri rovnakom ďalšom spôsobe výberu kariet prvá vetva v deviatom ťahu vyhrá, druhá prehrá s 11 HP bossa.
 - **Rozdanie 13, piaty ťah.** Zostáva 1 energia. Ukončenie ťahu zasiahne Chronosa za 9. Validácia dát na Chronosa dá štít 8 a minie poslednú energiu. Nadčas sa zmení na zásah za 5 každému. Obe predpovede pravidiel sa zhodujú so zásahom. Keeper má už 59 HP, no jeho silnejšia fáza sa prejaví až pri ďalšom avíze.
 
-**Čo ešte chýba.** B4.2 zostáva otvorený. Ide o vstupy na budúce porovnanie s B4.1. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
+**Čo ešte chýba.** B4.2 zostáva otvorený do odovzdania, kontroly a začlenenia B4.1. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
+
+## Porovnanie ťahov s modelmi
+
+[Záznam a kontrola](simulations/b4-turns.mjs) · [Testy](simulations/b4-turns.test.mjs) · [Kampaň c79a193](https://github.com/future255-top/office-nightmare/commit/c79a193904b8ea04d40eb96208a700e330d55051) · [Modely B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a)
+
+**Predbežná kontrola v oddelenej kópii.** Každé rozdanie vzniká v pamäti. Pri avíze sa zachová pôvodné zdravie a po každej karte alebo ulti sa zaznamená používateľ, skutočná schopnosť po výmene a prípadný príjemca. Nezávislý model dostáva bojové hodnoty a účinky hrdinov. Cieľ bossa, držiteľa Podpisu, fázu a silu musí určiť sám. Stav po zásahu porovnávame pred liečením a novými štítmi ďalšieho ťahu. Prehratie rovnakých akcií musí viesť aj k rovnakému konečnému stavu kampane.
+
+| Vzorka | Súboje | Ťahy | Porovnané stavy | Ukončenia ťahu |
+|---|---:|---:|---:|---:|
+| Hydra, rozdania 1 až 500 | 500 | 2 838 | 9 853 | 2 471 |
+| Keeper, 13 kontrol na každé rozdanie | 6 500 | 58 636 | 215 906 | 55 026 |
+| Keeper, ďalšie zostavy, výmeny a zranenia | 236 | 2 310 | 8 243 | 2 216 |
+| Keeper, cielené varianty rozdaní 4, 13, 6 a 47 | 6 | 54 | 193 | 53 |
+| **Spolu** | **7 242** | **63 838** | **234 195** | **59 766** |
+
+**Výsledok.** Bez rozdielu v porovnaných údajoch. Pri 4 072 posledných akciách hráča sa boj skončil bez ďalšieho avíza. Z 59 766 ukončení ťahu zrušilo horenie 1 492 odpovedí. Overené boli aj rozpis škody podľa cieľa, blok, strata HP, prerušenie ochrany, ozvena, odraz, zostatok štítu a remíza pri rozdaní 47. Doplnková vzorka používa rozdania 1, 2, 13, 47, 1027 a 1028, po vynechaní opakovaných základných vylepšení. Niektoré kontroly cielene menia vstupné HP alebo vynechávajú odmenu. Počty opisujú skúšky pravidiel, úspešnosť ľudí sa tým nemeria.
+
+- **Rozdanie 1 s Elixir namiesto Chronosa a Validáciou dát II.** V desiatom ťahu mal tím pri avíze 6/5/3 HP. Po liečení 8/10/5 HP. Tlak zostal na Aegis. Zmena cieľa na aktuálne najzdravšiu Elixir by bola chybou.
+- **Rozdanie 13 s rovnakou výmenou hrdinu a odmenou.** V druhom ťahu mal Keeper pred ukončením 128 HP. Horenie ubralo 5. Štíty pohltili trikrát 5, ozvena ubrala 12 a odraz 7. Výsledok bol 104 HP a nulová strata tímu.
+- **Kontrola citlivosti.** Testy odhalili všetkých šesť zámerných odchýlok v skúšobných výpočtoch. Menili cieľ po liečení, štít po prerušení, smrteľné horenie, ozvenu, presmerovanie a okamih zosilnenia. Pri chybe výpis ukáže variant, rozdanie, tím, odmenu, ťah a konkrétnu akciu alebo koniec ťahu.
+
+### Zopakovanie skúšky
+
+V druhom pracovnom adresári použi overenú verziu [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a). Z koreňa `v2-3d` zadaj cestu k jej priečinku s modelmi. Po začlenení sa použije miestny `docs/simulations/b4` aj bez uvedenia cesty.
+
+```sh
+export B4_MODELS=../b4-bosses/docs/simulations/b4
+node --test docs/simulations/b4-turns.test.mjs
+node docs/simulations/b4-turns.mjs "$B4_MODELS"
+```
+
+Bez modelov je dostupných šesť testov záznamu. S modelmi sa pridá siedma skúška so zámernými odchýlkami. Samotné porovnanie oboch modelov vyžaduje ich zdrojové súbory. Overuje prvých dvoch bossov. Pre ďalších osem kampaň zatiaľ nemá súboje na porovnanie.
 
 ## Keeperova druhá fáza
 

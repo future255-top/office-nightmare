@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Príprava B4.2 · Záznamy ťahov a porovnanie s B4.1j
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-turns-c79a193) · [Východisko c79a193](https://github.com/future255-top/office-nightmare/commit/c79a193904b8ea04d40eb96208a700e330d55051) · [Porovnanie](docs/simulations/b4-turns.mjs) · [Testy](docs/simulations/b4-turns.test.mjs) · [Audit](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi)
+
+- [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a) má desať modelov. Od spoločného predka [91f8ebc](https://github.com/future255-top/office-nightmare/commit/91f8ebcf00ca43c865e09c9a90f6bd6455235013) sa na vedľajšej vetve zmenilo 25 súborov v pridelenom priečinku. Z 38 zmien súborov na hlavnej vývojovej vetve doň nezasahovala žiadna. Overené na dočasnej kópii s rovnakými kontrolnými súčtami, bez spojenia vetiev na GitHube.
+- Prvé [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) overilo 7 242 súbojov, 234 195 stavov a 59 766 ukončení ťahu. Ciele, fázy, zmeny počas ťahu a výsledky sa zhodovali. Kontrola zachytila 6/6 zámerných odchýlok.
+- Prešlo 113/113 skúšok simulátora na vývojovej vetve, 198/198 testov hry a `node v2/campaign/test.mjs`. Vedľajšie modely prešli 177/177 skúškami. Na spoločnej kópii prešlo 291/291 vrátane kontroly so zámernými odchýlkami aj samostatný test kampane. Na oddelenej kópii [B5.2a](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7) prešlo 46/46 skúšok.
+- **Ďalej.** Po odovzdaní B4.1 skontrolovať konečný rozdiel vetiev, zopakovať spoločné testy a prevziať overené modely. Až potom uzavrieť porovnanie B4.2. Reálnu obťažnosť pre ľudí ani kvalitu grafiky táto skúška nehodnotí. Klient a nasadenie sú bez zmeny.
+- Nová úloha [Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zvyšuje počet položiek z 50 na 51. Splnených ostáva 10. Pred výtvarnými prácami sa zastaviť. Pokračovať až po rozhodnutí používateľa o smere a rozsahu.
+
 ## 2026-12-31 · Príprava B4.2 · Keeper pri 68 HP
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-phase-065ba81) · [Východisko 065ba81](https://github.com/future255-top/office-nightmare/commit/065ba81e77d756394eb64812c420ce2eced3eeab) · [Obnovenie](v2/live/keeper-phase.mjs) · [Testy](docs/simulations/b4-phase.test.mjs) · [Meranie](docs/AUDIT_21.md#keeperova-druhá-fáza)

@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Príprava B4.2 · Porovnanie ťahov a voľba štýlu pred Q1
+
+Prvé [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) Hydry a Keepera s modelmi [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a) na dočasnej kópii prešlo bez rozdielu v 63 838 ťahoch. Kontrola odhalila aj všetkých šesť zámerne vložených chýb. Živý balans, vizuály a nasadenie ostali bez zmeny.
+
+[Otvorené B4](BACKLOG.md#b4) čaká na odovzdanie desiatich modelov a spoločnú kontrolu pred začlenením. Tretí chat dokončil [B5.2a](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7) v samostatnom simulátore.
+
+**[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle).** Pred prvým zásahom do vzhľadu hry sa zastaviť a výslovne rozhodnúť spolu s používateľom. Polygonálna verzia aj nové návrhy sú podklady na porovnanie.
+
 ## 2026-12-31 · Príprava B4.2 · Keeper pri 68 HP
 
 Overili sme [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza). Upozornenie „Útok +3 od ďalšieho ťahu“ sa zobrazí pri poklese na polovicu zdravia. Obnovenie použije silu platnú pri začiatku ťahu. V 6 500 kontrolných bojoch s Keeperom sa oproti pôvodnej verzii zhodovali všetky akcie, ciele aj konečné stavy. Zmena ostáva bez nasadenia.

@@ -44,9 +44,9 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-Druhý chat pripravuje [modely B4.1](docs/simulations/b4/README.md) na `b4-bosses`. Pri kontrole [B4.1h](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a) bolo otestovaných osem modelov až po Grand Auditora. Chýbajú Hallucination Engine, Corporate Nightmare a spoločná kontrola pred začlenením.
+Druhý chat má na `b4-bosses` desať [modelov B4.1](docs/simulations/b4/README.md) po [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a). Kontrola na dočasnej spoločnej kópii prešla. Odovzdanie a začlenenie do `v2-3d` zostávajú otvorené.
 
-Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) a [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Overil [náhľady zásahov](docs/AUDIT_21.md#náhľad-zásahu) aj [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza) vrátane obnovenia. **Ďalší krok.** Pripraviť záznamy ťahov Hydry a Keepera pre porovnanie s B4.1. Zachytiť stav pri avíze, poradie akcií, ciele a výsledok zásahu. Spoločné porovnanie B4.2 čaká na začlenenie B4.1.
+Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) a [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Overil [náhľady zásahov](docs/AUDIT_21.md#náhľad-zásahu) aj [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza) vrátane obnovenia. Prvé [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) prešlo pri 7 242 priechodoch. Po odovzdaní B4.1 skontrolovať konečný rozdiel vetiev, zopakovať spoločné testy a prevziať overené modely. Až potom uzavrieť porovnanie B4.2.
 
 - [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
 - [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.
@@ -55,7 +55,7 @@ Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-roz
 
 **[Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas)**
 
-Tretí chat overil v samostatnom [modeli Medzičasu](docs/simulations/b5/README.md) na vetve [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) prideľovanie, nákupy a tri pravidlá šetrenia po [B5.1c](https://github.com/future255-top/office-nightmare/commit/55b4e0df156f90082bb728a9a07eba704f9bb8ab). Výber pravidla a spoločná kontrola sú otvorené. Nasleduje B5.2a s obnovou zdravia a zraneniami.
+Tretí chat na vetve [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) overil [model odmien](docs/simulations/b5/README.md) a v [B5.2a](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7) obnovu HP a strop zranení. Výber pravidla šetrenia a spoločná kontrola zostávajú otvorené. Nasleduje B5.2b s povinnými náhradami a prenosom 4 HP pri núdzovom návrate.
 
 - [ ] **B5.1** Porovnať jednu voľbu s modelom 2 odkladateľných bodov za prvú bežnú výhru. Otestovať ceny 1/2/2 pre II, III a novú kartu. Vyriešiť oprávnenosť pri šetrení a návrate.
 - [ ] **B5.2** Overiť regeneráciu, zranenia, núdzový návrat a kuchynku po 3., 6., 9. výhre. Žiadne dvojité účtovanie.
@@ -100,7 +100,8 @@ Tretí chat overil v samostatnom [modeli Medzičasu](docs/simulations/b5/README.
 
 **[Výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy)**
 
-- [ ] **Q1.1** Uzamknúť identitu desiatich hrdinov podľa 01 a schválených originálov. Zdokumentovať uhly, proporcie, odev, doplnky, ruky, zranenia, svetlo a kresbu. Súkromné predlohy nevkladať na GitHub.
+- [ ] **Q1.0** Pred výtvarnou výrobou sa zastaviť a spolu s používateľom [rozhodnúť o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle). Porovnať polygonálnu verziu s vybranými návrhmi. Zapísať výslovnú voľbu, referencie a rozsah zmien. Dovtedy nezačínať Q1.1 ani žiadne skoršie vizuálne úpravy hry.
+- [ ] **Q1.1** Uzamknúť identitu desiatich hrdinov podľa schváleného smeru, 01 a pôvodných predlôh. Zdokumentovať uhly, proporcie, odev, doplnky, ruky, zranenia, svetlo a kresbu. Súkromné predlohy nevkladať na GitHub.
 
 ### Q2
 
