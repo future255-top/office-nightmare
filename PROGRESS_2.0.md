@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Schválený plán kvality a vyváženia
+
+**Rozsah zápisu.** Dokumentácia v `v2-3d`. [Hrateľný základ 8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe) · [záloha pred zápisom](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-plan-6297b616). Hra, nasadenie, profily a `main` bez zmien. Úlohy Q0, B a Q1–Q14 čakajú na realizáciu.
+
+**Nadviazanie.** Začať iba [Q0.1](BACKLOG.md#q0). Pred úpravou overiť aktuálny koniec vetvy a zálohovať. Pridať regresiu pre [rozdanie 47](docs/AUDIT_21.md), zjednotiť výsledok a bezpečne obnoviť starý stav. Potom otestovať remízu, výhru, prehru, opakovanie a návrat bez duplikácie odmien. Ďalej Q0.2 a Q0.3 podľa [roadmapy](ROADMAP_2.0.md). Časť 05 počká na dokončenie Q14.
+
+**Overené na zdrojoch 8A.2.** `node v2/campaign/test.mjs` prešiel pre 10 profilov, 16 hrateľných kariet, 7 trás, 108 možností prvej odmeny a zostavy, oba boje, druhú odmenu a uloženia. Doplnková skúška reprodukovala chybný stav `keeper [0,0,0] 0 true`. Zopakované porovnanie 500 rozdaní potvrdilo 397 výhier s Absolútnou hodnotou II a 68 otočených prehier pri zmene na Validáciu dát II. [Metóda a limity](docs/AUDIT_21.md). Hráčske merania na Androide aj [simulácia celej kampane](docs/BALANS_2.0.md) ostávajú otvorené.
+
+**Kontrola zápisu.** Zhodné identifikátory a počty podblokov v roadmape a backlogu, overené lokálne odkazy nového obsahu a zachovaná história. [Kritériá prijatia](docs/KVALITA_2.0.md#kritériá-prijatia) sa vzťahujú na každú oblasť osobitne.
+
 ## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
 
 Súkromná [v21.0](docs/PWA_V21.md) je nasadená. Nová hra vedie cez 01, 02, Excel Hydru a Deadline Keepera až po druhú odmenu. Hrateľní sú Chronos, Aegis, Ember a po prvej záchrane Elixir. Všetkých sedem volieb má vlastný film, prehľad kariet a záznam v Postupe. Ostatných šesť bojových sád zostáva v návrhu. V Chrome prešli oba závery z pripravených pozícií, skutočné odmeny aj archív. Pri nedostatku miesta sa zachová lokálny boj a hra oznámi potrebu internetu pre filmy. Kompletné stiahnutie v zariadení a výkon na fyzickom Androide treba ešte overiť.

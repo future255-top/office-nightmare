@@ -1,5 +1,9 @@
 # Hrdinovia
 
+## 2026-12-31 · Spoločný model desiatich postáv
+
+[Inventár B1–B3](docs/BALANS_2.0.md#hrdinovia) spája štyri hrateľné sady v21.0 a šesť návrhov. Pri výrobe platia [vizuálne predlohy, gestá, hlášky a kontrola](docs/KVALITA_2.0.md). Všetky záchrany musia zobrazovať aktuálne údaje o kartách. Predchádzajúce návrhy názvov a hodnôt porovnať s [kontrolným katalógom](v2/campaign/catalog.mjs).
+
 ## 2026-12-30 – 8A.1 · Desať portrétov
 
 Predloha Aegis má sivú bundu a krémové nohavice. Zachovať neutrálne sivý odev aj pri modrom štíte. Opravené portréty 21 a štvorica hárkov Keepera sú samostatné súkromné herné ilustrácie. Podkladom je schválená zostava desiatich. Prvé štyri bojové profily majú živé údaje, pracovné karty ďalších šiestich sú v `v2/campaign/catalog.mjs` oddelené až do zavedenia do boja.

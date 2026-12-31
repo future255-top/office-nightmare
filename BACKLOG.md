@@ -1,4 +1,196 @@
-# Schválené požiadavky a návrhy (20 bodov)
+# Office Nightmares · Backlog
+
+## Aktuálny plán
+
+**31. 12. 2026 · Najbližší krok [Q0.1](#q0)** je oprava uviaznutého konca boja. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+
+Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
+
+## Stabilita
+
+### Q0
+
+**[Stabilita a obnova kampane](docs/AUDIT_21.md)**
+
+- [ ] **Q0.1** P0 · Na rozdaní 47 reprodukovať remízu 0 HP na oboch stranách, pridať regresný test, zjednotiť rozhodnutie enginu, obrazovky a uloženia. Ponúknuť opakovanie bez odmeny. Opraviť aj návrat zo starého stavu `keeper` s nulovými HP.
+- [ ] **Q0.2** Uložiť samostatný posledný bezpečný stav pred súbojom a pred pridelením odmeny. Overiť prehru, odraz, horenie, výhru, zlyhanie zápisu, staré pozície, reload a presne jednu odmenu.
+- [ ] **Q0.3** Odstrániť ignorované vstupy počas animácie. Overiť rýchle karty, Ukončiť ťah, pauzu a návrat bez duplicitnej akcie.
+
+## Matematický model celej kampane
+
+### B1
+
+**[Desať hrdinov](docs/BALANS_2.0.md#hrdinovia)**
+
+- [ ] **B1.1** Zjednotiť údaje štyroch hrateľných a šiestich rezervných postáv. Pre každú určiť zdravie, úlohu, slabinu, dostupnosť a prínos pri skorej aj neskorej záchrane.
+- [ ] **B1.2** Preveriť sedem prvých volieb a postupné odomknutie všetkých. Model oddeliť od dostupnosti v hráčskej verzii.
+
+### B2
+
+**[Karty I–III](docs/BALANS_2.0.md#príklady-tretieho-stupňa)**
+
+- [ ] **B2.1** Popísať 30 základných a 10 dodatočných kariet vrátane nákladov, cieľov, účinkov, trvania, pravidiel výmeny a troch úrovní. III má priniesť taktickú zmenu.
+- [ ] **B2.2** Skontrolovať nadbytočné schopnosti pred grafikou. Odvodiť popisy, záchrany, profily, náhľady, odmeny a archív z rovnakých dát ako výpočet.
+
+### B3
+
+**[Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia)**
+
+- [ ] **B3.1** Určiť spúšťače, poradie a limity 10 pasívok a 10 ulti. Vyskúšať samostatné použitie, pád spojenca a zmenu cieľa.
+- [ ] **B3.2** Skontrolovať 45 dvojíc a 120 trojíc. Pri hre odlíšiť teoreticky možné a aktuálne oprávnené zostavy.
+
+### B4
+
+**[Desať bossov](docs/BALANS_2.0.md#bossovia)**
+
+- [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
+- [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.
+
+### B5
+
+**[Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas)**
+
+- [ ] **B5.1** Porovnať jednu voľbu s modelom 2 odkladateľných bodov za prvú bežnú výhru. Otestovať ceny 1/2/2 pre II, III a novú kartu. Vyriešiť oprávnenosť pri šetrení a návrate.
+- [ ] **B5.2** Overiť regeneráciu, zranenia, núdzový návrat a kuchynku po 3., 6., 9. výhre. Žiadne dvojité účtovanie.
+- [ ] **B5.3** Po prehre umožniť rovnaký pokus, Medzičas, zmenu zostavy, doplnenie výziev či menu. Overiť prehodnotenie posledného vylepšenia do ďalšieho víťazstva.
+
+### B6
+
+**[Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy)**
+
+- [ ] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
+- [ ] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.
+
+### B7
+
+**[Simulátor celej kampane](docs/BALANS_2.0.md#overovanie)**
+
+- [ ] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča.
+- [ ] **B7.2** Simulovať celých desať bossov, sedem rôznych záchran a prenášanie všetkých stavov vrátane alternatívnych rozhodnutí po prehre.
+
+### B8
+
+**[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
+
+- [ ] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
+- [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania.
+
+### B9
+
+**[Vyváženie](docs/BALANS_2.0.md#overovanie)**
+
+- [ ] **B9.1** Nájsť dominantné zostavy, nepoužívané karty, prázdne voľby, náhle skoky a uviaznuté kampane. Ladiť po jednej zmene a premerať aj ďalšie kapitoly.
+
+### B10
+
+**[Kontrola modelu](docs/BALANS_2.0.md#overovanie)**
+
+- [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti.
+
+## Kvalita prvých dvoch kapitol
+
+### Q1
+
+**[Výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy)**
+
+- [ ] **Q1.1** Uzamknúť identitu desiatich hrdinov podľa 01 a schválených originálov. Zdokumentovať uhly, proporcie, odev, doplnky, ruky, zranenia, svetlo a kresbu. Súkromné predlohy nevkladať na GitHub.
+
+### Q2
+
+**[Dizajnový systém](docs/KVALITA_2.0.md#q2-spoločný-vizuálny-katalóg)**
+
+- [ ] **Q2.1** Vyrobiť funkčný katalóg R6. Zjednotiť písma, mobilnú mierku, farby s ikonami, rámy, stavy tlačidiel, panely, dialógy, navigáciu a systémové Späť.
+- [ ] **Q2.2** Overiť diakritiku, dlhé texty, prsty, bezpečné okraje, čitateľnosť a vzhľad bojových bublín.
+
+### Q3
+
+**[Úvod a živé menu](docs/KVALITA_2.0.md#q3-spustenie-a-menu)**
+
+- [ ] **Q3.1** Future Gaming R8 → 01 iba prvýkrát → menu. Dokončenie aj preskočenie uložiť mimo kampane. Overiť prerušenie a aktualizáciu starého profilu. Opakovanie 01 iba cez Postup.
+- [ ] **Q3.2** Nová hra začína 02, ponechá archív. Pokračovať obnoví presnú pozíciu. Zachovať potvrdenie prepisu.
+- [ ] **Q3.3** Vyrobiť nový obraz Chronosa a Hydry podľa 01, jemne oživiť svetlo, vietor a postavy. Zachovať hudbu a R6. Otestovať aj pokojný a úsporný režim.
+
+### Q4
+
+**[Réžia a prvá záchrana](docs/KVALITA_2.0.md#q4-od-filmu-k-rozhodnutiu)**
+
+- [ ] **Q4.1** Doplniť gestá a reakcie v 02, meno, úlohu, ukážku schopností a dostupnosť pri voľbe. Zachovať sedem trás aj uložené poradie.
+- [ ] **Q4.2** Zjednotiť tempo, kapitoly, preskočenie k ďalšiemu rozhodnutiu, obnovu 02 a prechody filmu do hry. Vysvetliť pomoc cez kryštál a návrat pôvodnej trojice.
+
+### Q5
+
+**[Hydra a prechod do boja](docs/KVALITA_2.0.md#q5-hydra)**
+
+- [ ] **Q5.1** Zachovať morálnu dilemu, rozpad a počítadlo. Podľa filmu vyrobiť bojovú Hydru, zjednotiť anatómiu, veľkosť, znak a farby. Oživiť hlavy a ponechať zelený kruh.
+- [ ] **Q5.2** Odstrániť oslavu, avízo a nabíjanie po 0 HP. Jeden pád, jeden kľúč, jedna záchrana, správna mapa, 3 → 4, reakcia, odmena.
+
+### Q6
+
+**[Súboje, náhľady a humor](docs/KVALITA_2.0.md#q6-čitateľnosť-súboja)**
+
+- [ ] **Q6.1** Vylepšiť kontaktné tiene, postoje, odozvu, kotvy efektov a výber cieľa. Stabilizovať ruku a zväčšiť detaily kariet, ulti a pasívok.
+- [ ] **Q6.2** Ukázať prerušenie 18/18, čistú energiu, bloky, odraz, horenie, kombinácie, očakávanú ujmu, Nadčas a držiteľa Podpisu ešte pred použitím.
+- [ ] **Q6.3** Zaviesť [situačné bubliny](docs/KVALITA_2.0.md#hlášky-v-boji) bez nových scén. Prvú výmenu pri návrate ku Keeperovi overiť s rôznymi zostavami. Viesť zásobník 15–25 situácií na bossa, v bežnom boji najviac 2–3 výmeny. Strážiť tón, dostupnosť hovoriaceho, kolízie a opakovanie.
+
+### Q7
+
+**[Kontextový tutorial](docs/KVALITA_2.0.md#q7-výučba)**
+
+- [ ] **Q7.1** Osem situácií na Hydre podľa skutočných kariet vrátane komba, ulti a prerušenia. Rady raz, možnosť preskočiť a znova aktivovať. Pri ďalších bossoch iba nové pravidlá.
+
+### Q8
+
+**[Medzičas a porážka](docs/KVALITA_2.0.md#medzičas)**
+
+- [ ] **Q8.1** Vyrobiť prostredie zastavenej kancelárie, jeden súvislý výber, obnovu zdravia, zostavu s výhodami a stratami, oprávnenosť a prehľad výziev.
+- [ ] **Q8.2** Porovnať starú a novú kartu vedľa seba, ukázať rozdiel, cenu, stratenú kombináciu, animáciu a stupeň na karte. Zapojiť overené pravidlá B5–B6.
+- [ ] **Q8.3** Po prehre ukázať chýbajúce HP, štatistiky a konkrétnu radu zo záznamu. Overiť všetky cesty návratu bez opakovaných strát a odmien.
+
+### Q9
+
+**[Sedem nových oslobodení](docs/KVALITA_2.0.md#q9-sedem-oslobodení)**
+
+- [ ] **Q9.1** Najprv preveriť Elixir v súvislej ceste s Medzičasom a Keeperom. Potom samostatne vyrobiť Oracle, Hex, Aurora, Volt, Nexus a Nox s vlastným gestom a emóciou.
+- [ ] **Q9.2** Pri každej identite overiť jeden rozbitý kryštál, nadväznosť, mapu, náhradný portrét, zmenené karty, preskočenie a návrat.
+
+### Q10
+
+**[Keeper 04a a 04b](docs/KVALITA_2.0.md#q10-deadline-keeper)**
+
+- [ ] **Q10.1** Nanovo vyrobiť obe časti. Skontrolovať hodiny a zaklapnutie, výraz Chronosa, tri prechody, panel 3/3, jediné stlačenie, reťaz, štít a fyzické dovretie.
+- [ ] **Q10.2** Zjednotiť jazvu Ember, hodinky Aegis a zdroj kľúča. Zachovať odhalenie druhej kamery až po Overlordovi. Overiť s predchádzajúcim aj ďalším záberom.
+
+### Q11
+
+**[Profily a Postup](docs/KVALITA_2.0.md#q11-postup-a-profily)**
+
+- [ ] **Q11.1** Prepracovať portréty a profily vrátane úrovní, aktívneho balíka a stavu zálohy. Oddeliť Cestu, Väzenia a archív. Jasne ukázať koniec dostupnej časti a možnosť doplniť výzvy.
+
+### Q12
+
+**[Zvuk](docs/KVALITA_2.0.md#q12-až-q14-zvuk-výkon-a-vydanie)**
+
+- [ ] **Q12.1** Zladiť hlasitosť, prechody a stíšenie. Doplniť odlišné zvuky UI, kariet, kúziel, ulti, zásahov, blokov a bossov. Zachovať dramatické ticho a overiť posluch na mobile.
+
+### Q13
+
+**[Výkon, Android a offline](docs/KVALITA_2.0.md#q12-až-q14-zvuk-výkon-a-vydanie)**
+
+- [ ] **Q13.1** Oddeliť štart pripraveného súboja od sťahovania filmov. Testovať výpadok siete, nedostatok miesta, časové limity a obnovu.
+- [ ] **Q13.2** Zmerať reálny Android na šírku, cieľ 60 FPS, načítavanie, náročné efekty, pamäť, dlhú hru, návrat z pozadia a aktualizáciu.
+
+### Q14
+
+**[Výstupná kontrola](docs/KVALITA_2.0.md#kritériá-prijatia)**
+
+- [ ] **Q14.1** Prejsť všetkých sedem ciest prvých dvoch kapitol, zostavy a prechody. Oddelene posúdiť každú oblasť, nevyhovujúci výstup prerobiť a opakovať testy až po 9,5/10 bez závažných chýb.
+- [ ] **Q14.2** Pozorovať nových hráčov bez pomoci. Zaznamenať zaváhania, čas do hry, porozumenie prehre a chuť opakovať. Až po kontrole pokračovať časťou 05. Nasadenie riešiť samostatne.
+
+---
+
+## Staršie záznamy a požiadavky
+
+Doterajšie výsledky a otvorené body ostávajú dohľadateľné. Pri rozpore s novou dohodou platí poradie a zadanie vyššie. Pôvodný zoznam 1.x je oddelený.
 
 ## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
 

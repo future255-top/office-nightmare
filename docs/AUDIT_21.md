@@ -1,0 +1,177 @@
+# Kontrola Office Nightmares 21.0 · 31. 12. 2026
+
+[Ďalší krok Q0.1](../BACKLOG.md#q0) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+
+**Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
+
+## Q0.1 · Obaja sú vyradení
+
+**P0, otvorené.** Keeper v 9. ťahu má 4 HP. Jediná živá Aegis má 1 HP a štít 9. Útok za 19 ju vyradí, odraz za 4 vyradí Keepera. [Uloženie](../v2/campaign/path.mjs) ponechá fázu `keeper` a `ready` prijme nulové zdravie celej zostavy. [Ovládač boja](../v2/live/campaign-controller.mjs) vyhodnocuje víťazstvo podľa zdravia bossa a v tomto stave neponúkne opakovanie. Zablokovanie vyplýva z kombinácie simulovaného stavu a logiky obrazovky.
+
+**Dohoda.** Jednotne vyhodnotiť remízu, žiadna odmena ani ďalšia záchrana. Sprístupniť návrat k vstupu do boja aj zo starého chybného uloženia. Zachovať zostavu, odmenu z Hydry, rozdané karty, zdravie na vstupe a kampaň. Nezapisovať chybný koniec do oboch záloh. Zopakovať s oboma bossmi a po zavretí aplikácie. Overiť aj normálnu výhru, prehru, horenie a odraz.
+
+<details>
+<summary>Reprodukcia chyby pri rozdaní 47</summary>
+
+Spustiť v koreňovom priečinku uvedeného commitu cez Node.js 24 ako modul zo štandardného vstupu (`node --input-type=module`). Používajú sa bežné platné akcie, cieľ 0 je Aegis. V chybných pravidlách je výsledkom `keeper [ 0, 0, 0 ] 0 true`. Po oprave musí byť hráč schopný znova nastúpiť do boja bez straty kampane.
+
+```js
+import * as p from './v2/campaign/path.mjs'
+import { action, context } from './v2/live/combat.mjs'
+import { hydraSteps } from './v2/live/replay.mjs'
+import assert from 'node:assert/strict'
+
+let st = p.next(p.next(p.choose(p.next(p.fresh()), 'Elixir', 47)))
+function play(steps) {
+  const run = structuredClone(st.run), ctx = context(run)
+  for (const key of steps) {
+    run.s = action(ctx, run.s, key, 0).after
+    st = p.saveTurn(st, run)
+  }
+}
+play(hydraSteps)
+while (st.phase !== 'prize1') st = p.next(st)
+st = p.next(p.commitReward(st, 0, { key: 'a', kind: 'II' }))
+play('h d w end p g a end h w v end u a d end h g end d a u end p h w end d g v end !0 d'.split(' '))
+const s = st.run.s
+assert.deepEqual([s.turn, s.life, s.sh, s.boss], [9, [1, 0, 0], [9, 0, 0], 4])
+play(['end'])
+console.log(st.phase, st.run.s.life, st.run.s.boss, p.ready(st))
+```
+
+</details>
+
+## Východiskové hodnotenie
+
+Subjektívny prísny audit pri porovnaní s prológom č. 1. Skóre je orientačné. Každý nový výstup posúdiť podľa [kritérií prijatia](KVALITA_2.0.md#kritériá-prijatia).
+
+| Oblasť | Hodnotenie z 10 |
+|---|---:|
+| Prológ č. 1 | 9,5 |
+| Menu a predstavenie Hydry | 8,5 |
+| Prológ č. 2, následky po Hydre a bojové mechaniky | 8 |
+| Bojisko, animácie a kúzla | 6,5 |
+| Odmeny a zostava | 6 |
+| Predstavenie Keepera, zvuková kontinuita a odhad čitateľnosti na mobile | 5 |
+| Zrozumiteľnosť mechaník | 4,5 |
+| Útek po Keeperovi, oslobodenia a vizuálna kontinuita | 4 |
+
+Celkový dojem bol približne 6/10. Zachovať silné scény a hrateľné jadro. Výtvarné aj časové chyby s orientačnými časmi sú v [rozpise pre Keepera](KVALITA_2.0.md#q10-deadline-keeper).
+
+## Pozorovania pri hraní
+
+| Oblasť | Zistenie | Rieši |
+|---|---|---|
+| Ovládanie | Ukončiť ťah svieti aj v čase, keď prebiehajúci efekt blokuje vstup. Ruka sa po každej karte preskupí. | Q0, Q6 |
+| Voľba | Výber Volt viedol do zálohy. Iba prvá záchrana Elixir sprístupní zmenu tímu pred Keeperom. Pri ostatných je Elixir druhá a vydanie sa po druhej odmene končí. | B1, Q4 |
+| Hydra | Útok za 13 a štít 5 potrebujú vysvetlenie, že chýba 8. Pri Ochrane dát pokles 39 → 21 dosiahol potrebných 18, no avízo ďalej ukazovalo štít 11. | Q6, Q7 |
+| Tepelná poistka | Pri plnom bloku všetkých troch cez ulti Aegis bol výsledok 62 → 59 → 39. Oddeliť útok 3, odplatu 3 × 4 a odraz 8. Výpočet sedí. | Q6 |
+| Keeper | Pri 1 energii avizoval 9 na Chronosa. Validácia dát na Chronosa minula poslednú energiu a zmenila útok na 5 každému. Vysvetlenie po ťuknutí ostalo všeobecné. | Q6, Q7 |
+| Odmeny | Aegis mala 27/48 a po výhre 38 HP bez vysvetlenia. Pri výmene za Časovú ozvenu chýbalo porovnanie s odchádzajúcim Súčtom hodnôt. Obmedzenie odmeny na pokračujúcich účastníkov fungovalo. | Q8 |
+| Zostava | Elixir vie nahradiť aj Chronosa. Pri úteku sa v každom prípade ukáže pôvodná trojica. Doplniť vizuálne prepojenie. | Q4, Q10 |
+| Vykreslenie | Zelený kruh Hydry je viditeľný. Hlásená porucha kreslenia Keepera sa pri tomto pokuse nezopakovala. Stále patrí do mobilnej kontroly. | Q5, Q13 |
+| Čas | Bez preskakovania a načítavania bolo prvé rozhodnutie asi po 5 min 57 s, prvý boj po 8 min 4 s. Po Hydre asi 73 s do profilu, po Keeperovi asi 80 s. | Q3, Q4, Q8 |
+| Zvuk | Priemerná hlasitosť filmov v LUFS bola pri 01 −16,9, pri 03a −17,1, 03b −21,8, 03c −22,5, 04a −20,6 a 04b −20,2. S predvolenými hlasitosťami vychádza rozdiel priemerov 03a a boja približne 10 LU. | Q12 |
+| Mobil a offline | Pri 800 × 360 môže mať malý text karty asi 5–6 CSS px. Hra zaberá približne 167 MiB, filmy z toho 125 MiB. Čakanie na celú offline prípravu môže spomaliť vstup do boja. | Q2, Q13 |
+
+## Keeper · porovnanie stratégií
+
+Po 500 výhrach nad Hydrou bez pádu hrdinu sa proti Keeperovi použila pôvodná trojica a jej skutočné zdravie po obnove. Všetky vylepšenia sa porovnávajú na rovnakom vstupnom stave v rámci každého rozdania. Simulátor vyberá vždy jednu kartu podľa odhadu účinku alebo plánuje celý ťah. Ide o vlastnosti týchto stratégií, nie predpoveď úspešnosti ľudí.
+
+| Variant | Výhry z 500 | Podiel |
+|---|---:|---:|
+| Kontrola bez vylepšenia | 291 | 58,2 % |
+| Požičaný čas II | 332 | 66,4 % |
+| Tepelná poistka II | 352 | 70,4 % |
+| Prehriatie II | 358 | 71,6 % |
+| Záložná kópia II | 358 | 71,6 % |
+| Chybná formula II | 363 | 72,6 % |
+| Úder štítom II | 370 | 74,0 % |
+| Súčet hodnôt II | 381 | 76,2 % |
+| Validácia dát II | 391 | 78,2 % |
+| Absolútna hodnota II | 397 | 79,4 % |
+| Absolútna hodnota II s modelovým plným zdravím | 484 | 96,8 % |
+| Absolútna hodnota II s plánovaním celého ťahu | 500 | 100 % |
+
+Zo 103 prehier s Absolútnou hodnotou II zostali Keeperovi v 26 prípadoch najviac 2 HP, v 49 najviac 5 a v 78 najviac 10. Ide o kumulatívne počty. Validácia dát II zmenila 68 pôvodných prehier na výhry, opačná voľba otočila 74 prehier s Validáciou. V 99 zo 103 prehier existovalo aspoň jedno úspešné alternatívne vylepšenie. To je spätný výber z deviatich možností, nie úspešnosť jedného opakovania.
+
+<details>
+<summary>Reprodukcia porovnania na rozdaniach 1 až 500</summary>
+
+Rovnaké prostredie ako pri Q0.1. Výsledky `a v g h w d u p r` zodpovedajú Absolútnej hodnote, Validácii dát, Záložnej kópii, Prehriatiu, Chybnej formule, Úderu štítom, Súčtu hodnôt, Tepelnej poistke a Požičanému času. Kontrola bez odmeny a plné zdravie sú umelé porovnávacie podmienky. Test nepoužíva profil hráča.
+
+```js
+import * as p from './v2/campaign/path.mjs'
+import { context, over, usable } from './v2/live/combat.mjs'
+import { policy } from './docs/simulations/k16-run.mjs'
+import assert from 'node:assert/strict'
+
+function play(run, plan = false) {
+  const c = context(run), s = run.s, a = { ...c.a, cast: c.cast }
+  while (!over(s)) {
+    assert(s.turn <= 40)
+    while (!over(s) && s.e) {
+      const row = plan ? c.pick(c.plans(s), '6').seq : policy(a, s, 'greedy')
+      if (!row.length) break
+      for (const [k, i] of row) {
+        assert(usable(c, s, k))
+        c.cast(s, k, i)
+      }
+      if (plan) break
+    }
+    if (!over(s)) c.advance(s, [])
+  }
+  assert(s.boss || s.life.some(Boolean))
+  return s.boss
+}
+
+const wins = {}, left = [0, 0, 0]
+let shield = 0, any = 0, reverse = 0
+for (let seed = 1; seed <= 500; seed++) {
+  let st = p.next(p.next(p.choose(p.next(p.fresh()), 'Elixir', seed)))
+  const hydra = structuredClone(st.run)
+  assert.equal(play(hydra), 0)
+  assert(hydra.s.life.every(Boolean))
+  st = p.saveTurn(st, hydra)
+  while (st.phase !== 'prize1') st = p.next(st)
+  const keeper = key => p.next(p.commitReward(st, 0, { kind: 'II', key })).run
+  const base = keeper('a'), result = {}
+  function trial(name, r, plan = false) {
+    const hp = play(r, plan)
+    wins[name] = (wins[name] ?? 0) + Number(hp === 0)
+    return hp
+  }
+  for (const k of 'avghwdupr') {
+    const r = keeper(k)
+    assert.equal(r.prize, '+' + k)
+    assert.deepEqual(r.s, base.s)
+    result[k] = trial(k, r)
+  }
+  const control = structuredClone(base), full = structuredClone(base)
+  control.prize = ''
+  full.s.life = [48, 32, 28]
+  trial('noUpgrade', control)
+  trial('fullHP', full)
+  trial('plan', base, true)
+  if (result.a) {
+    shield += Number(!result.v)
+    any += Number(Object.values(result).includes(0))
+    for (const [i, cap] of [2, 5, 10].entries()) left[i] += Number(result.a <= cap)
+  } else if (result.v) reverse++
+}
+console.log({ wins, left, shield, any, reverse })
+```
+
+</details>
+
+## Odlišná skúška zostáv
+
+Pôvodný audit plánoval celý ťah už pri Hydre. Pri výbere Elixir, 100 rozdaní a všetkých prípustných základných vylepšeniach bez výmen vzniklo 2 700 súbojov s Keeperom. V porovnateľnej podmnožine s Absolútnou hodnotou II vyšli tieto výsledky. Údaje z dvoch experimentov sa nesčítavajú.
+
+| Zostava | Výhry | Výhry bez pádu | Priemer ťahov na pokus |
+|---|---:|---:|---:|
+| Aegis, Chronos, Ember | 100/100 | 93/100 | 7,76 |
+| Elixir, Chronos, Ember | 98/100 | 46/100 | 7,25 |
+| Aegis, Chronos, Elixir | 100/100 | 100/100 | 9,13 |
+
+Výmena Aegis môže podstatne zvýšiť počet zranení, výmena Ember predĺžiť boj. V ďalšej simulácii sledovať následky v ďalších kapitolách. V hre pri výmene ukázať stratu ochrany či horenia a získanú liečbu.

@@ -1,4 +1,16 @@
-# Existujúca hra – overený stav zdroja 27.12.2026
+# Office Nightmares · Aktuálny stav
+
+## 31. 12. 2026 · Vetva `v2-3d`
+
+**Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
+
+**Schválené na vývoj** je [Q0 → B1–B10 → Q1–Q14](ROADMAP_2.0.md). Najbližší podblok [Q0.1](BACKLOG.md#q0) rieši [súčasné vyradenie Keepera a tímu](docs/AUDIT_21.md). Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+
+[Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
+
+---
+
+## Archív 1.x · Overený stav zdroja 27. 12. 2026
 
 - Názov: Office Nightmares. Playtest: https://office-nightmare-playtest.dewybiscuit2.chatgpt.site
 - Aktuálna verzia: v1.5 / Sites verzia 15, zdrojový commit 15238f0fa6207e3e17bf5ccb6a7f8b0a68f4b185; prístup public.
@@ -20,4 +32,4 @@
 - Bloky 01–03 dokončené (3/8); nasleduje 04.1 Combat Synergy. Voliteľné sloty odložené na audit v bloku 06.
 - Ostatné otvorené požiadavky viď BACKLOG.md a ROADMAP.md.
 
-- Samostatný plán 2.0: [ROADMAP_2.0.md](ROADMAP_2.0.md), [PROGRESS_2.0.md](PROGRESS_2.0.md). Prípravná fáza (0/12 implementačných blokov), žiadna produkčná zmena.
+- Neskorší vývoj vetvy 2.0 je v samostatnej [roadmape](ROADMAP_2.0.md).

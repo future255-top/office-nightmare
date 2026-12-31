@@ -1,0 +1,123 @@
+# Office Nightmares 2.0 · Súboje a rast tímu
+
+[Plán](../ROADMAP_2.0.md) · [Úlohy](../BACKLOG.md#b1) · [Merania v21.0](AUDIT_21.md) · [Spracovanie v hre](KVALITA_2.0.md)
+
+**Rozhodnutie z 31. 12. 2026.** Najprv prepočítať celú kampaň od Hydry po finále. B1–B10 prebiehajú mimo hráčskej verzie, bez novej grafiky, filmov a nasadenia. Celý rozsah má spoločný model, práca sa delí na malé testovateľné kroky. Schválený je smer, poradie a pravidlá na vyskúšanie. Číselné hodnoty, prahy, počty slotov a príklady účinkov sú východiská na meranie. Výsledok B10 musí rozlíšiť prijaté a zamietnuté varianty.
+
+Cieľom je, aby hráč po tesnej prehre vedel pomenovať svoje rozhodnutie, vyskúšal iné poradie, zostavu alebo odmenu a mal dôvod dokončiť výzvu. Cesta bez opakovaného zbierania bonusov musí zostať hrateľná.
+
+## Hrdinovia
+
+Východisko pre B1–B3 tvorí [katalóg v21](../v2/campaign/catalog.mjs), [pravidlá súboja](../v2/live/combat.mjs) a [posledné ladenie](K2_12D_LADENIE.md). Nasadené sú prvé štyri bojové sady. Ostatných šesť má návrhy v profile. Nižšie je inventár, ktorý treba spoločne vyhodnotiť.
+
+| Hrdina a úloha | Tri úvodné karty | Na výmenu | Pasívka / ulti |
+|---|---|---|---|
+| Chronos · čas a energia | Absolútna hodnota, Požičaný čas, Súčet hodnôt | Časová ozvena | Presný súčet / Veľká uzávierka |
+| Aegis · obrana | Validácia dát, Úder štítom, Záložná kópia | Zastupovanie | Pamäť kryštálu / Nedobytný archív |
+| Ember · oheň a odraz | Chybná formula, Prehriatie, Tepelná poistka | Krycí oheň | Žeravé jadro / Kolaps serverovne |
+| Elixir · liečenie a štíty | Prenos zostatku, Delená dávka, Dvojité sérum | Automatická obnova | Druhá dávka / Núdzová obnova |
+| Oracle · predvídanie | Veštba, Zlé znamenie, Súhvezdie | Dve cesty | Predtucha / Druhá budúcnosť |
+| Hex · kliatby | Zápis do knihy, Pečať, Putá | Dodatok | Drobné písmo / Zakázaná kapitola |
+| Aurora · svetlo a obnova | Slnečný kotúč, Úsvit, Svetelné krídla | Nový deň | Prvé svetlo / Polárna žiara |
+| Volt · reťazové útoky | Výboj, Reťazový blesk, Hromozvod | Kondenzátor | Iskrenie / Búrkový front |
+| Nexus · prepojenie tímu | Spojenie, Sieť, Pulz | Dvojitý uzol | Väzba / Spoločná sieť |
+| Nox · údery z tieňa | Obsidián, Dve dýky, Úkryt | Zhasnutie | Bez stopy / Zatmenie |
+
+- Pre každú postavu definovať zdravie, úlohu, slabinu, okamih odomknutia a prínos aj pri neskorej záchrane. Skontrolovať 45 dvojíc a 120 trojíc. Pri simulácii kampane pripustiť len dostupné a zdravím prípustné zostavy.
+- Pre 30 základných a 10 dodatočných kariet určiť cenu, cieľ, poradie účinkov, trvanie, súbeh efektov, limity, výnimky a tri úrovne. Rovnako popísať 10 pasívok a 10 ulti. Všetko musí fungovať aj bez konkrétneho spojenca. Preveriť duplicity a karty, ktoré sa neoplatí hrať.
+- Nastaviť spoločný zdroj pravidiel pre simuláciu, hru, vysvetlenia, náhľady, výmenu, záchranu a archív. Hodnoty nezapekať do videí. Zmenené karty musia aktualizovať všetky miesta, kde ich hráč vidí.
+- Kontrolný variant zachováva trojicu, tri aktívne karty na člena, päť kariet na začiatku ťahu podľa dostupnosti, štyri energie pred modifikátormi, nabitie ulti 6/6 a jednu tímovú ulti za dve energie na súboj. Historické alternatívy viesť oddelene.
+
+## Bossovia
+
+B4 určí pre každého HP, útoky, výber cieľa, avízo pred akciou, cyklus, prechody fáz, obranu hráča, prerušenia a výsledok súboja. Poradie vychádza zo [scenára](8A_SCENAR_KAMPANE.md) a [prehľadu bossov](../BOSSES.md). Percentá sú cieľové pásma pre **prvý pokus priemerného hráča**, ktoré treba overiť aj s ľuďmi. Obtiažnosť rastie cez rozhodnutia. Siedmy boj môže po šiestom poskytnúť vydýchnutie.
+
+| # | Boss | Hlavná skúška | Prvý pokus |
+|---|---|---|---|
+| 1 | Excel Hydra | Karty, energia, štíty, ulti a prerušenie ochrany | 95–100 % |
+| 2 | Deadline Keeper | Poradie kariet, posledná energia a podpis | 70–80 % |
+| 3 | Inbox Overlord | Správa ruky, spam, vyhadzovanie nepotrebných kariet | 60–70 % |
+| 4 | Dashboard Colossus | Výber cieľov, ochranné kryštály a obnova | 50–65 % |
+| 5 | Query Architect | Prerušenie schopností a návratu zdravia | 45–60 % |
+| 6 | SAS Necromancer | Dlhodobý plán a negatívne efekty | 40–55 % |
+| 7 | Meeting Puppeteer | Prispôsobenie sa obmedzeniam a zmene poradia | 45–60 % |
+| 8 | Grand Auditor | Rozmanité schopnosti a cena opakovania | 35–50 % |
+| 9 | Hallucination Engine | Rozpoznať podvrh, napríklad kartu s naučiteľnou odchýlkou | 30–45 % |
+| 10 | Corporate Nightmare | Kombinácia zvládnutých mechaník a finálne rozhodnutie | 20–35 % |
+
+Hydru zatiaľ ponechať na 80 HP, Keepera na 136 HP. Od najbližšieho avíza pri 68 HP alebo menej narastie sila zásahov o 3. Pri [Nadčase a Podpise](K1_6_1_KEEPER.md) najskôr overiť náhľad, výučbu a možnosť prípravy po prehre. O prípadnom oslabení rozhodnú merania. Nezvyšovať náročnosť iba pridávaním HP.
+
+## Medzičas
+
+B5 navrhne ekonomiku. Q8 ju prenesie do [jedného prostredia](KVALITA_2.0.md#medzičas). Pri doterajšom pláne zostáva pri troch oddychoch len šesť bežných kartových odmien pred finále. Porovnať pôvodnú jednu voľbu s nasledujúcim variantom.
+
+| Udalosť | Pracovné pravidlo |
+|---|---|
+| Prvé bežné víťazstvo po 1., 2., 4., 5., 7. a 8. bossovi | Pridať 2 body vylepšenia. Body možno šetriť. |
+| I → II | 1 bod |
+| II → III | 2 body, zmena taktiky. Sprístupnenie od Dashboardu otestovať. |
+| Odomknutie novej karty | 2 body, výmena jednej karty rovnakého hrdinu pri zachovaní veľkosti balíka. |
+| Kuchynka po 3., 6. a 9. výhre | Zachovať voľbu medzi úplným oddychom a jedným vylepšením podľa [K2.9](K2_9_KUCHYNKA.md). Započítať ju namiesto bežnej odmeny. |
+| Desiaty boss | Finále. Preveriť posledné výzvy a zmysel prípadného bonusu po konci kampane. |
+
+Odmenu viazať na účastníkov vyhratého boja, ktorí pokračujú. Čerstvá posila môže nastúpiť do ďalšieho súboja, za minulý boj kartu nedostane. Pri odložených bodoch otestovať, ako zachovať oprávnenosť a zmysluplný rast neskoro získaných postáv. Neumožniť výmenu posledného útoku za podporu. Pri strate posledného štítu varovať. Preveriť aj stav, keď už niet oprávnenej karty.
+
+Po výhre raz doplniť polovicu chýbajúcich HP zaokrúhlenú nahor. Preto 27/48 → +11 → 38/48. Zobraziť strop 75 % pri zranení, odpočinok pri dostupnej náhrade a jednorazový prenos 4 HP pri vynútenom návrate podľa K2.9. Náhľad, návrat, prehra a opakovaný pokus nesmú liečenie či úhradu zdvojiť.
+
+### Príklady tretieho stupňa
+
+| Karta | I | II | Návrh III na skúšku |
+|---|---|---|---|
+| Absolútna hodnota | 8 | 10 | 10 a +4 pri minutí poslednej energie |
+| Validácia dát | 8 | 10 | 10 a prenos najviac 3 nevyužitých bodov štítu |
+| Prehriatie | 4 + 4 | 5 + 5 | 5 + 5 a dodatočný účinok pri odpálení |
+| Prenos zostatku | 7 | 9 | 9 a odstránenie jedného negatívneho efektu |
+
+Ďalej preveriť bonus za úplný tímový blok pri Tepelnej poistke a menší dlh pri Požičanom čase. V B2 určiť presný spúšťač a strop každej úrovne. V B8 porovnať tempo odmien, aby bonusy nezrušili tlak bossov.
+
+## Fragmenty a výzvy
+
+B6. Prvé víťazstvo dá fragment moci bossa. Od príbehového kľúča, siedmich väzení a bodov kariet ho odlíšiť menom aj ikonou. Vybavenie vysvetliť po Keeperovi vrátane už získaného fragmentu Hydry. Pred súbojom vybrať spočiatku jeden, neskôr porovnať dva a tri sloty. Nasledujúce efekty sú testovacie.
+
+| Zdroj | Efekt |
+|---|---|
+| Hydra | Prvý úplný blok v súboji vráti 3 poškodenia. |
+| Keeper | O jednu energiu navyše v prvom ťahu. |
+| Inbox | Jedna bezplatná výmena karty v prvom ťahu. |
+| Dashboard | Prvý štít je o 3 silnejší. |
+| Query | Prvý útok cez nepriateľský štít spôsobí dodatočné poškodenie. |
+| SAS | Prvý negatívny efekt na tím trvá o ťah kratšie. |
+| Meeting | Prenos jednej karty do ďalšieho ťahu. |
+| Auditor | Raz za súboj bonus za tri rôzne použité schopnosti. |
+| Hallucination | Raz za súboj zopakovať posledné dobratie. |
+| Corporate Nightmare | Navrhnúť využitie po finále spolu s poslednými výzvami. |
+
+Každý boss má tri dobrovoľné výzvy, spolu 30. Splniť ich možno už pri prvom priechode. Návrat k porazenému bossovi slúži na chýbajúce výzvy. Jednorazová odmena posilní fragment alebo poskytne iný otestovaný bonus. Žiadne opakované získavanie bodov, XP, hrdinov, kľúčov či liečenia. Evidovať samostatne prvú výhru, každú výzvu a jej prevzatie v kampani.
+
+| Boss | Výzva | Podmienka |
+|---|---|---|
+| Hydra | Bez straty kolegu | Vyhrať so všetkými tromi živými. |
+| Hydra | Chyba odstránená | Prerušiť Ochranu dát. |
+| Hydra | Dokonalá obrana | Úplne zablokovať spoločný útok Hydry. |
+| Keeper | Pred termínom | Vyhrať do siedmich ťahov. |
+| Keeper | Bez nadčasov | Vyhrať bez aktivácie plošného Nadčasu. |
+| Keeper | Zodpovedná osoba | Zablokovať celý dodatočný zásah Posledného podpisu. |
+
+Zvyšných 24 výziev navrhnúť ku konkrétnym mechanikám B4. Pri každej presne určiť okamih splnenia, potrebu dokončiť boj a súbeh s horením či odrazom. Pri návrate zachovať postup hlavnej kampane.
+
+## Po prehre
+
+Ukázať HP bossa a chýbajúce poškodenie, počet ťahov, zablokované poškodenie, nevyužitú energiu, aktivácie špeciálnej mechaniky a použitie ulti. Pridať jednu radu doloženú záznamom ťahu. Napríklad vysvetliť, komu posledná karta odovzdala Podpis. Nepredstierať, že iný ťah zaručoval výhru.
+
+- **Zopakovať súboj** obnoví vstupný stav, zdravie, zostavu a rozdanie bez opakovania filmu.
+- **Medzičas** umožní do porazenia ďalšieho bossa prehodnotiť posledné vylepšenie bez duplikácie bodov.
+- **Zmeniť zostavu** rešpektuje dostupnosť, zranenia a oprávnenosť odmeny.
+- **Doplniť výzvy** otvorí výber porazeného bossa. **Hlavné menu** zachová pokus.
+- Pri zmene zostavy vychádzať z bezpečnej snímky pred bojom. Zabrániť ďalšej strate HP, novým zraneniam, opakovanému prevodu aj bezplatnému dobitiu zdravia.
+
+## Overovanie
+
+1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
+2. **B8.** Desiatky až stovky tisíc súbojov v dávkach. Rovnaké rozdania pre porovnávané varianty. Začiatočník hrá jednoduché dostupné karty, útočník maximalizuje škodu, obranca štíty a liečenie, priemerný hráč hodnotí aktuálnu situáciu, skúsený plánuje ťah, expert aj ďalšie ťahy a experimentátor strieda zostavy. Zaznamenať, aké informácie poznajú. Porovnať aj cestu bez bonusov.
+3. **B9.** Merať výhry na prvý pokus, opakované pokusy, dĺžku, zostatky HP, prežitie trojice, prínos výmen, záchran, kariet, úrovní a zostáv. Hľadať dominantné kombinácie, nevyužité alebo zameniteľné karty, skoky náročnosti, opakované odmeny a nevyhrateľné uloženia. Meniť po jednom parametri a overovať vedľajšie účinky.
+4. **B10.** Zopakovať na nových rozdaniach, uložiť odchýlky, pravidlá, kontrolné príklady, výsledky a limity. Oddeliť odhad od správania ľudí. Pred plošnou výrobou vyhodnotiť model a v Q14 preveriť zrozumiteľnosť na nových hráčoch bez pomoci.

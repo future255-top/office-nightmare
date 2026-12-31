@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Schválený plán kvality a vyváženia
+
+- Zjednotená navigácia na vetve `v2-3d`. [Roadmapa](ROADMAP_2.0.md) a [backlog](BACKLOG.md#aktuálny-plán) dávajú prednosť Q0, B1–B10 a Q1–Q14 pred rozšírením kampane.
+- Zapísaný [audit v21 a reprodukovateľné skúšky](docs/AUDIT_21.md), [model kampane](docs/BALANS_2.0.md) a [požiadavky na kvalitu](docs/KVALITA_2.0.md) vrátane úvodu, Medzičasu, návratu po prehre, tutorialu a bojových hlášok.
+- Iba dokumentácia. Funkcie, súkromné médiá, uloženia a nasadenie ostávajú bez zmien. Oprava remízy je otvorená úloha Q0.1.
+
 ## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
 
 - Súkromná hra [21.0](docs/PWA_V21.md) integruje obidva prológy, Hydru a Keepera vrátane druhého oslobodenia, odmeny a konca kapitoly. Živý playtest 1.x zostal samostatný.

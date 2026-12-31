@@ -1,4 +1,8 @@
-# Stav k 30.12.2026
+# Office Nightmares · Postup
+
+## 2026-12-31 · Schválený plán kvality a vyváženia
+
+**Dokončený je zápis rozhodnutí.** [Vydanie 21.0](docs/PWA_V21.md) a 1.x ostávajú bez zmeny. [Roadmapa](ROADMAP_2.0.md) a [49 úloh](BACKLOG.md#aktuálny-plán) vedú cez Q0, výpočty B1–B10 a kvalitu Q1–Q14. Nasleduje [Q0.1](BACKLOG.md#q0) so [zopakovanou chybou 0 HP na oboch stranách](docs/AUDIT_21.md). Podrobnosti, kontroly a záloha sú v [checkpointe 2.0](PROGRESS_2.0.md).
 
 ## 2026-12-30 – 8A.2 · Kampaň cez Keepera vo v21.0
 

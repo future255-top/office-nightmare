@@ -1,5 +1,14 @@
 # Office Nightmares – pravidlá projektu
 
+## 2026-12-31 · Schválený plán kvality a vyváženia
+
+Pracuj na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md), [roadmapu 2.0](ROADMAP_2.0.md), najnovší [checkpoint](PROGRESS_2.0.md) a [aktívny backlog](BACKLOG.md#aktuálny-plán). Nasadená základňa je [v21.0](docs/PWA_V21.md). Staršie dátované zápisy zachovávajú históriu. Pri rozpore s dohodou z 31. 12. majú pre ďalšiu prácu prednosť tieto rozhodnutia.
+
+- Najskôr Q0, potom [B1–B10](docs/BALANS_2.0.md) pre celú kampaň, až potom [Q1–Q14](docs/KVALITA_2.0.md) pre prvé dve kapitoly. Plánovanie všetkých hrdinov a bossov prebieha v simulátore. Zápis plánu ani simulácia neznamená nasadenie.
+- Výtvarný štandard určuje 01 V4 R4 a pôvodné predlohy. Zdieľané ovládanie vychádza z R6. Nevyhovujúci výstup prerobiť od základu, samostatne skontrolovať a skúšku opakovať, kým každá oblasť splní 9,5/10. Neoverené vlastnosti označiť. Súkromné médiá a osobné údaje do repozitára nepatria.
+- Cieľom je 01 iba pri prvom otvorení → menu, ďalšie prehratie iba cez Postup. Nová hra → 02. Bežné odmeny zjednotiť v Medzičase. Kuchynka ostáva po 3., 6. a 9. výhre. Bubliny patria výhradne do boja, pri príbehových scénach zachovať 8A.
+- Pracovať po malých podblokoch. Pred úpravou záloha, po nej testy, aktualizácia `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md`, `CHANGELOG.md` a commit. Pri súbehu skontrolovať novší stav vetvy, zmeny iných neprepisovať.
+
 ## 2026-12-30 – 8A.2 · Hráčske vydanie 21.0
 
 Povolené vydanie siaha po druhú odmenu. Hráčsky vstup je `v2/campaign/main.mjs`. Základom ďalších blokov je [v21.0](docs/PWA_V21.md), nie testovacie vstupy z v20 a predchádzajúcich verzií. Diagnostiku a dočasné pozície nechaj mimo hry. Pre Aegis použi súkromné `ref/ten.png`, `ref/greya.png` a `ref/masters.png`. Pri úniku platí samostatný `ref/escape21.png` namiesto starého políčka B1. Skontrolovať aj úseky po súboji. Súkromné médiá zostávajú v archívoch. Ďalšie postavy v zálohe nezaraďuj do zostavy na základe samotného zobrazenia profilu.

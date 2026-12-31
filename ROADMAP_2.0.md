@@ -1,8 +1,61 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
-## Kampaň cez druhý súboj
+## Schválený plán z 31. 12. 2026
 
-K 30. 12. 2026 je nasadená [súkromná v21.0](docs/PWA_V21.md). Prvé dve kapitoly majú filmy, mapu, uloženie, zostavy a archív. Po prechode na telefóne vyhodnotiť offline prehrávanie a pripomienky. Nasledujúca príbehová časť je 05 podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md). Rozpracovať bojové sady šiestich postáv v zálohe samostatne. Bez zmeny poradia ešte neodohraných záchran v už uloženej kampani.
+**Začať [Q0.1](BACKLOG.md#q0).** Najbližší zásah rieši remízu s nulovými HP a záchranu rozbehnutej kampane. [Reprodukcia](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+
+Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
+
+1. **Q0.** Zabezpečiť vstup, výsledok súboja a uloženie pred zásahmi do ekonomiky.
+2. **B1–B10.** Prepočítať naraz celý rozsah desiatich hrdinov a desiatich bossov, po malých overiteľných častiach. V simulátore bez grafickej výroby či nasadenia porovnať v21 s novými odmenami, zraneniami, výzvami a návratmi.
+3. **Q1–Q8.** Najprv originálne predlohy a zdieľané komponenty. Pripraviť ucelenú cestu od prvého otvorenia cez menu, výber Elixir, Hydru a Medzičas po Keepera.
+4. **Q9–Q10.** Najprv skúška jednej záchrany s Elixir a nadväznosti do oboch častí Keepera. Ďalších šesť oslobodení vyrábať až po kontrole tejto cesty. Na všetkých siedmich vetvách overiť aj druhú záchranu.
+5. **Q11–Q14.** Zladiť zvyšné rozhranie, zvuk, offline režim a výkon. Každú oblasť dostať samostatne aspoň na 9,5/10. Prvá kapitola sa po overení stane vzorom pre ďalšie. Až potom vyrábať 05 s tretím bossom podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md).
+
+### Poradie a odkazy
+
+Kliknutím na číslo bloku sa otvorí kontrolný zoznam. Názov vedie na súvisiace pravidlá. Stav sa označuje v [backlogu](BACKLOG.md#aktuálny-plán).
+
+| Blok | Čo pripraviť | Úlohy |
+|---|---|---:|
+| [Q0](BACKLOG.md#q0) | [Stabilita a obnova kampane](docs/AUDIT_21.md) | 3 |
+| [B1](BACKLOG.md#b1) | [Desať hrdinov](docs/BALANS_2.0.md#hrdinovia) | 2 |
+| [B2](BACKLOG.md#b2) | [Karty I–III](docs/BALANS_2.0.md#príklady-tretieho-stupňa) | 2 |
+| [B3](BACKLOG.md#b3) | [Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia) | 2 |
+| [B4](BACKLOG.md#b4) | [Desať bossov](docs/BALANS_2.0.md#bossovia) | 2 |
+| [B5](BACKLOG.md#b5) | [Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas) | 3 |
+| [B6](BACKLOG.md#b6) | [Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy) | 2 |
+| [B7](BACKLOG.md#b7) | [Simulátor celej kampane](docs/BALANS_2.0.md#overovanie) | 2 |
+| [B8](BACKLOG.md#b8) | [Porovnanie stratégií](docs/BALANS_2.0.md#overovanie) | 2 |
+| [B9](BACKLOG.md#b9) | [Vyváženie](docs/BALANS_2.0.md#overovanie) | 1 |
+| [B10](BACKLOG.md#b10) | [Kontrola modelu](docs/BALANS_2.0.md#overovanie) | 1 |
+| [Q1](BACKLOG.md#q1) | [Výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy) | 1 |
+| [Q2](BACKLOG.md#q2) | [Dizajnový systém](docs/KVALITA_2.0.md#q2-spoločný-vizuálny-katalóg) | 2 |
+| [Q3](BACKLOG.md#q3) | [Úvod a živé menu](docs/KVALITA_2.0.md#q3-spustenie-a-menu) | 3 |
+| [Q4](BACKLOG.md#q4) | [Réžia a prvá záchrana](docs/KVALITA_2.0.md#q4-od-filmu-k-rozhodnutiu) | 2 |
+| [Q5](BACKLOG.md#q5) | [Hydra a prechod do boja](docs/KVALITA_2.0.md#q5-hydra) | 2 |
+| [Q6](BACKLOG.md#q6) | [Súboje, náhľady a humor](docs/KVALITA_2.0.md#q6-čitateľnosť-súboja) | 3 |
+| [Q7](BACKLOG.md#q7) | [Kontextový tutorial](docs/KVALITA_2.0.md#q7-výučba) | 1 |
+| [Q8](BACKLOG.md#q8) | [Medzičas a porážka](docs/KVALITA_2.0.md#medzičas) | 3 |
+| [Q9](BACKLOG.md#q9) | [Sedem nových oslobodení](docs/KVALITA_2.0.md#q9-sedem-oslobodení) | 2 |
+| [Q10](BACKLOG.md#q10) | [Keeper 04a a 04b](docs/KVALITA_2.0.md#q10-deadline-keeper) | 2 |
+| [Q11](BACKLOG.md#q11) | [Profily a Postup](docs/KVALITA_2.0.md#q11-postup-a-profily) | 1 |
+| [Q12](BACKLOG.md#q12) | [Zvuk](docs/KVALITA_2.0.md#q12-až-q14-zvuk-výkon-a-vydanie) | 1 |
+| [Q13](BACKLOG.md#q13) | [Výkon, Android a offline](docs/KVALITA_2.0.md#q12-až-q14-zvuk-výkon-a-vydanie) | 2 |
+| [Q14](BACKLOG.md#q14) | [Výstupná kontrola](docs/KVALITA_2.0.md#kritériá-prijatia) | 2 |
+
+### Podmienky postupu
+
+- Oddeliť schválený návrh, implementáciu, výsledok testu a nasadenie. Nevyrábať celý backlog v jednom kroku.
+- Pred zásahom záloha. Po podbloku testy a opakovaná kontrola v kontexte hry. Zapísať výsledok, neoverené miesta a ďalší krok. Pridať commit.
+- Zachovať existujúci engine, príbeh 8A, súkromie podkladov, poradie záchran v uloženiach a samostatný playtest 1.x. Dizajn z 01 a ovládanie z R6 majú prednosť pred staršími variantmi.
+- Rozsah B zahŕňa model všetkých 10 súbojov. Rozsah výroby Q sa sústredí na prvé dve kapitoly. Poradie nasadenia sa určí osobitne.
+
+---
+
+## Východisko 8A.2 a história
+
+K 30. 12. 2026 je nasadená [súkromná v21.0](docs/PWA_V21.md). Prvé dve kapitoly majú filmy, mapu, uloženie, zostavy a archív. Po prechode na telefóne vyhodnotiť offline prehrávanie a pripomienky. Po Q14 sa kampaň vráti k časti 05 podľa [plánu 19 častí](docs/8A_PLAN_SCEN.md). Rozpracovať bojové sady šiestich postáv v zálohe samostatne. Bez zmeny poradia ešte neodohraných záchran v už uloženej kampani.
 
 ## Staršie poradie po v14.5
 

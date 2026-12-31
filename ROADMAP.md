@@ -1,5 +1,18 @@
 # Aktualizačné bloky
 
+## Aktívny vývoj 2.0 · 31. 12. 2026
+
+Na vetve [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) pokračovať podľa [roadmapy 2.0](ROADMAP_2.0.md) a [otvorených úloh](BACKLOG.md#aktuálny-plán). Nasadená súkromná v21.0 končí po Keeperovi. Najbližšia práca je [Q0.1](BACKLOG.md#q0).
+
+| Poradie | Rozsah |
+|---|---|
+| Q0 | Súčasné vyradenie, bezpečné uloženia a ovládanie |
+| B1–B10 | [Celá kampaň v simulátore](docs/BALANS_2.0.md), všetky postavy a karty, bossovia, Medzičas, výzvy a ladenie |
+| Q1–Q14 | [Vizuál a hráčska cesta](docs/KVALITA_2.0.md), prvé dve kapitoly, výučba, humor, Android a kontrola 9,5/10 v každej oblasti |
+| Po Q14 | Ďalšia príbehová časť 05 podľa schváleného scenára 8A |
+
+Dátované záznamy nižšie opisujú skoršie stavy. Tabuľka blokov 01–08 patrí verzii 1.x.
+
 ## 2026-12-30 – Vetva 2.0 · Prvé dve kapitoly
 
 Stav ilustrovanej hry a ďalšie kroky uvádza [ROADMAP_2.0.md](ROADMAP_2.0.md). Vydanie [v21.0](docs/PWA_V21.md) končí po Keeperovi. Pôvodný plán 1.x ostáva samostatný.

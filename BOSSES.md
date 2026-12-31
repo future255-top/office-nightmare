@@ -1,5 +1,9 @@
 # Kampaň – cieľový návrh
 
+## 2026-12-31 · Všetkých desať stretnutí
+
+[Poradie, mechaniky a cieľové pásma B4](docs/BALANS_2.0.md#bossovia) → [fragmenty a výzvy B6](docs/BALANS_2.0.md#fragmenty-a-výzvy) → [situačné hlášky Q6](docs/KVALITA_2.0.md#hlášky-v-boji). Prvé dve stretnutia tvoria kontrolný variant v21.0. Námety a cieľové pásma ostatných ešte treba otestovať.
+
 ## 2026-12-30 – 8A · Osud bossa po boji
 
 Bojová animácia každého bossa ukáže, ako príde o schopnosť bojovať. V [scéne po porážke](docs/8A_PLAN_SCEN.md#čo-sa-stane-po-porážke) môže zostať zjavne poranený alebo poškodený, ešte reagovať, viesť rozhovor alebo až vtedy zomrieť. Pri návrhu pózy určiť, čo má zostať možné na konci animácie. Ak sa postava už úplne rozpadla alebo zmizla, nadviazať následkami alebo použiť dejovo odôvodnený záznam. Zachovať jeden výsledok boja, jeden pád a jednu odmenu.

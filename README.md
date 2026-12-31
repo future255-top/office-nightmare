@@ -1,15 +1,26 @@
 # Office Nightmares
 
-Fantasy kartové RPG v kancelárskom prostredí.
+Fantasy kartové RPG v kancelárskom prostredí. Aktuálna vetva [v2-3d](https://github.com/future255-top/office-nightmare/tree/v2-3d) používa ilustrované polygonálne scény a vrstvený pohyb. Názov vetvy ostal z prvých prototypov.
 
-- [Playtest](https://office-nightmare-playtest.dewybiscuit2.chatgpt.site) – existujúce nasadenie.
-- Zdroj statickej hry: `dist/`; spusti lokálne cez `python3 -m http.server 8000 --directory dist`.
-- Testy: `node --test tests/*.test.cjs` (Node.js, bez externých závislostí).
-- Projektové pokyny a checkpointy: AGENTS.md, CURRENT_STATE.md, BACKLOG.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md.
-- Hrdinovia a bossovia: HEROES.md, BOSSES.md (návrhy a ciele, nie vždy aktuálna implementácia).
+## Kde pokračovať
 
-Originálny zdroj bol obnovený zo Sites a zálohovaný v podbloku 01.1. Pokračuj po menších podblokoch; pred úpravami zálohuj, po úpravách testuj a commituj.
+**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. **Najbližšia úloha** je [Q0.1 · vyradenie oboch strán](BACKLOG.md#q0). [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
 
-## Office Nightmares 2.0 (plánovaná 3D reforma)
-- [Roadmap 2.0](ROADMAP_2.0.md) – 12 blokov a menšie podbloky, landscape 16:9, Three.js a reálne 3D animácie, kancelárske outfity s decentným magickým akcentom.
-- [Checkpointy 2.0](PROGRESS_2.0.md) – aktuálny stav a ďalší krok. Pracovná vetva `v2-3d`; 1.x playtest zostáva nedotknutý.
+| Potrebujem | Otvorím |
+|---|---|
+| Pravidlá práce a poradie blokov | [AGENTS](AGENTS.md) · [Roadmapa 2.0](ROADMAP_2.0.md) |
+| Najbližší krok a výsledky | [Aktívny backlog](BACKLOG.md#aktuálny-plán) · [Checkpointy 2.0](PROGRESS_2.0.md) · [Zmeny](CHANGELOG.md) |
+| Čísla, návrat po prehre, Medzičas a výzvy | [Balans kampane](docs/BALANS_2.0.md) · [Audit a reprodukcia](docs/AUDIT_21.md) |
+| Postavy, bossovia a pravidlá verzie 21 | [Hrdinovia](HEROES.md) · [Bossovia](BOSSES.md) · [Hrateľnosť](GAMEPLAY_2.0.md) |
+| Obraz, ovládanie, tutorial a bojové hlášky | [Kvalita](docs/KVALITA_2.0.md) · [Scenár](docs/8A_SCENAR_KAMPANE.md) · [Plán scén](docs/8A_PLAN_SCEN.md) |
+
+## Vetvy a testovanie
+
+- `v2-3d` je vývojová vetva hry 2.0. Vstupom je [v2/campaign/main.mjs](v2/campaign/main.mjs). Kontrola pravidiel kampane z koreňa repozitára je `node v2/campaign/test.mjs`. Kompletné filmy, schválené súkromné referencie a zdrojové médiá sa uchovávajú oddelene.
+- `main` je predvolená vetva GitHubu so starším základom. Pri čítaní podkladov 2.0 vždy zvoliť `v2-3d`.
+- `backup/*` sú body obnovy pred zmenami. Pri pokračovaní stačí posledný checkpoint na vývojovej vetve. Dve zálohy môžu zachytávať rovnaký commit pred rôznymi podblokmi.
+- Pri súbežnej práci overiť aktuálny commit pred zápisom. Zachovať cudzie zmeny a po každom podbloku doplniť stav, testy a nasledujúci krok.
+
+## Pôvodná hra 1.x
+
+[Playtest 1.x](https://office-nightmare-playtest.dewybiscuit2.chatgpt.site) · [Pôvodné bloky](ROADMAP.md) · [Záznamy](PROGRESS.md). Zdroj bol obnovený zo Sites a zálohovaný v podbloku 01.1. Statický obsah je v `dist/`. Lokálne spustenie cez `python3 -m http.server 8000 --directory dist` a testy cez `node --test tests/*.test.cjs` patria k tejto verzii.

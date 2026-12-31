@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – prototyp novej hrateľnosti
 
+## 2026-12-31 · Schválený plán kvality a vyváženia
+
+[Nový model B1–B10](docs/BALANS_2.0.md) zahŕňa všetkých 10 hrdinov, 40 kariet I–III, 10 bossov, Medzičas, fragmenty a výzvy. [Skúška na 500 rozdaniach](docs/AUDIT_21.md) odôvodňuje možnosť upraviť posledné vylepšenie po prehre. [Náhľady, výučba a hlášky](docs/KVALITA_2.0.md) patria do Q. V21 je kontrolný variant so stupňami I a II. Čísla pre ďalšie stupne sú na overenie. Pôvodné schválenia nižšie dokumentujú vývoj jednotlivých verzií.
+
 ## 2026-12-29 – K2.12 · Užitočnosť a rozmanitosť kariet
 
 Schválený Požičaný čas I a II z [K2.11](docs/K2_11_POZICANY_CAS.md) nahrádza v návrhu Náhodnú vzorku. Platí pre každý kladný zostatok energie. Po vyhodnotení celej karty je čistý zisk 1 alebo 2, nasledujúci ťah začína s 3 energiami.
