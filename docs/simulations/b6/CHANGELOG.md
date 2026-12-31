@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1o
+
+- [Výmena Inboxu](effects.mjs) používa spoločné pravidlá pre pôvodný jeden slot aj nové zostavy. Pri viacerých slotoch kontroluje aj ID pokusu. Náhľad a zamietnutie vrátia dôvod bez nového stavu.
+- [Jedenásť nových testov](inbox-loadout.test.mjs) preverilo aj plnú ruku, zľavu Oracle, prípravu štítu Dashboardu, protiútok Hydry, energiu Keepera a pôvodné rozdanie pre Inbox Overlorda. [Kontrola nepodporovaných zostáv](loadout.test.mjs) teraz povoľuje prvé štyri fragmenty do troch slotov.
+- [Príklad pre B7](PROGRESS_2.0.md) ukazuje obnovu medzi výmenou a zahraním karty. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1n
 
 - [Dashboard](effects.mjs) posilňuje prvý získaný štít aj vo dvojici a trojici s Hydrou a Keeperom. Výber cieľa je spoločný s pôvodným jedným slotom.

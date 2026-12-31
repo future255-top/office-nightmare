@@ -1,5 +1,60 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1o · Inbox vo viacerých slotoch · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [61428d2738c2cf967f16a8410db99522b96fd5f6](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1o-61428d27). Všetkých 20 miestnych súborov súhlasilo s GitHubom. Vstupných 171 testov B6 prešlo.
+
+### Vplyv výmeny
+
+Zo štyroch fragmentov možno do troch slotov vybrať jednu zo 15 zostáv vrátane prázdnej. Inbox obsahuje sedem z nich. Pri skúške proti Hydre vymenil tím v prvom ťahu Chybnú formulu za vrchnú kartu balíka, Validáciu dát II. Až po zahraní tejto karty pridal Dashboard 3 k štítu za 10. Aegis tak pokryla celý zásah za 13 a s fragmentom Hydry vrátila 3 body. Náhrada v skúške bola vopred určená poradím balíka. Hráč sa ju v náhľade nedozvie.
+
+| Kapacita | Zostavy vrátane prázdnej | S Inboxom | Bez Inboxu |
+|---|---:|---:|---:|
+| 1 | 5 | 1 | 4 |
+| 2 | 11 | 4 | 7 |
+| 3 | 15 | 7 | 8 |
+
+Riadky sa prekrývajú. Počty nevyjadrujú úspešnosť v kampani. Pri všetkých troch kapacitách bolo možné vymeniť kartu aj bez základnej energie. Keeperov bod energie zostal k dispozícii.
+
+### Rozhranie pre B7
+
+[exchangeLoadoutCard](effects.mjs) prijíma potvrdenú zostavu, posledný stav pokusu a žiadosť s `campaignId`, `battleId`, `key` a `confirmed`. Pri náhľade aj zamietnutí vráti `step: null`. Zachovaj doterajší stav. Pri potvrdení znova skontroluje aktuálnu ruku a balík. Ulož celý `step` iba pri `reason: 'exchanged'`. Pôvodný jeden slot naďalej podporuje `exchangeInboxCard` z B6.1d.
+
+```js
+import * as hydra from '../b4/v21/hydra.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, exchangeLoadoutCard, restoreLoadoutBattle,
+  resolveLoadoutCard, resolveLoadoutTurn} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper', 'inbox', 'dashboard']}
+const attempt = {campaignId: 'A', battleId: 'return-3'}
+const plan = {ledger, capacity: 3, encounter: {...attempt, mode: 'challenge', bossId: 'hydra'}}
+const choice = {...attempt, selected: ['inbox', 'dashboard', 'hydra']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const start = beginLoadoutBattle(setup, ['aegis', 'chronos', 'ember'], {hand: ['a', 'w'], pile: ['v', 'd']})
+const opening = {turn: 1, before: 80, life: start.heroes.team.map(h => h.hp)}
+const battle = {...start, opening}
+const request = {...attempt, key: 'w', confirmed: false}
+const preview = exchangeLoadoutCard(setup, battle, request)
+const traded = exchangeLoadoutCard(setup, battle, {...request, confirmed: true})
+const saved = restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(traded.step)))
+const guard = resolveLoadoutCard(setup, saved, 'v', [{type: 'shield', target: 'aegis', amount: 10}])
+const step = resolveLoadoutTurn(setup, guard, hydra, guard.opening)
+```
+
+- Vybraná karta putuje naspodok balíka. Pri výmene zľavnenej karty zanikne zľava Oracle. Pri výmene inej karty ju pôvodná karta nestratí. Výmena sama nevyvolá dobratie, zahranie ani nabitie ulti.
+- Obnova zachová `triggeredAt: 1` pre použitý Inbox. Druhé potvrdenie v prvom ťahu vráti `already-used`, ďalší ťah `expired` a žiadosť z iného pokusu `stale-battle`. Pri chýbajúcej karte alebo prázdnom balíku sa výmena nespotrebuje.
+- Pri boji s Inbox Overlordom dodaj B4 pôvodné `openingHand`. Výmena mení len aktuálnu ruku a balík B3. Odstránenie spamu zostáva súčasťou odpovede bossa.
+
+### Skúšky B6.1o
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Inbox v zostavách](inbox-loadout.test.mjs), pôvodný Inbox, sloty, Dashboard, dvojica a trojica | 69/69 vrátane 11 nových testov. |
+| Poradie kariet | 7 zostáv s Inboxom × 9 vybraných kariet × 8 možných náhrad × 28 pozícií pri veľkostiach ruky 1 až 7 = 14 112 kontrol. Poradie ostatných kariet bolo pevné. |
+| Povinné regresie | 182/182 B6 a 305/305 B1 až B4 s profilmi v21, bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
 ## B6.1n · Dashboard s Hydrou a Keeperom · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [d5aac395261a53e5604eb3657e7668d9c26d5cec](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1n-d5aac395). Všetkých 19 miestnych súborov súhlasilo s GitHubom. Vstupných 159 testov B6 prešlo.

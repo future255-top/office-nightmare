@@ -255,7 +255,7 @@ test('B6.1m · reject changed selection, attempt, campaign, turn or damaged hist
 })
 
 test('B6.1m · reject unsupported combinations, overflow and injected B3 effects', () => {
-  for (const id of bossIds.filter(id => !['hydra', 'keeper', 'dashboard'].includes(id))) {
+  for (const id of bossIds.filter(id => !['hydra', 'keeper', 'inbox', 'dashboard'].includes(id))) {
     const config = {...pair, ledger: {...ledger, owned: bossIds},
       loadout: {...pair.loadout, selected: ['keeper', id]}}
     if (id === 'corporate') config.encounter = {

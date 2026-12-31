@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1o overené v simulátore
+
+[Inbox](effects.mjs) umožňuje jednu bezplatnú výmenu v prvom ťahu aj v kombináciách s Hydrou, Keeperom a Dashboardom. Náhľad neodhalí náhradu. Výmena zachová energiu, nabitie ulti aj štíty. Oracle a Dashboard môžu reagovať až na skutočné dobratie a získanie štítu.
+
+Prešlo 182/182 testov B6 vrátane [11 nových](inbox-loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Porovnanie pre B7](PROGRESS_2.0.md) zahŕňa všetkých 15 zostáv z prvých štyroch fragmentov do troch slotov vrátane prázdnej. V siedmich zostavách je Inbox. Počet slotov v hre zostáva otvorený.
+
 ## 31. 12. 2026 · B6.1n overené v simulátore
 
 [Hydra, Keeper a Dashboard](effects.mjs) fungujú spolu vo všetkých ôsmich zostavách vrátane prázdnej. Pri Chybe vzorca za 13 posilní Dashboard štít za 10 na presný úplný blok. Hydra potom vráti 3 body. Pri štíte za 9 chýba aj po posilnení jeden bod a Hydra ostáva pripravená.
@@ -94,4 +100,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1o · Inbox vo viacerých slotoch.** Overiť bezplatnú výmenu karty v prvom ťahu s doterajšími fragmentmi, zachovanie energie, pripraveného bonusu k štítu a obnovu. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1p · Query vo viacerých slotoch.** Overiť bonus pri priamom útoku do štítu bossa a odlíšiť ho od protiútoku Hydry. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

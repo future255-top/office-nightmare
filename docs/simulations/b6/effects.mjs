@@ -309,9 +309,10 @@ export function repeatLastDraw(ledger, battle, request, effects = {}) {
   return {reason: 'repeated', count, step}
 }
 
-function exchangeStatus(ledger, {heroes, fragment}, request) {
+function exchangeStatus(ledger, {heroes, fragment}, request, battleId) {
   if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
-  if (fragment.id !== 'inbox') return 'not-equipped'
+  if (battleId !== undefined && request.battleId !== battleId) return 'stale-battle'
+  if (fragment?.id !== 'inbox') return 'not-equipped'
   if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
   if (heroes.turn !== 1) return 'expired'
   if (fragment.triggeredAt !== null) return 'already-used'
@@ -331,23 +332,23 @@ function checkCardRequest(request) {
   }
 }
 
-// Check the current hand again on confirmation. A preview never names the
-// incoming card. A one-for-one exchange is neither a cast nor an extra draw.
-export function exchangeInboxCard(ledger, battle, request) {
-  checkBattle(ledger, battle)
-  checkCardRequest(request)
-  const reason = exchangeStatus(ledger, battle, request)
-  const step = {...structuredClone(battle), activation: null, reason}
-  if (reason !== 'exchanged') return step
-
-  const {heroes, fragment} = step
-  const outgoing = request.key
+// Only modify the confirmed copy. A one-for-one exchange is neither a cast
+// nor an extra draw, so it must not replay Oracle or consume Dashboard.
+function applyExchange(heroes, fragment, outgoing) {
   const incoming = heroes.pile.shift()
   heroes.hand[heroes.hand.indexOf(outgoing)] = incoming
   heroes.pile.push(outgoing)
   if (heroes.round.discount === outgoing) heroes.round.discount = null
   fragment.triggeredAt = heroes.turn
-  step.activation = {id: fragment.id, turn: heroes.turn, outgoing, incoming}
+  return {id: fragment.id, turn: heroes.turn, outgoing, incoming}
+}
+
+export function exchangeInboxCard(ledger, battle, request) {
+  checkBattle(ledger, battle)
+  checkCardRequest(request)
+  const reason = exchangeStatus(ledger, battle, request)
+  const step = {...structuredClone(battle), activation: null, reason}
+  if (reason === 'exchanged') step.activation = applyExchange(step.heroes, step.fragment, request.key)
   return step
 }
 
@@ -593,7 +594,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–n · Compare all subsets of Hydra, Keeper and Dashboard. The simulator
+// B6.1m–o · Compare up to three of the first four fragments. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -602,7 +603,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => !['hydra', 'keeper', 'dashboard'].includes(id))) {
+  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard'].includes(id))) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -618,6 +619,7 @@ export function beginLoadoutBattle(setup, party, options) {
 
 function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result}) {
   if (id === 'keeper') return used === 1
+  if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
   if (id === 'dashboard') return used === null || (recorded && used <= state.turn)
   // Hydra fires on the first complete block with combat still active.
@@ -659,6 +661,25 @@ function checkLoadoutBattle(setup, battle) {
 export function restoreLoadoutBattle(setup, saved) {
   checkLoadoutBattle(setup, saved)
   return structuredClone(saved)
+}
+
+// B6.1o · A preview reveals no card. Recheck the attempt and the current
+// deal on confirmation. Keep B4's opening hand separate from the live hand.
+export function exchangeLoadoutCard(setup, battle, request) {
+  checkLoadoutBattle(setup, battle)
+  checkCardRequest(request)
+  if (!Object.hasOwn(request, 'battleId') || typeof request.battleId !== 'string' ||
+      !request.battleId || request.battleId !== request.battleId.trim()) {
+    throw new RangeError('Expected the battle ID for the exchange')
+  }
+  const index = battle.state.fragments.findIndex(f => f.id === 'inbox')
+  const current = {heroes: battle.heroes, fragment: battle.state.fragments[index]}
+  const reason = exchangeStatus(setup.ledger, current, request, setup.battleId)
+  if (reason !== 'exchanged') return {reason, step: null}
+
+  const step = structuredClone(battle)
+  step.activations = [applyExchange(step.heroes, step.state.fragments[index], request.key)]
+  return {reason, step}
 }
 
 // Preserve the announced opening. Inspect only the resolved action including
