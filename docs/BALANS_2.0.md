@@ -464,6 +464,23 @@ Verzia `B7.4a/query-entry/model/1` uloží záznam pokusov štvrtého boja, tím
 
 [Merania](AUDIT_21.md#b74a--vstup-do-piateho-boja)
 
+## B7.4b
+
+[Pravidlá kariet](simulations/b7-model-cards.mjs) a [prehrávanie](simulations/b7-query.mjs) vo verzii `B7.4b/query-cards/model/1` používajú rozdiel HP pred akciou a po nej. Aj pasívka, odpálenie alebo viac zásahov tej istej karty patria do jednej položky. Samostatná ulti je nová akcia. Horenie na konci ťahu je oddelené.
+
+| Karta | Pracovné pravidlo |
+|---|---|
+| Dve cesty | Vrátenie inej karty podľa jej kľúča naspodok balíka, potom doberanie v poradí. Zľava na vrátenej karte zanikne. |
+| Dodatok | Iba pri aktívnej kliatbe. Predĺženie o ťah bez opätovného spustenia pasívky. |
+| Nový deň | Liečenie živých striktne pod polovicou ich aktuálneho maxima. |
+| Kondenzátor | Vráti energiu, ak bezprostredne predchádzala karta Volt v tom istom ťahu. Ulti preruší poradie. |
+| Dvojitý uzol | Cieľ a ďalší živý spojenec s najväčším počtom chýbajúcich HP. Pri zhode rozhodne poradie. |
+| Zhasnutie | Pri nule energie po zaplatení sa zdvojnásobí základný zásah. Pasívka sa pripočíta raz. |
+
+Pri [B8.5](../BACKLOG.md#b85) posúdiť najmä zdroj kliatby a výklad zľavy pri vrátení karty.
+
+[Merania](AUDIT_21.md#b74b--karty-proti-query-architectovi)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

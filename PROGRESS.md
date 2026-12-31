@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4b · Karty proti Query Architectovi
+
+[Simulátor](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi) prehrá všetkých 40 kariet a pri každej akcii zaznamená skutočnú stratu HP bossa.
+
+Na 5 912 vstupoch prešlo 41 774 skúšok zahrania. Prešlo 715/715 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.4c](BACKLOG.md#b7) pre krok „Prvý cyklus Query Architecta“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.4a · Vstup do piateho boja
 
 [Simulátor](docs/AUDIT_21.md#b74a--vstup-do-piateho-boja) po výbere odmeny a tímu rozdá prvú ruku proti Query Architectovi. INNER JOIN označí dvoch hrdinov s najvyšším aktuálnym zdravím.

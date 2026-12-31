@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4b · Karty proti Query Architectovi
+
+[Východisko 9164219d](https://github.com/future255-top/office-nightmare/commit/9164219da3adbd9df01c05fb26aa49671689e996) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74b-query-9164219d) · [Pravidlá](docs/BALANS_2.0.md#b74b) · [Audit](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi)
+
+- Pribudlo šesť dodatočných kariet. Viac zásahov jednej karty tvorí jedinú akciu pre ROLLBACK. Podpora bez poškodenia zaznamená nulu.
+- Na 5 912 vstupoch prešlo 41 774 skúšok zahrania. Prešlo 715/715 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.4c](BACKLOG.md#b7) pre krok „Prvý cyklus Query Architecta“. Overiť delený zásah INNER JOIN, hranicu 8 bodov pri DELETE a dve po sebe idúce poškodenia pri ROLLBACK. Po cykle porovnať balík aj obnovenie záznamu.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.4a · Vstup do piateho boja
 
 [Východisko a8496ab8](https://github.com/future255-top/office-nightmare/commit/a8496ab876c746f7486461409dba9528ab9fe871) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74a-query-a8496ab8) · [Pravidlá](docs/BALANS_2.0.md#b74a) · [Audit](docs/AUDIT_21.md#b74a--vstup-do-piateho-boja)

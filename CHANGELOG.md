@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4b · Karty proti Query Architectovi
+
+- Pribudlo šesť dodatočných kariet. Viac zásahov jednej karty tvorí jedinú akciu pre ROLLBACK. Podpora bez poškodenia zaznamená nulu.
+- [Kontrola](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi). Na 5 912 vstupoch prešlo 41 774 skúšok zahrania. Prešlo 715/715 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4a · Vstup do piateho boja
 
 - Výber po štvrtom boji rešpektuje zranenia aj karty získané v kuchynke. Pri úplnej výmene tímu umožní pokračovať bez odmeny.

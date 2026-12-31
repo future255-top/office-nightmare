@@ -1,6 +1,6 @@
 // Card effects shared by the model encounters beyond v21.
 import {cardRecord} from './b2-card-audit.mjs'
-import {resolveCard} from './b3-abilities.mjs'
+import {resolveCard,cardCost} from './b3-abilities.mjs'
 import {playTrioCard} from './b7-trio.mjs'
 
 // B2 supplies card values. B3 owns payment, passive triggers and the
@@ -65,9 +65,28 @@ function playReserve(s,card,index,intent,combat){
   const {target}=intent(s)
   const single=target.length===1&&target[0]===index
   parts=[{type:'shield',target:ally.id,amount:value+(single?params.singleBonus:0)}]
+ }else if(key==='Oracle-3'){
+  if(index===key||!h.hand.includes(index))throw Error('Vyber inú kartu z ruky')
+  const round=index===h.round.discount?{...h.round,discount:null}:h.round
+  h={...h,round,hand:h.hand.filter(k=>k!==index),pile:h.pile.concat(index)}
+  parts=[{type:'draw',amount:value}]
+ }else if(key==='Hex-3'){
+  if(h.turn>h.curseUntil)throw Error('Dodatok vyžaduje aktívnu kliatbu')
+  h={...h,curseUntil:h.curseUntil+1}
+  parts=[{type:'hit',amount:value}]
+ }else if(key==='Aurora-3'){
+  parts=h.team.filter(t=>t.hp&&2*t.hp<t.max).map(t=>({type:'heal',target:t.id,amount:value}))
+ }else if(key==='Volt-3'){
+  parts=[{type:'hit',amount:value}]
+  if(s.previousHero==='volt')parts.push({type:'energy',amount:1})
+ }else if(key==='Nexus-3'){
+  const other=h.team.filter(t=>t.hp&&t!==ally).sort((a,b)=>(b.max-b.hp)-(a.max-a.hp))[0]
+  parts=[ally,other].filter(Boolean).map(t=>({type:'heal',target:t.id,amount:value}))
+ }else if(key==='Nox-3'){
+  parts=[{type:'hit',amount:h.energy===cardCost(h,key)?2*value:value}]
  }else throw Error('Chýba pravidlo rezervnej karty '+key)
  return {...s,discard:s.discard.concat(key),heroes:resolveCard(h,key,parts,combat),
-  previousDirect:parts[0].type==='hit'?parts[0].amount:0}
+  previousDirect:parts[0]?.type==='hit'?parts[0].amount:0}
 }
 
 export function castModelCard(s,move,model,effects,intent,combat){
@@ -76,6 +95,10 @@ export function castModelCard(s,move,model,effects,intent,combat){
  if(!slot||!s.heroes.hand.includes(key))throw Error('Karta nie je v ruke')
  const card=cardRecord(slot.id,slot.tier)
  const actor=s.heroes.team.findIndex(t=>t.id===card.heroId)
+ if(card.effect==='redraw'){
+  if(move.length!==2||typeof aim!=='string')throw Error('Vyber kartu na vrátenie')
+  return playReserve(s,card,aim,intent,combat)
+ }
  const targeted=card.target==='ally'||card.effect==='scry'
  if(move.length!==(targeted?2:1)||targeted&&(!Number.isInteger(aim)||aim<0||aim>2))
   throw Error('Neplatný cieľ alebo výber')
