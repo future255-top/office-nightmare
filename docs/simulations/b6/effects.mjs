@@ -8,7 +8,7 @@ const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').ma
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas', 'meeting'].includes(equipped)) {
+  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -31,6 +31,7 @@ export function beginFragmentBattle(ledger, party, options) {
   const id = equippedId(ledger)
   const heroes = begin(party, options)
   const fragment = {campaignId: ledger.campaignId, id, turn: heroes.turn, triggeredAt: null}
+  if (id === 'auditor') fragment.actions = []
   const activation = trigger(fragment, heroes.turn)
   if (activation) {
     heroes.energy += activation.energy
@@ -50,10 +51,11 @@ function checkBattle(ledger, {heroes, fragment}) {
   const priorImpact = (id === 'hydra' || id === 'sas' || id === 'meeting') &&
     Number.isSafeInteger(used) && used > 0 && used < fragment.turn
   const firstSwap = id === 'inbox' && used === 1
-  const priorAction = (id === 'dashboard' || id === 'query') &&
+  const priorAction = (id === 'dashboard' || id === 'query' || id === 'auditor') &&
     Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
   const valid = id === 'keeper' ? used === 1 : used === null || priorImpact || firstSwap || priorAction
   if (!valid) throw new RangeError('Invalid fragment trigger history')
+  if (id === 'auditor') checkAudit(fragment, heroes)
   if (id === 'query' && (!Number.isSafeInteger(heroes.ward) || heroes.ward < 0 ||
       !Number.isSafeInteger(heroes.boss) || heroes.boss < 0)) {
     throw new RangeError('Invalid boss HP or ward')
@@ -109,9 +111,65 @@ function queryTrigger({heroes, fragment}, previous, parts) {
   return {id: fragment.id, turn: heroes.turn, power: 3}
 }
 
+// B6.1i · v21 keys identify the hero's ultimate, independent of party order.
+// The six simulator-only heroes use their stable B1 IDs in the same namespace.
+const liveUltimates = new Map([['aegis', '!0'], ['chronos', '!1'], ['ember', '!2'], ['elixir', '!3']])
+const ultimateKey = id => liveUltimates.get(id) ?? '!' + id
+const distinctKeys = actions => new Set(actions.map(a => a.key)).size
+
+function checkAudit({actions, triggeredAt, turn}, {team, round, usedBy, boss}) {
+  if (!Array.isArray(actions)) throw new RangeError('Missing Auditor actions')
+  const played = team.map(() => 0)
+  let ultimateSeen = false
+  for (const action of actions) {
+    const owner = action?.owner
+    const hero = Number.isInteger(owner) && team[owner]
+    if (!hero || !hero.hp) throw new RangeError('Invalid Auditor owner')
+    if (cardOwner.get(action.key) === hero.id) {
+      played[owner]++
+    } else if (!ultimateSeen && hero.id === usedBy && action.key === ultimateKey(hero.id)) {
+      ultimateSeen = true
+    } else {
+      throw new RangeError('Invalid Auditor ability')
+    }
+  }
+  if (team.some((h, i) => played[i] !== (round.played[h.id] ?? 0)) ||
+      (triggeredAt === turn && distinctKeys(actions) < 3) ||
+      (triggeredAt === null && boss > 0 && distinctKeys(actions) >= 3)) {
+    throw new RangeError('Inconsistent Auditor history')
+  }
+}
+
+// Keep repeats for the boss, count distinct keys only for the fragment.
+// B3 has already committed the entire card or ultimate, including passives.
+function auditorTrigger({fragment, heroes}, key) {
+  const id = key === undefined ? heroes.usedBy : cardOwner.get(key)
+  const owner = heroes.team.findIndex(h => h.id === id)
+  const actions = fragment.actions.map(a => ({...a}))
+  actions.push({owner, key: key ?? ultimateKey(id)})
+  fragment.actions = actions
+  if (fragment.triggeredAt !== null || !heroes.boss || distinctKeys(actions) !== 3) return null
+  return {id: fragment.id, turn: heroes.turn, shield: 2}
+}
+
+function applyAuditShield(step, event) {
+  const living = step.heroes.team.filter(h => h.hp > 0)
+  for (const hero of living) {
+    if (!Number.isSafeInteger(hero.shield + event.shield)) throw new RangeError('Invalid shield total')
+    hero.shield += event.shield
+  }
+  step.fragment.triggeredAt = event.turn
+  step.activation = {...event, targets: living.map(h => h.id)}
+}
+
 function afterAction(battle, heroes, key, parts) {
   const step = {heroes, fragment: {...battle.fragment}, activation: null}
   if (battle.opening) step.opening = structuredClone(battle.opening)
+  if (step.fragment.id === 'auditor') {
+    const event = auditorTrigger(step, key)
+    if (event) applyAuditShield(step, event)
+    return step
+  }
   // B3 finishes the whole action first, including Volt's shield-break check.
   // This is additional HP loss on that action, never another hit or cast.
   const event = queryTrigger(step, battle.heroes, parts)
@@ -340,6 +398,16 @@ function shortenPenalty(fragment, model, input, result) {
 export function resolveFragmentTurn(ledger, battle, model, opening, effects, next) {
   checkBattle(ledger, battle)
   const {heroes, fragment} = battle
+  if (fragment.id === 'auditor' && model.auditor) {
+    // Both layers inspect the very same casts, never a concatenation of logs.
+    const supplied = effects?.actions
+    const actions = fragment.actions
+    if (supplied !== undefined && (!Array.isArray(supplied) || supplied.length !== actions.length ||
+        actions.some((a, i) => a.owner !== supplied[i]?.owner || a.key !== supplied[i]?.key))) {
+      throw new RangeError('Conflicting Auditor actions')
+    }
+    effects = {...effects, actions}
+  }
   let activation = null
   const adapter = {
     resolve(input, modifiers) {
@@ -356,6 +424,9 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
   const step = resolveBossTurn(heroes, adapter, opening, effects, next)
   const triggeredAt = activation?.turn ?? fragment.triggeredAt
   const battleAfter = {...step, fragment: {...fragment, turn: step.heroes.turn, triggeredAt}, activation}
+  if (fragment.id === 'auditor') {
+    battleAfter.fragment.actions = step.opening ? [] : structuredClone(fragment.actions)
+  }
   // B3 clears old shields before granting Aegis her new turn-start shield.
   // Never count leftover protection on a terminal impact as a new shield.
   if (step.opening && fragment.id === 'dashboard') {

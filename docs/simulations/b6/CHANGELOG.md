@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1i
+
+- [Grand Auditor](effects.mjs) pridá tímu štíty po tretej rôznej schopnosti v ťahu. Boss aj fragment čítajú rovnaký zoznam akcií. Opakovanie sa naďalej ráta do prehreškov.
+- [Štrnásť nových testov](auditor.test.mjs) zahŕňa všetkých 120 trojíc a porovnanie troch zásahov pri Nedostatku dôkazov. [Kontrola nepodporovaného fragmentu](effects.test.mjs) teraz používa Hallucination Engine.
+- [Výsledky, rozhranie a príklad pre B7](PROGRESS_2.0.md) platia pre simulátor. Modely B4, klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1h
 
 - [Meeting Puppeteer](effects.mjs) umožní prenos karty pri potvrdenom ukončení ťahu. Náhľad neodhalí ďalšie rozdanie. Fragment sa spotrebuje iba pri úspechu.

@@ -1,5 +1,53 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1i · Grand Auditor · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [0216e999f0a8cfca0a045fa1193e8a4299b771e7](https://github.com/future255-top/office-nightmare/commit/0216e999f0a8cfca0a045fa1193e8a4299b771e7). Pred úpravou vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1i-0216e999). Trinásť miestnych súborov súhlasilo s GitHubom. Vstupných 95 testov B6 prešlo.
+
+### Tri rôzne schopnosti
+
+[Zadanie](../../BALANS_2.0.md#fragmenty-a-výzvy) určuje bonus raz za súboj. V simulátore sme zvolili +2 štítu každému živému hrdinovi po dokončení tretej rôznej schopnosti v jednom ťahu. Pravidlo vychádza z útoku Nedostatok dôkazov v [B4](../b4/auditor.mjs). Ak tretia akcia ukončí boj, štíty sa nepridelia.
+
+- Rozhoduje aktívny kľúč karty z B2. Vylepšenie zachová kľúč, výmena ho zmení. Môže hrať aj jeden hrdina. Opakovanie už použitého kľúča môže pridať prehrešok, no počet rôznych schopností nezvýši.
+- Ulti sa počíta ako jedna schopnosť. V súlade s v21 používame `!0` pre Aegis, `!1` pre Chronosa, `!2` pre Ember a `!3` pre Elixir bez ohľadu na poradie tímu. Ostatné ulti majú v simulátore predponu `!` a ID hrdinu z B1, napríklad `!volt`.
+- Jednotlivé zásahy, pasívne reakcie, horenie, odraz a ozvena nevytvoria ďalšiu akciu. Štíty sa pripočítajú k aktuálnej ochrane. B3 a B4 potom vyhodnotia zásah iba raz.
+
+### Vstup a obnova pre B7
+
+Pri vybavenom Auditorovi používaj [resolveFragmentCard, resolveFragmentUltimate a resolveFragmentTurn](effects.mjs). Na potvrdenie ulož vrátený stav vrátane `fragment.actions`, `fragment.triggeredAt` a avíza. Pri náhľade zachovaj pôvodný stav. Vlastníka určuje pozícia hrdinu od nuly.
+
+Pri boji s Auditorom a jeho fragmentom dostane B4 zoznam akcií automaticky. Ak dodáš aj `effects.actions`, musia sa zhodovať vlastníci, kľúče a poradie. Bez tohto fragmentu naďalej dodáva zoznam B7. Na začiatku ďalšieho ťahu sa vyčistí iba zoznam fragmentu. Pamäť bossa o posledných dvoch schopnostiach pokračuje podľa B4.
+
+```js
+import * as auditor from '../b4/auditor.mjs'
+import {beginFragmentBattle, resolveFragmentCard, resolveFragmentUltimate, resolveFragmentTurn} from './effects.mjs'
+
+const ledger = {
+  campaignId: 'run-1', equipped: 'auditor',
+  owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor']
+}
+const ready = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {boss: 84, maxBoss: 168, charge: 6})
+const opening = {...auditor.start([48, 32, 28]), boss: 84, before: 84}
+const second = resolveFragmentTurn(ledger, ready, auditor, opening, {}, {hand: ['a', 'p']})
+const first = resolveFragmentCard(ledger, second, 'a', [{type: 'hit', amount: 8}])
+const fuse = resolveFragmentCard(ledger, first, 'p', [{type: 'hit', amount: 3}])
+const guard = resolveFragmentUltimate(ledger, fuse, 'aegis')
+const impact = resolveFragmentTurn(ledger, guard, auditor, guard.opening, {perBlock: 4})
+```
+
+### Skúšky B6.1i
+
+Node.js v24.24.0, Bash. Prebehli `node --test docs/simulations/b6/auditor.test.mjs` aj všetky [predpísané príkazy](README.md).
+
+| Kontrola | Výsledok |
+|---|---|
+| [Auditor](auditor.test.mjs) a celý B6 | 14/14 nových, spolu 109/109 bez preskočených testov. |
+| Všetkých 120 trojíc | Pri jednej karte na hrdinu a troch akciách bolo 3 240 poradí vrátane opakovaní. Bonus získalo presne 720 poradí s tromi rôznymi kľúčmi. |
+| Ulti | 1 080/1 080 zhôd so stavom B3 po pripočítaní štítov. Každý člen trojice použil ulti postupne na každom z troch miest v poradí akcií. |
+| B1 až B4 s názvami v21 a pôvodná kampaň | 305/305 bez preskočených testov. Prešli aj tri kontroly kampane vrátane Q0.1 a Q0.2. |
+
+**Otvorené pre balans.** V riadenom príklade pri 84 HP bossa čelí tím trom zásahom za 10. Bez fragmentu dá ulti Aegis každému štít 8 a tím stratí spolu 6 HP. S fragmentom dosiahnu štíty 10 a Tepelná poistka pridá za tri úplné bloky 12 poškodenia. Odraz ostal v oboch prípadoch 8. Bossovi zostalo 65 HP bez fragmentu a 53 HP s ním. Silu bonusu treba preveriť v simuláciách obťažnosti. Počty poradí nevyjadrujú pravdepodobnosť aktivácie v kampani.
+
 ## B6.1h · Meeting Puppeteer · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [9cbaa15a633e3a03ef6b468c40715ac41d338592](https://github.com/future255-top/office-nightmare/commit/9cbaa15a633e3a03ef6b468c40715ac41d338592). Pred úpravou vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1h-9cbaa15a). Dvanásť miestnych súborov súhlasilo s GitHubom. Vstupných 82 testov B6 prešlo.
