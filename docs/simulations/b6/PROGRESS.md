@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1k overené v simulátore
+
+**Oprava odhadu** je pracovný účinok [fragmentu Corporate Nightmare](effects.mjs). Po výhre nad Architektom môže hráč pri návrate k porazenému bossovi raz za súboj presunúť 1 až 4 body štítu medzi dvoma živými hrdinami. Presun potvrdí pri ukončení ťahu. Zachová celkovú ochranu a nemení záznam posledného aktéra.
+
+Prešlo 135/135 testov B6 vrátane [13 nových](corporate.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Rozhranie pre B7 a skúšky návratu](PROGRESS_2.0.md). Pracovné účinky má 10 z 10 fragmentov. Vybavenie dvoch alebo troch fragmentov a 30 výziev ešte čakajú na overenie.
+
 ## 31. 12. 2026 · B6.1j overené v simulátore
 
 Vybavený fragment [Hallucination Engine](effects.mjs) umožní raz za súboj dobrovoľne zopakovať posledné úspešné dobratie navyše v aktuálnom ťahu. Berie ďalšie karty z vrchu balíka. Pri plnej ruke alebo prázdnom balíku ostáva nepoužitý. Pri čiastočnom úspechu sa spotrebuje.
@@ -70,4 +76,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1k · Corporate Nightmare.** Navrhnúť a preveriť využitie fragmentu po finále pri dobrovoľnom návrate k bossom. Zachovať prvé víťazstvo, stav kampane a jednorazové odmeny. Ďalšie kroky sú v [miestnom zozname úloh](BACKLOG.md).
+**B6.1l · Dva a tri sloty.** Začať porovnaním povolených zostáv fragmentov a overiť výber, duplicity aj obnovu. Súbeh účinkov preveriť po menších krokoch. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

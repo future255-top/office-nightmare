@@ -246,7 +246,7 @@ test('B6.1c · every sweep block pattern, with fire, echo, reflection, wards and
   assert.equal(cases, 2688)
 })
 
-test('B6.1c · reject stale or corrupt trigger state, unmodelled fragments and injected B3 effects', () => {
+test('B6.1c · reject stale or corrupt trigger state, missing challenge context and injected B3 effects', () => {
   const ready = beginFragmentBattle(K, party)
   const opening = announce(ready)
   for (const patch of [{campaignId: 'old'}, {id: 'hydra'}, {turn: 2}, {triggeredAt: null}, {triggeredAt: 2}]) {
@@ -257,7 +257,7 @@ test('B6.1c · reject stale or corrupt trigger state, unmodelled fragments and i
   invalid.fragment.triggeredAt = 2
   assert.throws(() => resolveFragmentTurn(H, invalid, hydra, announce(invalid)), RangeError)
   assert.throws(() => resolveFragmentTurn(H, ready, hydra, opening), RangeError)
-  assert.throws(() => beginFragmentBattle(equip('corporate', win(owned, 'corporate')), party), /not modelled/)
+  assert.throws(() => beginFragmentBattle(equip('corporate', win(owned, 'corporate')), party), /challenge return/)
   for (const effects of [{tick: 1}, {reflectCap: 8}]) {
     assert.throws(() => resolveFragmentTurn(K, ready, hydra, opening, effects), /Dávku/)
   }

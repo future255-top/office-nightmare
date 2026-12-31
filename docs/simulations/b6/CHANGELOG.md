@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1k
+
+- [Corporate Nightmare](effects.mjs) uzatvára desať pracovných účinkov. Oprava odhadu umožní pri dobrovoľnom návrate po finále prerozdeliť existujúci štít. Každý nový pokus vyžaduje vlastný identifikátor.
+- [Trinásť nových testov](corporate.test.mjs) zahŕňa 240 porovnaní s B3 a B4, 6 936 prípadov plošného útoku Hydry a voľbu pri Druhých dverách. [Všeobecná kontrola](effects.test.mjs) odmieta chýbajúci kontext návratu.
+- [Výsledky a rozhranie pre B7](PROGRESS_2.0.md) platia pre simulátor s jedným slotom. B4, B5, klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1j
 
 - [Hallucination Engine](effects.mjs) umožní v tom istom ťahu raz zopakovať úspešné dobratie. Zachová poradie balíka, pôvodnú zľavu Oracle a miesto pre spam. Náhľad neodhalí karty.

@@ -2,18 +2,21 @@
 import {cards} from '../b2-cards.mjs'
 import {begin, limits, resolveBossTurn, resolveCard, ultimate} from '../b3-abilities.mjs'
 import {intent as inboxIntent} from '../b4/inbox.mjs'
+import {resolve as hydra21} from '../b4/v21/hydra.mjs'
+import {resolve as keeper21} from '../b4/v21/keeper.mjs'
 import {fragmentSlot} from './fragments.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
 const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
 
-function equippedId(ledger) {
-  const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas', 'meeting',
-    'auditor', 'hallucination'].includes(equipped)) {
-    throw new RangeError('Fragment effect not modelled yet')
+// The Corporate fragment itself proves the first win over the final boss.
+// The simulator supplies the encounter, independently of the player's choice.
+function checkReturn(ledger, encounter) {
+  if (encounter?.mode !== 'challenge' || encounter.campaignId !== ledger.campaignId ||
+      !ledger.owned.includes(encounter.bossId) || typeof encounter.battleId !== 'string' ||
+      !encounter.battleId || encounter.battleId.trim() !== encounter.battleId) {
+    throw new RangeError('Expected a challenge return to a defeated boss')
   }
-  return equipped
 }
 
 // Inspect the committed B4 block count, never the number of shields or targets.
@@ -29,10 +32,15 @@ function trigger(fragment, turn, result) {
 
 // New fights only. Resume by restoring heroes and fragment together, including
 // the already adjusted energy and any cards played during the first turn.
-export function beginFragmentBattle(ledger, party, options) {
-  const id = equippedId(ledger)
+export function beginFragmentBattle(ledger, party, options, encounter) {
+  const {equipped: id} = fragmentSlot(ledger)
   const heroes = begin(party, options)
   const fragment = {campaignId: ledger.campaignId, id, turn: heroes.turn, triggeredAt: null}
+  if (id === 'corporate') {
+    checkReturn(ledger, encounter)
+    const {mode, battleId, bossId} = encounter
+    Object.assign(fragment, {mode, battleId, bossId})
+  }
   if (id === 'auditor') fragment.actions = []
   if (id === 'hallucination') fragment.lastDraw = null
   const activation = trigger(fragment, heroes.turn)
@@ -45,19 +53,24 @@ export function beginFragmentBattle(ledger, party, options) {
 }
 
 function checkBattle(ledger, {heroes, fragment}) {
-  const id = equippedId(ledger)
+  const {equipped: id} = fragmentSlot(ledger)
   if (!fragment || fragment.campaignId !== ledger.campaignId || id !== fragment.id ||
       !Number.isSafeInteger(fragment.turn) || fragment.turn < 1 || fragment.turn !== heroes?.turn) {
     throw new RangeError('Mismatched fragment, campaign or turn')
   }
   const used = fragment.triggeredAt
-  const priorImpact = (id === 'hydra' || id === 'sas' || id === 'meeting') &&
+  const priorImpact = ['hydra', 'sas', 'meeting', 'corporate'].includes(id) &&
     Number.isSafeInteger(used) && used > 0 && used < fragment.turn
+  // B3 keeps the turn number on a terminal impact.
+  const finalCorrection = id === 'corporate' && used === fragment.turn &&
+    (!heroes.boss || !heroes.team.some(h => h.hp > 0))
   const firstSwap = id === 'inbox' && used === 1
   const priorAction = ['dashboard', 'query', 'auditor', 'hallucination'].includes(id) &&
     Number.isSafeInteger(used) && used > 0 && used <= fragment.turn
-  const valid = id === 'keeper' ? used === 1 : used === null || priorImpact || firstSwap || priorAction
+  const valid = id === 'keeper' ? used === 1 :
+    used === null || priorImpact || finalCorrection || firstSwap || priorAction
   if (!valid) throw new RangeError('Invalid fragment trigger history')
+  if (id === 'corporate') checkReturn(ledger, fragment)
   if (id === 'auditor') checkAudit(fragment, heroes)
   if (id === 'hallucination') checkDrawHistory(fragment, heroes)
   if (id === 'query' && (!Number.isSafeInteger(heroes.ward) || heroes.ward < 0 ||
@@ -383,6 +396,52 @@ export function resolveMeetingTurn(ledger, battle, model, opening, request, effe
   return {reason: 'carried', step}
 }
 
+// B6.1k · Oprava odhadu. Spend one correction at turn end. Moving existing
+// protection does not play a card, change the last actor or trigger a passive.
+const correctionLimit = 4
+function correctionStatus(ledger, {heroes, fragment}, request) {
+  if (!request || typeof request !== 'object' || Array.isArray(request) ||
+    !['campaignId', 'battleId', 'from', 'to', 'turn', 'amount', 'confirmed'].every(k => Object.hasOwn(request, k)) ||
+    !['campaignId', 'battleId', 'from', 'to'].every(k =>
+      typeof request[k] === 'string' && request[k] && request[k].trim() === request[k]) ||
+    !Number.isSafeInteger(request.turn) || request.turn < 1 ||
+    !Number.isSafeInteger(request.amount) || request.amount < 1 || request.amount > correctionLimit ||
+    typeof request.confirmed !== 'boolean') throw new RangeError('Invalid shield correction')
+  if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
+  if (fragment.id !== 'corporate') return 'not-equipped'
+  if (request.battleId !== fragment.battleId) return 'stale-battle'
+  if (request.turn !== heroes.turn) return 'stale-turn'
+  if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
+  if (fragment.triggeredAt !== null) return 'already-used'
+  const {from, to, amount} = request
+  const source = heroes.team.find(h => h.id === from && h.hp > 0)
+  const target = heroes.team.find(h => h.id === to && h.hp > 0)
+  if (!source || !target || source === target) return 'invalid-target'
+  if (!heroes.team.every(h => Number.isSafeInteger(h.shield) && h.shield >= 0) ||
+      !Number.isSafeInteger(target.shield + amount)) throw new RangeError('Invalid shield total')
+  if (source.shield < amount) return 'insufficient-shield'
+  return request.confirmed ? 'confirmed' : 'preview'
+}
+
+// Instead of a second, editable hero action, commit the transfer and the
+// ordinary B3/B4 response together. Only a non-null step has advanced combat.
+export function resolveCorrectionTurn(ledger, battle, model, opening, request, effects, next) {
+  checkBattle(ledger, battle)
+  const reason = correctionStatus(ledger, battle, request)
+  if (reason !== 'confirmed' && reason !== 'preview') return {reason, step: null}
+  const {from, to, amount, turn} = request
+  const team = battle.heroes.team.map(h => ({
+    ...h, shield: h.shield + (h.id === from ? -amount : h.id === to ? amount : 0)
+  }))
+  const shields = team.map(h => h.shield)
+  if (reason === 'preview') return {reason, shields, step: null}
+  const corrected = {...battle, heroes: {...battle.heroes, team}}
+  const step = resolveFragmentTurn(ledger, corrected, model, opening, effects, next)
+  step.fragment.triggeredAt = turn
+  step.activation = {id: 'corporate', turn, from, to, amount}
+  return {reason: 'corrected', shields, step}
+}
+
 // B4 normally finishes boss-specific bookkeeping before returning to B3.
 // If the extra counter ends combat, discard only the pending next-turn data.
 function finishImpact(model, result, turn) {
@@ -481,6 +540,12 @@ function shortenPenalty(fragment, model, input, result) {
 export function resolveFragmentTurn(ledger, battle, model, opening, effects, next) {
   checkBattle(ledger, battle)
   const {heroes, fragment} = battle
+  if (fragment.id === 'corporate') {
+    const {bossId} = fragment
+    const compatible = (bossId === 'hydra' && model.resolve === hydra21) ||
+      (bossId === 'keeper' && model.resolve === keeper21)
+    if (!model[bossId] && !compatible) throw new RangeError('Wrong boss for challenge return')
+  }
   if (fragment.id === 'auditor' && model.auditor) {
     // Both layers inspect the very same casts, never a concatenation of logs.
     const supplied = effects?.actions

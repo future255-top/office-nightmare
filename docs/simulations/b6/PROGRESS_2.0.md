@@ -1,5 +1,56 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1k · Corporate Nightmare · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [e3936449b706e20698814ad7ac763c90b24f7406](https://github.com/future255-top/office-nightmare/commit/e3936449b706e20698814ad7ac763c90b24f7406). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1k-e3936449). Pätnásť miestnych súborov súhlasilo s GitHubom. Vstupných 122 testov B6 prešlo.
+
+### Oprava odhadu
+
+[Architekt](../b4/corporate.mjs) si zapamätá posledného aktéra a drží sa svojho odhadu. Hráč sa z chyby môže poučiť. Pri dobrovoľnom návrate k porazenému bossovi po finále môže raz za súboj pred odpoveďou bossa presunúť 1 až 4 body existujúceho štítu medzi dvoma živými hrdinami. Názov, rozsah aj načasovanie sú pracovným návrhom pre [B6](../../BALANS_2.0.md#fragmenty-a-výzvy).
+
+- Fragment zaberá bežný slot. Prvú výhru nad Architektom dokladá vlastníctvo `corporate`. Na návrat musí tím vlastniť aj fragment cieľového bossa. Vrátiť sa možno aj k samotnému Architektovi. Žiadna výzva nemá vyžadovať tento fragment.
+- Presun je dobrovoľný. Zachová súčet štítov a môže odkryť darcu. Po potvrdení sa hneď ukončí ťah. Presun nemení aktéra, cieľ útoku, energiu ani nabitie ulti. Spoločná odpoveď B3 a B4 potom započíta skutočné bloky, horenie, ozvenu a odraz.
+- Pri Druhých dverách hráč naďalej volí, kto zadrží náraz. V skúške proti trom zásahom za 10 presun zo štítov 14, 6, 10 na 10, 10, 10 ochránil Chronosa pred stratou 4 HP. Pri Tepelnej poistke sa ozvena zvýšila z 8 na 12. Pri presune z 8, 4, 8 na 4, 8, 8 proti trom zásahom za 8 sa strata 4 HP iba presunula na Aegis.
+
+### Rozhranie pre B7
+
+Pri vybavenom finálnom fragmente dá B7 funkcii [beginFragmentBattle](effects.mjs) štvrtý argument `encounter` zo stavu návratu. Každý nový pokus dostane nové `battleId`. Pri obnove zachovaj pôvodné ID, `heroes`, `fragment` a avízo. Pre bežné ukončenie ťahu zostáva `resolveFragmentTurn`. Pri presune volaj iba `resolveCorrectionTurn` s modulom príslušného bossa. Pre Hydru a Keepera sú podporované aj kompatibilné moduly v21.
+
+Náhľad vráti rozdelenie štítov pred útokom. Pri `step: null` pôvodný stav ostáva platný. Pri potvrdení sa znova overia kampaň, pokus, ťah, hrdinovia, dostupný štít a predchádzajúce použitie. Ulož celý vrátený `step`. Presun sa spotrebuje pred odpoveďou aj vtedy, ak zvolený hrdina napokon neutrpí zásah.
+
+```js
+import * as corporate from '../b4/corporate.mjs'
+import {beginFragmentBattle, resolveCorrectionTurn} from './effects.mjs'
+import {bossIds} from './fragments.mjs'
+
+// Syntetický návrat po desiatich potvrdených výhrach.
+const ledger = {campaignId: 'run-1', owned: [...bossIds], equipped: 'corporate'}
+const encounter = {mode: 'challenge', campaignId: 'run-1', bossId: 'corporate', battleId: 'return-1'}
+const ready = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {boss: 192, maxBoss: 192}, encounter)
+const opening = corporate.start([48, 32, 28])
+ready.heroes.team[0].shield = 5
+ready.heroes.team[2].shield = 14
+const choice = {
+  campaignId: 'run-1', battleId: 'return-1', turn: 1, from: 'aegis', to: 'ember', amount: 4, confirmed: true
+}
+const {step, shields} = resolveCorrectionTurn(ledger, ready, corporate, opening, choice, {lastActor: 2})
+// Ember úplne pokryje zásah za 18. Architekt si ju naďalej pamätá na pozícii 2.
+```
+
+### Skúšky B6.1k
+
+Node.js v24.24.0, Bash. Prebehli `node --test docs/simulations/b6/corporate.test.mjs` aj všetky [predpísané príkazy](README.md).
+
+| Kontrola | Výsledok |
+|---|---|
+| [Corporate Nightmare](corporate.test.mjs) a celý B6 | 13/13 nových, spolu 135/135 bez preskočených testov. |
+| Zhoda so spoločným ťahom B3 a B4 | 240/240 prípadov. Desať bossov × šesť smerov presunu × štyri množstvá. |
+| Plošný útok Hydry | 6 936/6 936 prípadov pri štítoch darcu a príjemcu 0 až 16. Z toho 5 916 presunov a 1 020 odmietnutí pre nedostatok štítu. |
+| Prvé víťazstvo a návrat | Smrteľné horenie pri dverách priznalo fragment až po potvrdení výhry. Výhra, prehra a remíza pri návrate ku Keeperovi nezmenili evidenciu fragmentov. |
+| B1 až B4 s názvami v21 a pôvodná kampaň | 305/305 bez preskočených testov. Prešli tri kontroly kampane vrátane Q0.1 a Q0.2. |
+
+**Rozsah overenia.** Ide o samostatné simulácie B6. Do stavu hlavnej kampane sa nezapisuje. B6.2 ešte musí oddeliť splnenie výziev a prevzatie ich odmien. Prepojenie s návratom z B5 a zachovanie celej kampane overí B7. Otvorený je limit presunu a súbeh s ďalšími fragmentmi.
+
 ## B6.1j · Hallucination Engine · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [eef67f12025f14efcfe5432f62aa071e0d98f9c3](https://github.com/future255-top/office-nightmare/commit/eef67f12025f14efcfe5432f62aa071e0d98f9c3). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1j-eef67f12). Štrnásť miestnych súborov súhlasilo s GitHubom. Vstupných 109 testov B6 prešlo.
