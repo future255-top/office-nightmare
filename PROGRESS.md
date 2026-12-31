@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.1c · Priebeh boja s Keeperom
+
+[Pôvodná trojica](docs/simulations/b7-keeper.mjs) odohrá celý druhý boj s ktoroukoľvek z deviatich základných kariet na II. [Porovnanie](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) sa zhodlo s v21 pri 6 300 súbojoch. Na rozdaní 47 sa odraz a vyradenie tímu spoja do jednej remízy. Na rozdaní 4 zmena poradia dvoch kariet zmení výsledok.
+
+Ďalej [B7.1d](BACKLOG.md#b7) pre výmeny kariet a potom Elixir. [Pravidlá práce](AGENTS.md#priebežné-informácie-a-úsporný-postup) dopĺňajú krátke priebežné správy a úsporné kontroly. Bez zmien hráčskej verzie a nasadenia.
+
 ## 2026-12-31 · B5 · Prevzatie ekonomiky Medzičasu
 
 Na `v2-3d` je začlenených všetkých [deväť podblokov B5](docs/simulations/b5/ODOVZDANIE.md) z [0a6d8b6](https://github.com/future255-top/office-nightmare/commit/0a6d8b6a5dc18d58e76e0544c98098ed5e418301). Pri [spoločnej kontrole](docs/AUDIT_21.md#prevzatie-b5) sa opravilo potvrdenie prehodených pozícií, ktoré by znemožnilo štart Keepera. Prešlo 428/428 testov simulátora, 198/198 testov hry a kampaň v21.

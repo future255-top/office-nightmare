@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Prevzatie B5](#prevzatie-b5) · [Ďalší krok B7.1c](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Prevzatie B5](#prevzatie-b5) · [Ďalší krok B7.1d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -464,6 +464,43 @@ node --test v2/tests/*.test.js
 ```
 
 **Súbeh na oddelenej kópii.** S [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1b](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965) prešlo 435/435 testov. Na záťažovej vzorke sme porovnali 25 632 možností jednej odmeny B5 so začiatkom B7 vrátane ID a úrovne každej karty podľa pôvodnej pozície. Samostatne overených 1 635 možností odloženia dvoch bodov v B5. V 1 400 prípadoch B6 po obnove odmietol druhý fragment za Hydru aj jeho vybavenie pred porážkou Keepera. Tieto doplnkové kontroly využívajú kópie z uvedených commitov. Centrálna vetva ešte neobsahuje B5 ani B6 ako spoločnú kampaň.
+
+## B7.1c · Keeper s pôvodnou trojicou
+
+[Prehratie boja](simulations/b7-keeper.mjs) · [Porovnanie s v21](simulations/b7-keeper-fight-check.mjs) · [Testy](simulations/b7-keeper.test.mjs) · [Pravidlá](BALANS_2.0.md#b71c)
+
+**31. 12. 2026.** Po víťazstve nad Hydrou odohrá pôvodná trojica deväť alternatív druhého súboja. V každej sa jedna iná základná karta zmení na II. B7 vychádza z rozhodnutí v oboch bojoch a voľby odmeny. Kampaň nezávisle poskytne referenčný priebeh. Porovnávame avíza pred každou akciou, stav po nej, zásah, obranu a výsledok. Na strane B7 pre porovnanie s v21 používame pôvodné názvy. Príbehovým názvom tretieho útoku ostáva Časová pečiatka.
+
+| Výber akcií na Hydre | Výhry nad Hydrou | Boje s Keeperom | Ťahy | Rozhodnutia vrátane ukončení | Výhry nad Keeperom | Prehry |
+|---|---:|---:|---:|---:|---:|---:|
+| 1–500 · priebežný výber, záchrana Elixir | 500 | 4 500 | 40 985 | 147 517 | 3 302 | 1 198 |
+| 1001–2000 · najviac dve akcie za ťah, záchrana Oracle | 200 | 1 800 | 12 271 | 44 595 | 44 | 1 756 |
+| **Spolu** | **700** | **6 300** | **53 256** | **192 112** | **3 346** | **2 954** |
+
+Všetkých 6 300 priebehov sa zhodovalo. V dávke nevznikla remíza. Samostatný príklad 47 nižšie používa inú postupnosť akcií. V oboch vzorkách vyberá proti Keeperovi akcie stratégia `greedy`. Na záťažovej trase zostáva Oracle v rezerve. Z 1 000 pokusov prešlo cez Hydru 200. Pri 51 víťazstvách bez pádu hrdinu získala trojica proti Keeperovi 28 výhier zo 459 bojov, pri jednom páde 10 zo 603 a pri dvoch 6 zo 738. V 79 z 82 rozdaní s dvoma pádmi stratégia neuspela so žiadnou z deviatich kariet II. Rozdielne vstupné HP, výber ťahov a rozdania neumožňujú oddeliť samotný vplyv zranení. V B8 a B9 porovnať rovnaké vstupy s inými stratégiami, výmenami a náhradou. Čísla neurčujú úspešnosť ľudí.
+
+### Samostatné kontrolné príklady
+
+- **47 · remíza.** Po `hydraSteps` a Absolútnej hodnote II prehráme `beforeKeeperDraw` a posledné ukončenie. V deviatom ťahu má Keeper 4 HP. Aegis je posledná živá s 1 HP a štítom 9. Zásah za 19 ju vyradí a odraz 4 vyradí Keepera. Zostáva výsledok `draw` bez ďalšieho rozdania. Opakovanie z pôvodného záznamu zachová rovnaký vstup.
+- **4 · poradie kariet.** V šiestom ťahu po Chybnej formule a Záložnej kópii dostane silnejší úder Aegis a tím pri ďalších rozhodnutiach kontrolnej stratégie vyhrá. Opačné poradie označí Ember a vedie k prehre.
+- **13 · Nadčas.** Pri jednom bode energie dostane Chronos zásah 9. Pri minutí posledného bodu mieri avízo na všetkých troch za 5.
+- **1 · hranica fázy.** Pri poklese z 83 na 68 HP sa aktuálne avízo nezmení. Silnejšia fáza začne až v ďalšom ťahu.
+- **5 · spoločné účinky.** Horenie 5, ozvena 12 z troch úplných blokov a odraz 8 znížia Keeperovi zdravie zo 101 na 76 HP. Žiaden účinok neprebehne dvakrát.
+
+### Zopakovanie B7.1c
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-keeper.test.mjs
+node docs/simulations/b7-keeper-fight-check.mjs
+node docs/simulations/b7-hydra-check.mjs
+node docs/simulations/b7-keeper-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+Po vyčlenení spoločného výpočtu sme porovnali celé výsledky `replayHydra` s [pôvodnou verziou](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7) na rovnakých rozhodnutiach pre tri vzorky B7.1a. Zhodných 1 600 súbojov a 53 387 rozhodnutí. Výsledky 36 580 vstupov B7.1b sa nezmenili. S oddelenou kópiou [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) prešlo 495 testov. B7.1 ostáva otvorený pre výmeny, Elixir a nadväzujúce opakovanie.
 
 ## Keeperova druhá fáza
 

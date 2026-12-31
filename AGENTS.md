@@ -8,7 +8,7 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [B4 a B5 prevzaté](CURRENT_STATE.md#stav-po-b5). Pokračovať B7.1c pre Keepera, spravovať spoločné dokumenty, prevziať B6 a B8 po kontrole. |
+| Hlavný | `v2-3d` | [B4 a B5 prevzaté](CURRENT_STATE.md#stav-po-b5). Pokračovať B7.1d pre výmeny kariet proti Keeperovi, spravovať spoločné dokumenty, prevziať B6 a B8 po kontrole. |
 | Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
 | Tretí | `b8-strategies` | [B8 · stratégie na Hydre](docs/simulations/b8/README.md), iba `docs/simulations/b8/`. Začať B8.1a. [B5](docs/simulations/b5/ODOVZDANIE.md) je odovzdaný, pôvodná vetva zostáva zachovaná. |
 
@@ -22,6 +22,13 @@ Pri porovnaní s pôvodnou kampaňou používaj `B4_MODELS=docs/simulations/b4/v
 - V textoch pre hráča je názov **pasívna schopnosť**. Pri celej zostave používaj **pasívne schopnosti**. „Pasívka“ je iba pracovná skratka. Rovnaké pravidlo platí v profile, návode, boji, odmenách, výučbe aj pri oslobodení hrdinu. Používaj [spoločné názvy](v2/live/guide.mjs) a over dĺžku textu na mobile.
 - Cieľom je 01 iba pri prvom otvorení → menu, ďalšie prehratie iba cez Postup. Nová hra → 02. Bežné odmeny zjednotiť v Medzičase. Kuchynka ostáva po 3., 6. a 9. výhre. Bubliny patria výhradne do boja, pri príbehových scénach zachovať 8A.
 - Pracovať po malých podblokoch. Pred úpravou záloha, po nej testy, aktualizácia `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md`, `CHANGELOG.md` a commit. Pri súbehu skontrolovať novší stav vetvy, zmeny iných neprepisovať.
+
+### Priebežné informácie a úsporný postup
+
+- Pri dlhšej práci približne každú minútu stručne po slovensky oznám, čo je overené, čo práve beží a či vznikla prekážka. Ak počas dlhého volania nemožno poslať správu, ozvi sa po jeho skončení. Pri otázke „Stav?“ odpovedz krátko a pokračuj v rozpracovanej úlohe, pokiaľ používateľ nepožiada o zastavenie.
+- Over aktuálne SHA vetvy a povinné projektové dokumenty. Čítaj relevantné časti, zmenené súbory a potrebné závislosti. Pri zhodných kontrolných súčtoch využívaj už overené podklady. Neopakuj rozbor nezmeneného kódu ani celé výpisy testov.
+- Pracuj po malých overiteľných podblokoch. Počas vývoja použi cielené skúšky, pred uzavretím všetky požadované regresie. Pri chybe uveď konkrétny príklad. Zachovaj zálohovanie, bezpečný zápis, následnú kontrolu na GitHube, dokumentáciu a kritériá kvality.
+- Pri čiastkovom výsledku stačí zmena, počty úspešných skúšok, prípadné limity, odkaz na overený commit a nasledujúci krok.
 
 ### Súhrn po dokončení hlavného bloku
 

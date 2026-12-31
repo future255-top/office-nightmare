@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.1c · Keeper s kartou II
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-turns-a65e3b5) · [Východisko a65e3b5](https://github.com/future255-top/office-nightmare/commit/a65e3b56d7ea44b828d424f3fe2a6764419ac0b7) · [Pravidlá](docs/BALANS_2.0.md#b71c) · [Testy](docs/simulations/b7-keeper.test.mjs) · [Zopakovanie](docs/AUDIT_21.md#zopakovanie-b71c)
+
+- [Keeper](docs/simulations/b7-keeper.mjs) prehrá úsek aj celý súboj z rozhodnutí pre Hydru, odmeny a akcií druhej bitky. S Hydrou zdieľa [karty, dobieranie a odpoveď bossa](docs/simulations/b7-trio.mjs). Používa existujúce pravidlá B2–B4. Zostávajúca energia riadi Nadčas, posledný zosielateľ určuje silnejší zásah Časovej pečiatky. Silnejšia fáza sa zapína až pri novom avíze.
+- [Kontrola](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) porovnala 6 300 bojov, 53 256 ťahov a 192 112 rozhodnutí. Samostatne overená remíza 47 v deviatom ťahu. Na záťažovej trase s dvoma vyradenými po Hydre nevyhrala použitá stratégia v 79 z 82 rozdaní ani s jedným z deviatich vylepšení. Pre B8 a B9 zachovať tieto vstupy. Zatiaľ bez úpravy balansu.
+- Prešlo 11/11 nových skúšok, 439/439 testov simulátora, 198/198 testov hry a tri kontroly kampane. Na dočasnej kópii s [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) prešlo 495/495. Pre B8 overená zhoda s predošlým prehratím Hydry pri 53 387 rozhodnutiach. Vetvy vedľajších chatov zostali samostatné.
+- Do [AGENTS.md](AGENTS.md#priebežné-informácie-a-úsporný-postup) doplnená dohoda o priebežných správach, využití kontrolných súčtov, cielených skúškach a záverečných regresiách. Bez zmeny klienta, grafiky a nasadenia.
+- **Ďalej B7.1d.** Overiť priebeh s výmenami Zastupovanie, Časová ozvena a Krycí oheň pre pôvodnú zostavu. Potom zapojiť Elixir a preveriť opakovanie po zmene voľby v Medzičase. B7.1 je otvorený, spolu 15/51 úloh.
+
 ## 2026-12-31 · B5 · Prevzatie deviatich podblokov Medzičasu
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b5-integration-dbc4f0c) · [Stav po B5](CURRENT_STATE.md#stav-po-b5) · [Odovzdanie](docs/simulations/b5/ODOVZDANIE.md) · [Merania a postup kontroly](docs/AUDIT_21.md#prevzatie-b5)

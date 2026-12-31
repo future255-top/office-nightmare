@@ -2,7 +2,7 @@
 
 ## Schválený plán z 31. 12. 2026
 
-**Po [B5](CURRENT_STATE.md#stav-po-b5) pokračovať na `v2-3d` krokom [B7.1c](BACKLOG.md#b7).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívnych schopností a 10 ulti v simulátore. [B3.2](docs/BALANS_2.0.md#b32) preveril 45 dvojíc, 120 trojíc a výber pred Keeperom. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+**Po [B5](CURRENT_STATE.md#stav-po-b5) pokračovať na `v2-3d` krokom [B7.1d](BACKLOG.md#b7).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívnych schopností a 10 ulti v simulátore. [B3.2](docs/BALANS_2.0.md#b32) preveril 45 dvojíc, 120 trojíc a výber pred Keeperom. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
 **[B4 uzavretý](CURRENT_STATE.md#stav-po-b4).** Prevzatých desať [modelov B4.1](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) a 35 príbehových názvov. [B4.2](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) overil Hydru a Keepera v 63 838 ťahoch. B3 a B4 majú spoločný výpočet konca ťahu. Pre bossov 3 až 10 zatiaľ chýbajú merania obťažnosti. Kompletnej kampani vrátane osobitných pravidiel a efektov počas hrania kariet sa venuje B7.
 
@@ -10,7 +10,7 @@
 
 **[B6](docs/simulations/b6/README.md) a [B8](docs/simulations/b8/README.md) majú samostatné vetvy.** Druhý chat pokračuje na `b6-fragments`. Skontrolovaný stav [B6.1e](https://github.com/future255-top/office-nightmare/commit/ff018451ce691db1eac26e290ba2de8a77fd2ca3) má prvé štyri účinky fragmentov. Pre tretí chat je pripravené porovnanie stratégií na Hydre na vetve `b8-strategies`. Prvá dávka B8.1a použije hotový prvý súboj z B7.1a. Porovnanie celej kampane čaká na B7.2.
 
-**Hlavný chat.** [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) prešlo na 1 600 súbojoch a [B7.1b · vstup ku Keeperovi](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) na 36 580 kombináciách. B7.1c začne akciami pôvodnej trojice proti Keeperovi. Po prevzatí B6 overiť spoločné uloženie ekonomiky, fragmentov a rozrobeného súboja.
+**Hlavný chat.** [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) prešlo na 1 600 súbojoch a [B7.1b · vstup ku Keeperovi](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) na 36 580 kombináciách. [B7.1c](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) preveril 6 300 bojov s Keeperom pre pôvodnú zostavu s kartou II. Nasledujú výmeny kariet v B7.1d a potom zostavy s Elixir. Po prevzatí B6 overiť spoločné uloženie ekonomiky, fragmentov a rozrobeného súboja.
 
 Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → voľba štýlu → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 

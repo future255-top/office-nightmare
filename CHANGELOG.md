@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.1c · Súboj s Keeperom v simulátore
+
+- [Prehratie druhého boja](docs/simulations/b7-keeper.mjs) pre pôvodnú zostavu s jedným vylepšením II. Spoločný výpočet s Hydrou a [overenie](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) vrátane remízy na rozdaní 47.
+- [Pravidlá práce](AGENTS.md#priebežné-informácie-a-úsporný-postup) dopĺňajú pravidelné krátke správy a rozsah testovania. Bez zásahu do hry alebo nasadenia.
+
 ## 2026-12-31 · B5 · Ekonomika Medzičasu v simulátore
 
 - [Prevzatých deväť podblokov](docs/simulations/b5/ODOVZDANIE.md) zahŕňa odmeny, šetrenie, zranenia, kuchynku aj návraty po prehre. Ceny ostávajú pracovné.

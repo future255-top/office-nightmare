@@ -240,6 +240,16 @@ console.log(entry.first.opening.life,entry.first.heroes.hand,entry.announcement.
 JS
 ```
 
+## B7.1c
+
+[Prehratie boja s Keeperom](simulations/b7-keeper.mjs) · [Merania](AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) · [Testy](simulations/b7-keeper.test.mjs)
+
+`replayKeeper({rules,entry,moves})` očakáva verziu `B7.1c/keeper/v21/1`, záznam [B7.1b](#b71b) a rozhodnutia druhého boja v rovnakom formáte ako pri Hydre. Podporuje pôvodnú trojicu s jednou kartou II. Výmena a Elixir sa v tejto verzii odmietnu. Samotné otvorenie B7.1b ich už podporuje.
+
+- `startKeeperFight(entry)` vypočíta prvé rozdanie po Hydre. `stepKeeper(state,move)` vráti nový stav a prípadnú odpoveď bossa. Pri prerušení možno pokračovať z konca prehratej postupnosti. Prípadný návrat po remíze sa pripraví z rovnakého vstupu.
+- `keeperIntent(state)` zachová fázu určenú na začiatku ťahu. Prechod na 68 HP či menej sa prejaví v ďalšom avíze. Nadčas reaguje na zostávajúcu energiu. Časová pečiatka sleduje posledného zosielateľa vrátane ulti. Ak ešte nikto nekonal, rozhoduje najvyššie zdravie na začiatku ťahu.
+- [Spoločný výpočet trojice](simulations/b7-trio.mjs) číta hodnoty z B2, využíva pravidlá B3 a pri ukončení volá `resolveBossTurn` iba raz. Priamy smrteľný zásah boj uzavrie hneď. Smrteľné horenie pred útokom zruší zásah. Odraz pri poslednom zásahu môže vytvoriť remízu. O odmene rozhoduje až výsledok celého ťahu.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

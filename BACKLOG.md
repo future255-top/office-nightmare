@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B5](CURRENT_STATE.md#stav-po-b5) nasleduje [B7.1c](#b7) na `v2-3d`. Samostatné vetvy majú [B6](#b6) a [B8](#b8).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B5](CURRENT_STATE.md#stav-po-b5) nasleduje [B7.1d](#b7) na `v2-3d`. Samostatné vetvy majú [B6](#b6) a [B8](#b8).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -74,7 +74,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Simulátor celej kampane](docs/BALANS_2.0.md#overovanie)**
 
-Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) a [B7.1b · vstup ku Keeperovi](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) vrátane zranení, odmeny, výmen a prvej ruky. **Ďalej B7.1c** pre akcie pôvodnej trojice s kartou II a súčasné vyradenie pri rozdaní 47. Potom overiť priebeh druhého boja aj s výmenami a Elixir. Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom.
+Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) a [B7.1b · vstup ku Keeperovi](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) vrátane zranení, odmeny, výmen a prvej ruky. [B7.1c](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) overil celý boj pôvodnej trojice s každou z deviatich kariet II a remízu na rozdaní 47. **Ďalej B7.1d** pre výmeny pôvodnej trojice. Zachovať pozície balíka a overiť karty Zastupovanie, Časová ozvena a Krycí oheň. Následne overiť priebeh s Elixir a opakovanie po zmene voľby. Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom.
 
 - [ ] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča. Pre [spoločný ťah](docs/simulations/b4-bridge.test.mjs) používať `resolveBossTurn`. Nepúšťať na rovnakom výsledku ďalší `endTurn`. Doplniť spracovanie kariet a osobitných akcií podľa [vstupov B4](docs/simulations/b4/ODOVZDANIE.md).
 - [ ] **B7.2** Simulovať celých desať bossov, sedem rôznych záchran a prenášanie všetkých stavov vrátane alternatívnych rozhodnutí po prehre.

@@ -10,6 +10,10 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### B7.1c · Keeper s pôvodnou trojicou
+
+[Simulátor druhého boja](docs/simulations/b7-keeper.mjs) podporuje všetkých deväť volieb vylepšenia II pre Aegis, Chronosa a Ember. [Kontrola](docs/AUDIT_21.md#b71c--keeper-s-pôvodnou-trojicou) prešla v 6 300 bojoch. Rozdanie 47 končí pri kontrolnej postupnosti remízou. Pri dvoch núdzových návratoch po Hydre ostáva otvorené riziko neprimeranej náročnosti. Za ďalší krok je určený B7.1d pre výmeny kariet, potom zostavy s Elixir. B7.1 ostáva otvorený. Spolu 15/51 úloh a bez nového nasadenia.
+
 ### Stav po B5
 
 [Ekonomika Medzičasu](docs/simulations/b5/ODOVZDANIE.md) z [0a6d8b6](https://github.com/future255-top/office-nightmare/commit/0a6d8b6a5dc18d58e76e0544c98098ed5e418301) prešla [integračnou kontrolou](docs/AUDIT_21.md#prevzatie-b5). V simulátore je možné porovnať jednu voľbu s odloženými bodmi, obnovu HP, zranenia, kuchynku aj možnosti po prehre. Živý balans, vizuály a nasadenie ostali bez zmeny.
@@ -31,7 +35,7 @@
 | Ekonomika a výzvy | Ceny 1/2/2 sú pracovné. V kuchynke je schválené liečenie alebo vylepšenie kariet. Ďalšie možnosti, pravidlo šetrenia, III, spoločné uloženie s B6 a reálne plnenie výziev sú otvorené. |
 | Hrateľnosť a vzhľad | Úspešnosť ľudí, výkon na telefóne a cieľ 9,5/10 ostávajú neoverené. Vizuálne práce čakajú na Q1.0. |
 
-**Rozdelenie práce.** Hlavný chat pokračuje B7.1c pre akcie pôvodnej trojice proti Keeperovi vrátane remízy na rozdaní 47. Druhý chat pokračuje na `b6-fragments`, pri kontrole B6.1e má 4/10 pracovných účinkov (40 %). [Tretí chat](docs/simulations/b8/README.md) má na `b8-strategies` pripravené B8.1a. B6 a B8 čakajú na odovzdanie.
+**Rozdelenie práce pri uzavretí B5.** Po prevzatí B5 nasledoval B7.1c pre Keepera vrátane remízy na rozdaní 47. Druhý chat pokračuje na `b6-fragments`, pri kontrole B6.1e má 4/10 pracovných účinkov (40 %). [Tretí chat](docs/simulations/b8/README.md) má na `b8-strategies` pripravené B8.1a. B6 a B8 čakajú na odovzdanie.
 
 ### B7.1b · vstup ku Keeperovi
 
