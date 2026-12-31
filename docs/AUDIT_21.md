@@ -1857,6 +1857,18 @@ Každý priebeh zachoval desať výhier, sedem rôznych záchran a tri kuchynky.
 
 Overili sme 397 víťazstiev zo všetkých siedmich trás, bez ďalšej odmeny po desiatom boji. Prešlo 920/920 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.9d1 · Poradie obrany pri Druhých dverách
+
+Náhľad porovná obranu tímom a jednotlivými hrdinami, aj keď kartu či ulti zahráme pred výberom obrany alebo po ňom.
+
+[Voľby](simulations/b7-corporate-door.mjs) · [Testy](simulations/b7-corporate-door.test.mjs) · [Dávka](simulations/b7-corporate-door-check.mjs) · [Priebeh](simulations/b7-corporate-door-fixture.mjs)
+
+`doorPlans` rozlíši zvoleného obrancu a skutočný cieľ, vypíše štíty, zablokované poškodenie a životy po údere. Pri smrteľnej karte alebo dohorení už nežiada zbytočný výber. V kontrolnom šiestom ťahu prežije Aegis s 3 HP, keď najprv prevezme obranu a potom jej Nox dá Úkryt. Opačné poradie ju nechá s 0 HP.
+
+Z každej trinástej štartovej možnosti vznikla vzorka 365 pokusov. Pri rovnakom postupe sme sa 292-krát dostali k dverám a overili 11 277 vetiev. Z 5 205 dvojíc s rovnakou akciou a obranou malo 19 rozdielne HP, z toho tri aj rozdielny počet padlých. Ďalších 76 vetiev z kontrolného boja je mimo vzorky. Frekvencie platia iba pre túto stratégiu.
+
+Prešlo 202/202 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

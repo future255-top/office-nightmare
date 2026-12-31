@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9d1 · Poradie obrany pri Druhých dverách
+
+[Východisko aeb88467](https://github.com/future255-top/office-nightmare/commit/aeb884672016980cd7a7594caa49e41aadbe0d4d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79d1-corporate-aeb88467) · [Audit](docs/AUDIT_21.md#b79d1--poradie-obrany-pri-druhých-dverách)
+
+- Náhľad porovná obranu tímom a jednotlivými hrdinami, aj keď kartu či ulti zahráme pred výberom obrany alebo po ňom.
+- Prešlo 202/202 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B7.9f · Výhra vo finále a uzavretie kampane
 
 [Východisko 5674612a](https://github.com/future255-top/office-nightmare/commit/5674612ac67fc88be9e55c81eef0ab3f6e0920b5) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79f-corporate-5674612a) · [Pravidlá](docs/BALANS_2.0.md#b79f) · [Audit](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane)

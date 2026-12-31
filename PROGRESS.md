@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9d1 · Poradie obrany pri Druhých dverách
+
+Náhľad porovná obranu tímom a jednotlivými hrdinami, aj keď kartu či ulti zahráme pred výberom obrany alebo po ňom. [Podrobnosti](docs/AUDIT_21.md#b79d1--poradie-obrany-pri-druhých-dverách)
+
+Prešlo 202/202 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B7.9f · Výhra vo finále a uzavretie kampane
 
 [Simulátor](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane) uzatvára kampaň po desiatom bossovi a zachová výsledok každej zo siedmich trás.

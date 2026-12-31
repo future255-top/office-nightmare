@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9d1 · Poradie obrany pri Druhých dverách
+
+- Náhľad porovná obranu tímom a jednotlivými hrdinami, aj keď kartu či ulti zahráme pred výberom obrany alebo po ňom.
+- [Kontrola](docs/AUDIT_21.md#b79d1--poradie-obrany-pri-druhých-dverách) · Prešlo 202/202 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9f · Výhra vo finále a uzavretie kampane
 
 - B7 je uzavretý v simulátore. Súhrn ukáže desať bojov, sedem záchran, tri voľby v kuchynke a HP pred obnovou.
