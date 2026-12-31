@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2f · Výhra nad Inboxom
+
+[Simulátor](docs/AUDIT_21.md#b72f--výhra-nad-inboxom) spracuje tretiu výhru podľa poslednej bojujúcej trojice, obnoví zdravie a oslobodí ďalšieho hrdinu.
+
+Na siedmich trasách prešlo 343 kontrol víťazstiev. Prešlo 24/24 cielených skúšok, spolu 648/648 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.2g](BACKLOG.md#b7) pre krok „Prvá kuchynka“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.2e1 · Návrat z menu a výziev
 
 [Simulátor](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) po prehre s Inboxom obnoví voľbu hráča aj po návrate z menu a výberu výziev. V 139 opakovaniach zostali zachované zranenia aj dve odmeny. Všetkých 1 041 potvrdených volieb sa zhodovalo s priamym vstupom po Keeperovi vrátane prvej odpovede bossa.

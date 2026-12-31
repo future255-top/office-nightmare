@@ -361,7 +361,7 @@ Samostatný prvý cyklus používa `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b 
 - `{type:'play',ticket,from,moves}` použije aktuálny identifikátor pokusu. `from` je počet už vykonaných akcií v tomto pokuse. Dávka nesmie prekročiť koniec boja.
 - Pri remíze sa okamžite otvorí ďalší pokus. Zachová sa naposledy potvrdená zostava, obe odmeny a rozdanie. Pri prehre sa čaká vo fáze `lost`. Voľba `{type:'retry',ticket}` zopakuje boj bez zmien.
 - Po prehre ukáže `inboxRewardsAfterLoss(record,ticket,team)` možnosti pre dané poradie trojice. Voľbu `{type:'revise',ticket,team,reward}` možno najprv skontrolovať cez `previewInboxChange(record,decision)`. Až zápis do `events` ju potvrdí. [B5](simulations/b5/retry.mjs) vždy vychádza z pôvodného Medzičasu po Keeperovi. Odmena za Hydru zostáva uzamknutá. Zmeniť možno len druhú voľbu v rámci povolených možností.
-- Po výhre sa uzavrie záznam s `phase: 'victory-pending'` a `ticket: null`. Zdravie po boji je v `attempts.at(-1).final.heroes.team`. V `economy` sú ešte iba dve výhry. [B7.2f](../BACKLOG.md#b7) spracuje tretiu výhru pred prvou kuchynkou.
+- Po výhre sa uzavrie záznam s `phase: 'victory-pending'` a `ticket: null`. Zdravie po boji je v `attempts.at(-1).final.heroes.team`. V `economy` sú ešte iba dve výhry. Tretiu výhru spracuje [B7.2f](#b72f).
 
 [Merania a postup kontroly](AUDIT_21.md#b72e--opakovanie-inboxu)
 
@@ -372,6 +372,14 @@ Samostatný prvý cyklus používa `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b 
 Po prehre môže hráč vstúpiť do menu cez `{type:'menu',ticket}` alebo do výberu výziev cez `{type:'challenges',ticket}`. Na výber sú iba porazení bossovia z `pause.bosses`. Voľba `{type:'select',ticket,boss}` sprístupní v `pause.challenge` číslo kampane a bossa. Výber výzvy sám neposkytne fragment ani odmenu.
 
 Pri každom prechode použi nový `ticket`. Po `{type:'resume',ticket}` sa obnoví fáza `lost`. Až potvrdenie opakovania alebo zmeny zvýši číslo pokusu. Záznam nevytvára kópiu hráčskeho profilu a do B6 nezapisuje.
+
+## B7.2f
+
+Funkcia [settleInbox](simulations/b7-inbox-retry.mjs) prijíma iba záznam rozhodnutí B7.2e alebo B7.2e1. Prehrá aj prípadné návraty, remízy a výmeny. Z posledného víťazného pokusu vezme poradie hrdinov a konečné HP. Tretiu záchranu určí trasa. Cez B5 potvrdí výhru, zachová prvé dve odmeny a pripraví prvú kuchynku.
+
+Po výhre sa doplní polovica chýbajúcich HP zaokrúhlená nahor. Vyradený hrdina dostane polovicu základných HP a zranenie. V rezerve sa skončí povinný oddych po Keeperovi, prípadné staršie zranenie zostáva. Výber odmeny v kuchynke je samostatný krok.
+
+[Merania](AUDIT_21.md#b72f--výhra-nad-inboxom)
 
 ## Overovanie
 

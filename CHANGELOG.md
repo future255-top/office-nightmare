@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.2f · Výhra nad Inboxom
+
+- Výhra nad Inboxom používa potvrdený pokus B5. Obe verzie záznamov zachovávajú pôvodný výsledok. Opätovné načítanie nepridá ďalšiu výhru, odmenu ani liečenie.
+- [Kontrola](docs/AUDIT_21.md#b72f--výhra-nad-inboxom). Na siedmich trasách prešlo 343 kontrol víťazstiev. Prešlo 24/24 cielených skúšok, spolu 648/648 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.2e1 · Návrat z menu a výziev
 
 - [Simulátor](docs/simulations/b7-inbox-retry.mjs) podporuje nový formát `visitRules` pre odchod po prehre a návrat k výberu ďalšieho pokusu. Staršie záznamy si zachovali pôvodné správanie.

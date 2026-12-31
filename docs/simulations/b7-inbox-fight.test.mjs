@@ -1,3 +1,4 @@
+import {toFinalTurn} from './b7-inbox-fixture.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {keeperLog} from './b7-inbox-entry-check.mjs'
@@ -33,22 +34,6 @@ const win=[
  ['discard',['a','u']],['g'],['v',1],['end'],
  ['discard',['g']],['r'],['d'],['u'],['v',0],['end'],
  ['u'],['a']
-]
-
-// All three outcomes are reachable from the same start of turn 13.
-const toFinalTurn=[
- ['r'],['v',0],['h'],['w'],['p'],['end'],
- ['discard',['a']],['g'],['p'],['end'],
- ['discard',['a']],['w'],['h'],['r'],['v',1],['end'],
- ['g'],['a'],['end'],
- ['discard',['h']],['r'],['g'],['v',0],['w'],['end'],
- ['discard',['w']],['u'],['d'],['end'],
- ['a'],['v',1],['h'],['end'],
- ['discard',['u']],['w'],['g'],['p'],['end'],
- ['discard',['v']],['r'],['g'],['h'],['a'],['end'],
- ['u'],['p'],['end'],
- ['discard',['h','v']],['g'],['w'],['d'],['end'],
- ['discard',['w']],['h'],['v',2],['p'],['end']
 ]
 
 test('B7.2d · all three cycle formats preserve the old stopping point, only the new one can continue',()=>{

@@ -59,7 +59,7 @@ function replay(record){
    const {outcome}=run.final
    if(outcome==='active')continue
    if(outcome==='win'){
-    // B7.2f will settle the victory once, with the actual survivors.
+    // Keep both existing log formats at their original stopping point.
     // Close the log without posting a third win, rescue or reward here.
     ticket=null
     continue
@@ -79,7 +79,7 @@ function replay(record){
   // physical slots to the paid deck before deriving the new announcement.
   if(state.phase==='active')begin(inboxOpening(next.result))
  }
- return {state,ticket,attempts}
+ return {state,ticket,attempts,route:start.route}
 }
 
 export function replayInboxAttempts(record){
@@ -97,4 +97,17 @@ export function inboxRewardsAfterLoss(record,ticket,team){
 export function previewInboxChange(record,decision){
  const {state}=replay(record)
  return inboxBattle(inboxOpening(change(state,decision,'preview').result))
+}
+
+// B7.2f · Always derive the paid attempt and the actual survivors together.
+// The final play ticket has already been checked by replay. No replacement
+// ledger or supplied HP can enter the settlement, even on a reload.
+export function settleInbox(record){
+ const {state,ticket,attempts,route}=replay(record)
+ const final=attempts.at(-1).final
+ if(ticket!==null||final.outcome!=='win')throw Error('Chýba výhra nad Inboxom')
+ const life=final.heroes.team.map(h=>h.hp)
+ const rescued=route[2]
+ const won=required(stepAttempt(state,{type:'win',ticket:record.events.at(-1).ticket},{life,rescued}))
+ return {economy:won.state.economy,route,rescued,recovery:won.result.recovery}
 }

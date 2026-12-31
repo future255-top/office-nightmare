@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.2e](docs/AUDIT_21.md#b72e--opakovanie-inboxu) pokračovať [B7.2f](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.2f](docs/AUDIT_21.md#b72f--výhra-nad-inboxom) pokračovať [B7.2g](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -90,7 +90,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.2e1 · Návrat z menu a výziev](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) overil 139 opakovaní po návrate a 1 041 potvrdených volieb vrátane prvej odpovede bossa. Po návrate sa obnoví rozhodnutie po prehre. Pri spracovaní výhry zachovať oba formáty záznamu pokusov.
 
-**Ďalej B7.2f · Výhra nad Inboxom.** Z výsledku `victory-pending` spracovať cez B5 práve jednu tretiu výhru, zdravie poslednej trojice, zranenia a ďalšiu záchranu podľa trasy. Overiť priamu výhru aj výhru po opakovaní, obnovu a ochranu pred dvojitým pripísaním. Podľa B5 patrí tretia odmena do prvej kuchynky. Nadviazať voľbou oddychu alebo vylepšenia pred štvrtým bojom.
+[B7.2f · Výhra nad Inboxom](docs/AUDIT_21.md#b72f--výhra-nad-inboxom) spracuje tretiu výhru podľa poslednej bojujúcej trojice, obnoví zdravie a oslobodí ďalšieho hrdinu.
+
+**Ďalej B7.2g · Prvá kuchynka.** Overiť výber medzi oddychom celej družiny a jedným vylepšením II, povinný oddych, oprávnenosť kariet, náhľad a obnovenie pred štvrtým bojom.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

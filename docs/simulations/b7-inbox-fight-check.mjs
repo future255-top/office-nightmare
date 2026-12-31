@@ -198,9 +198,10 @@ function probe(start,entry,limit,reload,stats){
   assert.deepEqual(replayInbox(record),{initial,steps,final:s})
   stats.reloads++
  }
+ return {moves,final:s}
 }
 
-export function compareInboxFight(){
+export function compareInboxFight(onVictory){
  const stats={routes:0,trios:0,II:0,NEW:0,fights:0,actions:0,responses:0,maxTurn:0,
   win:0,loss:0,draw:0,fireWins:0,counterWins:0,reloads:0,
   late:{responses:0,at72:0,at73:0,crossPhaseSpam:0,twoSpam:[0,0,0],knockouts:0,shuffleOnKO:0,cappedLoss:0}}
@@ -218,7 +219,8 @@ export function compareInboxFight(){
     for(const limit of [0,1,2]){
      // Replay one real offer per trio and discard limit, including every step.
      try{
-      probe(start,entry,limit,reward===offers[limit],stats)
+      const run=probe(start,entry,limit,reward===offers[limit],stats)
+      if(run.final.outcome==='win')onVictory?.({start,entry,...run})
      }catch(cause){
       throw new Error([who,team.join('/'),JSON.stringify(reward),'discard '+limit].join(' · '),{cause})
      }

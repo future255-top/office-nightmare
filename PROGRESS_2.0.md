@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2f · Výhra nad Inboxom
+
+[Východisko 75665a3c](https://github.com/future255-top/office-nightmare/commit/75665a3c4ef2cfb44fe509785f1888f53dd6945e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72f-inbox-win-75665a3c) · [Pravidlá](docs/BALANS_2.0.md#b72f) · [Audit](docs/AUDIT_21.md#b72f--výhra-nad-inboxom)
+
+- Výhra nad Inboxom používa potvrdený pokus B5. Obe verzie záznamov zachovávajú pôvodný výsledok. Opätovné načítanie nepridá ďalšiu výhru, odmenu ani liečenie.
+- Na siedmich trasách prešlo 343 kontrol víťazstiev. Prešlo 24/24 cielených skúšok, spolu 648/648 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.2g](BACKLOG.md#b7) pre krok „Prvá kuchynka“. Overiť výber medzi oddychom celej družiny a jedným vylepšením II, povinný oddych, oprávnenosť kariet, náhľad a obnovenie pred štvrtým bojom.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.2e1 · Návrat z menu a výziev
 
 [Východisko adbe88fc](https://github.com/future255-top/office-nightmare/commit/adbe88fcc5600fa8d6fd6ccb38b1312b21d1c894) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72e1-inbox-menu-adbe88fc) · [Pravidlá](docs/BALANS_2.0.md#b72e1) · [Merania](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev)
