@@ -1,8 +1,24 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1d · Dashboard Colossus
+
+Na vetve `b4-bosses` sú otestované **4 z 10** modelov. [Dashboard Colossus](dashboard.mjs) má pracovný návrh 150 HP a dva dátové kryštály po 8 HP. Každý funkčný kryštál poskytuje na začiatku ťahu 2 body štítu a posilňuje vlastný útok.
+
+| Poradie a avízo | Fáza I · 61–150 HP | Fáza II · 1–60 HP |
+|---|---|---|
+| 1. Kontext filtra | 14 na jedného, s Filtrom 20 | 17 na jedného, s Filtrom 23 |
+| 2. Preťaženie DAX | 7 každému živému, s DAX 10 | 10 každému živému, s DAX 13 |
+| 3. Obnova dát / Prerušený vzťah | 14 na jedného, oprava kryštálu a −1 energia v ďalšom ťahu | 17 na jedného, bez opravy, blok prvého bonusu kombinácie v ďalšom ťahu |
+
+Jednotlivý zásah mieri na najvyššie HP pri avíze. Rozbitie príslušného kryštálu ihneď oslabí avizovaný útok. Ak oba padnú, tretí útok už iba zraní cieľ. Kým jeden funguje, môže pri Obnove dát opraviť aj rozbitý druhý kryštál. Pri prvom avíze so 40 % HP alebo menej sa brána vypne. Poradie útokov pokračuje, ďalšia oprava už nepríde.
+
+[Príklad voľby cieľa a výsledky](PROGRESS_2.0.md#dashboard) · [Testy](dashboard.test.mjs). Čísla sú pracovné. Cieľ 50–65 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [B4.1e · Query Architect](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1c · Inbox Overlord
 
-Na vetve `b4-bosses` sú otestované **3 z 10** modelov. [Inbox Overlord](inbox.mjs) je prvý pracovný návrh mimo hrateľnej kampane. Všetky jeho hodnoty majú stav `provisional`. Navrhovaných 144 HP delí hranica 72 HP pri novom avíze.
+[Inbox Overlord](inbox.mjs) je prvý pracovný návrh mimo hrateľnej kampane. Všetky jeho hodnoty majú stav `provisional`. Navrhovaných 144 HP delí hranica 72 HP pri novom avíze.
 
 | Poradie a avízo | Fáza I · 73–144 HP | Fáza II · 1–72 HP |
 |---|---|---|
@@ -13,8 +29,6 @@ Na vetve `b4-bosses` sú otestované **3 z 10** modelov. [Inbox Overlord](inbox.
 Záplava zasiahne hrdinu s najviac HP. Spam obsadí voľné miesta až po rozdaní bežných kariet. Pred prvou akciou môže hráč za každú odhodenú kartu odstrániť jeden spam. Zvyšok vyprší po plošnom útoku. Urgentná požiadavka označí hrdinu s najviac kartami v úvodnej ruke. Pri zhode rozhodujú HP a potom poradie v tíme.
 
 [Príklad obrany a výsledky](PROGRESS_2.0.md#inbox) · [Testy](inbox.test.mjs). Cieľ 60–70 % výhier na prvý pokus zatiaľ čaká na meranie.
-
-**Ďalej** nasleduje [B4.1d · Dashboard Colossus](BACKLOG.md).
 
 ## 31. 12. 2026 · B4.1b · Deadline Keeper
 

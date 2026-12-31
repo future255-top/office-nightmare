@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1d
+
+- [Dashboard Colossus](dashboard.mjs) má pracovný model dvoch samostatných cieľov popri bossovi, ich ochrany a obnovy. Pri 40 % HP sa od ďalšieho avíza mení tretia akcia.
+- [15 testov](dashboard.test.mjs) zahŕňa štíty, poradie zásahov, prerušenie opravy, zmenu fázy, porážku a remízu.
+- [Odovzdanie](PROGRESS_2.0.md#dashboard) obsahuje porovnanie štyroch volieb cieľa a vstupy pre spoločný simulátor. Klient, predošlé modely a živý balans ostali bez zmien.
+
 ## 31. 12. 2026 · B4.1c
 
 - [Inbox Overlord](inbox.mjs) má pracovný dvojfázový model s dočasným spamom, plošným útokom a označením cieľa podľa úvodnej ruky.

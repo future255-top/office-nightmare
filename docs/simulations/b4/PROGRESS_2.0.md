@@ -1,5 +1,56 @@
 # B4.1 · Záznamy o overení
 
+<a id="dashboard"></a>
+
+## B4.1d · Dashboard Colossus · 31. 12. 2026
+
+Východisko na `b4-bosses` je [bc02a1593b8798e0ec7171a99826128ac722905f](https://github.com/future255-top/office-nightmare/commit/bc02a1593b8798e0ec7171a99826128ac722905f). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1d-bc02a159) s overeným rovnakým SHA. Identifikátory 50 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** [Model](dashboard.mjs) rieši [výber cieľov a obnovu](../../BALANS_2.0.md#bossovia) v štvrtom stretnutí [8A](../../8A_SCENAR_KAMPANE.md#4-the-dashboard-colossus). Z [námetu Power BI](../../../BOSSES.md) preberá Filter, DAX a vypnutie brány pri 40 % HP. Dva ochranné dátové kryštály patria do súboja. Ich zničenie nemení počítadlo záchran.
+
+### Ako odovzdať ťah
+
+1. `start(life)` vráti 150 HP, dva kryštály po 8 HP a štít 4. Hrdinovia si zachovajú poradie miest 0–2. `intent(state, effects)` rozlíši povolené ciele hráča v `playerTargets` od obetí útoku bossa v `target`. Pri zhode HP rozhodne skoršie miesto. Po liečení zachovať `openingLife`.
+2. Pre každý okamžitý zásah zavolať `applyHit(state, {target, amount})` a pokračovať s jeho `after`. Vstupom je sila pred štítom. `boss` prijíma úder cez aktuálny štít, `filter` a `dax` priamo do svojich HP. Pri okamžitom účinku obchádzajúcom štít bossa použiť `bypass: true`. Koncová dávka ohňa patrí iba do `effects.tick`.
+3. Výstup odlišuje zablokovanú silu `blocked`, skutočnú stratu HP cieľa `lost` a nadbytok `excess`. Nadbytok sa neprenáša. Rozbitie kryštálu zníži strop štítu o 2 a zruší jeho bonus už v aktuálnom avíze. Minutý štít sa pri rozbití nedoplní. Pred ďalším zásahom prepočítať platné ciele. Hráč môže doraziť bossa aj bez rozbitia kryštálov.
+4. `resolve(state, effects)` po kartách použije [spoločný výpočet](turn.mjs) vrátane horenia, štítov, odrazu a výsledku boja. `wardAtImpact` je zvyšok štítu po zásahoch pred obnovou. Porážka bossa rozbije zvyšné kryštály. Pri akomkoľvek konci boja sa ruší oprava aj účinok na ďalší ťah.
+5. Vo fáze I pri treťom útoku stačí jeden funkčný kryštál. Opraví sa najviac jeden, s nižšími HP, pri zhode Filter. Obnova platí aj pre kryštál na nule. Pri dvoch plných sa neopravuje nič, energetický účinok ostáva. Pri dvoch rozbitých sa ruší oprava aj energetický účinok. `restored` uvedie cieľ a počet obnovených HP. Nový štít je vždy 2 za každý funkčný kryštál, bez sčítania so starým.
+6. Ak má Colossus pri avíze najviac 60 HP, ďalšie opravy sa zastavia. Posilnenie o 3 platí od nového avíza. Prechod počas ťahu neruší ohlásenú opravu. Pri treťom útoku s funkčným kryštálom model odovzdá vo fáze I `next.energyPenalty = 1`, vo fáze II `next.blockFirstCombo = true`. Volajúci odpočíta jednu energiu alebo potlačí prvý bonus kombinácie v nasledujúcom ťahu. Samostatný účinok karty zostáva. Nevyužitý blok potom vyprší.
+
+### Rozdanie 4 · Rovnaké karty, odlišné ciele
+
+Z kampane pochádza sila Absolútnej hodnoty a Súčtu hodnôt v rozdaní 4. Tím s HP 48, 32 a 28 použije oba útoky v prvom ťahu. Ďalšie dva ťahy vynechá, aby bolo vidieť vplyv prvého výberu na celý cyklus. Tabuľka uvádza stav po tretej odpovedi bossa.
+
+| Cieľ za 8 → cieľ za 10 | HP Colossa | Strata HP tímu | Štít do 4. ťahu | Zníženie energie |
+|---|---:|---:|---:|---:|
+| Colossus → Colossus | 136 | 64 | 4 | 1 |
+| Filter → Colossus | 142 | 58 | 4 | 1 |
+| DAX → Colossus | 142 | 55 | 4 | 1 |
+| Filter → DAX | 150 | 49 | 0 | 0 |
+
+Príklad posledného riadka z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {start, applyHit, resolve} from './docs/simulations/b4/dashboard.mjs'
+let s = start([48, 32, 28])
+s = applyHit(s, {target: 'filter', amount: 8}).after
+s = applyHit(s, {target: 'dax', amount: 10}).after
+for (let i = 0; i < 3; i++) s = resolve(s).after
+console.log(s.boss, s.life, s.ward) // 150 [13, 25, 21] 0
+```
+
+### Skúšky Dashboardu
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 68 z 68, z toho Dashboard 15, Inbox 15, Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane remíz, obnovy a ukladania. |
+
+[Testy](dashboard.test.mjs) prešli 81 dvojíc HP kryštálov a všetky prípustné zostatky štítu. Pre tri útoky pri 61 a 60 HP to bolo 2 214 stavov. Ďalších 12 684 kontrol na bossovi so 6 HP a kryštáloch overilo, že pri sile 1 až 12 vždy platí `blocked + lost + excess = amount`. Pokryté sú aj dva cykly, pád spojenca, presmerovanie, smrteľné horenie a remíza pri odraze.
+
+V kampani štvrtý súboj ešte chýba. Overené sú výstupy modelu pre ďalší ťah. Zapojenie účinkov do energie a kombinácií, interaktívny výber cieľa, viacnásobné kúzla a úspešnosť ľudí zostávajú otvorené. Pásmo 50–65 % je cieľ. Tieto skúšky neurčujú optimálnu stratégiu.
+
 <a id="inbox"></a>
 
 ## B4.1c · Inbox Overlord · 31. 12. 2026
