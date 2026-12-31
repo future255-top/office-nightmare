@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.6b · Karty proti Meeting Puppeteerovi
+
+- Karty aj ulti vstupujú do hlasovania. Opakované zásahy toho istého hrdinu nepridávajú ďalší hlas.
+- [Kontrola](docs/AUDIT_21.md#b76b--karty-proti-meeting-puppeteerovi) · Na 5 776 vstupoch prešlo 43 766 úvodných akcií. V skúške účasti prešlo 19 748 a správne sa zamietlo 24 018 volieb. Prešlo 793/793 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Bez zásahu do hráčskej verzie a bez nasadenia.
+
 ## 2026-12-31 · B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi
 
 Simulátor porovná ukončenie ťahu s jednotlivými kartami a ulti, zohľadní prirážku a oddelí ciele obnovených záznamov. Potvrdenie kontroluje pokus aj predošlé akcie. Na 412 vstupoch prešlo 39 194 porovnaní vrátane 1 236 možností ulti a 267 samostatných potvrdení. Prešlo 789/789 testov simulátora, 198/198 testov hry a tri kontroly kampane. [Audit](docs/AUDIT_21.md#b75e1--náhľad-a-potvrdenie-ťahu-proti-sas-necromancerovi). Bez nasadenia.

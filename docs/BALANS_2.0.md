@@ -575,6 +575,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b76a--vstup-do-siedmeho-boja)
 
+## B7.6b
+
+`meetingMoves` vychádza z rovnakých kariet, cien, cieľov, doberania a ulti ako Query. `stepMeetingCard` pri potvrdení znova overí dostupnosť. Pri Povinnej účasti dostanú prednosť hrdinovia, ktorí sa v ťahu ešte nezapojili a majú čo zahrať. Ak už nikto z nich nemôže hrať, prvý hrdina môže pokračovať. `replayMeeting` s `rules` prijíma len karty a ulti.
+
+[Merania](AUDIT_21.md#b76b--karty-proti-meeting-puppeteerovi)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

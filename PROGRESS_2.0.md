@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6b · Karty proti Meeting Puppeteerovi
+
+[Východisko 0a93303f](https://github.com/future255-top/office-nightmare/commit/0a93303f85d8305bb1fbcf390d90145712cd39c1) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76b-meeting-0a93303f) · [Pravidlá](docs/BALANS_2.0.md#b76b) · [Audit](docs/AUDIT_21.md#b76b--karty-proti-meeting-puppeteerovi)
+
+- Karty aj ulti vstupujú do hlasovania. Opakované zásahy toho istého hrdinu nepridávajú ďalší hlas.
+- Na 5 776 vstupoch prešlo 43 766 úvodných akcií. V skúške účasti prešlo 19 748 a správne sa zamietlo 24 018 volieb. Prešlo 793/793 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6c](BACKLOG.md#b7) pre krok „Prvý cyklus Meeting Puppeteera“. Overiť oba možné sledy útokov, úľavu pre aktívnych hrdinov, úplný blok námietky a nové rozdanie.
+- Iba simulátor a dokumentácia. Testy v Node.js, bez skúšky na telefóne a bez nasadenia.
+
 ## 2026-12-31 · B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi
 
 [Východisko 26fce7da](https://github.com/future255-top/office-nightmare/commit/26fce7dac7796d1d4aa6726bffa9d53cc6da5d48) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75-sas-preview-26fce7da) · [B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi](docs/AUDIT_21.md#b75e1--náhľad-a-potvrdenie-ťahu-proti-sas-necromancerovi)
