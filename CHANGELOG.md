@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8c · Prvý cyklus ilúzií
+
+- Po druhom ťahu boss zabudne naučené karty. Ďalší odraz vznikne až po vyradení kariet padlých hrdinov a rozdaní novej ruky.
+- [Kontrola](docs/AUDIT_21.md#b78c--prvý-cyklus-ilúzií). Prešlo 10 112 cyklov a 30 336 odpovedí bossa. Prešlo 870/870 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8b · Karty proti Hallucination Engine
 
 - Nesprávny výber ani preskočenie hádanky nezahodia kartu. Boss sa učí priame zásahy a príplatok sa viaže len na prvú bežnú kartu.

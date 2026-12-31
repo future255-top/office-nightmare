@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {byId} from './b2-cards.mjs'
 import {pathToFileURL} from 'node:url'
 import {offer} from './b4/hallucination.mjs'
 import {checkHallucination} from './b7-hallucination-entry-check.mjs'

@@ -653,6 +653,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78b--karty-proti-hallucination-engine)
 
+## B7.8c
+
+[Prvý cyklus B7.8c](simulations/b7-hallucination.mjs) používa `resolveBossTurn` raz za potvrdený koniec ťahu. Pokiaľ hráč nepotvrdí výber alebo vynechanie odrazu, ťah sa nedá ukončiť. Záznam cyklu otvorí štvrtý ťah, ďalšie rozhodnutie už odmietne.
+
+[Merania](AUDIT_21.md#b78c--prvý-cyklus-ilúzií)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

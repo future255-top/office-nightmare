@@ -1,12 +1,15 @@
 import {isDeepStrictEqual as same} from 'node:util'
 import {byId} from './b2-cards.mjs'
-import {ultimate,cardCost,limits} from './b3-abilities.mjs'
+import {ultimate,cardCost,limits,resolveBossTurn} from './b3-abilities.mjs'
+import {deal} from './b7-trio.mjs'
+import {withMirror} from './b7-hallucination-entry.mjs'
 import * as model from './b4/hallucination.mjs'
 import {castModelCard} from './b7-model-cards.mjs'
 import {modelMoves} from './b7-model-moves.mjs'
 import {startHallucination} from './b7-hallucination-entry.mjs'
 
 export const rules='B7.8b/hallucination-cards/model/1'
+export const cycleRules='B7.8c/hallucination-cycle/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -70,10 +73,25 @@ export function stepHallucinationCard(s,move){
  return {state:next,result:null}
 }
 
+function advance(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
+ if(!same(move,['end']))return stepHallucinationCard(s,move)
+ if(hallucinationIntent(s).pending)throw Error('Najprv potvrď výber odrazov')
+ const {heroes,opening,result}=resolveBossTurn(s.heroes,model,s.opening,effects(s),
+  {energy:4-s.loan,regen:s.regen})
+ const next=deal(heroes,s.rng,s.heroes.pile,s.discard.concat(s.heroes.hand),!!opening)
+ return {state:{...next,opening:withMirror(opening,{...next,deck:s.deck}),deck:s.deck,outcome:result.outcome,
+  previousHero:null,previousDirect:0},result}
+}
+export function stepHallucinationCycle(s,move){
+ if(s.heroes.turn>model.hallucination.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ return advance(s,move)
+}
+
 export function replayHallucination(record){
- if(rules!==record?.rules||!Array.isArray(record.moves)||
+ if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam deviateho boja')
- const apply=stepHallucinationCard
+ const apply=record.rules===cycleRules?stepHallucinationCycle:stepHallucinationCard
  const initial=hallucinationBattle(startHallucination(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

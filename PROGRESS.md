@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8c · Prvý cyklus ilúzií
+
+[Simulátor](docs/AUDIT_21.md#b78c--prvý-cyklus-ilúzií) vyrieši Falošný odraz, Naučený vzorec aj Cenu ilúzie a pripraví štvrtý ťah.
+
+Prešlo 10 112 cyklov a 30 336 odpovedí bossa. Prešlo 870/870 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8d](BACKLOG.md#b7) pre krok „Celý súboj s Hallucination Engine“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8b · Karty proti Hallucination Engine
 
 [Simulátor](docs/AUDIT_21.md#b78b--karty-proti-hallucination-engine) vyžiada potvrdenie odrazu pred kartou a pri ďalších ťahoch zohľadní odolnosť a príplatok.
