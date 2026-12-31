@@ -14,16 +14,18 @@ export function ordersMatch(state, team) {
   return orders.every(o => o.after !== state.wins.length || sameSlots(o.order.team, team))
 }
 
-export function returnPlan(state, team, roster) {
+export function returnPlan(state, team, roster, heal = false) {
   const last = state.wins.at(-1)
-  if (last?.kind !== 'ordinary' || !state.health || !validTeam(team) ||
+  if (!last || last.kind === 'finale' || (heal && last.kind !== 'kitchen') ||
+      !state.health || !validTeam(team) ||
       !['model', 'v21'].includes(roster) || (roster === 'v21' && last.boss !== 1)) return null
 
   // The health map is the unlocked set. Its key order is not a rescue route.
   const has = id => Object.hasOwn(state.health, id)
   const rescued = FIRST_RESCUES.filter(has)
   const route = [...rescued, ...FIRST_RESCUES.filter(id => !has(id))]
-  const options = partyOptions(route, rescued.length, {mode: roster, health: state.health})
+  // Rest clears the compulsory bench before the new trio is selected.
+  const options = partyOptions(route, rescued.length, {mode: roster, health: heal ? undefined : state.health})
   if (!options.some(({members}) => members.every(id => team.includes(id)))) return null
 
   const heroes = unlockedFor(route, rescued.length).filter(h => roster === 'model' || h.status === 'live')
@@ -35,10 +37,9 @@ export function returnPlan(state, team, roster) {
   const down = ids.flatMap((id, i) => state.health[id].down ? [i] : [])
   if (down.some(i => pool[i].hp !== Math.ceil(pool[i].max / 2))) return null
   const slots = team.map(id => ids.indexOf(id))
-  // "II" selects K2.9's ordinary, non-healing branch. The B5 ledger alone
-  // decides whether cards are bought, exchanged or points are saved.
-  const paid = lock({boss: last.boss, pool, down}, slots, 'II', 4)
-  return {
+  // "II" selects K2.9's non-healing branch. B5 accounts for cards separately.
+  const paid = lock({boss: last.boss, pool, down}, slots, heal ? 'heal' : 'II', 4)
+  const plan = {
     emergency: paid.emergency.map(i => ids[i]),
     rest: paid.rest.map(i => ids[i]),
     rows: slots.map(i => ({
@@ -46,6 +47,11 @@ export function returnPlan(state, team, roster) {
       hp: paid.pool[i].hp, cap: limit(paid.pool[i])
     }))
   }
+  if (heal) {
+    plan.healed = Object.fromEntries(ids.map((id, i) =>
+      [id, {hp: paid.pool[i].hp, wound: false, down: false}]))
+  }
+  return plan
 }
 
 // Reconstruct the payment from the three targets on JSON restore. Do not
@@ -61,7 +67,11 @@ export function validEntry(state) {
     initial[id] = {...health[id], hp: transfer[i].before}
   }
   if (!validHealth(initial, wins) || !ordersMatch(state, entry.team)) return false
-  const plan = returnPlan({...state, health: initial}, entry.team, entry.roster)
-  return !!plan && plan.rows.every((row, i) => row.hp === health[row.id].hp &&
+  const heal = wins.at(-1)?.kitchen?.choice.kind === 'heal'
+  const plan = returnPlan({...state, health: initial}, entry.team, entry.roster, heal)
+  if (!plan) return false
+  if (heal && Object.entries(health).some(([id, row]) =>
+    row.wound || row.down || row.hp !== plan.healed[id].hp)) return false
+  return plan.rows.every((row, i) => row.hp === health[row.id].hp &&
     row.give === transfer[i].give && row.receive === transfer[i].receive)
 }

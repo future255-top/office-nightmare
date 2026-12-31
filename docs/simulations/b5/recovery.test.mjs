@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {byId, byName} from '../b1-heroes.mjs'
+import {cardsForHero} from '../b2-cards.mjs'
 import {FIRST_RESCUES, firstRoutes} from '../b1-routes.mjs'
 import {begin, resolveCard, ultimate} from '../b3-abilities.mjs'
 import {partyOptions} from '../b3-parties.mjs'
@@ -8,7 +9,7 @@ import {afterHydra} from '../b4-controls.mjs'
 import * as p from '../../../v2/campaign/path.mjs'
 import {action, context, outcome} from '../../../v2/live/combat.mjs'
 import {hydraSteps, keeperSteps} from '../../../v2/live/replay.mjs'
-import {createRewards, withHealth, applyBattle, buyCard, claimChoice, openShop} from './rewards.mjs'
+import {createRewards, withHealth, applyBattle, buyCard, claimChoice, openShop, prepareTeam} from './rewards.mjs'
 import {combatVitals} from './recovery.mjs'
 
 const core = ['aegis', 'chronos', 'ember']
@@ -19,10 +20,17 @@ const win = (boss, participants = core) => ({
   type: 'confirm', campaignNo: 1, seed: 47, boss, outcome: 'win', participants
 })
 const full = ids => ids.map(id => byId.get(id).maxHp)
+function finishKitchen(state, boss, team, kitchen) {
+  const step = prepareTeam(state, {type: 'confirm', campaignNo: 1, boss, team, kitchen})
+  assert.equal(step.reason, 'team-confirmed')
+  return step.state
+}
+
 function unlocked(route = FIRST_RESCUES) {
   let state = start()
   for (const [i, rescued] of route.entries()) {
     state = applyBattle(state, win(i + 1), {life: full(core), rescued}).state
+    if ([3, 6].includes(i + 1)) state = finishKitchen(state, i + 1, core, {kind: 'heal'})
   }
   return state
 }
@@ -65,9 +73,13 @@ test('all ten heroes, every legal finishing HP, healthy and injured, match indep
   for (const [id, [max, cap, target]] of Object.entries(table)) {
     const others = Object.keys(table).filter(other => other !== id)
     const team = [id, ...others.slice(0, 2)]
-    const reserves = others.slice(2, 5)
+    // Keep one continuing ally eligible for II at stop 9. Rest would
+    // erase the wound whose entire HP range is being tested at boss 10.
+    const reserves = others.slice(1, 4)
     const fallen = applyBattle(base, win(8, team), {life: [0, ...full(team.slice(1))]}).state
-    const rested = applyBattle(fallen, win(9, reserves), {life: full(reserves)}).state
+    const afterNine = applyBattle(fallen, win(9, reserves), {life: full(reserves)}).state
+    const cardId = cardsForHero(team[2]).find(c => c.kind === 'base').id
+    const rested = finishKitchen(afterNine, 9, team, {kind: 'II', cardId})
     assert.deepEqual(rested.health[id], {hp: target, wound: true, down: false})
     for (const [initial, boss, limit] of [[base, 8, max], [rested, 10, cap]]) {
       assert.equal(combatVitals(initial.health).maxHp[id], limit)

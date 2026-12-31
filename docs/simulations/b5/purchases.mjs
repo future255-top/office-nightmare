@@ -82,16 +82,25 @@ export function resolvePurchase(book, order) {
   return {result, slots: updated, points: points - cost, credits: paid.credits}
 }
 
+// A kitchen upgrade is earned at this victory, even in points mode.
+// It must be equipped at rank I and belong to a continuing winner.
+export function kitchenCards(slots, win, team) {
+  return slots.filter(slot => slot.tier === 'I' && team.includes(owner(slot)) &&
+    win.participants.includes(owner(slot))).map(slot => slot.id)
+}
+
 // Replay at the original victory count so later earnings and unlocks
 // cannot retroactively pay for an earlier order.
-export function replayPurchases({campaignNo, wins, mode, shop, claims}, earned) {
+export function replayPurchases({campaignNo, wins, mode, shop, claims, health}, earned) {
   const choice = mode === 'choice'
   // Pre-B5.1c simulations had no policy. Recheck them against origin.
   const legacy = !choice && shop != null && !Object.hasOwn(shop, 'policy')
   const policy = legacy ? 'origin' : shop?.policy
-  if (!choice && (!shop || !validUnlock(shop.unlock) || !validPolicy(policy) ||
+  // Tracking HP also needs a deck when all points are being saved.
+  const saving = health && !choice && shop === undefined
+  if (!choice && !saving && (!shop || !validUnlock(shop.unlock) || !validPolicy(policy) ||
       Object.keys(shop).length !== (legacy ? 2 : 3))) return null
-  const orders = choice ? (claims === undefined ? [] : claims) : shop.orders
+  const orders = choice ? (claims === undefined ? [] : claims) : saving ? [] : shop.orders
   if (!Array.isArray(orders) || orders.length > (choice ? wins.length : earned)) return null
   const book = {campaignNo, mode, policy, unlock: shop?.unlock, slots: opening,
     points: 0, credits: [], wins: [], claimed: null}
@@ -101,12 +110,19 @@ export function replayPurchases({campaignNo, wins, mode, shop, claims}, earned) 
       book.wins.push(win)
       book.points += win.points
       for (let i = 0; i < win.points; i++) book.credits.push(win)
+      // Apply before later paid upgrades and exchanges, never at the end.
+      if (win.kitchen?.choice.kind === 'II') {
+        const {team, choice: {cardId}} = win.kitchen
+        if (!kitchenCards(book.slots, win, team).includes(cardId)) return false
+        book.slots = book.slots.map(slot => slot.id === cardId ? {...slot, tier: 'II'} : slot)
+      }
     }
+    return true
   }
   for (const entry of orders) {
     if (!entry || !Number.isInteger(entry.after) || entry.after < book.wins.length ||
         entry.after > wins.length || Object.keys(entry).length !== 2) return null
-    advance(entry.after)
+    if (!advance(entry.after) || (health && book.wins.at(-1)?.kind === 'kitchen')) return null
     const step = resolvePurchase(book, entry.order)
     if (!step.result) return null
     if (choice) book.claimed = book.wins.at(-1).boss
@@ -114,6 +130,5 @@ export function replayPurchases({campaignNo, wins, mode, shop, claims}, earned) 
     book.points = step.points
     book.credits = step.credits
   }
-  advance(wins.length)
-  return book
+  return advance(wins.length) ? book : null
 }

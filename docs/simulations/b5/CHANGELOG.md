@@ -1,5 +1,12 @@
 # B5 · História zmien
 
+## 31. 12. 2026 · B5.2c
+
+- [Simulátor](rewards.mjs) sprístupní po 3., 6. a 9. výhre jednu voľbu v kuchynke. Náhľad je bezplatný a rozhodnutie sa potvrdzuje spolu so zostavou.
+- [Oddych](returns.mjs) obnoví aj rezervy a zruší zranenia aj povinnú prestávku. [Vylepšenie karty](purchases.mjs) zachová pravidlá návratu a uplatní II v pôvodnom poradí nákupov bez míňania bodov.
+- [Desať nových testov](kitchen.test.mjs) a [upravené príklady regenerácie](recovery.test.mjs) preverili 16 kampaní, oprávnenosť, návraty a ochranu pred opakovaním odmeny. [Merania](PROGRESS_2.0.md).
+
+
 ## 31. 12. 2026 · B5.2b
 
 - [Výpočet návratov](returns.mjs) používa zostavy B3 a prenos K2.9. Uvádza darcov, príjemcov, odpočívajúcich, HP a stropy podľa pozície.

@@ -1,5 +1,71 @@
 # B5 · Záznamy o overení
 
+## 31. 12. 2026 · B5.2c · Kuchynka po 3., 6. a 9. výhre
+
+Východiskom na vetve `b5-economy` bol [93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc](https://github.com/future255-top/office-nightmare/commit/93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc). Pred úpravami ukazovala [záloha `backup/b5-before-b5-2c-93282fba`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-2c-93282fba) na rovnaký commit. Všetkých 77 súborov pracovnej kópie sa zhodovalo so stromom GitHubu.
+
+[Pravidlá K2.9](../../K2_9_KUCHYNKA.md) · [Medzičas](../../BALANS_2.0.md#medzičas) · [Ponuka a potvrdenie](rewards.mjs) · [Výpočet HP](returns.mjs) · [Úrovne kariet](purchases.mjs) · [Skúšky](kitchen.test.mjs)
+
+### Jedna voľba pred nasledujúcim bojom
+
+Po prvej výhre nad bossom 3, 6 alebo 9 sa otvorí kuchynka. Nepočíta sa ako ďalší boss. Nepridá bežnú ponuku ani body. Pred ďalšou výhrou treba potvrdiť jednu voľbu a zostavu. Pri potvrdení sa uloží rozhodnutie k príslušnej výhre a uzamkne sa vstup do ďalšieho súboja.
+
+- **Oddych** obnoví plné HP všetkým odomknutým hrdinom vrátane rezerv. Vymaže zranenia aj povinnú prestávku. Tím môže zostať v pôvodnom zložení bez odovzdania HP. Karty sa nemenia.
+- **Vylepšenie** zvýši jednu zaradenú kartu z I na II bez zmeny ceny energie. Napríklad Validácia dát chráni za 1 energiu pred 10 bodmi poškodenia namiesto 8. Zostávajú zranenia, povinné náhrady a prenos 4 HP za nútený návrat.
+- **Oprávnenosť** vychádza z pravidla B5 pre odmenu za víťazstvo. Karta musí patriť účastníkovi poslednej výhry, ktorý pokračuje. Samostatný [model mapy K2.9](../k29-map.mjs) kontroluje iba nasledujúcu trojicu. V B5 môže čerstvá posila okamžite nahradiť padlého, ale jeho boj jej ešte nezakladá nárok na kartu. Bez vhodnej karty možno zmeniť trojicu alebo oddychovať.
+- **Ušetrené body** zostávajú v oboch prípadoch nedotknuté. V kampani so sledovaním HP zatiaľ nepridávame ku kuchynke platené objednávky. Ďalší nákup je možný po nasledujúcej bežnej výhre. Pri pravidle `dashboard` zostali pred štvrtým bojom po kúpe II a oddychu 3 body. Po výhre nad Dashboardom mal tím 5 bodov a po kúpe III opäť 3. Či povoliť nákup už pred Dashboardom, zostáva [otvorené](BACKLOG.md). Samostatné porovnania cien B5.1 bez sledovania HP naďalej skúšajú aj skoršie nákupy.
+
+### Kontrolný príklad K2.9
+
+Aegis, Chronos a Ember ukončili boj s 12 / 0 / 0 HP. Po obnove boli cieľové hodnoty 30 / 16 / 14 HP.
+
+| Voľba | Nastupujúci hrdinovia | Vstupné HP podľa pozície | Odovzdané HP |
+|---|---|---|---|
+| Oddych | Aegis, Chronos, Ember | 48 / 32 / 28 | 0 |
+| II bez náhrady | Aegis, Chronos, Ember | 22 / 16 / 14 | Aegis 8 |
+| II s Elixir | Aegis, Chronos, Elixir | 28 / 16 / 32 | Aegis a Elixir po 2 |
+| II s Elixir | Aegis, Elixir, Ember | 28 / 32 / 14 | Aegis a Elixir po 2 |
+
+Pri vylepšení s Elixir vynecháva boj jeden z padlých. Pri oddychu sa uzdraví aj hrdina so starším zranením v rezerve. Opakované potvrdenie, ďalšia výhra nad už porazeným bossom, prehra a remíza nič nepridajú ani neodpočítajú.
+
+### Meranie a hranice skúšok
+
+- V oboch režimoch prešlo osem kombinácií troch rozhodnutí, spolu 16 modelových kampaní po desať bossov. Pri úplnom šetrení zostalo 12 bodov. V pôvodnom režime vzniklo šesť bežných ponúk. Obe pravidlá zachovali tri samostatné rozhodnutia v kuchynke.
+- V dodatočnom porovnaní s mapou K2.9 sa na pôvodnej trojici zhodovali HP, zranenia a balíky po všetkých 80 výhrach v ôsmich trasách. Rozpis platieb sa zhodoval pri všetkých zastávkach vrátane 24 kuchyniek. Vstupy boli 12 / 0 / 0 po bojoch 3, 6, 9 a 16 / 8 / 7 po ostatných. Pri vylepšení sme vybrali prvú kartu I v poradí pozícií.
+- Pre desať odomknutých hrdinov sme porovnali 3 zastávky × 120 trojíc × 7 kombinácií preživších pôvodnej trojice. Pri 1 635 z 2 520 prípadov bol pre danú trojicu možný len oddych. V ostatných 885 prípadoch bolo dokopy 3 051 možností vylepšenia. Zostavy s povinnou náhradou a zostavy bez účastníkov predošlej výhry sa môžu prekrývať. Tieto počty nevyjadrujú pravdepodobnosti pri hre.
+- Na všetkých 40 kartách B2 prešlo I → II vrátane predtým vymenených kariet. Obnova z JSON uplatní vylepšenie v čase príslušnej výhry, takže neskorší nákup III môže naň nadviazať. Poškodená história, vynútená druhá odmena a nedoliečená rezerva po oddychu sa odmietnu.
+- [Skúšky regenerácie](recovery.test.mjs) teraz pri postupe cez kuchynky potvrdzujú voľby. Pred finále pokračuje jeden oprávnený spojenec, aby sa dalo vybrať II a zachovať zranenie skúšaného hrdinu. Zostalo všetkých 590 prípadov regenerácie.
+- Verzia v21 končí po druhej odmene. Ďalšie boje používajú zadané výsledky v pamäti. Overujeme ekonomiku a stav družiny. Vplyv na úspešnosť proti ďalším bossom bude predmetom spoločného merania.
+
+### Spustiteľný príklad z priečinka B5
+
+```js
+import {createRewards, withHealth, applyBattle, kitchenOptions, prepareTeam} from './rewards.mjs'
+
+const team = ['aegis', 'chronos', 'ember']
+const event = {type: 'confirm', campaignNo: 1, seed: 47, boss: 3, outcome: 'win', participants: team}
+const start = withHealth(createRewards(1, 'points'))
+const {state} = applyBattle(start, event, {life: [12, 0, 0]})
+const choices = kitchenOptions(state, team)
+const request = {campaignNo: 1, boss: 3, team, kitchen: {kind: 'II', cardId: 'aegis-validacia'}}
+const preview = prepareTeam(state, {...request, type: 'preview'})
+const confirmed = prepareTeam(state, {...request, type: 'confirm'})
+// preview.state.health.aegis.hp === 30
+// confirmed.state.health.aegis.hp === 22
+// Pre oddych použi v žiadosti kitchen: {kind: 'heal'}.
+```
+
+### Kontroly z koreňa repozitára
+
+| Príkaz v Node.js v24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b5/*.test.mjs` | 66/66 vrátane 10 nových testov kuchynky |
+| `node --test docs/simulations/b[1234]-*.test.mjs` | 91/91 |
+| `node v2/campaign/test.mjs` | PASS pre 7 trás, 108 variantov prvej odmeny, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Bez zmien klienta, živého balansu a nasadenia.
+
+
 ## 31. 12. 2026 · B5.2b · Povinné náhrady a prenos HP
 
 - Východisko vetvy `b5-economy` bolo [5d4536eee1bcd1c15d24c44693cc6d670dbdaea7](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7). Pred zmenami mala [záloha `backup/b5-before-b5-2b-5d4536ee`](https://github.com/future255-top/office-nightmare/tree/backup/b5-before-b5-2b-5d4536ee) rovnaké SHA. Všetkých 75 súborov pracovnej kópie sa zhodovalo so stromom GitHubu.

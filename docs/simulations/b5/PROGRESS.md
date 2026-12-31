@@ -1,5 +1,14 @@
 # B5 · Postup simulácie Medzičasu
 
+## 31. 12. 2026 · B5.2c overený na vetve `b5-economy`
+
+[Kuchynka](rewards.mjs) po 3., 6. a 9. výhre umožní oddych celej odomknutej družiny alebo vylepšenie jednej oprávnenej karty z I na II. Voľba je jednorazová a nezvyšuje počet bežných odmien. Pri oddychu sa ruší prestávka aj platba za nútený návrat.
+
+Prešlo 16 modelových kampaní, všetkých 40 kariet a 2 520 prípadov výberu trojice. Pri porovnaní s K2.9 sa zhodlo všetkých 80 stavov kampane. [Výsledky a predpoklady](PROGRESS_2.0.md) · [Testy](kitchen.test.mjs)
+
+**B5.2a až B5.2c sú overené v simulátore.** Nasleduje B5.3a. Overiť bezpečné uloženie vstupu do boja a opakovanie rovnakého pokusu po prehre. [Úlohy](BACKLOG.md) · [Zmeny](CHANGELOG.md)
+
+
 ## 31. 12. 2026 · B5.2b overený na vetve `b5-economy`
 
 [Simulátor](rewards.mjs) preverí náhrady a pri potvrdení uzamkne zostavu, odmeny aj [jednorazový prenos HP](returns.mjs). Každý nútený návrat vyžaduje 4 HP z cieľovej obnovy. Náhľad je bezplatný a opakovanie zachová už zaplatený stav.
