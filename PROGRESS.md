@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B4 dokončený v simulátore
+
+Prevzatých [desať modelov](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) s 35 príbehovými názvami. [B4.2](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) zopakoval bez rozdielu 63 838 ťahov Hydry a Keepera. [Spoločný ťah B3 a B4](docs/simulations/b4-bridge.test.mjs) započíta oheň, štíty, ozvenu a odraz raz. Prešlo 305/305 testov simulátora, 198/198 testov hry aj kampaň. Bossovia 3 až 10 majú pracovné čísla. Hráčska v21.0 a živý balans sú nezmenené.
+
+[Stav po B4](CURRENT_STATE.md#stav-po-b4) · [Merania](docs/AUDIT_21.md#spoločný-koniec-ťahu-b3-a-b4) · [Ďalej B5](BACKLOG.md#b5). Tretí chat pokračuje na vlastnej vetve. Overili sme [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) vrátane kuchynky bez zlúčenia. Nasleduje opakovanie pokusu po prehre v B5.3a.
+
 ## 2026-12-31 · Príprava B4.2 · Porovnanie ťahov a voľba štýlu pred Q1
 
 Prvé [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) Hydry a Keepera s modelmi [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a) na dočasnej kópii prešlo bez rozdielu v 63 838 ťahoch. Kontrola odhalila aj všetkých šesť zámerne vložených chýb. Živý balans, vizuály a nasadenie ostali bez zmeny.

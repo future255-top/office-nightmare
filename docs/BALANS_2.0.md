@@ -102,12 +102,12 @@ Funkcia `partyOptions` bez zdravotných údajov počíta zdravý variant. Pri za
 
 ## Bossovia
 
-B4 určí pre každého HP, útoky, výber cieľa, avízo pred akciou, cyklus, prechody fáz, obranu hráča, prerušenia a výsledok súboja. Poradie vychádza zo [scenára](8A_SCENAR_KAMPANE.md) a [prehľadu bossov](../BOSSES.md). Percentá sú cieľové pásma pre **prvý pokus priemerného hráča**, ktoré treba overiť aj s ľuďmi. Obtiažnosť rastie cez rozhodnutia. Siedmy boj môže po šiestom poskytnúť vydýchnutie.
+[B4.1](simulations/b4/ODOVZDANIE.md) určuje pre každého bossa HP, útoky, výber cieľa, avízo pred akciou, cyklus, prechody fáz, obranu hráča, prerušenia a výsledok súboja. Poradie vychádza zo [scenára](8A_SCENAR_KAMPANE.md) a [prehľadu bossov](../BOSSES.md). Percentá sú cieľové pásma pre **prvý pokus priemerného hráča**, ktoré treba overiť aj s ľuďmi. Obtiažnosť rastie cez rozhodnutia. Siedmy boj môže po šiestom poskytnúť vydýchnutie.
 
 | # | Boss | Hlavná skúška | Prvý pokus |
 |---|---|---|---|
 | 1 | Excel Hydra | Karty, energia, štíty, ulti a prerušenie ochrany | 95–100 % |
-| 2 | Deadline Keeper | Poradie kariet, posledná energia a podpis | 70–80 % |
+| 2 | Deadline Keeper | Poradie kariet, posledná energia a Časová pečiatka | 70–80 % |
 | 3 | Inbox Overlord | Správa ruky, spam, vyhadzovanie nepotrebných kariet | 60–70 % |
 | 4 | Dashboard Colossus | Výber cieľov, ochranné kryštály a obnova | 50–65 % |
 | 5 | Query Architect | Prerušenie schopností a návratu zdravia | 45–60 % |
@@ -119,7 +119,9 @@ B4 určí pre každého HP, útoky, výber cieľa, avízo pred akciou, cyklus, p
 
 Hydru zatiaľ ponechať na 80 HP, Keepera na 136 HP. Od najbližšieho avíza pri 68 HP alebo menej narastie sila zásahov o 3. Pri [Nadčase a Podpise](K1_6_1_KEEPER.md) najskôr overiť náhľad, výučbu a možnosť prípravy po prehre. O prípadnom oslabení rozhodnú merania. Nezvyšovať náročnosť iba pridávaním HP.
 
-**Príprava B4.2.** [Kontrolné rozdania v21](AUDIT_21.md#kontrolné-rozdania-b42) používajú pôvodnú trojicu po Hydre bez pádu, deväť odmien II a rovnaké premiešanie. V [porovnaní ťahov](AUDIT_21.md#porovnanie-ťahov-s-modelmi) sa zhodoval držiteľ Podpisu na rozdaní 4 aj účinok minutia poslednej energie na rozdaní 13. Po prevzatí B4.1 zopakuj porovnanie a skontroluj aj počet výhier so všetkými tromi nažive. O náročnosti rozhodnú ďalšie merania.
+**B4.1 a B4.2 overené v simulátore.** Desať modelov používa [35 príbehových názvov](simulations/b4/PROGRESS.md#nazvy). Čísla bossov 3 až 10 sú pracovné do simulácie obťažnosti. Pri porovnávaní s kampaňou v21 patrí k Hydre a Keeperovi [rozhranie pôvodných názvov](simulations/b4/v21/labels.mjs). [Kontrolné rozdania](AUDIT_21.md#kontrolné-rozdania-b42) a [porovnanie ťahov](AUDIT_21.md#porovnanie-ťahov-s-modelmi) zahŕňajú odmeny, zdravie, poradie a prežitie celej trojice. Pri plánovaní celého ťahu s Absolútnou hodnotou II vyhrala pôvodná trojica bez pádu v 413 z 500 pokusov, pri výbere po jednej karte v 146. Z týchto dvoch stratégií sa úspešnosť ľudí nedá určiť.
+
+**[Spoločný ťah](AUDIT_21.md#spoločný-koniec-ťahu-b3-a-b4).** Pre B7 použiť `resolveBossTurn(state, model, opening, effects, next)` po potvrdení akcií na živej zostave. V `state` udržiavať aktuálne HP a štíty oboch strán. V `opening` ponechať avizované zdravie a priebežne aktualizovať osobitné údaje podľa [modelu](simulations/b4/ODOVZDANIE.md). Odovzdať voľby hráča vrátane posledného aktéra a prípadnej ozveny. Dávku a limit odrazu dodáva B3. B4 vypočíta zásah. Výstup `heroes` obsahuje stav tímu, `result` priebeh vrátane osobitných pravidiel a `opening` podklad ďalšieho avíza alebo `null` pri skončení. Zadať základnú energiu pred úpravami. Pri Colossovi je už započítaná energetická zrážka, blokovanie prvej kombinácie musí spracovať hranie kariet.
 
 **Skúška zranení.** [Vstupy po vyradení](AUDIT_21.md#keeper-po-vyradení-hrdinu) oddeľujú cenu núteného návratu od celkovej zmeny zostavy. Pri posudzovaní vyhrateľnosti uchovať aj deväť príkladov, v ktorých plánovanie jedného ťahu výhru nenašlo. Kontrolovať ponuku odmien, opätovný vstup, výsledné HP a počet preživších. O cene návratu ani sile kariet zatiaľ nerozhodovať podľa záťažovej vzorky.
 

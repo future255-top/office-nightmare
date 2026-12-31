@@ -2,7 +2,7 @@
 // independent boss model neither campaign targets nor the expected answers.
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
-import {pathToFileURL} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
 import {action,context,dealt,outcome,over} from '../../v2/live/combat.mjs'
 import {beforeKeeperDraw,testKeeper} from '../../v2/live/replay.mjs'
 import {teams} from '../../v2/campaign/path.mjs'
@@ -180,14 +180,13 @@ export function compareDeals(models,count=500){
  return report
 }
 
-export function loadModels(dir){
+// Campaign replays assert the original labels too. Story simulations import b4/ directly.
+export function loadModels(dir=process.env.B4_MODELS??fileURLToPath(new URL('./b4/v21/',import.meta.url))){
  return Promise.all(['hydra','keeper'].map(id=>import(pathToFileURL(resolve(dir,id+'.mjs')))))
 }
 
-// Before B4.1 is integrated, point at its verified, isolated checkout.
 // Never silently substitute the campaign for a missing independent model.
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
- const dir=process.argv[2]??'docs/simulations/b4'
- const models=await loadModels(dir)
+ const models=await loadModels(process.argv[2])
  console.log(JSON.stringify(compareDeals(models,Number(process.argv[3]??500)),null,2))
 }

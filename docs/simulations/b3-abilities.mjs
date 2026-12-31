@@ -1,10 +1,10 @@
-// B3.1 · Isolated ability rules. B7 supplies the primary card effects,
-// ordered draws and incoming damage. No client, saves, RNG or boss AI here.
+// B3 · B7 supplies primary card effects and draws. For a modelled response
+// use resolveBossTurn instead of endTurn. No client, saves or RNG here.
 import {byId as heroes} from './b1-heroes.mjs'
 import {cards} from './b2-cards.mjs'
 
 const byKey=new Map(cards.map(c=>[c.key,c]))
-export const limits=Object.freeze({charge:6,cost:2,hand:7,fire:4})
+export const limits=Object.freeze({charge:6,cost:2,hand:7,fire:4,reflectCap:8})
 const profiles={
  chronos:{phase:'afterCard',target:'boss',
   passive:'Presný súčet',trigger:'Ak jeho bežná karta minie poslednú energiu, pridá úder za 1.',
@@ -97,10 +97,13 @@ function direct(s,id,n,pierce=false){
  const bonus=id==='nox'&&!s.ward&&trigger(s,'nox')?2:0
  hit(s,n+bonus,pierce)
 }
-function burn(s,count){
- if(!s.fire.length||!s.boss)return
+function takeFire(s,count){
+ if(!count||!s.fire.length||!s.boss)return 0
  const power=s.fire.splice(0,count).reduce((a,b)=>a+b,0)
- hit(s,power+(trigger(s,'ember')?1:0),true)
+ return power+(trigger(s,'ember')?1:0)
+}
+function burn(s,count){
+ hit(s,takeFire(s,count),true)
 }
 function ignite(s,n){
  if(n&&s.fire.length<limits.fire)s.fire.push(n)
@@ -239,7 +242,7 @@ export function ultimate(state,id){
  return s
 }
 
-// Damage comes from the current boss intent after targeting and mitigation,
+// Standalone B3 reference only. Damage comes from the intent after targeting,
 // before team shields. Resolve every victim before the one combined reflection.
 export function endTurn(state,incoming={},next={}){
  requireState(active(state),'Súboj sa už skončil')
@@ -256,12 +259,42 @@ export function endTurn(state,incoming={},next={}){
   h.shield-=saved
   h.hp=Math.max(0,h.hp-damage+saved)
  }
- if(s.round.reflect)hit(s,Math.min(8,Math.floor(absorbed/2)))
- if(!active(s))return s
+ if(s.round.reflect)hit(s,Math.min(limits.reflectCap,Math.floor(absorbed/2)))
+ return advanceTurn(s,blocked,next)
+}
 
+// End one hero turn against a B4 model. B3 holds current HP, ward, shields
+// and energy. Keep the announcement (before, openingLife) and boss-specific
+// state from the model. The caller supplies choices such as lastActor and
+// perBlock. Only B4 applies the dose, incoming damage, echo and reflection.
+export function resolveBossTurn(state,model,opening,effects={},next={}){
+ requireState(active(state),'Súboj sa už skončil')
+ requireState(state.team.length===3&&opening.turn===state.turn,'Neplatná zostava alebo ťah')
+ requireState(!('tick' in effects||'reflectCap' in effects),'Dávku a odraz určuje tím')
+ const s=structuredClone(state)
+ const input={...opening,openingLife:opening.openingLife??opening.life,
+  boss:s.boss,ward:s.ward,life:s.team.map(h=>h.hp),sh:s.team.map(h=>h.shield),e:s.energy}
+ const result=model.resolve(input,{...effects,tick:takeFire(s,1),reflectCap:s.round.reflect?limits.reflectCap:0})
+ const {after,blocked,stripped,fullBlocks}=result
+ s.boss=after.boss
+ s.ward=after.ward
+ for(const [i,h] of s.team.entries()){
+  h.hp=after.life[i]
+  h.shield-=blocked[i]+(stripped?.[i]??0)
+ }
+ if(!active(s))return {heroes:s,result,opening:null}
+ advanceTurn(s,fullBlocks>0,next,result.next?.energyPenalty??0)
+ // Preserve the impact report. Healing changes the next announced target.
+ const life=s.team.map(h=>h.hp)
+ return {heroes:s,result,opening:{...structuredClone(after),life,openingLife:[...life],
+  sh:s.team.map(h=>h.shield),e:s.energy}}
+}
+
+function advanceTurn(s,blocked,next,penalty=0){
+ if(!active(s))return s
  const previous=s.round
  s.turn++
- s.energy=amount(next.energy??4)+previous.bonusEnergy
+ s.energy=Math.max(0,amount(next.energy??4)+previous.bonusEnergy-penalty)
  s.round=freshTurn()
  for(const h of s.team)h.shield=0
  const patient=alive(s,previous.heal)

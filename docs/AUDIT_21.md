@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok B4](../BACKLOG.md#b4) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok B5](../BACKLOG.md#b5) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -296,13 +296,13 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 - **Rozdanie 4, šiesty ťah.** Keeper má 42 HP. Chybná formula → Záložná kópia a opačné poradie minú rovnaké 3 energie a dajú každému štít 5. Posledný používateľ preberie Podpis. Pri poslednej Aegis sú zásahy 16/8/8 a tím prežije s 1/10/8 HP. Pri poslednej Ember sú zásahy 8/8/16 a tím ostane na 9/10/0 HP. Pri rovnakom ďalšom spôsobe výberu kariet prvá vetva v deviatom ťahu vyhrá, druhá prehrá s 11 HP bossa.
 - **Rozdanie 13, piaty ťah.** Zostáva 1 energia. Ukončenie ťahu zasiahne Chronosa za 9. Validácia dát na Chronosa dá štít 8 a minie poslednú energiu. Nadčas sa zmení na zásah za 5 každému. Obe predpovede pravidiel sa zhodujú so zásahom. Keeper má už 59 HP, no jeho silnejšia fáza sa prejaví až pri ďalšom avíze.
 
-**Čo ešte chýba.** B4.2 zostáva otvorený do odovzdania, kontroly a začlenenia B4.1. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
+**B4.2 overený.** V opakovanom výpočte vyšla pri Absolútnej hodnote II rovnaká bilancia 397/500 výhier a 146/500 bez pádu. Pri plánovaní celého ťahu to bolo 500/500 a 413/500. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
 
 ## Porovnanie ťahov s modelmi
 
-[Záznam a kontrola](simulations/b4-turns.mjs) · [Testy](simulations/b4-turns.test.mjs) · [Kampaň c79a193](https://github.com/future255-top/office-nightmare/commit/c79a193904b8ea04d40eb96208a700e330d55051) · [Modely B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a)
+[Záznam a kontrola](simulations/b4-turns.mjs) · [Testy](simulations/b4-turns.test.mjs) · [Vetva pred prevzatím](https://github.com/future255-top/office-nightmare/commit/c8d3ea23554b27ec34ac08c2b5ae8fc9f5ad6325) · [B4.1](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) · [Odovzdanie](simulations/b4/ODOVZDANIE.md)
 
-**Predbežná kontrola v oddelenej kópii.** Každé rozdanie vzniká v pamäti. Pri avíze sa zachová pôvodné zdravie a po každej karte alebo ulti sa zaznamená používateľ, skutočná schopnosť po výmene a prípadný príjemca. Nezávislý model dostáva bojové hodnoty a účinky hrdinov. Cieľ bossa, držiteľa Podpisu, fázu a silu musí určiť sám. Stav po zásahu porovnávame pred liečením a novými štítmi ďalšieho ťahu. Prehratie rovnakých akcií musí viesť aj k rovnakému konečnému stavu kampane.
+**B4.2 · zopakované po spojení modelov.** Každé rozdanie vzniká v pamäti. Pri avíze sa zachová pôvodné zdravie a po každej karte alebo ulti sa zaznamená používateľ, skutočná schopnosť po výmene a prípadný príjemca. Nezávislý model dostáva bojové hodnoty a účinky hrdinov. Cieľ bossa, držiteľa Podpisu, fázu a silu musí určiť sám. Stav po zásahu porovnávame pred liečením a novými štítmi ďalšieho ťahu. Prehratie rovnakých akcií musí viesť aj k rovnakému konečnému stavu kampane.
 
 | Vzorka | Súboje | Ťahy | Porovnané stavy | Ukončenia ťahu |
 |---|---:|---:|---:|---:|
@@ -320,15 +320,36 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 
 ### Zopakovanie skúšky
 
-V druhom pracovnom adresári použi overenú verziu [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a). Z koreňa `v2-3d` zadaj cestu k jej priečinku s modelmi. Po začlenení sa použije miestny `docs/simulations/b4` aj bez uvedenia cesty.
+Z koreňa `v2-3d` spusti v Bash nasledujúce príkazy. Porovnanie kampane používa predvolene [rozhranie v21](simulations/b4/v21/labels.mjs) aj bez premennej. V avíze a zásahu preloží Trojité hodnotenie na Trojitý výdych a Časovú pečiatku na Posledný podpis. [Príbehové modely](simulations/b4/PROGRESS.md#nazvy) si zachovávajú schválené názvy.
 
 ```sh
-export B4_MODELS=../b4-bosses/docs/simulations/b4
-node --test docs/simulations/b4-turns.test.mjs
-node docs/simulations/b4-turns.mjs "$B4_MODELS"
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b[1234]-*.test.mjs docs/simulations/b4/*.test.mjs
+node docs/simulations/b4-turns.mjs "$B4_MODELS" 500
+node docs/simulations/b4/check-heroes.mjs docs/simulations
+node --test docs/simulations/b4-bridge.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
 ```
 
-Bez modelov je dostupných šesť testov záznamu. S modelmi sa pridá siedma skúška so zámernými odchýlkami. Samotné porovnanie oboch modelov vyžaduje ich zdrojové súbory. Overuje prvých dvoch bossov. Pre ďalších osem kampaň zatiaľ nemá súboje na porovnanie.
+Porovnanie oboch modelov je povinné aj pri spustení bez premennej. Chýbajúci modul spôsobí chybu. Súbor `b4-turns.test.mjs` zahŕňa sedem skúšok vrátane kontroly šiestich zámerných odchýlok. Pre bossov 3 až 10 zatiaľ chýbajú živé súboje na porovnanie.
+
+### Spoločný koniec ťahu B3 a B4
+
+[Schopnosti tímu](simulations/b3-abilities.mjs) · [Desať integračných testov](simulations/b4-bridge.test.mjs) · [Nezávislá kontrola](simulations/b4/check-heroes.mjs)
+
+`resolveBossTurn` vyberie z radu jednu dávku a prípadný bonus Ember. B4 dostane HP pred horením, štíty a limit odrazu. Jeden výpočet v B4 uplatní oheň, zásah, blok, ozvenu a odraz. Pri odstránení štítu Auditorom nevznikne blok. Colossus obnovuje ochranu až po odraze. Iba pri pokračovaní B3 pripraví ďalší ťah vrátane liečenia, energie a nových štítov. Pri remíze sa ťah nezmení. Samostatný `endTurn` slúži na nezávislú skúšku z pôvodného stavu.
+
+- Kontrola odovzdania s jednou dávkou aj nový test s druhou dávkou v rade prešli na rovnakých 59 040 kombináciách. Desať bossov × 120 trojíc × šesť poradí × sedem skupín živých dáva 50 400 základov. Ďalších 8 640 variantov má aktívnu ulti Aegis. Ide o umelé úvodné situácie. Neskoršie cykly a dostupnosť zostáv naprieč kampaňou preverí B7.
+- Pri Nadčase podľa rozdania 13 zostáva Keeperovi 128 − 5 − 12 − 7 = 104 HP. B3 už po výpočte B4 nestrháva škodu. Pri smrteľnom horení sa útok zruší. Pri poslednej živej Aegis s 1 HP a štítom 8 proti Keeperovi so 4 HP útok za 19 a odraz za 4 ukončia boj remízou.
+
+### Kontrola vstupov B5
+
+Na oddelenej kópii s [B5.2b](https://github.com/future255-top/office-nightmare/commit/93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc) prešlo 56 testov tretieho chatu. Po doplnení kuchynky v [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) ich prešlo 66. S oboma verziami sme dostali rovnaké výsledky pri nasledujúcej kontrole pred Keeperom. B5 zatiaľ zostáva na vlastnej vetve.
+
+1. Na Hydre použiť [`afterHydra`](simulations/b4-controls.mjs) s `firstTwo` pre rozdania 1001 až 2000. Pri 200 víťazstvách otestovať každú zo siedmich záchran. Zahrnúť aj 51 výhier bez pádu.
+2. V režime `choice` pre každú platnú zostavu porovnať kľúče možností B5 s [`rewardEntries`](simulations/b4-returns.mjs). Po potvrdení každej odmeny porovnať HP a stropy so vstupom kampane. Zhoda pri 13 563 vylepšeniach a 12 069 výmenách.
+3. V režime `points` uschovať oba body a potvrdiť zostavu bez nákupu. Pri všetkých 1 635 vstupoch z 1 400 kombinácií výhry a záchrany sedeli HP aj stropy. Opätovné potvrdenie a opakovaný zápis výhry nezmenili stav. Záchrany s rovnakou zostavou sú v tejto kontrole započítané osobitne. Ide o kontrolu účtovania. Výhodnosť šetrenia treba merať v ďalších bojoch.
 
 ## Keeperova druhá fáza
 

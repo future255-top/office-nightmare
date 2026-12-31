@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [B4](#b4)** nadväzuje na [dokončený B3](CURRENT_STATE.md#stav-po-b3). [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Najbližší krok [B5](#b5)** nadväzuje na [dokončený B4](CURRENT_STATE.md#stav-po-b4). [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -44,18 +44,18 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-Druhý chat má na `b4-bosses` desať [modelov B4.1](docs/simulations/b4/README.md) po [B4.1j](https://github.com/future255-top/office-nightmare/commit/490f42c44a1cb21f77dd870468eff71e8279690a). Kontrola na dočasnej spoločnej kópii prešla. Odovzdanie a začlenenie do `v2-3d` zostávajú otvorené.
+[Odovzdanie B4.1](docs/simulations/b4/ODOVZDANIE.md) z [4e36872](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) je prevzaté vrátane [35 názvov](docs/simulations/b4/PROGRESS.md#nazvy). Čísla bossov 3 až 10 ostávajú pracovné. Pri porovnaní s pôvodnou kampaňou použiť `B4_MODELS=docs/simulations/b4/v21`.
 
-Hlavný chat pripravil [kontrolné rozdania v21](docs/AUDIT_21.md#kontrolné-rozdania-b42) a [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Overil [náhľady zásahov](docs/AUDIT_21.md#náhľad-zásahu) aj [prechod Keepera do druhej fázy](docs/AUDIT_21.md#keeperova-druhá-fáza) vrátane obnovenia. Prvé [porovnanie ťahov](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) prešlo pri 7 242 priechodoch. Po odovzdaní B4.1 skontrolovať konečný rozdiel vetiev, zopakovať spoločné testy a prevziať overené modely. Až potom uzavrieť porovnanie B4.2.
+[B4.2](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) porovnal 7 242 priechodov vrátane [zranení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu), [náhľadov](docs/AUDIT_21.md#náhľad-zásahu) a [druhej fázy Keepera](docs/AUDIT_21.md#keeperova-druhá-fáza). Zrozumiteľnosť pre hráča ešte preveriť pri Q6 a Q7.
 
-- [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
-- [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.
+- [x] **B4.1** V simulátore overených desať modelov v poradí 8A vrátane avíz, cieľov, protiopatrení a cyklov.
+- [x] **B4.2** Overené poradie, zostatkové zdravie, odmeny a náhľady. Hydra 80 HP a Keeper 136 HP zostávajú v zhode s kampaňou na kontrolných rozdaniach.
 
 ### B5
 
 **[Ekonomika Medzičasu](docs/BALANS_2.0.md#medzičas)**
 
-Tretí chat na vetve [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) overil [model odmien](docs/simulations/b5/README.md) a v [B5.2a](https://github.com/future255-top/office-nightmare/commit/5d4536eee1bcd1c15d24c44693cc6d670dbdaea7) obnovu HP a strop zranení. Výber pravidla šetrenia a spoločná kontrola zostávajú otvorené. Nasleduje B5.2b s povinnými náhradami a prenosom 4 HP pri núdzovom návrate.
+Tretí chat na [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) dokončil [B5.2b](https://github.com/future255-top/office-nightmare/commit/93282fbaaa1b352c9a946df391c0a7b7a1e7d2dc) vrátane povinných náhrad a prenosu 4 HP. V [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) overil kuchynku po 3., 6. a 9. výhre. Hlavný chat overil [nadväznosť na B4](docs/AUDIT_21.md#kontrola-vstupov-b5) na oddelenej kópii. Nasleduje B5.3a pre bezpečný návrat do rovnakého boja po prehre. Pravidlo šetrenia, spoločné vyváženie a prevzatie B5 zostávajú otvorené.
 
 - [ ] **B5.1** Porovnať jednu voľbu s modelom 2 odkladateľných bodov za prvú bežnú výhru. Otestovať ceny 1/2/2 pre II, III a novú kartu. Vyriešiť oprávnenosť pri šetrení a návrate.
 - [ ] **B5.2** Overiť regeneráciu, zranenia, núdzový návrat a kuchynku po 3., 6., 9. výhre. Žiadne dvojité účtovanie.
@@ -72,7 +72,7 @@ Tretí chat na vetve [b5-economy](https://github.com/future255-top/office-nightm
 
 **[Simulátor celej kampane](docs/BALANS_2.0.md#overovanie)**
 
-- [ ] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča.
+- [ ] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča. Pre [spoločný ťah](docs/simulations/b4-bridge.test.mjs) používať `resolveBossTurn`. Nepúšťať na rovnakom výsledku ďalší `endTurn`. Doplniť spracovanie kariet a osobitných akcií podľa [vstupov B4](docs/simulations/b4/ODOVZDANIE.md).
 - [ ] **B7.2** Simulovať celých desať bossov, sedem rôznych záchran a prenášanie všetkých stavov vrátane alternatívnych rozhodnutí po prehre.
 
 ### B8
@@ -139,7 +139,7 @@ Schválené názvy v rozhraní sú **Pasívna schopnosť** a **Pasívne schopnos
 **[Súboje, náhľady a humor](docs/KVALITA_2.0.md#q6-čitateľnosť-súboja)**
 
 - [ ] **Q6.1** Vylepšiť kontaktné tiene, postoje, odozvu, kotvy efektov a výber cieľa. Stabilizovať ruku a zväčšiť detaily kariet, ulti a pasívnych schopností.
-- [ ] **Q6.2** Ukázať prerušenie 18/18, čistú energiu, bloky, odraz, horenie, kombinácie, očakávanú ujmu, Nadčas a držiteľa Podpisu ešte pred použitím. [Základ náhľadu](docs/AUDIT_21.md#náhľad-zásahu) je na vývojovej vetve. Doplniť najmä rozdiel v strate HP pre každý dostupný cieľ pred potvrdením a vysvetlenie okamžitých tímových kariet.
+- [ ] **Q6.2** Ukázať prerušenie 18/18, čistú energiu, bloky, odraz, horenie, kombinácie, očakávanú ujmu, Nadčas a držiteľa Podpisu ešte pred použitím. [Základ náhľadu](docs/AUDIT_21.md#náhľad-zásahu) je na vývojovej vetve. Doplniť najmä rozdiel v strate HP pre každý dostupný cieľ pred potvrdením a vysvetlenie okamžitých tímových kariet. Pri prenose [príbehových názvov](docs/simulations/b4/PROGRESS.md#nazvy) do klienta zmeniť avízo, opis zásahu, výučbu a testy spolu. Hydra má Trojité hodnotenie a Keeper Časovú pečiatku.
 - [ ] **Q6.3** Zaviesť [situačné bubliny](docs/KVALITA_2.0.md#hlášky-v-boji) bez nových scén. Prvú výmenu pri návrate ku Keeperovi overiť s rôznymi zostavami. Viesť zásobník 15–25 situácií na bossa, v bežnom boji najviac 2–3 výmeny. Strážiť tón, dostupnosť hovoriaceho, kolízie a opakovanie.
 
 ### Q7

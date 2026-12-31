@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B4.1 a B4.2 · Desať bossov v simulátore
+
+- Prevzaté [modely B4.1](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) s [35 príbehovými názvami](docs/simulations/b4/PROGRESS.md#nazvy). [Porovnanie s kampaňou](docs/simulations/b4-turns.mjs) predvolene používa názvy v21. Chýbajúci model už neumožní preskočiť kontrolu.
+- Pridaný [spoločný koniec ťahu](docs/simulations/b3-abilities.mjs) a [desať testov](docs/simulations/b4-bridge.test.mjs) pre oheň, blokovanie, odraz, spoločné vyradenie, špeciálne pravidlá a druhú dávku ohňa v rade.
+- [B4 uzavretý](CURRENT_STATE.md#stav-po-b4) po 305 testoch simulátora, 198 testoch hry a kontrole kampane. B5.2b aj B5.2c boli predmetom [samostatnej kontroly](docs/AUDIT_21.md#kontrola-vstupov-b5). Žiadna zmena hráčskej verzie, balansu ani nasadenia.
+
 ## 2026-12-31 · Overenie priebehu ťahov a rozhodnutie pred výtvarnou výrobou
 
 - Pridané [porovnanie kampane s nezávislými modelmi](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi). Oddeľuje avízo, zmeny po každej karte alebo ulti, zásah a liečenie pri ďalšom rozdaní.

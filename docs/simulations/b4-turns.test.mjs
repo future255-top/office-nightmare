@@ -1,7 +1,5 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
 import {dealt,outcome} from '../../v2/live/combat.mjs'
 import {afterHydra,fight} from './b4-controls.mjs'
 import {rewardEntries} from './b4-returns.mjs'
@@ -99,11 +97,8 @@ test('Fixed deals distinguish card order, last energy, the 68 HP boundary and a 
  assert.deepEqual([draw.reflected,draw.after.boss,draw.outcome],[4,0,'draw'])
 })
 
-// Explicit path during the handoff. Enable automatically once B4.1 lands.
-const dir=process.env.B4_MODELS??fileURLToPath(new URL('./b4/',import.meta.url))
-if(process.env.B4_MODELS||['hydra','keeper'].some(id=>existsSync(dir+'/'+id+'.mjs'))){
- const [hydra,keeper]=await loadModels(dir)
- test('Both models agree with the unmodified cases. Six injected errors fail at the right decision',()=>{
+test('Both models agree with the unmodified cases. Six injected errors fail at the right decision',async()=>{
+  const [hydra,keeper]=await loadModels()
   for(const [label,{turns}] of Object.entries(examples))
    for(const turn of turns)compareTurn(keeper,turn,label)
   const cases=[
@@ -123,5 +118,4 @@ if(process.env.B4_MODELS||['hydra','keeper'].some(id=>existsSync(dir+'/'+id+'.mj
    assert.throws(()=>compareTurn({...model,...change},turn,'altered'),
     error=>error.cause?.code==='ERR_ASSERTION'&&error.message.includes('turn '+turn.turn+' · '+point))
   }
- })
-}
+})

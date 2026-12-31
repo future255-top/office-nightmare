@@ -8,11 +8,13 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [Príprava porovnania B4.2](docs/AUDIT_21.md#kontrolné-rozdania-b42), spoločná dokumentácia, kontrola a integrácia. |
-| Druhý | `b4-bosses` | [B4.1 · bossovia](docs/simulations/b4/README.md), iba `docs/simulations/b4/`. |
-| Tretí | `b5-economy` | [B5 · ekonomika Medzičasu](docs/simulations/b5/README.md), iba `docs/simulations/b5/`. Začni B5.1a. |
+| Hlavný | `v2-3d` | [B4 prevzatý](CURRENT_STATE.md#stav-po-b4). Overovať nadväznosť B5 na kampaň, viesť spoločnú dokumentáciu a po odovzdaní skontrolovať a začleniť B5. |
+| Druhý | `b4-bosses` | [B4.1 odovzdaný](docs/simulations/b4/ODOVZDANIE.md) pri [4e36872](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab). Pôvodná vetva zostáva zachovaná. |
+| Tretí | `b5-economy` | [B5 · ekonomika Medzičasu](docs/simulations/b5/README.md), iba `docs/simulations/b5/`. Pokračovať podľa vlastného backlogu. |
 
-Druhý a tretí chat vedú štyri povinné záznamy o postupe, úlohách a zmenách vo svojom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 môže samostatne skúšať pravidlá odmien na dodaných výsledkoch bojov. Na spoločné porovnanie B4.2 treba prevziať B4.1. Spoločné vyváženie odmien nasleduje po kontrole oboch modelov.
+Druhý a tretí chat vedú štyri povinné záznamy o postupe, úlohách a zmenách vo svojom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje.
+
+Pri porovnaní s pôvodnou kampaňou používaj `B4_MODELS=docs/simulations/b4/v21`. V príbehu platia [názvy B4](docs/simulations/b4/PROGRESS.md#nazvy). Spoločný ťah ukončuje iba [resolveBossTurn](docs/simulations/b3-abilities.mjs). Samostatný výpočet `endTurn` používa na porovnanie pôvodný vstup. Zreťazenie oboch by druhýkrát účtovalo horenie, blok alebo odraz. Údaje bossov 3 až 10 ostávajú pracovné do meraní obťažnosti.
 
 - Najskôr Q0, potom [B1–B10](docs/BALANS_2.0.md) pre celú kampaň, potom [rozhodnutie o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) a [Q1–Q14](docs/KVALITA_2.0.md) pre prvé dve kapitoly. Plánovanie všetkých hrdinov a bossov prebieha v simulátore. Zápis plánu ani simulácia neznamená nasadenie.
 - **Pred prvou výtvarnou prácou na hre sa zastav.** Po B10, prípadne skôr pri požiadavke na vizuálny zásah, otvor s používateľom [Q1.0](BACKLOG.md#q1). Porovnajte súčasný polygonálny štýl s vybranými alternatívami. Kým používateľ výslovne nerozhodne o smere a rozsahu, nezačínaj meniť postavy, scény, menu, rozhranie ani efekty. Samostatné návrhy sú nezáväzné. Všeobecné „pokračuj“ štýl neurčuje. Toto pravidlo má prednosť pred staršími pokynmi o vzhľade.
