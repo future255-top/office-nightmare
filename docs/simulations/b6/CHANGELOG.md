@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2b
+
+- [Deadline Keeper](keeper-challenges.mjs) vyhodnocuje výhru do siedmeho ťahu, vyhnutie sa plošnému Nadčasu a krytie držiteľa Časovej pečiatky. [Evidencia výziev](challenges.mjs) zachová aj splnenia a odmeny Hydry.
+- [Simulátor zostáv](effects.mjs) umožní pred bojom presunúť Keeperov jediný bod energie na odomknutý ťah. Prvý ťah ostáva predvolený. Obnova kontroluje zvolený ťah aj to, či už hráč bod dostal.
+- [Sedemnásť nových testov](keeper-challenges.test.mjs) zahŕňa víťazstvo so základnou trojicou, 54 kontrol štítu a spoločné použitie s Hydrou a Meetingom. [Výsledky a príklad pre B7](PROGRESS_2.0.md) platia iba pre simulátor.
+
 ## 31. 12. 2026 · B6.2a
 
 - [Excel Hydra](hydra-challenges.mjs) má tri dobrovoľné výzvy. [Evidencia kampane](challenges.mjs) rozlišuje získanie fragmentu, splnenie úlohy a prevzatie odmeny. Pri návrate možno doplniť chýbajúce úlohy.

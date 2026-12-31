@@ -6,26 +6,26 @@ import {resolve as hydra21} from '../b4/v21/hydra.mjs'
 import {resolve as keeper21} from '../b4/v21/keeper.mjs'
 import {fragmentSlot} from './fragments.mjs'
 import {checkReturn, restoreLoadout} from './slots.mjs'
-import {hydraRewards} from './challenges.mjs'
+import {hydraRewards, keeperTurns} from './challenges.mjs'
 import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
 const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
 
 // Inspect the committed B4 block count, never the number of shields or targets.
-function trigger(fragment, turn, result, rewards) {
-  if (fragment.triggeredAt !== null) return null
-  const {id} = fragment
-  if (id === 'keeper' && turn === 1 && !result) return {id, turn, energy: 1}
-  if (id === 'hydra' && result?.outcome === 'active' && result.fullBlocks > 0) {
-    return {id, turn, power: hydraCounterPower(rewards, result)}
-  }
-  return null
+function hydraTrigger(fragment, turn, result, rewards) {
+  if (fragment.triggeredAt !== null || result.outcome !== 'active' || !result.fullBlocks) return null
+  return {id: fragment.id, turn, power: hydraCounterPower(rewards, result)}
 }
 
-// Only called with newly created state. Restoring a fight never runs a trigger.
-function activateStart(fragment, heroes) {
-  const activation = trigger(fragment, heroes.turn)
+function keeperTrigger(fragment, turn, due = 1) {
+  if (fragment.id !== 'keeper' || fragment.triggeredAt !== null || turn !== due) return null
+  return {id: fragment.id, turn, energy: 1}
+}
+
+// Only at the start of an actual turn. A restore never runs a trigger.
+function activateStart(fragment, heroes, keeperTurn) {
+  const activation = keeperTrigger(fragment, heroes.turn, keeperTurn)
   if (activation) {
     heroes.energy += activation.energy
     if (!Number.isSafeInteger(heroes.energy)) throw new RangeError('Invalid starting energy')
@@ -636,7 +636,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next, rewards
       const result = model.resolve(input, modifiers)
       // The counter may end combat. Only a surviving penalty can spend SAS,
       // regardless of the order in which the player equipped the fragments.
-      const counter = hydra && trigger(hydra, heroes.turn, result, rewards)
+      const counter = hydra && hydraTrigger(hydra, heroes.turn, result, rewards)
       if (counter) activations.push(applyCounter(model, result, counter))
       const penalty = sas && shortenPenalty(sas, model, input, result)
       if (penalty) activations.push(penalty)
@@ -657,6 +657,13 @@ function checkedSetup(setup) {
     throw new RangeError('Invalid loadout battle ID')
   }
   const identity = {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
+  if (setup.keeperTurn !== undefined) {
+    if (!selected.includes('keeper') || (setup.keeperTurn !== 1 &&
+        !keeperTurns(setup.ledger, setup.challenges).includes(setup.keeperTurn))) {
+      throw new RangeError('Unavailable Keeper turn')
+    }
+    if (setup.keeperTurn !== 1) identity.keeperTurn = setup.keeperTurn
+  }
   if (selected.includes('hydra') && setup.challenges !== undefined) {
     const rewards = hydraRewards(setup)
     if (rewards.length) identity.hydraRewards = rewards
@@ -673,12 +680,15 @@ export function beginLoadoutBattle(setup, party, options) {
     if (id === 'hallucination') fragment.lastDraw = null
     return fragment
   })
-  const activations = fragments.map(f => activateStart(f, heroes)).filter(Boolean)
+  const activations = fragments.map(f => activateStart(f, heroes, identity.keeperTurn)).filter(Boolean)
   return {heroes, state: {...identity, turn: heroes.turn, fragments}, activations}
 }
 
 function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result}) {
-  if (id === 'keeper') return used === 1
+  if (id === 'keeper') {
+    const due = state.keeperTurn ?? 1
+    return used === (state.turn < due ? null : due)
+  }
   if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
   if (id === 'dashboard' || id === 'query' || id === 'auditor' || id === 'hallucination') {
@@ -723,14 +733,14 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 }
 
 function checkLoadoutBattle(setup, battle) {
-  const {selected, campaignId, capacity, battleId, bossId, hydraRewards: expected} = checkedSetup(setup)
+  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
   const actual = state?.hydraRewards
   if (expected ? !Array.isArray(actual) || actual.length !== expected.length ||
     expected.some((id, i) => actual[i] !== id) : actual !== undefined) {
     throw new RangeError('Mismatched Hydra rewards')
   }
-  if (!state || state.campaignId !== campaignId || state.battleId !== battleId ||
+  if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
       state.bossId !== bossId || state.capacity !== capacity ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
@@ -852,6 +862,13 @@ function advanceLoadoutTurn(battle, model, opening, effects, next) {
 }
 
 function applyTurnStart(step) {
+  const {keeperTurn, fragments} = step.state
+  if (step.opening && keeperTurn === step.heroes.turn) {
+    const keeper = fragments.find(f => f.id === 'keeper')
+    const event = activateStart(keeper, step.heroes, keeperTurn)
+    step.opening.e = step.heroes.energy
+    step.activations.push(event)
+  }
   const dashboard = step.state.fragments.find(f => f.id === 'dashboard')
   const bonus = boostTurnStart(step, dashboard)
   if (bonus) step.activations.push(bonus)

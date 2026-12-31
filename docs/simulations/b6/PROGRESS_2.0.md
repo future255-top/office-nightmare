@@ -1,5 +1,71 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2b · Deadline Keeper · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [208693d3be2e938b7ce13520654031745554e7a8](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2b-208693d3). Všetkých 32 miestnych súborov súhlasilo s GitHubom. Vstupných 299 testov prešlo.
+
+### Výzvy a odmeny
+
+[Výzvy Keepera](keeper-challenges.mjs) sa zapíšu iba pri potvrdenej výhre. Prevzatím každej odmeny sa v simulátore odomkne ďalšia možnosť načasovania Keeperovho fragmentu.
+
+| Výzva | Podmienka | Voliteľný ťah pre bod energie |
+|---|---|---:|
+| Pred termínom | Poraz Keepera najneskôr v siedmom ťahu. Počíta sa aj posledná karta bez odpovede bossa. | 7 |
+| Bez nadčasov | Vyhraj bez jediného vykonaného plošného Nadčasu. | 2 |
+| Zodpovedná osoba | Pri aspoň jednej Časovej pečiatke úplne pokry štítom zosilnený zásah označeného hrdinu a vyhraj. | 3 |
+
+Pri Nadčase rozhoduje príznak `strike.spread` z vykonaného útoku. Ak tím minul všetku energiu, plošný Nadčas sa počíta aj pri jedinom preživšom alebo úplnom zablokovaní. Smrteľné horenie pred útokom ho zruší. Pri výhre ešte pred prvým Nadčasom platí podmienka tiež.
+
+Časová pečiatka sa vo v21 volá Posledný podpis. Držiteľom je posledný aktívny hrdina vrátane používateľa ulti. Ak nikto nekonal, rozhoduje cieľ z B4. Základ aj dodatočných 8 bodov tvoria jediný zásah. Štít najprv pokrýva základ, preto treba bez oslabenia pokryť 16 bodov v prvej fáze alebo 19 v druhej. Pokles HP bossa na 68 počas ťahu mení fázu až pri ďalšom avíze. Rozhoduje skutočný zásah po oslabení. Blok ostatných hrdinov podmienku nenahradí. Smrteľná ozvena alebo odraz po bloku zachovajú jeho výsledok.
+
+### Overený prvý priechod
+
+Pri [pevných rozdaniach](keeper-challenges.test.mjs) vyhrali Aegis, Chronos a Ember bez fragmentov a vylepšení. V druhom a piatom ťahu im po útokoch zostal bod energie. V treťom ťahu dala Aegis Validáciu dát sebe a po Ember zahrala ulti ako posledná. Získala tak Časovú pečiatku aj 16 bodov štítu.
+
+| Ťah | Zahrané schopnosti | HP Keepera po kroku |
+|---|---|---:|
+| 1 | Absolútna hodnota, Súčet hodnôt, Úder štítom | 114 |
+| 2 | Absolútna hodnota, Súčet hodnôt | 96 |
+| 3 | Validácia dát, Tepelná poistka, ulti Aegis. Tri úplné bloky pridali 12 poškodenia a odraz ďalších 8. | 73 |
+| 4 | Rovnaké tri útoky ako v prvom ťahu, tentoraz s bonusom za štít | 48 |
+| 5 | Absolútna hodnota, Súčet hodnôt | 30 |
+| 6 | Rovnaké tri útoky ako v prvom ťahu | 8 |
+| 7 | Absolútna hodnota pred odpoveďou Keepera | 0 |
+
+### Rozhranie pre B7
+
+Použiť rovnakú postupnosť ako pri Hydre s `bossId: 'keeper'`. Do [evidencie](challenges.mjs) vstupuje za každý ťah práve jedna dokončená odpoveď alebo posledná smrteľná akcia hrdinu. Náhľad, rozpracovaný boj, prehra a remíza nič nepridelia. Pri návrate cez `encounter` sa doplnia iba chýbajúce výzvy. Prevzatie zostáva samostatné a jednorazové v kampani.
+
+Pri vybavenom Keeperovi si hráč pred bojom vyberie jeden termín z `keeperTurns(ledger, challenges)`. Bez voľby dostane bod v prvom ťahu. Pri odklade začne s bežnou energiou a bod dostane na začiatku zvoleného ťahu po výpočte energie nového rozdania. Ak sa boj skončí skôr, odložený bod prepadne. Obnova kontroluje rovnakú voľbu a stav aktivácie. Odmeny sa nesčítavajú.
+
+Príklad návratu po prevzatí Bez nadčasov z priečinka B6.
+
+```js
+import * as keeper from '../b4/keeper.mjs'
+import {claimChallenge, keeperTurns} from './challenges.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutTurn} from './effects.mjs'
+const campaignId = 'A', battleId = 'return-keeper', id = 'keeper-overtime'
+const ledger = {campaignId, owned: ['hydra', 'keeper']}
+const saved = {campaignId, completed: [id], claimed: []}
+const challenges = claimChallenge(ledger, saved, {campaignId, id, confirmed: true}).after
+const options = keeperTurns(ledger, challenges)
+const encounter = {campaignId, battleId, mode: 'challenge', bossId: 'keeper'}
+const plan = {ledger, capacity: 1, encounter}
+const choice = {campaignId, battleId, selected: ['keeper']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, battleId, challenges, loadout, keeperTurn: 2}
+const ready = beginLoadoutBattle(setup, ['aegis', 'chronos', 'ember'], {boss: 136, maxBoss: 136})
+const opening = {turn: 1, before: 136, life: ready.heroes.team.map(h => h.hp)}
+const step = resolveLoadoutTurn(setup, ready, keeper, opening)
+```
+
+Pri samostatnom porovnaní v druhom ťahu stáli Súčet hodnôt a Záložná kópia spolu 4 energie. Pri bežných 4 bodoch zasiahol Nadčas všetkých troch za 5. Pri odloženom bode zostala 1 energia a Keeper zasiahol iba Chronosa za 9. Záložná kópia v prvom prípade pokryla celý plošný útok, v druhom Chronos stratil 4 HP. Vyhnutie sa plošnému Nadčasu tak môže stáť zdravie.
+
+### Overenie a hranice
+
+Prešlo 17/17 nových skúšok vrátane 54 kontrol štítu pri rôznych držiteľoch, fázach a oslabeniach, ôsmich množín prevzatých odmien, obnovy cez JSON a súbehu s Hydrou a Meetingom. Po doplnení chýbajúcich závislostí testu B4 z rovnakého SHA do dočasnej kópie prešlo 8/8 skúšok fázy a úplná regresia 316/316 B6, 305/305 B1 až B4 s profilmi v21 aj tri kontroly kampane. Otvorená zostáva početnosť úspechov pri náhodnom doberaní a využitie neskorého bonusu. Načasovanie je pracovný návrh mimo klienta a živého balansu.
+
 ## B6.2a · Excel Hydra · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [fdf38c3baf5e957371dd07e3469c2ae17b30d82d](https://github.com/future255-top/office-nightmare/commit/fdf38c3baf5e957371dd07e3469c2ae17b30d82d). Pred úpravami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2a-fdf38c3b). Všetkých 29 miestnych súborov súhlasilo s GitHubom. Vstupných 283 testov prešlo.

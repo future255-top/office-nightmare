@@ -4,8 +4,12 @@ import {awardFragment, fragmentSlot} from './fragments.mjs'
 import {checkReturn} from './slots.mjs'
 import {checkParty, points} from '../b4/turn.mjs'
 import {hydraChallenges, evaluateHydra} from './hydra-challenges.mjs'
+import {keeperChallenges, evaluateKeeper} from './keeper-challenges.mjs'
 
-const rules = new Map([['hydra', {goals: hydraChallenges, evaluate: evaluateHydra}]])
+const rules = new Map([
+  ['hydra', {goals: hydraChallenges, evaluate: evaluateHydra}],
+  ['keeper', {goals: keeperChallenges, evaluate: evaluateKeeper}]
+])
 const owners = new Map([...rules].flatMap(([boss, rule]) => rule.goals.map(g => [g.id, boss])))
 const validId = id => typeof id === 'string' && id.length > 0 && id.trim() === id
 
@@ -121,4 +125,13 @@ export function hydraRewards(setup) {
   if (setup.challenges === undefined) return []
   const {claimed} = restoreChallenges(setup.ledger, setup.challenges)
   return hydraChallenges.map(g => g.id).filter(id => claimed.includes(id))
+}
+
+// Each claimed challenge unlocks one alternative date for the same point.
+// The simulator supplies the choice before battle, never on a card or turn.
+export function keeperTurns(ledger, saved) {
+  const {claimed} = restoreChallenges(ledger, saved)
+  if (!ledger.owned.includes('keeper')) return []
+  const turns = keeperChallenges.filter(goal => claimed.includes(goal.id)).map(goal => goal.turn)
+  return [1, ...turns.sort((a, b) => a - b)]
 }

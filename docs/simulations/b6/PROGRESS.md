@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.2b overené v simulátore
+
+Hotových je 6 z 30 dobrovoľných výziev. Aegis, Chronos a Ember v jednom [sedemťahovom boji](keeper-challenges.test.mjs) splnili Pred termínom, Bez nadčasov aj Zodpovedná osoba. Pri pevných rozdaniach stačili základné karty I a ulti Aegis bez fragmentov.
+
+[Pracovné odmeny](PROGRESS_2.0.md) odomknú voľbu načasovania jedného bodu energie. Presun z prvého na druhý ťah pri rovnakej dvojici kariet zabránil plošnému Nadčasu. Prešlo 17/17 nových skúšok, 316/316 B6, 305/305 B1 až B4 a tri kontroly kampane. Otvorená je užitočnosť jednotlivých termínov v celých kampaniach.
+
 ## 31. 12. 2026 · B6.2a overené v simulátore
 
 Hotové sú 3 z 30 dobrovoľných výziev. Aegis, Chronos a Ember v jednom [päťťahovom boji](hydra-challenges.test.mjs) splnili Bez straty kolegu, Chyba odstránená aj Dokonalá obrana. Použili základné karty I a pevné rozdania bez fragmentov. Ďalší test doplnil pri návrate dve chýbajúce výzvy bez druhého fragmentu.
@@ -148,4 +154,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.2b · Deadline Keeper.** Dopracovať a otestovať výzvy Pred termínom, Bez nadčasov a Zodpovedná osoba. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.2c · Inbox Overlord.** Navrhnúť a otestovať tri výzvy podľa príbehu a mechaník tretieho bossa. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
