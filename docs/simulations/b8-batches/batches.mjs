@@ -17,7 +17,7 @@ export function planRange(first, last, size) {
 }
 
 // Recompute derived data at the boundary, including for a plan read from JSON.
-function checkedPlan(plan) {
+export function checkedPlan(plan) {
   const valid = planRange(plan.first, plan.last, plan.size)
   if (valid.count !== plan.count) throw new RangeError('Invalid part count')
   return valid
@@ -36,7 +36,7 @@ export function* parts(plan, {reverse = false} = {}) {
   }
 }
 
-function indexOfPart(plan, {first, last}) {
+export function indexOfPart(plan, {first, last}) {
   validateRange(first, last)
   const label = first + '..' + last
   if (first < plan.first || last > plan.last) throw new RangeError('Outside plan: ' + label)

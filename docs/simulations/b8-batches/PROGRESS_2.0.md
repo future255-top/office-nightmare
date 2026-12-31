@@ -1,5 +1,61 @@
 # B8 · Overenie dávok
 
+## 31. 12. 2026 · D2 · Bezpečná obnova dávok
+
+Vstup [d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) a [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-batches-before-d2-d6a0e11b) mali pred úpravou rovnaké SHA. S touto revíziou sa zhodovalo všetkých 235 súborov pracovnej kópie pre testy. Zmeny patria výlučne do `docs/simulations/b8-batches/`.
+
+### Uloženie a obnova
+
+1. [openMeasurement](checkpoints.mjs) vyžaduje existujúci vyhradený dočasný priečinok so zadanou absolútnou cestou mimo zdrojov, identifikátor merania a plán D1. Prvé otvorenie potvrdí `measurement.json`. Na obnovenie použi tú istú cestu, identifikátor, rozsah aj veľkosť časti. Pre nový plán vyber nový priečinok.
+2. Každý súbor `part-PRVÉ-POSLEDNÉ.json` obsahuje vlastnú identitu merania, rozsah časti a úplné riadky B8. Formát `B8/D2/1` zahŕňa pravidlá `B7.1a/hydra/v21/1`, záchranu `elixir`, šesť identifikátorov a verzií z [players](../b8/run.mjs), identifikátor merania a plán. SHA-256 sa počíta z UTF-8 zápisu `JSON.stringify(data)`. Obálka obsahuje `data` a `sha256`. Formát vyžaduje presný zápis JSON s koncovým znakom nového riadka.
+3. `save(part, rows)` overí serializované údaje. Zápis prebehne do nového súboru v rovnakom priečinku. Po synchronizácii dát vytvorí pevný odkaz s cieľovým názvom a synchronizuje priečinok. Prvé potvrdenie vráti `true`, opakovaný zhodný import `false`. Iný obsah pod rovnakým názvom vyvolá chybu. Súbor sa neprepisuje.
+4. `load(part)` vráti `null` iba pri chýbajúcej časti. [Overenie](records.mjs) vyžaduje správne poradie rozdaní, presnú množinu stratégií, verzie, záchranu aj platné akcie s cieľmi. [replayHydra](../b7-hydra.mjs) musí dôjsť do konečného stavu. Porovnáva sa úvodná ruka, výsledok, počet ťahov, HP trojice pred obnovou a HP Hydry. Zhodný kontrolný súčet sám osebe nestačí.
+5. `resume()` vydáva po jednej časti objekty `{part, rows, reused}`. Pri chýbajúcej časti spustí D1 a výsledok potvrdí pred odovzdaním. Overená časť používa uložené rozhodnutia bez opätovného plánovania stratégie. Pri chybe obnova zastane na konkrétnej časti alebo stratégii a rozdaní. Záznam chyby sa nezapočíta ako prehra.
+
+### Overený príklad
+
+V Bash s Node.js 24.24.0 z koreňa repozitára. Na opakované otvorenie zachovaj pôvodné `B8_TMP`. Nové spustenie `mktemp` začne od nuly.
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+export B8_TMP="$(mktemp -d)"
+node --input-type=module - <<'JS'
+import {planRange, checkCoverage} from './docs/simulations/b8-batches/batches.mjs'
+import {openMeasurement} from './docs/simulations/b8-batches/checkpoints.mjs'
+const config = {directory: process.env.B8_TMP, id: 'hydra-d2', plan: planRange(45, 49, 2)}
+const partial = openMeasurement(config).resume()
+console.log(partial.next().value.part)
+partial.return()
+const store = openMeasurement(config)
+function* completed() {
+  for (const {part, reused} of store.resume({reverse: true})) {
+    console.log(part, reused)
+    yield part
+  }
+}
+console.log(checkCoverage(store.plan, completed()))
+JS
+```
+
+Prvá časť 45–46 zostala pri obnove zachovaná. V opačnom poradí pribudli 49 a 47–48, potom sa načítala 45–46 s príznakom `reused`. Pokrytie bolo 3 časti, 5 rozdaní a 30 bojov.
+
+### Testy a medze
+
+[Skúšky D2](checkpoints.test.mjs) ukončili samostatný proces tesne pred vytvorením pevného odkazu aj tesne po ňom. V prvom prípade sa časť vypočítala znova, v druhom sa overila a použila. Simulovaný krátky zápis nezmenil dobrý súbor. Overili sa aj neplatné cesty, cudzie súbory, opakovaný import, nesúlad verzií, skrátený JSON a zmeny HP či histórie s nanovo vypočítaným kontrolným súčtom.
+
+Doplnková skúška spustila dva procesy na 1–100 po siedmich v opačných smeroch nad jedným priečinkom. Každá z 15 častí sa potvrdila raz. Tretí prechod použil všetkých 15 častí. Všetkých 600 záznamov sa presne zhodovalo s `runPairs(deals)`.
+
+| Kontrola podľa [zadania](README.md) | Výsledok |
+|---|---|
+| D1 a D2 | 23/23, z toho 12 nových |
+| Audit Hydry | 36 kontrolných a 600 samostatných bojov, 1 500 porovnaní, 315 zhôd dĺžky, HP kratšieho boja 371 / 29 / 785 |
+| Spoločná sada vrátane miestnych testov | 493/493 bez preskočených testov |
+| Kampaň | Prešlo 7 trás, 108 variantov prvej voľby, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Obnova predpokladá zachovaný dočasný priečinok a lokálny súborový systém podporujúci pevné odkazy a synchronizáciu priečinka. Testovalo sa prerušenie procesu na Linuxe. Výpadok napájania a sieťové disky sa neoverovali. Po páde môžu zostať nepotvrdené súbory `.pending-*`, ktoré sa do výsledkov nečítajú ani automaticky nemažú. Súbežné procesy môžu rovnaký boj vypočítať viackrát, potvrdený výsledok zostáva jeden.
+
+Kontrolný súčet slúži na odhalenie poškodenia. Pôvod údajov sa nepodpisuje. Pri obnove sa prehrávajú akcie, samotná voľba stratégie a jej výpočtové náklady sa znovu neurčujú. Ďalší krok je [D3](BACKLOG.md).
+
 ## 31. 12. 2026 · D1 · Rozdelenie a pokrytie
 
 Na vetve `b8-batches` obsahoval pridelený priečinok iba [zadanie](README.md). Vstup [47585eb3701aa9f4c60a5b02537614f8f98918bd](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd) a [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-batches-before-d1-47585eb3) mali pred úpravou rovnaké SHA. Všetkých 229 súborov samostatnej pracovnej kópie pre testy sa zhodovalo s touto revíziou.

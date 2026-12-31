@@ -3,7 +3,7 @@
 Podľa [zadania](README.md) zostáva rozsah obmedzený na syntetické súboje Hydry so záchranou `elixir`.
 
 - [x] **D1** Postupný plán, spracovanie jednej časti a presné pokrytie rozdaní. [Výsledky](PROGRESS_2.0.md).
-- [ ] **D2** Samostatné potvrdenie každej časti v explicitne zvolenom dočasnom priečinku mimo zdrojov. Overiť formát, pravidlá, stratégie, záchranu, identitu merania, rozsah, kontrolný súčet, skutočné rozdania a prehratie cez B7. Otestovať prerušenia pred i po potvrdení, skrátený JSON, zmenené HP, opakovaný import a rozdielne verzie. Chybnú časť ohlásiť, cudzie dáta neprepísať.
+- [x] **D2** Potvrdenie častí a obnova s overením identity, obsahu a prehratia B7. Otestované prerušenia, poškodený obsah, verzie a opakovaný import. [Výsledky](PROGRESS_2.0.md).
 - [ ] **D3** Postupný súhrn overených častí aj po obnove. Porovnať celú dávku 1–100 s pôvodným B8 vrátane 15 dvojíc, kontrolné rozdania držať oddelene. Otestovať umelé prehry, remízy a nedokončené boje. Zmerať čas a pamäť na 10 001–10 200. Pripraviť `ODOVZDANIE.md`, overené SHA a správu pre hlavného agenta.
 
 ## Otvorené otázky

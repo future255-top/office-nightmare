@@ -1,5 +1,15 @@
 # B8 · Dávky simulácií
 
+## 31. 12. 2026 · D2 overený v simulátore
+
+[Obnova](checkpoints.mjs) spracuje chýbajúce časti. Pri uložených častiach najprv skontroluje údaje a cez B7 prehrá každé rozhodnutie. Pri nesúlade sa zastaví a súbor ponechá na kontrolu.
+
+Na 100 rozdaniach s dvoma súbežnými procesmi bolo potvrdených 15 jedinečných častí. Obnova znovu použila všetkých 15 a zhodovalo sa 600/600 bojov s priamym volaním B8. Prešlo 23/23 miestnych a 493/493 spoločných testov vrátane miestnych, audit Hydry aj kampaň.
+
+[Postup a limity](PROGRESS_2.0.md) · [Testy prerušenia](checkpoints.test.mjs) · [Ďalší krok](BACKLOG.md)
+
+Nasleduje **D3** so súhrnom po častiach, porovnaním proti B8, meraním času a pamäte a odovzdaním hlavnému agentovi. B8.1 a B8.2 ostávajú otvorené.
+
 ## 31. 12. 2026 · D1 overený v pamäti
 
 [Plán, spracovanie a kontrola pokrytia](batches.mjs) používajú pôvodný simulátor B8 pre Hydru. Každé rozdanie zostáva v jednej časti so všetkými šiestimi stratégiami. Pri piatich veľkostiach dávky v oboch smeroch sa všetkých 6 000 behov zhodovalo so 600 referenčnými bojmi.
