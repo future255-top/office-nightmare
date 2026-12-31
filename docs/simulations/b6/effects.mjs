@@ -8,7 +8,7 @@ const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').ma
 
 function equippedId(ledger) {
   const {equipped} = fragmentSlot(ledger)
-  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas'].includes(equipped)) {
+  if (![null, 'keeper', 'hydra', 'inbox', 'dashboard', 'query', 'sas', 'meeting'].includes(equipped)) {
     throw new RangeError('Fragment effect not modelled yet')
   }
   return equipped
@@ -47,7 +47,7 @@ function checkBattle(ledger, {heroes, fragment}) {
     throw new RangeError('Mismatched fragment, campaign or turn')
   }
   const used = fragment.triggeredAt
-  const priorImpact = (id === 'hydra' || id === 'sas') &&
+  const priorImpact = (id === 'hydra' || id === 'sas' || id === 'meeting') &&
     Number.isSafeInteger(used) && used > 0 && used < fragment.turn
   const firstSwap = id === 'inbox' && used === 1
   const priorAction = (id === 'dashboard' || id === 'query') &&
@@ -164,10 +164,7 @@ function exchangeStatus(ledger, {heroes, fragment}, request) {
   return request.confirmed ? 'exchanged' : 'preview'
 }
 
-// Check the current hand again on confirmation. A preview never names the
-// incoming card. A one-for-one exchange is neither a cast nor an extra draw.
-export function exchangeInboxCard(ledger, battle, request) {
-  checkBattle(ledger, battle)
+function checkCardRequest(request) {
   if (!request || typeof request !== 'object' || Array.isArray(request) ||
       !['campaignId', 'key', 'confirmed'].every(field => Object.hasOwn(request, field)) ||
       typeof request.campaignId !== 'string' || !request.campaignId ||
@@ -175,6 +172,13 @@ export function exchangeInboxCard(ledger, battle, request) {
       typeof request.key !== 'string' || !request.key.trim() || typeof request.confirmed !== 'boolean') {
     throw new RangeError('Expected campaignId, card key and confirmation')
   }
+}
+
+// Check the current hand again on confirmation. A preview never names the
+// incoming card. A one-for-one exchange is neither a cast nor an extra draw.
+export function exchangeInboxCard(ledger, battle, request) {
+  checkBattle(ledger, battle)
+  checkCardRequest(request)
   const reason = exchangeStatus(ledger, battle, request)
   const step = {...structuredClone(battle), activation: null, reason}
   if (reason !== 'exchanged') return step
@@ -188,6 +192,54 @@ export function exchangeInboxCard(ledger, battle, request) {
   fragment.triggeredAt = heroes.turn
   step.activation = {id: fragment.id, turn: heroes.turn, outgoing, incoming}
   return step
+}
+
+// B6.1h · Choose an unplayed card before seeing the boss response or deal.
+// The request belongs to this turn even if the same key is dealt again.
+function meetingStatus(ledger, {heroes, fragment}, request) {
+  checkCardRequest(request)
+  if (!Object.hasOwn(request, 'turn') || !Number.isSafeInteger(request.turn) || request.turn < 1) {
+    throw new RangeError('Expected the turn of the card choice')
+  }
+  if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
+  if (fragment.id !== 'meeting') return 'not-equipped'
+  if (request.turn !== heroes.turn) return 'stale-turn'
+  if (!heroes.boss || !heroes.team.some(h => h.hp > 0)) return 'finished'
+  if (fragment.triggeredAt !== null) return 'already-used'
+  checkDeal(heroes)
+  if (!heroes.hand.includes(request.key)) return 'not-in-hand'
+  return request.confirmed ? 'confirmed' : 'preview'
+}
+
+// B7 supplies the ordinary opening deal for survivors. The selected key may
+// have been reserved outside that deal or already be in the hand or pile.
+// Keep every other key in order. Only later draws may reach the B3 cap of 7.
+const openingSize = 5
+function carryCard({hand, pile}, key) {
+  const source = hand.includes(key) ? hand : pile
+  const index = source.indexOf(key)
+  if (index >= 0) source.splice(index, 1)
+  hand.unshift(key)
+  if (hand.length > openingSize) pile.unshift(hand.pop())
+}
+
+// Use instead of resolveFragmentTurn for a requested carry. Only a non-null
+// step has advanced combat. No pending selection is needed in a saved game.
+export function resolveMeetingTurn(ledger, battle, model, opening, request, effects = {}, next = {}) {
+  checkBattle(ledger, battle)
+  const reason = meetingStatus(ledger, battle, request)
+  if (reason !== 'confirmed') return {reason, step: null}
+  if (!Array.isArray(next.hand ?? []) || !Array.isArray(next.pile ?? []) ||
+      next.hand?.length > openingSize) throw new RangeError('Invalid opening deal')
+  const step = resolveFragmentTurn(ledger, battle, model, opening, effects, next)
+  if (!step.opening) return {reason: 'finished', step}
+  const {key, turn} = request
+  const owner = cardOwner.get(key)
+  if (!step.heroes.team.some(h => h.id === owner && h.hp > 0)) return {reason: 'owner-fell', step}
+  carryCard(step.heroes, key)
+  step.fragment.triggeredAt = turn
+  step.activation = {id: 'meeting', turn, key}
+  return {reason: 'carried', step}
 }
 
 // B4 normally finishes boss-specific bookkeeping before returning to B3.

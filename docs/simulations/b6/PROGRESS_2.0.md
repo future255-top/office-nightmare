@@ -1,5 +1,54 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1h · Meeting Puppeteer · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [9cbaa15a633e3a03ef6b468c40715ac41d338592](https://github.com/future255-top/office-nightmare/commit/9cbaa15a633e3a03ef6b468c40715ac41d338592). Pred úpravou vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1h-9cbaa15a). Dvanásť miestnych súborov súhlasilo s GitHubom. Vstupných 82 testov B6 prešlo.
+
+### Pracovné pravidlá prenosu
+
+[Zadanie](../../BALANS_2.0.md#fragmenty-a-výzvy) určuje prenos jednej karty do nasledujúceho ťahu. Pre simulátor volíme jeden úspešný prenos za súboj. Na konci ľubovoľného ťahu si hráč vyberie nezahranú kartu zo súčasnej ruky, aj siedmu alebo práve dobratú. Výber je dobrovoľný a predchádza odhaleniu nového rozdania.
+
+- Karta obsadí prvé z najviac piatich miest. Ak by sa rozdala aj bez fragmentu, presunie sa dopredu a využitie sa započíta. Pri plnej ruke sa vytlačená karta stane vrchnou kartou balíka. Ostatné karty si zachovajú vzájomné poradie.
+- Prenos nespotrebuje energiu, nenabije ulti, nespustí pasívne dobratie Oracle ani sa nezaráta ako hlas na porade. Dočasná zľava Oracle vyprší. Ďalšie dobratia v ťahu majú pôvodný limit sedem.
+- Ak vlastník padne, pokračuje bežné rozdanie pre preživších. Ak boj skončí, ďalšie rozdanie nevznikne. V oboch prípadoch ostane fragment nepoužitý.
+
+### Jedno ukončenie ťahu v B7
+
+Bez výberu použi `resolveFragmentTurn`. Pri výbere volaj iba [resolveMeetingTurn](effects.mjs). Náhľad s `confirmed: false`, zastaraná požiadavka alebo neplatná voľba vrátia dôvod a `step: null`. Takýto výsledok stav nemení. Pri potvrdení sa karta znova overí. Ak existuje `step`, ulož ho aj pri dôvodoch `owner-fell` a `finished`. Odpoveď bossa už prebehla. Po obnove rešpektuj `fragment.triggeredAt` a uložené poradie kariet.
+
+B7 dodáva v `next` bežnú ruku a poradie doberania pre preživších podľa B3. Prenášaný kľúč sa v nich môže nachádzať najviac raz. Ak chýba, musí ho B7 držať bokom mimo odhodených kariet. Po prenose používaj vrátené `heroes.hand` a `heroes.pile`. Pre Inbox a Hallucination z nich zostav pôvodné rozdanie pred úpravami bossa. Pri Query vyhodnoť [DELETE](../b4/query.mjs) nad novým poradím. Oddelenú kôpku odhodených kariet a miešanie spravuje B7.
+
+```js
+import * as hydra from '../b4/hydra.mjs'
+import {beginFragmentBattle, resolveMeetingTurn} from './effects.mjs'
+
+const ledger = {
+  campaignId: 'run-1', equipped: 'meeting',
+  owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting']
+}
+const ready = beginFragmentBattle(ledger, ['aegis', 'chronos', 'ember'], {
+  hand: ['a', 'g', 'w', 'v', 'h'], pile: ['d', 'r', 'u', 'p']
+})
+const opening = {turn: 1, before: 80, life: ready.heroes.team.map(h => h.hp)}
+const request = {campaignId: 'run-1', turn: 1, key: 'g', confirmed: true}
+const next = {hand: ['v', 'd', 'w', 'a', 'p'], pile: ['r', 'h', 'g', 'u']}
+const {reason, step} = resolveMeetingTurn(ledger, ready, hydra, opening, request, {}, next)
+// Karta g obsadí prvé miesto. Ďalšie dobratie prinesie p.
+```
+
+### Skúšky B6.1h
+
+Node.js v24.24.0, Bash. Prebehli `node --test docs/simulations/b6/meeting.test.mjs` aj všetky [predpísané príkazy](README.md).
+
+| Kontrola | Výsledok |
+|---|---|
+| [Meeting](meeting.test.mjs) a celý B6 | 13/13 nových, spolu 95/95 bez preskočených testov. |
+| Deväť kariet | 22 230/22 230 prípadov. Každá podmnožina veľkosti 1 až 7 a každý výber z nej dali spolu 2 223 volieb. Pre každú sme skúsili deväť pozícií karty a odloženie bokom pri pevnom poradí ostatných kariet. |
+| B1 až B4 s názvami v21 | 305/305 bez preskočených testov. |
+| Pôvodná kampaň | Prešli tri kontroly vrátane Q0.1 a Q0.2. |
+
+**Otvorené pre balans.** V skúške DELETE sa karta `p` presunula z posledného miesta na prvé. Query odložil kartu `a` a hráčovi ostali štyri karty. Pri meraní obťažnosti preveriť taktickú hodnotu prvého miesta aj limit jedného prenosu za súboj. Skúšky používajú riadené vstupy bez B5.
+
 ## B6.1g · SAS Necromancer · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [ec02b65a603ce11823c7a34d616ebfa2db8f7c42](https://github.com/future255-top/office-nightmare/commit/ec02b65a603ce11823c7a34d616ebfa2db8f7c42). Pred úpravou vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1g-ec02b65a). Jedenásť miestnych súborov súhlasilo s GitHubom. Vstupných 69 testov B6 prešlo.

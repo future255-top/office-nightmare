@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1h
+
+- [Meeting Puppeteer](effects.mjs) umožní prenos karty pri potvrdenom ukončení ťahu. Náhľad neodhalí ďalšie rozdanie. Fragment sa spotrebuje iba pri úspechu.
+- [Trinásť nových testov](meeting.test.mjs) vrátane 22 230 kombinácií výberu a poradia kariet. [Kontrola nepodporovaného fragmentu](effects.test.mjs) teraz používa Auditora.
+- [Príklad pre B7](PROGRESS_2.0.md) vysvetľuje miesto karty, poradie doberania aj obnovu. Modely B4, klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1g
 
 - [Fragment SAS Necromancera](effects.mjs) skracuje prvý nový postih o ťah. Zachová prvú dávku Opakovaného výpočtu aj prípadné ďalšie zdraženie karty. Pri obnove sa riadi uloženým ťahom aktivácie.
