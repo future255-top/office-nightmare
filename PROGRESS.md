@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3c1 · Predpoveď odpovede bossa
+
+[Simulátor](docs/AUDIT_21.md#b73c1--predpoveď-odpovede-bossa) · Simulátor porovná okamžitý koniec ťahu s jednou ďalšou akciou. Oddelí škodu pri zásahu, zdravie po liečení a cenu nasledujúceho ťahu.
+
+V 6 966 behoch sa všetkých 20 898 predpovedí zhodovalo s odpoveďou bossa. Prešlo 679/679 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## 2026-12-31 · B7.3b1 · Náhľad cieľov
 
 [Simulátor](docs/AUDIT_21.md#b73b1--náhľad-cieľov) · Pred zahraním karty možno porovnať následky pre bossa, Filter a DAX bez minutia energie a bez odkrytia budúcich kariet.

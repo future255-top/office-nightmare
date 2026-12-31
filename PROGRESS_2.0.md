@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3c1 · Predpoveď odpovede bossa
+
+[Východisko 11626d65](https://github.com/future255-top/office-nightmare/commit/11626d6599e07067cd11977e82f3f00b8711727a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73c1-forecast-11626d65) · [Kontrola](docs/AUDIT_21.md#b73c1--predpoveď-odpovede-bossa)
+
+- Simulátor porovná okamžitý koniec ťahu s jednou ďalšou akciou. Oddelí škodu pri zásahu, zdravie po liečení a cenu nasledujúceho ťahu.
+- V 6 966 behoch sa všetkých 20 898 predpovedí zhodovalo s odpoveďou bossa. Prešlo 679/679 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Aktívny plán ostáva 16/52. Ďalší krok určuje [B7](BACKLOG.md#b7). Testy v Node.js, bez zmien hráčskeho profilu a bez nasadenia.
+
 ## 2026-12-31 · B7.3b1 · Náhľad cieľov
 
 [Východisko 26b9992b](https://github.com/future255-top/office-nightmare/commit/26b9992b0d9a413aa90d9dabf783be47925ae008) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73b1-preview-26b9992b) · [Kontrola](docs/AUDIT_21.md#b73b1--náhľad-cieľov)

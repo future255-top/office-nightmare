@@ -17,11 +17,15 @@ export function previewDashboard(s,move){
 
 // Support, scry and single-purpose effects never offer three enemy targets.
 // An unavailable card or ultimate produces no actionable choices.
-export function dashboardTargets(s,key){
+export function dashboardTargetMoves(s,key){
  if(s.outcome!=='active'||typeof key!=='string'||!canAim(s,key))return []
  const h=s.heroes
  if(/^![012]$/.test(key)){
   if(!canUseUltimate(h,h.team[Number(key[1])].id))return []
  }else if(!h.hand.includes(key)||cardCost(h,key)>h.energy)return []
- return dashboardIntent(s).playerTargets.map(id=>previewDashboard(s,[key,id]))
+ return dashboardIntent(s).playerTargets.map(id=>[key,id])
+}
+
+export function dashboardTargets(s,key){
+ return dashboardTargetMoves(s,key).map(move=>previewDashboard(s,move))
 }

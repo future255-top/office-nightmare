@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3c1 · Predpoveď odpovede bossa
+
+- Simulátor porovná okamžitý koniec ťahu s jednou ďalšou akciou. Oddelí škodu pri zásahu, zdravie po liečení a cenu nasledujúceho ťahu.
+- [Overenie](docs/AUDIT_21.md#b73c1--predpoveď-odpovede-bossa) · V 6 966 behoch sa všetkých 20 898 predpovedí zhodovalo s odpoveďou bossa. Bez nasadenia.
+
 ## 2026-12-31 · B7.3b1 · Náhľad cieľov
 
 - Pred zahraním karty možno porovnať následky pre bossa, Filter a DAX bez minutia energie a bez odkrytia budúcich kariet.

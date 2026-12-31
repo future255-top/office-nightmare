@@ -102,6 +102,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.3c · Prvý cyklus útokov](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov) po troch odpovediach Dashboard Colossa zachová preživších, poradie kariet a stav kryštálov do štvrtej ruky.
 
+[B7.3c1 · Predpoveď odpovede bossa](docs/AUDIT_21.md#b73c1--predpoveď-odpovede-bossa) · Simulátor porovná okamžitý koniec ťahu s jednou ďalšou akciou. Oddelí škodu pri zásahu, zdravie po liečení a cenu nasledujúceho ťahu.
+
 **Ďalej B7.3d · Druhá fáza a celý boj.** Pokračovať od štvrtej ruky až po výsledok. Skontrolovať hranicu 60 HP aj potlačenie prvého bonusu kombinácie a zachovať staršie verzie záznamov.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

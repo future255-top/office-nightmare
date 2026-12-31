@@ -990,6 +990,24 @@ node --test docs/simulations/b7-dashboard-preview.test.mjs
 node docs/simulations/b7-dashboard-preview-check.mjs
 ```
 
+## B7.3c1 · Predpoveď odpovede bossa
+
+[Výpočet](simulations/b7-dashboard-forecast.mjs) · [Testy](simulations/b7-dashboard-forecast.test.mjs) · [Kontrola](simulations/b7-dashboard-forecast-check.mjs)
+
+V prvom cykle Dashboard Colossa vyhodnotí `forecastDashboard(state,move)` jednu konkrétnu akciu a ukončenie ťahu. Bez akcie vyhodnotí iba odpoveď bossa. `compareDashboardTargets(state,key)` porovná každú dostupnú voľbu s okamžitým ukončením ťahu. Rozdiel HP sa počíta po liečení, kladné číslo znamená výhodu pre tím. Na úvodnej ruke v teste spôsobí útok `a` bossovi 6 škody alebo rozbitím Filtra ušetrí Aegis 6 HP. Budúca ruka a údaje balíčka zostávajú skryté.
+
+Na 2 322 vstupoch a troch poradiach cieľov sme pred poslednou akciou predpovedali odpoveď. Samostatný výpočet zo stavu pred útokom overil ciele, horenie, blok, odrazy a stratu HP. Výsledok po uzdravení, oprave a zaplatení dlhu sme porovnali so skutočným ukončením ťahu v B7. Zo všetkých odpovedí bolo 6 966 plošných, pri 15 083 pomohol štít a pri 5 406 nasledovalo liečenie. Kryštál sa opravil 1 078-krát a obnova sa prerušila 3 566-krát. Kategórie sa prekrývajú.
+
+Ide o rovnaké postupy ako v B7.3c. Samostatné testy s pripravenými hraničnými stavmi overili aj porážku, smrteľný zásah, smrteľné horenie a hranicu fázy pri 60 HP. Z týchto skúšok sa nedá určiť úspešnosť stratégií v celom boji.
+
+V 6 966 behoch sa všetkých 20 898 predpovedí zhodovalo s odpoveďou bossa. Prešlo 679/679 testov simulátora, 198/198 testov hry a tri kontroly kampane. Výsledky sa týkajú simulátora. Hrateľná verzia ostáva bez zmien.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-dashboard-forecast.test.mjs
+node docs/simulations/b7-dashboard-forecast-check.mjs
+```
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
