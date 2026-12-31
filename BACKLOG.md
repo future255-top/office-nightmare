@@ -212,6 +212,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.9d · Celý súboj s Corporate Nightmare](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare) pri prechode na 96 HP alebo menej otvorí Druhé dvere a po obrane začne nový cyklus Ľudskou chybou.
 
+[B7.9c1 · Posledná energia a Ochranný protokol](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol) · Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami.
+
 **Ďalej B7.9e · Opakovanie finále.** Overiť opakovanie, zmenu zostavy, návrat z deviatich výziev a ochranu potvrdenia obrany.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

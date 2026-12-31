@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9c1 · Posledná energia a Ochranný protokol
+
+Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami. [Podrobnosti](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol)
+
+Prešlo 189/189 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.9e](BACKLOG.md#b7).
+
 ## 2027-01-01 · B7.9d · Celý súboj s Corporate Nightmare
 
 [Simulátor](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare) pri prechode na 96 HP alebo menej otvorí Druhé dvere a po obrane začne nový cyklus Ľudskou chybou.

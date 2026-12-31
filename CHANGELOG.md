@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9c1 · Posledná energia a Ochranný protokol
+
+- Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami.
+- [Kontrola](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol) · Prešlo 189/189 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9d · Celý súboj s Corporate Nightmare
 
 - Pri dverách možno zvoliť tím alebo jedného živého obrancu. Obe možnosti vyžadujú potvrdenie, pokiaľ boss nepadne skôr.

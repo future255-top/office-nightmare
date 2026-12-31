@@ -1819,6 +1819,20 @@ V osobitnom priebehu mali Aegis aj boss v 29. ťahu po 7 HP. Koniec ťahu znamen
 
 V 2 372 súbojoch sme overili 1 902 prechodov do druhej fázy a 36 obnovení. Prešlo 904/904 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.9c1 · Posledná energia a Ochranný protokol
+
+Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami.
+
+[Rozhodnutia](simulations/b7-corporate-tactics.mjs) · [Testy](simulations/b7-corporate-tactics.test.mjs) · [Dávka](simulations/b7-corporate-tactics-check.mjs)
+
+`compareRisk` porovná ukončenie ťahu s každou dostupnou akciou. `protocolOptions` oddelí prerušenie od výhry, započíta jednu dávku horenia a nevyužíva skryté karty z budúceho doberania. Keď stačí okamžité ukončenie, ďalšie akcie už nehľadá.
+
+Na rozdaní 47 po presmerovaní na Aegis, útoku Volt a ukončení prvého ťahu nasledujú `d` a `Volt-1`. Pri ponechaní jednej energie stratí Volt 14 HP. Po štíte na Aegis stratia Oracle a Volt po 8 HP a ďalší bonus KPI stúpne na 2. V nasledujúcom ťahu dokáže Volt prerušiť protokol pomocou ulti alebo dvojice `Volt-0` a `Volt-1` v oboch poradiach.
+
+`node docs/simulations/b7-corporate-tactics-check.mjs` preveril 5 461 volieb pri Prepočte rizika, vrátane 1 056 prechodov na plošný útok. Pri 250 protokoloch preveril 14 834 postupov. V 38 prípadoch stačila jediná akcia, v 115 bola potrebná dvojica a v 97 sa prerušenie v danom rozsahu nenašlo.
+
+Prešlo 189/189 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

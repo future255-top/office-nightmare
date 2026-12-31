@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9c1 · Posledná energia a Ochranný protokol
+
+[Východisko c8fabd65](https://github.com/future255-top/office-nightmare/commit/c8fabd65cc7f266a7c79df117ecd481cbad816b6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79c1-corporate-c8fabd65) · [Audit](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol)
+
+- Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami.
+- Prešlo 189/189 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9e](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B7.9d · Celý súboj s Corporate Nightmare
 
 [Východisko a7c74e94](https://github.com/future255-top/office-nightmare/commit/a7c74e94730fedd8aa73231e9f6bf1b2b8b11f72) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79d-corporate-a7c74e94) · [Pravidlá](docs/BALANS_2.0.md#b79d) · [Audit](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare)
