@@ -1,5 +1,17 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B3.2 · Výber zostáv a uzavretie B3
+
+[Záloha pred B3.2](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b3-2-80b9a5a) · [B3.1](https://github.com/future255-top/office-nightmare/commit/80b9a5ad5c1cf076babd6d5dbb121baa398a389a) · [Model](docs/simulations/b3-parties.mjs) · [Testy](docs/simulations/b3-parties.test.mjs) · [Pravidlá](docs/BALANS_2.0.md#b32)
+
+**Kontrola.** Všetkých 45 dvojíc a 120 trojíc prešlo v 810 poradiach. V každom poradí sme samostatne preverili každú voľbu ulti na kópii vstupného stavu. Z toho vyšlo 2 340 použití v úplných zostavách a 4 500 po jednom páde. Výber zohľadňuje odomknutie, režim v21, aktuálne HP, staršie zranenie a posledné vyradenie. Prešlo všetkých 49 porovnaní pred Keeperom. Model neprideľuje odmenu ani neúčtuje návrat.
+
+**Posun oproti [B2.3](CURRENT_STATE.md#rozsah-k-31-12-2026-po-b23).** V simulátore pribudlo 10 pasívok a 10 ulti s pravidlami. Dokončené úlohy celého plánu 8 → 10 z 50, samotný model 5 → 7 z 20. Q0 zostáva 3/3 a Q1–Q14 zostávajú 0/27. Hrateľný rozsah sa nemení. Živý balans a vyváženie celej kampane sú samostatné otázky.
+
+**Testy.** 7/7 B3.2, 39/39 celý B3, 75/75 B1–B3, 198/198 testov hry a `node v2/campaign/test.mjs` vrátane rozdania 47. [B4.1a · Hydra](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb) je samostatný výsledok na `b4-bosses`. Rozdiel voči spoločnému základu obsahoval len šesť súborov v priečinku B4. Nezávisle zopakovaných 19/19 testov Hydry mimo tejto vetvy, bez zlúčenia.
+
+**Ďalej.** Vedľajší chat má pridelený B4.1b. Hlavný chat pripraví kontrolné rozdania na pôvodných pravidlách v21 bez zásahu do priečinka B4. Spoločné vyhodnotenie B4.2 nasleduje po B4.1.
+
 ## 2026-12-31 · B3.1 · Poradie a limity schopností
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b3-1-91f8ebc) · [Pravidlá](docs/BALANS_2.0.md#b31) · [Skúšky](docs/simulations/b3-abilities.test.mjs) · [Porovnanie s v21](docs/simulations/b3-v21.test.mjs)

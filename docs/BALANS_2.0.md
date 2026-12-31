@@ -31,7 +31,7 @@ Kontrola [b1-heroes.test.mjs](simulations/b1-heroes.test.mjs) vyžaduje desať j
 
 ### B1.2 · trasy a prípustné zostavy
 
-[Simulátor trás](simulations/b1-routes.mjs) oddeľuje poradie prvej voľby od hráčskeho klienta. Pre každého zo siedmich hrdinov vytvorí vlastnú trasu s rovnakou sadou rezerv, ale s vybraným hrdinom na prvom mieste. `unlockedFor(route, rescueCount)` vracia základnú trojicu a presný prefix trasy; teda 3 hrdinovia pred záchranou, 4 po prvej a 10 po siedmej. `validParties` potom vypočíta len trojice z dostupného rosteru s kladným maximálnym zdravím. Aktuálne zranenia pri výbere zostavy zostávajú na B3.2.
+[Simulátor trás](simulations/b1-routes.mjs) oddeľuje poradie prvej voľby od hráčskeho klienta. Pre každého zo siedmich hrdinov vytvorí vlastnú trasu s rovnakou sadou rezerv, ale s vybraným hrdinom na prvom mieste. `unlockedFor(route, rescueCount)` vracia základnú trojicu a presný prefix trasy; teda 3 hrdinovia pred záchranou, 4 po prvej a 10 po siedmej. `validParties` potom vypočíta len trojice z dostupného rosteru s kladným maximálnym zdravím. Aktuálne zranenia pri výbere zostavy kontroluje [B3.2](#b32).
 
 Kontrola [b1-routes.test.mjs](simulations/b1-routes.test.mjs) prechádza všetkých sedem trás, ich jedinečnosť, rast rosteru pri každom kroku a počet všetkých zdravím prípustných trojíc. Ide o matematický model pre B1–B10; živé hodnoty, uloženia a zobrazená dostupnosť postáv sa týmto krokom nemenia. Hypotetické zdravie šiestich rezerv ostáva označené `provisional`.
 
@@ -85,6 +85,20 @@ Veštba v profile Oracle stojí 1 energiu. Putá pri kliatbe štít obídu a pon
 | Nox | +2 k prvému zásahu v ťahu, pred ktorým boss nemá štít, vrátane ulti | Cez štít za 15, pod polovicou HP pred úderom za 20. Kontrola pasívky prebehne pred zásahom. |
 
 Štyri hrateľné sady porovnávajú [testy s v21](simulations/b3-v21.test.mjs). Zostávajúcich šesť je označených ako pracovný návrh. Pri rovnosti rozhoduje poradie v zostave. Automatický cieľ určuje aktuálny stav pri potvrdení. Odložené liečenie má pevný cieľ, po jeho páde zaniká. Horenie predchádza útoku bossa. Smrteľné horenie útok zruší. [Skúšky pravidiel](simulations/b3-abilities.test.mjs) zahŕňajú aj osamoteného hrdinu. Nepotvrdzujú vyváženie celej kampane.
+
+### B3.2
+
+[Model zostáv](simulations/b3-parties.mjs) rozlišuje teoretické dvojice a trojice od výberu troch hrdinov pred konkrétnym bojom. Kombinácie používajú trvalé identity. Pri výpočte akcie sa zachová skutočné poradie, lebo rozhoduje pri zhode HP aj pri súčasnom liečení.
+
+| Rozsah | Výsledok |
+|---|---|
+| 10 profilov | 45 dvojíc a 120 trojíc. Každý hrdina patrí do 9 dvojíc a 36 trojíc. Každú dvojicu možno doplniť ôsmimi ďalšími hrdinami. |
+| Zdravé postavy v modeli po 0 až 7 záchranách | 1, 4, 10, 20, 35, 56, 84 a 120 trojíc. Platí pre každú zo siedmich trás. |
+| Hrateľná v21 pri plnom zdraví | Na Hydru jedna trojica. Po prvej záchrane Elixir sú na Keepera štyri trojice. Po inej prvej záchrane zostáva jedna. Tretí boj vo v21 nie je. |
+
+Funkcia `partyOptions` bez zdravotných údajov počíta zdravý variant. Pri zadaní zdravia vyžaduje údaje každého odomknutého bojovníka podľa ID. Hrdinu s 0 HP vynechá. Stav `wound` obmedzí zdravie na 75 % zaokrúhlených nahor. Príznak `down` označuje vyradenie v poslednom vyhratom boji po prvotnej obnove HP. [K2.9](simulations/k29-injury.mjs) vyžaduje najskôr použiť dostupné náhrady. Iba vynútené návraty sa dostanú do `emergency`. Platba, odpočinok a liečenie v kuchynke patria do B5.
+
+[Skúšky](simulations/b3-parties.test.mjs) preverili každú voľbu ulti v každom poradí, zmenu cieľa po vyradení aj 7 trás × 7 prípustných skupín preživších po Hydre. Ide o prípustnosť a správanie schopností. Meranie úspešnosti proti bossom patrí do B7–B10.
 
 ## Bossovia
 

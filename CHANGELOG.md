@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B3.2 · Všetky dvojice a trojice
+
+- Pridaná enumerácia 45 dvojíc a 120 trojíc v simulátore. Voľby pred súbojom zohľadňujú odomknutie, zdravotný stav a nutný návrat po poslednom boji.
+- Sedem skúšok pokrýva 810 poradí, 6 840 použití ulti a 49 porovnaní s výberom pred Keeperom. Model celej kampane je oddelený od možností vo v21.
+- [B3 je uzavretý](CURRENT_STATE.md#stav-po-b3). Súkromná 21.0 a jej pravidlá zostali bez zmeny.
+
 ## 2026-12-31 · B3.1 · Schopnosti v simulátore
 
 - Pridané pravidlá desiatich pasívok a desiatich ulti, spoločné nabíjanie, aktívne a odložené účinky. Šesť rezerv zostáva na meranie.

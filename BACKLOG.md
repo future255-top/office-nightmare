@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [B3.2](#b3)** preverí 45 dvojíc a 120 trojíc. [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Najbližší krok [B4](#b4)** nadväzuje na [dokončený B3](CURRENT_STATE.md#stav-po-b3). [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -38,13 +38,13 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 **[Pasívky, ulti a súhra](docs/BALANS_2.0.md#hrdinovia)**
 
 - [x] **B3.1** Určiť spúšťače, poradie a limity 10 pasívok a 10 ulti. Vyskúšať samostatné použitie, pád spojenca a zmenu cieľa. [Overené v simulátore](docs/BALANS_2.0.md#b31).
-- [ ] **B3.2** Skontrolovať 45 dvojíc a 120 trojíc. Pri hre odlíšiť teoreticky možné a aktuálne oprávnené zostavy.
+- [x] **B3.2** Skontrolovať 45 dvojíc a 120 trojíc. Pri hre odlíšiť teoreticky možné a aktuálne oprávnené zostavy. [Overené v simulátore](docs/BALANS_2.0.md#b32).
 
 ### B4
 
 **[Desať bossov](docs/BALANS_2.0.md#bossovia)**
 
-B4.1 má pridelený vedľajší chat na `b4-bosses`. [Samostatné zadanie a hranice zápisu](docs/simulations/b4/README.md) začínajú Hydrou. Hlavný chat ponechá B4.1 otvorený až do kontroly a začlenenia všetkých desiatich bossov. B4.2 ostáva spoločným krokom po B3 a B4.1.
+B4.1 má pridelený vedľajší chat na `b4-bosses`. [Zadanie a hranice zápisu](docs/simulations/b4/README.md) ostávajú v platnosti. [B4.1a · Hydra](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb) prešla 19 testami na samostatnej vetve. Nasleduje B4.1b · Keeper. Hlavný chat pripraví kontrolné rozdania podľa v21 mimo priečinka B4. B4.1 zostáva otvorený až do kontroly a začlenenia všetkých desiatich bossov. Potom nasleduje spoločné porovnanie B4.2.
 
 - [ ] **B4.1** Vypočítať HP, avíza, ciele, protiopatrenia, cykly a fázy všetkých desiatich v poradí 8A. Každý preveruje inú schopnosť hráča.
 - [ ] **B4.2** Porovnať s Hydrou 80 a Keeperom 136 HP. Pred znížením obťažnosti overiť vplyv zdravia po Hydre, poradia, náhľadov a odmeny.

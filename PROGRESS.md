@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B3 dokončený v simulátore
+
+Po [B3.1](https://github.com/future255-top/office-nightmare/commit/80b9a5ad5c1cf076babd6d5dbb121baa398a389a) prešli [skúšky zostáv B3.2](docs/simulations/b3-parties.test.mjs). Všetkých 45 dvojíc a 120 trojíc sme preverili aj v rôznom poradí a po páde spojenca. Výber pred Keeperom sa v 49 scenároch zhoduje s kampaňou.
+
+[Stav po B3](CURRENT_STATE.md#stav-po-b3) má 10 z 50 splnených úloh oproti 8 po B2.3. Hráčske vydanie ostáva 21.0. Na samostatnej vetve je [B4.1a · Hydra](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb). Vedľajší chat pokračuje Keeperom. Hlavný chat pripraví kontrolné rozdania pre [B4.2](BACKLOG.md#b4).
+
 ## 2026-12-31 · B3.1 · Pasívky a ulti
 
 [Simulátor schopností](docs/simulations/b3-abilities.mjs) vyhodnocuje 10 pasívok a 10 ulti. Všetky štyri hrateľné sady sme porovnali s bojovým enginom. Šesť sád je pracovný návrh. Prešlo 32/32 nových skúšok, celkovo 68/68 testov B1–B3, 198/198 testov hry aj samostatný test kampane. Ďalej [B3.2](BACKLOG.md#b3) preverí dvojice a trojice. Po každom celom bloku nasleduje tabuľkový súhrn podľa [pravidiel projektu](AGENTS.md).
