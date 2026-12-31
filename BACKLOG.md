@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Pripraviť nadväzujúce merania na rovnakých rozdaniach. Po odovzdaní B6 najprv preveriť spoločnú identitu kampane, obnovu pokusu a odmeny s fragmentmi.
+**Ďalej B8.1 · Párované meranie stratégií.** Po prvých pokusoch preveriť opakovania Keepera a zranenia vrátane zmien zostavy a odmeny po prehre. Oddeliť opakovanie rovnakých krokov od novej voľby. Po odovzdaní B6 najprv preveriť spoločnú identitu kampane, obnovu pokusu a odmeny s fragmentmi.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -241,9 +241,11 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 [B8.2d · Vplyv odmeny na súboj s Keeperom](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom) · Pri pôvodnej trojici a priemernej stratégii malo Zastupovanie namiesto Záložnej kópie 245 výhier z 300. Záložná kópia II ich mala 62. Výsledok platí pre túto zostavu a spôsob hrania.
 
+[B8.2e · Načasovanie ulti proti Keeperovi](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi) · V 2 100 prvých pokusoch bolo 1 831 použití ulti. Pri rovnakých rozhodnutiach by druhá ulti bola dostupná v 1 800 bojoch, z toho v 1 797 ešte pred posledným ťahom.
+
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
-[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Prešlo U1 pre jeden boj, U2 pre 100 rozdaní a U3 pre ďalších 200 rozdaní. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch. [Odovzdanie](docs/simulations/b8-card-usage/ODOVZDANIE.md) obsahuje tabuľky a kontrolné príklady. Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na spoločné meranie s B6 po dokončení simulátora B7.
+[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Prešlo U1 pre jeden boj, U2 pre 100 rozdaní a U3 pre ďalších 200 rozdaní. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch. [Odovzdanie](docs/simulations/b8-card-usage/ODOVZDANIE.md) obsahuje tabuľky a kontrolné príklady. Obe úlohy B8 ostávajú otvorené. Prípravné merania na Keeperovi vrátane experimentátora prebehli v izolovanej v21 bez fragmentov. Meranie celej kampane vrátane ďalších bossov, odmien a zranení čaká na spoločné zapojenie B6.
 
 **Prevzaté T1 až T3.** [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) rozlišuje nabitie, príležitosť a použitie. Pri [diskusii B8.5](#b85) oddeliť 1 025 príležitostí pred posledným ťahom od 330 v poslednom ťahu. Z nich 157 prišlo až tesne pred víťaznou kartou. Zopakovať meranie pre ďalších bossov. Limit ulti ostáva otvorenou otázkou.
 

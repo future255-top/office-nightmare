@@ -1978,6 +1978,27 @@ V21 preverila 167 727 krokov v 5 100 bojoch. Výsledky 1 700 bojov prvej vzorky 
 
 Prešlo 941/941 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2e · Načasovanie ulti proti Keeperovi
+
+V 2 100 prvých pokusoch bolo 1 831 použití ulti. Pri rovnakých rozhodnutiach by druhá ulti bola dostupná v 1 800 bojoch, z toho v 1 797 ešte pred posledným ťahom.
+
+[Meranie](simulations/b8-paired/timing.mjs) · [Testy](simulations/b8-paired/timing.test.mjs) · [Výsledky po zostavách a stratégiách](simulations/b8-paired/timing.json)
+
+`node docs/simulations/b8-paired/timing.mjs --records` obnoví obe vzorky, preverí zhodu so súhrnmi B8.1f a B8.1g a vypíše jednotlivé rozhodujúce okamihy. Na každom rozdaní meriame šesť štýlov v pôvodnom tíme a jednu vopred určenú voľbu experimentátora. Kontrolné zostavy ani odmeny B8.2d sa nepripočítavajú. Týchto sedem priebehov slúži na meranie príležitostí. Pri porovnávaní výhier experimentátora je potrebná párová kontrola B8.1g.
+
+| Rozdania | Boje | Kroky | Použitá prvá ulti | Možná druhá | Pred posledným ťahom |
+|---|---:|---:|---:|---:|---:|
+| 1–100 | 700 | 24 749 | 608 | 600 | 599 |
+| 10 001–10 200 | 1 400 | 48 890 | 1 223 | 1 200 | 1 198 |
+
+Prvú príležitosť mali všetci pred posledným ťahom. Začiatočník ju v 269 bojoch nevyužil a v 31 použil ulti až v poslednom ťahu. Ďalších šesť štýlov ju použilo vždy. Zo všetkých použití mal Chronos 1 146, Aegis 244, Ember 441 a Elixir žiadne. Pri Elixir ide o 300 bojov experimentátora. Z tejto vzorky sa nedá určiť, či je jej ulti slabá.
+
+Po prvej ulti počítame platby za bežné karty do šiestich bodov. Až pri ďalšom skutočnom rozhodnutí skúšame, či je na druhú ulti dosť energie a je k dispozícii živý hrdina. Na rozdaní 47 u experta nastalo dobitie v treťom a príležitosť vo štvrtom ťahu. Iba na rozdaniach 5, 10 072 a 10 108 u útočníka prišla prvá možnosť druhej ulti až v poslednom ťahu. Druhú ulti sme nezahrali. Jej vplyv na výhry je otvorený pre B8.5.
+
+Samostatná kontrola cez v21 potvrdila počty použití, dobití a príležitostí pri 73 639 rozhodnutiach. V oddelenej kópii prešlo aj 1 317 z 1 317 testov spolu s [B6.2h](https://github.com/future255-top/office-nightmare/tree/8d0faa3fce510219755581b86d094739b16b3699/docs/simulations/b6). Prevzatie B6 aj spoločné uloženie fragmentov zostávajú otvorené.
+
+Prešlo 944/944 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

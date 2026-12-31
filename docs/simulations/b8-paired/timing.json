@@ -1,0 +1,1549 @@
+{
+  "original": {
+    "all": {
+      "fights": 700,
+      "decisions": 24749,
+      "noOpportunity": 0,
+      "unused": 92,
+      "used": 608,
+      "chargedAgain": 600,
+      "possible": 600,
+      "lastTurn": 1,
+      "beforeLast": 599,
+      "firstTurns": {
+        "2": 594,
+        "3": 106
+      },
+      "useTurns": {
+        "2": 464,
+        "3": 136,
+        "7": 2,
+        "8": 4,
+        "9": 1,
+        "10": 1
+      },
+      "leftAfterUse": {
+        "0": 8,
+        "3": 14,
+        "4": 111,
+        "5": 129,
+        "6": 111,
+        "7": 80,
+        "8": 49,
+        "9": 28,
+        "10": 25,
+        "11": 16,
+        "12": 14,
+        "13": 10,
+        "14": 6,
+        "15": 4,
+        "16": 3
+      },
+      "owners": {
+        "chronos": 373,
+        "aegis": 81,
+        "ember": 154
+      },
+      "outcomes": {
+        "loss": 348,
+        "win": 352
+      },
+      "nextTurns": {
+        "4": 417,
+        "5": 182,
+        "6": 1
+      },
+      "lastSeeds": [
+        5
+      ]
+    },
+    "strategies": [
+      {
+        "strategy": "beginner",
+        "fights": 100,
+        "decisions": 3743,
+        "noOpportunity": 0,
+        "unused": 92,
+        "used": 8,
+        "chargedAgain": 0,
+        "possible": 0,
+        "lastTurn": 0,
+        "beforeLast": 0,
+        "firstTurns": {
+          "2": 90,
+          "3": 10
+        },
+        "useTurns": {
+          "7": 2,
+          "8": 4,
+          "9": 1,
+          "10": 1
+        },
+        "leftAfterUse": {
+          "0": 8
+        },
+        "owners": {
+          "chronos": 8
+        },
+        "outcomes": {
+          "loss": 78,
+          "win": 22
+        },
+        "nextTurns": {},
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 100,
+            "decisions": 3743,
+            "noOpportunity": 0,
+            "unused": 92,
+            "used": 8,
+            "chargedAgain": 0,
+            "possible": 0,
+            "lastTurn": 0,
+            "beforeLast": 0,
+            "firstTurns": {
+              "2": 90,
+              "3": 10
+            },
+            "useTurns": {
+              "7": 2,
+              "8": 4,
+              "9": 1,
+              "10": 1
+            },
+            "leftAfterUse": {
+              "0": 8
+            },
+            "owners": {
+              "chronos": 8
+            },
+            "outcomes": {
+              "loss": 78,
+              "win": 22
+            },
+            "nextTurns": {},
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "attacker",
+        "fights": 100,
+        "decisions": 2857,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 100,
+        "chargedAgain": 100,
+        "possible": 100,
+        "lastTurn": 1,
+        "beforeLast": 99,
+        "firstTurns": {
+          "2": 83,
+          "3": 17
+        },
+        "useTurns": {
+          "2": 76,
+          "3": 24
+        },
+        "leftAfterUse": {
+          "3": 11,
+          "4": 42,
+          "5": 26,
+          "6": 4,
+          "7": 16,
+          "8": 1
+        },
+        "owners": {
+          "chronos": 100
+        },
+        "outcomes": {
+          "loss": 94,
+          "win": 6
+        },
+        "nextTurns": {
+          "4": 77,
+          "5": 22,
+          "6": 1
+        },
+        "lastSeeds": [
+          5
+        ],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 100,
+            "decisions": 2857,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 100,
+            "chargedAgain": 100,
+            "possible": 100,
+            "lastTurn": 1,
+            "beforeLast": 99,
+            "firstTurns": {
+              "2": 83,
+              "3": 17
+            },
+            "useTurns": {
+              "2": 76,
+              "3": 24
+            },
+            "leftAfterUse": {
+              "3": 11,
+              "4": 42,
+              "5": 26,
+              "6": 4,
+              "7": 16,
+              "8": 1
+            },
+            "owners": {
+              "chronos": 100
+            },
+            "outcomes": {
+              "loss": 94,
+              "win": 6
+            },
+            "nextTurns": {
+              "4": 77,
+              "5": 22,
+              "6": 1
+            },
+            "lastSeeds": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "strategy": "defender",
+        "fights": 100,
+        "decisions": 4654,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 100,
+        "chargedAgain": 100,
+        "possible": 100,
+        "lastTurn": 0,
+        "beforeLast": 100,
+        "firstTurns": {
+          "2": 73,
+          "3": 27
+        },
+        "useTurns": {
+          "2": 59,
+          "3": 41
+        },
+        "leftAfterUse": {
+          "6": 1,
+          "7": 10,
+          "8": 21,
+          "9": 26,
+          "10": 21,
+          "11": 12,
+          "12": 6,
+          "13": 3
+        },
+        "owners": {
+          "aegis": 79,
+          "chronos": 21
+        },
+        "outcomes": {
+          "win": 72,
+          "loss": 28
+        },
+        "nextTurns": {
+          "4": 45,
+          "5": 55
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 100,
+            "decisions": 4654,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 100,
+            "chargedAgain": 100,
+            "possible": 100,
+            "lastTurn": 0,
+            "beforeLast": 100,
+            "firstTurns": {
+              "2": 73,
+              "3": 27
+            },
+            "useTurns": {
+              "2": 59,
+              "3": 41
+            },
+            "leftAfterUse": {
+              "6": 1,
+              "7": 10,
+              "8": 21,
+              "9": 26,
+              "10": 21,
+              "11": 12,
+              "12": 6,
+              "13": 3
+            },
+            "owners": {
+              "aegis": 79,
+              "chronos": 21
+            },
+            "outcomes": {
+              "win": 72,
+              "loss": 28
+            },
+            "nextTurns": {
+              "4": 45,
+              "5": 55
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "average",
+        "fights": 100,
+        "decisions": 3367,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 100,
+        "chargedAgain": 100,
+        "possible": 100,
+        "lastTurn": 0,
+        "beforeLast": 100,
+        "firstTurns": {
+          "2": 80,
+          "3": 20
+        },
+        "useTurns": {
+          "2": 70,
+          "3": 30
+        },
+        "leftAfterUse": {
+          "4": 14,
+          "5": 23,
+          "6": 21,
+          "7": 27,
+          "8": 12,
+          "9": 2,
+          "11": 1
+        },
+        "owners": {
+          "chronos": 100
+        },
+        "outcomes": {
+          "loss": 72,
+          "win": 28
+        },
+        "nextTurns": {
+          "4": 64,
+          "5": 36
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 100,
+            "decisions": 3367,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 100,
+            "chargedAgain": 100,
+            "possible": 100,
+            "lastTurn": 0,
+            "beforeLast": 100,
+            "firstTurns": {
+              "2": 80,
+              "3": 20
+            },
+            "useTurns": {
+              "2": 70,
+              "3": 30
+            },
+            "leftAfterUse": {
+              "4": 14,
+              "5": 23,
+              "6": 21,
+              "7": 27,
+              "8": 12,
+              "9": 2,
+              "11": 1
+            },
+            "owners": {
+              "chronos": 100
+            },
+            "outcomes": {
+              "loss": 72,
+              "win": 28
+            },
+            "nextTurns": {
+              "4": 64,
+              "5": 36
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "experienced",
+        "fights": 100,
+        "decisions": 3183,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 100,
+        "chargedAgain": 100,
+        "possible": 100,
+        "lastTurn": 0,
+        "beforeLast": 100,
+        "firstTurns": {
+          "2": 99,
+          "3": 1
+        },
+        "useTurns": {
+          "2": 96,
+          "3": 4
+        },
+        "leftAfterUse": {
+          "4": 19,
+          "5": 27,
+          "6": 40,
+          "7": 11,
+          "8": 3
+        },
+        "owners": {
+          "chronos": 53,
+          "ember": 45,
+          "aegis": 2
+        },
+        "outcomes": {
+          "loss": 17,
+          "win": 83
+        },
+        "nextTurns": {
+          "4": 93,
+          "5": 7
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 100,
+            "decisions": 3183,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 100,
+            "chargedAgain": 100,
+            "possible": 100,
+            "lastTurn": 0,
+            "beforeLast": 100,
+            "firstTurns": {
+              "2": 99,
+              "3": 1
+            },
+            "useTurns": {
+              "2": 96,
+              "3": 4
+            },
+            "leftAfterUse": {
+              "4": 19,
+              "5": 27,
+              "6": 40,
+              "7": 11,
+              "8": 3
+            },
+            "owners": {
+              "chronos": 53,
+              "ember": 45,
+              "aegis": 2
+            },
+            "outcomes": {
+              "loss": 17,
+              "win": 83
+            },
+            "nextTurns": {
+              "4": 93,
+              "5": 7
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "expert",
+        "fights": 100,
+        "decisions": 2906,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 100,
+        "chargedAgain": 100,
+        "possible": 100,
+        "lastTurn": 0,
+        "beforeLast": 100,
+        "firstTurns": {
+          "2": 99,
+          "3": 1
+        },
+        "useTurns": {
+          "2": 94,
+          "3": 6
+        },
+        "leftAfterUse": {
+          "4": 29,
+          "5": 42,
+          "6": 27,
+          "7": 2
+        },
+        "owners": {
+          "ember": 76,
+          "chronos": 24
+        },
+        "outcomes": {
+          "win": 91,
+          "loss": 9
+        },
+        "nextTurns": {
+          "4": 86,
+          "5": 14
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 100,
+            "decisions": 2906,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 100,
+            "chargedAgain": 100,
+            "possible": 100,
+            "lastTurn": 0,
+            "beforeLast": 100,
+            "firstTurns": {
+              "2": 99,
+              "3": 1
+            },
+            "useTurns": {
+              "2": 94,
+              "3": 6
+            },
+            "leftAfterUse": {
+              "4": 29,
+              "5": 42,
+              "6": 27,
+              "7": 2
+            },
+            "owners": {
+              "ember": 76,
+              "chronos": 24
+            },
+            "outcomes": {
+              "win": 91,
+              "loss": 9
+            },
+            "nextTurns": {
+              "4": 86,
+              "5": 14
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "experimenter",
+        "fights": 100,
+        "decisions": 4039,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 100,
+        "chargedAgain": 100,
+        "possible": 100,
+        "lastTurn": 0,
+        "beforeLast": 100,
+        "firstTurns": {
+          "2": 70,
+          "3": 30
+        },
+        "useTurns": {
+          "2": 69,
+          "3": 31
+        },
+        "leftAfterUse": {
+          "3": 3,
+          "4": 7,
+          "5": 11,
+          "6": 18,
+          "7": 14,
+          "8": 12,
+          "10": 4,
+          "11": 3,
+          "12": 8,
+          "13": 7,
+          "14": 6,
+          "15": 4,
+          "16": 3
+        },
+        "owners": {
+          "chronos": 67,
+          "ember": 33
+        },
+        "outcomes": {
+          "loss": 50,
+          "win": 50
+        },
+        "nextTurns": {
+          "4": 52,
+          "5": 48
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "elixir",
+              "chronos",
+              "ember"
+            ],
+            "fights": 34,
+            "decisions": 1005,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 34,
+            "chargedAgain": 34,
+            "possible": 34,
+            "lastTurn": 0,
+            "beforeLast": 34,
+            "firstTurns": {
+              "2": 21,
+              "3": 13
+            },
+            "useTurns": {
+              "2": 20,
+              "3": 14
+            },
+            "leftAfterUse": {
+              "3": 3,
+              "4": 7,
+              "5": 9,
+              "6": 7,
+              "7": 5,
+              "8": 2,
+              "10": 1
+            },
+            "owners": {
+              "chronos": 34
+            },
+            "outcomes": {
+              "loss": 29,
+              "win": 5
+            },
+            "nextTurns": {
+              "4": 17,
+              "5": 17
+            },
+            "lastSeeds": []
+          },
+          {
+            "team": [
+              "aegis",
+              "elixir",
+              "ember"
+            ],
+            "fights": 33,
+            "decisions": 1926,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 33,
+            "chargedAgain": 33,
+            "possible": 33,
+            "lastTurn": 0,
+            "beforeLast": 33,
+            "firstTurns": {
+              "2": 23,
+              "3": 10
+            },
+            "useTurns": {
+              "2": 23,
+              "3": 10
+            },
+            "leftAfterUse": {
+              "10": 3,
+              "11": 3,
+              "12": 7,
+              "13": 7,
+              "14": 6,
+              "15": 4,
+              "16": 3
+            },
+            "owners": {
+              "ember": 33
+            },
+            "outcomes": {
+              "win": 20,
+              "loss": 13
+            },
+            "nextTurns": {
+              "4": 15,
+              "5": 18
+            },
+            "lastSeeds": []
+          },
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "elixir"
+            ],
+            "fights": 33,
+            "decisions": 1108,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 33,
+            "chargedAgain": 33,
+            "possible": 33,
+            "lastTurn": 0,
+            "beforeLast": 33,
+            "firstTurns": {
+              "2": 26,
+              "3": 7
+            },
+            "useTurns": {
+              "2": 26,
+              "3": 7
+            },
+            "leftAfterUse": {
+              "5": 2,
+              "6": 11,
+              "7": 9,
+              "8": 10,
+              "12": 1
+            },
+            "owners": {
+              "chronos": 33
+            },
+            "outcomes": {
+              "win": 25,
+              "loss": 8
+            },
+            "nextTurns": {
+              "4": 20,
+              "5": 13
+            },
+            "lastSeeds": []
+          }
+        ]
+      }
+    ]
+  },
+  "independent": {
+    "all": {
+      "fights": 1400,
+      "decisions": 48890,
+      "noOpportunity": 0,
+      "unused": 177,
+      "used": 1223,
+      "chargedAgain": 1200,
+      "possible": 1200,
+      "lastTurn": 2,
+      "beforeLast": 1198,
+      "firstTurns": {
+        "2": 1212,
+        "3": 188
+      },
+      "useTurns": {
+        "2": 915,
+        "3": 285,
+        "7": 10,
+        "8": 10,
+        "9": 3
+      },
+      "leftAfterUse": {
+        "0": 23,
+        "2": 1,
+        "3": 49,
+        "4": 217,
+        "5": 285,
+        "6": 200,
+        "7": 154,
+        "8": 87,
+        "9": 55,
+        "10": 50,
+        "11": 37,
+        "12": 22,
+        "13": 16,
+        "14": 14,
+        "15": 4,
+        "16": 5,
+        "17": 2,
+        "18": 2
+      },
+      "owners": {
+        "chronos": 773,
+        "aegis": 163,
+        "ember": 287
+      },
+      "outcomes": {
+        "loss": 814,
+        "win": 586
+      },
+      "nextTurns": {
+        "4": 802,
+        "5": 396,
+        "6": 2
+      },
+      "lastSeeds": [
+        10072,
+        10108
+      ]
+    },
+    "strategies": [
+      {
+        "strategy": "beginner",
+        "fights": 200,
+        "decisions": 7219,
+        "noOpportunity": 0,
+        "unused": 177,
+        "used": 23,
+        "chargedAgain": 0,
+        "possible": 0,
+        "lastTurn": 0,
+        "beforeLast": 0,
+        "firstTurns": {
+          "2": 186,
+          "3": 14
+        },
+        "useTurns": {
+          "7": 10,
+          "8": 10,
+          "9": 3
+        },
+        "leftAfterUse": {
+          "0": 23
+        },
+        "owners": {
+          "chronos": 23
+        },
+        "outcomes": {
+          "loss": 176,
+          "win": 24
+        },
+        "nextTurns": {},
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 200,
+            "decisions": 7219,
+            "noOpportunity": 0,
+            "unused": 177,
+            "used": 23,
+            "chargedAgain": 0,
+            "possible": 0,
+            "lastTurn": 0,
+            "beforeLast": 0,
+            "firstTurns": {
+              "2": 186,
+              "3": 14
+            },
+            "useTurns": {
+              "7": 10,
+              "8": 10,
+              "9": 3
+            },
+            "leftAfterUse": {
+              "0": 23
+            },
+            "owners": {
+              "chronos": 23
+            },
+            "outcomes": {
+              "loss": 176,
+              "win": 24
+            },
+            "nextTurns": {},
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "attacker",
+        "fights": 200,
+        "decisions": 5405,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 200,
+        "chargedAgain": 200,
+        "possible": 200,
+        "lastTurn": 2,
+        "beforeLast": 198,
+        "firstTurns": {
+          "2": 164,
+          "3": 36
+        },
+        "useTurns": {
+          "2": 144,
+          "3": 56
+        },
+        "leftAfterUse": {
+          "2": 1,
+          "3": 35,
+          "4": 100,
+          "5": 43,
+          "6": 5,
+          "7": 12,
+          "8": 4
+        },
+        "owners": {
+          "chronos": 200
+        },
+        "outcomes": {
+          "loss": 188,
+          "win": 12
+        },
+        "nextTurns": {
+          "4": 136,
+          "5": 63,
+          "6": 1
+        },
+        "lastSeeds": [
+          10072,
+          10108
+        ],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 200,
+            "decisions": 5405,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 200,
+            "chargedAgain": 200,
+            "possible": 200,
+            "lastTurn": 2,
+            "beforeLast": 198,
+            "firstTurns": {
+              "2": 164,
+              "3": 36
+            },
+            "useTurns": {
+              "2": 144,
+              "3": 56
+            },
+            "leftAfterUse": {
+              "2": 1,
+              "3": 35,
+              "4": 100,
+              "5": 43,
+              "6": 5,
+              "7": 12,
+              "8": 4
+            },
+            "owners": {
+              "chronos": 200
+            },
+            "outcomes": {
+              "loss": 188,
+              "win": 12
+            },
+            "nextTurns": {
+              "4": 136,
+              "5": 63,
+              "6": 1
+            },
+            "lastSeeds": [
+              10072,
+              10108
+            ]
+          }
+        ]
+      },
+      {
+        "strategy": "defender",
+        "fights": 200,
+        "decisions": 9300,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 200,
+        "chargedAgain": 200,
+        "possible": 200,
+        "lastTurn": 0,
+        "beforeLast": 200,
+        "firstTurns": {
+          "2": 160,
+          "3": 40
+        },
+        "useTurns": {
+          "2": 114,
+          "3": 86
+        },
+        "leftAfterUse": {
+          "6": 5,
+          "7": 24,
+          "8": 39,
+          "9": 49,
+          "10": 42,
+          "11": 24,
+          "12": 11,
+          "13": 4,
+          "14": 2
+        },
+        "owners": {
+          "aegis": 150,
+          "chronos": 50
+        },
+        "outcomes": {
+          "loss": 85,
+          "win": 115
+        },
+        "nextTurns": {
+          "4": 88,
+          "5": 112
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 200,
+            "decisions": 9300,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 200,
+            "chargedAgain": 200,
+            "possible": 200,
+            "lastTurn": 0,
+            "beforeLast": 200,
+            "firstTurns": {
+              "2": 160,
+              "3": 40
+            },
+            "useTurns": {
+              "2": 114,
+              "3": 86
+            },
+            "leftAfterUse": {
+              "6": 5,
+              "7": 24,
+              "8": 39,
+              "9": 49,
+              "10": 42,
+              "11": 24,
+              "12": 11,
+              "13": 4,
+              "14": 2
+            },
+            "owners": {
+              "aegis": 150,
+              "chronos": 50
+            },
+            "outcomes": {
+              "loss": 85,
+              "win": 115
+            },
+            "nextTurns": {
+              "4": 88,
+              "5": 112
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "average",
+        "fights": 200,
+        "decisions": 6477,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 200,
+        "chargedAgain": 200,
+        "possible": 200,
+        "lastTurn": 0,
+        "beforeLast": 200,
+        "firstTurns": {
+          "2": 164,
+          "3": 36
+        },
+        "useTurns": {
+          "2": 145,
+          "3": 55
+        },
+        "leftAfterUse": {
+          "3": 8,
+          "4": 34,
+          "5": 50,
+          "6": 37,
+          "7": 51,
+          "8": 15,
+          "9": 3,
+          "10": 2
+        },
+        "owners": {
+          "chronos": 200
+        },
+        "outcomes": {
+          "loss": 161,
+          "win": 39
+        },
+        "nextTurns": {
+          "4": 131,
+          "5": 69
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 200,
+            "decisions": 6477,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 200,
+            "chargedAgain": 200,
+            "possible": 200,
+            "lastTurn": 0,
+            "beforeLast": 200,
+            "firstTurns": {
+              "2": 164,
+              "3": 36
+            },
+            "useTurns": {
+              "2": 145,
+              "3": 55
+            },
+            "leftAfterUse": {
+              "3": 8,
+              "4": 34,
+              "5": 50,
+              "6": 37,
+              "7": 51,
+              "8": 15,
+              "9": 3,
+              "10": 2
+            },
+            "owners": {
+              "chronos": 200
+            },
+            "outcomes": {
+              "loss": 161,
+              "win": 39
+            },
+            "nextTurns": {
+              "4": 131,
+              "5": 69
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "experienced",
+        "fights": 200,
+        "decisions": 6406,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 200,
+        "chargedAgain": 200,
+        "possible": 200,
+        "lastTurn": 0,
+        "beforeLast": 200,
+        "firstTurns": {
+          "2": 200
+        },
+        "useTurns": {
+          "2": 190,
+          "3": 10
+        },
+        "leftAfterUse": {
+          "4": 25,
+          "5": 76,
+          "6": 75,
+          "7": 15,
+          "8": 9
+        },
+        "owners": {
+          "chronos": 114,
+          "aegis": 7,
+          "ember": 79
+        },
+        "outcomes": {
+          "loss": 47,
+          "win": 153
+        },
+        "nextTurns": {
+          "4": 184,
+          "5": 15,
+          "6": 1
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 200,
+            "decisions": 6406,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 200,
+            "chargedAgain": 200,
+            "possible": 200,
+            "lastTurn": 0,
+            "beforeLast": 200,
+            "firstTurns": {
+              "2": 200
+            },
+            "useTurns": {
+              "2": 190,
+              "3": 10
+            },
+            "leftAfterUse": {
+              "4": 25,
+              "5": 76,
+              "6": 75,
+              "7": 15,
+              "8": 9
+            },
+            "owners": {
+              "chronos": 114,
+              "aegis": 7,
+              "ember": 79
+            },
+            "outcomes": {
+              "loss": 47,
+              "win": 153
+            },
+            "nextTurns": {
+              "4": 184,
+              "5": 15,
+              "6": 1
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "expert",
+        "fights": 200,
+        "decisions": 5942,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 200,
+        "chargedAgain": 200,
+        "possible": 200,
+        "lastTurn": 0,
+        "beforeLast": 200,
+        "firstTurns": {
+          "2": 200
+        },
+        "useTurns": {
+          "2": 185,
+          "3": 15
+        },
+        "leftAfterUse": {
+          "3": 2,
+          "4": 44,
+          "5": 94,
+          "6": 46,
+          "7": 13,
+          "8": 1
+        },
+        "owners": {
+          "ember": 141,
+          "aegis": 6,
+          "chronos": 53
+        },
+        "outcomes": {
+          "loss": 32,
+          "win": 168
+        },
+        "nextTurns": {
+          "4": 160,
+          "5": 40
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "ember"
+            ],
+            "fights": 200,
+            "decisions": 5942,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 200,
+            "chargedAgain": 200,
+            "possible": 200,
+            "lastTurn": 0,
+            "beforeLast": 200,
+            "firstTurns": {
+              "2": 200
+            },
+            "useTurns": {
+              "2": 185,
+              "3": 15
+            },
+            "leftAfterUse": {
+              "3": 2,
+              "4": 44,
+              "5": 94,
+              "6": 46,
+              "7": 13,
+              "8": 1
+            },
+            "owners": {
+              "ember": 141,
+              "aegis": 6,
+              "chronos": 53
+            },
+            "outcomes": {
+              "loss": 32,
+              "win": 168
+            },
+            "nextTurns": {
+              "4": 160,
+              "5": 40
+            },
+            "lastSeeds": []
+          }
+        ]
+      },
+      {
+        "strategy": "experimenter",
+        "fights": 200,
+        "decisions": 8141,
+        "noOpportunity": 0,
+        "unused": 0,
+        "used": 200,
+        "chargedAgain": 200,
+        "possible": 200,
+        "lastTurn": 0,
+        "beforeLast": 200,
+        "firstTurns": {
+          "2": 138,
+          "3": 62
+        },
+        "useTurns": {
+          "2": 137,
+          "3": 63
+        },
+        "leftAfterUse": {
+          "3": 4,
+          "4": 14,
+          "5": 22,
+          "6": 32,
+          "7": 39,
+          "8": 19,
+          "9": 3,
+          "10": 6,
+          "11": 13,
+          "12": 11,
+          "13": 12,
+          "14": 12,
+          "15": 4,
+          "16": 5,
+          "17": 2,
+          "18": 2
+        },
+        "owners": {
+          "ember": 67,
+          "chronos": 133
+        },
+        "outcomes": {
+          "loss": 125,
+          "win": 75
+        },
+        "nextTurns": {
+          "4": 103,
+          "5": 97
+        },
+        "lastSeeds": [],
+        "teams": [
+          {
+            "team": [
+              "aegis",
+              "elixir",
+              "ember"
+            ],
+            "fights": 67,
+            "decisions": 3882,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 67,
+            "chargedAgain": 67,
+            "possible": 67,
+            "lastTurn": 0,
+            "beforeLast": 67,
+            "firstTurns": {
+              "2": 50,
+              "3": 17
+            },
+            "useTurns": {
+              "2": 50,
+              "3": 17
+            },
+            "leftAfterUse": {
+              "8": 1,
+              "9": 1,
+              "10": 5,
+              "11": 12,
+              "12": 11,
+              "13": 12,
+              "14": 12,
+              "15": 4,
+              "16": 5,
+              "17": 2,
+              "18": 2
+            },
+            "owners": {
+              "ember": 67
+            },
+            "outcomes": {
+              "loss": 31,
+              "win": 36
+            },
+            "nextTurns": {
+              "4": 30,
+              "5": 37
+            },
+            "lastSeeds": []
+          },
+          {
+            "team": [
+              "aegis",
+              "chronos",
+              "elixir"
+            ],
+            "fights": 67,
+            "decisions": 2279,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 67,
+            "chargedAgain": 67,
+            "possible": 67,
+            "lastTurn": 0,
+            "beforeLast": 67,
+            "firstTurns": {
+              "2": 43,
+              "3": 24
+            },
+            "useTurns": {
+              "2": 43,
+              "3": 24
+            },
+            "leftAfterUse": {
+              "3": 1,
+              "4": 2,
+              "5": 6,
+              "6": 18,
+              "7": 21,
+              "8": 15,
+              "9": 2,
+              "10": 1,
+              "11": 1
+            },
+            "owners": {
+              "chronos": 67
+            },
+            "outcomes": {
+              "loss": 32,
+              "win": 35
+            },
+            "nextTurns": {
+              "4": 35,
+              "5": 32
+            },
+            "lastSeeds": []
+          },
+          {
+            "team": [
+              "elixir",
+              "chronos",
+              "ember"
+            ],
+            "fights": 66,
+            "decisions": 1980,
+            "noOpportunity": 0,
+            "unused": 0,
+            "used": 66,
+            "chargedAgain": 66,
+            "possible": 66,
+            "lastTurn": 0,
+            "beforeLast": 66,
+            "firstTurns": {
+              "2": 45,
+              "3": 21
+            },
+            "useTurns": {
+              "2": 44,
+              "3": 22
+            },
+            "leftAfterUse": {
+              "3": 3,
+              "4": 12,
+              "5": 16,
+              "6": 14,
+              "7": 18,
+              "8": 3
+            },
+            "owners": {
+              "chronos": 66
+            },
+            "outcomes": {
+              "loss": 62,
+              "win": 4
+            },
+            "nextTurns": {
+              "4": 38,
+              "5": 28
+            },
+            "lastSeeds": []
+          }
+        ]
+      }
+    ]
+  }
+}

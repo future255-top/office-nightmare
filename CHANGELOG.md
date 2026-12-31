@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.2e · Načasovanie ulti proti Keeperovi
+
+- V 2 100 prvých pokusoch bolo 1 831 použití ulti. Pri rovnakých rozhodnutiach by druhá ulti bola dostupná v 1 800 bojoch, z toho v 1 797 ešte pred posledným ťahom.
+- [Kontrola](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi) · Prešlo 944/944 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2d · Vplyv odmeny na súboj s Keeperom
 
 - Pri pôvodnej trojici a priemernej stratégii malo Zastupovanie namiesto Záložnej kópie 245 výhier z 300. Záložná kópia II ich mala 62. Výsledok platí pre túto zostavu a spôsob hrania.

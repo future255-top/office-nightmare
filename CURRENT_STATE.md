@@ -12,6 +12,10 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### Prípravné merania B8 na Keeperovi
+
+Na v21 bez fragmentov sme overili [šesť stratégií](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi), [rotáciu experimentátora](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir), [odmeny](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom) a [načasovanie ulti](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi). Merania sa prekrývajú. Ďalej preveriť opakovania Keepera a zranenia. Spoločná kampaň s B6 zostáva otvorená. Plán je na 17/52, bez zmeny nasadenej hry.
+
 ### Stav po B7
 
 [Overenie finále](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane) uzatvára oba body B7 v simulátore. Skúšky prebehli v Node.js. Hrateľná a nasadená verzia je 21.0.

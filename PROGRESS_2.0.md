@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2e · Načasovanie ulti proti Keeperovi
+
+[Východisko d8b4d935](https://github.com/future255-top/office-nightmare/commit/d8b4d93571e5e72b5271dafcf4ca2775b457825f) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-keeper-ulti-d8b4d935) · [Audit](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi)
+
+- V 2 100 prvých pokusoch bolo 1 831 použití ulti. Pri rovnakých rozhodnutiach by druhá ulti bola dostupná v 1 800 bojoch, z toho v 1 797 ešte pred posledným ťahom.
+- Prešlo 944/944 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2d · Vplyv odmeny na súboj s Keeperom
 
 [Východisko 2b740185](https://github.com/future255-top/office-nightmare/commit/2b74018537c0c9fefa727c07a1abc78bf7435103) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-keeper-rewards-2b740185) · [Audit](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom)

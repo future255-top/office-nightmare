@@ -773,6 +773,8 @@ Po rozhodnutí zosúladiť [výučbu](KVALITA_2.0.md#q7-výučba), ponuku Medzi�
 
 ### Počet ulti v boji
 
+Pri [Keeperovi](AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi) bolo v siedmich štýloch 1 831 prvých použití z 2 100 bojov. Pri nezmenených rozhodnutiach by sa druhá ulti dala použiť v 1 800 prípadoch, z toho v 1 797 ešte pred posledným ťahom. Začiatočník použil prvú ulti iba 31-krát, vždy až v poslednom ťahu. Pri posudzovaní limitu v B8.5 sledovať aj výber hrdinu a poradie kariet. Potenciál druhej ulti sám osebe nehovorí, aký by mala prínos.
+
 [B8.2c](AUDIT_21.md#prevzatie-b82c) prešlo kontrolou na Hydre. Pri nezmenených rozhodnutiach by druhá ulti bola použiteľná v 1 355 z 1 500 bojov s prvou ulti (90,3 %). Ak požadujeme aspoň jeden ďalší ťah po vzniku príležitosti, zostáva 1 025 z 1 500 (68,3 %). V 157 bojoch by prvá taká možnosť prišla až pred víťaznou kartou. Začiatočník nepoužil ani prvú ulti v žiadnom z 300 bojov, preto do menovateľa nevstupuje.
 
 Pri vyhodnotení celej kampane sledovať aj čas do konca boja a to, čo by hráč použitím druhej ulti získal. Pôvodný záznam nevie určiť výsledok po výmene karty za ulti. Varianty preto zostávajú otvorené do B8.5.
