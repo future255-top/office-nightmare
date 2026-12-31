@@ -66,7 +66,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
   case 'coverFire':{
    // Payment may spread Overtime. Preview only the targets, never resolve
    // the attack here. The selected ally must live even for a single target.
-   const e=heroes.energy-cardCost(heroes,key)
+   const e=heroes.energy-cardCost(heroes,key,combat)
    if(e<0)throw Error('Kartu nemožno použiť')
    const attack=model.intent({...state.opening,boss:heroes.boss,e},effects)
    parts=[{type:'ignite',amount:value}]

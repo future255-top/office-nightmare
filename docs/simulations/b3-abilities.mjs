@@ -140,9 +140,9 @@ function draw(s,count,discount=false){
  if(drawn&&trigger(s,'oracle'))alive(s,'oracle').shield+=2
 }
 
-export function cardCost(s,key){
+export function cardCost(s,key,combat={}){
  requireState(s.hand.includes(key),'Karta nie je v ruke')
- return Math.max(0,byKey.get(key).cost-Number(s.round.discount===key))
+ return amount(Math.max(0,byKey.get(key).cost-Number(s.round.discount===key))+amount(combat.surcharge??0))
 }
 
 // Inputs are already evaluated primary effects, in resolution order, e.g.
@@ -150,7 +150,7 @@ export function cardCost(s,key){
 export function resolveCard(state,key,effects,combat={}){
  const secondary=combat.secondary??hit
  const id=byKey.get(key)?.heroId
- const cost=cardCost(state,key)
+ const cost=cardCost(state,key,combat)
  requireState(active(state)&&alive(state,id)&&state.energy>=cost,'Kartu nemožno použiť')
  const s=structuredClone(state),r=s.round
  s.hand.splice(s.hand.indexOf(key),1)

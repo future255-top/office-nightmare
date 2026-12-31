@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.5b · Karty proti SAS Necromancerovi
+
+- Chýbajúca hodnota zdraží iba bežné karty označeného hrdinu. Zničenie záznamu hneď oslabí Celkový súčet o 6.
+- [Kontrola](docs/AUDIT_21.md#b75b--karty-proti-sas-necromancerovi). Na 4 944 úvodných rukách prešlo 36 940 skúšok zahrania karty a 22 604 samostatných skúšok cielenia. Prešlo 753/753 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4e1 · Potvrdenie voľby v aktuálnom pokuse
 
 - Voľba v piatom boji sa viaže na pokus aj presnú postupnosť zahraných akcií. Staré potvrdenie sa odmietne aj pri zhodnom počte akcií v dvoch odlišných pokračovaniach.

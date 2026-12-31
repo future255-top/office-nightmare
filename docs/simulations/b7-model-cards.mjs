@@ -1,7 +1,17 @@
 // Card effects shared by the model encounters beyond v21.
+import {byId} from './b2-cards.mjs'
 import {cardRecord} from './b2-card-audit.mjs'
 import {resolveCard,cardCost} from './b3-abilities.mjs'
 import {playTrioCard} from './b7-trio.mjs'
+
+const offensive=new Set(['chronos','ember','hex','volt','nox'])
+export function canAim(s,key){
+ if(/^![012]$/.test(key))return offensive.has(s.heroes.team[Number(key[1])].id)
+ const slot=s.deck.find(c=>c.key===key)
+ if(!slot)return false
+ const card=byId.get(slot.id)
+ return card.target==='boss'&&!['weaken','burn'].includes(card.effect)
+}
 
 // B2 supplies card values. B3 owns payment, passive triggers and the
 // last attack used by Hex. Echo sees only the immediately preceding card.
@@ -83,7 +93,7 @@ function playReserve(s,card,index,intent,combat){
   const other=h.team.filter(t=>t.hp&&t!==ally).sort((a,b)=>(b.max-b.hp)-(a.max-a.hp))[0]
   parts=[ally,other].filter(Boolean).map(t=>({type:'heal',target:t.id,amount:value}))
  }else if(key==='Nox-3'){
-  parts=[{type:'hit',amount:h.energy===cardCost(h,key)?2*value:value}]
+  parts=[{type:'hit',amount:h.energy===cardCost(h,key,combat)?2*value:value}]
  }else throw Error('Chýba pravidlo rezervnej karty '+key)
  return {...s,discard:s.discard.concat(key),heroes:resolveCard(h,key,parts,combat),
   previousDirect:parts[0]?.type==='hit'?parts[0].amount:0}

@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.5b · Karty proti SAS Necromancerovi
+
+[Východisko 352a9969](https://github.com/future255-top/office-nightmare/commit/352a99694a5b504c4f176a72dd0a0c7aedf962e6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75b-sas-352a9969) · [Pravidlá](docs/BALANS_2.0.md#b75b) · [Audit](docs/AUDIT_21.md#b75b--karty-proti-sas-necromancerovi)
+
+- Chýbajúca hodnota zdraží iba bežné karty označeného hrdinu. Zničenie záznamu hneď oslabí Celkový súčet o 6.
+- Na 4 944 úvodných rukách prešlo 36 940 skúšok zahrania karty a 22 604 samostatných skúšok cielenia. Prešlo 753/753 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.5c](BACKLOG.md#b7) pre krok „Prvý cyklus SAS Necromancera“. Overiť päť odpovedí bossa, nositeľa makra, spojenie účinkov, vznik záznamov a zhodu avíza s útokom.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.4e1 · Potvrdenie voľby v aktuálnom pokuse
 
 [Východisko 4b155984](https://github.com/future255-top/office-nightmare/commit/4b1559845a7caadf20c3a1c9a219ef97256b1e07) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74e1-turn-4b155984) · [Kontrola](docs/AUDIT_21.md#b74e1--potvrdenie-voľby-v-aktuálnom-pokuse)

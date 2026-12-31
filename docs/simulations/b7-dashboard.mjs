@@ -1,11 +1,10 @@
 // B7.3b · One log of decisions from the paid fourth encounter.
 import {isDeepStrictEqual as same} from 'node:util'
-import {byId} from './b2-cards.mjs'
 import {deal} from './b7-trio.mjs'
 import {resolveBossTurn,ultimate} from './b3-abilities.mjs'
 import * as model from './b4/dashboard.mjs'
 import {startDashboard} from './b7-dashboard-entry.mjs'
-import {castModelCard} from './b7-model-cards.mjs'
+import {castModelCard,canAim} from './b7-model-cards.mjs'
 
 export const rules='B7.3b/dashboard-cards/model/1'
 export const cycleRules='B7.3c/dashboard-cycle/model/1'
@@ -22,14 +21,7 @@ export function dashboardIntent(s){
  return s.outcome==='active'?model.intent(current(s.opening,s.heroes),effects(s)):null
 }
 
-const offensive=new Set(['chronos','ember','hex','volt','nox'])
-export function canAim(s,key){
- if(/^![012]$/.test(key))return offensive.has(s.heroes.team[Number(key[1])].id)
- const slot=s.deck.find(c=>c.key===key)
- if(!slot)return false
- const card=byId.get(slot.id)
- return card.target==='boss'&&!['weaken','burn'].includes(card.effect)
-}
+export {canAim}
 
 // Route one immediate hit at a time through B4. The extra hits of a chain
 // stop at the destroyed crystal. Passive damage and detonation stay on boss.
