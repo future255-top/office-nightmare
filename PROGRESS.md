@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.5e · Opakovanie šiesteho boja
+
+[Simulátor](docs/AUDIT_21.md#b75e--opakovanie-šiesteho-boja) po prehre v šiestom boji obnoví pôvodný pokus alebo prepočíta piatu odmenu pre zmenený tím. Remíza automaticky spustí rovnaké rozdanie.
+
+Na 14 priechodoch sa zhodovalo 28 opakovaní a 207 rozhodnutí po zmene zostavy. Prešlo 773/773 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Ďalej [B7.5f](BACKLOG.md#b7) pre krok „Výhra nad SAS Necromancerom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.5d · Celý súboj so SAS Necromancerom
 
 [Simulátor](docs/AUDIT_21.md#b75d--celý-súboj-so-sas-necromancerom) prehrá šiesty boj až po výsledok vrátane druhej fázy a opakovaných cyklov.

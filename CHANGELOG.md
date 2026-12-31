@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.5e · Opakovanie šiesteho boja
+
+- Po zmene tímu zostávajú staršie odmeny, kuchynka aj zranenia zachované. Návrat z výziev zneplatní staré pokyny.
+- [Kontrola](docs/AUDIT_21.md#b75e--opakovanie-šiesteho-boja) · Na 14 priechodoch sa zhodovalo 28 opakovaní a 207 rozhodnutí po zmene zostavy. Prešlo 773/773 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Bez zásahu do hráčskej verzie a bez nasadenia.
+
 ## 2026-12-31 · B7.5d · Celý súboj so SAS Necromancerom
 
 - Na rozdaní 47 vedú tri pokračovania z 23. ťahu k výhre, prehre a remíze. Remízu možno obnoviť po každom rozhodnutí.

@@ -543,6 +543,14 @@ Druhá fáza platí pri najviac 80 HP bossa na začiatku ťahu. Jednotlivý úto
 
 [Merania](AUDIT_21.md#b75d--celý-súboj-so-sas-necromancerom)
 
+## B7.5e
+
+[Záznam šiesteho boja](simulations/b7-sas-retry.mjs) používa `replaySasAttempts({rules,entry,events})` s verziou `B7.5e/sas-attempts/model/1`. Každé potvrdenie potrebuje aktuálny `ticket` a hranie aj počet už potvrdených ťahov a kariet v poli `from`. Remíza obnoví tú istú ruku. Po prehre je dostupné menu, výzvy prvých piatich bossov, opakovanie alebo zmena zostavy.
+
+Ponuky cez `sasRewardsAfterLoss` a náhľad cez `previewSasChange` vychádzajú zo stavu po piatej výhre. `revise` potrebuje tím a oprávnenú odmenu, prípadne povinné `null` pri prázdnej ponuke. [Spoločný výpočet](simulations/b7-choice-retry.mjs) zachováva správanie piateho boja. Po výhre nasleduje stav `victory-pending`.
+
+[Merania](AUDIT_21.md#b75e--opakovanie-šiesteho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
