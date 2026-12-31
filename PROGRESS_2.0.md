@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Príprava B4.2 · Náhľad a skutočný zásah
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b4-preview-d365c74) · [Východisko d365c74](https://github.com/future255-top/office-nightmare/commit/d365c747c221d41ff3040b954d80713728a5298f) · [Výpočet](v2/live/forecast.mjs) · [Skúšky](docs/simulations/b4-forecast.test.mjs) · [Dotyková kontrola](v2/campaign/test-forecast-browser.cjs) · [Audit](docs/AUDIT_21.md#náhľad-zásahu)
+
+- Na pôvodnom klientovi po výbere Krycieho ohňa v rozdaní 2 chýbala informácia o zmene Nadčasu z 12 na Chronosa na 8 proti všetkým. Po úprave ukazujú oba spôsoby vykresľovania budúci útok v detaile. Aktuálny útok ostáva hore, ťuknutie ukáže straty HP po započítaní štítov. Pri Ochrane dát sa rozlišuje hroziaci štít, prerušenie a smrteľný oheň.
+- 8/8 nových skúšok vrátane 278 priechodov so 51 kombináciami zostavy a odmeny. Zhodovalo sa všetkých 50 830 predpovedí pozdĺž vybraných priechodov. Pri 500 rozdaniach v 13 variantoch aj pri 11 624 simuláciách návratu sa zopakovali pôvodné súčty.
+- Prešlo 99/99 skúšok simulátora, 198/198 testov hry a `node v2/campaign/test.mjs`. V lokálnom Chromium prešlo šesť dotykových skúšok náhľadov a regresie uloženia, remízy a názvu pasívnej schopnosti. Náhradné obrázky neoverujú produkčnú grafiku ani výkon telefónu.
+- Na samostatných kópiách [B4.1f.1](https://github.com/future255-top/office-nightmare/commit/359582a33c05845501ec3614b99a44735e4a27ef) prešlo 103/103 testov šiestich bossov a [B5.1a](https://github.com/future255-top/office-nightmare/commit/7f13cf2d75e9fdaa09c3e98bc2eeca8d4a1b4106) 13/13 testov odmien. Všetkých 17 a 6 zmenených súborov od príslušných spoločných predkov bolo iba v pridelených adresároch. Bez integrácie, nasadenia a zmeny bojových pravidiel.
+- Ďalšia kontrola B4.2 preverí 69 a 68 HP, načasovanie silnejšieho avíza a návrat po obnovení pozície. Porovnanie modelov ostáva otvorené do prevzatia B4.1.
+
 ## 2026-12-31 · Rozdelenie práce na troch vetvách
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b5-handoff-376a3f3) · [Východisko 376a3f3](https://github.com/future255-top/office-nightmare/commit/376a3f3e0774f4993eb916e51db7058b5f54abbf) · [Zadanie B5](docs/simulations/b5/README.md) · [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy)

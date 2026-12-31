@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Avízo útoku a predpoveď pri výbere
+
+- V detaile vybranej karty alebo ulti sa ukazuje [budúci útok](docs/AUDIT_21.md#náhľad-zásahu) vrátane zmeny Nadčasu, Podpisu a prerušenia Ochrany dát. Výpočet používa vybavenú kartu po výmene.
+- Pri ťuknutí na aktuálne avízo vidno stratu HP po štítoch, úplné bloky, hroziaci pád alebo podmienku prerušenia. Smrteľné horenie už nehlási útok.
+- Zjednotený výpočet pre oba spôsoby vykresľovania. Pridané testy predpovede, zmeny cieľov a ovládania bez čerpania energie. Bez nasadenia.
+
 ## 2026-12-31 · Samostatné zadanie pre tretí chat
 
 - Pridané [zadanie, úvodná správa a kontrolné príklady pre B5](docs/simulations/b5/README.md). Rozdelené vetvy a zápisy o postupe pre tri chaty. Hra aj pravidlá odmien ostávajú bez zmeny.

@@ -298,6 +298,26 @@ Pri bežnej obnove zlepšila Absolútna hodnota II podiel výhier oproti vynecha
 
 **Čo ešte chýba.** B4.2 zostáva otvorený. Ide o vstupy na budúce porovnanie s B4.1. Zrozumiteľnosť grafického náhľadu pre ľudí treba overiť pri hraní. Hodnoty 80 a 136 HP ostávajú bez zmeny.
 
+## Náhľad zásahu
+
+[Výpočet](../v2/live/forecast.mjs) · [Porovnanie s údermi](simulations/b4-forecast.test.mjs) · [Dotyková skúška](../v2/campaign/test-forecast-browser.cjs)
+
+**Vývojová vetva.** Horné avízo platí pri okamžitom ukončení ťahu. Po ťuknutí na avízo bez vybratej karty sa ukáže strata zdravia po štítoch v poradí postáv na obrazovke. Hodnoty zohľadňujú aj hroziaci pád a platia pred prípadným liečením v ďalšom ťahu. Pri Ochrane dát sa zobrazí chýbajúce poškodenie, prerušenie alebo rozhodujúce horenie. Ak prvá dávka bossa dorazí, k útoku už nedôjde.
+
+**Výber karty alebo ulti.** V detaile pribudol výsledok pre prípad použitia vybranej schopnosti a následného ukončenia ťahu. Výpočet na kópii použije skutočnú kartu v danom mieste balíka aj jej cenu. Ak ešte chýba cieľ, zobrazí sa len údaj spoločný pre všetkých živých kandidátov. Číslo pri šípke je sila pred štítom. Výber ani čítanie informácie neukladá ťah a nemení energiu či poradie kariet.
+
+| Stav | Overený výsledok |
+|---|---|
+| Keeper, rozdanie 2, piaty ťah, Krycí oheň namiesto Chybnej formuly | Teraz 12 na Chronosa, pri štíte 8 stratí 4 HP. Po minutí poslednej energie 8 na každého. Podľa príjemcu štítu sú straty v poradí Aegis, Chronos, Ember 4/0/8, 8/0/8 alebo 8/0/4. |
+| Keeper, rozdanie 1, šiesty ťah, rovnaká výmena | Pôvodný Podpis má Chronos. Po výbere Krycieho ohňa sa ukáže Ember, po prepnutí na Validáciu dát Aegis. Rozhoduje zosielateľ, aj keď štít dostane iný hrdina. |
+| Keeper, rozdanie 1, štvrtý ťah, Zastupovanie namiesto Záložnej kópie | Aegis prevezme tlak za 15, zablokuje 12 a stratí 3 HP. |
+| Hydra, rozdania 6 a 1 | Pri 17/18 dostane štít 11. Pri 18/18 sa zobrazí „Prerušené“ a nový štít nepribudne. |
+| Hydra, rozdania 13 a 20 | V prvom prípade horenie dokončí prerušenie. V druhom je smrteľné už pri prvej dávke vďaka pasívnej schopnosti Ember. |
+
+**Rozsah merania.** Spusti `node --test docs/simulations/b4-forecast.test.mjs`. Rozdania 1, 2, 13, 47, 1027 a 1028 dávajú 6 priechodov Hydrou a 272 vstupov pred Keepera. Posledné dve používajú [záťažové otvorenie](#keeper-po-vyradení-hrdinu). Pre každú zo štyroch zostáv sa zahrnú dostupné odmeny, celkovo 51 rôznych dvojíc zostava a odmena. Na 9 458 stavoch sa overí ukončenie aj každá dostupná nasledujúca akcia vrátane voľby spojenca a ulti. Všetkých 50 830 porovnaní sa zhodovalo s výsledkom kampane vrátane cieľov, sily, blokov a strát HP. Z toho 20 149 porovnaní obsahovalo výber konkrétneho spojenca. Ide o rozhodnutia pozdĺž vybraných priechodov. Všetky možné sledy kariet ani úspešnosť ľudí tým nepokrývame.
+
+**Rozhranie.** `node v2/campaign/test-forecast-browser.cjs dist` používa lokálny zostavený klient. S náhradnou grafikou v Chromium prešlo 6 skúšok pri 844 × 390 na plátne a 740 × 360 s obrázkami. Overené sú texty pred výberom, po prepnutí medzi kartami, po potvrdení aj stav pozície. Fyzický telefón, produkčná grafika, čitateľnosť pre nového hráča a úplný náhľad budúcich strát podľa príjemcu ešte čakajú na [Q6.2](../BACKLOG.md#q6). Pri kartách hraných okamžite jedným dotykom sa ovládanie nemení.
+
 ## Keeper po vyradení hrdinu
 
 [Výpočet](simulations/b4-returns.mjs) · [Testy](simulations/b4-returns.test.mjs) · [Úlohy B4](../BACKLOG.md#b4) · [Požiadavka na Medzičas](KVALITA_2.0.md#medzičas)

@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Príprava B4.2 · Náhľad zásahu
+
+[Kontrola na šiestich rozdaniach](docs/AUDIT_21.md#náhľad-zásahu) porovnala predpoveď s 50 830 výsledkami akcií. V detaile karty aj ulti vidno budúci zámer bossa. Pri ťuknutí na avízo bez výberu vidno účinok okamžitého ukončenia ťahu. Ochrana dát zohľadňuje aj prerušenie a horenie. Bez zmeny balansu a bez nasadenia.
+
+[B4](BACKLOG.md#b4) ostáva otvorený. Nasleduje kontrola Keeperovej zmeny fázy na 69 a 68 HP vrátane obnovenia pozície. Druhý a tretí chat pokračujú vo svojich vetvách.
+
 ## 2026-12-31 · Príprava tretieho chatu pre B5
 
 Na [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy) je pripravené [zadanie B5](docs/simulations/b5/README.md) vrátane správy na spustenie. Prvý podblok porovná pôvodnú voľbu s odkladateľnými bodmi. Hlavný chat pokračuje v [kontrolách B4.2](BACKLOG.md#b4), druhý v B4.1. Model B5 zatiaľ čaká na implementáciu.

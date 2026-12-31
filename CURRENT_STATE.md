@@ -14,7 +14,9 @@ Na vývojovej vetve je [zjednotený názov pasívnej schopnosti](https://github.
 
 Doplnili sme [skúšky po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu). Pri dvoch vyradených na Hydre a plánovaní celého ťahu vyhrala pôvodná trojica 28 z 246 skúšok so zlepšením karty preživšieho. S Elixir vyhrala zostava v 358 zo 492 skúšok pri dvoch možnostiach náhrady. V tejto záťažovej vzorke sa mení aj zdravie a balík. [Q8.1](BACKLOG.md#q8) má objasniť presun HP ešte pred potvrdením zostavy.
 
-**Súbežná práca.** Hlavný chat preverí zhodu náhľadu so zásahom po výmene karty alebo zmene cieľa. Na samostatnej vetve druhého chatu prešlo pri [B4.1e](https://github.com/future255-top/office-nightmare/commit/60c2ede990f09ea94ac49d237f7a359d1fd3b01f) všetkých 85 testov piatich modelov. Spoločné porovnanie čaká na všetkých desať. Tretí chat má pripravené [zadanie B5](docs/simulations/b5/README.md) na [b5-economy](https://github.com/future255-top/office-nightmare/tree/b5-economy). Prvým krokom je výpočet B5.1a bez zásahu do hry. Zatiaľ je pripravené iba zadanie. Stav aktívneho plánu ostáva 10/50.
+[Náhľad zásahu](docs/AUDIT_21.md#náhľad-zásahu) na vývojovej vetve rozlišuje útok pri ukončení ťahu a po vybranej schopnosti. Ťuknutie na avízo pri prázdnom výbere ukazuje straty HP po štítoch a hroziaci pád. Pri výbere cieľa ešte chýba porovnanie strát pre každú možnosť. Tieto zmeny nie sú v súkromnej 21.0.
+
+**Súbežná práca.** Hlavný chat preverí avízo pri zmene fázy Keepera a po obnove. Na vetve druhého chatu pri [B4.1f.1](https://github.com/future255-top/office-nightmare/commit/359582a33c05845501ec3614b99a44735e4a27ef) prešlo 103/103 testov šiestich bossov. Na vetve tretieho chatu pri [B5.1a](https://github.com/future255-top/office-nightmare/commit/7f13cf2d75e9fdaa09c3e98bc2eeca8d4a1b4106) prešlo 13/13 testov odmien. Ďalšie sú nákupy B5.1b. Vetvy zostávajú samostatné. Stav aktívneho plánu ostáva 10/50.
 
 ### Stav po B3
 

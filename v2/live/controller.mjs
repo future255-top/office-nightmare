@@ -1,6 +1,7 @@
 import roster from "../src/art/menu/roster-r3.png"
 import {askGame,storyFrame} from '../src/story-menu.js'
 import {action,cards,dealt,finish,context,advance,prize,over,names,heroes,byKey} from './combat.mjs'
+import {attackDetails} from './forecast.mjs'
 import {passiveLabel,passivesLabel} from './guide.mjs'
 import {trial,practices} from './practice.mjs'
 import {display,W,H} from './display.mjs'
@@ -542,7 +543,7 @@ export function install({packed,book,audio,full,story,restore}){
   }
   if(ui.key)return handTap(ui,slot,x,y,cast)
   const i=a.slots[memberAt(ui.ctx,x,y)]
-  if(x>1150&&y<84){ui.info=['Nasledujúci ťah',a.intent(s).fortify?'Štít zastaví útok, ak ho neprerušíš.':'Po skončení ťahu boss zaútočí na označený cieľ.'];return}
+  if(x>1150&&y<84){ui.info=attackDetails(ui.ctx,s);return}
   if(i!=null)ui.info=[names[i]+'  ·  '+heroes[i].passive,heroes[i].trigger.join(' ')]
  }
  function readBoard(){

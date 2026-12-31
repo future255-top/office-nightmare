@@ -29,7 +29,7 @@ function aimAt(target,s,x,y,ctx){
  return s.life[slot]?slot:null
 }
 
-const onGuide=(x,y)=>x>=1344&&x<=1659&&y>=160&&y<=422
+const onGuide=(x,y)=>x>=1344&&x<=1659&&y>=133&&y<=422
 export function ultiTap(ui,x,y,cast){
  if(ui.fx||ui.run.reward)return
  const {ctx:{a},run:{s}}=ui

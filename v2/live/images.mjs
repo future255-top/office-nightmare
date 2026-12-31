@@ -1,4 +1,5 @@
 import {explain,offerGuide,fallenBossLabel} from './guide.mjs'
+import {attackHeader} from './forecast.mjs'
 import {healthFrame} from './health.mjs'
 import {groupFor,feetAt,liftAt,profile,bossShift,home} from './space.mjs'
 import {imageLabels} from './lettering.mjs'
@@ -108,7 +109,11 @@ export function imageBoard(root,art,book){
   text(1303,812,304,76,value&&!value.starter?'Vymeniť kartu':'Potvrdiť odmenu',25,value?'gold142':'tab142')
  }
  function guide(tip,x=1346){
-  if(tip)text(x,165,310,252,[tip.cost+'  ·  '+tip.name,...tip.lines,tip.prompt].join('\n'),21,'guide19')
+  if(!tip)return
+  const extra=tip.forecast?29:0
+  const lines=[tip.cost+'  ·  '+tip.name,...tip.lines]
+  if(tip.forecast)lines.push(tip.forecast)
+  text(x,165-extra,310,252+extra,[...lines,tip.prompt].join('\n'),21,'guide19')
  }
  function hud(view,s,hp,ward){
   const {run,key,ult,ctx:{a}}=view,r=run.reward
@@ -131,9 +136,8 @@ export function imageBoard(root,art,book){
    }
    return
   }
-  const v=a.intent(s),target=selectionTarget(view)
-  const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
-  const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
+  const target=selectionTarget(view)
+  const [title,detail]=attackHeader(a,s,hp,view.fx)
   text(325,13,65,48,s.turn,32,'ink142')
   if(s.b)text(51,12,168,50,'LEVEL 2',32,'ink142')
   text(624,0,414,34,s.b?(s.late?'Deadline Keeper II':'Deadline Keeper'):'Excel Hydra',29,'title19')

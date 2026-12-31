@@ -1,4 +1,5 @@
 import {explain,paintGuide,offerGuide,fallenBossLabel} from './guide.mjs'
+import {attackHeader} from './forecast.mjs'
 import {healthFrame,columns,vitality,bossInsignia} from './health.mjs'
 import {ribbon} from '../../docs/simulations/k27-cards.mjs'
 import {register} from './ambient.mjs'
@@ -70,9 +71,9 @@ function captions(g,ids){
  text('ŤAH',1496,830,31,'#fff2b3',157)
  g.restore()
 }
-function boss(g,s,a,hp,ward){
+function boss(g,s,a,hp,ward,fx){
  const {poly,vert,text}=painter(g,'ruby')
- const v=a.intent(s),max=s.b?136:80
+ const max=s.b?136:80
  g.save()
  g.fillStyle=ink
  g.fillRect(61,14,146,45);g.fillRect(250,14,144,45);g.fillRect(669,0,335,32)
@@ -82,8 +83,7 @@ function boss(g,s,a,hp,ward){
  bossInsignia(g,s)
  vitality(g,829.5,53,hp,max,4)
  if(ward)block(g,1047,0,107,37,'◆ '+ward)
- const title=(s.b?['Tlak termínu','Nadčas','Posledný podpis']:['Chyba vzorca','Trojitý výdych','Ochrana dát'])[s.t]
- const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
+ const [title,detail]=attackHeader(a,s,hp,fx)
  g.save();poly([[1257,11],[1421,11],[1439,28],[1439,51],[1421,65],[1257,65]],vert(11,54,'#280910','#170510','#22090d'))
  if(hp>0){text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165)}
  else text(fallenBossLabel(s),1344,38,23,'#ffe599',167)
@@ -117,9 +117,9 @@ export function display(make,Path,art,layers){
  const plate=layers?.hud||make(W,H),v=plate.getContext('2d')
  v.scale(plate.width/W,plate.height/H)
  let last=null
- const header=(s,a,hp,ward)=>{
+ const header=(s,a,hp,ward,fx)=>{
   v.drawImage(art.floor,0,0,W,79,0,0,W,79)
-  boss(v,s,a,hp,ward)
+  boss(v,s,a,hp,ward,fx)
  }
  // A lifted card reaches above the tray into the boss-specific floor.
  // Both full and clipped redraws must use the same floor at that seam.
@@ -149,7 +149,7 @@ export function display(make,Path,art,layers){
    return
   }
   backdrop(s)
-  captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
+  captions(v,ids);boss(v,s,a,hp,ward,ui.fx);bars(v,sort(s.life),sort(a.life),ids)
   const target=selectionTarget(ui)
   guardUI(v,order.map(i=>s.life[i]?s.sh[i]:0),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
   const m=gauge(a,s)
@@ -180,7 +180,7 @@ export function display(make,Path,art,layers){
  // target pedestals, HUD bars and header stay valid between similar choices.
  function refocus(ui,s){
   const {a}=ui.ctx
-  v.clearRect(1343,158,316,279)
+  v.clearRect(1343,133,316,304)
   const tip=explain(ui)
   if(tip)paintGuide(v,tip)
   if(ui.key===last.key)return
@@ -247,7 +247,7 @@ export function display(make,Path,art,layers){
     v.clearRect(970,80,183,55)
     v.rect(970,80,183,55)
    }
-   v.clip();header(s,ui.ctx.a,hp,ward);v.restore()
+   v.clip();header(s,ui.ctx.a,hp,ward,a);v.restore()
    last.s=s;last.hp=hp;last.ward=ward
   }
   const pulse=animate(ui,s,hp,t)

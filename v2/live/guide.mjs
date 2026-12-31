@@ -1,4 +1,5 @@
 import {byKey,goal,heroes,prize,outcome} from './combat.mjs'
+import {previewLine} from './forecast.mjs'
 
 // One hero in a profile, the full party in combat and in the guide.
 export const passiveLabel='Pasívna schopnosť'
@@ -73,11 +74,14 @@ export function offerGuide(r,old=false,tier=null){
 }
 
 // A slot can be replaced by a reward. Resolve the equipped card, its tier
-// and the current condition without simulating a play or spending energy.
+// and the current condition. Only the attack preview uses a private copy.
 export function explain(view){
  const {ctx:{a},run:{s},key,info}=view
  if(view.run.reward)return offerGuide(view.run.reward)
- if(Number.isInteger(view.ult)&&view.ult>=0)return ultimate(a,s,view.ult)
+ if(Number.isInteger(view.ult)&&view.ult>=0){
+  const tip=ultimate(a,s,view.ult)
+  return tip&&{...tip,forecast:previewLine(view)}
+ }
  const slot=key??(!view.fx&&info?.[2])
  if(!slot||!s.hand.includes(slot))return null
  const id=a.active(slot),card=byKey.get(id),rank=a.up(slot)
@@ -116,15 +120,16 @@ export function explain(view){
  }
  const target=goal(a,slot)
  const prompt=!key?'Chýba energia':view.next?'V poradí':promptFor(target)
- return {name:card.name+(rank?' II':''),cost,color,prompt,lines:lines.filter(Boolean)}
+ return {name:card.name+(rank?' II':''),cost,color,prompt,lines:lines.filter(Boolean),forecast:previewLine(view)}
 }
 
 export function paintGuide(g,tip,at=1347){
  if(!tip)return
  const {name,lines,cost,prompt,color}=tip
- const w=308,h=106+lines.length*29
+ const extra=tip.forecast?29:0
+ const w=308,h=106+lines.length*29+extra
  g.save()
- g.translate(at,165)
+ g.translate(at,165-extra)
  const bevel=(offset,cut)=>{
   const x=offset,r=w-offset,b=h-offset
   g.beginPath();g.moveTo(x+cut,x);g.lineTo(r-cut,x);g.lineTo(r,x+cut)
@@ -149,6 +154,10 @@ export function paintGuide(g,tip,at=1347){
  g.font='bold 25px Georgia,serif';g.fillStyle='#ffe59b';g.fillText(name,173,29,235)
  g.font='bold 22px "Noto Sans",system-ui,sans-serif';g.fillStyle='#f0f7ff'
  for(const [i,line] of lines.entries())g.fillText(line,154,70+i*29,281)
+ if(tip.forecast){
+  g.fillStyle='#ffdc84'
+  g.fillText(tip.forecast,154,70+lines.length*29,281)
+ }
  g.font='bold 23px system-ui,sans-serif';g.fillStyle=color;g.fillText(prompt,154,h-24,282)
  bevel(5,12);g.strokeStyle='#b68745';g.lineWidth=1.6;g.stroke()
  g.restore()
