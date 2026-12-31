@@ -1,7 +1,7 @@
-// T1 · Read only the decisions in a completed Hydra record. B7 owns all
+// T1–T2 · Read only the decisions in a completed Hydra record. B7 owns all
 // transitions, including a lethal final card with no subsequent decision.
 import {isDeepStrictEqual} from 'node:util'
-import {canUseUltimate, limits} from '../b3-abilities.mjs'
+import {canUseUltimate, cardCost, limits} from '../b3-abilities.mjs'
 import {replayHydra} from '../b7-hydra.mjs'
 import {analyzeUsage} from '../b8-card-usage/usage.mjs'
 
@@ -23,6 +23,34 @@ function category(charged, first, used) {
   return first.index === used.index ? 'immediate' : 'delayed'
 }
 
+// T2 · Only the eligibility check sees a hypothetical charge. Neither this
+// copy nor a hypothetical move is ever passed to the simulator.
+function projectedMoment(decision, heroes) {
+  const probe = {...heroes, charge: limits.charge, usedBy: null}
+  return moment(decision, probe, eligible(probe))
+}
+
+function trackRecharge(second, decision, before, after) {
+  if (second.firstOpportunity) return
+  if (second.charged) {
+    // At least one real decision must follow the charging card.
+    if (before.energy < limits.cost) return
+    const offer = projectedMoment(decision, before)
+    if (offer.eligibleHeroes.length) {
+      // After the actual use, U1 can only offer ordinary cards.
+      second.firstOpportunity = {...offer, cardAvailable: decision.options.length > 0}
+    }
+    return
+  }
+
+  const [key] = decision.move
+  if (key === 'end' || key.startsWith('!')) return
+  second.charge = Math.min(limits.charge, second.charge + cardCost(before, key))
+  if (second.charge === limits.charge) {
+    second.charged = projectedMoment(decision, after)
+  }
+}
+
 export function analyzeTiming(record) {
   // B7 validates rules, route, seed, actions, targets and terminal boundaries.
   // An absent aim is legal, but an explicit missing slot is not a recorded aim.
@@ -35,6 +63,7 @@ export function analyzeTiming(record) {
   const {initial, steps} = replayHydra(record)
   let before = initial.heroes
   let charged = null, firstOpportunity = null, used = null, opportunities = 0
+  let second = null
   const offeredTurns = new Set()
 
   for (const [i, {state}] of steps.entries()) {
@@ -59,6 +88,9 @@ export function analyzeTiming(record) {
     }
     if (!before.usedBy && after.usedBy) {
       used = {...moment(decision, before, available), owner: after.usedBy}
+      second = {charge: 0, charged: null, firstOpportunity: null}
+    } else if (second) {
+      trackRecharge(second, decision, before, after)
     }
     if (!charged && after.charge === limits.charge) {
       charged = moment(decision, after, eligible(after))
@@ -80,6 +112,7 @@ export function analyzeTiming(record) {
       decisions: used.index - firstOpportunity.index,
       turns: used.turn - firstOpportunity.turn
     } : null,
-    remainingTurns: used ? turns - used.turn : null
+    remainingTurns: used ? turns - used.turn : null,
+    second
   }
 }

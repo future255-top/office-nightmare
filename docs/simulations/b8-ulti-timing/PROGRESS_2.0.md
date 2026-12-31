@@ -1,5 +1,33 @@
 # B8.2c · Technický záznam
 
+## 31. 12. 2026 · T2 · Odhad ďalšieho nabitia
+
+Vetva `b8-ulti-timing` · [východiskové SHA d5ed8ecd2c35a32025b46552ed15ae0898a264b8](https://github.com/future255-top/office-nightmare/commit/d5ed8ecd2c35a32025b46552ed15ae0898a264b8) · [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-ulti-timing-before-t2-d5ed8ecd)
+
+[analyzeTiming(record)](timing.mjs) zachováva polia T1. Nové pole `second` je `null`, ak tím nepoužil prvú ulti. Po jej použití začína na nule samostatné počítadlo `second.charge`. Rastie iba o cenu ďalších bežných kariet podľa `cardCost` zo stavu pred akciou, najviac do `limits.charge` z [B3](../b3-abilities.mjs). Cena prvej ulti, `end`, prírastok či pokles zostatku energie, vrátená energia a dlh sa samostatne nepripočítajú.
+
+- `second.charged` zaznamenáva prvé dosiahnutie limitu **po** karte, aj keď dorazí Hydru.
+- `second.firstOpportunity` vyžaduje **ďalšie skutočné rozhodnutie**, aspoň `limits.cost` energie a hrdinu oprávneného použiť ulti proti živej Hydre. Pre `canUseUltimate` dočasná kópia obsahuje iba dve zmeny, plný náboj a `usedBy: null`. Kópia nevstupuje do boja. Zvolená akcia aj dostupnosť bežnej karty patria pôvodnému záznamu.
+- Chýbajúci okamih je `null`. V T3 do menovateľa oboch podielov patria všetky boje s `second !== null`, aj keď po prvej ulti nezostala žiadna akcia. Bez takých bojov budú oba podiely `null`.
+
+### Kontrolné príklady T2
+
+| Stratégia a rozdanie | Dosiahnutie 6/6 po akcii | Prvá ďalšia možnosť pred rozhodnutím |
+|---|---|---|
+| Expert 47 | 14 · `u` · 4. ťah · 1 energia | 17 · `r` · 5. ťah · 4 energie |
+| Útočník 7 | 14 · `r` · 4. ťah · 4 energie | 15 · `w` · 4. ťah · 4 energie |
+| Expert 13 | 15 · `a` · 4. ťah · 2 energie | Žiadna, karta dorazila Hydru |
+| Skúsený 10 | Len 4/6 | Žiadna |
+| Začiatočník 47 | Bez prvej ulti | Neuplatňuje sa |
+
+Na rozdaní 7 zaplatil útočník za Požičaný čas 1 bod a získal 2 energie. Zostatok stúpol z 3 na 4, náboj z 5 na 6. Pri samostatnej skúške po kartách `u p r` zostal náboj 4/6 až do konca aj po zaplatení dlhu. Odhad nepredpovedá rozhodnutie hráča ani výsledok pri zmene pravidiel.
+
+### Overenie T2
+
+- [9 testov T2](recharge.test.mjs), spolu **20/20 miestnych**. V21 nezávisle overila odhad cez vlastné ceny kariet a dostupnosť v 36 kontrolných a 5 doplnkových bojoch. Všetky akcie v prehratí pochádzali z pôvodného záznamu.
+- Pri porovnaní s pôvodným commitom T1 zostali všetky pôvodné polia totožné v 36 bojoch (889 rozhodnutí). Vstupy boli počas skúšky zmrazené.
+- Podľa [príkazov zo zadania](README.md) na Node.js 24.24.0 prešlo **577/577** spoločných testov vrátane miestnych, tri audity B8 a kampaň vrátane Q0.1 a Q0.2. Príkaz T1 nižšie vypíše aj pole `second`. Porovnanie načasovania oboch vzoriek a odovzdanie sú [úlohy T3](BACKLOG.md).
+
 ## 31. 12. 2026 · T1 · Prvá skutočná príležitosť
 
 Vetva `b8-ulti-timing` · [východiskové SHA 5e38a738921820a684f6ee64a78ce2dc7a4945be](https://github.com/future255-top/office-nightmare/commit/5e38a738921820a684f6ee64a78ce2dc7a4945be) · [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-ulti-timing-before-t1-5e38a738)
