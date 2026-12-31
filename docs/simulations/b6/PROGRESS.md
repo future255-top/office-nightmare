@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1s overené v simulátore
+
+[Grand Auditor](effects.mjs) pridá raz za boj každému živému hrdinovi 2 body štítu po tretej rôznej schopnosti v ťahu. Ak je to prvý štít tímu, Dashboard pridá prvému živému ďalšie 3 body. Ulti sa počíta raz. Výmena cez Inbox a prenos cez Meeting počet schopností nemenia.
+
+Prešlo 240/240 testov B6 vrátane [16 nových](auditor-loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. Z 93 zostáv z prvých ôsmich fragmentov do troch slotov vrátane prázdnej obsahuje 29 Auditora. V [skúške s Tepelnou poistkou](PROGRESS_2.0.md) Hydra s Auditorom pokryli všetky tri zásahy už pri dvoch slotoch. O celkovom počte slotov rozhodnú až širšie merania.
+
 ## 31. 12. 2026 · B6.1r overené v simulátore
 
 [Meeting Puppeteer](effects.mjs) prenesie jednu nezahranú kartu na prvé miesto ďalšej ruky aj v kombináciách. Hráč si ju vyberie pred odpoveďou bossa. Po výmene cez Inbox môže vybrať získanú kartu. Ak vlastník padne alebo boj skončí, prenos sa nespotrebuje.
@@ -118,4 +124,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1s · Grand Auditor vo viacerých slotoch.** Overiť tri rôzne schopnosti, súbeh tímového štítu s Dashboardom a obnovu histórie akcií. Výmenu a prenos karty nezapočítať ako zahrané schopnosti. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1t · Hallucination Engine vo viacerých slotoch.** Overiť zopakovanie posledného úspešného dobratia pri výmene a prenose karty, limitoch ruky, zľave Oracle a obnove. Zabrániť ďalšej akcii pre Auditora. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

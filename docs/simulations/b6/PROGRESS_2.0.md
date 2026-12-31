@@ -1,5 +1,61 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1s · Grand Auditor vo viacerých slotoch · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [cbc1171de1feeeea782687bc1ae4064fc9e9ef99](https://github.com/future255-top/office-nightmare/commit/cbc1171de1feeeea782687bc1ae4064fc9e9ef99). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1s-cbc1171d). Všetkých 24 miestnych súborov súhlasilo s GitHubom. Vstupných 224 testov B6 prešlo.
+
+### Kedy rozhodnú dva body štítu
+
+[Grand Auditor](../b4/auditor.mjs) má na začiatku druhého ťahu 84 HP. Chronos zahrá Absolútnu hodnotu za 8, Ember Tepelnú poistku za 3 a Aegis použije ulti. Bossovi zostane 73 HP. Tím preukázal tri rôzne schopnosti, takže Nedostatok dôkazov neodoberie štíty. Každý hrdina čelí zásahu za 10.
+
+| Fragmenty | Štíty Aegis, Chronos, Ember | Strata HP tímu | Úplné bloky | Ozvena poistky | Zostávajúce HP bossa |
+|---|---|---:|---:|---:|---:|
+| Hydra | 8, 8, 8 | 6 | 0 | 0 | 65 |
+| Hydra a Dashboard | 11, 8, 8 | 4 | 1 | 4 | 58 |
+| Hydra a Auditor | 10, 10, 10 | 0 | 3 | 12 | 50 |
+| Hydra, Auditor a Dashboard | 13, 10, 10 | 0 | 3 | 12 | 50 |
+
+Odraz ulti bol vždy 8. Pri aspoň jednom úplnom bloku Hydra vrátila ešte 3 body. S Auditorom preto ostalo 73 − 12 − 8 − 3 = 50 HP. Tretí slot posilnil štít Aegis nad silu zásahu. Počet blokov ani stratu HP už nezmenil. Pracovný bonus +2 aj počet slotov treba posúdiť na väčšej vzorke bojov.
+
+### Rozhranie pre B7
+
+Pri vybavenom Auditorovi ulož celý [stav zostavy](effects.mjs) vrátane jeho `actions`, `triggeredAt` a `ultimateAt`. Každá úspešná karta či ulti pridá jeden záznam v poradí zahrania. Výmena cez Inbox, prenos cez Meeting, pasívky ani jednotlivé zásahy ho nepridajú. Keď je bossom tiež Auditor, dostane rovnaký zoznam automaticky. Vlastný zoznam v `effects.actions` sa musí zhodovať v poradí, vlastníkoch aj kľúčoch. Bez fragmentu ho dodáva B7.
+
+```js
+import * as auditor from '../b4/auditor.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard, resolveLoadoutUltimate,
+  restoreLoadoutBattle, resolveLoadoutTurn} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor']}
+const attempt = {campaignId: 'A', battleId: 'return-8'}
+const plan = {ledger, capacity: 2, encounter: {...attempt, mode: 'challenge', bossId: 'auditor'}}
+const choice = {...attempt, selected: ['auditor', 'hydra']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const start = beginLoadoutBattle(setup, ['aegis', 'chronos', 'ember'], {boss: 84, maxBoss: 168, charge: 6})
+const opening = {...auditor.start(start.heroes.team.map(h => h.hp)), boss: 84, before: 84}
+const second = resolveLoadoutTurn(setup, start, auditor, opening, {}, {hand: ['a', 'p']})
+const first = resolveLoadoutCard(setup, second, 'a', [{type: 'hit', amount: 8}])
+const fuse = resolveLoadoutCard(setup, first, 'p', [{type: 'hit', amount: 3}])
+const saved = restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(fuse)))
+const guard = resolveLoadoutUltimate(setup, saved, 'aegis')
+const step = resolveLoadoutTurn(setup, guard, auditor, guard.opening, {perBlock: 4})
+```
+
+Pri prvej ochrane má Dashboard prednosť na štíte zo samotnej akcie vrátane pasívok. Ak prvý štít vytvorí až Auditor, Dashboard pridá 3 body prvému živému v poradí tímu. Ak priamy zásah alebo bonus Query ukončí boj, Auditor zaznamená schopnosť bez pridelenia štítov.
+
+Pri ďalšom ťahu sa vyčistí iba zoznam akcií fragmentu. B4 si ponechá posledné dva kľúče podľa pravidiel bossa. Pri poslednom zásahu zostane zoznam zachovaný aj pre hrdinu, ktorý pri ňom padol. Na obnovu tohto prípadu treba uchovať aj `result.loss`.
+
+### Skúšky B6.1s
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Výber a obnova](auditor-loadout.test.mjs) | Pri kapacite 1, 2 a 3 bolo dostupných 9, 37 a 93 zostáv vrátane prázdnej. S Auditorom ich bolo 1, 8 a 29. Samostatný Auditor sa zhodoval s B6.1i. |
+| Nezávislý výpočet pri Nedostatku dôkazov | 93 zostáv × 6 poradí trojice × 2 fázy pri 85 a 84 HP × 2 možnosti rôznorodosti kariet × 3 pozície ulti = 6 696 zhôd. Primárne účinky kariet boli vypnuté, aby sa oddelil vplyv opakovania, štítov a protiútokov. |
+| Ďalšie súbehy | Pri SAS štít 11 prepustil 2 body a SAS skrátil postih. Štít 13 po tretej schopnosti útok zastavil a SAS ostal pripravený. Pri Volt a Oracle nepribudla akcia za pasívku ani ďalší úder. |
+| Testy | 108/108 cielených vrátane 16 nových, 240/240 B6 a 305/305 B1 až B4 s profilmi v21 bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
 ## B6.1r · Meeting vo viacerých slotoch · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [fd08b1d541779e3769ab8cea02598b99e0f1b94a](https://github.com/future255-top/office-nightmare/commit/fd08b1d541779e3769ab8cea02598b99e0f1b94a). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1r-fd08b1d5). Všetkých 23 miestnych súborov súhlasilo s GitHubom. Vstupných 210 testov B6 prešlo.

@@ -148,14 +148,22 @@ const liveUltimates = new Map([['aegis', '!0'], ['chronos', '!1'], ['ember', '!2
 const ultimateKey = id => liveUltimates.get(id) ?? '!' + id
 const distinctKeys = actions => new Set(actions.map(a => a.key)).size
 
-function checkAudit({actions, triggeredAt, turn}, {team, round, usedBy, boss}) {
+function checkAudit({actions, triggeredAt}, {turn, team, round, usedBy, boss}, finalLoss) {
   if (!Array.isArray(actions)) throw new RangeError('Missing Auditor actions')
+  if (!round.played || typeof round.played !== 'object' || Array.isArray(round.played) ||
+      Object.keys(round.played).some(id => !team.some(h => h.id === id))) {
+    throw new RangeError('Invalid Auditor cast counts')
+  }
   const played = team.map(() => 0)
   let ultimateSeen = false
   for (const action of actions) {
     const owner = action?.owner
     const hero = Number.isInteger(owner) && team[owner]
-    if (!hero || !hero.hp) throw new RangeError('Invalid Auditor owner')
+    // On the last impact the turn and its casts survive even if their owner fell.
+    const lost = finalLoss?.[owner]
+    if (!hero || !(hero.hp > 0 || (hero.hp === 0 && Number.isSafeInteger(lost) && lost > 0 && lost <= hero.max))) {
+      throw new RangeError('Invalid Auditor owner')
+    }
     if (cardOwner.get(action.key) === hero.id) {
       played[owner]++
     } else if (!ultimateSeen && hero.id === usedBy && action.key === ultimateKey(hero.id)) {
@@ -164,11 +172,14 @@ function checkAudit({actions, triggeredAt, turn}, {team, round, usedBy, boss}) {
       throw new RangeError('Invalid Auditor ability')
     }
   }
+  const earned = distinctKeys(actions) >= 3
+  // Only a killing cast can reach the threshold without awarding a shield.
+  const lethalThird = !boss && !finalLoss && earned && distinctKeys(actions.slice(0, -1)) < 3
   if (team.some((h, i) => played[i] !== (round.played[h.id] ?? 0)) ||
-      (triggeredAt === turn && distinctKeys(actions) < 3) ||
-      (triggeredAt === null && boss > 0 && distinctKeys(actions) >= 3)) {
+      (triggeredAt === turn && !earned) || (triggeredAt === null && earned && !lethalThird)) {
     throw new RangeError('Inconsistent Auditor history')
   }
+  return ultimateSeen
 }
 
 // Keep repeats for the boss, count distinct keys only for the fragment.
@@ -183,14 +194,14 @@ function auditorTrigger({fragment, heroes}, key) {
   return {id: fragment.id, turn: heroes.turn, shield: 2}
 }
 
-function applyAuditShield(step, event) {
-  const living = step.heroes.team.filter(h => h.hp > 0)
+function applyAuditShield({heroes, fragment}, event) {
+  const living = heroes.team.filter(h => h.hp > 0)
   for (const hero of living) {
     if (!Number.isSafeInteger(hero.shield + event.shield)) throw new RangeError('Invalid shield total')
     hero.shield += event.shield
   }
-  step.fragment.triggeredAt = event.turn
-  step.activation = {...event, targets: living.map(h => h.id)}
+  fragment.triggeredAt = event.turn
+  return {...event, targets: living.map(h => h.id)}
 }
 
 function afterAction(battle, heroes, key, parts) {
@@ -202,7 +213,7 @@ function afterAction(battle, heroes, key, parts) {
   }
   if (step.fragment.id === 'auditor') {
     const event = auditorTrigger(step, key)
-    if (event) applyAuditShield(step, event)
+    if (event) step.activation = applyAuditShield(step, event)
     return step
   }
   step.activation = actionBonus(heroes, step.fragment, battle.heroes, key, parts)
@@ -566,16 +577,6 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
   checkBattle(ledger, battle)
   const {heroes, fragment} = battle
   if (fragment.id === 'corporate') checkReturnModel(fragment.bossId, model)
-  if (fragment.id === 'auditor' && model.auditor) {
-    // Both layers inspect the very same casts, never a concatenation of logs.
-    const supplied = effects?.actions
-    const actions = fragment.actions
-    if (supplied !== undefined && (!Array.isArray(supplied) || supplied.length !== actions.length ||
-        actions.some((a, i) => a.owner !== supplied[i]?.owner || a.key !== supplied[i]?.key))) {
-      throw new RangeError('Conflicting Auditor actions')
-    }
-    effects = {...effects, actions}
-  }
   const {activations, ...step} = resolveImpact(heroes, [fragment], model, opening, effects, next)
   const activation = activations[0] ?? null
   const triggeredAt = activation?.turn ?? fragment.triggeredAt
@@ -594,6 +595,17 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   const activations = []
   const hydra = fragments.find(f => f.id === 'hydra')
   const sas = fragments.find(f => f.id === 'sas')
+  const audit = model.auditor && fragments.find(f => f.id === 'auditor')
+  if (audit) {
+    // Both layers inspect the same casts, never a concatenation of logs.
+    const supplied = effects?.actions
+    const {actions} = audit
+    if (supplied !== undefined && (!Array.isArray(supplied) || supplied.length !== actions.length ||
+        actions.some((a, i) => a.owner !== supplied[i]?.owner || a.key !== supplied[i]?.key))) {
+      throw new RangeError('Conflicting Auditor actions')
+    }
+    effects = {...effects, actions}
+  }
   const adapter = {
     resolve(input, modifiers) {
       const result = model.resolve(input, modifiers)
@@ -610,7 +622,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–r · Compare up to three of the first seven fragments. The simulator
+// B6.1m–s · Compare up to three of the first eight fragments. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -619,7 +631,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting'].includes(id))) {
+  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas', 'meeting', 'auditor'].includes(id))) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -628,7 +640,9 @@ function checkedSetup(setup) {
 export function beginLoadoutBattle(setup, party, options) {
   const {selected, ...identity} = checkedSetup(setup)
   const heroes = begin(party, options)
-  const fragments = selected.map(id => ({id, triggeredAt: null}))
+  const fragments = selected.map(id => id === 'auditor'
+    ? {id, triggeredAt: null, actions: [], ultimateAt: null}
+    : {id, triggeredAt: null})
   const activations = fragments.map(f => activateStart(f, heroes)).filter(Boolean)
   return {heroes, state: {...identity, turn: heroes.turn, fragments}, activations}
 }
@@ -637,7 +651,9 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   if (id === 'keeper') return used === 1
   if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
-  if (id === 'dashboard' || id === 'query') return used === null || (recorded && used <= state.turn)
+  if (id === 'dashboard' || id === 'query' || id === 'auditor') {
+    return used === null || (recorded && used <= state.turn)
+  }
   // Both need combat to continue past the impact turn.
   if (id === 'sas' || id === 'meeting') return used === null || (recorded && used < state.turn)
   // Hydra fires on the first complete block with combat still active.
@@ -646,6 +662,26 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   if (recorded && used < state.turn) return true
   return used === state.turn && heroes.boss === 0 && opening === null &&
     result?.outcome === 'win' && result.fullBlocks > 0
+}
+
+function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
+  const ended = opening === null && ['win', 'draw', 'loss'].includes(result?.outcome)
+  if (ended && (heroes.boss && heroes.team.some(h => h.hp > 0) || !Array.isArray(result.loss))) {
+    throw new RangeError('Invalid terminal Auditor result')
+  }
+  const seen = checkAudit(fragment, heroes, ended ? result.loss : undefined)
+  const dashboard = state.fragments.find(f => f?.id === 'dashboard')
+  if (dashboard && fragment.triggeredAt !== null &&
+      (dashboard.triggeredAt === null || dashboard.triggeredAt > fragment.triggeredAt)) {
+    throw new RangeError('Missing Dashboard boost on Auditor shield')
+  }
+  // B3 remembers who used the ultimate for the entire fight. Its turn lets
+  // us detect both a missing cast and a replay in a subsequent turn.
+  const {ultimateAt} = fragment
+  const valid = heroes.usedBy === null ? ultimateAt === null :
+    Number.isSafeInteger(ultimateAt) && ultimateAt > 0 && ultimateAt <= heroes.turn &&
+    heroes.team.some(h => h.id === heroes.usedBy)
+  if (!valid || seen !== (ultimateAt === heroes.turn)) throw new RangeError('Invalid Auditor ultimate history')
 }
 
 function checkLoadoutBattle(setup, battle) {
@@ -667,6 +703,7 @@ function checkLoadoutBattle(setup, battle) {
     const fragment = state.fragments[i]
     if (fragment?.id !== id) throw new RangeError('Mismatched loadout fragment')
     if (!validTrigger(fragment, battle)) throw new RangeError('Invalid loadout trigger history')
+    if (id === 'auditor') checkLoadoutAudit(fragment, battle)
   }
   // Reports may be omitted on restore, but cannot contradict the saved triggers.
   if (!Array.isArray(activations) || activations.some(event =>
@@ -705,6 +742,19 @@ function actionStep(battle, heroes, key, parts) {
     const event = actionBonus(heroes, fragment, battle.heroes, key, parts)
     if (event) step.activations.push(event)
   }
+  // B6.1s · Count the whole cast after Query can end combat. A shield from
+  // the cast itself has first claim on Dashboard, then the team award.
+  const fragment = step.state.fragments.find(f => f.id === 'auditor')
+  if (fragment) {
+    if (key === undefined) fragment.ultimateAt = heroes.turn
+    const event = auditorTrigger({heroes, fragment}, key)
+    if (event) {
+      step.activations.push(applyAuditShield({heroes, fragment}, event))
+      const dashboard = step.state.fragments.find(f => f.id === 'dashboard')
+      const bonus = boostShield(heroes, dashboard, battle.heroes)
+      if (bonus) step.activations.push(bonus)
+    }
+  }
   return step
 }
 
@@ -724,6 +774,8 @@ function advanceLoadoutTurn(battle, model, opening, effects, next) {
   if (state.bossId) checkReturnModel(state.bossId, model)
   const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next)
   state.turn = step.heroes.turn
+  const audit = state.fragments.find(f => f.id === 'auditor')
+  if (audit && step.opening) audit.actions = []
   for (const event of step.activations) {
     state.fragments.find(f => f.id === event.id).triggeredAt = event.turn
   }

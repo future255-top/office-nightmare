@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1s
+
+- [Grand Auditor v zostavách](effects.mjs) počíta rôzne schopnosti v ťahu a odovzdá B4 aj opakovania. Pri obnove overí vlastníkov, počty kariet, ťah ulti a použitie Dashboardu. Ak boj ukončí bonus Query, ďalší štít sa nepridelí.
+- [Šestnásť nových testov](auditor-loadout.test.mjs) zahŕňa súbeh bonusov, opakované karty, výmenu a prenos, obnovu po vyradení hrdinu aj remízu. [Kontrola podporovaných kombinácií](loadout.test.mjs) povoľuje prvých osem fragmentov do troch slotov.
+- [Príklad pre B7](PROGRESS_2.0.md) porovnáva rovnakú postupnosť kariet a ulti pri jednom až troch slotoch. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1r
 
 - [Meeting v zostavách](effects.mjs) pri potvrdení znova kontroluje kampaň, pokus, ťah a aktuálnu ruku. Prenos vyhodnotí po protiútoku Hydry a skrátení postihu cez SAS, pred novým štítom Dashboardu.
