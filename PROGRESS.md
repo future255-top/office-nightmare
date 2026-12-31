@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.5d · Celý súboj so SAS Necromancerom
+
+[Simulátor](docs/AUDIT_21.md#b75d--celý-súboj-so-sas-necromancerom) prehrá šiesty boj až po výsledok vrátane druhej fázy a opakovaných cyklov.
+
+V 9 888 súbojoch prešlo 133 696 odpovedí bossa a 102 obnovení z JSON. Prešlo 768/768 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Ďalej [B7.5e](BACKLOG.md#b7) pre krok „Opakovanie šiesteho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.5c · Prvý cyklus SAS Necromancera
 
 [Simulátor](docs/AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera) prehrá prvých päť ťahov šiesteho boja vrátane makra, prirážky, spojenia účinkov a útoku Celkový súčet.

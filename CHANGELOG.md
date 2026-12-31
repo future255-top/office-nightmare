@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.5d · Celý súboj so SAS Necromancerom
+
+- Na rozdaní 47 vedú tri pokračovania z 23. ťahu k výhre, prehre a remíze. Remízu možno obnoviť po každom rozhodnutí.
+- [Kontrola](docs/AUDIT_21.md#b75d--celý-súboj-so-sas-necromancerom) · V 9 888 súbojoch prešlo 133 696 odpovedí bossa a 102 obnovení z JSON. Prešlo 768/768 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Bez zásahu do hráčskej verzie a bez nasadenia.
+
 ## 2026-12-31 · B7.5c · Prvý cyklus SAS Necromancera
 
 - Avízo pred piatym útokom zohľadní prežitie označeného hrdinu a každý zničený záznam. Po útoku sa účinky cyklu vymažú.

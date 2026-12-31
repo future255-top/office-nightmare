@@ -8,6 +8,7 @@ import {startSas} from './b7-sas-entry.mjs'
 
 export const rules='B7.5b/sas-cards/model/1'
 export const cycleRules='B7.5c/sas-cycle/model/1'
+export const fightRules='B7.5d/sas-fight/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,
  perBlock:s.perBlock,guard:s.guard})
 const current=(opening,h)=>({...opening,boss:h.boss,e:h.energy,ward:h.ward,
@@ -90,14 +91,20 @@ function respond(s){
 export function stepSasCycle(s,move){
  if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(s.heroes.turn>model.sas.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ return stepSasFight(s,move)
+}
+
+export function stepSasFight(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
  if(Array.isArray(move)&&move.length===1&&move[0]==='end')return respond(s)
  return stepSasCard(s,move)
 }
 
 export function replaySas(record){
- if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,cycleRules,fightRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam SAS')
- const advance=record.rules===cycleRules?stepSasCycle:stepSasCard
+ const advance=record.rules===fightRules?stepSasFight:
+  record.rules===cycleRules?stepSasCycle:stepSasCard
  const initial=sasBattle(startSas(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){

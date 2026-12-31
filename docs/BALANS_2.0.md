@@ -535,6 +535,14 @@ Makro zostáva na pôvodnom hrdinovi aj pri presmerovaní útoku. Ak štít pokr
 
 [Merania](AUDIT_21.md#b75c--prvý-cyklus-sas-necromancera)
 
+## B7.5d
+
+[Celý boj](simulations/b7-sas.mjs) používa `stepSasFight` a `replaySas` s verziou `B7.5d/sas-fight/model/1`. Predošlé formáty zachovávajú obmedzenie na akcie pred prvou odpoveďou alebo na prvých päť odpovedí. Aktívny boj pokračuje po piatom útoku novým cyklom bez starých označení a obnovených záznamov.
+
+Druhá fáza platí pri najviac 80 HP bossa na začiatku ťahu. Jednotlivý útok zosilnie o 3 a plošný o 2 na hrdinu. Zasiahnutie hranice nemení už ohlásený útok. Pri porážke oboch strán v rovnakom kroku nastáva remíza.
+
+[Merania](AUDIT_21.md#b75d--celý-súboj-so-sas-necromancerom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
