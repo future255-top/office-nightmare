@@ -448,6 +448,14 @@ Počas prestávky sú dostupné menu a výber výziev prvých troch bossov. Náv
 
 [Merania](AUDIT_21.md#b73e--opakovanie-štvrtého-boja)
 
+## B7.3f
+
+Funkcia [settleDashboard](simulations/b7-dashboard-retry.mjs) prehrá rozhodnutia B7.3e a z posledného víťazného pokusu prevezme poradie hrdinov a konečné HP. [Spoločný postup s Inboxom](simulations/b7-model-attempts.mjs) určí ďalšiu záchranu podľa čísla boja na trase. B5 obnoví polovicu chýbajúceho zdravia zaokrúhlenú nahor. Vyradený hrdina dostane zranenie a oddych. Nová posila príde s plným zdravím.
+
+Záznam výhry otvorí jednu voľbu odmeny. Oprávnenosť karty závisí od účasti vo víťaznom boji a výberu do nasledujúcej zostavy. Záchrana sama nárok nevytvorí. Opakované prehratie rovnakých rozhodnutí vždy zostaví rovnaký výsledok.
+
+[Merania](AUDIT_21.md#b73f--výhra-nad-dashboard-colossom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

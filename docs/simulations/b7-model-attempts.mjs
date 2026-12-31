@@ -72,5 +72,19 @@ function view(record,config){
 }
 
 export function modelAttempts(config){
- return {replay:record=>replay(record,config),read:record=>view(record,config)}
+ return {replay:record=>replay(record,config),read:record=>view(record,config),
+  settle:record=>settle(record,config)}
+}
+
+// B7.2f · Always derive the paid attempt and the actual survivors together.
+// The final play ticket has already been checked by replay. No replacement
+// ledger or supplied HP can enter the settlement, even on a reload.
+function settle(record,config){
+ const {state,ticket,attempts,route}=replay(record,config)
+ const final=attempts.at(-1).final
+ if(ticket!==null||final.outcome!=='win')throw Error('Chýba víťazný pokus')
+ const life=final.heroes.team.map(h=>h.hp)
+ const rescued=route[state.entry.battle.boss-1]
+ const won=required(stepAttempt(state,{type:'win',ticket:record.events.at(-1).ticket},{life,rescued}))
+ return {economy:won.state.economy,route,rescued,recovery:won.result.recovery}
 }

@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3f · Výhra nad Dashboard Colossom
+
+[Simulátor](docs/AUDIT_21.md#b73f--výhra-nad-dashboard-colossom) po výhre nad štvrtým bossom obnoví zdravie tímu, oslobodí štvrtého hrdinu a otvorí jednu voľbu odmeny.
+
+Overených 1 719 výhier na siedmich trasách. Prešlo 702/702 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.4a](BACKLOG.md#b7) pre krok „Vstup do piateho boja“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.3e · Opakovanie štvrtého boja
 
 [Simulátor](docs/AUDIT_21.md#b73e--opakovanie-štvrtého-boja) po remíze obnoví boj automaticky. Po prehre umožní návrat z menu aj výziev, zmenu zostavy a nový pokus.

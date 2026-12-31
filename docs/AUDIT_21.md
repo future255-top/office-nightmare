@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [B7.3e](#b73e--opakovanie-štvrtého-boja) · [Ďalší krok B7.3f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [B7.3e](#b73e--opakovanie-štvrtého-boja) · [B7.3f](#b73f--výhra-nad-dashboard-colossom) · [Ďalší krok B7.4a](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -1072,6 +1072,23 @@ Na každom vstupe sme končili ťahy bez hrania kariet až do prehry. Po opakova
 Na rozdaní 47 sme osobitne preverili remízu, dve zmeny zostavy, výmenu vylepšenia, obnovenie druhej fázy, zákaz premeny oddychu na kartu aj opačne a odmietnutie duplicitných či podvrhnutých príkazov.
 
 Zhodovalo sa 2 322 opakovaní. Prešlo 698/698 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+## B7.3f · Výhra nad Dashboard Colossom
+
+[Pravidlá](BALANS_2.0.md#b73f)
+
+[Testy](simulations/b7-dashboard-win.test.mjs) · [Dávka](simulations/b7-dashboard-win-check.mjs)
+
+```sh
+node --test docs/simulations/b7-{dashboard,inbox}-win.test.mjs
+node docs/simulations/b7-dashboard-win-check.mjs
+```
+
+Dávka znovu prešla 6 966 bojov B7.3d. Pri 1 719 výhrach sme po prevode cez JSON nezávisle prepočítali obnovené HP, zranenia aj očakávanú evidenciu odmien. Všetci traja prežili 530-krát, dvaja 436-krát a jeden 753-krát. Obnovilo sa spolu 79 312 HP. Z výhier nasledovalo 823 po oddychu a 896 po vylepšení v kuchynke. Ide o prekrývajúce sa voľby na rovnakých rozdaniach.
+
+Na rozdaní 47 sa Aegis zotavila z 3 na 26 HP a Ember z 5 na 17 HP. Chronos po vyradení získal 16 HP s dočasným stropom 24. Pri prvej záchrane Elixir sa pridala Aurora s 34 HP. Overená je aj sekvencia prehra, výber výzvy, zmena tímu, remíza a výhra. Neplatný výsledok, opakovaný príkaz ani podvrhnuté HP neprešli.
+
+Overených 1 719 výhier na siedmich trasách. Prešlo 702/702 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
 ## Prevzatie B8 pre Hydru
 

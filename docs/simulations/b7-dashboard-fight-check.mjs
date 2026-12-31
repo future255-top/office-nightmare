@@ -4,7 +4,7 @@ import {dashboardBattle,dashboardIntent,fightRules,replayDashboard,stepDashboard
 import {checkDashboard} from './b7-dashboard-entry-check.mjs'
 import {targets,choose,checkResponse} from './b7-dashboard-cycle-check.mjs'
 
-export function checkFight(){
+export function checkFight(onVictory){
  const stats={runs:0,moves:0,responses:0,phase2:0,granted:0,blocked:{},expired:0,
   finishes:{card:0,fire:0,counter:0},reloads:0,results:targets.map(([first])=>({first,win:0,loss:0,draw:0}))}
  const seen=new Set()
@@ -44,6 +44,7 @@ export function checkFight(){
    if(s.heroes.boss)assert.equal(live,false)
    assert.equal(s.outcome,s.heroes.boss?'loss':live?'win':'draw')
    assert.equal(dashboardIntent(s),null)
+   if(s.outcome==='win')onVictory?.({start:entry,entry:record,moves,final:s})
    stats.results[i][s.outcome]++
    stats.phase2+=Number(second)
    stats.moves+=moves.length

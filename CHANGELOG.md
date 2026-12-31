@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3f · Výhra nad Dashboard Colossom
+
+- Stav po výhre vychádza z posledného víťazného pokusu aj po výmene zostavy, návšteve výziev a remíze. Rozhodnutie z kuchynky ostáva zachované.
+- [Kontrola](docs/AUDIT_21.md#b73f--výhra-nad-dashboard-colossom). Overených 1 719 výhier na siedmich trasách. Prešlo 702/702 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.3e · Opakovanie štvrtého boja
 
 - Dashboard Colossus aj Inbox používajú spoločné prehrávanie pokusov. Po prehre zostane zachovaný druh voľby v kuchynke. Pri zmene karty sa predchádzajúce vylepšenie zruší.

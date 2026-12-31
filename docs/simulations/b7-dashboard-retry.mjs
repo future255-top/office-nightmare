@@ -14,9 +14,9 @@ function change(state,event,type){
  return required(reviseAttempt(state,{type,ticket,team,kitchen}))
 }
 
-const {replay,read}=modelAttempts({rules,visitRules:rules,startEntry:startDashboard,
+const {replay,read,settle}=modelAttempts({rules,visitRules:rules,startEntry:startDashboard,
  battle:dashboardBattle,openingFor:dashboardOpening,advance:stepDashboardFight,change})
-export {read as replayDashboardAttempts}
+export {read as replayDashboardAttempts,settle as settleDashboard}
 
 export function dashboardChoicesAfterLoss(record,ticket,team){
  const {state}=replay(record)
