@@ -1,5 +1,64 @@
 # B4.1 · Záznamy o overení
 
+<a id="hallucination"></a>
+
+## B4.1i · Hallucination Engine · 31. 12. 2026
+
+Východisko na `b4-bosses` je [392c30bdf48978bfa562d4f03faebdc5e67e6a6a](https://github.com/future255-top/office-nightmare/commit/392c30bdf48978bfa562d4f03faebdc5e67e6a6a). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1i-392c30bd) s rovnakým SHA. Identifikátory všetkých 60 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** V [deviatom stretnutí 8A](../../8A_SCENAR_KAMPANE.md#9-the-hallucination-engine) Oracle spozná ilúziu podľa zastaveného odrazu sekundovej ručičky. [Model](hallucination.mjs) používa na kartách dva pevné údaje o sekundách. Na pravej karte sa zhodujú, na kópii odraz zaostáva o sekundu vrátane prechodu 00 → 59. Voľba nemá časový limit. Pravidlá podvrhov, odolnosti a ceny rozvíjajú [námety schopností](../../../BOSSES.md). [HP a sily útokov](PROGRESS.md) čakajú na overenie obťažnosti.
+
+### Rozdanie 1 · Prečo sú na stole dve Chybné formuly
+
+[Kampaň](../../../v2/live/combat.mjs) cez `context({}).begin(1)` rozdá `r h a w p`. Pri `layout = 13` a `second = 24` skúška ukáže `r h w a w p`. Tretia karta má údaje 24 a 23, piata 24 a 24. Hráč vyberá **pozíciu**, lebo obe karty majú rovnaký názov aj majiteľa.
+
+| Označenie pred hraním | Prehliadnuté kópie | Strata HP prvého hrdinu bez štítu | Hrateľná ruka |
+|---|---:|---:|---|
+| Tretia karta `[2]` | 0 | 16 | `r h a w p` |
+| Piata karta `[4]` | 1 | 21 | `r h a w p` |
+| Vynechanie `[]` | 1 | 21 | `r h a w p` |
+
+Príklad prvého riadka z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {start, offer, identify, resolve} from './docs/simulations/b4/hallucination.mjs'
+const openingHand = [...'rhawp'].map(key => ({key, owner: 'ra'.includes(key) ? 1 : 2}))
+const s = {...start([48, 32, 28]), openingHand, layout: 13, second: 24}
+const {after, hand} = identify(s, [2])
+console.log(offer(s).cards.length, hand.length, resolve(after).loss[0]) // 6 5 16
+```
+
+### Ako odovzdať ťah
+
+1. Začať cez `start(life)`, potom používať `after`. Počas ťahu zachovať `before` z avíza a pri zmene HP hrdinov aj `openingLife`. Samostatný útok mieri na živého s najviac HP pri avíze, pri zhode na skoršie miesto. `effects.redirect` smeruje na živú pozíciu. Plošný útok zasiahne všetkých živých aj pri presmerovaní.
+2. Pred hraním v ťahoch 1, 4, 7 a ďalej každé tri ťahy doplniť `openingHand` a `layout`. Ruka obsahuje 0 až 5 rôznych kariet `{key, owner}`, najviac tri na živú pozíciu 0–2. Použiť jedinečné kľúče aktívnych kariet. Volajúci drží ruku, nezáporné celé číslo rozloženia aj voliteľnú sekundu 0–59 rovnaké do potvrdenia. Predvolená sekunda je `(turn - 1) % 60`. Číslo rozloženia určí zdroje kópií bez opakovania a ich pozície.
+3. `offer(state)` vráti počet kópií `copies` a najviac sedem položiek `{face, owner, clock, reflection}` iba na zobrazenie. Počet kópií je minimum z počtu originálov a čísla fázy. Kým `intent(state, effects).pending` platí, avízo ukazuje najhorší prípad. Pred hraním aj ukončením ťahu zavolať `identify(state, marked)` raz. Pole obsahuje rôzne indexy od nuly, najviac toľko, koľko je kópií. Prázdne pole platí aj pri prázdnej ruke.
+4. Použiť vrátené `hand` a `after`. Kópie sa do balíka vôbec nedostanú. Chybná voľba minie jeden pokus. Za každú prehliadnutú kópiu stúpne sila o 5. Pri dvoch kópiách tak odhalenie žiadnej, jednej alebo oboch vedie k sile 29, 24 alebo 19. Pri pokračujúcom boji s neprázdnou skúškou hlási `interrupted` odstránenie celého bonusu. Základný zásah zostáva.
+5. Pre jednu kartu alebo ulti vyžiadať náhľad `play(state, {owner, key, cost, amount, ultimate, bypass})`. Volajúci kontroluje príslušnosť, dostupnosť a energiu. Do `cost` dá cenu po úpravách hrdinu. Až pri potvrdení odpočíta `price` a použije `after`. Pri zrušení oboje zahodí. Vyčerpané tokeny pridajú `extra = 1` k prvej bežnej karte aj pri nulovej cene. Ulti príplatok nevyčerpá. Po ťahu zaniká.
+6. Do `amount` spočítať priame zásahy jednej akcie pred štítom. Pri Falošnom odraze sa každý kľúč bežnej karty s kladným priamym zásahom zapíše do `learned` raz, aj pri úplnom bloku. Pri Strojovom učení ukáže `intent` zoznam `resistant`. Pri zhode sa odráta `floor(amount / 2)` raz za kartu. Potom sa uplatní štít bossa s výnimkou `bypass`. Platí `resisted + blocked + lost + excess = amount`. Odolnosť vyprší po tomto ťahu. Ulti označiť `ultimate: true`. Horenie, pasívnu schopnosť a odraz počítať osobitne bez učenia alebo krátenia.
+7. Po akciách doplniť aktuálne HP a štíty a zavolať `resolve(state, effects)`. [Spoločný výpočet](turn.mjs) rieši záverečnú dávku ohňa, zásah, oslabenie o 3 alebo 4, bloky a odraz. Pokles zo stavu nad 88 HP na 88 alebo menej v pokračujúcom boji vráti `upgrade` s názvom Nová verzia. Avizovaný útok sa spätne nemení. Pri konci boja sa vymaže voľba, pamäť aj príplatok.
+
+### Rozdanie 1 · Dva útoky za rovnakú cenu
+
+V prvom ťahu hráč odhalí kópiu a použije Absolútnu hodnotu za 8 poškodenia. Bossovi zostane 168 HP. V druhom rozdaní `v u g d a` dá Validácia dát prvému hrdinovi štít 8. Hráč teraz môže porovnať dva útoky. V oboch prípadoch ostanú dve energie a po plošnom zásahu tím stratí 0, 8 a 8 HP.
+
+| Druhá karta po Validácii dát | Priamy zásah | Odolnosť | Strata HP bossa | Zostatok HP bossa |
+|---|---:|---:|---:|---:|
+| Absolútna hodnota | 8 | 4 | 4 | 164 |
+| Úder štítom | 7 | 0 | 7 | 161 |
+
+### Skúšky Hallucination Engine
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 158 zo 158, z toho 18 pre Hallucination Engine a 140 pre predošlých osem bossov |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
+
+[Testy](hallucination.test.mjs) použili pre každú dĺžku ruky od 0 do 5 jedno pevné poradie originálov. V oboch fázach preverili 1 418 rozložení podľa poradia vkladania a 34 892 kombinácií rozloženia a povoleného výberu. Rôznych zobrazení po započítaní fáz bolo 746, lebo dve kópie môžu vzniknúť v oboch poradiach. Každý výber zachoval pôvodné karty aj poradie. Samostatne prešlo všetkých 60 sekúnd pri jedinom preživšom a 12 096 kombinácií poškodenia 0–20, štítu 0–8, HP bossa 1–16, odolnosti a obídenia štítu.
+
+Z kampane pochádzajú rozdania, ceny, štít a základné zásahy kariet. Deviaty boss existuje len v modeli. Čitateľnosť podvrhu na telefóne, súbeh s B3 a [cieľ 30–45 % výhier priemerného hráča na prvý pokus](../../BALANS_2.0.md#bossovia) zostávajú na overenie.
+
 <a id="auditor"></a>
 
 ## B4.1h · Grand Auditor · 31. 12. 2026

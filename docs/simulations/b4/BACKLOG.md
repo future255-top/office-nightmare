@@ -9,8 +9,8 @@
 - [x] **B4.1f.1 · Názvy schopností SAS** — päť jednoduchých slovenských názvov v modeli a avízach. [Porovnanie pred a po zmene](PROGRESS_2.0.md#sas).
 - [x] **B4.1g · Meeting Puppeteer** — [pracovný model](meeting.mjs), [testy](meeting.test.mjs) a [odovzdanie poradia a dostupných akcií](PROGRESS_2.0.md#meeting). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1h · Grand Auditor** — [pracovný model](auditor.mjs), [testy](auditor.test.mjs) a [odovzdanie histórie schopností a štítov](PROGRESS_2.0.md#auditor). Čísla čakajú na overenie obťažnosti.
-- [ ] **B4.1i · Hallucination Engine** — deviaty boss podľa [8A](../../8A_SCENAR_KAMPANE.md#9-the-hallucination-engine). Pripraviť pracovný návrh pre rozpoznateľný podvrh karty. Zachovať `intent(state, effects)` a `resolve(state, effects)`. Overiť cyklus, fázy, ciele, avíza a možnosti obrany aj pri krátkej ruke.
-- [ ] **B4.1j · Corporate Nightmare** — posledný súboj v [poradí 8A](../../BALANS_2.0.md#bossovia). Číselné hodnoty označiť ako pracovný návrh. Overiť cyklus, ciele, protiopatrenia a hranice fáz.
+- [x] **B4.1i · Hallucination Engine** — [pracovný model](hallucination.mjs), [testy](hallucination.test.mjs) a [odovzdanie voľby podvrhov, odolnosti a ceny](PROGRESS_2.0.md#hallucination). Čísla čakajú na overenie obťažnosti.
+- [ ] **B4.1j · Corporate Nightmare** — posledný súboj podľa [8A](../../8A_SCENAR_KAMPANE.md#10-the-corporate-nightmare). Navrhnúť [kombináciu známych mechaník a finálne rozhodnutie](../../BALANS_2.0.md#bossovia). Zachovať `intent(state, effects)` a `resolve(state, effects)`. Overiť cyklus, ciele, protiopatrenia a hranice fáz. Číselné hodnoty označiť ako pracovný návrh.
 - [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
 
 Poznámka pre Q6 a Q7 v [audite](../../AUDIT_21.md) zostáva otvorená. Pri poklese 39 → 21 HP sa ochrana preruší, ale text avíza stále uvádza štít 11. Zobrazenie sa v B4 nemení.
@@ -26,3 +26,5 @@ Pri SAS v spoločnom simulátore zapojiť cenu pred zaplatením karty, odstraňo
 Pri Meeting Puppeteer zapojiť do spoločného simulátora zoznam hrateľných kariet a ulti po každej zmene energie a dobere. Zmerať, ako často je námietka možná pri jednom, dvoch a troch živých hrdinoch. Pri rovnakých rozdaniach porovnať obe poradia po druhej kuchynke. S hráčmi overiť zrozumiteľnosť avíz.
 
 Pri Grand Auditorovi zapojiť náhľad opakovania pred potvrdením karty a odovzdávať kľúč aktívnej schopnosti aj po výmene. Zmerať, ako často je možné ochrániť štíty tromi rôznymi akciami pri rôznych zostavách a po páde spojenca. Preveriť súbeh s úrovňou III, fragmentom Auditora a bonusmi kombinácií.
+
+Pri Hallucination Engine zapojiť voľbu pred hraním, výpočet ceny pred zaplatením a odolnosť pred štítom. Pri rovnakých rozdaniach porovnať úspešné, čiastočné a vynechané odhalenie. Overiť dostupnosť rôznych útokov, súbeh so zľavami a opakovaním dobratia. S hráčmi na telefóne preveriť čitateľnosť odrazu pri siedmich zobrazených kartách.

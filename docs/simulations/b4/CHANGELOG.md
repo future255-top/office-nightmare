@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1i
+
+- [Hallucination Engine](hallucination.mjs) pridáva do skúšky rozpoznania kópie kariet, na jeden ťah sa učí odolávať opakovaným útokom a potom zdraží prvú bežnú kartu.
+- [18 testov](hallucination.test.mjs) preveruje voľby pri nule až piatich kartách, hranicu 89 a 88 HP, zaokrúhľovanie, štít, príplatok aj ukončenie boja.
+- [Odovzdanie](PROGRESS_2.0.md#hallucination) ukazuje, ako odhaliť podvrh a prečo pri rovnakej cene môže slabší útok spôsobiť viac poškodenia. Klient, živý balans aj ostatné modely ostali bez zmien.
+
 ## 31. 12. 2026 · B4.1h
 
 - [Grand Auditor](auditor.mjs) sleduje opakovanie schopností, odoberá ochranu pred plošným útokom a posilňuje správu podľa počtu prehreškov.

@@ -1,8 +1,27 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1i · Hallucination Engine
+
+Na vetve `b4-bosses` je otestovaných **9 z 10** modelov. [Hallucination Engine](hallucination.mjs) má v pracovnom návrhu 176 HP. Pred prvým ťahom každého cyklu hráč porovná údaj na hodinách s jeho odrazom. Na kópii odraz zaostáva o sekundu. Po označení podvrhov dostane hráč vždy celú pôvodnú ruku.
+
+| Poradie a avízo | Fáza I · 89–176 HP | Fáza II · 1–88 HP |
+|---|---|---|
+| 1. Falošný odraz | 16 alebo 21 na jedného | 19, 24 alebo 29 na jedného |
+| 2. Strojové učenie | 8 každému živému | 10 každému živému |
+| 3. Vyčerpané tokeny | 18 na jedného | 21 na jedného |
+
+- **Falošný odraz.** Každá prehliadnutá kópia pridá 5 k sile útoku. V prvej fáze pribudne najviac jedna kópia, po prechode do druhej fázy najviac dve. Každá musí mať iný originál.
+- **Strojové učenie.** Boss odolá polovici priameho poškodenia z bežnej útočnej karty, ktorú videl v prvom ťahu cyklu. Pri nepárnom poškodení získa bod navyše hráč. Odolnosť trvá iba druhý ťah.
+- **Vyčerpané tokeny.** Prvá bežná karta stojí o jednu energiu viac. Ulti príplatok neplatí ani neruší.
+- **Nová verzia.** Keď bossovi ostane najviac 88 HP, druhá fáza začne platiť od nasledujúceho avíza. Poradie útokov pokračuje.
+
+[Príklad z rozdania 1](PROGRESS_2.0.md#hallucination) · [Testy](hallucination.test.mjs). Cieľ 30–45 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [B4.1j · Corporate Nightmare](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1h · Grand Auditor
 
-Na vetve `b4-bosses` je otestovaných **8 z 10** modelov. [Grand Auditor](auditor.mjs) má v pracovnom návrhu 168 HP. Sleduje posledné dve schopnosti celého tímu aj cez hranicu ťahu. Ak hráč zopakuje jednu z nich, Auditor zapíše jeden prehrešok. V jednom cykle sa počítajú najviac tri.
+[Grand Auditor](auditor.mjs) má v pracovnom návrhu 168 HP. Sleduje posledné dve schopnosti celého tímu aj cez hranicu ťahu. Ak hráč zopakuje jednu z nich, Auditor zapíše jeden prehrešok. V jednom cykle sa počítajú najviac tri.
 
 | Poradie a avízo | Fáza I · 85–168 HP | Fáza II · 1–84 HP |
 |---|---|---|
