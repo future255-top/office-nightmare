@@ -329,7 +329,7 @@ Na túto verziu nadväzuje [B7.2c2](#b72c2).
 
 [Model Inboxu](simulations/b7-inbox.mjs) · [Merania](AUDIT_21.md#b72c2--volt-nexus-a-nox) · [Skúšky](simulations/b7-inbox-volt-nexus-nox.test.mjs)
 
-Pre nové rozhodnutia použi `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b a B7.2c1 dovoľujú odhodenie aj pôvodné ulti, no nové karty sa pod staršou verziou zahrať nedajú. Hranica ostáva po tretej odpovedi bossa. Do hlásenia o zásahu sa pri zahranom Hromozvode doplní `guardCounter`.
+Samostatný prvý cyklus používa `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b a B7.2c1 dovoľujú odhodenie aj pôvodné ulti, no nové karty sa pod staršou verziou zahrať nedajú. Hranica ostáva po tretej odpovedi bossa. Do hlásenia o zásahu sa pri zahranom Hromozvode doplní `guardCounter`.
 
 | Karta I | Pravidlo pre úvodný cyklus |
 |---|---|
@@ -344,6 +344,15 @@ Pre nové rozhodnutia použi `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b a B7.2
 | Nox · Úkryt | Štít 5, navyše 3, ak je chránený hrdina pri zahraní jediným cieľom útoku. Neskoršie presmerovanie už výšku štítu nemení. |
 
 **Pracovné rozhodnutia pre B8.5.** Overiť najmä započítanie ďalších štítov pri Hromozvode, podmienku plného zdravia pre Sieť, vylúčenie vlastného štítu pri Pulze a okamih výpočtu Úkrytu. Časová ozvena po Reťazovom blesku kopíruje jeden priamy zásah za 4. Ďalšie dva zásahy a Iskrenie nepridáva. Podmienky, čísla a odmeny rezervných postáv ostávajú pracovné.
+
+## B7.2d
+
+[Celý súboj s Inbox Overlordom](AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) začína zo vstupu B7.2a. Pre nové rozhodnutia použi `fightRules` s hodnotou `B7.2d/inbox-fight/model/1` a `stepInboxFight`. `replayInbox({rules: fightRules, entry, moves})` prepočíta záznam až po poslednú zadanú voľbu. Ďalšie rozhodnutie po výsledku odmietne. Staršie záznamy sa prehrávajú cez `stepInbox` s pôvodnými obmedzeniami.
+
+- Pri prechode z tretieho do štvrtého ťahu pokračuj so skutočnou rukou, poradím balíka, stavom generátora a preživšími. Opakuje sa poradie troch druhov útoku. Číslo ťahu rastie ďalej.
+- Fázu určuje zdravie bossa na začiatku ťahu. Pokles zo 73 na 72 HP počas hry s kartami ovplyvní až nasledujúci útok. Pri prechode do druhej fázy zachovaj počet správ z predošlého útoku. Pri dvoch správach a bez oslabenia klesá sila útoku Odpovedať všetkým z 14 na 11 alebo 8 podľa počtu odhodených kariet. Limit ruky sa zvýši z 5 na 6 alebo 7.
+- Pri priamom vyradení bossa sa boj skončí hneď. Pri ukončení ťahu vyhodnoť cez B3 a B4 najskôr horenie. Ak boss prežije, spracuj útok, blokovanie a odraz raz. Súčasné vyradenie oboch strán znamená remízu. Nová ruka sa rozdáva iba pri pokračovaní.
+- Záznam končí výsledkom boja. Opakovanie, odmena a kuchynka sa budú riešiť osobitne. Hodnoty Inboxu sú pracovné.
 
 ## Overovanie
 

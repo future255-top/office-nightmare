@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.2d · Celý súboj s Inbox Overlordom
+
+- [Simulátor](docs/simulations/b7-inbox.mjs) po tretej odpovedi pokračuje s rozdanou rukou a preneseným spamom až do výsledku. Staré verzie záznamov zachovávajú limit troch odpovedí.
+- [Testy](docs/simulations/b7-inbox-fight.test.mjs) a [nezávislá kontrola](docs/simulations/b7-inbox-fight-check.mjs) preverujú zmenu fázy, odhadzovanie, miešanie, vyradenie, konce boja a obnovenie z rozhodnutí.
+- [Merania](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) pokrývajú sedem trás na rozdaní 47. Bez zmeny živého balansu a nasadenia.
+
 ## 2026-12-31 · B7.2c2 · Volt, Nexus a Nox
 
 - [Simulátor](docs/simulations/b7-inbox.mjs) spracuje aj posledných deväť základných kariet. Zachováva prehrávanie B7.2b a B7.2c1 s pôvodnými obmedzeniami.

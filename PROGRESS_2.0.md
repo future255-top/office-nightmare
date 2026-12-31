@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2d · Celý súboj s Inbox Overlordom
+
+[Východisko 4480a37c](https://github.com/future255-top/office-nightmare/commit/4480a37cb39590470be7121168de31531e1d9d37) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72d-inbox-4480a37c) · [Pravidlá](docs/BALANS_2.0.md#b72d) · [Audit](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom)
+
+- Pre celý boj používať `fightRules`, `stepInboxFight` a `replayInbox`. B7.2b, B7.2c1 a B7.2c2 si zachovali pôvodné hranice aj sady kariet.
+- [Cielené testy](docs/simulations/b7-inbox-fight.test.mjs) overili 72 a 73 HP, dve vlny spamu, vyradenie, štyri zakončenia v 13. ťahu a 108 obnovení. [Samostatný prepočet](docs/simulations/b7-inbox-fight-check.mjs) preveril 2 016 behov so 88 180 rozhodnutiami. Jediné rozdanie 47 a pevné rozhodovanie slúžia na kontrolu pravidiel.
+- Prešlo 7/7 cielených testov v rámci 631/631 testov simulátora, 198/198 testov hry, kontrola prvého cyklu, štyri audity B8 a `node v2/campaign/test.mjs` vrátane Q0.1 a Q0.2.
+- S [B6.2c](https://github.com/future255-top/office-nightmare/commit/659e68a3156978cf81acf04fa566bb645617c5f6) prešlo 955/955 testov v oddelenej kópii. Vyskúšali sme aj tri výzvy s výsledkami B7.2d. Spoločné uloženie a prevzatie B6 ostávajú otvorené.
+- Plán ostáva 16/52. Ďalej [B7.2e](BACKLOG.md#b7) pre nový pokus po prehre a remíze. Odmena za výhru a kuchynka nasledujú potom. Bez zmien v hre a bez nasadenia.
+
 ## 2026-12-31 · B7.2c2 · Volt, Nexus a Nox
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72c2-volt-nexus-nox-106262fe) · [Východisko 106262fe](https://github.com/future255-top/office-nightmare/commit/106262fe03ae6a53f96972e1acaf0d2291353dcb) · [Pravidlá](docs/BALANS_2.0.md#b72c2) · [Merania](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox)

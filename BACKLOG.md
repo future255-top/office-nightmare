@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.2c2](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) pokračovať [B7.2d](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.2d](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) pokračovať [B7.2e](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -84,7 +84,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.2c2 · Volt, Nexus a Nox](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) doplnil posledných deväť základných kariet. Prvý cyklus Inboxu podporuje 30 z 30. Pri [diskusii B8.5](#b85) preveriť [pracovné pravidlá súbehu](docs/BALANS_2.0.md#b72c2), najmä Hromozvod pri viacerých štítoch, počet spojencov pri Pulze, Úkryt pri zmene cieľa a Časovú ozvenu po viacerých zásahoch.
 
-**Ďalej B7.2d · Celý súboj s Inbox Overlordom.** Pokračovať od štvrtej ruky po výsledok boja, pri opakovaní cyklu preveriť hranicu 72 HP, spam medzi fázami, odhodenie, miešanie, vyradenie hrdinov a návrat z rozhodnutí. Zachovať limit troch odpovedí pre staršie verzie. Potom nadviazať opakovaním po prehre, treťou odmenou a prvou kuchynkou.
+[B7.2d · Celý súboj s Inbox Overlordom](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) pokračuje od štvrtej ruky až po výhru, prehru alebo remízu. Overených 2 016 behov na rozdaní 47 a 108 obnovení z rozhodnutí v dvoch cielených súbojoch. Staršie záznamy končia najneskôr po tretej odpovedi.
+
+**Ďalej B7.2e · Opakovanie Inboxu.** Po prehre aj remíze overiť návrat k tretiemu boju podľa pravidiel B5, zmenu zostavy, zranenia a obnovenie z rozhodnutí. Zachovať obe získané odmeny. Nepripísať tretiu odmenu ani neposunúť kampaň. Potom nadviazať spracovaním výhry, treťou odmenou a prvou kuchynkou.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

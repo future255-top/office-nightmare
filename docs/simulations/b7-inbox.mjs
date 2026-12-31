@@ -1,4 +1,4 @@
-// B7.2c2 · versioned decisions, through the third response only.
+// B7.2d · full fight and versioned replays of the original three responses.
 // The B5 entry and opening snapshot stay separate from the current hand.
 import {isDeepStrictEqual as same} from 'node:util'
 import {byId} from './b2-cards.mjs'
@@ -8,6 +8,8 @@ import * as model from './b4/inbox.mjs'
 import {startInbox} from './b7-inbox-entry.mjs'
 import {deal,playTrioCard} from './b7-trio.mjs'
 
+export const fightRules='B7.2d/inbox-fight/model/1'
+// Keep the cycle API and its serialized version paired for older callers.
 export const rules='B7.2c2/inbox-cycle/model/1'
 const hexAurora='B7.2c1/inbox-cycle/model/1'
 const original='B7.2b/inbox-cycle/model/1'
@@ -135,8 +137,15 @@ function cast(s,move){
 }
 
 export function stepInbox(state,move){
+ if(state.outcome==='active'&&state.heroes.turn>inbox.cycle.length)
+  throw Error('Úvodný cyklus sa už skončil')
+ return stepInboxFight(state,move)
+}
+
+// Keep the actual next deal. B4 rotates its intent from the absolute turn
+// and the previous flood's spam count, including across a phase change.
+export function stepInboxFight(state,move){
  if(state.outcome!=='active')throw Error('Súboj sa už skončil')
- if(state.heroes.turn>inbox.cycle.length)throw Error('Úvodný cyklus sa už skončil')
  if(!Array.isArray(move)||typeof move[0]!=='string')throw Error('Neplatná akcia')
  const [key]=move
  if(key==='discard'&&move.length===2)return {state:choose(state,move[1]),result:null}
@@ -156,18 +165,19 @@ export function stepInbox(state,move){
 }
 
 export function replayInbox(record){
- if(![rules,hexAurora,original].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![fightRules,rules,hexAurora,original].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))
   throw Error('Neplatný záznam alebo verzia pravidiel')
  const initial=startInboxFight(record.entry),steps=[]
+ const advance=record.rules===fightRules?stepInboxFight:stepInbox
  let state=initial
  for(const move of record.moves){
   try{
    if(record.rules===original&&/^(Hex|Aurora)-/.test(move?.[0]))
     throw Error('Karta mimo pravidiel B7.2b')
-   if(record.rules!==rules&&/^(Volt|Nexus|Nox)-/.test(move?.[0]))
+   if((record.rules===original||record.rules===hexAurora)&&/^(Volt|Nexus|Nox)-/.test(move?.[0]))
     throw Error('Karta mimo pravidiel '+record.rules.split('/')[0])
-   const step=stepInbox(state,move)
+   const step=advance(state,move)
    steps.push(step)
    state=step.state
   }catch(cause){

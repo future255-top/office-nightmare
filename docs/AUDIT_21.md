@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Ďalší krok B7.2d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Ďalší krok B7.2e](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -784,6 +784,42 @@ V štyroch postupoch sme po každom rozhodnutí obnovili záznam a prehrali zvy�
 ### Zopakovanie B7.2c2
 
 Z koreňa cez `node --test docs/simulations/b7-inbox-volt-nexus-nox.test.mjs`. Všetkých 14 cielených skúšok patrí do 624/624 spoločných testov. Vo v21 prešlo 198/198 testov hry a tri kontroly kampane. Samostatne prešlo 63 838 porovnaní ťahov s v21, 59 040 kontrol s B3, 16 044 variantov odhadzovania a štyri audity B8. V izolovanej kópii s [B6.2a](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8) prešlo 923/923 testov a po výmene za [B6.2b](https://github.com/future255-top/office-nightmare/commit/08976b5a7778f52cc21ed02ee2b50261e2c42d1d) prešlo 940/940. B6 sa tým nepreberá.
+
+## B7.2d · Celý súboj s Inbox Overlordom
+
+[Pravidlá](BALANS_2.0.md#b72d) · [Výpočet](simulations/b7-inbox.mjs) · [Cielené testy](simulations/b7-inbox-fight.test.mjs) · [Kontrolný výpočet](simulations/b7-inbox-fight-check.mjs)
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-inbox-fight.test.mjs
+node docs/simulations/b7-inbox-fight-check.mjs
+node docs/simulations/b7-inbox-check.mjs
+node v2/campaign/test.mjs
+```
+
+**Podmienky merania.** Rozdanie 47, sedem možností prvej záchrany, na každej trase desať trojíc v poradí katalógu. Po Keeperovi bolo spolu 336 možností II a 336 výmen NEW. Pri každej sme vyskúšali odhodiť najviac 0, 1 alebo 2 oprávnené karty sprava. Nasledovala prvá dostupná ulti, potom prvá hrateľná karta. Rôzne limity môžu viesť k rovnakému priebehu. Výsledky vypovedajú o pravidlách pri týchto voľbách. Na odhad obťažnosti treba viaceré rozdania a stratégie.
+
+| Kontrola | Výsledok |
+|---|---|
+| 2 016 behov, 88 180 rozhodnutí | 343 výhier, 1 673 prehier, najdlhší boj dosiahol 28. ťah |
+| 20 008 ukončení ťahu | 19 968 útokov a 40 výhier horením pred útokom. Jeden útok skončil výhrou vďaka protiútoku Hromozvodu za 3. |
+| Od štvrtého ťahu | 13 960 ukončení, z toho 173 pri úvodných 72 HP a 145 pri 73 HP |
+| Prenos spamu | 623 odpovedí v druhej fáze s jednou prenesenou správou. Pri dvoch správach zostala celá ruka 496-krát, jedna karta sa odhodila 580-krát a dve 630-krát. |
+| Vyradenie od štvrtého ťahu | 5 089 vyradení hrdinu, 2 938 miešaní po vyradení, 4 243 útokov s poškodením aspoň jedného hrdinu obmedzeným zostávajúcim zdravím |
+| Obnovenie | 210 úplných záznamov v dávke. Samostatne 108 miest prerušenia dvoch súbojov vrátane začiatku a konca. |
+
+**Rovnaký začiatok 13. ťahu.** Na trase Elixir s pôvodnou trojicou má Aegis 1 HP, Inbox 6 HP a horenie za 4. Ďalší zásah má silu 17. Všetky štyri vetvy pochádzajú z rovnakých rozhodnutí bez ručnej úpravy HP.
+
+| Voľba | Výsledok |
+|---|---|
+| Ukončiť ťah | Prehra. Inboxu ostanú 2 HP. |
+| Ulti Aegis a koniec ťahu | Remíza. Štít blokuje 8, odraz za 4 vyradí aj bossa. |
+| Úder štítom a koniec ťahu | Výhra. Posledné 2 HP odoberie horenie pred útokom. |
+| Validácia dát na Aegis a Úder štítom | Výhra kartou ešte pred horením. |
+
+**Regresie.** Prešlo 7/7 cielených testov v rámci 631/631 testov simulátora a 198/198 testov hry. Pôvodný cyklus má naďalej 16 044 variantov a 21 924 odpovedí. Prešli štyri audity B8 aj kampaň s Q0.1 a Q0.2.
+
+**Oddelená skúška s [B6.2c](https://github.com/future255-top/office-nightmare/commit/659e68a3156978cf81acf04fa566bb645617c5f6).** Prešlo 955/955 testov. Do skúšobného vyhodnotenia výziev sme poslali výsledky ukončení ťahov a prípadnú víťaznú akciu s testovacími identifikátormi bez aktívnych fragmentov. Každý beh začínal samostatne. V 343 víťazných behoch vznikol po jednom fragmente. Súhlasilo aj samostatné vyhodnotenie výziev Čisté vlákno (292), Všetky prílohy (6) a Incident uzavretý (84). Výzvy sa môžu prekrývať. Náhľad, prehra a opakované potvrdenie nepridali fragment. Opakované vyzdvihnutie odmeny bolo zamietnuté. V štyroch osobitných zakončeniach vyššie získali fragment iba dve výhry. B6 sa tým nepreberá. Spoločné ukladanie ešte čaká na overenie.
 
 ## Prevzatie B8 pre Hydru
 

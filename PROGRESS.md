@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2d · Celý súboj s Inbox Overlordom
+
+[Simulátor](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) pokračuje od štvrtej ruky až po výhru, prehru alebo remízu. Na rozdaní 47 stačí v 13. ťahu zmeniť voľbu poslednej živej hrdinky a dosiahnuť každý z týchto výsledkov. Prešlo 631/631 testov simulátora aj 198/198 testov hry.
+
+Nasleduje [B7.2e](BACKLOG.md#b7) pre opakovanie tretieho súboja po prehre a remíze. B6 pokračuje samostatne. Hrateľná verzia, balans aj nasadenie ostávajú bez zmeny.
+
 ## 2026-12-31 · B7.2c2 · Volt, Nexus a Nox
 
 V [prvom cykle Inboxu](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) je dostupných 30 z 30 základných kariet podľa zostavy. Pri deviatich nových kartách sme porovnali 5 056 prvých zahraní a 5 136 pokračovaní druhou kartou. Prešlo 624/624 testov simulátora aj 198/198 testov hry.
