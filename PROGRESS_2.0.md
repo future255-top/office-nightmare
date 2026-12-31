@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7d1 · Dôsledky poradia v celom súboji
+
+[Východisko c32b3abf](https://github.com/future255-top/office-nightmare/commit/c32b3abf4932535c25bcb93d338dbef493786f6b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77d1-auditor-c32b3abf) · [Audit](docs/AUDIT_21.md#b77d1--dôsledky-poradia-v-celom-súboji)
+
+- V 29 z 1 683 skúmaných ťahov sa pri rovnakých zvolených akciách zmenil počet preživších podľa poradia. Náhľad rozlišuje blok, odobratý štít a odraz.
+- Prešlo 855/855 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8a](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.7f · Výhra nad Grand Auditorom
 
 [Východisko e6d8dfe6](https://github.com/future255-top/office-nightmare/commit/e6d8dfe6f449370b3cc1c3fd867d6a872c2f8e6c) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77f-auditor-e6d8dfe6) · [Pravidlá](docs/BALANS_2.0.md#b77f) · [Audit](docs/AUDIT_21.md#b77f--výhra-nad-grand-auditorom)

@@ -1639,6 +1639,20 @@ Samostatne prešli aj štyri súbežne pridané testy poradia kariet B7.7c1 nad 
 
 Prešlo všetkých 257 výhier zo vzorky B7.7d a 1 044 samostatných potvrdení odmeny. Prešlo 848/848 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.7d1 · Dôsledky poradia v celom súboji
+
+V 29 z 1 683 skúmaných ťahov sa pri rovnakých zvolených akciách zmenil počet preživších podľa poradia. Náhľad rozlišuje blok, odobratý štít a odraz.
+
+[Postupy](simulations/b7-auditor-orders.mjs) · [Testy](simulations/b7-auditor-sequence.test.mjs) · [Dávka](simulations/b7-auditor-sequence-check.mjs)
+
+`previewAuditorSequence` ukáže dôsledok ukončenia ťahu po nula až troch rôznych akciách z aktuálnej ruky alebo ulti. `compareAuditorFightOrders` porovná úplné poradia vo všetkých fázach. Ak karta ukončí boj skôr, samostatne možno skúsiť kratší postup. Staršie `compareAuditorOrders` zachováva hranicu prvého cyklu aj pôvodné výstupné polia.
+
+V 21. ťahu na rozdaní 47 má Aegis 1 HP a boss 8 HP. Po `g` a ulti sa odrazí 7, boss prežije s 1 HP. Pri `v` na Aegis a ulti sa odrazí 8 a nastane remíza. Samotné `d` vyhrá bez ďalšej odpovede.
+
+`node docs/simulations/b7-auditor-sequence-check.mjs` preveril 8 662 možností na 181 súbojoch zo siedmich trás. Z 1 683 ťahov prebehlo 343 v druhej fáze. Poradie zmenilo silu útoku v 185 a HP tímu v 126 ťahoch. Pri pôvodnom poradí štíty pohltili 8 863 bodov a boss odobral ďalších 646. Výber prvých najviac troch akcií s prednosťou ulti skončil 7 výhrami a 174 prehrami. Dávka slúži na kontrolu správnosti náhľadov. Na hodnotenie obťažnosti treba samostatné stratégie B8.
+
+Prešlo 855/855 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

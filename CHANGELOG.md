@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7d1 · Dôsledky poradia v celom súboji
+
+- V 29 z 1 683 skúmaných ťahov sa pri rovnakých zvolených akciách zmenil počet preživších podľa poradia. Náhľad rozlišuje blok, odobratý štít a odraz.
+- [Kontrola](docs/AUDIT_21.md#b77d1--dôsledky-poradia-v-celom-súboji) · Prešlo 855/855 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7f · Výhra nad Grand Auditorom
 
 - Opravený výber zostavy po poslednej záchrane. Počet odomknutých hrdinov sa už nezvyšuje po ôsmej výhre ani v tretej kuchynke.
