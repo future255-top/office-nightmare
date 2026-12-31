@@ -284,6 +284,17 @@ B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôv
 - Po prehre sa čaká na `{type:'retry',ticket}` alebo `{type:'revise',ticket,team,reward}`. Obe voľby vyžadujú aktuálny identifikátor z fázy `lost`. Druhá prepočíta odmenu, zostavu a náklady z pôvodného stavu cez [B5](simulations/b5/retry.mjs). `previewChange(record,decision)` vráti prvý stav navrhnutého boja bez záväzného výberu.
 - Pri výhre použije B5 zostavu a konečné HP z posledného pokusu. Druhá záchrana sa riadi trasou [B1.2](simulations/b1-routes.mjs). Zostávajú dve výhry a jedna uplatnená odmena. Fáza `won` ďalší pokyn neprijme. Výber druhej odmeny, úplný zoznam hrdinov a pokračovanie k Inbox Overlordovi patria do B7.2.
 
+## B7.2a
+
+[Vstup do tretieho boja](simulations/b7-inbox-entry.mjs) · [Audit](AUDIT_21.md#b72a--vstup-do-tretieho-boja)
+
+`startInbox({rules,keeper,team,reward})` očakáva verziu `B7.2a/inbox-entry/model/1`, víťazný záznam [B7.1f](#b71f), tri ID hrdinov v poradí na bojisku a druhú voľbu `II` alebo `NEW`. Na porovnávanie viacerých rozhodnutí po rovnakom boji slúži `prepareInbox(keeper)`.
+
+- `teams` uvádza každú prípustnú trojicu raz. Pri výbere možného poradia zavolaj `rewards(team)`. `preview(team,reward)` ukáže prevody HP a nákup. `start(team,reward)` potvrdí vybranú možnosť na samostatnej kópii. Zdrojom je vždy to isté víťazstvo. B5 spracuje druhú voľbu v režime `choice` a zostavu v režime `model`.
+- Výsledok obsahuje trasu, plán, stav B5 `attempt`, identifikátor `ticket`, balík, prvý stav B3 a avízo B4. B5 drží deväť pôvodných pozícií v poradí B2 podľa trojice. B3 používa vybavené karty, B4 v `openingHand` ich aktívne kľúče a indexy vlastníkov. Prvá ruka má päť bežných kariet, spam začína na nule.
+- **Pracovné pravidlo miešania.** Číslo kampane a pôvodné rozdanie ostávajú v zázname. Pre tretí boj použijeme dvakrát `keeperSeed` od rozdania Hydry a potom miešanie K1.4. Na poradie pozícií nevplýva dĺžka skorších bojov, počet pokusov ani výmena karty. Pri budúcej zmene postupu treba zachovať verziu záznamu.
+- Pokračovanie boja má používať [pravidlá Inboxu](simulations/b4/PROGRESS_2.0.md#inbox). Pracovné čísla bossa, bodový obchod a fragmenty ostávajú otvorené.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

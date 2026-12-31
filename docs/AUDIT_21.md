@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Ďalší krok B7.2a](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Ďalší krok B7.2b](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -652,7 +652,41 @@ node docs/simulations/b8-audit.mjs
 node docs/simulations/b8-batches-audit.mjs
 ```
 
-B7.1 je uzavreté pre dva súboje v21. [B7.2a](../BACKLOG.md#b7) sa začne druhou odmenou a prípravou tímu na tretieho bossa. Bez zásahu do hráčskej verzie a živého balansu.
+B7.1 je uzavreté pre dva súboje v21. Na obe víťazstvá nadväzuje [B7.2a](#b72a--vstup-do-tretieho-boja). Bez zásahu do hráčskej verzie a živého balansu.
+
+## B7.2a · Vstup do tretieho boja
+
+[Prechod po Keeperovi](simulations/b7-inbox-entry.mjs) · [Pravidlá záznamu](BALANS_2.0.md#b72a) · [Kontrola](simulations/b7-inbox-entry-check.mjs) · [Testy](simulations/b7-inbox-entry.test.mjs)
+
+Simulátor prehrá obe víťazstvá a pred bojom s Inbox Overlordom ponúkne druhú odmenu. Hráč si vyberá trojicu spomedzi piatich odomknutých hrdinov. Kartu dostane len účastník boja s Keeperom, ktorý pokračuje. Pri dvoch vyradených ostáva jediná možná trojica a šesť poradí. Keďže je vždy k dispozícii náhrada, náklady na núdzový návrat sú v tomto kroku nulové.
+
+### Rozsah kontroly
+
+Kampaň v21 poskytla priebeh Hydry a Keepera pre rozdania 47, 1027, 1028 a sedem prvých záchran. Na Hydre sme použili `greedy` pre 47, pre ostatné dve rozdania `firstTwo`. Keeper používal `greedy`. Z 391 kombinácií zostavy a odmeny sme ďalej použili 139 výhier. V 15 prípadoch ostali nažive traja, v 90 dvaja a v 34 iba jeden hrdina.
+
+v21 končí po druhej odmene. Pri treťom bossovi sme preto kontrolovali model. Očakávané zdravie sme samostatne vypočítali z pôvodnej zaplatenej zostavy a konečných HP proti Keeperovi. Karty sme zostavili z katalógu B2 a oboch volieb. Poradie deviatich pozícií pre každé rozdanie je pevne zaznamenané v kontrole.
+
+| Skúška | Počet | Čo sme overili |
+|---|---:|---|
+| Prípustné trojice naprieč výhrami | 544 | Obe záchrany, povinný odpočinok, zachovanie staršieho zranenia aj jeho stropu HP. |
+| Poradia trojíc | 3 264 | Všetkých šesť poradí a jeden náhľad na každé poradie. |
+| Voľby druhej odmeny | 25 422 | 14 028 vylepšení na II a 11 394 výmen. Každá voľba zahŕňa prvú ruku, zvyšok balíka, vlastníkov kariet, cieľ a avízo. |
+| Z toho vylepšenia predtým vymenenej karty | 798 | Zachovanie pozície pôvodnej karty a účinnej úrovne II. |
+| Z toho prípady rovnosti najvyšších HP | 1 344 | Pri zhode je cieľom hrdina na skoršom mieste v trojici. |
+| Obnovy z rozhodnutí | 544 | Rovnaký výsledok po načítaní JSON, jeden prípad za každú prípustnú trojicu danej výhry. |
+
+**Príklad 1028.** Po víťazstve s 21/0/9 HP odpočíva Chronos. Aegis môže vylepšiť kartu získanú výmenou `g → A`. Do ďalšieho boja vstúpi Aegis s 35/48 HP, Ember so 14/21 HP a Oracle s 30/30 HP. Ember bola pri Keeperovi v zálohe, Oracle bola práve zachránená. Ani jedna z nich v tejto trojici nemá nárok na druhú odmenu. V kontrolnom ťahu bez obrany zasiahli Duplicitné správy Aegis za 15 HP a do druhého ťahu prešla jedna správa.
+
+### Zopakovanie B7.2a
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-inbox-entry.test.mjs
+node docs/simulations/b7-inbox-entry-check.mjs
+node --test docs/simulations/b7-*.test.mjs
+```
+
+Počty opisujú vstupy do boja. Hrateľnosť a obťažnosť tretieho bossa ostávajú neoverené. [B7.2b](../BACKLOG.md#b7) sa začne spracovaním rúk a spamu počas úvodného cyklu.
 
 ## Prevzatie B8 pre Hydru
 

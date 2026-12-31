@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2a · Druhá odmena a vstup do tretieho boja
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-inbox-entry-163b0493) · [Východisko 163b049](https://github.com/future255-top/office-nightmare/commit/163b04934100c75c511738839595ede5f97b9028) · [Audit](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) · [Pravidlá](docs/BALANS_2.0.md#b72a)
+
+- [Vstup](docs/simulations/b7-inbox-entry.mjs) vyžaduje odohranú výhru nad Keeperom. B5 spracuje druhú voľbu v režime modelovej zostavy. Zdravie nadväzuje na jediné zotavenie po Keeperovi. Pôvodný balík sa mieša podľa pozícií B2, vybavené karty sa do ruky priradia až potom.
+- Rozdania 47, 1027 a 1028, sedem trás a 139 výhier z 391 referenčných bojov. Prešlo 544 prípustných trojíc naprieč výhrami, 3 264 poradí, 14 028 vylepšení II a 11 394 výmen. Oba behy kontroly vrátili rovnaké počty. Výsledky opisujú vstup do tretieho boja, jeho obťažnosť ešte nepoznáme.
+- Prešlo 8/8 cielených testov, 75/75 testov B7, 538/538 testov simulátora, 198/198 testov hry a 3/3 kontroly `node v2/campaign/test.mjs` vrátane Q0.1 a Q0.2. B7.1f vrátil zhodný výsledok. Audity B8 potvrdili 600 bojov a 1 500 párových porovnaní. V oddelenej kópii prešlo 739/739 testov s [B6.1o](https://github.com/future255-top/office-nightmare/commit/4220e2842549584124efa2ca445f7a7673c19abf) a [B8.2b U3](https://github.com/future255-top/office-nightmare/commit/dca1567e63925307a20b0157c15f279f4be5dffa). Obe vetvy zostávajú samostatné. [Odovzdanie U1 až U3](https://github.com/future255-top/office-nightmare/blob/dca1567e63925307a20b0157c15f279f4be5dffa/docs/simulations/b8-card-usage/ODOVZDANIE.md) čaká na audit.
+- Aktívny plán ostáva na 16/52. Ďalej [B7.2b](BACKLOG.md#b7) pre prvé tri avíza, odhadzovanie a spam. B7.2, B8.1 a B8.2 zostávajú otvorené. Bez úprav klienta, živého balansu a nasadenia.
+
 ## 2026-12-31 · B7.1f · Uzavretie dvoch súbojov v21 v simulátore
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-retry-0a821b36) · [Východisko 0a821b3](https://github.com/future255-top/office-nightmare/commit/0a821b367adcf0222afe964fd7dcfdbef7876a7c) · [Postup kontroly](docs/AUDIT_21.md#b71f--opakovanie-keepera) · [Formát rozhodnutí](docs/BALANS_2.0.md#b71f)

@@ -8,9 +8,9 @@ Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md)
 
 | Chat | Vetva | Zodpovednosť |
 |---|---|---|
-| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) sú prevzaté. Po [B7.1f](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokračovať [B7.2a](BACKLOG.md#b7) od druhej odmeny po vstup k tretiemu bossovi, spravovať spoločné dokumenty, prevziať B6 a výsledky B8.2b po audite. |
+| Hlavný | `v2-3d` | [B4 a B5](CURRENT_STATE.md#stav-po-b5) aj [B8 na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) vrátane [dávok D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) sú prevzaté. Po [B7.2a](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) pokračovať [B7.2b](BACKLOG.md#b7) prvým cyklom Inbox Overlorda, spravovať spoločné dokumenty, prevziať B6 a výsledky B8.2b po audite. |
 | Druhý | `b6-fragments` | [B6 · fragmenty a výzvy](docs/simulations/b6/README.md), iba `docs/simulations/b6/`. Pokračovať podľa miestneho backlogu. |
-| Tretí | `b8-card-usage` | [B8.2b · využitie kariet a ulti na Hydre](docs/simulations/b8-card-usage/README.md), iba `docs/simulations/b8-card-usage/`. Po [U1](https://github.com/future255-top/office-nightmare/commit/6536406d36202de143e5141f664ac1dbd749bc84) pokračovať U2 a U3. Pôvodné B8, dávky D1 až D3 a oba audity iba čítať. |
+| Tretí | `b8-card-usage` | [B8.2b · využitie kariet a ulti na Hydre](docs/simulations/b8-card-usage/README.md), iba `docs/simulations/b8-card-usage/`. [Odovzdanie U1 až U3](https://github.com/future255-top/office-nightmare/blob/dca1567e63925307a20b0157c15f279f4be5dffa/docs/simulations/b8-card-usage/ODOVZDANIE.md) čaká na samostatný audit. Pôvodné B8, dávky D1 až D3 a oba audity iba čítať. |
 
 Druhý a tretí chat vedú `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md` a `CHANGELOG.md` vo vlastnom priečinku. Koreňové dokumenty iba čítajú. Hlavný chat do pridelených priečinkov počas práce ostatných nezapisuje. B5 zabezpečuje odchod na výzvy a návrat k pokusu. B6 vyhodnocuje výzvy a eviduje fragmenty a odmeny. Tretí chat používa šesť prevzatých stratégií iba na Hydre. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod v B8 čakajú na spoločné zapojenie B6 a B7. Prepájanie systémov a spoločné uloženie kampane rieši hlavný chat.
 

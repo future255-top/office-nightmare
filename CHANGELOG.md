@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.2a · Vstup k Inbox Overlordovi v simulátore
+
+- [Druhá odmena a výber trojice](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) nadväzujú na zaznamenanú výhru nad Keeperom. Do prvého rozdania sa prenesú úpravy kariet, zdravie a zranenia.
+- [Testy](docs/simulations/b7-inbox-entry.test.mjs) preverili aj zmenu rozhodnutia po prehre, cieľ pri zhode HP a ochranu posledného útoku. Hrateľná kampaň, nasadenie a balans zostali bez zmien.
+
 ## 2026-12-31 · B7.1f · Opakovanie Keepera v simulátore
 
 - [Opakovanie a zmena voľby](docs/AUDIT_21.md#b71f--opakovanie-keepera) po prehre používajú pravidlá Medzičasu B5. Náhľad nemení pôvodný pokus. Remíza obnoví tú istú zostavu, odmenu aj prvú ruku.

@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2a · Vstup do tretieho boja
+
+[Po Keeperovi](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) simulátor spracuje druhú odmenu, zostavu a prvú ruku proti Inbox Overlordovi. Prešlo 25 422 vstupov, 544 obnovení z rozhodnutí, 538/538 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+B7.2 zostáva otvorené. [B7.2b](BACKLOG.md#b7) preverí prvý cyklus útokov a spam. Bez zmeny balansu a nasadenia.
+
 ## 2026-12-31 · B7.1f · Opakovanie Keepera
 
 [Simulátor](docs/AUDIT_21.md#b71f--opakovanie-keepera) vie po prehre zopakovať pôvodný pokus alebo zmeniť odmenu a zostavu. Pri remíze 47 sa úvod boja obnoví automaticky. V 391 opakovaniach a 567 výberoch sa priebeh zhodoval s referenčnými bojmi v21. Prešlo 530/530 testov simulátora, 198/198 testov hry a tri kontroly kampane.
