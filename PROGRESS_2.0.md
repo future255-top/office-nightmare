@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.1g · Experimentátor a striedanie Elixir
+
+[Východisko 4366d5d8](https://github.com/future255-top/office-nightmare/commit/4366d5d8cfebc0597e70c2844efb2001420f2f6e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-keeper-rotation-4366d5d8) · [Audit](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir)
+
+- Pri vopred určenej rotácii mala Elixir 125 výhier z 300. Pôvodný tím s rovnakou odmenou vyhral 71-krát. Obe strany ovládala priemerná stratégia.
+- Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.1f · Prvý pokus proti Keeperovi
 
 [Východisko 26b053a1](https://github.com/future255-top/office-nightmare/commit/26b053a1182e69f2b080675b46cb0431f3c5150b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-keeper-samples-26b053a1) · [Audit](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi)

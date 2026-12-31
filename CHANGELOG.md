@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.1g · Experimentátor a striedanie Elixir
+
+- Pri vopred určenej rotácii mala Elixir 125 výhier z 300. Pôvodný tím s rovnakou odmenou vyhral 71-krát. Obe strany ovládala priemerná stratégia.
+- [Kontrola](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir) · Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.1f · Prvý pokus proti Keeperovi
 
 - V 1 800 prvých pokusoch s pôvodnou trojicou a Absolútnou hodnotou II vyhral expert 259 z 300, skúsený 236 a priemerný 67. V21 potvrdila 61 459 rozhodnutí proti Keeperovi.

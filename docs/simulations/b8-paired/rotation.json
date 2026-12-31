@@ -1,0 +1,1510 @@
+{
+  "original": {
+    "format": "B8.1g/1",
+    "strategy": "experimenter",
+    "combat": [
+      "average",
+      "B8.1b/1"
+    ],
+    "plan": [
+      {
+        "seed": 1,
+        "slot": 0
+      },
+      {
+        "seed": 2,
+        "slot": 1
+      },
+      {
+        "seed": 3,
+        "slot": 2
+      },
+      {
+        "seed": 4,
+        "slot": 0
+      },
+      {
+        "seed": 5,
+        "slot": 1
+      },
+      {
+        "seed": 6,
+        "slot": 2
+      },
+      {
+        "seed": 7,
+        "slot": 0
+      },
+      {
+        "seed": 8,
+        "slot": 1
+      },
+      {
+        "seed": 9,
+        "slot": 2
+      },
+      {
+        "seed": 10,
+        "slot": 0
+      },
+      {
+        "seed": 11,
+        "slot": 1
+      },
+      {
+        "seed": 12,
+        "slot": 2
+      },
+      {
+        "seed": 13,
+        "slot": 0
+      },
+      {
+        "seed": 14,
+        "slot": 1
+      },
+      {
+        "seed": 15,
+        "slot": 2
+      },
+      {
+        "seed": 16,
+        "slot": 0
+      },
+      {
+        "seed": 17,
+        "slot": 1
+      },
+      {
+        "seed": 18,
+        "slot": 2
+      },
+      {
+        "seed": 19,
+        "slot": 0
+      },
+      {
+        "seed": 20,
+        "slot": 1
+      },
+      {
+        "seed": 21,
+        "slot": 2
+      },
+      {
+        "seed": 22,
+        "slot": 0
+      },
+      {
+        "seed": 23,
+        "slot": 1
+      },
+      {
+        "seed": 24,
+        "slot": 2
+      },
+      {
+        "seed": 25,
+        "slot": 0
+      },
+      {
+        "seed": 26,
+        "slot": 1
+      },
+      {
+        "seed": 27,
+        "slot": 2
+      },
+      {
+        "seed": 28,
+        "slot": 0
+      },
+      {
+        "seed": 29,
+        "slot": 1
+      },
+      {
+        "seed": 30,
+        "slot": 2
+      },
+      {
+        "seed": 31,
+        "slot": 0
+      },
+      {
+        "seed": 32,
+        "slot": 1
+      },
+      {
+        "seed": 33,
+        "slot": 2
+      },
+      {
+        "seed": 34,
+        "slot": 0
+      },
+      {
+        "seed": 35,
+        "slot": 1
+      },
+      {
+        "seed": 36,
+        "slot": 2
+      },
+      {
+        "seed": 37,
+        "slot": 0
+      },
+      {
+        "seed": 38,
+        "slot": 1
+      },
+      {
+        "seed": 39,
+        "slot": 2
+      },
+      {
+        "seed": 40,
+        "slot": 0
+      },
+      {
+        "seed": 41,
+        "slot": 1
+      },
+      {
+        "seed": 42,
+        "slot": 2
+      },
+      {
+        "seed": 43,
+        "slot": 0
+      },
+      {
+        "seed": 44,
+        "slot": 1
+      },
+      {
+        "seed": 45,
+        "slot": 2
+      },
+      {
+        "seed": 46,
+        "slot": 0
+      },
+      {
+        "seed": 47,
+        "slot": 1
+      },
+      {
+        "seed": 48,
+        "slot": 2
+      },
+      {
+        "seed": 49,
+        "slot": 0
+      },
+      {
+        "seed": 50,
+        "slot": 1
+      },
+      {
+        "seed": 51,
+        "slot": 2
+      },
+      {
+        "seed": 52,
+        "slot": 0
+      },
+      {
+        "seed": 53,
+        "slot": 1
+      },
+      {
+        "seed": 54,
+        "slot": 2
+      },
+      {
+        "seed": 55,
+        "slot": 0
+      },
+      {
+        "seed": 56,
+        "slot": 1
+      },
+      {
+        "seed": 57,
+        "slot": 2
+      },
+      {
+        "seed": 58,
+        "slot": 0
+      },
+      {
+        "seed": 59,
+        "slot": 1
+      },
+      {
+        "seed": 60,
+        "slot": 2
+      },
+      {
+        "seed": 61,
+        "slot": 0
+      },
+      {
+        "seed": 62,
+        "slot": 1
+      },
+      {
+        "seed": 63,
+        "slot": 2
+      },
+      {
+        "seed": 64,
+        "slot": 0
+      },
+      {
+        "seed": 65,
+        "slot": 1
+      },
+      {
+        "seed": 66,
+        "slot": 2
+      },
+      {
+        "seed": 67,
+        "slot": 0
+      },
+      {
+        "seed": 68,
+        "slot": 1
+      },
+      {
+        "seed": 69,
+        "slot": 2
+      },
+      {
+        "seed": 70,
+        "slot": 0
+      },
+      {
+        "seed": 71,
+        "slot": 1
+      },
+      {
+        "seed": 72,
+        "slot": 2
+      },
+      {
+        "seed": 73,
+        "slot": 0
+      },
+      {
+        "seed": 74,
+        "slot": 1
+      },
+      {
+        "seed": 75,
+        "slot": 2
+      },
+      {
+        "seed": 76,
+        "slot": 0
+      },
+      {
+        "seed": 77,
+        "slot": 1
+      },
+      {
+        "seed": 78,
+        "slot": 2
+      },
+      {
+        "seed": 79,
+        "slot": 0
+      },
+      {
+        "seed": 80,
+        "slot": 1
+      },
+      {
+        "seed": 81,
+        "slot": 2
+      },
+      {
+        "seed": 82,
+        "slot": 0
+      },
+      {
+        "seed": 83,
+        "slot": 1
+      },
+      {
+        "seed": 84,
+        "slot": 2
+      },
+      {
+        "seed": 85,
+        "slot": 0
+      },
+      {
+        "seed": 86,
+        "slot": 1
+      },
+      {
+        "seed": 87,
+        "slot": 2
+      },
+      {
+        "seed": 88,
+        "slot": 0
+      },
+      {
+        "seed": 89,
+        "slot": 1
+      },
+      {
+        "seed": 90,
+        "slot": 2
+      },
+      {
+        "seed": 91,
+        "slot": 0
+      },
+      {
+        "seed": 92,
+        "slot": 1
+      },
+      {
+        "seed": 93,
+        "slot": 2
+      },
+      {
+        "seed": 94,
+        "slot": 0
+      },
+      {
+        "seed": 95,
+        "slot": 1
+      },
+      {
+        "seed": 96,
+        "slot": 2
+      },
+      {
+        "seed": 97,
+        "slot": 0
+      },
+      {
+        "seed": 98,
+        "slot": 1
+      },
+      {
+        "seed": 99,
+        "slot": 2
+      },
+      {
+        "seed": 100,
+        "slot": 0
+      }
+    ],
+    "primary": {
+      "original": {
+        "fights": 100,
+        "win": 28,
+        "loss": 72,
+        "draw": 0,
+        "turns": 840,
+        "actions": 3359,
+        "hp": 156,
+        "winTurns": 256,
+        "intact": 0,
+        "ultimate": 100
+      },
+      "elixir": {
+        "fights": 100,
+        "win": 50,
+        "loss": 50,
+        "draw": 0,
+        "turns": 1077,
+        "actions": 4039,
+        "hp": 393,
+        "winTurns": 594,
+        "intact": 1,
+        "ultimate": 100
+      },
+      "paired": {
+        "both": 15,
+        "leftOnly": 13,
+        "rightOnly": 35,
+        "neither": 37,
+        "rightMinusLeftTurns": 44,
+        "rightMinusLeftHp": 31
+      }
+    },
+    "diagnostics": [
+      {
+        "replaced": "aegis",
+        "upgrade": "a",
+        "original": {
+          "fights": 100,
+          "win": 28,
+          "loss": 72,
+          "draw": 0,
+          "turns": 841,
+          "actions": 3367,
+          "hp": 167,
+          "winTurns": 248,
+          "intact": 1,
+          "ultimate": 100
+        },
+        "elixir": {
+          "fights": 100,
+          "win": 15,
+          "loss": 85,
+          "draw": 0,
+          "turns": 791,
+          "actions": 2971,
+          "hp": 55,
+          "winTurns": 128,
+          "intact": 0,
+          "ultimate": 100
+        },
+        "paired": {
+          "both": 4,
+          "leftOnly": 24,
+          "rightOnly": 11,
+          "neither": 61,
+          "rightMinusLeftTurns": -4,
+          "rightMinusLeftHp": -3
+        }
+      },
+      {
+        "replaced": "chronos",
+        "upgrade": "v",
+        "original": {
+          "fights": 100,
+          "win": 33,
+          "loss": 67,
+          "draw": 0,
+          "turns": 858,
+          "actions": 3427,
+          "hp": 136,
+          "winTurns": 321,
+          "intact": 0,
+          "ultimate": 100
+        },
+        "elixir": {
+          "fights": 100,
+          "win": 61,
+          "loss": 39,
+          "draw": 0,
+          "turns": 1538,
+          "actions": 5853,
+          "hp": 617,
+          "winTurns": 975,
+          "intact": 0,
+          "ultimate": 100
+        },
+        "paired": {
+          "both": 18,
+          "leftOnly": 15,
+          "rightOnly": 43,
+          "neither": 24,
+          "rightMinusLeftTurns": 106,
+          "rightMinusLeftHp": 98
+        }
+      },
+      {
+        "replaced": "ember",
+        "upgrade": "a",
+        "original": {
+          "fights": 100,
+          "win": 28,
+          "loss": 72,
+          "draw": 0,
+          "turns": 841,
+          "actions": 3367,
+          "hp": 167,
+          "winTurns": 248,
+          "intact": 1,
+          "ultimate": 100
+        },
+        "elixir": {
+          "fights": 100,
+          "win": 68,
+          "loss": 32,
+          "draw": 0,
+          "turns": 916,
+          "actions": 3350,
+          "hp": 489,
+          "winTurns": 638,
+          "intact": 2,
+          "ultimate": 100
+        },
+        "paired": {
+          "both": 19,
+          "leftOnly": 9,
+          "rightOnly": 49,
+          "neither": 23,
+          "rightMinusLeftTurns": 11,
+          "rightMinusLeftHp": 18
+        }
+      }
+    ]
+  },
+  "independent": {
+    "format": "B8.1g/1",
+    "strategy": "experimenter",
+    "combat": [
+      "average",
+      "B8.1b/1"
+    ],
+    "plan": [
+      {
+        "seed": 10001,
+        "slot": 1
+      },
+      {
+        "seed": 10002,
+        "slot": 2
+      },
+      {
+        "seed": 10003,
+        "slot": 0
+      },
+      {
+        "seed": 10004,
+        "slot": 1
+      },
+      {
+        "seed": 10005,
+        "slot": 2
+      },
+      {
+        "seed": 10006,
+        "slot": 0
+      },
+      {
+        "seed": 10007,
+        "slot": 1
+      },
+      {
+        "seed": 10008,
+        "slot": 2
+      },
+      {
+        "seed": 10009,
+        "slot": 0
+      },
+      {
+        "seed": 10010,
+        "slot": 1
+      },
+      {
+        "seed": 10011,
+        "slot": 2
+      },
+      {
+        "seed": 10012,
+        "slot": 0
+      },
+      {
+        "seed": 10013,
+        "slot": 1
+      },
+      {
+        "seed": 10014,
+        "slot": 2
+      },
+      {
+        "seed": 10015,
+        "slot": 0
+      },
+      {
+        "seed": 10016,
+        "slot": 1
+      },
+      {
+        "seed": 10017,
+        "slot": 2
+      },
+      {
+        "seed": 10018,
+        "slot": 0
+      },
+      {
+        "seed": 10019,
+        "slot": 1
+      },
+      {
+        "seed": 10020,
+        "slot": 2
+      },
+      {
+        "seed": 10021,
+        "slot": 0
+      },
+      {
+        "seed": 10022,
+        "slot": 1
+      },
+      {
+        "seed": 10023,
+        "slot": 2
+      },
+      {
+        "seed": 10024,
+        "slot": 0
+      },
+      {
+        "seed": 10025,
+        "slot": 1
+      },
+      {
+        "seed": 10026,
+        "slot": 2
+      },
+      {
+        "seed": 10027,
+        "slot": 0
+      },
+      {
+        "seed": 10028,
+        "slot": 1
+      },
+      {
+        "seed": 10029,
+        "slot": 2
+      },
+      {
+        "seed": 10030,
+        "slot": 0
+      },
+      {
+        "seed": 10031,
+        "slot": 1
+      },
+      {
+        "seed": 10032,
+        "slot": 2
+      },
+      {
+        "seed": 10033,
+        "slot": 0
+      },
+      {
+        "seed": 10034,
+        "slot": 1
+      },
+      {
+        "seed": 10035,
+        "slot": 2
+      },
+      {
+        "seed": 10036,
+        "slot": 0
+      },
+      {
+        "seed": 10037,
+        "slot": 1
+      },
+      {
+        "seed": 10038,
+        "slot": 2
+      },
+      {
+        "seed": 10039,
+        "slot": 0
+      },
+      {
+        "seed": 10040,
+        "slot": 1
+      },
+      {
+        "seed": 10041,
+        "slot": 2
+      },
+      {
+        "seed": 10042,
+        "slot": 0
+      },
+      {
+        "seed": 10043,
+        "slot": 1
+      },
+      {
+        "seed": 10044,
+        "slot": 2
+      },
+      {
+        "seed": 10045,
+        "slot": 0
+      },
+      {
+        "seed": 10046,
+        "slot": 1
+      },
+      {
+        "seed": 10047,
+        "slot": 2
+      },
+      {
+        "seed": 10048,
+        "slot": 0
+      },
+      {
+        "seed": 10049,
+        "slot": 1
+      },
+      {
+        "seed": 10050,
+        "slot": 2
+      },
+      {
+        "seed": 10051,
+        "slot": 0
+      },
+      {
+        "seed": 10052,
+        "slot": 1
+      },
+      {
+        "seed": 10053,
+        "slot": 2
+      },
+      {
+        "seed": 10054,
+        "slot": 0
+      },
+      {
+        "seed": 10055,
+        "slot": 1
+      },
+      {
+        "seed": 10056,
+        "slot": 2
+      },
+      {
+        "seed": 10057,
+        "slot": 0
+      },
+      {
+        "seed": 10058,
+        "slot": 1
+      },
+      {
+        "seed": 10059,
+        "slot": 2
+      },
+      {
+        "seed": 10060,
+        "slot": 0
+      },
+      {
+        "seed": 10061,
+        "slot": 1
+      },
+      {
+        "seed": 10062,
+        "slot": 2
+      },
+      {
+        "seed": 10063,
+        "slot": 0
+      },
+      {
+        "seed": 10064,
+        "slot": 1
+      },
+      {
+        "seed": 10065,
+        "slot": 2
+      },
+      {
+        "seed": 10066,
+        "slot": 0
+      },
+      {
+        "seed": 10067,
+        "slot": 1
+      },
+      {
+        "seed": 10068,
+        "slot": 2
+      },
+      {
+        "seed": 10069,
+        "slot": 0
+      },
+      {
+        "seed": 10070,
+        "slot": 1
+      },
+      {
+        "seed": 10071,
+        "slot": 2
+      },
+      {
+        "seed": 10072,
+        "slot": 0
+      },
+      {
+        "seed": 10073,
+        "slot": 1
+      },
+      {
+        "seed": 10074,
+        "slot": 2
+      },
+      {
+        "seed": 10075,
+        "slot": 0
+      },
+      {
+        "seed": 10076,
+        "slot": 1
+      },
+      {
+        "seed": 10077,
+        "slot": 2
+      },
+      {
+        "seed": 10078,
+        "slot": 0
+      },
+      {
+        "seed": 10079,
+        "slot": 1
+      },
+      {
+        "seed": 10080,
+        "slot": 2
+      },
+      {
+        "seed": 10081,
+        "slot": 0
+      },
+      {
+        "seed": 10082,
+        "slot": 1
+      },
+      {
+        "seed": 10083,
+        "slot": 2
+      },
+      {
+        "seed": 10084,
+        "slot": 0
+      },
+      {
+        "seed": 10085,
+        "slot": 1
+      },
+      {
+        "seed": 10086,
+        "slot": 2
+      },
+      {
+        "seed": 10087,
+        "slot": 0
+      },
+      {
+        "seed": 10088,
+        "slot": 1
+      },
+      {
+        "seed": 10089,
+        "slot": 2
+      },
+      {
+        "seed": 10090,
+        "slot": 0
+      },
+      {
+        "seed": 10091,
+        "slot": 1
+      },
+      {
+        "seed": 10092,
+        "slot": 2
+      },
+      {
+        "seed": 10093,
+        "slot": 0
+      },
+      {
+        "seed": 10094,
+        "slot": 1
+      },
+      {
+        "seed": 10095,
+        "slot": 2
+      },
+      {
+        "seed": 10096,
+        "slot": 0
+      },
+      {
+        "seed": 10097,
+        "slot": 1
+      },
+      {
+        "seed": 10098,
+        "slot": 2
+      },
+      {
+        "seed": 10099,
+        "slot": 0
+      },
+      {
+        "seed": 10100,
+        "slot": 1
+      },
+      {
+        "seed": 10101,
+        "slot": 2
+      },
+      {
+        "seed": 10102,
+        "slot": 0
+      },
+      {
+        "seed": 10103,
+        "slot": 1
+      },
+      {
+        "seed": 10104,
+        "slot": 2
+      },
+      {
+        "seed": 10105,
+        "slot": 0
+      },
+      {
+        "seed": 10106,
+        "slot": 1
+      },
+      {
+        "seed": 10107,
+        "slot": 2
+      },
+      {
+        "seed": 10108,
+        "slot": 0
+      },
+      {
+        "seed": 10109,
+        "slot": 1
+      },
+      {
+        "seed": 10110,
+        "slot": 2
+      },
+      {
+        "seed": 10111,
+        "slot": 0
+      },
+      {
+        "seed": 10112,
+        "slot": 1
+      },
+      {
+        "seed": 10113,
+        "slot": 2
+      },
+      {
+        "seed": 10114,
+        "slot": 0
+      },
+      {
+        "seed": 10115,
+        "slot": 1
+      },
+      {
+        "seed": 10116,
+        "slot": 2
+      },
+      {
+        "seed": 10117,
+        "slot": 0
+      },
+      {
+        "seed": 10118,
+        "slot": 1
+      },
+      {
+        "seed": 10119,
+        "slot": 2
+      },
+      {
+        "seed": 10120,
+        "slot": 0
+      },
+      {
+        "seed": 10121,
+        "slot": 1
+      },
+      {
+        "seed": 10122,
+        "slot": 2
+      },
+      {
+        "seed": 10123,
+        "slot": 0
+      },
+      {
+        "seed": 10124,
+        "slot": 1
+      },
+      {
+        "seed": 10125,
+        "slot": 2
+      },
+      {
+        "seed": 10126,
+        "slot": 0
+      },
+      {
+        "seed": 10127,
+        "slot": 1
+      },
+      {
+        "seed": 10128,
+        "slot": 2
+      },
+      {
+        "seed": 10129,
+        "slot": 0
+      },
+      {
+        "seed": 10130,
+        "slot": 1
+      },
+      {
+        "seed": 10131,
+        "slot": 2
+      },
+      {
+        "seed": 10132,
+        "slot": 0
+      },
+      {
+        "seed": 10133,
+        "slot": 1
+      },
+      {
+        "seed": 10134,
+        "slot": 2
+      },
+      {
+        "seed": 10135,
+        "slot": 0
+      },
+      {
+        "seed": 10136,
+        "slot": 1
+      },
+      {
+        "seed": 10137,
+        "slot": 2
+      },
+      {
+        "seed": 10138,
+        "slot": 0
+      },
+      {
+        "seed": 10139,
+        "slot": 1
+      },
+      {
+        "seed": 10140,
+        "slot": 2
+      },
+      {
+        "seed": 10141,
+        "slot": 0
+      },
+      {
+        "seed": 10142,
+        "slot": 1
+      },
+      {
+        "seed": 10143,
+        "slot": 2
+      },
+      {
+        "seed": 10144,
+        "slot": 0
+      },
+      {
+        "seed": 10145,
+        "slot": 1
+      },
+      {
+        "seed": 10146,
+        "slot": 2
+      },
+      {
+        "seed": 10147,
+        "slot": 0
+      },
+      {
+        "seed": 10148,
+        "slot": 1
+      },
+      {
+        "seed": 10149,
+        "slot": 2
+      },
+      {
+        "seed": 10150,
+        "slot": 0
+      },
+      {
+        "seed": 10151,
+        "slot": 1
+      },
+      {
+        "seed": 10152,
+        "slot": 2
+      },
+      {
+        "seed": 10153,
+        "slot": 0
+      },
+      {
+        "seed": 10154,
+        "slot": 1
+      },
+      {
+        "seed": 10155,
+        "slot": 2
+      },
+      {
+        "seed": 10156,
+        "slot": 0
+      },
+      {
+        "seed": 10157,
+        "slot": 1
+      },
+      {
+        "seed": 10158,
+        "slot": 2
+      },
+      {
+        "seed": 10159,
+        "slot": 0
+      },
+      {
+        "seed": 10160,
+        "slot": 1
+      },
+      {
+        "seed": 10161,
+        "slot": 2
+      },
+      {
+        "seed": 10162,
+        "slot": 0
+      },
+      {
+        "seed": 10163,
+        "slot": 1
+      },
+      {
+        "seed": 10164,
+        "slot": 2
+      },
+      {
+        "seed": 10165,
+        "slot": 0
+      },
+      {
+        "seed": 10166,
+        "slot": 1
+      },
+      {
+        "seed": 10167,
+        "slot": 2
+      },
+      {
+        "seed": 10168,
+        "slot": 0
+      },
+      {
+        "seed": 10169,
+        "slot": 1
+      },
+      {
+        "seed": 10170,
+        "slot": 2
+      },
+      {
+        "seed": 10171,
+        "slot": 0
+      },
+      {
+        "seed": 10172,
+        "slot": 1
+      },
+      {
+        "seed": 10173,
+        "slot": 2
+      },
+      {
+        "seed": 10174,
+        "slot": 0
+      },
+      {
+        "seed": 10175,
+        "slot": 1
+      },
+      {
+        "seed": 10176,
+        "slot": 2
+      },
+      {
+        "seed": 10177,
+        "slot": 0
+      },
+      {
+        "seed": 10178,
+        "slot": 1
+      },
+      {
+        "seed": 10179,
+        "slot": 2
+      },
+      {
+        "seed": 10180,
+        "slot": 0
+      },
+      {
+        "seed": 10181,
+        "slot": 1
+      },
+      {
+        "seed": 10182,
+        "slot": 2
+      },
+      {
+        "seed": 10183,
+        "slot": 0
+      },
+      {
+        "seed": 10184,
+        "slot": 1
+      },
+      {
+        "seed": 10185,
+        "slot": 2
+      },
+      {
+        "seed": 10186,
+        "slot": 0
+      },
+      {
+        "seed": 10187,
+        "slot": 1
+      },
+      {
+        "seed": 10188,
+        "slot": 2
+      },
+      {
+        "seed": 10189,
+        "slot": 0
+      },
+      {
+        "seed": 10190,
+        "slot": 1
+      },
+      {
+        "seed": 10191,
+        "slot": 2
+      },
+      {
+        "seed": 10192,
+        "slot": 0
+      },
+      {
+        "seed": 10193,
+        "slot": 1
+      },
+      {
+        "seed": 10194,
+        "slot": 2
+      },
+      {
+        "seed": 10195,
+        "slot": 0
+      },
+      {
+        "seed": 10196,
+        "slot": 1
+      },
+      {
+        "seed": 10197,
+        "slot": 2
+      },
+      {
+        "seed": 10198,
+        "slot": 0
+      },
+      {
+        "seed": 10199,
+        "slot": 1
+      },
+      {
+        "seed": 10200,
+        "slot": 2
+      }
+    ],
+    "primary": {
+      "original": {
+        "fights": 200,
+        "win": 43,
+        "loss": 157,
+        "draw": 0,
+        "turns": 1657,
+        "actions": 6641,
+        "hp": 220,
+        "winTurns": 394,
+        "intact": 1,
+        "ultimate": 200
+      },
+      "elixir": {
+        "fights": 200,
+        "win": 75,
+        "loss": 125,
+        "draw": 0,
+        "turns": 2154,
+        "actions": 8141,
+        "hp": 698,
+        "winTurns": 929,
+        "intact": 1,
+        "ultimate": 200
+      },
+      "paired": {
+        "both": 20,
+        "leftOnly": 23,
+        "rightOnly": 55,
+        "neither": 102,
+        "rightMinusLeftTurns": 78,
+        "rightMinusLeftHp": 127
+      }
+    },
+    "diagnostics": [
+      {
+        "replaced": "aegis",
+        "upgrade": "a",
+        "original": {
+          "fights": 200,
+          "win": 39,
+          "loss": 161,
+          "draw": 0,
+          "turns": 1611,
+          "actions": 6477,
+          "hp": 206,
+          "winTurns": 348,
+          "intact": 1,
+          "ultimate": 200
+        },
+        "elixir": {
+          "fights": 200,
+          "win": 16,
+          "loss": 184,
+          "draw": 0,
+          "turns": 1567,
+          "actions": 5900,
+          "hp": 59,
+          "winTurns": 135,
+          "intact": 0,
+          "ultimate": 200
+        },
+        "paired": {
+          "both": 4,
+          "leftOnly": 35,
+          "rightOnly": 12,
+          "neither": 149,
+          "rightMinusLeftTurns": -1,
+          "rightMinusLeftHp": -17
+        }
+      },
+      {
+        "replaced": "chronos",
+        "upgrade": "v",
+        "original": {
+          "fights": 200,
+          "win": 64,
+          "loss": 136,
+          "draw": 0,
+          "turns": 1723,
+          "actions": 6846,
+          "hp": 356,
+          "winTurns": 595,
+          "intact": 2,
+          "ultimate": 200
+        },
+        "elixir": {
+          "fights": 200,
+          "win": 107,
+          "loss": 93,
+          "draw": 0,
+          "turns": 3095,
+          "actions": 11765,
+          "hp": 1115,
+          "winTurns": 1744,
+          "intact": 0,
+          "ultimate": 200
+        },
+        "paired": {
+          "both": 34,
+          "leftOnly": 30,
+          "rightOnly": 73,
+          "neither": 63,
+          "rightMinusLeftTurns": 232,
+          "rightMinusLeftHp": 224
+        }
+      },
+      {
+        "replaced": "ember",
+        "upgrade": "a",
+        "original": {
+          "fights": 200,
+          "win": 39,
+          "loss": 161,
+          "draw": 0,
+          "turns": 1611,
+          "actions": 6477,
+          "hp": 206,
+          "winTurns": 348,
+          "intact": 1,
+          "ultimate": 200
+        },
+        "elixir": {
+          "fights": 200,
+          "win": 125,
+          "loss": 75,
+          "draw": 0,
+          "turns": 1886,
+          "actions": 6965,
+          "hp": 1007,
+          "winTurns": 1200,
+          "intact": 7,
+          "ultimate": 200
+        },
+        "paired": {
+          "both": 25,
+          "leftOnly": 14,
+          "rightOnly": 100,
+          "neither": 61,
+          "rightMinusLeftTurns": 23,
+          "rightMinusLeftHp": 88
+        }
+      }
+    ]
+  }
+}

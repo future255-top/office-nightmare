@@ -237,6 +237,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 [B8.1f · Prvý pokus proti Keeperovi](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi) · V 1 800 prvých pokusoch s pôvodnou trojicou a Absolútnou hodnotou II vyhral expert 259 z 300, skúsený 236 a priemerný 67. V21 potvrdila 61 459 rozhodnutí proti Keeperovi.
 
+[B8.1g · Experimentátor a striedanie Elixir](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir) · Pri vopred určenej rotácii mala Elixir 125 výhier z 300. Pôvodný tím s rovnakou odmenou vyhral 71-krát. Obe strany ovládala priemerná stratégia.
+
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
 [B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Prešlo U1 pre jeden boj, U2 pre 100 rozdaní a U3 pre ďalších 200 rozdaní. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch. [Odovzdanie](docs/simulations/b8-card-usage/ODOVZDANIE.md) obsahuje tabuľky a kontrolné príklady. Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na spoločné meranie s B6 po dokončení simulátora B7.

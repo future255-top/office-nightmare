@@ -1930,6 +1930,28 @@ V prvej vzorke sa nezávislé sčítanie zhodlo na všetkých šiestich počtoch
 
 Prešlo 96/96 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.1g · Experimentátor a striedanie Elixir
+
+Pri vopred určenej rotácii mala Elixir 125 výhier z 300. Pôvodný tím s rovnakou odmenou vyhral 71-krát. Obe strany ovládala priemerná stratégia.
+
+[Rotácia](simulations/b8-paired/rotation.mjs) · [Testy](simulations/b8-paired/rotation.test.mjs) · [Plán a výsledky](simulations/b8-paired/rotation.json)
+
+`node docs/simulations/b8-paired/rotation.mjs --records` preverí po jednej výhre nad Hydrou päť možností. Experimentátor pred rozdaním strieda, koho nahradí Elixir. V boji používa stratégiu `average`. Pri každej výmene je pôvodný tím porovnávaný s tou istou odmenou. Ak odchádza Chronos, v oboch tímoch použijeme Validáciu dát II, inak Absolútnu hodnotu II. Preto má kontrolná skupina iný počet výhier ako pri pevnej odmene v B8.1f. HP aj obnova sa riadia pravidlami hry.
+
+**Hlavný výsledok.** Každé miesto sa v rotácii vystriedalo stokrát. V prvej vzorke vyhrala Elixir 50 proti 28, v druhej 75 proti 43. Oba tímy vyhrali 35-krát, iba Elixir 90-krát a iba pôvodný tím 36-krát. Obe zostavy prehrali 139-krát. Pri spoločných výhrach spotreboval tím s Elixir spolu o 122 ťahov viac.
+
+**Samostatné porovnanie miest.** Pre každý z rovnakých 300 vstupov meriame aj ostatné možnosti. Tieto počty sa k rotácii nepripočítavajú. V21 potvrdila 56 921 krokov z 1 500 bojov vrátane kontrol.
+
+| Kto ostal v rezerve | Výhry pôvodného tímu | Výhry s Elixir | Iba pôvodná trojica | Iba s Elixir |
+|---|---:|---:|---:|---:|
+| Aegis | 67 | 31 | 59 | 23 |
+| Chronos | 97 | 168 | 45 | 116 |
+| Ember | 67 | 193 | 23 | 149 |
+
+Na rozdaní 47 vyhralo len striedanie Chronosa. V sedemnástom ťahu zostalo Elixir 7 HP. Poradie v súhrne preto nepredpovedá výsledok konkrétneho boja. Striedanie je zatiaľ zmerané iba na prechode z Hydry na Keepera.
+
+Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
