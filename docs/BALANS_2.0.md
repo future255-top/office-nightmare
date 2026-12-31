@@ -299,7 +299,7 @@ B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôv
 
 [Prvý cyklus Inboxu](simulations/b7-inbox.mjs) · [Pravidlá ruky](simulations/b4/PROGRESS_2.0.md#inbox) · [Audit](AUDIT_21.md#b72b--prvý-cyklus-inbox-overlorda)
 
-`replayInbox({rules,entry,moves})` očakáva verziu `B7.2b/inbox-cycle/model/1`, vstup [B7.2a](#b72a) a rozhodnutia. Vstup sa zakaždým prepočíta z predchádzajúcich bojov. `startInboxFight(entry)` otvorí súboj, `inboxIntent(state)` ukáže avízo a `stepInbox(state,move)` vykoná jedno rozhodnutie. Po treťom útoku možno skontrolovať novú ruku. Verzia zastaví ďalšie hranie aj v prípade, že súboj zostal aktívny.
+V pôvodnom formáte `replayInbox({rules,entry,moves})` očakáva verziu `B7.2b/inbox-cycle/model/1`, vstup [B7.2a](#b72a) a rozhodnutia. Vstup sa zakaždým prepočíta z predchádzajúcich bojov. `startInboxFight(entry)` otvorí súboj, `inboxIntent(state)` ukáže avízo a `stepInbox(state,move)` vykoná jedno rozhodnutie. Po treťom útoku možno skontrolovať novú ruku. Verzia zastaví ďalšie hranie aj v prípade, že súboj zostal aktívny.
 
 - Pred prvou kartou alebo ulti možno raz odhodiť vybrané karty cez `['discard',['v']]`. Prázdny zoznam potvrdí ponechanie všetkých. Prvá zahraná karta či ulti túto možnosť uzavrie. Vyhodnotenie `['end']` už odložené karty druhýkrát nepridáva.
 - Bežná karta používa aktívny kľúč, napríklad `['w']`. Spojenecká karta vyžaduje miesto v tíme, napríklad `['v',0]`. Pre Veštbu `['Oracle-0',1]` zvolí druhú kartu z vrchu. Čísla miest a kariet začínajú od nuly. `['!2']` znamená ulti tretieho člena.
@@ -310,7 +310,7 @@ B3 spracuje liečenie, pasívnu schopnosť aj ulti. Tlak termínu si drží pôv
 
 [Prvý cyklus Inboxu](simulations/b7-inbox.mjs) · [Merania](AUDIT_21.md#b72c1--hex-a-aurora) · [Skúšky](simulations/b7-inbox-hex-aurora.test.mjs)
 
-Pre nové rozhodnutia používaj `B7.2c1/inbox-cycle/model/1`. Záznamy B7.2b zostávajú čitateľné vrátane odhodenia kariet Hex a Aurory. Pokus zahrať novú kartu pod starou verziou sa odmietne. Po troch odpovediach bossa ostáva ďalší priebeh otvorený.
+Verzia `B7.2c1/inbox-cycle/model/1` pridala Hex a Auroru. Záznamy B7.2b zostávajú čitateľné vrátane odhodenia kariet Hex a Aurory. Pokus zahrať novú kartu pod starou verziou sa odmietne. Po troch odpovediach bossa ostáva ďalší priebeh otvorený.
 
 | Karta I | Účinok v simulátore |
 |---|---|
@@ -323,7 +323,27 @@ Pre nové rozhodnutia používaj `B7.2c1/inbox-cycle/model/1`. Záznamy B7.2b zo
 
 **Pracovné rozhodnutie pre B8.5.** [Inbox B4](simulations/b4/inbox.mjs) prijíma jedno oslabenie so silou 3 alebo 4. Keď tím zahrá Pečať aj Chybnú formulu, v tomto meraní platí silnejšie oslabenie až do útoku. Obe karty stoja svoju cenu a poradie neovplyvní výsledok oslabenia. Pri vyhodnocovaní balansu skontrolovať, či sa druhá karta pri takejto kombinácii oplatí.
 
-Hranie bežných kariet Volt, Nexus a Nox ešte čaká na B7.2c2. Parametre nových hrdinov zostávajú pracovné.
+Na túto verziu nadväzuje [B7.2c2](#b72c2).
+
+## B7.2c2
+
+[Model Inboxu](simulations/b7-inbox.mjs) · [Merania](AUDIT_21.md#b72c2--volt-nexus-a-nox) · [Skúšky](simulations/b7-inbox-volt-nexus-nox.test.mjs)
+
+Pre nové rozhodnutia použi `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b a B7.2c1 dovoľujú odhodenie aj pôvodné ulti, no nové karty sa pod staršou verziou zahrať nedajú. Hranica ostáva po tretej odpovedi bossa. Do hlásenia o zásahu sa pri zahranom Hromozvode doplní `guardCounter`.
+
+| Karta I | Pravidlo pre úvodný cyklus |
+|---|---|
+| Volt · Výboj | Jeden zásah za 7. |
+| Volt · Reťazový blesk | Tri samostatné zásahy po 4. Energia aj počet zahraných kariet sa účtujú raz. Iskrenie spustí druhá bežná karta Volt vrátane Hromozvodu. |
+| Volt · Hromozvod | Zvolený hrdina získa štít 6. Ak jeho celkový štít úplne pohltí nenulový zásah, vráti 3 body raz za celý útok. Pri presmerovaní rozhoduje skutočný zásah. |
+| Nexus · Spojenie | Cieľ získa štít 6. Živý člen tímu s najväčším počtom chýbajúcich HP si obnoví až 2 HP. Pri zhode má prednosť skoršie miesto v zostave. |
+| Nexus · Sieť | Každý živý člen tímu získa štít 5. Ak majú pri zahraní všetci traja plné zdravie, získa každý 6. |
+| Nexus · Pulz | Útok za 5 a ďalší bod za každého ďalšieho živého člena so štítom. Vlastný štít Nexus ani počet vrstiev sa nepripočíta. |
+| Nox · Obsidián | Zásah za 5 cez štít. Štít zostáva, preto samotné obídenie nespúšťa Bez stopy. |
+| Nox · Dve dýky | Dva zásahy po 6, druhý cez štít. Keď prvý zničí štít, druhý už môže dostať bonus 2 z pasívnej schopnosti. |
+| Nox · Úkryt | Štít 5, navyše 3, ak je chránený hrdina pri zahraní jediným cieľom útoku. Neskoršie presmerovanie už výšku štítu nemení. |
+
+**Pracovné rozhodnutia pre B8.5.** Overiť najmä započítanie ďalších štítov pri Hromozvode, podmienku plného zdravia pre Sieť, vylúčenie vlastného štítu pri Pulze a okamih výpočtu Úkrytu. Časová ozvena po Reťazovom blesku kopíruje jeden priamy zásah za 4. Ďalšie dva zásahy a Iskrenie nepridáva. Podmienky, čísla a odmeny rezervných postáv ostávajú pracovné.
 
 ## Overovanie
 

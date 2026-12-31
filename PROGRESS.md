@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2c2 · Volt, Nexus a Nox
+
+V [prvom cykle Inboxu](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) je dostupných 30 z 30 základných kariet podľa zostavy. Pri deviatich nových kartách sme porovnali 5 056 prvých zahraní a 5 136 pokračovaní druhou kartou. Prešlo 624/624 testov simulátora aj 198/198 testov hry.
+
+Ďalej [B7.2d](BACKLOG.md#b7) pre celý tretí súboj od štvrtej ruky. B6 sa stále vyvíja samostatne. Hrateľná verzia, balans a nasadenie bez zmien.
+
 ## 2026-12-31 · B8.2c · Prevzatie T1 až T3
 
 [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté. Z 1 500 bojov s prvou ulti by ďalšia bola možná v 1 355, z toho v 330 až počas posledného ťahu. Druhá ulti sa nezahrala. Prešlo 610/610 testov simulátora a 198/198 testov hry.

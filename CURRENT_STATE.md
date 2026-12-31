@@ -6,7 +6,7 @@
 
 **Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](BACKLOG.md#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
-**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 16/52 dokončených úloh. Najbližší krok je [B7.2c2](BACKLOG.md#b7).
+**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 16/52 dokončených úloh. Najbližší krok je [B7.2d](BACKLOG.md#b7).
 
 **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
@@ -20,9 +20,13 @@
 
 [Kontrola T1 až T3](docs/AUDIT_21.md#prevzatie-b82c) potvrdila, že v 1 355 z 1 500 bojov s prvou ulti by ďalšie nabitie a energia umožnili druhú. V 330 z nich až v poslednom ťahu. Druhá ulti sa nezahrala. B8.1 aj B8.2 čakajú na ďalších bossov, experimentátora, odmeny, zranenia a celú kampaň.
 
+### B7.2c2 · Volt, Nexus a Nox
+
+[B7.2c2 · Volt, Nexus a Nox](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) doplnil v simulátore 9 kariet. V prvých troch ťahoch Inboxu je teraz možné zahrať všetkých 30 základných kariet podľa zvolenej zostavy. Pri 216 vstupoch sme skontrolovali 5 056 prvých zahraní a 5 136 nadväzujúcich dvojíc. Ďalšie ťahy, opakovanie a kuchynka ešte čakajú. B6 sa vyvíja samostatne.
+
 ### B7.2c1 · Hex a Aurora
 
-[Prvý cyklus Inboxu](docs/AUDIT_21.md#b72c1--hex-a-aurora) už spracuje 21 z 30 základných kariet. Pribudli tri karty Hex a tri Aurory. Overených bolo 2 748 zahraní vrátane 1 788 po odhodení. Zostáva deväť základných kariet Volt, Nexus a Nox. Samostatne pokračuje vývoj B6.
+[Prvý cyklus Inboxu](docs/AUDIT_21.md#b72c1--hex-a-aurora) po pridaní troch kariet Hex a troch kariet Aurory spracoval 21 z 30 základných kariet. Overených bolo 2 748 zahraní vrátane 1 788 po odhodení.
 
 ### B7.2b · Prvý cyklus Inbox Overlorda
 

@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [kartách Hex a Aurory](docs/AUDIT_21.md#b72c1--hex-a-aurora) pokračovať [B7.2c2](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.2c2](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) pokračovať [B7.2d](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -82,7 +82,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.2c1 · Hex a Aurora](docs/AUDIT_21.md#b72c1--hex-a-aurora) overil šesť základných kariet na 144 vstupoch do boja. Pre [B8.5](#b85) zostáva otvorené, či pri Pečati a Chybnej formule zachovať silnejšie oslabenie bez sčítania. Zatiaľ tak funguje simulátor.
 
-**Ďalej B7.2c2 · Volt, Nexus a Nox.** Doplniť zvyšných deväť základných kariet podľa [B2](docs/simulations/b2-cards.mjs). Začať rozlíšením zásahov a kariet Volt, kontrolou plného bloku Hromozvodu a súbehu s odrazom Aegis. Overiť ciele po odhodení, liečenie, poradie pasívnych schopností, štíty aj obnovenie prehrávania. Potom prehrať celý boj vrátane opakovaní a overiť prvú kuchynku.
+[B7.2c2 · Volt, Nexus a Nox](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox) doplnil posledných deväť základných kariet. Prvý cyklus Inboxu podporuje 30 z 30. Pri [diskusii B8.5](#b85) preveriť [pracovné pravidlá súbehu](docs/BALANS_2.0.md#b72c2), najmä Hromozvod pri viacerých štítoch, počet spojencov pri Pulze, Úkryt pri zmene cieľa a Časovú ozvenu po viacerých zásahoch.
+
+**Ďalej B7.2d · Celý súboj s Inbox Overlordom.** Pokračovať od štvrtej ruky po výsledok boja, pri opakovaní cyklu preveriť hranicu 72 HP, spam medzi fázami, odhodenie, miešanie, vyradenie hrdinov a návrat z rozhodnutí. Zachovať limit troch odpovedí pre staršie verzie. Potom nadviazať opakovaním po prehre, treťou odmenou a prvou kuchynkou.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

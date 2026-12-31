@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Ďalší krok B7.2c2](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Ďalší krok B7.2d](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -756,6 +756,34 @@ node --test v2/tests/*.test.js
 ```
 
 Prešlo 12/12 cielených testov zahrnutých v 585/585 testoch simulátora, 198/198 testov hry, tri kontroly kampane a tri audity B8. V izolovanej kópii s [B6.1v](https://github.com/future255-top/office-nightmare/commit/fdf38c3baf5e957371dd07e3469c2ae17b30d82d) a [B8.2c T2](https://github.com/future255-top/office-nightmare/commit/fa82537dc2f5f5d307737ba24d1b44ae4a78523f) prešlo 888/888 testov. Vedľajšie vetvy ostávajú samostatné.
+
+## B7.2c2 · Volt, Nexus a Nox
+
+[Pravidlá kariet](BALANS_2.0.md#b72c2) · [Testy](simulations/b7-inbox-volt-nexus-nox.test.mjs) · [Spoločný výpočet bloku](simulations/b4/turn.mjs)
+
+Na rozdaní 47 sme pre každú z troch trás zahrali Hydru a Keepera s pôvodnou trojicou. Po Keeperovi sme vybrali každú zo šiestich dostupných trojíc obsahujúcich príslušnú hrdinku. Vyskúšali sme všetkých šesť poradí a po jednej dostupnej odmene oboch druhov (II aj NEW). To dáva 216 vstupov do boja.
+
+Pri každom z troch avíz sme zo stavu bez predchádzajúcich zahraní vyskúšali ponechanie ruky aj každé povolené odhodenie. Pre každú zostávajúcu kartu skúmanej hrdinky sme preverili prípustné ciele. Po prvej karte sme zo zmeneného stavu preverili aj každú ďalšiu dostupnú kartu tej istej hrdinky.
+
+| Prvé zahrania | Karta 1 | Karta 2 | Karta 3 | Spolu |
+|---|---:|---:|---:|---:|
+| Volt | Výboj 348 | Reťazový blesk 360 | Hromozvod 972 | 1 680 |
+| Nexus | Spojenie 1 020 | Sieť 352 | Pulz 324 | 1 696 |
+| Nox | Obsidián 348 | Dve dýky 360 | Úkryt 972 | 1 680 |
+
+Kontrola porovnala životy, štíty, poškodenie, náboj, energiu, ruku, odklad, avízo a následky zásahu. Prešlo 5 056 prvých zahraní a 5 136 pokračovaní druhou kartou. Z týchto 10 192 kontrol bolo 6 136 po odhodení. Skúška meria priebeh jednej až dvoch kariet. Nie je vzorkou úspešnosti v celom súboji.
+
+**Kontrolná situácia s tromi úplnými blokmi.** Rozdanie 47, prvá záchrana Volt, po Hydre vylepšenie Záložnej kópie. Po Keeperovi zostava Volt, Ember, Aegis a Tepelná poistka II. V prvom ťahu zahrať Záložnú kópiu a Prehriatie. V druhom odhodiť Chybnú formulu a zahrať Tepelnú poistku, Hromozvod na Volt a ulti Aegis.
+
+- Zo 144 HP zostane Inboxu po prvom horení 139. Priamy zásah Poistky a druhé horenie odoberú po 5. Všetci traja pohltia po 7 bodov. Poistka vráti 12, Aegis 8 a Hromozvod 3 iba za Volt. Výsledok je 106 HP a na ďalšom ťahu má z tímu štít 1 iba Aegis.
+- Pri ponechaní spamu útok zosilnie na 10. Celý zásah zablokuje iba Volt. Poistka preto vráti 4, Aegis 8 a Hromozvod 3. Pri čiastočnom bloku Volt sa jej protiútok nespustí ani vtedy, keď ďalší dvaja zablokujú všetko.
+- Štít bossa a zásah ukončujúci boj overujú osobitné umelo pripravené stavy. Inbox v tomto modeli sám štít nezískava. Pri smrti z horenia sa nevykoná útok ani protiútoky.
+
+V štyroch postupoch sme po každom rozhodnutí obnovili záznam a prehrali zvyšok. Skúšky starých verzií oddelili odhodenie a povolenú ulti od nepovoleného zahrania novej karty. Po tretej odpovedi sa stále nedá pokračovať.
+
+### Zopakovanie B7.2c2
+
+Z koreňa cez `node --test docs/simulations/b7-inbox-volt-nexus-nox.test.mjs`. Všetkých 14 cielených skúšok patrí do 624/624 spoločných testov. Vo v21 prešlo 198/198 testov hry a tri kontroly kampane. Samostatne prešlo 63 838 porovnaní ťahov s v21, 59 040 kontrol s B3, 16 044 variantov odhadzovania a štyri audity B8. V izolovanej kópii s [B6.2a](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8) prešlo 923/923 testov a po výmene za [B6.2b](https://github.com/future255-top/office-nightmare/commit/08976b5a7778f52cc21ed02ee2b50261e2c42d1d) prešlo 940/940. B6 sa tým nepreberá.
 
 ## Prevzatie B8 pre Hydru
 

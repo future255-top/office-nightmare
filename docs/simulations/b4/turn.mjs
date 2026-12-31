@@ -16,9 +16,12 @@ export function highest(candidates, openingLife) {
 export function resolveTurn(state, effects, plan) {
   const {turn, life, sh = [0, 0, 0], weak = false} = state
   let {boss, ward = 0} = state
-  const {tick: dose = 0, perBlock = 0, reflectCap = 0} = effects
+  const {tick: dose = 0, perBlock = 0, reflectCap = 0, guard} = effects
   checkParty(sh)
   if (![ward, dose, perBlock, reflectCap].every(points)) throw new RangeError('Invalid shield or effect')
+  if (guard !== undefined && (!slots.includes(guard?.slot) || !points(guard.damage))) {
+    throw new RangeError('Invalid guarded slot or damage')
+  }
 
   // One dose bypasses the old ward. A lethal tick cancels even a defensive move.
   const tick = plan ? Math.min(boss, dose) : 0
@@ -28,11 +31,15 @@ export function resolveTurn(state, effects, plan) {
   const blocked = incoming.map((n, i) => Math.min(n, sh[i]))
   const loss = incoming.map((n, i) => Math.min(life[i], n - blocked[i]))
   const remaining = life.map((hp, i) => hp - loss[i])
-  const fullBlocks = slots.filter(i => incoming[i] > 0 && blocked[i] === incoming[i]).length
+  const protectedSlots = slots.filter(i => incoming[i] > 0 && blocked[i] === incoming[i])
+  const fullBlocks = protectedSlots.length
   const absorbed = blocked.reduce((sum, n) => sum + n, 0)
   const echo = perBlock * fullBlocks
   const reflected = Math.min(reflectCap, Math.floor(absorbed / 2))
-  const counter = echo + reflected
+  // One marked ally can return damage once, even on a team-wide attack.
+  // Combine all returns before consuming the ward or checking for a win.
+  const guardCounter = guard && protectedSlots.includes(guard.slot) ? guard.damage : 0
+  const counter = echo + reflected + guardCounter
   const stopped = Math.min(ward, counter)
   ward -= stopped
   boss = Math.max(0, boss - (counter - stopped))
@@ -46,5 +53,7 @@ export function resolveTurn(state, effects, plan) {
     boss, before: boss, ward, life: remaining,
     weak: strike && !strike.fortify ? false : weak
   }
-  return {strike, tick, interrupted: null, blocked, loss, fullBlocks, echo, reflected, after, outcome}
+  const result = {strike, tick, interrupted: null, blocked, loss, fullBlocks, echo, reflected, after, outcome}
+  if (guard) result.guardCounter = guardCounter
+  return result
 }

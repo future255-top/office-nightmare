@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.2c2 · Volt, Nexus a Nox
+
+- [Simulátor](docs/simulations/b7-inbox.mjs) spracuje aj posledných deväť základných kariet. Zachováva prehrávanie B7.2b a B7.2c1 s pôvodnými obmedzeniami.
+- [Hromozvod](docs/BALANS_2.0.md#b72c2) vráti poškodenie iba pri úplnom bloku vybraného hrdinu. Spoločný výpočet rozlišuje jeho návrat, Tepelnú poistku a odraz Aegis aj pri plošnom útoku.
+- Pribudli [skúšky](docs/simulations/b7-inbox-volt-nexus-nox.test.mjs) kombinácií, cieľov po odhodení, prerazenia štítu a obnovy. Zmeny sa týkajú iba simulátora.
+
 ## 2026-12-31 · B8.2c · Načasovanie ulti na Hydre
 
 - Prevzaté [T1 až T3](docs/simulations/b8-ulti-timing/ODOVZDANIE.md) pre šesť stratégií. Merania rozlišujú nabitie, príležitosť a skutočné použitie.

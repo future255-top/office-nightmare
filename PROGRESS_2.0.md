@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2c2 · Volt, Nexus a Nox
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72c2-volt-nexus-nox-106262fe) · [Východisko 106262fe](https://github.com/future255-top/office-nightmare/commit/106262fe03ae6a53f96972e1acaf0d2291353dcb) · [Pravidlá](docs/BALANS_2.0.md#b72c2) · [Merania](docs/AUDIT_21.md#b72c2--volt-nexus-a-nox)
+
+- [Prvý cyklus Inboxu](docs/simulations/b7-inbox.mjs) podporuje 30 z 30 základných kariet, predtým 21. Pribudli tri karty pre každú z troch hrdiniek. Pôvodné záznamy zostávajú v režime B7.2b alebo B7.2c1.
+- [Kontrola](docs/simulations/b7-inbox-volt-nexus-nox.test.mjs) na rozdaní 47 prešla 216 vstupov do boja, 5 056 prvých zahraní a 5 136 nadväzujúcich dvojíc. Z 10 192 kontrol bolo 6 136 po odhodení. Skúšky zahŕňajú aj presmerovanie, viacnásobné zásahy, spoločný blok a obnovenie po každom rozhodnutí.
+- Prešlo 14/14 cielených skúšok v 624/624 testoch simulátora, 198/198 testov hry, tri kontroly kampane vrátane Q0.1 a Q0.2 a štyri audity B8. Spoločný výpočet B4 sme preverili na 63 838 ťahoch s v21 a 59 040 situáciách s B3. Sedem kontrol od Hydry po vstup do Inboxu má výstupy zhodné s B7.2b. Opätovne prešlo 16 044 variantov odhadzovania. V oddelenej kópii s [B6.2a](https://github.com/future255-top/office-nightmare/commit/208693d3be2e938b7ce13520654031745554e7a8) prešlo 923/923 testov. S novším [B6.2b](https://github.com/future255-top/office-nightmare/commit/08976b5a7778f52cc21ed02ee2b50261e2c42d1d) prešlo 940/940 testov bez zlúčenia B6.
+- Plán ostáva 16/52. Ďalej [B7.2d](BACKLOG.md#b7) od štvrtej ruky po koniec tretieho boja. Opakovanie, odmena a kuchynka nasledujú potom. Pravidlá rezervných kariet posúdiť v B8.5. Živý balans a nasadenie bez zmien.
+
 ## 2026-12-31 · B8.2c · Prevzatie T1 až T3
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-ulti-timing-289b0181) · Východisko [289b0181](https://github.com/future255-top/office-nightmare/commit/289b0181a0b9f158eaa3e916fd8eda91103c9839) · Odovzdanie [da8c9b40](https://github.com/future255-top/office-nightmare/commit/da8c9b4065416735f198769f2d1aab3a8c8b7463) · [Merania](docs/AUDIT_21.md#prevzatie-b82c)

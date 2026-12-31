@@ -1,4 +1,4 @@
-// B7.2c1 · versioned decisions, through the third response only.
+// B7.2c2 · versioned decisions, through the third response only.
 // The B5 entry and opening snapshot stay separate from the current hand.
 import {isDeepStrictEqual as same} from 'node:util'
 import {byId} from './b2-cards.mjs'
@@ -8,11 +8,12 @@ import * as model from './b4/inbox.mjs'
 import {startInbox} from './b7-inbox-entry.mjs'
 import {deal,playTrioCard} from './b7-trio.mjs'
 
-export const rules='B7.2c1/inbox-cycle/model/1'
+export const rules='B7.2c2/inbox-cycle/model/1'
+const hexAurora='B7.2c1/inbox-cycle/model/1'
 const original='B7.2b/inbox-cycle/model/1'
 const {inbox}=model
 const effects=s=>({discard:s.removed??[],redirect:s.redirect??null,
- weakPower:s.weakPower??3,perBlock:s.perBlock})
+ weakPower:s.weakPower??3,perBlock:s.perBlock,guard:s.guard})
 
 export function inboxBattle({deck,first}){
  return {...structuredClone(first),deck:structuredClone(deck),removed:null,previousDirect:0}
@@ -55,6 +56,8 @@ function end(s){
 function playReserve(s,card,index){
  let h=s.heroes,parts
  const {key,value,params}=card
+ const ally=h.team[index]
+ if(card.target==='ally'&&!ally.hp)throw Error('Neplatný cieľ')
  if(key==='Oracle-0'){
   if(index<0||index>=Math.min(value,h.pile.length))throw Error('Neplatný výber karty pre Veštbu')
   const pile=h.pile.slice()
@@ -71,8 +74,6 @@ function playReserve(s,card,index){
  }else if(key==='Hex-2'){
   parts=[{type:'hit',amount:value,pierce:h.turn<=h.curseUntil}]
  }else if(key==='Aurora-0'){
-  const ally=h.team[index]
-  if(!ally.hp)throw Error('Neplatný cieľ')
   parts=[{type:ally.hp===ally.max?'shield':'heal',target:ally.id,amount:value}]
  }else if(key==='Aurora-1'){
   const first=Object.keys(h.round.played).length===0
@@ -81,6 +82,36 @@ function playReserve(s,card,index){
   parts=h.team.filter(t=>t.hp).flatMap(t=>[
    {type:'shield',target:t.id,amount:value},{type:'heal',target:t.id,amount:params.heal}
   ])
+ }else if(key==='Volt-0'){
+  parts=[{type:'hit',amount:value}]
+ }else if(key==='Volt-1'){
+  // A single payment and passive check for the entire chain.
+  parts=Array.from({length:params.hits},()=>({type:'hit',amount:value}))
+ }else if(key==='Volt-2'){
+  parts=[{type:'shield',target:ally.id,amount:value}]
+  // Track this recipient until the real strike, including any redirection.
+  s={...s,guard:{slot:index,damage:params.counter}}
+ }else if(key==='Nexus-0'){
+  const patient=h.team.filter(t=>t.hp).reduce((a,b)=>a.max-a.hp>=b.max-b.hp?a:b)
+  parts=[{type:'shield',target:ally.id,amount:value},
+   {type:'heal',target:patient.id,amount:params.heal}]
+ }else if(key==='Nexus-1'){
+  const full=h.team.every(t=>t.hp===t.max)
+  parts=h.team.filter(t=>t.hp).map(t=>({
+   type:'shield',target:t.id,amount:value+(full?params.fullBonus:0)
+  }))
+ }else if(key==='Nexus-2'){
+  const allies=h.team.filter(t=>t.hp&&t.id!==card.heroId&&t.shield)
+  parts=[{type:'hit',amount:value+params.perAlly*allies.length}]
+ }else if(key==='Nox-0'){
+  parts=[{type:'hit',amount:value,pierce:true}]
+ }else if(key==='Nox-1'){
+  // The first hit can remove the ward before B3 checks the second.
+  parts=[{type:'hit',amount:value},{type:'hit',amount:value,pierce:true}]
+ }else if(key==='Nox-2'){
+  const {target}=inboxIntent(s)
+  const single=target.length===1&&target[0]===index
+  parts=[{type:'shield',target:ally.id,amount:value+(single?params.singleBonus:0)}]
  }else throw Error('Chýba pravidlo rezervnej karty '+key)
  return {...s,discard:s.discard.concat(key),heroes:resolveCard(h,key,parts),
   previousDirect:parts[0].type==='hit'?parts[0].amount:0}
@@ -125,7 +156,7 @@ export function stepInbox(state,move){
 }
 
 export function replayInbox(record){
- if(![rules,original].includes(record?.rules)||!Array.isArray(record.moves)||
+ if(![rules,hexAurora,original].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))
   throw Error('Neplatný záznam alebo verzia pravidiel')
  const initial=startInboxFight(record.entry),steps=[]
@@ -134,6 +165,8 @@ export function replayInbox(record){
   try{
    if(record.rules===original&&/^(Hex|Aurora)-/.test(move?.[0]))
     throw Error('Karta mimo pravidiel B7.2b')
+   if(record.rules!==rules&&/^(Volt|Nexus|Nox)-/.test(move?.[0]))
+    throw Error('Karta mimo pravidiel '+record.rules.split('/')[0])
    const step=stepInbox(state,move)
    steps.push(step)
    state=step.state
