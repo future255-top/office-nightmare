@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Ďalší krok B7.2b](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Ďalší krok B7.2b](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -766,7 +766,44 @@ node v2/campaign/test.mjs
 node --test v2/tests/*.test.js
 ```
 
-B8.1 a B8.2 ostávajú otvorené. Ďalšou samostatnou úlohou je [B8.2b](simulations/b8-card-usage/README.md). Hlavný chat pokračuje [B7.1f](../BACKLOG.md#b7).
+B8.1 a B8.2 ostávajú otvorené. Na kontrolu dávok nadväzuje [prevzatie B8.2b](#prevzatie-b82b).
+
+## Prevzatie B8.2b
+
+[Odovzdanie U1 až U3](simulations/b8-card-usage/ODOVZDANIE.md) · [Pôvodné zadanie](simulations/b8-card-usage/README.md) · [Nezávislá kontrola vo v21](simulations/b8-card-usage-audit.mjs)
+
+**Rozsah.** [Odovzdaná vetva](https://github.com/future255-top/office-nightmare/commit/dca1567e63925307a20b0157c15f279f4be5dffa) obsahuje tri commity od [spoločného predka](https://github.com/future255-top/office-nightmare/commit/a0f48baa763516c75ac9be8410fc1f252b20d8c7). Pridávajú 11 súborov výhradne do `docs/simulations/b8-card-usage/`. Spolu s nezmeneným zadaním preberáme všetkých 12 súborov. Miestne záznamy opisujú stav pri odovzdaní. Aktuálny stav prevzatia vedie [centrálny backlog](../BACKLOG.md#b8).
+
+**Nezávislá kontrola.** Z každej overenej dávky D2 sme prevzali rozhodnutia šiestich stratégií. Pôvodný bojový systém [v21](../v2/live/combat.mjs) sám rozdal karty a pred každou akciou určil ruku, energiu, náboj, hrateľné karty, možné ciele a dostupné ulti. Tieto údaje sme porovnali so záznamom U1. Pri súčtoch za ťah sme každú dvojicu ťah a karta započítali najviac raz, aj pri troch cieľoch. Skontrolovali sme aj ukončenia ťahov, výsledné HP a možnosti pred dorazením Hydry.
+
+| Rozdania | Boje | Karty | Ulti | Konce ťahov | Rozhodnutia |
+|---|---:|---:|---:|---:|---:|
+| 1–100 | 600 | 9 858 | 500 | 2 943 | 13 301 |
+| 10 001–10 200 | 1 200 | 19 900 | 1 000 | 5 955 | 26 855 |
+| Spolu | 1 800 | 29 758 | 1 500 | 8 898 | 40 156 |
+
+Všetky boje skončili výhrou. Kontroly na šiestich osobitne vedených vstupoch majú vlastných 36 bojov a 889 rozhodnutí mimo súčtov. Pri opätovnom spustení nad tými istými dávkami bol výstup zhodný po bajtoch. Samostatne sme porovnali 108 podielov použitia kariet s tabuľkami, údaje ulti, ciele Validácie dát a príklady na rozdaniach 14, 20, 10 001 a 10 039. Kontrola odmietla štyri zámerne pozmenené výsledky vrátane chyby v počte príležitostí.
+
+### Čo z merania vyplýva
+
+- Začiatočník mohol použiť ulti v každom boji. Pri každej dostupnej ulti mal zároveň hrateľnú bežnú kartu, ktorú jeho pravidlo volí ako prvú. Ulti zostala nevyužitá v 100/100 a 200/200 bojoch. Ostatných päť stratégií použilo po jednej ulti v každom boji. Zdieľané nabitie neumožňuje sčítať príležitosti troch hrdinov ako tri samostatné použitia.
+- Na prvých 100 rozdaniach sme určili dve karty s najväčším rozdielom v podiele ťahov so zahraním z ťahov s príležitosťou. Pre ďalších 200 rozdaní zostali dvojice stratégií rovnaké. Záložnú kópiu využil obranca v 535/759 a expert v 81/501 príležitostiach. Požičaný čas využil skúsený v 380/515 a priemerný v 161/660. Rozdiely po zaokrúhlení sú 54,3 a 49,4 percentuálneho bodu.
+- Jediný boss, jedna zostava a šesť pravidiel výberu nestačia na rozhodnutie o sile kariet, počte ulti ani potrebách skutočných hráčov. [B8.5](BALANS_2.0.md#počet-ulti-v-boji) počká na výsledky celej kampane. B8.1 a B8.2 zostávajú otvorené.
+
+### Zopakovanie prevzatia B8.2b
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b8-card-usage/*.test.mjs
+node docs/simulations/b8-card-usage-audit.mjs
+node docs/simulations/b8-audit.mjs
+node docs/simulations/b8-batches-audit.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8,8-batches,8-card-usage}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+Na odovzdanej vetve prešlo 542/542 spoločných testov. Po doplnení 7 testov B7.1f a 8 testov B7.2a zo spoločnej vetvy prešlo 557/557. Miestnych 19 testov je zahrnutých v oboch počtoch. V oddelenej kópii s [B6.1p](https://github.com/future255-top/office-nightmare/commit/abf88e09223ed5cad20d7ba44a940eb72c012415) prešlo 754/754 testov. B6 sa tým nepreberá.
 
 ## Keeperova druhá fáza
 

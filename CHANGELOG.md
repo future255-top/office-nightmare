@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B8.2b · Využitie kariet a ulti na Hydre
+
+- Prevzaté [merania U1 až U3](docs/simulations/b8-card-usage/ODOVZDANIE.md) rozlišujú kartu v ruke, príležitosť zahrať ju a skutočné použitie. Overené na dvoch vzorkách so šiestimi stratégiami.
+- [Nezávislý audit](docs/AUDIT_21.md#prevzatie-b82b) porovnáva možnosti pred každým rozhodnutím a prepočítava výsledky cez v21. Bez zmien balansu, hráčskej verzie a nasadenia.
+
 ## 2026-12-31 · B7.2a · Vstup k Inbox Overlordovi v simulátore
 
 - [Druhá odmena a výber trojice](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) nadväzujú na zaznamenanú výhru nad Keeperom. Do prvého rozdania sa prenesú úpravy kariet, zdravie a zranenia.

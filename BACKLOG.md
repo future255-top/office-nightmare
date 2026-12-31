@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [overení vstupu k tretiemu bossovi](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) pokračovať [B7.2b](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) sú prevzaté. Oddelené vetvy majú [B6](#b6) a [B8.2b](docs/simulations/b8-card-usage/README.md).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [overení vstupu k tretiemu bossovi](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) pokračovať [B7.2b](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -87,7 +87,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
-[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Na 100 rozdaniach sme porovnali šesť stratégií. [D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) boli prevzaté. Overené rozdelenie, obnova aj samostatný súhrn vrátane zhody jednotlivých rozhodnutí. **B8.2b** má tretí chat na vetve `b8-card-usage`, iba v `docs/simulations/b8-card-usage/`. [Odovzdanie U1 až U3](https://github.com/future255-top/office-nightmare/blob/dca1567e63925307a20b0157c15f279f4be5dffa/docs/simulations/b8-card-usage/ODOVZDANIE.md) čaká na nezávislý audit rozdielov, výpočtov a integrácie. Podľa [zadania](docs/simulations/b8-card-usage/README.md) overiť príležitosti a použitie deviatich kariet a troch ulti v jednom boji (U1), v dávkach (U2) a v ďalšej vzorke (U3). Výsledky budú podkladom pre [diskusiu B8.5](#b85) a následné [ladenie B9](#b9). Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
+[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Prešlo U1 pre jeden boj, U2 pre 100 rozdaní a U3 pre ďalších 200 rozdaní. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch. [Odovzdanie](docs/simulations/b8-card-usage/ODOVZDANIE.md) obsahuje tabuľky a kontrolné príklady. Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
+
+Pre [B8.5](#b85) pripraviť oddelené počty nabití, platných príležitostí a skutočných použití ulti. Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.md#využitie-kariet-a-ulti-na-hydre) pre Záložnú kópiu, Požičaný čas a poradie volieb začiatočníka.
 
 - [ ] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
 - [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania. Za celú kampaň pripraviť podklady k [ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [mapu postupného odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) pre všetkých desať bossov a sedem trás.

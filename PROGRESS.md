@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B8.2b · U1 až U3 prevzaté
+
+[Nezávislá kontrola](docs/AUDIT_21.md#prevzatie-b82b) porovnala 40 156 rozhodnutí v 1 800 bojoch s pôvodnými pravidlami v21. Na Hydre sa potvrdili rozdiely vo využívaní Záložnej kópie, Požičaného času a ulti. Prešlo 557/557 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+B8.1 aj B8.2 zostávajú otvorené. Najbližší vývojový krok je [B7.2b](BACKLOG.md#b7). Bez zmeny balansu a nasadenia.
+
 ## 2026-12-31 · B7.2a · Vstup do tretieho boja
 
 [Po Keeperovi](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) simulátor spracuje druhú odmenu, zostavu a prvú ruku proti Inbox Overlordovi. Prešlo 25 422 vstupov, 544 obnovení z rozhodnutí, 538/538 testov simulátora, 198/198 testov hry a tri kontroly kampane.

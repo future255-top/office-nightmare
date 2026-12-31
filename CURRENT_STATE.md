@@ -4,7 +4,7 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre) aj [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) sú prevzaté. Samostatné vetvy majú [B6](BACKLOG.md#b6) a [B8.2b](docs/simulations/b8-card-usage/README.md). Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](BACKLOG.md#b6) pokračuje samostatne. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
 **[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 16/52 dokončených úloh. Najbližší krok je [B7.2b](BACKLOG.md#b7).
 
@@ -12,11 +12,17 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### B8.2b · Využitie kariet a ulti na Hydre
+
+[Kontrola vo v21](docs/AUDIT_21.md#prevzatie-b82b) overila všetkých 40 156 rozhodnutí v 1 800 bojoch. Na rozdaniach 10 001–10 200 mohol začiatočník použiť ulti v každom boji. Vždy si vybral bežnú kartu. Ostatných päť stratégií použilo po jednej ulti v každom boji. Všetci vyhrali. Zatiaľ to vymedzuje rozdiely v rozhodovaní stratégií iba na Hydre. O počte ulti rozhodneme po výpočtoch v [B8.5](docs/BALANS_2.0.md#počet-ulti-v-boji).
+
+Tretí chat odovzdal U1 až U3. Druhý pokračuje na B6. B8.1 aj B8.2 čakajú na zvyšok kampane, experimentátora, odmeny a zranenia. Hrateľná verzia zostáva bez zmeny.
+
 ### B7.2a · Druhá odmena a vstup do tretieho boja
 
 [Kontrola](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) overila 25 422 vstupov do boja s Inbox Overlordom na siedmich trasách. Po dvoch záchranách je odomknutých päť hrdinov. Vyradení po Keeperovi odpočívajú. Prenášajú sa zranenia aj karty vrátane predchádzajúcich výmen. Simulátor pripraví úvodné rozdanie a avízo. Celý tretí súboj zostáva otvorený a hrateľná verzia má stále dva súboje z desiatich.
 
-V oddelenej kópii prešlo 739/739 testov s [B6.1o](https://github.com/future255-top/office-nightmare/commit/4220e2842549584124efa2ca445f7a7673c19abf) a [B8.2b U3](https://github.com/future255-top/office-nightmare/commit/dca1567e63925307a20b0157c15f279f4be5dffa). Obe vetvy zostávajú samostatné. [Odovzdanie U1 až U3](https://github.com/future255-top/office-nightmare/blob/dca1567e63925307a20b0157c15f279f4be5dffa/docs/simulations/b8-card-usage/ODOVZDANIE.md) čaká na audit.
+V oddelenej kópii prešlo 739/739 testov s [B6.1o](https://github.com/future255-top/office-nightmare/commit/4220e2842549584124efa2ca445f7a7673c19abf) a [B8.2b U3](https://github.com/future255-top/office-nightmare/commit/dca1567e63925307a20b0157c15f279f4be5dffa). V čase tejto skúšky boli obe vetvy samostatné.
 
 ### B7.1f · Opakovanie Keepera
 

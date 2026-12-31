@@ -4,7 +4,7 @@ Fantasy kartové RPG v kancelárskom prostredí. Aktuálna vetva [v2-3d](https:/
 
 ## Kde pokračovať
 
-**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. Po [prevzatí stratégií a dávok Hydry](docs/AUDIT_21.md#prevzatie-dávok-b8) a [overení druhej odmeny a vstupu do tretieho boja](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) pokračujeme v simulátore [prvým cyklom Inbox Overlorda](BACKLOG.md#b7). Súbežne majú vlastné vetvy [B6](BACKLOG.md#b6) a [využitie kariet a ulti na Hydre](docs/simulations/b8-card-usage/README.md). Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) sú na vývojovej vetve overené. [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
+**Nasadená verzia** je súkromná [21.0](docs/PWA_V21.md) po druhú odmenu. Po [prevzatí stratégií a dávok Hydry](docs/AUDIT_21.md#prevzatie-dávok-b8) a [overení druhej odmeny a vstupu do tretieho boja](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) pokračujeme v simulátore [prvým cyklom Inbox Overlorda](BACKLOG.md#b7). [Meranie využitia kariet a ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82b) je prevzaté. Súbežne pokračuje [B6](BACKLOG.md#b6) na samostatnej vetve. Q0.1–Q0.3, B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) sú na vývojovej vetve overené. [Aktuálny stav](CURRENT_STATE.md) stručne odlišuje hrateľnú verziu od návrhov.
 
 | Potrebujem | Otvorím |
 |---|---|

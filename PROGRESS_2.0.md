@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B8.2b · Prevzatie meraní U1 až U3
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-card-usage-b8a8c687) · [Východisko b8a8c68](https://github.com/future255-top/office-nightmare/commit/b8a8c687b93ccd04c1438339929fcfc8c5d7bae9) · [Odovzdaná vetva dca1567](https://github.com/future255-top/office-nightmare/commit/dca1567e63925307a20b0157c15f279f4be5dffa) · [Audit](docs/AUDIT_21.md#prevzatie-b82b)
+
+- Od [spoločného predka a0f48ba](https://github.com/future255-top/office-nightmare/commit/a0f48baa763516c75ac9be8410fc1f252b20d8c7) pridali tri commity 11 súborov. Preberáme celý [priečinok meraní](docs/simulations/b8-card-usage/ODOVZDANIE.md) v odovzdanej verzii vrátane pôvodného zadania. Samostatný [kontrolný výpočet](docs/simulations/b8-card-usage-audit.mjs) používa pôvodné akcie a dostupnosť ťahov vo v21.
+- Vzorky 1–100 a 10 001–10 200 spolu zahŕňajú 1 800 bojov, 29 758 zahraných kariet, 1 500 ulti a 8 898 ukončení ťahov. Obnova z rovnakých dávok vytvorila totožný výstup. Všetky stratégie na Hydre vyhrali. Záver o počte ulti zostáva otvorený pre [B8.5](docs/BALANS_2.0.md#počet-ulti-v-boji).
+- Miestne testy 19/19, pôvodná vetva 542/542, po integrácii 557/557. Prešli obidva staršie audity B8, nový audit U1 až U3, 198/198 testov hry a tri kontroly kampane vrátane Q0.1 a Q0.2. V oddelenej kópii prešlo 754/754 testov s [B6.1p](https://github.com/future255-top/office-nightmare/commit/abf88e09223ed5cad20d7ba44a940eb72c012415). B6 zostáva na vlastnej vetve.
+- Aktívny plán ostáva 16/52. U1 až U3 uzatvárajú iba B8.2b na Hydre. Ďalej [B7.2b](BACKLOG.md#b7) pre prvý cyklus Inbox Overlorda. B8.1 aj B8.2 zostávajú otvorené. Bez úprav klienta, živého balansu a nasadenia.
+
 ## 2026-12-31 · B7.2a · Druhá odmena a vstup do tretieho boja
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-inbox-entry-163b0493) · [Východisko 163b049](https://github.com/future255-top/office-nightmare/commit/163b04934100c75c511738839595ede5f97b9028) · [Audit](docs/AUDIT_21.md#b72a--vstup-do-tretieho-boja) · [Pravidlá](docs/BALANS_2.0.md#b72a)
