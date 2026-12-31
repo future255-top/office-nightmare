@@ -1,5 +1,11 @@
 # B8 · História dávok
 
+## 31. 12. 2026 · D3
+
+- [Súhrn](summary.mjs) spracúva overené časti postupne, ráta priemery z celkových súčtov, mediány z rozdelenia ťahov a párové rozdiely zo spoločných výhier. Kontroly vedie oddelene.
+- [Šesť nových testov](summary.test.mjs) preveruje úplnú zhodu s B8 aj po prerušení, neúplné a poškodené vstupy, prehry, remízy a rozdielne počty platných prípadov.
+- Pridané [meranie času a pamäte](measure.mjs) a [odovzdanie hlavnému agentovi](ODOVZDANIE.md). Prešlo 29/29 miestnych, 499/499 spoločných testov, audit aj kampaň. Výsledkové súbory ostali mimo repozitára.
+
 ## 31. 12. 2026 · D2
 
 - [Uloženie a obnova](checkpoints.mjs) používajú samostatný dočasný priečinok pre každé meranie. Potvrdená časť sa neprepisuje. Zhodný opakovaný import nepridá ďalší výsledok.

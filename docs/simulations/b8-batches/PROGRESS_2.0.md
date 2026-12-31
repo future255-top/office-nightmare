@@ -1,5 +1,30 @@
 # B8 · Overenie dávok
 
+## 31. 12. 2026 · D3 · Spoločné vyhodnotenie a odovzdanie
+
+Vstup [4aceeaff2cf716304cc968afeb54f6e488f7c1e4](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4) a [samostatná záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-batches-before-d3-4aceeaff) mali pred úpravou rovnaké SHA. Všetkých 238 súborov samostatnej pracovnej kópie pre testy sa zhodovalo so vstupom. [Odovzdanie](ODOVZDANIE.md) uvádza presné príkazy, verzie, veľkosti častí, výsledky a limity.
+
+### Spracovanie
+
+`summarizeParts(plan, store.resume())` preberá overené časti z D2. D1 kontroluje ich pokrytie. Chybný súbor, vynechaná alebo duplicitná časť zastaví výpočet. Po reštarte sa súčty zostavia od začiatku z potvrdených záznamov, takže sa predchádzajúca práca nezapočíta dvakrát.
+
+- V pamäti je aktuálna časť, počítadlá pre šesť stratégií a 15 dvojíc. Na porovnanie s B8 sa neukladajú jednotlivé rozdiely podľa rozdaní. Pri bežnom aj opačnom poradí D2 netreba zoznam rozsahov. Pri vlastnom neusporiadanom vstupe má kontrola D1 navyše množinu indexov čakajúcich na uzavretie medzier.
+- Priemer ťahov a HP vychádza z celkov za dokončené súboje. Medián vychádza z jednej alebo dvoch stredných pozícií v rozdelení ťahov. Pri nulovom počte je priemer aj medián `null`.
+- Prehry a remízy vstupujú do dokončených bojov. Nedokončený boj má vlastné počítadlo. Pri každej dvojici sa rozdiely rátajú len z dvoch výhier. Pri rovnakom počte ťahov sa HP nezaradia k rýchlejšej strane. D2 odmieta uloženie nedokončeného boja, preto je v teste vložený priamo do výpočtu súhrnu.
+
+### Výsledky
+
+[Šesť testov D3](summary.test.mjs) vrátane ukončenia samostatného procesu po 37. rozdaní prešlo. Úplný súhrn na 1–100 sa rovnal pôvodnému [summarize](../b8/compare.mjs) bez detailov aj pri opakovanom načítaní. Potvrdené boli veľkosti 1, 7, 37, 100 a 101 v oboch smeroch. Pri dvoch spusteniach príkazu z odovzdania sa zhodoval celý výstup vrátane oddelených kontrol. Spätne prehratý expert na rozdaní 47 skončil po šiestich ťahoch so 71 HP družiny.
+
+| Kontrola | Výsledok |
+|---|---|
+| D1 až D3 | 29/29 |
+| Spoločná sada na tejto vetve vrátane miestnej | 499/499 |
+| Audit Hydry | 36 kontrolných bojov zvlášť, 600 bojov, 1 500 porovnaní, 315 zhôd dĺžky a HP kratšieho boja 371 / 29 / 785 |
+| Kampaň | Prešlo 7 trás, 108 variantov prvej voľby, oba boje, uloženia, Q0.1 a Q0.2 |
+
+Na 10 001–10 200 sa výsledok vždy zhodoval s priamym B8. Pri častiach po siedmich bol medián nového výpočtu 5,493 s a úplnej obnovy 0,334 s. Mediány špičky RSS boli 85,61 a 65,73 MiB. Pri častiach po 37 to bolo 5,538 a 0,326 s, 87,56 a 66,61 MiB. Ide o tri samostatné merania na režim a veľkosť. Výber pre väčšiu kampaň ostáva otvorený.
+
 ## 31. 12. 2026 · D2 · Bezpečná obnova dávok
 
 Vstup [d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) a [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b8-batches-before-d2-d6a0e11b) mali pred úpravou rovnaké SHA. S touto revíziou sa zhodovalo všetkých 235 súborov pracovnej kópie pre testy. Zmeny patria výlučne do `docs/simulations/b8-batches/`.

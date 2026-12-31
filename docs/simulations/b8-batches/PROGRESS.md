@@ -1,5 +1,13 @@
 # B8 · Dávky simulácií
 
+## 31. 12. 2026 · D3 overený v simulátore
+
+**D1 až D3 sú pripravené na kontrolu hlavným agentom.** [Odovzdanie s príkazmi, meraním a limitmi](ODOVZDANIE.md) · [Overenie](PROGRESS_2.0.md) · [Otvorené otázky](BACKLOG.md)
+
+[Súhrn po častiach](summary.mjs) sa vo všetkých poliach zhodoval s pôvodným B8 pri novom výpočte aj po prerušení procesu. V dávke 1–100 ide o 600 bojov, 15 dvojíc a 1 500 porovnaní. Kontrolných 36 bojov ostalo oddelených. Pri samostatnom [meraní](measure.mjs) na 10 001–10 200 dalo všetkých 12 prechodov rovnaký výsledok ako priamy B8.
+
+Prešlo 29/29 miestnych a 499/499 spoločných testov vrátane miestnych, audit Hydry aj kampaň. Ďalší krok je kontrola v aktuálnej vývojovej vetve hlavným agentom. B8.1 a B8.2 ostávajú otvorené. Bez úprav živého balansu a nasadenia.
+
 ## 31. 12. 2026 · D2 overený v simulátore
 
 [Obnova](checkpoints.mjs) spracuje chýbajúce časti. Pri uložených častiach najprv skontroluje údaje a cez B7 prehrá každé rozhodnutie. Pri nesúlade sa zastaví a súbor ponechá na kontrolu.
