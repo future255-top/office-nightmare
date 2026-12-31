@@ -713,6 +713,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b79e--opakovanie-finále)
 
+## B7.9f
+
+[Ukončenie B7.9f](simulations/b7-corporate-win.mjs) vytvorí `completeCampaign` z víťazného záznamu. Zostavy kontroluje podľa odomknutia pred každým bojom. HP na konci finále číta pred obnovou a oddelí ich od výsledného stavu B5. Súhrn nemutuje profil ani neuplatní ďalšiu odmenu.
+
+[Merania](AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

@@ -4,13 +4,37 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](BACKLOG.md#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](BACKLOG.md#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, merania obťažnosti kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
-**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 16/52 dokončených úloh. Najbližší krok je [B7.9f](BACKLOG.md#b7).
+**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 17/52 dokončených úloh. Najbližší krok je [B8.1](BACKLOG.md#b8).
 
 **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
+
+### Stav po B7
+
+[Overenie finále](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane) uzatvára oba body B7 v simulátore. Skúšky prebehli v Node.js. Hrateľná a nasadená verzia je 21.0.
+
+| Obsah | Vytvorené / cieľ | Zmena od B5 |
+|---|---|---|
+| Scenár a nasadené časti | 19/19 (100 %), nasadené 4/19 (21 %) | Bez zmeny |
+| Hrateľná kampaň | 2/10 bossov (20 %), 2/7 záchran (29 %) | Bez zmeny |
+| Hrateľné schopnosti | 4/10 hrdinov, 16/40 kariet, 4/10 pasívnych schopností, 4/10 ulti (40 %) | Bez zmeny |
+| Simulátor tímu | 10/10 hrdinov, 40/40 kariet, 10/10 pasívnych schopností, 10/10 ulti, 45/45 dvojíc, 120/120 trojíc (100 %) | Bez zmeny počtov |
+| Prehratie kampane B7 | 10/10 bossov, 7/7 trás, 3/3 kuchyniek (100 %) | Od samotnej Hydry po celú kampaň |
+| Úlohy aktívneho plánu | Q0 má 3/3, B1–B10 vrátane B8.5 majú 14/21, Q1–Q14 majú 0/28 | Od B5 z 15/51 na 17/52 (32,7 %), pribudla B8.5 |
+
+| Kontrola | Výsledok a otvorené hranice |
+|---|---|
+| Finále | 2 372 bojov, 397 víťazných záznamov. Odmena po finále a duplicitné potvrdenia odmietnuté. |
+| Regresie | 920/920 simulátora, 198/198 hry a tri kontroly kampane. Samostatná vetva B6 je mimo tejto sady. |
+| Výzvy a meranie | Druhý chat má [24/30 výziev B6](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699). Po prevzatí zostáva spoločné uloženie s B5 a B7. Tretí chat odovzdal merania Hydry. Hlavný chat nadviaže B8. |
+| Hráči | Čísla bossov 3 až 10 sú pracovné. Úspešnosť ľudí, výkon na telefóne a vzhľad 9,5/10 zostávajú neoverené. Bez nasadenia. |
+
+### B7.9f · Výhra vo finále a uzavretie kampane
+
+[Simulátor](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane) uzatvára kampaň po desiatom bossovi a zachová výsledok každej zo siedmich trás.
 
 ### B7.9e · Opakovanie finále
 

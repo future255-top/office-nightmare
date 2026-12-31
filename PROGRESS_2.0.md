@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9f · Výhra vo finále a uzavretie kampane
+
+[Východisko 5674612a](https://github.com/future255-top/office-nightmare/commit/5674612ac67fc88be9e55c81eef0ab3f6e0920b5) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79f-corporate-5674612a) · [Pravidlá](docs/BALANS_2.0.md#b79f) · [Audit](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane)
+
+- B7 je uzavretý v simulátore. Súhrn ukáže desať bojov, sedem záchran, tri voľby v kuchynke a HP pred obnovou.
+- Overili sme 397 víťazstiev zo všetkých siedmich trás, bez ďalšej odmeny po desiatom boji. Prešlo 920/920 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán sa posunul zo 16/52 na 17/52. Od súhrnu B5 sa počet úplne prehrateľných bojov v simulátore zvýšil z 1 na 10, pokrytie hrateľnej v21.0 zostáva 2/10. [Súhrn po B7](CURRENT_STATE.md#stav-po-b7). Ďalej [B8.1](BACKLOG.md#b8) pre krok „Párované meranie stratégií“. Pripraviť nadväzujúce merania na rovnakých rozdaniach. Po odovzdaní B6 najprv preveriť spoločnú identitu kampane, obnovu pokusu a odmeny s fragmentmi.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2027-01-01 · B7.9e · Opakovanie finále
 
 [Východisko b793a4cf](https://github.com/future255-top/office-nightmare/commit/b793a4cff190ffa5196649f7ed5535579740a0a6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79e-corporate-b793a4cf) · [Pravidlá](docs/BALANS_2.0.md#b79e) · [Audit](docs/AUDIT_21.md#b79e--opakovanie-finále)

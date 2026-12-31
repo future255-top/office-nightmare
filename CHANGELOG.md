@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9f · Výhra vo finále a uzavretie kampane
+
+- B7 je uzavretý v simulátore. Súhrn ukáže desať bojov, sedem záchran, tri voľby v kuchynke a HP pred obnovou.
+- [Kontrola](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane). Overili sme 397 víťazstiev zo všetkých siedmich trás, bez ďalšej odmeny po desiatom boji. Prešlo 920/920 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9e · Opakovanie finále
 
 - Pri opakovaní sa vyčistí voľba obrany dverí aj bonus KPI. Potvrdenia z predošlého pokusu sa nedajú použiť znova.

@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9f · Výhra vo finále a uzavretie kampane
+
+[Simulátor](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane) uzatvára kampaň po desiatom bossovi a zachová výsledok každej zo siedmich trás.
+
+Overili sme 397 víťazstiev zo všetkých siedmich trás, bez ďalšej odmeny po desiatom boji. Prešlo 920/920 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B8.1](BACKLOG.md#b8) pre krok „Párované meranie stratégií“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2027-01-01 · B7.9e · Opakovanie finále
 
 [Simulátor](docs/AUDIT_21.md#b79e--opakovanie-finále) obnoví finále po remíze alebo prehre a pri výmene členov zachová druh voľby z tretej kuchynky.
