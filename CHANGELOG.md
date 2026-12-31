@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4c · Prvý cyklus Query Architecta
+
+- INNER JOIN rozdelí oslabený útok, DELETE odloží jednu kartu a ROLLBACK zohľadní aj akcie bez poškodenia. Odložená karta sa nedá doberať pred koncom ťahu.
+- [Kontrola](docs/AUDIT_21.md#b74c--prvý-cyklus-query-architecta). Prešlo 35 472 odpovedí v 11 824 cykloch, 721/721 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4b · Karty proti Query Architectovi
 
 - Pribudlo šesť dodatočných kariet. Viac zásahov jednej karty tvorí jedinú akciu pre ROLLBACK. Podpora bez poškodenia zaznamená nulu.

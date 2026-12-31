@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4c · Prvý cyklus Query Architecta
+
+[Východisko f553e4c1](https://github.com/future255-top/office-nightmare/commit/f553e4c18dd8284b1ac271bfc47fe3886467c6c9) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74c-query-f553e4c1) · [Pravidlá](docs/BALANS_2.0.md#b74c) · [Audit](docs/AUDIT_21.md#b74c--prvý-cyklus-query-architecta)
+
+- INNER JOIN rozdelí oslabený útok, DELETE odloží jednu kartu a ROLLBACK zohľadní aj akcie bez poškodenia. Odložená karta sa nedá doberať pred koncom ťahu.
+- Prešlo 35 472 odpovedí v 11 824 cykloch, 721/721 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.4d](BACKLOG.md#b7) pre krok „Celý súboj s Query Architectom“. Overiť opakované cykly, hranicu 78 HP, výsledky a obnovu z rozhodnutí. Zachovať pôvodné hranice starších záznamov.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.4b · Karty proti Query Architectovi
 
 [Východisko 9164219d](https://github.com/future255-top/office-nightmare/commit/9164219da3adbd9df01c05fb26aa49671689e996) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74b-query-9164219d) · [Pravidlá](docs/BALANS_2.0.md#b74b) · [Audit](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi)

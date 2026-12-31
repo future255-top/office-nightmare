@@ -481,6 +481,16 @@ Pri [B8.5](../BACKLOG.md#b85) posúdiť najmä zdroj kliatby a výklad zľavy pr
 
 [Merania](AUDIT_21.md#b74b--karty-proti-query-architectovi)
 
+## B7.4c
+
+[Prvý cyklus](simulations/b7-query.mjs) vo verzii `B7.4c/query-cycle/model/1` prijíma aj `['end']` do tretej odpovede. B3 a B4 vyhodnotia jeden spoločný koniec ťahu. INNER JOIN delí zníženú silu útoku podľa zdravia na začiatku ťahu. Presmerovanie túto dvojicu nezmení.
+
+Pri DELETE treba zablokovať aspoň 8 na skutočnom cieli. Inak sa po rozdaní odloží posledná karta z ruky, ak sú v nej aspoň dve. Počas ťahu sa nedá doberať. Pri ďalšom uprataní sa zaradí za nepoužité karty a spolu s ostatnými prejde kontrolou preživších.
+
+Pri ROLLBACKU musia dve po sebe idúce akcie znížiť zdravie bossa. Inak si obnoví najviac 10 HP, v druhej fáze 14. Do základu liečenia sa ráta iba strata HP z akcií. Dávka ohňa ani odraz sa nevracajú. Po skončení boja už liečenie neprebehne.
+
+[Merania](AUDIT_21.md#b74c--prvý-cyklus-query-architecta)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4c · Prvý cyklus Query Architecta
+
+[Simulátor](docs/AUDIT_21.md#b74c--prvý-cyklus-query-architecta) vyhodnotí prvé tri odpovede Query Architecta a rozdá štvrtú ruku.
+
+Prešlo 35 472 odpovedí v 11 824 cykloch, 721/721 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.4d](BACKLOG.md#b7) pre krok „Celý súboj s Query Architectom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.4b · Karty proti Query Architectovi
 
 [Simulátor](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi) prehrá všetkých 40 kariet a pri každej akcii zaznamená skutočnú stratu HP bossa.
