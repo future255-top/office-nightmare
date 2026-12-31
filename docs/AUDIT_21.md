@@ -1248,6 +1248,24 @@ node --test docs/simulations/b7-query-options.test.mjs
 node docs/simulations/b7-query-options-check.mjs
 ```
 
+## B7.4e1 · Potvrdenie voľby v aktuálnom pokuse
+
+[Výpočet](simulations/b7-query-turn.mjs) · [Testy](simulations/b7-query-turn.test.mjs) · [Kontrola](simulations/b7-query-turn-check.mjs)
+
+Funkcia `queryTurn(record)` obnoví pokus z formátu B7.4e. V aktívnom boji poskytne porovnanie možností a údaj `cursor` s identifikátorom pokusu a doterajšími rozhodnutiami. Pri prehre, návšteve menu či výziev a po víťazstve nie je možné potvrdiť kartu. Remíza začína ďalší pokus s prázdnou históriou akcií.
+
+Funkcia `confirmQueryMove(record,cursor,move)` overí jednu voľbu a vráti nový záznam. Pri potvrdení karty sa zahrá len karta. Na ukončenie ťahu je potrebné samostatné rozhodnutie `['end']`. Hra nepreberá vypočítané HP ani cenu z náhľadu. Jedna dávka aj viac dávok s rovnakou postupnosťou rozhodnutí majú rovnaký výsledok.
+
+Kontrola obsahovala všetkých 14 výherných priechodov pre vstup do šiesteho boja, prehru, návrat z menu a výziev po prehre, remízu s následnou výhrou aj výmenu celej zostavy. Pri každej akcii sme obnovili stav z JSON a overili, že druhé potvrdenie voči aktualizovanému záznamu neprejde. Všetkých 16 víťazných záznamov zachovalo vyhodnotenie výhry a odmeny. Ide o postupné spracovanie v simulátore. Súbežný zápis z dvoch zariadení ani dotykové ovládanie neboli predmetom testu.
+
+V 18 záznamoch prešlo 1 748 akcií vrátane 17 ulti a 423 ukončení ťahu. Všetkých 1 748 duplicitných potvrdení sa odmietlo. Prešlo 751/751 testov simulátora, 198/198 testov hry a tri kontroly kampane. Výsledky sa týkajú simulátora. Hrateľná verzia ostáva bez zmien.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-query-turn.test.mjs
+node docs/simulations/b7-query-turn-check.mjs
+```
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

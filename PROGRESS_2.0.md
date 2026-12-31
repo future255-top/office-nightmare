@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4e1 · Potvrdenie voľby v aktuálnom pokuse
+
+[Východisko 4b155984](https://github.com/future255-top/office-nightmare/commit/4b1559845a7caadf20c3a1c9a219ef97256b1e07) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74e1-turn-4b155984) · [Kontrola](docs/AUDIT_21.md#b74e1--potvrdenie-voľby-v-aktuálnom-pokuse)
+
+- Voľba v piatom boji sa viaže na pokus aj presnú postupnosť zahraných akcií. Staré potvrdenie sa odmietne aj pri zhodnom počte akcií v dvoch odlišných pokračovaniach.
+- V 18 záznamoch prešlo 1 748 akcií vrátane 17 ulti a 423 ukončení ťahu. Všetkých 1 748 duplicitných potvrdení sa odmietlo. Prešlo 751/751 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Aktívny plán ostáva 16/52. Ďalší krok určuje [B7](BACKLOG.md#b7). Testy v Node.js, bez zmien hráčskeho profilu a bez nasadenia.
+
 ## 2026-12-31 · B7.4d2 · Porovnanie kariet a ulti
 
 [Východisko 1fa93288](https://github.com/future255-top/office-nightmare/commit/1fa93288f59512b2246b569184e5e36ae9c4dbb7) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74d2-options-1fa93288) · [Kontrola](docs/AUDIT_21.md#b74d2--porovnanie-kariet-a-ulti)

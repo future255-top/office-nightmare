@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4e1 · Potvrdenie voľby v aktuálnom pokuse
+
+[Simulátor](docs/AUDIT_21.md#b74e1--potvrdenie-voľby-v-aktuálnom-pokuse) · Voľba v piatom boji sa viaže na pokus aj presnú postupnosť zahraných akcií. Staré potvrdenie sa odmietne aj pri zhodnom počte akcií v dvoch odlišných pokračovaniach.
+
+V 18 záznamoch prešlo 1 748 akcií vrátane 17 ulti a 423 ukončení ťahu. Všetkých 1 748 duplicitných potvrdení sa odmietlo. Prešlo 751/751 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## 2026-12-31 · B7.4d2 · Porovnanie kariet a ulti
 
 [Simulátor](docs/AUDIT_21.md#b74d2--porovnanie-kariet-a-ulti) · Simulátor vyhodnotí dostupné karty, voľby cieľa a ulti proti okamžitému ukončeniu ťahu. Zapojí aj cenu karty po zľave a následok prerušeného liečenia.

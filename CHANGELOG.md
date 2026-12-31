@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4e1 · Potvrdenie voľby v aktuálnom pokuse
+
+- Voľba v piatom boji sa viaže na pokus aj presnú postupnosť zahraných akcií. Staré potvrdenie sa odmietne aj pri zhodnom počte akcií v dvoch odlišných pokračovaniach.
+- [Overenie](docs/AUDIT_21.md#b74e1--potvrdenie-voľby-v-aktuálnom-pokuse) · V 18 záznamoch prešlo 1 748 akcií vrátane 17 ulti a 423 ukončení ťahu. Všetkých 1 748 duplicitných potvrdení sa odmietlo. Bez nasadenia.
+
 ## 2026-12-31 · B7.4d2 · Porovnanie kariet a ulti
 
 - Simulátor vyhodnotí dostupné karty, voľby cieľa a ulti proti okamžitému ukončeniu ťahu. Zapojí aj cenu karty po zľave a následok prerušeného liečenia.

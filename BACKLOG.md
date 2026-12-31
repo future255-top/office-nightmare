@@ -126,6 +126,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.4e · Opakovanie piateho boja](docs/AUDIT_21.md#b74e--opakovanie-piateho-boja) po prehre umožní opakovanie, zmenu zostavy alebo návrat cez menu a výzvy. Remíza hneď obnoví rovnaký boj.
 
+[B7.4e1 · Potvrdenie voľby v aktuálnom pokuse](docs/AUDIT_21.md#b74e1--potvrdenie-voľby-v-aktuálnom-pokuse) · Voľba v piatom boji sa viaže na pokus aj presnú postupnosť zahraných akcií. Staré potvrdenie sa odmietne aj pri zhodnom počte akcií v dvoch odlišných pokračovaniach.
+
 [B7.4f · Výhra nad Query Architectom](docs/AUDIT_21.md#b74f--výhra-nad-query-architectom) po výhre nad Query Architectom obnoví zdravie tímu a oslobodí piateho hrdinu podľa trasy.
 
 [B7.5a · Vstup do šiesteho boja](docs/AUDIT_21.md#b75a--vstup-do-šiesteho-boja) vyberie piatu odmenu, pripraví prvú ruku proti SAS Necromancerovi a určí cieľ Opakovaného výpočtu.
