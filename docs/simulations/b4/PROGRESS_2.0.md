@@ -1,10 +1,66 @@
-# B4.1a · Excel Hydra · 31. 12. 2026
+# B4.1 · Záznamy o overení
 
-## Východisko a záloha
+## B4.1b · Deadline Keeper · 31. 12. 2026
+
+Vetva `b4-bosses` začínala na [3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb](https://github.com/future255-top/office-nightmare/commit/3148fcb40d68dfe9d84a1827ecf1f52d6ceed0fb). Pred zásahom vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1b-3148fcb4) s overeným rovnakým SHA. Identifikátory všetkých 45 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+### Ako odovzdať ťah
+
+[Keeper](keeper.mjs) používa rovnaké volania ako [Hydra](#hydra). Oba modely zdieľajú [výpočet zásahu](turn.mjs) mimo kampane. Nečítajú balík, uloženia ani výsledky enginu.
+
+| Údaj | Kedy ho dodať |
+|---|---|
+| `turn`, `life`, `boss`, `before` | V každom aktívnom ťahu. `before` sú HP Keepera pri avíze, `boss` po kartách pred dávkou ohňa. Fázu určuje výlučne `before`. |
+| `openingLife` | Ak sa HP hrdinov po avíze zmenili, zachovať hodnoty zo začiatku ťahu. Pri zhode rozhodne poradie miest 0–2. |
+| `e`, `prev` | Pri Nadčase dodať zostatok energie po všetkých platbách a vráteniach. Pre jeden cieľ z viacerých živých treba aj `prev` z `after` po Tlaku. Pamätá si skutočného príjemcu vrátane presmerovania. |
+| `effects.lastActor` | Pri Podpise po každej karte alebo ulti aktualizovať index používateľa. Bez akcie vynechať alebo použiť `null`. V novom ťahu začať odznova. |
+| `effects.weakPower` | Pri `weak: true` sa odpočíta 3, pri vylepšenej karte dodať 4. Štíty, dávku ohňa, presmerovanie a reakcie odovzdať ako pri Hydre. |
+
+`strike.signer` označuje držiteľa, `strike.forces` silu na jednotlivé miesta už s bonusom. `strike.spread` označuje Nadčas pri nulovej energii aj pri jedinom preživšom. Smrteľné horenie vráti `strike: null`. Ďalšie avízo vzniká iba pri `outcome: 'active'`. Následné liečenie, nové štíty, energiu a účinky hrdinov doplní volajúci.
+
+### Rozdanie 5 · Vplyv poradia kariet
+
+Kontrolovaný vstup do súboja s Keeperom má HP 38, 25 a 16 v poradí Aegis, Chronos, Ember. Po dvoch ťahoch bez kariet má tím 23, 16 a 16 HP. V treťom ťahu dostane Chronos Validáciu dát a použije Absolútnu hodnotu II. Po posledných dvoch kartách má Keeper 119 HP. Chronos úplne blokuje zásah, Tepelná poistka vráti 4 body.
+
+| Posledné dve karty | Podpis | HP tímu po zásahu | HP Keepera |
+|---|---|---|---|
+| Úder štítom → Tepelná poistka | Ember | 15, 16, 0 | 115 |
+| Tepelná poistka → Úder štítom | Aegis | 7, 16, 8 | 115 |
+
+Príklad možno spustiť z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {resolve} from './docs/simulations/b4/keeper.mjs'
+const state = {turn: 3, before: 136, boss: 119, life: [23, 16, 16], sh: [0, 8, 0]}
+for (const lastActor of [2, 0]) {
+  const {after} = resolve(state, {lastActor, perBlock: 4})
+  console.log(after.life, after.boss)
+}
+```
+
+### Skúšky Keepera
+
+[Testy](keeper.test.mjs) porovnávajú výsledok s [kampaňou](../../../v2/live/combat.mjs) cez `context`, `a.intent`, `action(ctx, s, 'end')` a oddelené `a.resolve` pred liečením. Referenciou je [profil K1.6.1](../k161-keeper.mjs). Príkazy prebehli v Node.js 24.24.0 z koreňa pracovnej kópie.
+
+| Príkaz | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 38 z 38, z toho Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane remíz, obnovy a ukladania. |
+
+- Pri každom počte HP od 1 do 136 prebehlo porovnanie Tlaku, oboch variantov Nadčasu a Podpisu. Spolu 544 prípadov. Pri 69 HP ešte platí fáza I. Nové avízo pri 68 HP pridá 3 každému zásahu. Zmena HP počas ťahu neprepíše už ohlásenú fázu.
+- Skúšky pokrývajú aj dva cykly, zhodu HP, pád spojenca, jediného preživšieho, presmerovanie, pôžičku, minutie poslednej energie cez ulti, presun Podpisu, úplný blok a smrteľné horenie. Rozdanie 47 prešlo cez výhru aj remízu s odlišnými zostavami.
+- V kontrolovaných stavoch sa nenašiel rozdiel voči kampani. 544 prípadov overuje výpočty útokov. Úspešnosť hráčov sa nemerala a cieľ 70–80 % zostáva otvorený. Integrácia B3, obrazovky, telefón a nasadenie neboli súčasťou skúšok.
+
+<a id="hydra"></a>
+
+## B4.1a · Excel Hydra · 31. 12. 2026
+
+### Východisko a záloha
 
 Vetva `b4-bosses` vychádzala z [91f8ebcf00ca43c865e09c9a90f6bd6455235013](https://github.com/future255-top/office-nightmare/commit/91f8ebcf00ca43c865e09c9a90f6bd6455235013). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1a-91f8ebcf) s overeným rovnakým SHA. V adresári B4 bol iba [README](README.md). Pracovná kópia obsahovala 38 modulov potrebných na kontrolu a zadanie. Obsah súborov sa overil podľa identifikátorov Git blob z tohto commitu.
 
-## Vstup a výstup
+### Vstup a výstup
 
 [Model](hydra.mjs) nepoužíva engine ani B3. Pri volaní `intent(state, effects)` a `resolve(state, effects)` sa vstupy nemenia. Príklad možno spustiť z koreňa repozitára cez `node --input-type=module`.
 
@@ -30,7 +86,7 @@ const result = resolve(state, effects) // 39 − (26 − 5) = 18
 
 Pri `active` slúži `after` ako základ ďalšieho ťahu. Volajúci doplní liečenie, nové štíty a účinky hrdinov. Napríklad `fullBlocks` môže použiť na vyhodnotenie Pamäti kryštálu. Správa kariet, dávok ohňa, pasívok a ulti ostáva mimo modelu.
 
-## Overenie
+### Overenie
 
 Príkazy prebehli z koreňa pracovnej kópie v Node.js 24.24.0.
 
