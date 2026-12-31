@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3d1 · Náhľad do konca súboja
+
+[Simulátor](docs/AUDIT_21.md#b73d1--náhľad-do-konca-súboja) · Porovnanie cieľov funguje v oboch fázach. Ukáže potlačený bonus, ďalšie avízo a pri ukončení boja aj rozhodujúcu udalosť.
+
+V 6 966 súbojoch sa zhodovalo všetkých 99 582 odpovedí aj 1 665 ukončení pred odpoveďou. Prešlo 693/693 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## 2026-12-31 · B7.3d · Celý súboj s Dashboard Colossom
 
 [Simulátor](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom) dokončí štvrtý súboj vrátane druhej fázy, odrazu a súčasného vyradenia oboch strán.

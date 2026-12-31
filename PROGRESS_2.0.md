@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3d1 · Náhľad do konca súboja
+
+[Východisko e83a990a](https://github.com/future255-top/office-nightmare/commit/e83a990a4125434289476775eb4f038abc4ddd8e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73d1-forecast-e83a990a) · [Kontrola](docs/AUDIT_21.md#b73d1--náhľad-do-konca-súboja)
+
+- Porovnanie cieľov funguje v oboch fázach. Ukáže potlačený bonus, ďalšie avízo a pri ukončení boja aj rozhodujúcu udalosť.
+- V 6 966 súbojoch sa zhodovalo všetkých 99 582 odpovedí aj 1 665 ukončení pred odpoveďou. Prešlo 693/693 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Aktívny plán ostáva 16/52. Ďalší krok určuje [B7](BACKLOG.md#b7). Testy v Node.js, bez zmien hráčskeho profilu a bez nasadenia.
+
 ## 2026-12-31 · B7.3d · Celý súboj s Dashboard Colossom
 
 [Východisko dbdf44d2](https://github.com/future255-top/office-nightmare/commit/dbdf44d24bcd9c536495e20b0e5ff04632d6a4b3) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73d-dashboard-dbdf44d2) · [Pravidlá](docs/BALANS_2.0.md#b73d) · [Audit](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom)

@@ -1,8 +1,17 @@
 // One decision, then stop. Use the actual B7 transition on a branch of the
 // battle. Keep impact, recovery and the next cost separate. Never return
 // the branch, its draw or a confirmation token.
-import {stepDashboardCycle as advance} from './b7-dashboard.mjs'
+import {dashboardIntent,stepDashboardFight as advance} from './b7-dashboard.mjs'
 import {dashboardTargetMoves} from './b7-dashboard-preview.mjs'
+
+// Name the event that actually ended the battle. A simultaneous knockout
+// still requires a counter. A burning kill prevents the strike entirely.
+function finish(outcome,result){
+ if(outcome==='active')return null
+ if(!result)return 'card'
+ if(!result.strike)return 'fire'
+ return outcome==='loss'?'strike':'counter'
+}
 
 const end=['end']
 export function forecastDashboard(s,move=end){
@@ -12,7 +21,8 @@ export function forecastDashboard(s,move=end){
  const {state:after,result:r}=cast&&ready.outcome==='active'?advance(ready,end):first
  const h=after.heroes
  return {
-  move:[...move],outcome:after.outcome,
+  move:[...move],outcome:after.outcome,finish:finish(after.outcome,r),
+  blockedCombo:first.blockedCombo??null,nextIntent:dashboardIntent(after),
   strike:r?.strike??null,tick:r?.tick??0,
   counter:{echo:r?.echo??0,reflected:r?.reflected??0,guard:r?.guardCounter??0},
   team:h.team.map(({id,hp,shield},i)=>({

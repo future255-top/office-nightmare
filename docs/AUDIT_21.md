@@ -1032,9 +1032,29 @@ Zo 402 351 rozhodnutí bolo 99 582 ukončení ťahu. Do druhej fázy prešlo 3 9
 
 **Samostatný test rozdania 47.** Na začiatku 11. ťahu má boss 23 HP, Aegis 3, Chronos 0 a Ember 5. Validácia dát na Aegis, Úder štítom a ulti Ember ukončia boj horením pred útokom bossa. Okamžité ukončenie ťahu znamená prehru. Pri tretej postupnosti v 12. ťahu padne posledná Aegis a jej odraz dorazí bossa. Pre túto remízu sa overilo obnovenie po každom rozhodnutí. Tieto tri pokračovania sú mimo tabuľky.
 
-Na hranici fázy sa overil pokles zo 61 na 55 HP aj začiatok pri 60 HP. Samostatné testy kontrolujú deväť podmienených bonusov, zachovanie pasívok a expiráciu bloku. Pri chránenom Údere štítom v druhej fáze sa overila zhoda náhľadu s potvrdením na všetkých troch cieľoch. Náhľad nevyčerpá blok. Samostatná predpoveď B7.3c1 si zachováva hranicu prvého cyklu.
+Na hranici fázy sa overil pokles zo 61 na 55 HP aj začiatok pri 60 HP. Samostatné testy kontrolujú deväť podmienených bonusov, zachovanie pasívok a expiráciu bloku. Pri chránenom Údere štítom v druhej fáze sa overila zhoda náhľadu s potvrdením na všetkých troch cieľoch. Náhľad nevyčerpá blok. V tomto kroku sa predpoveď B7.3c1 overovala do tretieho ťahu. [B7.3d1](#b73d1--náhľad-do-konca-súboja) pokrýva aj zvyšok boja.
 
 Prešlo 6 966 celých súbojov, 690/690 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+## B7.3d1 · Náhľad do konca súboja
+
+[Výpočet](simulations/b7-dashboard-forecast.mjs) · [Testy](simulations/b7-dashboard-forecast.test.mjs) · [Kontrola](simulations/b7-dashboard-forecast-check.mjs)
+
+Na každom ťahu až po výsledok možno porovnať okamžitý koniec ťahu s jednou zvolenou akciou. Simulátor používa prechod `stepDashboardFight` z B7.3d. Doterajšie formáty záznamov a ich hranice zostávajú v platnosti.
+
+- `previewDashboard` rozlišuje čakanie na prvý bonus kombinácie od skutočného potlačenia bonusu konkrétnej karty. V 534 prípadoch sa bonus potlačil a v 35 prípadoch obmedzenie na konci ťahu vypršalo.
+- `forecastDashboard` oddelí terajší útok od ďalšieho avíza. Napríklad pri zásahu zo 61 na 55 HP sa ohlásená sila nezmení. Až ďalšie avízo používa druhú fázu. Po skončení boja už ďalšie avízo ani cena ďalšieho ťahu neexistujú.
+- Na rozdaní 47 viedli rôzne rozhodnutia od toho istého jedenásteho ťahu k výhre horením, prehre útokom a remíze po odraze škody. Táto samostatná skúška dopĺňa dávku s pevným výberom kariet.
+
+V rovnakej vzorke ako v B7.3d sme skontrolovali aj 17 909 odpovedí v druhej fáze. Zásah, odraz a škodu sme prepočítali oddelene. Avízo a stav tímu po liečení sme porovnali so skutočným krokom simulátora. Zo 6 966 súbojov ukončila akcia hráča 1 665 súbojov pred odpoveďou, horenie 48, odraz alebo protiútok 6 a útok bossa 5 247. Počty sa týkajú troch pevných poradí cieľov na 2 322 vstupoch. Slúžia na kontrolu správnosti. Obťažnosť pre hráčov sa bude hodnotiť samostatne.
+
+V 6 966 súbojoch sa zhodovalo všetkých 99 582 odpovedí aj 1 665 ukončení pred odpoveďou. Prešlo 693/693 testov simulátora, 198/198 testov hry a tri kontroly kampane. Výsledky sa týkajú simulátora. Hrateľná verzia ostáva bez zmien.
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-dashboard-forecast.test.mjs
+node docs/simulations/b7-dashboard-forecast-check.mjs --whole
+```
 
 ## Prevzatie B8 pre Hydru
 

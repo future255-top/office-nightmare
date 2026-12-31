@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {inboxLog,winInbox} from './b7-inbox-fixture.mjs'
 import {prepareDashboard} from './b7-dashboard-entry.mjs'
-import {dashboardBattle,stepDashboardCycle} from './b7-dashboard.mjs'
+import {dashboardEntry,toTurn11,endings} from './b7-dashboard-fixture.mjs'
+import {previewDashboard} from './b7-dashboard-preview.mjs'
+import {fightRules,replayDashboard,stepDashboardFight,dashboardBattle,stepDashboardCycle} from './b7-dashboard.mjs'
 import {forecastDashboard as forecast,compareDashboardTargets as compare} from './b7-dashboard-forecast.mjs'
 
 const opening=(who='Elixir',team=['aegis','chronos','ember'])=>
@@ -75,4 +77,56 @@ test('B7.3c1 · opening HP fixes the phase, including the 60 HP threshold',()=>{
    before===61?[1,14,3,false]:[2,17,4,true])
  }
  assert.throws(()=>forecast(s,['end','boss']))
+})
+
+test('B7.3d1 · after ten turns the same paid fight can end by burning, a strike or a counter',()=>{
+ const entry=dashboardEntry()
+ const start=replayDashboard({rules:fightRules,entry,moves:toTurn11}).final
+ const saved=structuredClone(start)
+ assert.equal(start.heroes.turn,11)
+ assert.throws(()=>stepDashboardCycle(start,end),/cyklus/)
+ for(const [outcome,moves] of Object.entries(endings)){
+  const path=moves.slice(0,-1)
+  let s=start
+  while(path.length>1)s=stepDashboardFight(s,path.shift()).state
+  const f=forecast(s,path[0])
+  const actual=replayDashboard({rules:fightRules,entry,moves:toTurn11.concat(moves)}).final
+  assert.deepEqual([f.outcome,f.finish,f.next,f.nextIntent],
+   [outcome,{win:'fire',loss:'strike',draw:'counter'}[outcome],null,null])
+  assert.deepEqual(f.team.map(t=>t.hp),actual.heroes.team.map(t=>t.hp))
+  assert.equal(f.boss,actual.heroes.boss)
+  if(outcome==='draw')assert.deepEqual([f.tick,f.counter.reflected,f.team[0].lost],[4,4,1])
+  if(outcome==='win')assert.equal(f.strike,null)
+  assert.throws(()=>forecast(actual),/skončil/)
+ }
+ assert.deepEqual(start,saved)
+})
+
+test('B7.3d1 · phase change appears on the next announcement, without leaking a future hand',()=>{
+ const s=opening()
+ s.heroes.boss=s.opening.boss=s.opening.before=61
+ const f=forecast(s,['a','boss'])
+ assert.deepEqual([f.boss,f.strike.phase,f.strike.force,f.nextIntent.phase,f.nextIntent.force],
+  [55,1,20,2,13])
+ assert.equal(f.finish,null)
+ f.nextIntent.target.pop()
+ assert.deepEqual(forecast(s,['a','boss']).nextIntent.target,[0,1,2])
+})
+
+test('B7.3d1 · preview distinguishes an armed restriction from the card that consumes it',()=>{
+ const s=opening()
+ s.heroes.turn=s.opening.turn=4
+ s.heroes.boss=s.opening.boss=s.opening.before=52
+ s.blockFirstCombo=true
+ const aim=['d','boss']
+ const plain=previewDashboard(s,aim)
+ assert.deepEqual([plain.blockedCombo,plain.blockFirstCombo],[null,true])
+ s.heroes.team[0].shield=s.opening.sh[0]=6
+ const paid=previewDashboard(s,aim)
+ assert.deepEqual([paid.blockedCombo,paid.blockFirstCombo,paid.hits[0].amount],['d',false,4])
+ const {baseline,choices}=compare(s,'d')
+ assert.equal(baseline.blockedCombo,null)
+ assert.equal(choices[0].forecast.blockedCombo,'d')
+ assert.equal(s.blockFirstCombo,true)
+ assert.equal(stepDashboardFight(s,aim).blockedCombo,'d')
 })

@@ -421,6 +421,8 @@ Pri aktívnom spojení stojí obnova jednu energiu ďalšieho ťahu aj pri plný
 
 Verzia `B7.3d/dashboard-fight/model/1` prehrá [rozhodnutia](simulations/b7-dashboard.mjs) od potvrdenej kuchynky až po výsledok. Formáty B7.3b a B7.3c naďalej končia pred prvou odpoveďou a po tretej odpovedi.
 
+[Náhľad priebehu](AUDIT_21.md#b73d1--náhľad-do-konca-súboja) používa rovnaké pravidlá ako celý súboj. `previewDashboard` ukáže samotnú akciu. `forecastDashboard` predpokladá, že po nej tím ukončí ťah. `compareDashboardTargets` porovná každú možnosť s okamžitým ukončením ťahu. Pri ďalšej akcii treba predpoveď prepočítať.
+
 Keď má boss na začiatku ťahu najviac 60 HP, jeho útoky zosilnejú o 3. Zásah pod túto hranicu nemení fázu už ohláseného útoku. Pri treťom útoku druhej fázy sa kryštály neopravia a energia sa za ne nestrháva. Ak prežije aspoň jeden, Prerušený vzťah v nasledujúcom ťahu potlačí prvý dostupný bonus kombinácie. Nevyužitý blok na konci ťahu vyprší.
 
 **Pracovný výklad pre [B8.5](../BACKLOG.md#b85)**

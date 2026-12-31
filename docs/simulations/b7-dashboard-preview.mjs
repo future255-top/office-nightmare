@@ -4,10 +4,11 @@ import {canUseUltimate,cardCost} from './b3-abilities.mjs'
 import {canAim,dashboardIntent,stepDashboardCard} from './b7-dashboard.mjs'
 
 export function previewDashboard(s,move){
- const {state:after,hits}=stepDashboardCard(s,move)
+ const {state:after,hits,blockedCombo=null}=stepDashboardCard(s,move)
  const h=after.heroes
  return {
-  move:[...move],hits,outcome:after.outcome,
+  move:[...move],hits,outcome:after.outcome,blockedCombo,
+  blockFirstCombo:after.outcome==='active'&&!!after.blockFirstCombo,
   boss:h.boss,ward:h.ward,crystals:after.opening?{...after.opening.crystals}:{filter:0,dax:0},
   energy:h.energy,charge:h.charge,usedBy:h.usedBy,
   team:h.team.map(({id,hp,shield})=>({id,hp,shield})),

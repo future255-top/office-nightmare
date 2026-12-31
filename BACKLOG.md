@@ -106,6 +106,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.3d · Celý súboj s Dashboard Colossom](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom) dokončí štvrtý súboj vrátane druhej fázy, odrazu a súčasného vyradenia oboch strán.
 
+[B7.3d1 · Náhľad do konca súboja](docs/AUDIT_21.md#b73d1--náhľad-do-konca-súboja) · Porovnanie cieľov funguje v oboch fázach. Ukáže potlačený bonus, ďalšie avízo a pri ukončení boja aj rozhodujúcu udalosť.
+
 **Ďalej B7.3e · Opakovanie štvrtého boja.** Po prehre a remíze preveriť návrat cez B5, uzamknutú voľbu v kuchynke a obnovenie po návšteve menu alebo výziev. Odmietnuť staré pokusy a duplicitné akcie.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

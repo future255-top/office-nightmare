@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3d1 · Náhľad do konca súboja
+
+- Porovnanie cieľov funguje v oboch fázach. Ukáže potlačený bonus, ďalšie avízo a pri ukončení boja aj rozhodujúcu udalosť.
+- [Overenie](docs/AUDIT_21.md#b73d1--náhľad-do-konca-súboja) · V 6 966 súbojoch sa zhodovalo všetkých 99 582 odpovedí aj 1 665 ukončení pred odpoveďou. Bez nasadenia.
+
 ## 2026-12-31 · B7.3d · Celý súboj s Dashboard Colossom
 
 - Na rozdaní 47 vedú tri pokračovania z rovnakého 11. ťahu k výhre, prehre a remíze. Staršie záznamy si zachovali pôvodné hranice.
