@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6c · Prvý cyklus Meeting Puppeteera
+
+[Simulátor](docs/AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera) spája karty a ulti s hlasovaním, poradím útokov a úľavou za účasť.
+
+Na 5 776 vstupoch prešlo 11 552 prvých cyklov a 34 656 odpovedí. Prešlo 798/798 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.6d](BACKLOG.md#b7) pre krok „Celý súboj s Meeting Puppeteerom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.6b · Karty proti Meeting Puppeteerovi
 
 [Simulátor](docs/AUDIT_21.md#b76b--karty-proti-meeting-puppeteerovi) počíta jeden hlas za každého hrdinu, ktorý zahral kartu alebo ulti. Pri Povinnej účasti prepočítava poradie po každej akcii.

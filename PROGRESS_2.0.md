@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6c · Prvý cyklus Meeting Puppeteera
+
+[Východisko 7cca5342](https://github.com/future255-top/office-nightmare/commit/7cca5342f00da0048984734bc52c6ed26d5d6fc0) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76c-meeting-7cca5342) · [Pravidlá](docs/BALANS_2.0.md#b76c) · [Audit](docs/AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera)
+
+- Pri hlasovaní sa započíta každý hrdina len raz. Povinná účasť prepočíta dostupných hrdinov po každej akcii.
+- Na 5 776 vstupoch prešlo 11 552 prvých cyklov a 34 656 odpovedí. Prešlo 798/798 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6d](BACKLOG.md#b7) pre krok „Celý súboj s Meeting Puppeteerom“. Preveriť opakované hlasovania, hranicu 76 HP, nulovanie bonusu a všetky tri výsledky.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.6b · Karty proti Meeting Puppeteerovi
 
 [Východisko 0a93303f](https://github.com/future255-top/office-nightmare/commit/0a93303f85d8305bb1fbcf390d90145712cd39c1) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76b-meeting-0a93303f) · [Pravidlá](docs/BALANS_2.0.md#b76b) · [Audit](docs/AUDIT_21.md#b76b--karty-proti-meeting-puppeteerovi)

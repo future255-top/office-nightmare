@@ -581,6 +581,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b76b--karty-proti-meeting-puppeteerovi)
 
+## B7.6c
+
+[B7.6b a B7.6c](simulations/b7-meeting.mjs) spájajú `meetingMoves`, `stepMeetingCard` a `stepMeetingCycle`. Záznam `rules` prijíma iba karty a ulti, `cycleRules` najviac tri odpovede. Simulátor počíta vlastníka zaplatenej akcie. Pri nedostatku hlasov zamení druhý a tretí útok. Pri Povinnej účasti má prednosť hrdina, ktorý ešte nehral a má skutočne dostupnú akciu. Jeho účasť zníži vlastné ohrozenie o 5. Úplný blok Zamietnutej námietky vynuluje jej bonus.
+
+[Merania](AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

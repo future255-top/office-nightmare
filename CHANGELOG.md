@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.6c · Prvý cyklus Meeting Puppeteera
+
+- Pri hlasovaní sa započíta každý hrdina len raz. Povinná účasť prepočíta dostupných hrdinov po každej akcii.
+- [Kontrola](docs/AUDIT_21.md#b76c--prvý-cyklus-meeting-puppeteera). Na 5 776 vstupoch prešlo 11 552 prvých cyklov a 34 656 odpovedí. Prešlo 798/798 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.6b · Karty proti Meeting Puppeteerovi
 
 - Karty aj ulti vstupujú do hlasovania. Opakované zásahy toho istého hrdinu nepridávajú ďalší hlas.

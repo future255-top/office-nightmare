@@ -1,5 +1,5 @@
 import {canAim} from './b7-model-cards.mjs'
-import {queryMoves} from './b7-query-options.mjs'
+import {modelMoves} from './b7-model-moves.mjs'
 import {comparisons,decisions} from './b7-model-turn.mjs'
 import {sasCost,sasIntent,stepSasFight} from './b7-sas.mjs'
 import {replaySasAttempts} from './b7-sas-retry.mjs'
@@ -8,7 +8,7 @@ import {replaySasAttempts} from './b7-sas-retry.mjs'
 export function sasMoves(s){
  if(s.outcome!=='active')return []
  const {playerTargets}=sasIntent(s)
- return queryMoves(s).flatMap(move=>{
+ return modelMoves(s).flatMap(move=>{
   const [key]=move
   if(sasCost(s,key)>s.heroes.energy)return []
   return canAim(s,key)?playerTargets.map(target=>[key,target]):[move]
