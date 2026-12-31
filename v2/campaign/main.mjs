@@ -1,5 +1,5 @@
 import {install} from '../live/campaign-controller.mjs'
-import {heroes,prize,nextTeam,context} from '../live/combat.mjs'
+import {heroes,prize,nextTeam,context,retryRun} from '../live/combat.mjs'
 import {tradable} from '../../docs/simulations/k15-rules.mjs'
 import {info,card,order,rescuable} from './catalog.mjs'
 import * as Path from './path.mjs'
@@ -96,8 +96,8 @@ function home(){
  const resume=!!state&&state.phase!=='done'
  layer('home',`<img class="menuArt" src="./art/menu.webp" draggable="false" alt="Office Nightmares">
  <div class="actions">${ico('sound','quiet','Hudba')}${ico('full','full','Celá obrazovka')}${ico('settings','gear','Nastavenia')}</div>
- <nav class="menuList">${resume?frame('continue','Pokračovať',true):''}${frame('new','Nová hra',!resume)}${frame('progress','Postup')}${frame('heroes','Hrdinovia')}${frame('guide','Ako hrať')}</nav>
- <div class="chapter">${state?`<span>${phaseText()}</span> <b>${done()} / 7</b>`:''}</div>`)
+ <nav class="menuList">${resume?frame('continue',state.retry==='draw'?'Zopakovať súboj':'Pokračovať',true):''}${frame('new','Nová hra',!resume)}${frame('progress','Postup')}${frame('heroes','Hrdinovia')}${frame('guide','Ako hrať')}</nav>
+ <div class="chapter">${state?`<span>${state.retry==='draw'?'Remíza · ':''}${phaseText()}</span> <b>${done()} / 7</b>`:''}</div>`)
  soundIcon()
 }
 function newGame(){
@@ -318,6 +318,7 @@ function ending(){
 }
 function initBattle(){
  if(!battle)battle=install({packed,book,audio:{unlock(){},setScene:music},full,back:home,settings,progress:()=>archive(true),
+  retry:()=>state.retry==='draw'?state.run:retryRun(state.run,state.pool),
   store:run=>save(Path.saveTurn(state,run)),onWin:run=>{save(Path.saveTurn(state,run));battle.clear();resume()}})
  return battle
 }

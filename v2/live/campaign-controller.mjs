@@ -1,4 +1,4 @@
-import {action,cards,dealt,finish,context,advance,prize,over,names,heroes,byKey} from './combat.mjs'
+import {action,cards,outcome,finish,context,over,names,heroes,byKey} from './combat.mjs'
 
 import {display,W,H} from './display.mjs'
 import {memberAt,bindBoard,handTap,takePending,ultiTap} from './input.mjs'
@@ -26,7 +26,7 @@ function sound(fn){
  try{return fn()}catch(e){console.warn('Zvuk nie je dostupný',e)}
 }
 import {prepareIdle,remaining} from './idle-preparation.mjs'
-export function install({packed,book,audio,full,store,back,onWin,settings,progress}){
+export function install({packed,book,audio,full,store,back,onWin,retry,settings,progress}){
  cards()
  const menu=$('#front-menu'),home=$('.menu-home')
  const wrap=el('section',menu,null,'live14');wrap.hidden=true
@@ -307,8 +307,9 @@ export function install({packed,book,audio,full,store,back,onWin,settings,progre
       ui.fx=null;track=age=0;ui.seq++
       if(!lesson&&!auto)finish(ui.run)
       keep()
-      if(over(ui.run.s)&&!ui.run.s.boss){active=false;clock.stop();cancelPreparation?.();onWin(ui.run);return}
-      else if(over(ui.run.s))terminal()
+      const result=outcome(ui.run.s)
+      if(result==='win'){active=false;clock.stop();cancelPreparation?.();onWin(ui.run);return}
+      else if(result!=='active')terminal()
       else if(response&&!ui.next&&!ui.key)cast('end')
       else takePending(ui,cast)
      }
@@ -343,15 +344,15 @@ export function install({packed,book,audio,full,store,back,onWin,settings,progre
  }
  function terminal(){
   if(lesson)return
-  const win=!ui.run.s.boss
+  const result=outcome(ui.run.s)
   // Keep the battlefield visible and reuse its empty hand strip.
   controls.hidden=true;panel.classList.add('outcome');box.className=''
-  box.replaceChildren();el('h2',box,win?'Víťazstvo':'Porážka')
+  box.replaceChildren()
+  const heading=el('div',box)
+  el('h2',heading,result==='draw'?'Remíza':result==='win'?'Víťazstvo':'Porážka')
+  if(result==='draw')el('p',heading,'Obe strany padli. Zostava aj karty ostávajú.')
   panel.hidden=false
-  if(!win)btn(box,'Zopakovať súboj',()=>{
-   const r=ui.run
-   launch(r.entry?{...r,s:structuredClone(r.entry)}:dealt(r.seed,r.rescue),temporary)
-  })
+  if(result!=='win')btn(box,'Zopakovať súboj',()=>launch(retry()))
   btn(box,'Hlavné menu',hide)
  }
  function pause(){

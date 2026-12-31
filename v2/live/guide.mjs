@@ -1,4 +1,7 @@
-import {byKey,goal,heroes,prize} from './combat.mjs'
+import {byKey,goal,heroes,prize,outcome} from './combat.mjs'
+
+// Both renderers use the state at the visible hit, never the future turn.
+export const fallenBossLabel=s=>outcome(s)==='draw'?'REMÍZA':s.b?'PORAZENÝ':'PORAZENÁ'
 
 const colors=['#79ddff','#ffa890','#ffb254','#6bf2ce']
 const promptFor=target=>target==='team'?'Ťukni na tím':target==='ally'?'Vyber spojenca':'Ťukni na bossa'

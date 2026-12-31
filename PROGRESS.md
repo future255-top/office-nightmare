@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · Q0.1 · Remíza v súboji
+
+Na `v2-3d` sa boj s nulovým zdravím na oboch stranách končí remízou bez odmeny. Hráč si môže súboj zopakovať s pôvodnou zostavou, zdravím aj kartami. Starú pozíciu z rozdania 47 možno znova otvoriť. Prešli [testy oboch bossov a obnovy](docs/AUDIT_21.md#kontrola-opravy-q01). Nasadená 21.0 ostáva bez zmeny.
+
+Ďalej [Q0.2](BACKLOG.md#q0) podľa [checkpointu 2.0](PROGRESS_2.0.md). Otvorených zostáva 48 zo 49 úloh aktuálneho plánu.
+
 ## 2026-12-31 · Schválený plán kvality a vyváženia
 
 **Dokončený je zápis rozhodnutí.** [Vydanie 21.0](docs/PWA_V21.md) a 1.x ostávajú bez zmeny. [Roadmapa](ROADMAP_2.0.md) a [49 úloh](BACKLOG.md#aktuálny-plán) vedú cez Q0, výpočty B1–B10 a kvalitu Q1–Q14. Nasleduje [Q0.1](BACKLOG.md#q0) so [zopakovanou chybou 0 HP na oboch stranách](docs/AUDIT_21.md). Podrobnosti, kontroly a záloha sú v [checkpointe 2.0](PROGRESS_2.0.md).

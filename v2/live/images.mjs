@@ -1,4 +1,4 @@
-import {explain,offerGuide} from './guide.mjs'
+import {explain,offerGuide,fallenBossLabel} from './guide.mjs'
 import {healthFrame} from './health.mjs'
 import {groupFor,feetAt,liftAt,profile,bossShift,home} from './space.mjs'
 import {imageLabels} from './lettering.mjs'
@@ -138,7 +138,7 @@ export function imageBoard(root,art,book){
   if(s.b)text(51,12,168,50,'LEVEL 2',32,'ink142')
   text(624,0,414,34,s.b?(s.late?'Deadline Keeper II':'Deadline Keeper'):'Excel Hydra',29,'title19')
   bar(513,41,632,25,hp,s.b?136:80,'#11b94b')
-  text(1258,11,178,54,!hp?(s.b?'PORAZENÝ':'PORAZENÁ'):title+'\n'+detail,20,'intent142')
+  text(1258,11,178,54,!hp?fallenBossLabel(s):title+'\n'+detail,20,'intent142')
   if(ward){
    text(1033,0,119,38,'◆ '+ward,25)
    text(795+dx,209+dy,196,138,'',12,'ward142')
@@ -149,11 +149,12 @@ export function imageBoard(root,art,book){
   team.forEach((hero,i)=>{
    hero.style.opacity=s.life[i]?1:.27
    if(s.life[i]&&target&&target!=='boss')text(feetAt(group,i)[0]-146,551+liftAt(group,i),292,36,'',12,'ring142')
-   if(s.sh[i])text(xs[i]+119,620,64,53,s.sh[i],24,'guard142')
+   if(s.life[i]&&s.sh[i])text(xs[i]+119,620,64,53,s.sh[i],24,'guard142')
   })
   const m=gauge(a,s)
   const caption=m.mode==='ready'?'Vybrať  ·  2 ⚡':m.mode==='spent'?'Použitá':m.mode==='short'?'Chýba energia':'Nabíjanie'
-  text(54,578,222,98,'ULTI    '+m.points+' / '+m.cap+'\n'+caption,23,m.mode==='ready'?'gold142':'tab142')
+  if(s.life.some(Boolean))text(54,578,222,98,'ULTI    '+m.points+' / '+m.cap+'\n'+caption,23,m.mode==='ready'?'gold142':'tab142')
+  else text(54,578,222,98,'ULTI\nNedostupná',23)
   text(156,733,92,36,s.e+' / 4',31,'ink142')
   text(148,797,102,36,'Balík '+s.pile.length,24,'ink142')
   text(148,859,102,36,'Odklad '+s.discard.length,22,'ink142')

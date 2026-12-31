@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · Q0.1 · Oprava remízy vo vývojovej vetve
+
+- Ak posledný hrdina padne a odraz súčasne vyradí bossa, hra ponúkne „Zopakovať súboj“. Nevydá odmenu ani nezachráni ďalšiu postavu.
+- Po návrate do hry ostanú zachované pôvodné karty, zostava, zdravie na začiatku boja a predchádzajúca odmena. Oprava zahŕňa aj staré uložené remízy.
+- Oba spôsoby vykresľovania hlásia remízu a skryjú štít vyradeného hrdinu. Doplnené [regresné skúšky](docs/AUDIT_21.md#kontrola-opravy-q01). Nasadená 21.0 a vetva `main` ostali bez zmien.
+
 ## 2026-12-31 · Schválený plán kvality a vyváženia
 
 - Zjednotená navigácia na vetve `v2-3d`. [Roadmapa](ROADMAP_2.0.md) a [backlog](BACKLOG.md#aktuálny-plán) dávajú prednosť Q0, B1–B10 a Q1–Q14 pred rozšírením kampane.

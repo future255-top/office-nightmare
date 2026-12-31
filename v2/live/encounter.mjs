@@ -105,6 +105,10 @@ export function encounter(make,Path,art,l,face,terrain,band){
     if(turning)shock(g,k,t-a.phaseAt)
     if(falling)lastTick(g,k,age)
    }
+  }else if(!s.boss&&!a){
+   // A draw stays on the board after the fall, just like a defeat.
+   // Don't let the idle Hydra reappear behind the result panel.
+   scene.dragon=()=>{}
   }else if(falling){
    const lit=1-S(age,2.38,2.76)
    scene.illumination=lit

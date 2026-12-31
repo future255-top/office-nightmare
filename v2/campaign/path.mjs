@@ -1,4 +1,4 @@
-import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes} from '../live/combat.mjs'
+import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,retryRun} from '../live/combat.mjs'
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
 import {victory,roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
@@ -11,11 +11,22 @@ export function choose(p,name,seed=1+Math.floor(Math.random()*1e8)){
  if(p.phase!=='02'||p.route.length||!rescuable.includes(name))return p
  return {...p,route:sequence(name),run:dealt(seed,name),elapsed:0,branch:'outro'}
 }
-export function ready(p){
- if(!p||p.v!==21||index(p.phase)<0||!p.route||!p.rescued||!p.claims||!p.seen)return false
+const battle=p=>p.phase==='hydra'||p.phase==='keeper'
+function valid(p){
+ if(!p||p.v!==21||index(p.phase)<0||![p.route,p.rescued,p.claims,p.seen].every(Array.isArray))return false
  if(!p.route.length)return index(p.phase)<2&&!p.rescued.length&&!p.run
- if(!p.run?.s?.hand||!p.run.seed||p.run.s.life?.length!==3||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
+ const s=p.run?.s
+ if(!Array.isArray(s?.hand)||!p.run.seed||!Array.isArray(s.life)||s.life.length!==3||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
+ if(battle(p)&&(!!s.b!==(p.phase==='keeper')||!Number.isInteger(s.boss)||s.boss<0||!s.life.every(hp=>Number.isInteger(hp)&&hp>=0)))return false
  return p.rescued.every((n,i)=>n===p.route[i])&&p.rescued.length===Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
+}
+const drawn=p=>battle(p)&&outcome(p.run.s)==='draw'
+export const ready=p=>valid(p)&&!drawn(p)
+// Repair old 0/0 saves in memory. Loading the menu must never overwrite
+// either storage slot. A malformed entry can fall back to the other slot.
+function restore(p){
+ if(!valid(p))return null
+ return drawn(p)?saveTurn(p,p.run):p
 }
 export function go(p,to){
  if(!steps.includes(to))throw Error('Chybná kapitola')
@@ -28,7 +39,12 @@ export function next(p){
 export function saveTurn(p,run){
  const stage=run.s.b?2:1
  if(p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
- if(run.s.boss||!run.s.life.some(Boolean))return {...p,run}
+ const result=outcome(run.s)
+ // The board keeps its final animation. Persist a playable start instead,
+ // even if the player closes the app before the retry button appears.
+ if(result==='draw')return {...p,run:retryRun(run,p.pool),retry:'draw'}
+ if(p.retry){p={...p};delete p.retry}
+ if(result!=='win')return {...p,run}
  const resolved=stage===1?finish({...run}):run
  return go({...p,run:resolved,rescued:p.route.slice(0,stage)},stage===1?'03b':'04b')
 }
@@ -47,7 +63,7 @@ export function migrate(r){
   const swap=info(heroes[prize.owner(k)].name).deck.find(c=>!c.starter)
   p.claims=[kind==='II'?{kind,key:k}:{kind,key:swap.key,replace:k}]
  }
- if(!r.s.boss&&r.s.life.some(Boolean)){
+ if(outcome(r.s)==='win'){
   p=saveTurn(p,p.run)
   if(!before&&r.reward?.prize){
    const o=r.reward
@@ -55,13 +71,15 @@ export function migrate(r){
    p={...p,phase:'04a',run:advance({...r}),claims:[award],seen:films.slice(0,7)}
   }
  }
- return ready(p)?p:null
+ return restore(p)
 }
 export function readSave(storage){
  const get=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}}
  for(const k of [checkpoint,checkpoint+':backup']){
-  const val=get(k)
-  if(ready(val))return val
+  try{
+   const val=restore(get(k))
+   if(val)return val
+  }catch{ /* Try the backup if a legacy entry cannot be reconstructed. */ }
  }
  try{return migrate(get('office-nightmares:14:campaign'))}catch{return null}
 }

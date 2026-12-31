@@ -8,6 +8,13 @@ import * as prize from '../../docs/simulations/k27-rewards.mjs'
 import {byKey} from '../../docs/simulations/k25-collection.mjs'
 import {heroes} from '../../docs/simulations/k26-ulti.mjs'
 export {prize,byKey,heroes,over}
+// Reflection resolves after the hit. It can take down the boss even when
+// the last hero has already fallen. Only a surviving party earns a win.
+export function outcome(s){
+ if(!over(s))return 'active'
+ if(s.boss>0)return 'loss'
+ return s.life.some(hp=>hp>0)?'win':'draw'
+}
 export const names=heroes.map(x=>x.name)
 const initial=[0,1,2]
 const settings={echoCap:5,serumShift:1,bashBonus:3,aimCover:true,
@@ -28,10 +35,25 @@ export function context(run){
 export function advance(run){
  const r=run.reward
  if(!r?.prize||run.prize)throw Error('Chýba odmena')
- const ctx=rules(r.prize,r.team),team=nextTeam(r),max=team.party.map(i=>limit(team.pool[i]))
- max.forEach((v,i)=>ctx.a.life[i]=v)
- const s={...ctx.a.begin(1,keeperSeed(run.seed),team.party.map(i=>team.pool[i].hp)),loan:0}
- return {...run,s,team:r.team,prize:r.prize,max,reward:null,entry:structuredClone(s)}
+ return keeperStart({...run,team:r.team,prize:r.prize,reward:null},nextTeam(r).pool)
+}
+function keeperStart(run,pool){
+ const party=parties[run.team||0].map(i=>pool[i])
+ const next={...run,max:party.map(limit)}
+ const s={...context(next).a.begin(1,keeperSeed(run.seed),party.map(h=>h.hp)),loan:0}
+ return {...next,s,entry:structuredClone(s)}
+}
+export function retryRun(run,pool){
+ if(!run.s.b)return dealt(run.seed,run.rescue)
+ const e=run.entry
+ if(e?.b===1&&e.turn===1&&Number.isInteger(e.boss)&&e.boss>0&&
+  [e.life,e.hand,e.pile,e.discard,e.sh,e.fire].every(Array.isArray)&&
+  e.life.length===3&&e.life.every(hp=>Number.isInteger(hp)&&hp>0)&&e.hand.length)
+  return {...run,s:structuredClone(e),reward:null}
+ // Older saves can still carry the locked roster even without an entry.
+ // Rebuild its exact deal without charging the revival cost again.
+ if(!Array.isArray(pool))throw Error('Chýba uložená zostava pred súbojom s Keeperom.')
+ return keeperStart({...run,reward:null},pool)
 }
 function recovered(r){
  return victory(1,roster(),initial,r.before,r.unlocked?[34]:[])
@@ -64,7 +86,7 @@ function directReward(r){
  return {...chooseTeam(r,base),options:{base,ids,teams,preRescue:true}}
 }
 export function finish(run){
- if(run.s.boss||run.s.b||run.reward?.prize)return run
+ if(run.s.b||outcome(run.s)!=='win'||run.reward?.prize)return run
  if(!run.reward){
   const r=prize.open({seed:run.seed,won:true,hp:run.s.life})
   if(run.rescue==='Elixir')r.unlocked=true

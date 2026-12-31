@@ -1,12 +1,12 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Ďalší krok Q0.1](../BACKLOG.md#q0) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Ďalší krok Q0.2](../BACKLOG.md#q0) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
 ## Q0.1 · Obaja sú vyradení
 
-**P0, otvorené.** Keeper v 9. ťahu má 4 HP. Jediná živá Aegis má 1 HP a štít 9. Útok za 19 ju vyradí, odraz za 4 vyradí Keepera. [Uloženie](../v2/campaign/path.mjs) ponechá fázu `keeper` a `ready` prijme nulové zdravie celej zostavy. [Ovládač boja](../v2/live/campaign-controller.mjs) vyhodnocuje víťazstvo podľa zdravia bossa a v tomto stave neponúkne opakovanie. Zablokovanie vyplýva z kombinácie simulovaného stavu a logiky obrazovky.
+**P0 vo vydaní 21.0. Opravené vo vývojovej vetve.** Keeper v 9. ťahu má 4 HP. Jediná živá Aegis má 1 HP a štít 9. Útok za 19 ju vyradí, odraz za 4 vyradí Keepera. [Uloženie](../v2/campaign/path.mjs) ponechá fázu `keeper` a `ready` prijme nulové zdravie celej zostavy. [Ovládač boja](../v2/live/campaign-controller.mjs) vyhodnocuje víťazstvo podľa zdravia bossa a v tomto stave neponúkne opakovanie. Zablokovanie vyplýva z kombinácie simulovaného stavu a logiky obrazovky.
 
 **Dohoda.** Jednotne vyhodnotiť remízu, žiadna odmena ani ďalšia záchrana. Sprístupniť návrat k vstupu do boja aj zo starého chybného uloženia. Zachovať zostavu, odmenu z Hydry, rozdané karty, zdravie na vstupe a kampaň. Nezapisovať chybný koniec do oboch záloh. Zopakovať s oboma bossmi a po zavretí aplikácie. Overiť aj normálnu výhru, prehru, horenie a odraz.
 
@@ -40,6 +40,19 @@ console.log(st.phase, st.run.s.life, st.run.s.boss, p.ready(st))
 ```
 
 </details>
+
+### Kontrola opravy Q0.1
+
+Skript vyššie teraz na `v2-3d` vypíše `keeper [ 31, 27, 23 ] 136 true`. Konečný stav 0/0 zostáva viditeľný do opakovania, uloženie už obsahuje platný vstup do boja. Zostáva jedna záchrana aj jedna odmena. Žiadny nový film ani druhá odmena sa nespustia.
+
+| Kontrola | Výsledok na vývojovej vetve |
+|---|---|
+| [Pravidlá kampane](../v2/campaign/test.mjs) · `node v2/campaign/test.mjs` | Rozdanie 47 cez platné ťahy. Kontrolované konce proti obom bossom vrátane odrazu, horenia a bežnej prehry. Obnova z formátov 14 a 21, aj zo záložnej kópie. Všetkých 108 možností zostavy a odmeny sa obnovilo z údajov o tíme. |
+| [Dotykový test](../v2/campaign/test-draw-browser.cjs) · `node v2/campaign/test-draw-browser.cjs dist` | Chromium 158, Keeper 844 × 390, Hydra 800 × 360 s obmedzeným pohybom, Keeper 740 × 360 s náhradným vykresľovaním bez Canvasu. Opakovanie z bojiska aj menu, obnovenie stránky počas poslednej akcie a návrat zo starého uloženia. |
+| [Offline kontrola](../v2/campaign/test-worker.cjs) · `node v2/campaign/test-worker.cjs dist` | Lokálna zostava, 178 súborov, výpadok úložiska pri ukladaní filmov a čítanie častí videa. |
+| Porovnanie 500 rozdaní nižšie | S Absolútnou hodnotou II znovu vyšlo 397 výhier. V 68 z jej 103 prehier pomohla zmena na Validáciu dát II. |
+
+Pre skúšky s `dist` treba lokálnu zostavu so súkromnými podkladmi. Dotykový test používa Playwright a izolovaný profil, voliteľne `CHROMIUM_EXECUTABLE`. Pri Hydre vznikla remíza z pripravenej hraničnej situácie. Tieto skúšky nepokrývajú fyzický telefón ani nezávislý bod obnovy plánovaný v Q0.2.
 
 ## Východiskové hodnotenie
 

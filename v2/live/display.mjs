@@ -1,4 +1,4 @@
-import {explain,paintGuide,offerGuide} from './guide.mjs'
+import {explain,paintGuide,offerGuide,fallenBossLabel} from './guide.mjs'
 import {healthFrame,columns,vitality,bossInsignia} from './health.mjs'
 import {ribbon} from '../../docs/simulations/k27-cards.mjs'
 import {register} from './ambient.mjs'
@@ -86,7 +86,7 @@ function boss(g,s,a,hp,ward){
  const detail=v.fortify?'Štít 11':v.special==='signature'?v.force+' + 8 '+names[a.slots[s.signer]]:v.force+' → '+(v.target.length>1?'všetci':names[a.slots[v.target[0]]])
  g.save();poly([[1257,11],[1421,11],[1439,28],[1439,51],[1421,65],[1257,65]],vert(11,54,'#280910','#170510','#22090d'))
  if(hp>0){text(title,1344,25,22,'#fff2b0',165);text(detail,1344,51,22,'#fff2b0',165)}
- else text(s.b?'PORAZENÝ':'PORAZENÁ',1344,38,23,'#ffe599',167)
+ else text(fallenBossLabel(s),1344,38,23,'#ffe599',167)
  g.restore()
  if(s.fire.length)block(g,978,83,166,43,'Oheň  '+s.fire.join(' + '))
 }
@@ -151,9 +151,10 @@ export function display(make,Path,art,layers){
   backdrop(s)
   captions(v,ids);boss(v,s,a,hp,ward);bars(v,sort(s.life),sort(a.life),ids)
   const target=selectionTarget(ui)
-  guardUI(v,sort(s.sh),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
+  guardUI(v,order.map(i=>s.life[i]?s.sh[i]:0),sort(s.life).map(n=>n&&['team','ally'].includes(target)?1:0),group.custom?order.map(i=>feetAt(group,i)):null)
   const m=gauge(a,s)
-  meter(v,{...m,open:ult!==null},55,579,1.3)
+  if(s.life.some(Boolean))meter(v,{...m,open:ult!==null},55,579,1.3)
+  else block(v,55,579,220,96,'ULTI','Nedostupná')
   for(const [i,x] of [327,707,1132].entries())seal(v,ids[i],x,605,21,order[i]===ult?1:0)
   if(ult!==null&&m.mode==='ready'){
    const opts=m.choices.map(i=>({...preview(a,s,i),i:pos[i]}))

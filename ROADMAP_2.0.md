@@ -2,7 +2,7 @@
 
 ## Schválený plán z 31. 12. 2026
 
-**Začať [Q0.1](BACKLOG.md#q0).** Najbližší zásah rieši remízu s nulovými HP a záchranu rozbehnutej kampane. [Reprodukcia](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
+**Pokračovať [Q0.2](BACKLOG.md#q0).** Oprava remízy Q0.1 prešla kontrolou na vývojovej vetve. Teraz oddeliť bezpečnú pozíciu pred súbojom a pred potvrdením odmeny od priebežného ukladania. [Reprodukcia](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
 
 Nasadená ostáva súkromná [v21.0](docs/PWA_V21.md) cez druhú odmenu. Schválenie tohto plánu nemení klienta. Na vetve `v2-3d` platí poradie **Q0 → B1–B10 → Q1–Q14 → pokračovanie kampane**. Staršie poradia a zrušená 3D výroba sú historické.
 

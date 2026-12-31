@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · Q0.1 · Remíza a návrat do súboja
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-q0-1-592ac17b) · [Pôvodná chyba a kontrola opravy](docs/AUDIT_21.md#kontrola-opravy-q01) · [Aktívny backlog](BACKLOG.md#q0)
+
+**Vývojová vetva.** `outcome` v [pravidlách boja](v2/live/combat.mjs) rozlišuje prebiehajúci súboj, výhru, prehru a remízu. Pri remíze sa nespustí oslobodenie ani výber odmeny. Počas animácie zostáva na obrazovke posledný zásah, [uloženie](v2/campaign/path.mjs) už obsahuje počiatočnú pozíciu s `retry: 'draw'`. V ponuke je „Zopakovať súboj“. Po návrate sa príznak zruší. Pri Keeperovi sa použije `run.entry` alebo sa prvé rozdanie obnoví z už zaplatenej zostavy v `pool` a pôvodného semena. Ak chýbajú oba údaje, číta sa ďalšia kópia. Pri Hydre sa použije pôvodné semeno a prvá voľba záchrany.
+
+**Skúšky.** Na rozdaní 47 sa pred opravou ukladal Keeper s nulovým zdravím na oboch stranách. Po oprave má tím pri opakovaní 31, 27 a 23 HP a Keeper 136 HP. Prešli testy kampane vrátane obnovy 108 kombinácií, oboch bossov, starej pozície, odrazu a horenia. Kontrolné porovnanie 500 rozdaní vrátilo rovnaké počty výhier. Lokálna zostava prešla kontrolou offline súborov a dotykovými skúškami v Chromium. Fyzický Android ostáva na overenie. Hra nebola nasadená.
+
+**Ďalší krok [Q0.2](BACKLOG.md#q0).** Záloha `:backup` zatiaľ zrkadlí bežný zápis. Pred ďalšou úpravou overiť a zálohovať aktuálny koniec vetvy. Oddeliť bezpečný stav pred bojom a pred pridelením odmeny. Otestovať nedokončený zápis, návrat, staršie uloženia, jediné pridelenie odmeny aj zachovanie výsledkov Q0.1. Potom Q0.3 podľa [roadmapy](ROADMAP_2.0.md).
+
 ## 2026-12-31 · Schválený plán kvality a vyváženia
 
 **Rozsah zápisu.** Dokumentácia v `v2-3d`. [Hrateľný základ 8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe) · [záloha pred zápisom](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-plan-6297b616). Hra, nasadenie, profily a `main` bez zmien. Úlohy Q0, B a Q1–Q14 čakajú na realizáciu.
