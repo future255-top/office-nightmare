@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.1f · Prvý pokus proti Keeperovi
+
+[Východisko 26b053a1](https://github.com/future255-top/office-nightmare/commit/26b053a1182e69f2b080675b46cb0431f3c5150b) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-keeper-samples-26b053a1) · [Audit](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi)
+
+- V 1 800 prvých pokusoch s pôvodnou trojicou a Absolútnou hodnotou II vyhral expert 259 z 300, skúsený 236 a priemerný 67. V21 potvrdila 61 459 rozhodnutí proti Keeperovi.
+- Prešlo 96/96 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.1e · Šesť stratégií proti Keeperovi
 
 [Východisko cca20da2](https://github.com/future255-top/office-nightmare/commit/cca20da28b62153c8e469c174cc9ae6370573828) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-keeper-policy-cca20da2) · [Audit](docs/AUDIT_21.md#b81e--šesť-stratégií-proti-keeperovi)

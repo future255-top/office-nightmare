@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.1f · Prvý pokus proti Keeperovi
+
+V 1 800 prvých pokusoch s pôvodnou trojicou a Absolútnou hodnotou II vyhral expert 259 z 300, skúsený 236 a priemerný 67. V21 potvrdila 61 459 rozhodnutí proti Keeperovi. [Podrobnosti](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi)
+
+Prešlo 96/96 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B8.1e · Šesť stratégií proti Keeperovi
 
 Šesť stratégií z Hydry vie hrať proti Keeperovi vrátane výmen a Elixir. Kontrola zopakuje záznam od začiatku Hydry v kóde v21. [Podrobnosti](docs/AUDIT_21.md#b81e--šesť-stratégií-proti-keeperovi)

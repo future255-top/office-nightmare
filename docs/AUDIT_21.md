@@ -1907,6 +1907,29 @@ Na rozdaní 47 prešlo 48 priebehov šiestich stratégií pri štyroch zostavác
 
 Prešlo 93/93 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.1f · Prvý pokus proti Keeperovi
+
+V 1 800 prvých pokusoch s pôvodnou trojicou a Absolútnou hodnotou II vyhral expert 259 z 300, skúsený 236 a priemerný 67. V21 potvrdila 61 459 rozhodnutí proti Keeperovi.
+
+[Meranie](simulations/b8-paired/sample.mjs) · [Testy](simulations/b8-paired/sample.test.mjs) · [Výsledky a 15 dvojíc](simulations/b8-paired/strategies.json)
+
+Príkaz `node docs/simulations/b8-paired/sample.mjs --records` vypíše vstupy, verzie, rozhodnutia aj súhrny. Rovnaké čísla rozdaní ako pri Hydre. V každom rozdaní odohrá Hydru raz stratégia `average`, zachráni Elixir a ponechá trojicu Aegis, Chronos, Ember s Absolútnou hodnotou II. Každý štýl teda dostane tie isté HP aj karty. Meranie izoluje rozhodovanie proti Keeperovi bez opakovaní a fragmentov. Nepredstavuje úspešnosť skutočných hráčov ani celých kampaní.
+
+| Štýl | Výhry 1–100 | Výhry 10 001–10 200 | Výhry s celou trojicou z 300 | Použitie ulti z 300 |
+|---|---:|---:|---:|---:|
+| Začiatočník | 22 | 24 | 0 | 31 |
+| Útočník | 6 | 12 | 0 | 300 |
+| Obranca | 72 | 115 | 20 | 300 |
+| Priemerný | 28 | 39 | 2 | 300 |
+| Skúsený | 83 | 153 | 67 | 300 |
+| Expert | 91 | 168 | 83 | 300 |
+
+V prvej vzorke sa nezávislé sčítanie zhodlo na všetkých šiestich počtoch výhier a 20 710 krokoch. V druhej bolo 40 749 krokov. Bez remízy či nedokončeného boja. Z 300 dvojíc skúsený a expert vyhrali obaja 227-krát, len expert 32-krát, len skúsený deväťkrát a ani jeden 32-krát. Dĺžku a HP porovnávame len pri spoločných výhrach.
+
+**Rozdanie 10 pre B8.5.** V piatom ťahu minie expert poslednú energiu na Chybnú formulu. Nadčas sa zmení z 0/0/12 na 5/5/5. Prehrá v šiestom ťahu a Keeperovi zostane 1 HP. Pri ukončení ťahu namiesto kroku 22 a pokračovaní s tým istým expertom vyhrá v siedmom ťahu s 1 HP Chronosa. Obe vetvy overila v21. Alternatíva je iba kontrolný príklad mimo výsledkov.
+
+Prešlo 96/96 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
