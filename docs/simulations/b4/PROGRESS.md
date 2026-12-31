@@ -1,8 +1,28 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1j · Corporate Nightmare
+
+Na vetve `b4-bosses` má **10 z 10** bossov samostatný model a testy. [Corporate Nightmare](corporate.mjs) má v pracovnom návrhu 192 HP. Architekt si zapamätá posledného aktívneho hrdinu a pri ďalšom útoku sa drží svojho záznamu, aj keď zásah prevzal niekto iný.
+
+| Poradie a avízo | Fáza I · 97–192 HP | Fáza II · 1–96 HP |
+|---|---|---|
+| 1. Reorganizácia | 18 na posledného aktívneho | 21 na posledného aktívneho |
+| 2. Rastúce KPI so zvyšnou energiou | 14 na zaznamenaného hrdinu | 17 na zaznamenaného hrdinu |
+| 2. Rastúce KPI bez energie | 8 každému živému | 10 každému živému |
+| 3. Protokol nočnej mory | Štít aspoň 11 | Štít aspoň 14 |
+| Posledný termín · raz pri vstupe do finále | — | 24 na vybraného hrdinu alebo 10 každému živému |
+
+Tabuľka uvádza základné sily. Pri Rastúcich KPI bez energie stúpne sila **ďalších** útokov o 2, spolu najviac o 4. Pri Protokole Architekt neútočí. Ak v tomto ťahu stratí aspoň 18 HP vrátane horenia, nezíska nový štít a bonus KPI sa vynuluje.
+
+**Druhé dvere.** Po poklese na 96 HP alebo menej sa dokončí avizovaný ťah. Ak boj pokračuje, nasleduje Posledný termín. Hráč si vyberie, ako tím zadrží náraz, kým Ember prejde dverami. Potom začne nový cyklus Reorganizáciou. [Dva príklady s rovnakými kartami](PROGRESS_2.0.md#corporate) ukazujú, prečo môže väčšia celková strata HP zachrániť dvoch hrdinov.
+
+[Testy](corporate.test.mjs) overujú pravidlá modelu. Cieľ 20–35 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [kontrola a odovzdanie desiatich modelov](BACKLOG.md). Hlavný chat uzavrie B4.1 až po prevzatí a kontrole na spoločnej pracovnej kópii.
+
 ## 31. 12. 2026 · B4.1i · Hallucination Engine
 
-Na vetve `b4-bosses` je otestovaných **9 z 10** modelov. [Hallucination Engine](hallucination.mjs) má v pracovnom návrhu 176 HP. Pred prvým ťahom každého cyklu hráč porovná údaj na hodinách s jeho odrazom. Na kópii odraz zaostáva o sekundu. Po označení podvrhov dostane hráč vždy celú pôvodnú ruku.
+[Hallucination Engine](hallucination.mjs) má v pracovnom návrhu 176 HP. Pred prvým ťahom každého cyklu hráč porovná údaj na hodinách s jeho odrazom. Na kópii odraz zaostáva o sekundu. Po označení podvrhov dostane hráč vždy celú pôvodnú ruku.
 
 | Poradie a avízo | Fáza I · 89–176 HP | Fáza II · 1–88 HP |
 |---|---|---|

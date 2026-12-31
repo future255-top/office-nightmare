@@ -1,5 +1,59 @@
 # B4.1 · Záznamy o overení
 
+<a id="corporate"></a>
+
+## B4.1j · Corporate Nightmare · 31. 12. 2026
+
+Východisko na `b4-bosses` je [967d97d1b71fda163c39eb827c3410e4033b76a1](https://github.com/future255-top/office-nightmare/commit/967d97d1b71fda163c39eb827c3410e4033b76a1). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1j-967d97d1) s rovnakým SHA. Identifikátory všetkých 62 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** V [desiatom stretnutí 8A](../../8A_SCENAR_KAMPANE.md#10-the-corporate-nightmare) sa Architekt drží starého záznamu. [Model](corporate.mjs) využíva podpis a poslednú energiu od Keepera, prerušenie ochrany od Hydry a novú voľbu pri dverách. [Námety schopností](../../../BOSSES.md) rozvíja [cyklus s dvoma fázami](PROGRESS.md). V oboch možnostiach Chronos počká, kým Ember prejde. Rozhodnutie sa týka rozloženia nárazu v aktuálnej trojici. Nevyžaduje konkrétneho hrdinu v zostave.
+
+### Rozdanie 3 · Kedy sa oplatí stratiť viac HP
+
+[Kampaň](../../../v2/live/combat.mjs) cez `context({}).begin(3)` rozdá `w g p v a`. Chybná formula, Záložná kópia a Validácia dát na prvého hrdinu minú štyri energie. Oslabenie zníži zásah o 3. Štíty majú 13, 5 a 5 bodov. V modeli pri nulovom bonuse KPI náraz na prvého hrdinu spôsobí stratu 8 HP. Rozložený náraz odoberie druhému a tretiemu po 2 HP.
+
+| HP pred nárazom | HP po prevzatí prvým hrdinom | HP po rozložení na tím | Ako zachrániť všetkých |
+|---|---|---|---|
+| 8, 9, 9 | 0, 9, 9 | 8, 7, 7 | Rozložiť náraz |
+| 18, 2, 2 | 10, 2, 2 | 18, 0, 0 | Vybrať prvého hrdinu |
+
+Príklad druhého riadka z koreňa repozitára cez `node --input-type=module`. Pozícia pri dverách je kontrolný vstup. Oba výpočty používajú rovnaký stav pred útokom.
+
+```js
+import {start, resolve} from './docs/simulations/b4/corporate.mjs'
+const s = {...start([18, 2, 2]), turn: 7, finalTurn: 7, before: 96, boss: 96,
+  weak: true, sh: [13, 5, 5]}
+const guard = resolve(s, {cover: 0})
+const team = resolve(s, {cover: 'team'})
+console.log(guard.after.life.join(','), team.after.life.join(',')) // 10,2,2 18,0,0
+```
+
+### Ako odovzdať ťah
+
+1. Začať cez `start(life)`. Ďalej použiť `after`. Počas ťahu zachovať `before` z avíza a pri zmene zdravia aj `openingLife`. Do `boss` a `ward` dať aktuálne hodnoty po kartách. Na náhľad použiť `intent(state, effects)`, na výsledok `resolve(state, effects)`. Polia `record`, `kpi` a `finalTurn` prenáša model.
+2. **Reorganizácia.** Priebežne odovzdať do `effects.lastActor` živú pozíciu 0–2 posledného hrdinu, ktorý použil kartu alebo ulti. Pasívna schopnosť ani jednotlivé zásahy majiteľa nemenia. Ak nikto nekonal, rozhodujú najvyššie HP pri avíze, pri zhode skoršia živá pozícia. Architekt zapíše `record` pred prípadným presmerovaním. V rozdaní 3 je po poradí `a v` cieľom prvý hrdina so štítom 8 a stratí 10 HP. Pri `v a` zostáva štít na tom istom mieste, ale druhý hrdina stratí 18 HP.
+3. **Rastúce KPI.** Odovzdať zostatok energie `state.e` po všetkých úpravách. Pri kladnom zostatku Architekt opäť mieri na zaznamenaného hrdinu. Ak padol, vyberie živého podľa HP pri novom avíze. Pri nule útočí na všetkých živých a `nextKpi = min(4, kpi + 2)`. Aktuálny zásah ešte používa starú hodnotu. Zachovaná energia doterajší bonus nezníži. Po útoku záznam zanikne.
+4. **Protokol nočnej mory.** `missing` ukazuje, koľko chýba do straty 18 HP od avíza vrátane záverečnej dávky ohňa. Zásahy do štítu sa nepočítajú. Pri úspechu je `interrupted` pravdivé a KPI sa vynuluje. Existujúci štít zostane. Inak sa štít doplní na maximum zo zvyšku a `wardFloor` (11 alebo 14). Oslabenie ostane na ďalší útok. V rozdaní 4 Absolútna hodnota a Súčet hodnôt spolu zasiahnu nechráneného bossa za 8 + 10, presne na prerušenie.
+5. **Hranica 97 a 96 HP.** Avizovaný ťah sa dokončí podľa `before`. Po prekročení hranice v pokračujúcom boji vráti `scene` raz hodnotu `Druhé dvere`. `after.finalTurn` určí prvý ťah druhej fázy. Záznam hrdinu sa vymaže, štít a výsledný bonus KPI ostanú. Vstup do finále platí aj po horení alebo odraze. Pri okamžitej výhre, prehre či remíze sa už ďalší ťah ani medziscéna neplánujú.
+6. **Posledný termín.** Pri `turn === finalTurn` ukazuje náhľad bez voľby tímovú obranu. Ak `pending` platí, pred ukončením ťahu treba potvrdiť `effects.cover`. Hodnota `'team'` znamená 10 každému živému, číslo živej pozície znamená 24 na jedného. K sile sa pripočíta KPI a odčíta oslabenie. Smrteľná dávka ohňa voľbu aj úder zruší. Pri pokračovaní sa od nasledujúceho ťahu opakuje bežný cyklus od Reorganizácie.
+7. Pri každom samostatnom útoku môže živá pozícia v `effects.redirect` prevziať zásah. Pri plošnom útoku sa presmerovanie ignoruje. [Spoločný výpočet](turn.mjs) používa dávku `tick`, štíty `sh`, úplné bloky `perBlock` a limit odrazu `reflectCap`. Model podporuje silu oslabenia 3 alebo 4. Výstup `outcome` určuje výsledok boja, odmeny aj prehrávanie scén rieši volajúci.
+
+### Skúšky Corporate Nightmare
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 177 zo 177, z toho 19 pre Corporate Nightmare a 158 pre predchádzajúcich deväť bossov |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane siedmich trás, 108 variantov prvej odmeny a zostavy, oboch hrateľných bossov, obnovy a ukladania. |
+
+[Testy](corporate.test.mjs) zahŕňajú dva cykly pred dverami, jeden po nich a ukončenie boja. Osobitne preverili tri množiny kontrolných vstupov.
+
+- **595 priebehov** s prechodom v 1. až 12. ťahu. Pre každý termín sa vystriedali oba výsledky každého dovtedajšieho KPI a Protokolu. Rozdelenie straty 96 HP je umelé, aby sa presne trafila hranica.
+- **1 512 prípadov Rastúcich KPI** zahŕňa sedem neprázdnych zostáv živých pozícií, dve fázy, tri záznamy, štyri možnosti presmerovania, tri zostatky energie a tri hodnoty KPI.
+- **76 320 prípadov pri dverách** zahŕňa HP 0, 1, 10, 24 alebo 28 na každej pozícii. Pre 124 neprázdnych trojíc existuje 124 tímových a 300 jednotlivých volieb. Každá sa preverila so štyrmi možnosťami presmerovania, tromi bonusmi KPI, tromi úrovňami oslabenia a piatimi veľkosťami rovnakého štítu pre všetkých.
+
+Rozdania, majitelia kariet, ich cena a účinky pochádzajú z kampane. HP pri dverách sú skúšobné. Priebeh celej kampane s desiatimi bossmi, spoločná simulácia s B3, zrozumiteľnosť voľby pre hráčov aj [cieľ 20–35 % výhier na prvý pokus](../../BALANS_2.0.md#bossovia) zostávajú na overenie.
+
 <a id="hallucination"></a>
 
 ## B4.1i · Hallucination Engine · 31. 12. 2026

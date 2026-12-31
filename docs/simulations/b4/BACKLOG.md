@@ -10,7 +10,7 @@
 - [x] **B4.1g · Meeting Puppeteer** — [pracovný model](meeting.mjs), [testy](meeting.test.mjs) a [odovzdanie poradia a dostupných akcií](PROGRESS_2.0.md#meeting). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1h · Grand Auditor** — [pracovný model](auditor.mjs), [testy](auditor.test.mjs) a [odovzdanie histórie schopností a štítov](PROGRESS_2.0.md#auditor). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1i · Hallucination Engine** — [pracovný model](hallucination.mjs), [testy](hallucination.test.mjs) a [odovzdanie voľby podvrhov, odolnosti a ceny](PROGRESS_2.0.md#hallucination). Čísla čakajú na overenie obťažnosti.
-- [ ] **B4.1j · Corporate Nightmare** — posledný súboj podľa [8A](../../8A_SCENAR_KAMPANE.md#10-the-corporate-nightmare). Navrhnúť [kombináciu známych mechaník a finálne rozhodnutie](../../BALANS_2.0.md#bossovia). Zachovať `intent(state, effects)` a `resolve(state, effects)`. Overiť cyklus, ciele, protiopatrenia a hranice fáz. Číselné hodnoty označiť ako pracovný návrh.
+- [x] **B4.1j · Corporate Nightmare** — [pracovný model](corporate.mjs), [testy](corporate.test.mjs) a [odovzdanie záznamu cieľa, KPI a voľby pri Druhých dverách](PROGRESS_2.0.md#corporate). Čísla čakajú na overenie obťažnosti.
 - [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
 
 Poznámka pre Q6 a Q7 v [audite](../../AUDIT_21.md) zostáva otvorená. Pri poklese 39 → 21 HP sa ochrana preruší, ale text avíza stále uvádza štít 11. Zobrazenie sa v B4 nemení.
@@ -28,3 +28,5 @@ Pri Meeting Puppeteer zapojiť do spoločného simulátora zoznam hrateľných k
 Pri Grand Auditorovi zapojiť náhľad opakovania pred potvrdením karty a odovzdávať kľúč aktívnej schopnosti aj po výmene. Zmerať, ako často je možné ochrániť štíty tromi rôznymi akciami pri rôznych zostavách a po páde spojenca. Preveriť súbeh s úrovňou III, fragmentom Auditora a bonusmi kombinácií.
 
 Pri Hallucination Engine zapojiť voľbu pred hraním, výpočet ceny pred zaplatením a odolnosť pred štítom. Pri rovnakých rozdaniach porovnať úspešné, čiastočné a vynechané odhalenie. Overiť dostupnosť rôznych útokov, súbeh so zľavami a opakovaním dobratia. S hráčmi na telefóne preveriť čitateľnosť odrazu pri siedmich zobrazených kartách.
+
+Pri Corporate Nightmare zapojiť záznam posledného aktívneho hrdinu, zvyšnú energiu a voľbu obrany na začiatku druhej fázy. Pri rovnakých rozdaniach porovnať počet preživších aj zostávajúce HP. Overiť, či je prerušenie Protokolu dostupné rôznym zostavám po tretej kuchynke. Pri integrácii preveriť prechod cez hranicu fázy až na nulu jedinou akciou, aby príbeh nadviazal aj pri okamžitej výhre.

@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1j
+
+- [Corporate Nightmare](corporate.mjs) spája voľbu posledného aktívneho hrdinu, hospodárenie s energiou a prerušenie štítu. Pri Druhých dverách môže náraz zachytiť jeden hrdina alebo celý tím.
+- [19 testov](corporate.test.mjs) preveruje aj 595 priebehov prechodu do finále, 1 512 kombinácií pre Rastúce KPI a 76 320 prípadov obrany pri dverách. Pri smrteľnom horení náhľad už nevyžaduje voľbu.
+- [Príklady z rozdaní 3 a 4](PROGRESS_2.0.md#corporate) dokladajú účinok poradia kariet, štítov a prerušenia. Všetkých desať modelov má testy. Spoločná kontrola a meranie obťažnosti zostávajú otvorené.
+
 ## 31. 12. 2026 · B4.1i
 
 - [Hallucination Engine](hallucination.mjs) pridáva do skúšky rozpoznania kópie kariet, na jeden ťah sa učí odolávať opakovaným útokom a potom zdraží prvú bežnú kartu.
