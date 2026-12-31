@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.1b · Vstup ku Keeperovi
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-keeper-entry-63146f1) · [Východisko 63146f1](https://github.com/future255-top/office-nightmare/commit/63146f19fe6b3e73cabd980b8ab982f5975db239) · [Simulátor](docs/simulations/b7-keeper-entry.mjs) · [Testy](docs/simulations/b7-keeper-entry.test.mjs) · [Ako zopakovať výsledky](docs/AUDIT_21.md#zopakovanie-b71b)
+
+- [Záznam B7.1b](docs/BALANS_2.0.md#b71b) dopĺňa víťaznú postupnosť Hydry o verziu pravidiel, zostavu a kartu. Obnova HP a prenos pri návrate používajú K2.9. B3 kontroluje dostupnosť členov tímu. B4 určí prvý cieľ podľa zdravia po potvrdení odmeny.
+- Poradie ponúk zodpovedá v21. Pri miešaní sa zachová pozícia pôvodnej karty aj po výmene. Rozdania 47, 1027 a 1028 majú samostatné skúšky pre pôvodnú zostavu, vynútenú zmenu aj návrat dvoch zranených.
+- [Kontrola](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) preverila 19 359 vylepšení a 17 221 výmen vrátane opakovania z uloženého vstupu a z potvrdenej zostavy. Zhodných 36 580 vstupov. Znova prešlo 1 600 súbojov s Hydrou, 9/9 nových testov, 327/327 skúšok simulátora, 198/198 testov hry a tri kontroly v `node v2/campaign/test.mjs`.
+- Samostatná kópia s [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1b](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965) prešla 435/435 testami. Prvý boj sprístupní vlastníctvo fragmentu Hydry. Jeho vybavenie zostáva zamknuté až do výhry nad Keeperom. Pred prevzatím znova preveriť konečné SHA a obnovu odmien a fragmentov v jednej kampani. Žiadne nasadenie ani úpravy hry, balansu alebo grafiky.
+- **Ďalej v B7.1c** prehrať akcie pôvodnej trojice s kartou II proti Keeperovi. Začať rozdaním 47 a overiť súčasné vyradenie pri poslednej odpovedi. Potom rozšíriť porovnanie priebehu boja o výmeny kariet a Elixir. Na konci ťahu volať iba `resolveBossTurn`. B7.1 je otvorený.
+
 ## 2026-12-31 · B7.1a · Hydra od rozdania po výsledok
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-hydra-0bfa718) · [Východisko 0bfa718](https://github.com/future255-top/office-nightmare/commit/0bfa7186797966de87ef7e39ab93965ed4bc91e3) · [Simulátor](docs/simulations/b7-hydra.mjs) · [Testy](docs/simulations/b7-hydra.test.mjs) · [Ako zopakovať výsledky](docs/AUDIT_21.md#zopakovanie-b71a)

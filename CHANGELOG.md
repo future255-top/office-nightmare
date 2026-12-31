@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.1b · Príprava druhého súboja v simulátore
+
+- [Vstup ku Keeperovi](docs/simulations/b7-keeper-entry.mjs) obnoví zdravie po Hydre, zohľadní strop zranených, nutné náhrady a cenu návratu. Nová karta zachová pôvodné miesto v balíku.
+- [Kontrola s v21](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) pokryla 36 580 vstupov, oba spôsoby opakovania a zamietnutie chybných volieb. Žiadna zmena hráčskej verzie ani nasadenia.
+
 ## 2026-12-31 · B7.1a · Prehratie súboja s Hydrou v simulátore
 
 - [Simulátor](docs/simulations/b7-hydra.mjs) prehrá ľubovoľný začiatok súboja aj celý boj z rozhodnutí hráča. Zachová poradie kariet, dlh energie a odstráni karty padlých pred novým rozdaním.

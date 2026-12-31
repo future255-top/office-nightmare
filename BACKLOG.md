@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Najbližší krok [B5](#b5)** nadväzuje na [dokončený B4](CURRENT_STATE.md#stav-po-b4). [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B4](CURRENT_STATE.md#stav-po-b4) pokračujú [B5](#b5), [B6](#b6) a na `v2-3d` [B7.1c](#b7).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -65,7 +65,7 @@ Tretí chat na [b5-economy](https://github.com/future255-top/office-nightmare/tr
 
 **[Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy)**
 
-[Zadanie druhého chatu](docs/simulations/b6/README.md) na vetve `b6-fragments` má za sebou [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) s evidenciou prvých výhier. Nasleduje B6.1b pre vybavenie fragmentu po Keeperovi. Pracuje iba v `docs/simulations/b6/`. Medzičas a návrat z výziev do rozrobeného pokusu zostávajú v B5.3. B6 sa uzavrie až po overení a začlenení.
+[Zadanie druhého chatu](docs/simulations/b6/README.md) na vetve `b6-fragments` má za sebou [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) s evidenciou prvých výhier. [B6.1b](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965) sprístupňuje jeden slot po výhre nad Keeperom. Ďalej B6.1c pre účinky fragmentov Hydry a Keepera. Pracuje iba v `docs/simulations/b6/`. Medzičas a návrat z výziev do rozrobeného pokusu zostávajú v B5.3. B6 sa uzavrie až po overení a začlenení.
 
 - [ ] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
 - [ ] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.
@@ -74,7 +74,7 @@ Tretí chat na [b5-economy](https://github.com/future255-top/office-nightmare/tr
 
 **[Simulátor celej kampane](docs/BALANS_2.0.md#overovanie)**
 
-Hlavný chat dokončil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) pre základnú trojicu, deväť kariet a tri ulti. [Predbežná kontrola](docs/AUDIT_21.md#predbežný-súbeh-s-b5-a-b6) používa oddelené kópie B5 a B6. Ďalej B7.1b pre vstup ku Keeperovi, správne premiešanie, HP a stropy po zranení, odmenu a zmeny zostavy. Pri preberaní B5 a B6 previazať identifikátory kampane a preveriť prerušenie zápisu medzi odmenou a fragmentom.
+Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) a [B7.1b · vstup ku Keeperovi](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) vrátane zranení, odmeny, výmen a prvej ruky. **Ďalej B7.1c** pre akcie pôvodnej trojice s kartou II a súčasné vyradenie pri rozdaní 47. Potom overiť priebeh druhého boja aj s výmenami a Elixir. Pri preberaní B5 a B6 previazať identifikátory kampane a preveriť prerušenie zápisu medzi odmenou a fragmentom.
 
 - [ ] **B7.1** Nadviazať na existujúce pravidlá. Reprodukovať samostatné ťahy a oba boje v21.0 bez grafiky a profilu hráča. Pre [spoločný ťah](docs/simulations/b4-bridge.test.mjs) používať `resolveBossTurn`. Nepúšťať na rovnakom výsledku ďalší `endTurn`. Doplniť spracovanie kariet a osobitných akcií podľa [vstupov B4](docs/simulations/b4/ODOVZDANIE.md).
 - [ ] **B7.2** Simulovať celých desať bossov, sedem rôznych záchran a prenášanie všetkých stavov vrátane alternatívnych rozhodnutí po prehre.

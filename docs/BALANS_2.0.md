@@ -210,7 +210,29 @@ console.log(final.heroes.boss,final.heroes.team.map(h=>h.hp))
 JS
 ```
 
-`rules` má v tejto verzii hodnotu `B7.1a/hydra/v21/1`. Pri opakovaní staršieho záznamu zachovaj jeho uloženú verziu. Každá akcia obsahuje kľúč karty, `!0` až `!2` pre ulti alebo `end`. Druhý údaj je pozícia cieľa od nuly, predvolená je 0. Výpočet možno zastaviť po ľubovoľnej platnej akcii a pokračovať cez `stepHydra`. Na konci sa vracajú HP pred odmenou. Kampaň, úložisko a grafiku výpočet nemení. B7.1b má nadviazať Keeperom s počiatočnými HP a stropmi podľa zostavy. Závislosti od B5 a B6 zatiaľ overovať oddelene.
+`rules` má v tejto verzii hodnotu `B7.1a/hydra/v21/1`. Pri opakovaní staršieho záznamu zachovaj jeho uloženú verziu. Každá akcia obsahuje kľúč karty, `!0` až `!2` pre ulti alebo `end`. Druhý údaj je pozícia cieľa od nuly, predvolená je 0. Výpočet možno zastaviť po ľubovoľnej platnej akcii a pokračovať cez `stepHydra`. Na konci sa vracajú HP pred odmenou. Kampaň, úložisko a grafiku výpočet nemení. Na víťazstvo nadväzuje [vstup ku Keeperovi](#b71b).
+
+## B7.1b
+
+[Vstup ku Keeperovi](simulations/b7-keeper-entry.mjs) · [Porovnanie s kampaňou](AUDIT_21.md#b71b--vstup-ku-keeperovi)
+
+`prepareKeeper(hydra)` prehrá prvý súboj a po víťazstve vráti povolené zostavy a odmeny v poradí v21. Volanie `start(team,reward)` nad týmto výsledkom vždy vychádza z rovnakého víťazstva. Samostatný záznam pre `startKeeper` obsahuje verziu `B7.1b/keeper-entry/v21/1`, pôvodný záznam Hydry, usporiadanú trojicu a jednu odmenu.
+
+- Po obnove polovice chýbajúcich HP má zranený hrdina strop 75 % pôvodného maxima. Najprv využiť dostupnú náhradu. V režime v21 môže do boja nastúpiť len Elixir zo siedmich zachránených. Za každý nevyhnutný návrat sa pri potvrdení prerozdelia 4 HP. Opakovanie už zaplatený presun nezvyšuje.
+- Kartu môže získať iba účastník prvého súboja, ktorý ostal v zostave. Vylepšenie `{kind:'II',key:'v'}` ponechá kartu na jej mieste. Pri výmene `{kind:'NEW',key:'A',replace:'v'}` nesie rovnaká pozícia novú kartu úrovne I. Pole `deck` spája pôvodnú pozíciu s aktívnou kartou a úrovňou. Ruka a zvyšok balíka už obsahujú aktívne kľúče.
+- Príklad pre rozdanie 47 vráti HP 31/27/23, ruku `v d h r w` a prvý cieľ 0 (Aegis). Výpočet končí pred prvou akciou proti Keeperovi. Bodový obchod B5 a účinky fragmentov B6 ostávajú oddelené.
+
+```sh
+node --input-type=module <<'JS'
+import {rules as hydraRules} from './docs/simulations/b7-hydra.mjs'
+import {rules,startKeeper} from './docs/simulations/b7-keeper-entry.mjs'
+const moves='u p w end a d !1 end u p r g end a d p end u p r g end a'.split(' ').map(k=>[k])
+const hydra={rules:hydraRules,seed:47,rescue:'elixir',moves}
+const team=['aegis','chronos','ember']
+const entry=startKeeper({rules,hydra,team,reward:{kind:'II',key:'a'}})
+console.log(entry.first.opening.life,entry.first.heroes.hand,entry.announcement.target)
+JS
+```
 
 ## Overovanie
 

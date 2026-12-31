@@ -390,6 +390,38 @@ V dočasnej kópii pripojené len priečinky [B5.3b](https://github.com/future25
 3. Z B7 sa po výhre použijú HP pred liečením a zvolená záchrana. Preveria sa oba režimy B5, jedna voľba alebo dva body. V B6 sa potvrdí prvá výhra nad `hydra` až po prijatí výsledku v B5. Vzorka má jednu kampaň s číslom 1 a samostatným identifikátorom `campaign-1`. Náhľad a prehra sú bez fragmentu. Pri opakovaní už potvrdenej udalosti zostáva jediný fragment aj jediná odmena. Vo všetkých 3 000 variantoch zodpovedali HP obnove polovice chýbajúceho zdravia.
 4. Pri začlenení treba zopakovať testy s finálnymi vetvami, zjednotiť identifikátory kampane a overiť spoločnú obnovu pri prerušení zápisu. V tejto skúške sa používali samostatné stavy v pamäti.
 
+## B7.1b · Vstup ku Keeperovi
+
+[Simulátor](simulations/b7-keeper-entry.mjs) · [Porovnanie s kampaňou](simulations/b7-keeper-check.mjs) · [Testy](simulations/b7-keeper-entry.test.mjs) · [Príklad](BALANS_2.0.md#b71b)
+
+**31. 12. 2026.** Z rovnakého rozdania a rozhodnutí proti Hydre sme cez B7 aj cez kampaň v21 samostatne pripravili druhý boj. Pri 800 prehrách simulátor vstup zamietol. Po víťazstve sme pre každú skúšanú záchranu porovnali poradie všetkých povolených zostáv a volieb odmeny, HP vrátane rezervy, stropy zranených, presuny HP, úroveň a umiestnenie kariet, ruku, balík, stav generátora a prvý ohlásený útok. Pri každej voľbe sme pôvodný vstup preverili aj proti opakovaniu v21 z uloženého začiatku a zo staršej zostavy bez neho.
+
+| Vzorka Hydry | Výhry | Výhry so skúšanými záchranami | Zostavy | Karta II | Výmena | Vstupy |
+|---|---:|---:|---:|---:|---:|---:|
+| 1–500 · jedna záchrana na rozdanie, postupne všetkých sedem | 500 | 500 | 716 | 5 796 | 5 152 | 10 948 |
+| 1001–2000 · najviac dve akcie za ťah, všetkých sedem záchran po výhre | 200 | 1 400 | 1 635 | 13 563 | 12 069 | 25 632 |
+| **Spolu** | **700** | **1 900** | **2 351** | **19 359** | **17 221** | **36 580** |
+
+**Všetkých 36 580 vstupov sa zhodovalo.** Každý riadok ráta alternatívy po rovnakej výhre samostatne. Výsledok overuje prípravu boja. O obťažnosti Keepera ešte nevypovedá. Kontrola zachytila aj úmyselne pozmenený strop HP, poradie balíka, úroveň karty a cieľ.
+
+- **47.** Pri rozhodnutiach z `hydraSteps` a Absolútnej hodnote II má pôvodná trojica 31/27/23 HP. Stratégia `greedy` vedie pri rovnakom čísle k inému zdraviu. V oboch prípadoch ostáva ruka `v d h r w` a zvyšok `p u a g`. Aegis má v katalógu poradie `v d g`, pri miešaní sa používa `v g d`. Výmena mení len obsah jednej pozície.
+- **1027.** Po páde Chronosa ho Elixir musí nahradiť. Tím s 26/34/18 HP nič neprenáša. Keeper cieli na Elixir.
+- **1028.** Padli Aegis aj Ember. Bez hrateľnej náhrady dá Chronos zo 17 HP dvakrát po 4 HP, tím má 24/9/14 pri stropoch 36/32/21. S Elixir sa vracia iba jeden vyradený hrdina. Chronos aj Elixir prispejú po 2 HP. Podľa miesta náhrady vznikne 32/15/14 alebo 24/15/32.
+
+### Zopakovanie B7.1b
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-keeper-entry.test.mjs
+node docs/simulations/b7-keeper-check.mjs
+node docs/simulations/b7-hydra-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b4/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+**Súbeh na oddelenej kópii.** S [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1b](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965) prešlo 435/435 testov. Na záťažovej vzorke sme porovnali 25 632 možností jednej odmeny B5 so začiatkom B7 vrátane ID a úrovne každej karty podľa pôvodnej pozície. Samostatne overených 1 635 možností odloženia dvoch bodov v B5. V 1 400 prípadoch B6 po obnove odmietol druhý fragment za Hydru aj jeho vybavenie pred porážkou Keepera. Tieto doplnkové kontroly využívajú kópie z uvedených commitov. Centrálna vetva ešte neobsahuje B5 ani B6 ako spoločnú kampaň.
+
 ## Keeperova druhá fáza
 
 [Pravidlá](simulations/k15-rules.mjs) · [Obnovenie](../v2/live/keeper-phase.mjs) · [Skúšky](simulations/b4-phase.test.mjs) · [Dotyková kontrola](../v2/campaign/test-forecast-browser.cjs)

@@ -10,11 +10,17 @@
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
+### B7.1b · vstup ku Keeperovi
+
+[Príprava druhého boja](docs/simulations/b7-keeper-entry.mjs) nadväzuje na víťazstvo nad Hydrou. Prešlo [36 580 porovnaní](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) vrátane zranení, odmien, poradia kariet a obnovy. Ďalej B7.1c pre akcie v súboji s Keeperom a výsledok rozdania 47. B7.1 ostáva otvorený. Celkový počet splnených úloh je 12/51.
+
+Na dočasnej kópii s [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1b](https://github.com/future255-top/office-nightmare/commit/af3d7be80cb89c99003a28dbbd4117d077fb7965) prešlo 435 testov. Odovzdanie a spoločné uloženie kampane ešte čakajú na overenie. Oba chaty pokračujú na vlastných vetvách.
+
 ### B7.1a · prvý súboj
 
 [Samostatný simulátor Hydry](docs/simulations/b7-hydra.mjs) prehrá úsek aj celý súboj z verzie pravidiel, čísla rozdania, prvej voľby záchrany a akcií. [Kontrola](docs/AUDIT_21.md#b71a--prehratie-hydry) prešla v 1 600 súbojoch pri 53 387 rozhodnutiach. Opravené spotrebovanie dávok ohňa po smrteľnom priamom zásahu karty Súčet hodnôt. Hra aj nasadenie ostávajú bez zmeny.
 
-Pri kontrole so samostatnými vetvami [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) prešlo 418 testov. Oba bloky čakajú na odovzdanie. Ďalší krok hlavného chatu je B7.1b pre vstup ku Keeperovi vrátane zmien zostavy a zranení. B7.1 ostáva otvorený. Celkový počet splnených úloh je 12/51.
+Pri kontrole so samostatnými vetvami [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) prešlo 418 testov.
 
 ### Stav po B4
 

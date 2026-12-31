@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.1b · Od Hydry k prvému ťahu Keepera
+
+[Simulátor](docs/simulations/b7-keeper-entry.mjs) pripraví druhý boj z rozhodnutí hráča. Zohľadní zranenia, povinnú náhradu, jednorazový prenos HP aj kartu z Medzičasu. [Všetkých 36 580 vstupov](docs/AUDIT_21.md#b71b--vstup-ku-keeperovi) sa zhodovalo s v21 vrátane prvého cieľa a oboch ciest opakovania.
+
+Prebehla aj spoločná kontrola s B5 a B6 na oddelenej kópii. Hra aj živý balans sú bez zmeny. Nasleduje [B7.1c](BACKLOG.md#b7) pre akcie v druhom súboji.
+
 ## 2026-12-31 · B7.1a · Opakovateľný súboj s Hydrou
 
 [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) prešlo pri 1 600 súbojoch, 17 402 ťahoch a 53 387 rozhodnutiach. V simulátore je opravené odpálenie poslednej dávky pri smrteľnom priamom zásahu. Hráčske pravidlá a nasadenie zostávajú bez zmeny.
