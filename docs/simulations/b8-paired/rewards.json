@@ -1,0 +1,4601 @@
+{
+  "original": {
+    "format": "B8.2d/1",
+    "combat": [
+      "average",
+      "B8.1b/1"
+    ],
+    "team": [
+      "aegis",
+      "chronos",
+      "ember"
+    ],
+    "rescue": "elixir",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "variants": [
+      {
+        "reward": {
+          "kind": "II",
+          "key": "v"
+        },
+        "fights": 100,
+        "win": 33,
+        "loss": 67,
+        "draw": 0,
+        "turns": 858,
+        "actions": 3427,
+        "hp": 136,
+        "winTurns": 321,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "d"
+        },
+        "fights": 100,
+        "win": 24,
+        "loss": 76,
+        "draw": 0,
+        "turns": 810,
+        "actions": 3245,
+        "hp": 100,
+        "winTurns": 221,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "g"
+        },
+        "fights": 100,
+        "win": 28,
+        "loss": 72,
+        "draw": 0,
+        "turns": 896,
+        "actions": 3563,
+        "hp": 99,
+        "winTurns": 274,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "A",
+          "replace": "v"
+        },
+        "fights": 100,
+        "win": 65,
+        "loss": 35,
+        "draw": 0,
+        "turns": 912,
+        "actions": 3578,
+        "hp": 437,
+        "winTurns": 636,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "A",
+          "replace": "g"
+        },
+        "fights": 100,
+        "win": 84,
+        "loss": 16,
+        "draw": 0,
+        "turns": 902,
+        "actions": 3625,
+        "hp": 902,
+        "winTurns": 787,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "a"
+        },
+        "fights": 100,
+        "win": 28,
+        "loss": 72,
+        "draw": 0,
+        "turns": 841,
+        "actions": 3367,
+        "hp": 167,
+        "winTurns": 248,
+        "intact": 1,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "r"
+        },
+        "fights": 100,
+        "win": 13,
+        "loss": 87,
+        "draw": 0,
+        "turns": 852,
+        "actions": 3451,
+        "hp": 51,
+        "winTurns": 117,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "u"
+        },
+        "fights": 100,
+        "win": 28,
+        "loss": 72,
+        "draw": 0,
+        "turns": 836,
+        "actions": 3333,
+        "hp": 149,
+        "winTurns": 251,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "B",
+          "replace": "a"
+        },
+        "fights": 100,
+        "win": 5,
+        "loss": 95,
+        "draw": 0,
+        "turns": 795,
+        "actions": 2912,
+        "hp": 18,
+        "winTurns": 41,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "B",
+          "replace": "r"
+        },
+        "fights": 100,
+        "win": 10,
+        "loss": 90,
+        "draw": 0,
+        "turns": 741,
+        "actions": 2722,
+        "hp": 22,
+        "winTurns": 79,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "B",
+          "replace": "u"
+        },
+        "fights": 100,
+        "win": 12,
+        "loss": 88,
+        "draw": 0,
+        "turns": 847,
+        "actions": 3429,
+        "hp": 43,
+        "winTurns": 116,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "w"
+        },
+        "fights": 100,
+        "win": 21,
+        "loss": 79,
+        "draw": 0,
+        "turns": 861,
+        "actions": 3460,
+        "hp": 98,
+        "winTurns": 198,
+        "intact": 1,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "h"
+        },
+        "fights": 100,
+        "win": 11,
+        "loss": 89,
+        "draw": 0,
+        "turns": 843,
+        "actions": 3400,
+        "hp": 44,
+        "winTurns": 101,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "p"
+        },
+        "fights": 100,
+        "win": 14,
+        "loss": 86,
+        "draw": 0,
+        "turns": 801,
+        "actions": 3228,
+        "hp": 56,
+        "winTurns": 127,
+        "intact": 1,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "C",
+          "replace": "w"
+        },
+        "fights": 100,
+        "win": 12,
+        "loss": 88,
+        "draw": 0,
+        "turns": 761,
+        "actions": 3074,
+        "hp": 32,
+        "winTurns": 92,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "C",
+          "replace": "h"
+        },
+        "fights": 100,
+        "win": 19,
+        "loss": 81,
+        "draw": 0,
+        "turns": 860,
+        "actions": 3477,
+        "hp": 90,
+        "winTurns": 172,
+        "intact": 0,
+        "ultimate": 100
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "C",
+          "replace": "p"
+        },
+        "fights": 100,
+        "win": 22,
+        "loss": 78,
+        "draw": 0,
+        "turns": 883,
+        "actions": 3505,
+        "hp": 88,
+        "winTurns": 203,
+        "intact": 0,
+        "ultimate": 100
+      }
+    ],
+    "pairs": [
+      {
+        "slot": "v",
+        "replacement": "A",
+        "both": 30,
+        "leftOnly": 3,
+        "rightOnly": 35,
+        "neither": 32,
+        "rightMinusLeftTurns": 4,
+        "rightMinusLeftHp": 97,
+        "changed": [
+          {
+            "seed": 2,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 4,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 7,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 9,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 12,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 13,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 15,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 16,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 19,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 21,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 28,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 32,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 37,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 38,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 39,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 43,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 44,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 54,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 64,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 65,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 67,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 69,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 70,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 71,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 73,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 77,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 80,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 81,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 82,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 83,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 84,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 85,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 86,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 87,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 89,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 92,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 94,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 96,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "g",
+        "replacement": "A",
+        "both": 26,
+        "leftOnly": 2,
+        "rightOnly": 58,
+        "neither": 14,
+        "rightMinusLeftTurns": -16,
+        "rightMinusLeftHp": 227,
+        "changed": [
+          {
+            "seed": 1,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 2,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 5,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 6,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 7,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 9,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 14,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 19,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 20,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 21,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 25,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 26,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 27,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 28,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 29,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 31,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 32,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 34,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 35,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 36,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 37,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 43,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 45,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 46,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 47,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 50,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 51,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 53,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 56,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 57,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 58,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 59,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 60,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 62,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 63,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 67,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 68,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 69,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 71,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 72,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 73,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 75,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 78,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 79,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 82,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 83,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 84,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 85,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 86,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 87,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 88,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 89,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 90,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 91,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 92,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 95,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 96,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 97,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 99,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 100,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "a",
+        "replacement": "B",
+        "both": 2,
+        "leftOnly": 26,
+        "rightOnly": 3,
+        "neither": 69,
+        "rightMinusLeftTurns": 0,
+        "rightMinusLeftHp": -11,
+        "changed": [
+          {
+            "seed": 11,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 12,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 13,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 16,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 17,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 18,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 22,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 35,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 36,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 39,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 40,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 48,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 50,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 53,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 56,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 60,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 61,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 65,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 66,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 67,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 70,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 74,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 76,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 77,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 80,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 85,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 88,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 90,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 96,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "r",
+        "replacement": "B",
+        "both": 1,
+        "leftOnly": 12,
+        "rightOnly": 9,
+        "neither": 78,
+        "rightMinusLeftTurns": -1,
+        "rightMinusLeftHp": -5,
+        "changed": [
+          {
+            "seed": 2,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 7,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 11,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 13,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 17,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 19,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 25,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 37,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 38,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 40,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 50,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 52,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 53,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 66,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 69,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 70,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 77,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 85,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 90,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 97,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 99,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "u",
+        "replacement": "B",
+        "both": 7,
+        "leftOnly": 21,
+        "rightOnly": 5,
+        "neither": 67,
+        "rightMinusLeftTurns": 4,
+        "rightMinusLeftHp": -29,
+        "changed": [
+          {
+            "seed": 7,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 11,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 12,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 18,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 22,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 25,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 36,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 37,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 39,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 48,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 49,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 56,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 60,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 61,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 65,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 69,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 70,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 74,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 75,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 76,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 80,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 83,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 88,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 97,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 98,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      },
+      {
+        "slot": "w",
+        "replacement": "C",
+        "both": 3,
+        "leftOnly": 18,
+        "rightOnly": 9,
+        "neither": 70,
+        "rightMinusLeftTurns": -2,
+        "rightMinusLeftHp": -12,
+        "changed": [
+          {
+            "seed": 4,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 7,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 9,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 11,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 13,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 16,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 18,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 25,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 37,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 38,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 39,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 40,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 46,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 48,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 50,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 52,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 53,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 55,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 56,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 61,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 70,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 74,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 78,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 80,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 90,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 93,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 97,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      },
+      {
+        "slot": "h",
+        "replacement": "C",
+        "both": 7,
+        "leftOnly": 4,
+        "rightOnly": 12,
+        "neither": 77,
+        "rightMinusLeftTurns": 0,
+        "rightMinusLeftHp": 0,
+        "changed": [
+          {
+            "seed": 3,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 4,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 7,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 12,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 14,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 17,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 22,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 50,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 52,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 53,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 55,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 69,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 76,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 80,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 90,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 91,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "p",
+        "replacement": "C",
+        "both": 3,
+        "leftOnly": 11,
+        "rightOnly": 19,
+        "neither": 67,
+        "rightMinusLeftTurns": 0,
+        "rightMinusLeftHp": -2,
+        "changed": [
+          {
+            "seed": 9,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 11,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 12,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 14,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 15,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 18,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 25,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 29,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 34,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 37,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 40,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 46,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 48,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 52,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 53,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 54,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 55,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 56,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 65,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 66,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 70,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 71,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 79,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 84,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 86,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 88,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 92,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 94,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 96,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 97,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      }
+    ],
+    "histogram": {
+      "0": 4,
+      "1": 18,
+      "2": 13,
+      "3": 13,
+      "4": 15,
+      "5": 8,
+      "6": 6,
+      "7": 7,
+      "8": 4,
+      "9": 3,
+      "10": 3,
+      "11": 2,
+      "12": 2,
+      "13": 2
+    }
+  },
+  "independent": {
+    "format": "B8.2d/1",
+    "combat": [
+      "average",
+      "B8.1b/1"
+    ],
+    "team": [
+      "aegis",
+      "chronos",
+      "ember"
+    ],
+    "rescue": "elixir",
+    "seeds": [
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019,
+      10020,
+      10021,
+      10022,
+      10023,
+      10024,
+      10025,
+      10026,
+      10027,
+      10028,
+      10029,
+      10030,
+      10031,
+      10032,
+      10033,
+      10034,
+      10035,
+      10036,
+      10037,
+      10038,
+      10039,
+      10040,
+      10041,
+      10042,
+      10043,
+      10044,
+      10045,
+      10046,
+      10047,
+      10048,
+      10049,
+      10050,
+      10051,
+      10052,
+      10053,
+      10054,
+      10055,
+      10056,
+      10057,
+      10058,
+      10059,
+      10060,
+      10061,
+      10062,
+      10063,
+      10064,
+      10065,
+      10066,
+      10067,
+      10068,
+      10069,
+      10070,
+      10071,
+      10072,
+      10073,
+      10074,
+      10075,
+      10076,
+      10077,
+      10078,
+      10079,
+      10080,
+      10081,
+      10082,
+      10083,
+      10084,
+      10085,
+      10086,
+      10087,
+      10088,
+      10089,
+      10090,
+      10091,
+      10092,
+      10093,
+      10094,
+      10095,
+      10096,
+      10097,
+      10098,
+      10099,
+      10100,
+      10101,
+      10102,
+      10103,
+      10104,
+      10105,
+      10106,
+      10107,
+      10108,
+      10109,
+      10110,
+      10111,
+      10112,
+      10113,
+      10114,
+      10115,
+      10116,
+      10117,
+      10118,
+      10119,
+      10120,
+      10121,
+      10122,
+      10123,
+      10124,
+      10125,
+      10126,
+      10127,
+      10128,
+      10129,
+      10130,
+      10131,
+      10132,
+      10133,
+      10134,
+      10135,
+      10136,
+      10137,
+      10138,
+      10139,
+      10140,
+      10141,
+      10142,
+      10143,
+      10144,
+      10145,
+      10146,
+      10147,
+      10148,
+      10149,
+      10150,
+      10151,
+      10152,
+      10153,
+      10154,
+      10155,
+      10156,
+      10157,
+      10158,
+      10159,
+      10160,
+      10161,
+      10162,
+      10163,
+      10164,
+      10165,
+      10166,
+      10167,
+      10168,
+      10169,
+      10170,
+      10171,
+      10172,
+      10173,
+      10174,
+      10175,
+      10176,
+      10177,
+      10178,
+      10179,
+      10180,
+      10181,
+      10182,
+      10183,
+      10184,
+      10185,
+      10186,
+      10187,
+      10188,
+      10189,
+      10190,
+      10191,
+      10192,
+      10193,
+      10194,
+      10195,
+      10196,
+      10197,
+      10198,
+      10199,
+      10200
+    ],
+    "variants": [
+      {
+        "reward": {
+          "kind": "II",
+          "key": "v"
+        },
+        "fights": 200,
+        "win": 64,
+        "loss": 136,
+        "draw": 0,
+        "turns": 1723,
+        "actions": 6846,
+        "hp": 356,
+        "winTurns": 595,
+        "intact": 2,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "d"
+        },
+        "fights": 200,
+        "win": 48,
+        "loss": 152,
+        "draw": 0,
+        "turns": 1607,
+        "actions": 6419,
+        "hp": 187,
+        "winTurns": 422,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "g"
+        },
+        "fights": 200,
+        "win": 34,
+        "loss": 166,
+        "draw": 0,
+        "turns": 1710,
+        "actions": 6816,
+        "hp": 182,
+        "winTurns": 319,
+        "intact": 2,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "A",
+          "replace": "v"
+        },
+        "fights": 200,
+        "win": 119,
+        "loss": 81,
+        "draw": 0,
+        "turns": 1853,
+        "actions": 7209,
+        "hp": 787,
+        "winTurns": 1183,
+        "intact": 2,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "A",
+          "replace": "g"
+        },
+        "fights": 200,
+        "win": 161,
+        "loss": 39,
+        "draw": 0,
+        "turns": 1756,
+        "actions": 7100,
+        "hp": 1666,
+        "winTurns": 1481,
+        "intact": 2,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "a"
+        },
+        "fights": 200,
+        "win": 39,
+        "loss": 161,
+        "draw": 0,
+        "turns": 1611,
+        "actions": 6477,
+        "hp": 206,
+        "winTurns": 348,
+        "intact": 1,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "r"
+        },
+        "fights": 200,
+        "win": 26,
+        "loss": 174,
+        "draw": 0,
+        "turns": 1669,
+        "actions": 6728,
+        "hp": 115,
+        "winTurns": 240,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "u"
+        },
+        "fights": 200,
+        "win": 48,
+        "loss": 152,
+        "draw": 0,
+        "turns": 1600,
+        "actions": 6376,
+        "hp": 228,
+        "winTurns": 418,
+        "intact": 1,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "B",
+          "replace": "a"
+        },
+        "fights": 200,
+        "win": 14,
+        "loss": 186,
+        "draw": 0,
+        "turns": 1586,
+        "actions": 5781,
+        "hp": 50,
+        "winTurns": 122,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "B",
+          "replace": "r"
+        },
+        "fights": 200,
+        "win": 18,
+        "loss": 182,
+        "draw": 0,
+        "turns": 1396,
+        "actions": 5135,
+        "hp": 77,
+        "winTurns": 132,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "B",
+          "replace": "u"
+        },
+        "fights": 200,
+        "win": 14,
+        "loss": 186,
+        "draw": 0,
+        "turns": 1679,
+        "actions": 6795,
+        "hp": 82,
+        "winTurns": 135,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "w"
+        },
+        "fights": 200,
+        "win": 42,
+        "loss": 158,
+        "draw": 0,
+        "turns": 1691,
+        "actions": 6777,
+        "hp": 220,
+        "winTurns": 384,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "h"
+        },
+        "fights": 200,
+        "win": 23,
+        "loss": 177,
+        "draw": 0,
+        "turns": 1635,
+        "actions": 6569,
+        "hp": 112,
+        "winTurns": 210,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "II",
+          "key": "p"
+        },
+        "fights": 200,
+        "win": 33,
+        "loss": 167,
+        "draw": 0,
+        "turns": 1558,
+        "actions": 6238,
+        "hp": 154,
+        "winTurns": 289,
+        "intact": 2,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "C",
+          "replace": "w"
+        },
+        "fights": 200,
+        "win": 33,
+        "loss": 167,
+        "draw": 0,
+        "turns": 1511,
+        "actions": 6044,
+        "hp": 106,
+        "winTurns": 282,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "C",
+          "replace": "h"
+        },
+        "fights": 200,
+        "win": 36,
+        "loss": 164,
+        "draw": 0,
+        "turns": 1681,
+        "actions": 6771,
+        "hp": 125,
+        "winTurns": 341,
+        "intact": 0,
+        "ultimate": 200
+      },
+      {
+        "reward": {
+          "kind": "NEW",
+          "key": "C",
+          "replace": "p"
+        },
+        "fights": 200,
+        "win": 38,
+        "loss": 162,
+        "draw": 0,
+        "turns": 1730,
+        "actions": 6850,
+        "hp": 179,
+        "winTurns": 358,
+        "intact": 0,
+        "ultimate": 200
+      }
+    ],
+    "pairs": [
+      {
+        "slot": "v",
+        "replacement": "A",
+        "both": 54,
+        "leftOnly": 10,
+        "rightOnly": 65,
+        "neither": 71,
+        "rightMinusLeftTurns": -3,
+        "rightMinusLeftHp": 117,
+        "changed": [
+          {
+            "seed": 10004,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10006,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10009,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10011,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10013,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10014,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10015,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10017,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10019,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10020,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10028,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10029,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10030,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10032,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10033,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10038,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10042,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10044,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10050,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10052,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10053,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10056,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10058,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10060,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10061,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10062,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10067,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10068,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10069,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10073,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10074,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10075,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10081,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10089,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10096,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10097,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10099,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10101,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10102,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10104,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10105,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10109,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10111,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10112,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10119,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10121,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10123,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10129,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10130,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10132,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10137,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10138,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10140,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10141,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10142,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10145,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10146,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10151,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10157,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10162,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10163,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10164,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10170,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10172,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10176,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10177,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10180,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10181,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10182,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10193,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10195,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10196,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10199,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "g",
+        "replacement": "A",
+        "both": 31,
+        "leftOnly": 3,
+        "rightOnly": 130,
+        "neither": 36,
+        "rightMinusLeftTurns": -20,
+        "rightMinusLeftHp": 216,
+        "changed": [
+          {
+            "seed": 10001,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10002,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10003,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10008,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10010,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10011,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10012,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10013,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10014,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10015,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10016,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10018,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10022,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10023,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10024,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10028,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10029,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10030,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10031,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10033,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10034,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10035,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10036,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10037,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10038,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10039,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10040,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10041,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10042,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10043,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10044,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10046,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10047,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10050,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10051,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10055,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10058,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10060,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10061,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10062,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10064,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10065,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10068,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10072,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10073,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10075,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10081,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10084,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10085,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10086,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10087,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10088,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10089,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10090,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10092,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10093,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10094,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10095,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10096,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10097,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10098,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10099,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10101,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10103,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10106,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10108,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10109,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10110,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10112,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10114,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10115,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10117,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10118,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10119,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10120,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10121,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10123,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10124,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10125,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10126,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10128,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10129,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10130,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10132,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10134,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10135,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10136,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10137,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10138,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10139,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10140,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10141,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10144,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10145,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10146,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10147,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10148,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10149,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10151,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10152,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10153,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10154,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10155,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10156,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10157,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10160,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10161,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10162,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10163,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10164,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10166,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10170,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10171,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10174,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10175,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10176,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10177,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10178,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10179,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10180,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10181,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10182,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10183,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10184,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10185,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10187,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10188,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10189,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10195,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10196,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10199,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "a",
+        "replacement": "B",
+        "both": 7,
+        "leftOnly": 32,
+        "rightOnly": 7,
+        "neither": 154,
+        "rightMinusLeftTurns": -2,
+        "rightMinusLeftHp": -12,
+        "changed": [
+          {
+            "seed": 10004,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10008,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10016,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10018,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10024,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10025,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10030,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10035,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10049,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10054,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10065,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10070,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10076,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10078,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10079,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10082,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10094,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10102,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10105,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10110,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10116,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10120,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10129,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10130,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10134,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10139,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10140,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10147,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10149,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10152,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10157,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10167,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10171,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10175,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10176,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10193,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10200,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      },
+      {
+        "slot": "r",
+        "replacement": "B",
+        "both": 5,
+        "leftOnly": 21,
+        "rightOnly": 13,
+        "neither": 161,
+        "rightMinusLeftTurns": -7,
+        "rightMinusLeftHp": -18,
+        "changed": [
+          {
+            "seed": 10016,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10025,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10027,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10045,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10049,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10054,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10060,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10061,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10071,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10074,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10075,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10076,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10077,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10078,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10083,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10091,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10110,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10112,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10117,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10119,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10127,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10130,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10157,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10167,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10171,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10172,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10176,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10191,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10193,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10195,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10197,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10200,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      },
+      {
+        "slot": "u",
+        "replacement": "B",
+        "both": 9,
+        "leftOnly": 39,
+        "rightOnly": 5,
+        "neither": 147,
+        "rightMinusLeftTurns": 4,
+        "rightMinusLeftHp": 0,
+        "changed": [
+          {
+            "seed": 10003,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10008,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10011,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10012,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10019,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10024,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10027,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10035,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10049,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10052,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10055,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10060,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10070,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10075,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10077,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10078,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10079,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10101,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10102,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10105,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10111,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10116,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10117,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10120,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10124,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10127,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10132,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10134,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10140,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10144,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10147,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10148,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10157,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10167,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10176,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10179,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10180,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10191,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10195,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10197,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10198,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10200,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      },
+      {
+        "slot": "w",
+        "replacement": "C",
+        "both": 16,
+        "leftOnly": 26,
+        "rightOnly": 17,
+        "neither": 141,
+        "rightMinusLeftTurns": -6,
+        "rightMinusLeftHp": -29,
+        "changed": [
+          {
+            "seed": 10007,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10012,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10018,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10019,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10027,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10031,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10036,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10045,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10052,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10060,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10065,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10070,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10078,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10080,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10083,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10090,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10091,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10096,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10101,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10102,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10105,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10107,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10111,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10112,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10117,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10119,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10134,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10136,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10140,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10141,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10144,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10147,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10149,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10165,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10168,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10169,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10170,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10172,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10175,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10179,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10180,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10200,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      },
+      {
+        "slot": "h",
+        "replacement": "C",
+        "both": 12,
+        "leftOnly": 11,
+        "rightOnly": 24,
+        "neither": 153,
+        "rightMinusLeftTurns": 4,
+        "rightMinusLeftHp": -7,
+        "changed": [
+          {
+            "seed": 10001,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10011,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10017,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10019,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10021,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10022,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10024,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10027,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10029,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10030,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10042,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10052,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10054,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10064,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10074,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10077,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10091,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10102,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10105,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10110,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10111,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10119,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10120,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10130,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10134,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10147,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10148,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10168,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10169,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10171,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10179,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10192,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10194,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10195,
+            "upgrade": "win",
+            "swap": "loss"
+          }
+        ]
+      },
+      {
+        "slot": "p",
+        "replacement": "C",
+        "both": 13,
+        "leftOnly": 20,
+        "rightOnly": 25,
+        "neither": 142,
+        "rightMinusLeftTurns": 7,
+        "rightMinusLeftHp": -7,
+        "changed": [
+          {
+            "seed": 10003,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10008,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10019,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10021,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10033,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10035,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10042,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10044,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10048,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10049,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10060,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10063,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10064,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10065,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10067,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10079,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10083,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10084,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10085,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10087,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10100,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10103,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10107,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10115,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10120,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10126,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10128,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10129,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10134,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10137,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10138,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10140,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10141,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10148,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10151,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10168,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10169,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10172,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10179,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10180,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10188,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10194,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10195,
+            "upgrade": "win",
+            "swap": "loss"
+          },
+          {
+            "seed": 10199,
+            "upgrade": "loss",
+            "swap": "win"
+          },
+          {
+            "seed": 10200,
+            "upgrade": "loss",
+            "swap": "win"
+          }
+        ]
+      }
+    ],
+    "histogram": {
+      "0": 11,
+      "1": 32,
+      "2": 47,
+      "3": 26,
+      "4": 19,
+      "5": 11,
+      "6": 19,
+      "7": 9,
+      "8": 8,
+      "9": 2,
+      "10": 4,
+      "11": 2,
+      "12": 1,
+      "13": 5,
+      "14": 3,
+      "15": 1
+    }
+  }
+}

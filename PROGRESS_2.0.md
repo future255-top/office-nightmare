@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2d · Vplyv odmeny na súboj s Keeperom
+
+[Východisko 2b740185](https://github.com/future255-top/office-nightmare/commit/2b74018537c0c9fefa727c07a1abc78bf7435103) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-keeper-rewards-2b740185) · [Audit](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom)
+
+- Pri pôvodnej trojici a priemernej stratégii malo Zastupovanie namiesto Záložnej kópie 245 výhier z 300. Záložná kópia II ich mala 62. Výsledok platí pre túto zostavu a spôsob hrania.
+- Prešlo 941/941 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.1g · Experimentátor a striedanie Elixir
 
 [Východisko 4366d5d8](https://github.com/future255-top/office-nightmare/commit/4366d5d8cfebc0597e70c2844efb2001420f2f6e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-keeper-rotation-4366d5d8) · [Audit](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir)

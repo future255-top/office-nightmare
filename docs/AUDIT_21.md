@@ -1952,6 +1952,32 @@ Na rozdaní 47 vyhralo len striedanie Chronosa. V sedemnástom ťahu zostalo Eli
 
 Prešlo 98/98 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2d · Vplyv odmeny na súboj s Keeperom
+
+Pri pôvodnej trojici a priemernej stratégii malo Zastupovanie namiesto Záložnej kópie 245 výhier z 300. Záložná kópia II ich mala 62. Výsledok platí pre túto zostavu a spôsob hrania.
+
+[Meranie](simulations/b8-paired/rewards.mjs) · [Test](simulations/b8-paired/rewards.test.mjs) · [Výsledky vrátane zmien po jednotlivých rozdaniach](simulations/b8-paired/rewards.json)
+
+`node docs/simulations/b8-paired/rewards.mjs --records` preverí 17 možností na každom z 300 rozdaní. Pôvodná trojica, `average` v oboch bojoch, záchrana Elixir. V rámci jednej dvojice ostáva rovnaké zdravie, poradie kariet a miesto v sade. Zmení sa iba voľba medzi vylepšením II a výmenou. Výhry odrážajú aj to, ako stratégia kartu používa.
+
+| Pôvodná karta | Výhry II | Náhrada | Výhry po výmene | Výhry získané výmenou | Výhry stratené výmenou |
+|---|---:|---|---:|---:|---:|
+| Validácia dát | 97 | Zastupovanie | 184 | 100 | 13 |
+| Úder štítom | 72 | výmena nedostupná | — | — | — |
+| Záložná kópia | 62 | Zastupovanie | 245 | 188 | 5 |
+| Absolútna hodnota | 67 | Časová ozvena | 19 | 10 | 58 |
+| Požičaný čas | 39 | Časová ozvena | 28 | 22 | 33 |
+| Súčet hodnôt | 76 | Časová ozvena | 26 | 10 | 60 |
+| Chybná formula | 63 | Krycí oheň | 45 | 26 | 44 |
+| Prehriatie | 34 | Krycí oheň | 55 | 36 | 15 |
+| Tepelná poistka | 47 | Krycí oheň | 60 | 44 | 31 |
+
+Na rozdaniach 34, 78, 10 132, 10 141 a 10 192 vyhrala Záložná kópia II a jej náhrada prehrala. Pri 15 rozdaniach stratégia prehrala so všetkými 17 odmenami. Iná stratégia či zostava môže uspieť. Na diskusiu B8.5 ostáva synergia Zastupovania s cielením Keepera.
+
+V21 preverila 167 727 krokov v 5 100 bojoch. Výsledky 1 700 bojov prvej vzorky potvrdilo aj samostatné sčítanie. Kontrolné vstupy s rovnakou odmenou sa opakujú medzi B8.1f, B8.1g a B8.2d. Počty týchto meraní preto nesčítavať ako unikátne boje.
+
+Prešlo 941/941 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

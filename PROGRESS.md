@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.2d · Vplyv odmeny na súboj s Keeperom
+
+Pri pôvodnej trojici a priemernej stratégii malo Zastupovanie namiesto Záložnej kópie 245 výhier z 300. Záložná kópia II ich mala 62. Výsledok platí pre túto zostavu a spôsob hrania. [Podrobnosti](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom)
+
+Prešlo 941/941 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B8.1g · Experimentátor a striedanie Elixir
 
 Pri vopred určenej rotácii mala Elixir 125 výhier z 300. Pôvodný tím s rovnakou odmenou vyhral 71-krát. Obe strany ovládala priemerná stratégia. [Podrobnosti](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir)
