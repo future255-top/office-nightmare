@@ -100,17 +100,24 @@ function firstShield(heroes, previous, key, parts) {
 
 // Only write to the newly resolved step. The extra three points do not
 // trigger another card, passive, block or reflection.
-function boostShield(step, previous, key, parts) {
-  const {heroes, fragment} = step
-  if (fragment.id !== 'dashboard' || fragment.triggeredAt !== null) return step
+function boostShield(heroes, fragment, previous, key, parts) {
+  if (fragment?.id !== 'dashboard' || fragment.triggeredAt !== null) return null
   const target = firstShield(heroes, previous, key, parts)
-  if (!target) return step
+  if (!target) return null
   const bonus = 3
   if (!Number.isSafeInteger(target.shield + bonus)) throw new RangeError('Invalid shield total')
   target.shield += bonus
   fragment.triggeredAt = heroes.turn
-  step.activation = {id: fragment.id, turn: heroes.turn, target: target.id, shield: bonus}
-  return step
+  return {id: fragment.id, turn: heroes.turn, target: target.id, shield: bonus}
+}
+
+// B3 clears the old shields before granting Aegis her new turn-start shield.
+// Terminal impacts have no next turn, even if a hero retained protection.
+function boostTurnStart({heroes, opening}, fragment) {
+  if (!opening) return null
+  const activation = boostShield(heroes, fragment)
+  if (activation) opening.sh = heroes.team.map(h => h.shield)
+  return activation
 }
 
 // B6.1f · Only a direct attack that spent ward qualifies. A card may
@@ -195,7 +202,8 @@ function afterAction(battle, heroes, key, parts) {
     step.fragment.triggeredAt = event.turn
     step.activation = {...event, damage}
   }
-  return boostShield(step, battle.heroes, key, parts)
+  step.activation ??= boostShield(heroes, step.fragment, battle.heroes, key, parts)
+  return step
 }
 
 // As in B3, keep the input for a preview and recompute on confirmation.
@@ -558,12 +566,7 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
   if (fragment.id === 'auditor') {
     battleAfter.fragment.actions = step.opening ? [] : structuredClone(fragment.actions)
   }
-  // B3 clears old shields before granting Aegis her new turn-start shield.
-  // Never count leftover protection on a terminal impact as a new shield.
-  if (step.opening && fragment.id === 'dashboard') {
-    boostShield(battleAfter)
-    if (battleAfter.activation) step.opening.sh = step.heroes.team.map(h => h.shield)
-  }
+  battleAfter.activation ??= boostTurnStart(step, battleAfter.fragment)
   return battleAfter
 }
 
@@ -590,7 +593,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m · Compare the empty, Hydra, Keeper and paired variants. The simulator
+// B6.1m–n · Compare all subsets of Hydra, Keeper and Dashboard. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -599,7 +602,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => id !== 'keeper' && id !== 'hydra')) {
+  if (selected.some(id => !['hydra', 'keeper', 'dashboard'].includes(id))) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -613,9 +616,21 @@ export function beginLoadoutBattle(setup, party, options) {
   return {heroes, state: {...identity, turn: heroes.turn, fragments}, activations}
 }
 
+function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result}) {
+  if (id === 'keeper') return used === 1
+  const recorded = Number.isSafeInteger(used) && used > 0
+  if (id === 'dashboard') return used === null || (recorded && used <= state.turn)
+  // Hydra fires on the first complete block with combat still active.
+  // A lethal counter leaves B3 on the impact turn.
+  if (used === null) return !(result?.outcome === 'active' && result.fullBlocks > 0)
+  if (recorded && used < state.turn) return true
+  return used === state.turn && heroes.boss === 0 && opening === null &&
+    result?.outcome === 'win' && result.fullBlocks > 0
+}
+
 function checkLoadoutBattle(setup, battle) {
   const {selected, campaignId, capacity, battleId, bossId} = checkedSetup(setup)
-  const {state, heroes, opening, result} = battle ?? {}
+  const {state, heroes, opening, activations = []} = battle ?? {}
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId ||
       state.bossId !== bossId || state.capacity !== capacity ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
@@ -631,14 +646,13 @@ function checkLoadoutBattle(setup, battle) {
   for (const [i, id] of selected.entries()) {
     const fragment = state.fragments[i]
     if (fragment?.id !== id) throw new RangeError('Mismatched loadout fragment')
-    const used = fragment.triggeredAt
-    // A lethal Hydra counter leaves B3 on the impact turn.
-    const lethal = used === state.turn && heroes.boss === 0 && opening === null &&
-      result?.outcome === 'win' && result.fullBlocks > 0
-    const pending = used === null && !(result?.outcome === 'active' && result.fullBlocks > 0)
-    const valid = id === 'keeper' ? used === 1 :
-      pending || (Number.isSafeInteger(used) && used > 0 && used < state.turn) || lethal
-    if (!valid) throw new RangeError('Invalid loadout trigger history')
+    if (!validTrigger(fragment, battle)) throw new RangeError('Invalid loadout trigger history')
+  }
+  // Reports may be omitted on restore, but cannot contradict the saved triggers.
+  if (!Array.isArray(activations) || activations.some(event =>
+    !Number.isSafeInteger(event?.turn) ||
+    !state.fragments.some(f => f.id === event.id && f.triggeredAt === event.turn))) {
+    throw new RangeError('Conflicting loadout activation')
   }
 }
 
@@ -647,18 +661,21 @@ export function restoreLoadoutBattle(setup, saved) {
   return structuredClone(saved)
 }
 
-// These two fragments have no card or ultimate triggers. Keep the announced
-// opening while B3 resolves the action once, including all hero passives.
-function actionStep(battle, heroes) {
+// Preserve the announced opening. Inspect only the resolved action including
+// all hero passives, using the same target priority as a single Dashboard.
+function actionStep(battle, heroes, key, parts) {
   const step = {heroes, state: structuredClone(battle.state), activations: []}
   if (battle.opening) step.opening = structuredClone(battle.opening)
+  const dashboard = step.state.fragments.find(f => f.id === 'dashboard')
+  const event = boostShield(heroes, dashboard, battle.heroes, key, parts)
+  if (event) step.activations.push(event)
   return step
 }
 
 export function resolveLoadoutCard(setup, battle, key, parts) {
   checkLoadoutBattle(setup, battle)
   if (!Array.isArray(parts)) throw new RangeError('Expected ordered card effects')
-  return actionStep(battle, resolveCard(battle.heroes, key, parts))
+  return actionStep(battle, resolveCard(battle.heroes, key, parts), key, parts)
 }
 
 export function resolveLoadoutUltimate(setup, battle, id) {
@@ -675,5 +692,9 @@ export function resolveLoadoutTurn(setup, battle, model, opening, effects, next)
   for (const event of step.activations) {
     state.fragments.find(f => f.id === event.id).triggeredAt = event.turn
   }
+  // Hydra can fire on impact, then Dashboard on the next turn in the same step.
+  const dashboard = state.fragments.find(f => f.id === 'dashboard')
+  const bonus = boostTurnStart(step, dashboard)
+  if (bonus) step.activations.push(bonus)
   return {...step, state}
 }

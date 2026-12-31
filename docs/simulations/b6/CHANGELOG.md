@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1n
+
+- [Dashboard](effects.mjs) posilňuje prvý získaný štít aj vo dvojici a trojici s Hydrou a Keeperom. Výber cieľa je spoločný s pôvodným jedným slotom.
+- Pri jednom vyhodnotení môže Hydra odpovedať na blok a Dashboard následne posilniť nový štít Aegis. Záznam zachová obe udalosti s príslušnými ťahmi. Pri obnove sa odmietne rozpor medzi oznámenou aktiváciou a jej uloženým časom.
+- [Dvanásť nových testov](trio.test.mjs) a [kontroly podporovaných kombinácií](loadout.test.mjs) pokrývajú prvú trojicu. [Porovnanie pre B7](PROGRESS_2.0.md) sa týka simulátora. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1m
 
 - [Spoločný boj Hydry a Keepera](effects.mjs) používa rovnaké pravidlá štartu a odpovede bossa ako pôvodný jeden slot. Uložený stav rozlišuje kampaň, pokus, výber a ťah použitia každého fragmentu.
