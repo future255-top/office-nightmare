@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po overení Elixir na všetkých troch miestach proti Keeperovi pokračovať [B7.1f](#b7) na `v2-3d`. Samostatne bežia [B6](#b6) a príprava [dávok B8](docs/simulations/b8-batches/README.md).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po overení Elixir na všetkých troch miestach proti Keeperovi pokračovať [B7.1f](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) sú prevzaté. Oddelené vetvy majú [B6](#b6) a [B8.2b](docs/simulations/b8-card-usage/README.md).** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -65,7 +65,7 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy)**
 
-[Druhý chat](docs/simulations/b6/README.md) pracuje na `b6-fragments` iba v `docs/simulations/b6/`. Vo verzii [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) majú pracovný účinok všetky fragmenty (10/10). V [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) sú overené kombinácie fragmentov Hydry a Keepera. Ďalšie kombinácie, výzvy a prevzatie ostávajú otvorené. Následne preveriť spoločnú obnovu s B5 a B7.
+[Druhý chat](docs/simulations/b6/README.md) pracuje na `b6-fragments` iba v `docs/simulations/b6/`. Vo verzii [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) majú pracovný účinok všetky fragmenty (10/10). V [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) sú overené kombinácie fragmentov Hydry a Keepera. V [B6.1n](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6) pribudol Dashboard. Ďalšie kombinácie, výzvy a prevzatie ostávajú otvorené. Následne preveriť spoločnú obnovu s B5 a B7.
 
 - [ ] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
 - [ ] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.
@@ -83,7 +83,7 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
-[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Na 100 rozdaniach sme porovnali šesť stratégií. Tretí chat má pridelené [dávky simulácií](docs/simulations/b8-batches/README.md) na `b8-batches` iba v `docs/simulations/b8-batches/`. [D1](https://github.com/future255-top/office-nightmare/commit/d6a0e11bb53d41c97a7b7f53f50db5bbb7c87e87) rozdeľuje výpočet v pamäti. [D2](https://github.com/future255-top/office-nightmare/commit/4aceeaff2cf716304cc968afeb54f6e488f7c1e4) pridáva obnovu po prerušení. Ďalej D3 pre overenie súhrnu a odovzdanie. Tieto kroky patria pod existujúce dve úlohy. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
+[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru) sú prevzaté. Na 100 rozdaniach sme porovnali šesť stratégií. [D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) boli prevzaté. Overené rozdelenie, obnova aj samostatný súhrn vrátane zhody jednotlivých rozhodnutí. **B8.2b** má tretí chat na vetve `b8-card-usage`, iba v `docs/simulations/b8-card-usage/`. Podľa [zadania](docs/simulations/b8-card-usage/README.md) rozlíši príležitosti a použitie deviatich kariet a troch ulti v jednom boji (U1), v dávkach (U2) a v ďalšej vzorke (U3). Výsledky budú podkladom pre [B9](#b9). Obe úlohy B8 ostávajú otvorené. Experimentátor, ďalší bossovia, odmeny, zranenia a celý priechod čakajú na zapojenie B6 a B7.
 
 - [ ] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
 - [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania.

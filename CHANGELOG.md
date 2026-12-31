@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · D1 až D3 · Obnoviteľné dávky v simulátore
+
+- [Simulácie Hydry](docs/simulations/b8-batches/ODOVZDANIE.md) možno rozdeliť, skontrolovať a po prerušení obnoviť. Súhrn ráta každé rozdanie raz a odlišuje nedokončený boj od prehry a remízy.
+- [Kontrola prevzatia](docs/AUDIT_21.md#prevzatie-dávok-b8) porovnáva aj jednotlivé rozhodnutia s pôvodným B8. Živý balans, klient a nasadenie bez zmien.
+
 ## 2026-12-31 · B7.1e · Liečenie proti Keeperovi v simulátore
 
 - [Tri zostavy s Elixir](docs/BALANS_2.0.md#b71e) podporujú Prenos zostatku, Delenú dávku, Dvojité sérum, pasívnu schopnosť Druhá dávka aj ulti Núdzová obnova. Pri liečení platia limity zranených. Vyradený hrdina nemôže byť cieľom.

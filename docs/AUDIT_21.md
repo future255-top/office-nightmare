@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Ďalší krok B7.1f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Ďalší krok B7.1f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -648,7 +648,52 @@ V oboch verziách prešlo 31/31 skúšok B8 aj tri kontroly kampane vrátane Q0.
 
 Pri audite sme navyše jednotlivo zmenili HP, odstránili poslednú akciu, zamenili údaje v páre, pridali kontrolné rozdanie do dávky, obrátili počty HP a zmenili verziu stratégie. Všetkých šesť chybných vstupov kontrola odmietla. Výpisy aj upravené vstupy zostali mimo repozitára.
 
-**Ďalej.** [Delenie a obnova dávok](simulations/b8-batches/README.md) môže prebiehať samostatne. B8.1 a B8.2 ostávajú otvorené do zapojenia B6 a B7 a overenia zvyšku kampane. Bez zásahu do hry, balansu alebo nasadenia.
+**Nadväzujúca práca.** [Delenie a obnova dávok](#prevzatie-dávok-b8) prešli samostatným auditom. B8.1 a B8.2 ostávajú otvorené do zapojenia B6 a B7 a overenia zvyšku kampane. Bez zásahu do hry, balansu alebo nasadenia.
+
+## Prevzatie dávok B8
+
+[Odovzdanie D1 až D3](simulations/b8-batches/ODOVZDANIE.md) · [Nezávislá skúška](simulations/b8-batches-audit.mjs) · [Pôvodné B8](#prevzatie-b8-pre-hydru) · [Ďalší krok](simulations/b8-card-usage/README.md)
+
+**31. 12. 2026.** Vetva `b8-batches` obsahuje od spoločného predka [47585eb](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd) tri vlastné commity. Každý z nich menil iba pridelený priečinok. Odovzdanie pridal posledný commit [7ea9e45](https://github.com/future255-top/office-nightmare/commit/7ea9e455009503a9dcae379607b1c98763eb8bde). Na vetve `v2-3d` pribudli medzitým B7.1d a B7.1e po [d34599e](https://github.com/future255-top/office-nightmare/commit/d34599e693950f2c989bd8a5670251fd85a7169d). Vstupný README bol zhodný. Všetkých 14 súborov vrátane miestnych záznamov preberáme bez úprav. Stav prevzatia vedú centrálne dokumenty.
+
+| Kontrola | Odovzdaná vetva | Po spojení s B7.1e |
+|---|---:|---:|
+| Testy D1 až D3 | 29/29 | 29/29 |
+| Spoločný simulátor vrátane dávok | 499/499 | 523/523 |
+| Kampaň, Q0.1 a Q0.2 | 3/3 | 3/3 |
+
+Na spoločnej verzii prešlo aj 198/198 testov hry. Na dočasnej kópii so samostatným [B6.1n](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6) prešlo 694/694 testov simulátora vrátane spoločného základu. Zmeny druhého chatu zatiaľ ostávajú na jeho vetve.
+
+### Čo sme overili
+
+- **Rozhodnutia.** Na 1–100 sme pôvodný výpočet spustili v obrátenom poradí stratégií. Porovnali sme každé rozhodnutie vrátane cieľa, výsledku a počítadiel plánovania. Všetkých 600 obnovených bojov (13 301 akcií) sa zhodovalo. V kampani v21 sme z rozhodnutí overili aj výsledok a samostatne 36 kontrolných bojov (889 akcií). Expert na rozdaní 47 skončil po šiestich ťahoch s 33/21/17 HP.
+- **Prerušenie.** Zo 15 častí sme vopred potvrdili 99–100, 1–7, 43–49 a 64–70 vrátane opakovaného importu. Obnova od konca našla štyri hotové časti a vypočítala zvyšných jedenásť. Pri ďalšom spustení načítala všetkých 15. Dva samostatné procesy zapisujúce do jedného nového dočasného priečinka dosiahli zhodný výstup s jedným potvrdeným súborom na časť. Samotný výpočet môže prebehnúť viackrát.
+- **Súhrn.** Rozdelený výpočet, obnova aj priamy B8 vydali rovnaký výstup. Z 1 500 párov malo 315 rovnakú dĺžku. Rýchlejší tím mal 371-krát menej HP, 29-krát rovnako a 785-krát viac. Ďalších 150 syntetických porovnaní s miešaným poradím častí, výhrami, prehrami, remízami a nedokončenými výsledkami sa zhodovalo s pôvodným výpočtom. Umelé výsledky sme vložili len do skúšky súhrnu. D2 ich na disk nedostal.
+
+### Meranie výkonu po prevzatí
+
+Rozdania 10 001–10 200, šesť stratégií, 1 200 súbojov na prechod. Mediány z troch samostatných procesov na režim a veľkosť podľa [postupu merania](simulations/b8-batches/ODOVZDANIE.md#čas-a-pamäť). Vo všetkých 12 prípadoch sa kontrolný súčet súhrnu zhodoval s priamym B8 aj odovzdanou hodnotou.
+
+| Rozdaní v časti | Častí | Nový výpočet | Úplná obnova | Medián špičky RSS pri výpočte / obnove |
+|---:|---:|---:|---:|---:|
+| 7 | 29 | 5,664 s | 0,327 s | 85,79 / 66,46 MiB |
+| 37 | 6 | 5,470 s | 0,333 s | 87,95 / 66,88 MiB |
+
+Pre kontrolné meranie na Hydre ostáva sedem rozdaní v časti. Obnova predpokladá zachovaný dočasný priečinok a rovnaké nastavenie merania. Vykoná kontrolu údajov a prehrá rozhodnutia cez B7. Porovnanie so skutočným rozhodovaním stratégií vykonáva nezávislá skúška na 1–100. Overené na lokálnom súborovom systéme s pevnými odkazmi. Výpadok napájania, sieťový disk a výkon celej kampane ostávajú neoverené. Údaje slúžia len pre simulátor.
+
+### Zopakovanie prevzatia dávok
+
+```bash
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b8-batches/*.test.mjs
+node docs/simulations/b8-audit.mjs
+node docs/simulations/b8-batches-audit.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b{4,5,8,8-batches}/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+B8.1 a B8.2 ostávajú otvorené. Ďalšou samostatnou úlohou je [B8.2b](simulations/b8-card-usage/README.md). Hlavný chat pokračuje [B7.1f](../BACKLOG.md#b7).
 
 ## Keeperova druhá fáza
 

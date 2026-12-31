@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · D1 až D3 · Dávky B8 prevzaté
+
+[Simulácia Hydry](docs/AUDIT_21.md#prevzatie-dávok-b8) po prerušení overí hotové časti a dopočíta chýbajúce. Na 100 rozdaniach sa všetkých 600 bojov zhodovalo s pôvodným B8. B8.1 a B8.2 ostávajú otvorené.
+
+Hlavný chat pokračuje [opakovaním Keepera](BACKLOG.md#b7), druhý [fragmentmi a výzvami](BACKLOG.md#b6), tretí má na `b8-card-usage` pridelené [využitie kariet a ulti na Hydre](docs/simulations/b8-card-usage/README.md). Bez zásahu do hry alebo nasadenia.
+
 ## 2026-12-31 · B7.1e · Elixir proti Keeperovi
 
 [Overili sme všetky tri pozície Elixir](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) v 21 365 súbojoch. Po dvoch pádoch na Hydre našla jednoduchá stratégia s Elixir výhru v 68 zo 69 rozdaní, kde pôvodná trojica neuspela. Na rozdaní 1987 pomohlo plánovanie celého ťahu. Pri troch preživších bola výmena Aegis naopak často nevýhodná.

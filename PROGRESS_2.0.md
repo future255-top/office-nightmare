@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · D1 až D3 · Prevzatie dávok B8
+
+[Záloha pred prevzatím](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-batches-d34599e6) · Východisko [d34599e](https://github.com/future255-top/office-nightmare/commit/d34599e693950f2c989bd8a5670251fd85a7169d) · Odovzdanie [7ea9e45](https://github.com/future255-top/office-nightmare/commit/7ea9e455009503a9dcae379607b1c98763eb8bde) · [Nezávislý audit](docs/AUDIT_21.md#prevzatie-dávok-b8) · [Príkazy](docs/AUDIT_21.md#zopakovanie-prevzatia-dávok)
+
+- Od [47585eb](https://github.com/future255-top/office-nightmare/commit/47585eb3701aa9f4c60a5b02537614f8f98918bd) zmenili tri commity iba [pridelený priečinok](docs/simulations/b8-batches/ODOVZDANIE.md). Prevzatý celý obsah so zhodnými identifikátormi súborov. Pôvodný simulátor B8 a jeho audit ostali nezmenené.
+- [Nová kontrola](docs/simulations/b8-batches-audit.mjs) používa štyri hotové časti a jedenásť chýbajúcich. Po obnove porovná rozhodnutia s priamym B8 a prehrá boje aj v pôvodnej kampani. Zhoda pri 600 bojoch a 36 oddelených kontrolách. Pri 1 200 súbojoch po siedmich rozdaniach bol medián čerstvého výpočtu 5,664 s a úplnej obnovy 0,327 s.
+- Testy D1 až D3 na oboch verziách 29/29. Simulátor 499/499 pred prevzatím a 523/523 s B7.1e. V oboch prešli kampaň, Q0.1 aj Q0.2. Spoločná verzia má 198/198 testov hry a oddelená skúška s [B6.1n](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6) má 694/694 testov simulátora. B6 sa nepreberal.
+- B8.1 a B8.2 ostávajú otvorené. Aktívny plán 15/51. Hlavný chat pokračuje [B7.1f](BACKLOG.md#b7), druhý B6, tretí dostáva [B8.2b](docs/simulations/b8-card-usage/README.md) na `b8-card-usage`. Zatiaľ je pripravené iba zadanie U1 až U3. Bez zmeny balansu, grafiky a nasadenia.
+
 ## 2026-12-31 · B7.1e · Elixir na všetkých troch miestach proti Keeperovi
 
 [Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-elixir-f063dbc4) · [Východisko f063dbc](https://github.com/future255-top/office-nightmare/commit/f063dbc44c25bd6d975f59ee2bd15e374491e827) · [Pravidlá](docs/BALANS_2.0.md#b71e) · [Párové porovnanie](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) · [Zopakovanie](docs/AUDIT_21.md#zopakovanie-b71e)
