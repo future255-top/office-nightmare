@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B7.9e · Opakovanie finále
+
+[Simulátor](docs/AUDIT_21.md#b79e--opakovanie-finále) obnoví finále po remíze alebo prehre a pri výmene členov zachová druh voľby z tretej kuchynky.
+
+Všetkých 122 opakovaní obnovilo pôvodnú zostavu a rozdelenie kariet. Prešlo 913/913 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.9f](BACKLOG.md#b7) pre krok „Výhra vo finále a uzavretie kampane“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2027-01-01 · B7.9c1 · Posledná energia a Ochranný protokol
 
 Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami. [Podrobnosti](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol)

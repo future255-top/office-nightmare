@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B7.9e · Opakovanie finále
+
+[Východisko b793a4cf](https://github.com/future255-top/office-nightmare/commit/b793a4cff190ffa5196649f7ed5535579740a0a6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79e-corporate-b793a4cf) · [Pravidlá](docs/BALANS_2.0.md#b79e) · [Audit](docs/AUDIT_21.md#b79e--opakovanie-finále)
+
+- Pri opakovaní sa vyčistí voľba obrany dverí aj bonus KPI. Potvrdenia z predošlého pokusu sa nedajú použiť znova.
+- Všetkých 122 opakovaní obnovilo pôvodnú zostavu a rozdelenie kariet. Prešlo 913/913 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.9f](BACKLOG.md#b7) pre krok „Výhra vo finále a uzavretie kampane“. Preveriť výsledok po desiatom bossovi vrátane všetkých siedmich trás, troch kuchyniek a zmien po prehre.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2027-01-01 · B7.9c1 · Posledná energia a Ochranný protokol
 
 [Východisko c8fabd65](https://github.com/future255-top/office-nightmare/commit/c8fabd65cc7f266a7c79df117ecd481cbad816b6) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b79c1-corporate-c8fabd65) · [Audit](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol)

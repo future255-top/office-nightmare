@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**1. 1. 2027 · Po [B7.9d](docs/AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare) pokračovať [B7.9e](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**1. 1. 2027 · Po [B7.9e](docs/AUDIT_21.md#b79e--opakovanie-finále) pokračovať [B7.9f](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -214,7 +214,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.9c1 · Posledná energia a Ochranný protokol](docs/AUDIT_21.md#b79c1--posledná-energia-a-ochranný-protokol) · Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami.
 
-**Ďalej B7.9e · Opakovanie finále.** Overiť opakovanie, zmenu zostavy, návrat z deviatich výziev a ochranu potvrdenia obrany.
+[B7.9e · Opakovanie finále](docs/AUDIT_21.md#b79e--opakovanie-finále) obnoví finále po remíze alebo prehre a pri výmene členov zachová druh voľby z tretej kuchynky.
+
+**Ďalej B7.9f · Výhra vo finále a uzavretie kampane.** Preveriť výsledok po desiatom bossovi vrátane všetkých siedmich trás, troch kuchyniek a zmien po prehre.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

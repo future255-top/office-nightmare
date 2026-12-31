@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B7.9e · Opakovanie finále
+
+- Pri opakovaní sa vyčistí voľba obrany dverí aj bonus KPI. Potvrdenia z predošlého pokusu sa nedajú použiť znova.
+- [Kontrola](docs/AUDIT_21.md#b79e--opakovanie-finále). Všetkých 122 opakovaní obnovilo pôvodnú zostavu a rozdelenie kariet. Prešlo 913/913 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B7.9c1 · Posledná energia a Ochranný protokol
 
 - Simulátor ukáže, kedy sa po zahraní ďalšej akcie zmení útok na plošný. V prvom cykle preverí aj prerušenie protokolu jednou alebo dvoma viditeľnými akciami.

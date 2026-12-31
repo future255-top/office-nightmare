@@ -707,6 +707,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b79d--celý-súboj-s-corporate-nightmare)
 
+## B7.9e
+
+[Pokusy B7.9e](simulations/b7-corporate-retry.mjs) zachovajú oddych alebo vylepšenie aj pri zmene poradia. [Rozhodnutia](simulations/b7-corporate-turn.mjs) kontrolujú celý sled príkazov a číslo pokusu. Obnovená obrana nepovolí opätovné použitie starého potvrdenia ani pri totožnej ruke.
+
+[Merania](AUDIT_21.md#b79e--opakovanie-finále)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
