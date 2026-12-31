@@ -11,11 +11,11 @@ export const sas = Object.freeze({
   minionHp: 6,
   perMinion: 6,
   cycle: Object.freeze([
-    {name: 'Infinite Macro', power: 13},
-    {name: 'Memory Overflow', power: 6, area: true},
-    {name: 'PROC MERGE', power: 12},
-    {name: 'Batch Resurrection', power: 5, area: true},
-    {name: 'Fatal Error', power: 16}
+    {name: 'Opakovaný výpočet', power: 13},
+    {name: 'Stĺpec navyše', power: 6, area: true},
+    {name: 'Spojenie tabuliek', power: 12},
+    {name: 'Duplicitné riadky', power: 5, area: true},
+    {name: 'Celkový súčet', power: 16}
   ].map(Object.freeze))
 })
 

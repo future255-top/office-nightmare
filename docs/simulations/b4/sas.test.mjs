@@ -17,7 +17,7 @@ function at(turn) {
 
 test('B4.1f · provisional SAS profile, two cycles with a casualty and a prevented merge', () => {
   assert.deepEqual([sas.status, fresh().boss, sas.phaseAt], ['provisional', 160, 80])
-  const names = ['Infinite Macro', 'Memory Overflow', 'PROC MERGE', 'Batch Resurrection', 'Fatal Error']
+  const names = ['Opakovaný výpočet', 'Stĺpec navyše', 'Spojenie tabuliek', 'Duplicitné riadky', 'Celkový súčet']
   let s = fresh()
   for (const [turn, powers, left, interrupted, sh, weak = false] of [
     [1, [13, 0, 0], [35, 32, 28], false],
@@ -66,7 +66,7 @@ test('B4.1f · deal 4 supplies the same shield and attack for two controlled tim
       }
       if (turn === 4) {
         assert.deepEqual(s.life, [14, 21, 17])
-        assert.deepEqual(r.warning, {name: 'Fatal Error', target: warned, force: power})
+        assert.deepEqual(r.warning, {name: 'Celkový súčet', target: warned, force: power})
       }
     }
     const end = resolve(hit(s, 'batch1', a.raw))
@@ -74,7 +74,7 @@ test('B4.1f · deal 4 supplies the same shield and attack for two controlled tim
   }
 })
 
-test('B4.1f · phase changes at 80 only on a new forecast, including the Fatal Error warning', () => {
+test('B4.1f · phase changes at 80 only on a new forecast, including the final attack warning', () => {
   for (const [hp, phase, powers] of [[81, 1, [13, 6, 12, 5, 28]], [80, 2, [16, 8, 15, 7, 31]]]) {
     for (let turn = 1; turn <= 5; turn++) {
       const p = intent({...at(turn), before: hp, boss: hp})
@@ -103,7 +103,7 @@ test('B4.1f · original HP, stable ties, actual macro recipient and exact shield
   assert.deepEqual(intent(start([0, 0, 13]), {redirect: 1}).target, [2])
 })
 
-test('B4.1f · Memory Overflow shields the direct attack first, Macro can still cause HP loss', () => {
+test('B4.1f · shields absorb the direct attack before recurring damage', () => {
   const s = at(2)
   for (const [shield, loss, taxed, blocks] of [[5, 4, 0, 2], [6, 3, null, 2], [8, 1, null, 2], [9, 0, null, 3]]) {
     const r = resolve({...s, sh: [shield, 6, 6]}, {perBlock: 4})
@@ -195,7 +195,7 @@ test('B4.1f · death clears the carrier at each stage, no jumping to another her
       assert.deepEqual(effectsOf(r.after), clear)
     } else {
       assert.deepEqual(effectsOf(r.after), [null, null, null, 1, [6, 0]])
-      assert.deepEqual(r.warning, {name: 'Fatal Error', target: 1, force: 22})
+      assert.deepEqual(r.warning, {name: 'Celkový súčet', target: 1, force: 22})
     }
   }
 })
@@ -203,16 +203,16 @@ test('B4.1f · death clears the carrier at each stage, no jumping to another her
 test('B4.1f · warning locks the surviving marked slot, healing and redirects do not move the mark', () => {
   const r = resolve(at(4))
   const s = {...r.after, life: [6, 21, 28]}
-  assert.deepEqual(r.warning, {name: 'Fatal Error', target: 0, force: 28})
+  assert.deepEqual(r.warning, {name: 'Celkový súčet', target: 0, force: 28})
   assert.deepEqual(intent(s).forces, [28, 0, 0])
   assert.deepEqual(intent(s, {redirect: 2}).forces, [0, 0, 28])
   const clean = resolve(cleanse(at(4), 0, 'merged'))
-  assert.deepEqual(clean.warning, {name: 'Fatal Error', target: 1, force: 22})
+  assert.deepEqual(clean.warning, {name: 'Celkový súčet', target: 1, force: 22})
   assert.deepEqual(intent({...clean.after, life: [48, 21, 17]}).forces, [0, 22, 0])
   assert.deepEqual(intent({...s, life: [6, 21, 0]}, {redirect: 2}).target, [0])
 })
 
-test('B4.1f · injured minions retain their bonus until defeated, then expire after Fatal Error', () => {
+test('B4.1f · injured minions retain their bonus until defeated, then expire after the final attack', () => {
   const partial = hit(at(5), 'batch1', 5)
   assert.deepEqual([partial.minions, intent(partial).force], [[1, 6], 28])
   const broken = hit(partial, 'batch1', 1)

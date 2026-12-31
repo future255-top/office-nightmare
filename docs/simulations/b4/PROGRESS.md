@@ -6,15 +6,15 @@ Na vetve `b4-bosses` je otestovaných **6 z 10** modelov. [SAS Necromancer](sas.
 
 | Poradie a avízo | Fáza I · 81–160 HP | Fáza II · 1–80 HP |
 |---|---|---|
-| 1. Infinite Macro | 13 na jedného | 16 na jedného |
-| 2. Memory Overflow | 6 každému živému | 8 každému živému |
-| 3. PROC MERGE | 12 na jedného | 15 na jedného |
-| 4. Batch Resurrection | 5 každému živému | 7 každému živému |
-| 5. Fatal Error | 16, 22 alebo 28 na jedného | 19, 25 alebo 31 na jedného |
+| 1. Opakovaný výpočet | 13 na jedného | 16 na jedného |
+| 2. Stĺpec navyše | 6 každému živému | 8 každému živému |
+| 3. Spojenie tabuliek | 12 na jedného | 15 na jedného |
+| 4. Duplicitné riadky | 5 každému živému | 7 každému živému |
+| 5. Celkový súčet | 16, 22 alebo 28 na jedného | 19, 25 alebo 31 na jedného |
 
-Makro pridá zasiahnutému hrdinovi po 3 body poškodenia v druhom a treťom ťahu. Ak počas Memory Overflow štít pokryje priamy zásah, hrdinove karty nezdražejú a boss účinky nespojí. Platí to aj vtedy, keď makro ešte spôsobí zranenie.
+Opakovaný výpočet pridá zasiahnutému hrdinovi po 3 body poškodenia v druhom a treťom ťahu. Ak štít pri útoku Stĺpec navyše pokryje priamy zásah, hrdinove karty nezdražejú a boss účinky nespojí. Platí to aj vtedy, keď opakovaný výpočet ešte spôsobí zranenie.
 
-Po štvrtej akcii hráč pozná cieľ aj silu Fatal Error. Každý živý prisluhovač má na začiatku 6 HP a posilňuje útok o 6. Hráč ho môže zničiť, chrániť ohlásený cieľ alebo doraziť bossa.
+Po štvrtej akcii hráč pozná cieľ aj silu útoku Celkový súčet. Každý živý prisluhovač má na začiatku 6 HP a posilňuje útok o 6. Hráč ho môže zničiť, chrániť ohlásený cieľ alebo doraziť bossa.
 
 [Príklad načasovania obrany](PROGRESS_2.0.md#sas) · [Testy](sas.test.mjs). Cieľ 40–55 % výhier na prvý pokus zatiaľ čaká na meranie.
 

@@ -6,6 +6,7 @@
 - [x] **B4.1d · Dashboard Colossus** — [pracovný model](dashboard.mjs), [testy](dashboard.test.mjs) a [odovzdanie voľby cieľa](PROGRESS_2.0.md#dashboard). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1e · Query Architect** — [pracovný model](query.mjs), [testy](query.test.mjs) a [odovzdanie ruky a poradia akcií](PROGRESS_2.0.md#query). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1f · SAS Necromancer** — [pracovný model](sas.mjs), [testy](sas.test.mjs) a [odovzdanie účinkov, cien a cieľov](PROGRESS_2.0.md#sas). Čísla čakajú na overenie obťažnosti.
+- [x] **B4.1f.1 · Názvy schopností SAS** — päť jednoduchých slovenských názvov v modeli a avízach. [Porovnanie pred a po zmene](PROGRESS_2.0.md#sas).
 - [ ] **B4.1g · Meeting Puppeteer** — siedmy boss podľa [8A](../../8A_SCENAR_KAMPANE.md#7-the-meeting-puppeteer). Pripraviť pracovný návrh pre obmedzenia schopností a zmenu poradia útokov. Zachovať `intent(state, effects)` a `resolve(state, effects)`. Preveriť fázy, ciele, obranu, trvanie obmedzení a čitateľnosť avíz.
 - [ ] **Bossovia 8 až 10** — po jednom v [poradí 8A](../../BALANS_2.0.md#bossovia). Číselné hodnoty označiť ako pracovné návrhy. Pre každého overiť cyklus, ciele, protiopatrenia a hranice fáz.
 - [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
