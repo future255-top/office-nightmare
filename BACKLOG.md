@@ -88,6 +88,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.2e · Opakovanie Inboxu](docs/AUDIT_21.md#b72e--opakovanie-inboxu) overilo 474 opakovaní a 4 368 zmien poslednej odmeny alebo zostavy na siedmich trasách. Po remíze sa obnoví práve hraná zostava. Po prehre sa čaká na voľbu. Obe odmeny zostávajú v kampani.
 
+[B7.2e1 · Návrat z menu a výziev](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) overil 139 opakovaní po návrate a 1 041 potvrdených volieb vrátane prvej odpovede bossa. Po návrate sa obnoví rozhodnutie po prehre. Pri spracovaní výhry zachovať oba formáty záznamu pokusov.
+
 **Ďalej B7.2f · Výhra nad Inboxom.** Z výsledku `victory-pending` spracovať cez B5 práve jednu tretiu výhru, zdravie poslednej trojice, zranenia a ďalšiu záchranu podľa trasy. Overiť priamu výhru aj výhru po opakovaní, obnovu a ochranu pred dvojitým pripísaním. Podľa B5 patrí tretia odmena do prvej kuchynky. Nadviazať voľbou oddychu alebo vylepšenia pred štvrtým bojom.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

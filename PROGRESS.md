@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.2e1 · Návrat z menu a výziev
+
+[Simulátor](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) po prehre s Inboxom obnoví voľbu hráča aj po návrate z menu a výberu výziev. V 139 opakovaniach zostali zachované zranenia aj dve odmeny. Všetkých 1 041 potvrdených volieb sa zhodovalo s priamym vstupom po Keeperovi vrátane prvej odpovede bossa.
+
+Prešlo 644/644 testov simulátora a 198/198 testov hry. Ďalej [B7.2f](BACKLOG.md#b7) pre tretiu výhru. Bez nasadenia.
+
 ## 2026-12-31 · B7.2e · Opakovanie Inboxu
 
 [Simulátor](docs/AUDIT_21.md#b72e--opakovanie-inboxu) po remíze automaticky obnoví poslednú potvrdenú trojicu. Po prehre možno súboj zopakovať alebo zmeniť zostavu a druhú odmenu. Na siedmich trasách sme overili 474 opakovaní a 4 368 zmien. Prešlo 639/639 testov simulátora a 198/198 testov hry.

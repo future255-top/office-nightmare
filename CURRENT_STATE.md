@@ -24,6 +24,8 @@
 
 [Simulátor](docs/AUDIT_21.md#b72e--opakovanie-inboxu) po prehre umožní zopakovať súboj alebo zmeniť zostavu a poslednú odmenu. Po remíze obnoví aktuálny pokus automaticky. V 474 opakovaniach a 4 368 zmenách sa zhodovali zdravie, odmeny, balík aj avízo s očakávaným vstupom. Výhra uzavrie boj. Spracovanie tretej výhry v kampani a prvá kuchynka ešte čakajú na zapojenie.
 
+[Návrat z menu a výziev B7.2e1](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) zachová rozdelenie odmien aj zranenia. Simulátor ponúka na výber výzvy Hydry a Keepera. Zapojenie plnenia výziev a spoločného ukladania čaká na B6.
+
 ### B7.2d · Celý súboj s Inbox Overlordom
 
 [Simulátor](docs/AUDIT_21.md#b72d--celý-súboj-s-inbox-overlordom) dopočíta tri po sebe idúce súboje až po výsledok Inboxu. Overili sme výhru, prehru, remízu aj obnovenie priebehu z rozhodnutí. Na jednom rozdaní sme skontrolovali 2 016 behov. Obťažnosť tretieho bossa ostáva otvorená.

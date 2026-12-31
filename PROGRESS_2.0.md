@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.2e1 · Návrat z menu a výziev
+
+[Východisko adbe88fc](https://github.com/future255-top/office-nightmare/commit/adbe88fcc5600fa8d6fd6ccb38b1312b21d1c894) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72e1-inbox-menu-adbe88fc) · [Pravidlá](docs/BALANS_2.0.md#b72e1) · [Merania](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev)
+
+- [Záznam pokusov](docs/simulations/b7-inbox-retry.mjs) pri `visitRules` používa navigáciu B5. Nový pokus vznikne až po potvrdení opakovania alebo zmeny. Návrat z menu či výziev zachová pôvodný pokus a zneplatní staré pokyny.
+- [Kontrola](docs/simulations/b7-inbox-visits-check.mjs) po návrate prešla 139 opakovaní, 544 zostáv, 4 237 ponúk a 1 041 potvrdení aj s prvou odpoveďou Inboxu. Pôvodná kontrola 474 opakovaní a 4 368 zmien B7.2e prešla samostatne.
+- Prešlo 20/20 cielených testov vrátane piatich nových, spolu 644/644 v simulátore, 198/198 v hre a tri kontroly kampane. V oddelenej kópii s [B6.2h](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699) prešlo 1 017/1 017. Prevzatie B6 aj spoločné uloženie zostávajú otvorené.
+- Plán ostáva 16/52. Ďalej [B7.2f](BACKLOG.md#b7) pre spracovanie výhry z fázy `victory-pending`. Klient a nasadenie sa nemenili. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.2e · Opakovanie Inboxu
 
 [Východisko 62c4f702](https://github.com/future255-top/office-nightmare/commit/62c4f7020c0ed97bad6799bfe9176d3268c81be9) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b72e-inbox-62c4f702) · [Pravidlá](docs/BALANS_2.0.md#b72e) · [Audit](docs/AUDIT_21.md#b72e--opakovanie-inboxu)

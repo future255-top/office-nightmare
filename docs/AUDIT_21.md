@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Ďalší krok B7.2f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [Ďalší krok B7.2f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -846,6 +846,29 @@ node v2/campaign/test.mjs
 **Regresie.** Prešlo 15/15 cielených testov vrátane ôsmich nových, spolu 639/639 v simulátore, 198/198 v hre, tri kontroly kampane vrátane Q0.1 a Q0.2 a štyri audity B8. Ostalo 25 422 overených vstupov do Inboxu, 16 044 variantov prvého cyklu a 2 016 celých súbojov s 88 180 rozhodnutiami. Testy boli spustené v Node.js. Hrateľná verzia, grafika ani profil hráča sa nemenili.
 
 **Oddelená skúška s [B6.2h](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699).** V samostatnej kópii s priečinkom B6 prešlo 1 012/1 012 testov vrátane uvedených 639. Pre skúšku výziev sme použili štyri postupné pokusy s oddelenými testovacími identifikátormi bez aktívnych fragmentov. Po prehre prešla zostava Oracle, Ember a Elixir na Aegis, Chronosa a Ember. Nasledovala remíza, prehra a po opakovaní výhra kartou v 13. ťahu. Do B6 sme pri každom pokuse poslali odpovede bossa a prípadnú víťaznú akciu. Len posledný pokus získal fragment Inboxu a splnil Čisté vlákno. Náhľad ani opakované potvrdenie nový fragment nepripísali. Kroky z iného pokusu B6 odmietol. Spoločné uloženie a prevzatie B6 ostávajú otvorené.
+
+## B7.2e1 · Návrat z menu a výziev
+
+[Pravidlá](BALANS_2.0.md#b72e1) · [Testy](simulations/b7-inbox-visits.test.mjs) · [Porovnanie s priamym vstupom](simulations/b7-inbox-visits-check.mjs)
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-inbox-{fight,retry,visits}.test.mjs
+node docs/simulations/b7-inbox-visits-check.mjs
+node docs/simulations/b7-inbox-retry-check.mjs
+```
+
+Na rozdaniach 47, 1027 a 1028 a siedmich trasách sme z 391 súbojov s Keeperom získali 139 výhier. Po 15 výhrach nebol vyradený nikto, po 90 jeden hrdina a po 34 dvaja. Proti Inboxu sme s prvou dostupnou trojicou ukončovali ťahy bez hrania kariet, aby vznikla prehra. V každom prípade sme prešli cez menu späť k pokusu, otvorili výzvy, vybrali Hydru alebo Keepera a vrátili sa k prehratému pokusu. Každý krok sme obnovili zo záznamu rozhodnutí v JSON.
+
+| Kontrola po návrate | Výsledok |
+|---|---|
+| 139 opakovaní | Zhodný začiatok boja, zdravie, zranenia aj dve získané odmeny. |
+| 544 zostáv v obrátenom poradí miest | Všetkých 4 237 ponúk sa zhodovalo s priamou voľbou po Keeperovi. |
+| Prvá II a prvá dostupná výmena NEW pre každú zostavu | Pri 544 vylepšeniach a 497 výmenách sa zhodoval náhľad, potvrdenie aj prvá odpoveď bossa po ukončení ťahu. V 868 prípadoch sa zmenila pozícia prvého cieľa. |
+
+Na rozdaní 1028 po výmene Aegis za Elixir a zmene poradia prešiel prvý útok z Aegis na Oracle. Zranená Ember zostala na 14 HP zo zníženého maxima 21. Pokyn na opakovanie vystavený pred odchodom už po návrate neplatil. Neporazený Inbox sa medzi výzvami neobjavil.
+
+Samostatne sme zopakovali kontrolu B7.2e so 474 opakovaniami a 4 368 zmenami bez návštevy menu. Vzorky sa prekrývajú. Výsledky preto nesčítavame a nevyvodzujeme z nich obťažnosť. Pri výbere výzvy sa overil odovzdávaný údaj, samotné plnenie výziev a spoločné uloženie s B6 zostávajú samostatnou úlohou.
 
 ## Prevzatie B8 pre Hydru
 

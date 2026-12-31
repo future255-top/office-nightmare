@@ -1,11 +1,13 @@
 // B7.2e · Only decisions survive a reload. B5 keeps the paid opening,
 // B7 owns the current hand and derives the outcome from real moves.
 import {isDeepStrictEqual as same} from 'node:util'
-import {stepAttempt,reviseAttempt} from './b5/retry.mjs'
+import {stepAttempt,reviseAttempt,readPause} from './b5/retry.mjs'
 import {inboxOpening,rewardFor,startInbox} from './b7-inbox-entry.mjs'
 import {inboxBattle,stepInboxFight} from './b7-inbox.mjs'
 
 export const rules='B7.2e/inbox-attempts/model/1'
+export const visitRules='B7.2e1/inbox-attempts/model/1'
+const visits=['menu','challenges','select','resume']
 
 function fields(value,...keys){
  if(!value||typeof value!=='object'||Array.isArray(value)||!same(Object.keys(value).sort(),keys.sort()))
@@ -31,7 +33,7 @@ function change(state,event,type){
 
 function replay(record){
  fields(record,'rules','entry','events')
- if(record.rules!==rules||!Array.isArray(record.events))throw Error('Neplatná verzia alebo udalosti Inboxu')
+ if(![rules,visitRules].includes(record.rules)||!Array.isArray(record.events))throw Error('Neplatná verzia alebo udalosti Inboxu')
  const start=startInbox(record.entry)
  let state=start.attempt,ticket=start.ticket
  const attempts=[]
@@ -63,8 +65,10 @@ function replay(record){
     continue
    }
    next=required(stepAttempt(state,{type:outcome,ticket}))
-  }else if(event?.type==='retry'){
-   fields(event,'type','ticket')
+  }else if(event?.type==='retry'||(record.rules===visitRules&&visits.includes(event?.type))){
+   // Only the B5 navigation commands may pass through alongside retry.
+   // Loss, draw and win always come from the simulated moves above.
+   fields(event,'type','ticket',...(event.type==='select'?['boss']:[]))
    next=required(stepAttempt(state,event))
   }else{
    next=change(state,event,'confirm')
@@ -80,7 +84,9 @@ function replay(record){
 
 export function replayInboxAttempts(record){
  const {state,ticket,attempts}=replay(record)
- return {phase:ticket?state.phase:'victory-pending',economy:state.economy,ticket,attempts}
+ const result={phase:ticket?state.phase:'victory-pending',economy:state.economy,ticket,attempts}
+ if(record.rules===visitRules)result.pause=state.phase==='active'?null:readPause(state)
+ return result
 }
 
 export function inboxRewardsAfterLoss(record,ticket,team){

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.2e1 · Návrat z menu a výziev
+
+- [Simulátor](docs/simulations/b7-inbox-retry.mjs) podporuje nový formát `visitRules` pre odchod po prehre a návrat k výberu ďalšieho pokusu. Staršie záznamy si zachovali pôvodné správanie.
+- [Testy](docs/simulations/b7-inbox-visits.test.mjs) overujú odmietnutie starých pokynov, výber iba porazených bossov a zachovanie zranení. [Porovnanie](docs/AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) sleduje aj prvú odpoveď bossa po zmene zostavy.
+- Hra, nasadenie a vetva B6 zostávajú bez zmien.
+
 ## 2026-12-31 · B7.2e · Opakovanie Inboxu
 
 - [Simulátor](docs/simulations/b7-inbox-retry.mjs) obnoví po remíze aktuálne rozdanie. Po prehre prijme opakovanie alebo zmenu zostavy a poslednej odmeny cez B5. Nový pokus začína bez spamu a rozhraného ťahu.

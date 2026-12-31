@@ -365,6 +365,14 @@ Samostatný prvý cyklus používa `B7.2c2/inbox-cycle/model/1`. Záznamy B7.2b 
 
 [Merania a postup kontroly](AUDIT_21.md#b72e--opakovanie-inboxu)
 
+## B7.2e1
+
+[Návrat z menu a výziev](AUDIT_21.md#b72e1--návrat-z-menu-a-výziev) rozširuje záznam pokusov o `visitRules` s hodnotou `B7.2e1/inbox-attempts/model/1`. Pôvodný formát B7.2e a výsledok `victory-pending` ostávajú zachované.
+
+Po prehre môže hráč vstúpiť do menu cez `{type:'menu',ticket}` alebo do výberu výziev cez `{type:'challenges',ticket}`. Na výber sú iba porazení bossovia z `pause.bosses`. Voľba `{type:'select',ticket,boss}` sprístupní v `pause.challenge` číslo kampane a bossa. Výber výzvy sám neposkytne fragment ani odmenu.
+
+Pri každom prechode použi nový `ticket`. Po `{type:'resume',ticket}` sa obnoví fáza `lost`. Až potvrdenie opakovania alebo zmeny zvýši číslo pokusu. Záznam nevytvára kópiu hráčskeho profilu a do B6 nezapisuje.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
