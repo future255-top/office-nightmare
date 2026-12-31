@@ -193,6 +193,25 @@ Ukázať HP bossa a chýbajúce poškodenie, počet ťahov, zablokované poškod
 - **Doplniť výzvy** otvorí výber porazeného bossa. **Hlavné menu** zachová pokus.
 - Pri zmene zostavy vychádzať z bezpečnej snímky pred bojom. Zabrániť ďalšej strate HP, novým zraneniam, opakovanému prevodu aj bezplatnému dobitiu zdravia.
 
+## B7.1a
+
+[Prehratie Hydry](simulations/b7-hydra.mjs) · [Porovnanie s kampaňou](AUDIT_21.md#b71a--prehratie-hydry)
+
+Prvý boj má základnú trojicu Aegis, Chronos a Ember. Používa deväť kariet úrovne I a jednu spoločnú náplň na ulti. Pri dobieraní sa zachová poradie odohraných a nevyužitých kariet. Karty vyradených sa odstránia pred ďalším rozdaním. Energetický dlh ostáva tímu aj po páde Chronosa. B3 odovzdá B4 jednu dávku ohňa. Zásah kartou, ktorý bossa vyradí, ukončí boj okamžite.
+
+Príklad z koreňa repozitára prehrá začiatok rozdania 7. Prehriatie a Súčet hodnôt znížia Hydre zdravie na 60. Po odpovedi Hydry má tím 35/32/28 HP.
+
+```sh
+node --input-type=module <<'JS'
+import {rules,replayHydra} from './docs/simulations/b7-hydra.mjs'
+const replay={rules,seed:7,rescue:'elixir',moves:[['h'],['u'],['end']]}
+const {final}=replayHydra(replay)
+console.log(final.heroes.boss,final.heroes.team.map(h=>h.hp))
+JS
+```
+
+`rules` má v tejto verzii hodnotu `B7.1a/hydra/v21/1`. Pri opakovaní staršieho záznamu zachovaj jeho uloženú verziu. Každá akcia obsahuje kľúč karty, `!0` až `!2` pre ulti alebo `end`. Druhý údaj je pozícia cieľa od nuly, predvolená je 0. Výpočet možno zastaviť po ľubovoľnej platnej akcii a pokračovať cez `stepHydra`. Na konci sa vracajú HP pred odmenou. Kampaň, úložisko a grafiku výpočet nemení. B7.1b má nadviazať Keeperom s počiatočnými HP a stropmi podľa zostavy. Závislosti od B5 a B6 zatiaľ overovať oddelene.
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

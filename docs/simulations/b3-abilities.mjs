@@ -98,7 +98,9 @@ function direct(s,id,n,pierce=false){
  hit(s,n+bonus,pierce)
 }
 function takeFire(s,count){
- if(!count||!s.fire.length||!s.boss)return 0
+ // Detonation spends its queue even if the same card's direct hit was
+ // lethal. Both end-of-turn paths already require an active fight.
+ if(!count||!s.fire.length)return 0
  const power=s.fire.splice(0,count).reduce((a,b)=>a+b,0)
  return power+(trigger(s,'ember')?1:0)
 }

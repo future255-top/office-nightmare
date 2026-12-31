@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.1a · Opakovateľný súboj s Hydrou
+
+[B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-hydry) prešlo pri 1 600 súbojoch, 17 402 ťahoch a 53 387 rozhodnutiach. V simulátore je opravené odpálenie poslednej dávky pri smrteľnom priamom zásahu. Hráčske pravidlá a nasadenie zostávajú bez zmeny.
+
+Na dočasnej spoločnej kópii sme overili aj prvú odmenu, opakovanie a fragment Hydry s vetvami [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439). Vetvy ostávajú samostatné. Ďalej [B7.1b](BACKLOG.md#b7) pre vstup do boja s Keeperom.
+
 ## 2026-12-31 · Zadanie B6 pre druhý chat
 
 Po prevzatí B4 má druhý chat na vetve `b6-fragments` pridelené [fragmenty moci a 30 výziev](docs/simulations/b6/README.md). Začína v B6.1a evidenciou prvých výhier. Tretí chat pokračuje v B5 na `b5-economy`. Hlavný chat na `v2-3d` overuje odovzdané výsledky. B6 zatiaľ ostáva otvorený.

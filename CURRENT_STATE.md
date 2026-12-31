@@ -4,11 +4,17 @@
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
-**Schválené na vývoj** je [Q0 → B1–B10 → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. Nasleduje [B5](BACKLOG.md#b5). Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
+**Schválené na vývoj** je [Q0 → B1–B10 → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. Pokračuje [B5](BACKLOG.md#b5) a [B6](BACKLOG.md#b6) na samostatných vetvách a [B7.1](BACKLOG.md#b7) na hlavnej vývojovej vetve. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, kompletnú simuláciu kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
 **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
+
+### B7.1a · prvý súboj
+
+[Samostatný simulátor Hydry](docs/simulations/b7-hydra.mjs) prehrá úsek aj celý súboj z verzie pravidiel, čísla rozdania, prvej voľby záchrany a akcií. [Kontrola](docs/AUDIT_21.md#b71a--prehratie-hydry) prešla v 1 600 súbojoch pri 53 387 rozhodnutiach. Opravené spotrebovanie dávok ohňa po smrteľnom priamom zásahu karty Súčet hodnôt. Hra aj nasadenie ostávajú bez zmeny.
+
+Pri kontrole so samostatnými vetvami [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) prešlo 418 testov. Oba bloky čakajú na odovzdanie. Ďalší krok hlavného chatu je B7.1b pre vstup ku Keeperovi vrátane zmien zostavy a zranení. B7.1 ostáva otvorený. Celkový počet splnených úloh je 12/51.
 
 ### Stav po B4
 
@@ -23,7 +29,7 @@
 
 **Kvalita a rozsah.** Po prevzatí prešlo 305/305 testov B1–B4, 198/198 testov hry a kampaň. [Porovnanie s v21](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) zahŕňa 63 838 ťahov prvých dvoch bossov. [Spoločný výpočet](docs/AUDIT_21.md#spoločný-koniec-ťahu-b3-a-b4) prešiel na 59 040 úvodných situáciách. Desať nadväzujúcich súbojov, obťažnosť pre ľudí a výsledná kvalita na telefóne zostávajú otvorené. Živý balans, vizuály a nasadenie sú bez zmeny.
 
-**Rozdelenie práce.** Hlavný chat prevzal [B4.1](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) od druhého a uzavrel B4.2. Tretí chat pracuje výhradne na `b5-economy`. [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) prešiel 66/66 skúškami a [kontrolou vstupov](docs/AUDIT_21.md#kontrola-vstupov-b5) na oddelenej kópii. Tretí chat zaznamenal [B5.3a](https://github.com/future255-top/office-nightmare/commit/ca279c96c625a38f0ff740e6e12c3f19a14fd3d4) pre opakovanie rovnakého pokusu po prehre. B5 zatiaľ nie je začlenený. Druhému chatu je pridelený [B6 · fragmenty a výzvy](docs/simulations/b6/README.md) na `b6-fragments`. Zadanie B6.1a nemení počet splnených úloh.
+**Po odovzdaní B4.** Hlavný chat prevzal [B4.1](https://github.com/future255-top/office-nightmare/commit/4e36872aa58b55672e8992879be9c630c03a64ab) od druhého a uzavrel B4.2. Tretí chat pracuje výhradne na `b5-economy`. [B5.2c](https://github.com/future255-top/office-nightmare/commit/e6ee967dafd9ebadd690c18e89c21928abb34978) prešiel 66/66 skúškami a [kontrolou vstupov](docs/AUDIT_21.md#kontrola-vstupov-b5) na oddelenej kópii.
 
 ### Príprava porovnania B4.2
 

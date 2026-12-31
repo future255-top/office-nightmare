@@ -1,5 +1,16 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.1a · Hydra od rozdania po výsledok
+
+[Záloha pred úpravou](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b7-hydra-0bfa718) · [Východisko 0bfa718](https://github.com/future255-top/office-nightmare/commit/0bfa7186797966de87ef7e39ab93965ed4bc91e3) · [Simulátor](docs/simulations/b7-hydra.mjs) · [Testy](docs/simulations/b7-hydra.test.mjs) · [Ako zopakovať výsledky](docs/AUDIT_21.md#zopakovanie-b71a)
+
+- B7.1a pracuje na `v2-3d` nezávisle od rozpracovaných odmien a výziev. Používa deväť kariet z B2, schopnosti trojice B3, jedinú odpoveď B4 a miešanie K1.4. Do vstupu patria len `rules`, `seed`, `rescue` a `moves`. Dá sa prehrať aj časť ťahu. Výsledok končí pred obnovou HP.
+- B2 poskytuje počet dávok Prehriatia a hodnotu za úplný blok pri Tepelnej poistke. Pri karte Súčet hodnôt B3 odoberie z radu dávky aj vtedy, keď bossa vyradí priamy zásah tej istej karty. Pôvodne zostal oheň v siedmich z prvých 500 porovnaní. Kontrolný príklad 104 má pred poslednou kartou 10 HP a dávku 4.
+- [Porovnanie s v21](docs/simulations/b7-hydra-check.mjs) po oprave prešlo na 500 základných, 1 000 záťažových a 100 ďalších rozdaniach s plánovaním celého ťahu. Spolu 17 402 ťahov, 53 387 rozhodnutí a 16 844 ukončení ťahu. Výsledky [B4.2](docs/AUDIT_21.md#porovnanie-ťahov-s-modelmi) sa pri 63 838 ťahoch nezmenili. Znova zhodných 59 040 otvorení B3 a B4.
+- Prešlo 13/13 nových testov, celkovo 318/318 skúšok simulátora na hlavnej vetve, 198/198 testov hry aj `node v2/campaign/test.mjs` vrátane rozdania 47 a obnovy. Všetky vstupy sú syntetické. Bez úprav živého balansu, hráčskeho uloženia, vzhľadu alebo nasadenia.
+- [Skúška na dočasnej kópii](docs/AUDIT_21.md#predbežný-súbeh-s-b5-a-b6) s [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) prešla pri 418/418 testoch vrátane 89 skúšok B5 a 11 skúšok B6. Pri 800 prehrách sme preverili opakovanie z pôvodného vstupu. V dvoch režimoch odmien vzniklo 3 000 úspešných kontrol jednorazovej odmeny a fragmentu. B5 a B6 ešte nie sú prevzaté.
+- **Ďalej.** B7.1b pripraví začiatok Keepera z čísla rozdania, zvolenej zostavy, maxima HP po zranení a karty z Medzičasu. Overiť najmä rozdania 47, 1027 a 1028. Potom porovnať priebeh druhého boja, výmeny kariet a opakovanie. Pred spoločným použitím B5 a B6 preveriť finálne SHA oboch vetiev a jednotné obnovenie kampane.
+
 ## 2026-12-31 · Pridelenie B6 po prevzatí B4
 
 [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b6-handoff-656985c) · [Východisko 656985c](https://github.com/future255-top/office-nightmare/commit/656985c2ddb219b3641fab5b1d5e14eaac271672) · [Zadanie B6](docs/simulations/b6/README.md)

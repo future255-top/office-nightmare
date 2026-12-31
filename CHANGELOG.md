@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.1a · Prehratie súboja s Hydrou v simulátore
+
+- [Simulátor](docs/simulations/b7-hydra.mjs) prehrá ľubovoľný začiatok súboja aj celý boj z rozhodnutí hráča. Zachová poradie kariet, dlh energie a odstráni karty padlých pred novým rozdaním.
+- B2 dopĺňa číselné parametre dvoch kariet. B3 po smrteľnom priamom zásahu pri odpálení spotrebuje zostávajúci oheň rovnako ako v21.
+- [Kontrola](docs/AUDIT_21.md#b71a--prehratie-hydry) pokryla 1 600 súbojov, sedem možností záchrany pri rozdaní 47 a nadväznosť na B5 a B6 v oddelenej kópii. Hráčska verzia zostáva nezmenená.
+
 ## 2026-12-31 · Samostatné zadanie B6
 
 - [Druhý chat](docs/simulations/b6/README.md) po odovzdaní B4 preberá fragmenty a 30 dobrovoľných výziev na `b6-fragments`. Oddelené kompetencie B5 a B6 pre návrat k výzvam. Bez zmien hry, balansu či nasadenia.

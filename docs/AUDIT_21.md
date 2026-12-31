@@ -351,6 +351,45 @@ Na oddelenej kópii s [B5.2b](https://github.com/future255-top/office-nightmare/
 2. V režime `choice` pre každú platnú zostavu porovnať kľúče možností B5 s [`rewardEntries`](simulations/b4-returns.mjs). Po potvrdení každej odmeny porovnať HP a stropy so vstupom kampane. Zhoda pri 13 563 vylepšeniach a 12 069 výmenách.
 3. V režime `points` uschovať oba body a potvrdiť zostavu bez nákupu. Pri všetkých 1 635 vstupoch z 1 400 kombinácií výhry a záchrany sedeli HP aj stropy. Opätovné potvrdenie a opakovaný zápis výhry nezmenili stav. Záchrany s rovnakou zostavou sú v tejto kontrole započítané osobitne. Ide o kontrolu účtovania. Výhodnosť šetrenia treba merať v ďalších bojoch.
 
+## B7.1a · Prehratie Hydry
+
+[Simulátor](simulations/b7-hydra.mjs) · [Porovnanie s kampaňou](simulations/b7-hydra-check.mjs) · [Testy](simulations/b7-hydra.test.mjs) · [Pravidlá](BALANS_2.0.md#b71a)
+
+**31. 12. 2026.** Z pôvodnej arény používame východiskové poradie kariet a miešanie. Výpočet kariet, schopností a odpovede bossa prebieha v B2 až B4. Do simulátora vstúpi verzia pravidiel, číslo rozdania, identifikátor prvej záchrany a postupnosť akcií. Overovací program prehrá tie isté rozhodnutia v pravidlách kampane. Neposiela simulátoru predpoveď, výsledok, ruku ani priebežný stav hráča.
+
+| Rozdania a výber akcií | Súboje | Ťahy | Rozhodnutia vrátane ukončení | Ukončenia ťahu | Výhry | Z nich bez pádu |
+|---|---:|---:|---:|---:|---:|---:|
+| 1–500 · hodnotenie po jednej karte | 500 | 2 838 | 9 486 | 2 471 | 500 | 500 |
+| 1001–2000 · najviac dve akcie za ťah | 1 000 | 14 087 | 42 109 | 13 972 | 200 | 51 |
+| 2001–2100 · plánovanie celého ťahu | 100 | 477 | 1 792 | 401 | 100 | 100 |
+| **Spolu** | **1 600** | **17 402** | **53 387** | **16 844** | **800** | **651** |
+
+**Výsledok.** Na týchto vstupoch sa zhodujú overené údaje pri prvom rozdaní aj po každej akcii. Kontrola sleduje HP, štíty, horenie, energiu a dlh, nabitie a použitie ulti, balík, ruku, odhodené karty, stav generátora, avízo pred rozhodnutím a odpoveď bossa. Pri poslednom zásahu ponechá v21 na zobrazenie aj pohltený štít. Pre porovnanie s B3 odpočítavame zdokumentovaný blok od tohto zobrazenia iba pri konečnom zásahu. Počty výhier sú dôsledkom rôznych stratégií na odlišných vzorkách. Nepoužívať ich ako odhad úspešnosti ľudí.
+
+- **Rozdanie 104.** Pred poslednou kartou Súčet hodnôt mala Hydra 10 HP a v rade bola dávka 4. Priamy zásah spôsobil 10. Simulátor pôvodne nechal oheň v rade, kampaň ho spotrebovala. Na prvých 500 rozdaniach sa konečný rad líšil sedemkrát. B3 teraz spotrebuje dávky pri odpálení aj po smrteľnom priamom zásahu tej istej karty. Ďalší útok ani ukončenie ťahu sa nespustí.
+- **Rozdanie 47.** Všetkých sedem volieb prvej záchrany má rovnakú počiatočnú ruku `w u p g r` a rovnaký výsledok pri rovnakej postupnosti. Zvolená záchrana sa prenesie do výsledku. Rozdania 1027 a 1028 pri obmedzení na dve akcie končia s HP 4/0/7 a 0/2/0 ešte pred obnovou.
+- **Skúška citlivosti.** Test zachytil samostatne zmenené poradie balíka, zdravie bossa aj energetický dlh už pri prvej narušenej akcii.
+
+### Zopakovanie B7.1a
+
+```sh
+export B4_MODELS=docs/simulations/b4/v21
+node --test docs/simulations/b7-hydra.test.mjs
+node docs/simulations/b7-hydra-check.mjs
+node --test docs/simulations/b[12347]-*.test.mjs docs/simulations/b4/*.test.mjs
+node v2/campaign/test.mjs
+node --test v2/tests/*.test.js
+```
+
+### Predbežný súbeh s B5 a B6
+
+V dočasnej kópii pripojené len priečinky [B5.3b](https://github.com/future255-top/office-nightmare/commit/47c95d806fe1daee72264b4abf62e0c1050fdebc) a [B6.1a](https://github.com/future255-top/office-nightmare/commit/95b1cb7ddeb2660ba6ae1881d867edf9ba13d439) z uvedených commitov. Toto bola samostatná kontrola ich rozhraní. Žiadny z priečinkov sa v tomto kroku nezlúčil. Skúška s týmito vetvami nie je súčasťou príkazu pre samostatný simulátor.
+
+1. Pre rozdania 1–500 a 1001–2000 sa z údajov v21 vytvorí syntetický vstup B5 cez `beginAttempt`. Ruka, balík, HP a stav generátora sa porovnajú s otvorením B7. Voľby záchrany rotujú podľa zvyšku čísla rozdania po delení siedmimi.
+2. Pri 800 prehrách v druhej skupine sa cez `stepAttempt` po obnove z JSON potvrdí `loss` a `retry`. Vstupná pozícia aj ekonomika sa zachovali. Opakovanie s hodnotením po jednej karte uspelo pri týchto 800 rozdaniach.
+3. Z B7 sa po výhre použijú HP pred liečením a zvolená záchrana. Preveria sa oba režimy B5, jedna voľba alebo dva body. V B6 sa potvrdí prvá výhra nad `hydra` až po prijatí výsledku v B5. Vzorka má jednu kampaň s číslom 1 a samostatným identifikátorom `campaign-1`. Náhľad a prehra sú bez fragmentu. Pri opakovaní už potvrdenej udalosti zostáva jediný fragment aj jediná odmena. Vo všetkých 3 000 variantoch zodpovedali HP obnove polovice chýbajúceho zdravia.
+4. Pri začlenení treba zopakovať testy s finálnymi vetvami, zjednotiť identifikátory kampane a overiť spoločnú obnovu pri prerušení zápisu. V tejto skúške sa používali samostatné stavy v pamäti.
+
 ## Keeperova druhá fáza
 
 [Pravidlá](simulations/k15-rules.mjs) · [Obnovenie](../v2/live/keeper-phase.mjs) · [Skúšky](simulations/b4-phase.test.mjs) · [Dotyková kontrola](../v2/campaign/test-forecast-browser.cjs)
