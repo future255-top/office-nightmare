@@ -1449,6 +1449,18 @@ Osobitný test na rozdaní 47 dosiahol v 15. ťahu 11 HP Aegis a 1 HP bossa. Pri
 
 Prešlo 2 312 bojov a 121 789 akcií na siedmich trasách. Prešlo 802/802 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B7.6c1 · Sila útokov a ochrana tímu
+
+Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát.
+
+[Testy](simulations/b7-meeting-cycle.test.mjs) · [Dávka](simulations/b7-meeting-cycle-check.mjs)
+
+`node docs/simulations/b7-meeting-cycle-check.mjs` pri oboch poradiach uprednostní ulti. Pri každej odpovedi samostatne prepočíta cieľ podľa úvodných HP, silu, blok, stratu HP a bonus námietky. Kontroluje aj stav balíčka, energiu a 60 obnovení z rozhodnutí.
+
+V 34 656 odpovediach prišlo 8 544 bežných poradí a 29 398 znížení sily za účasť. Z 11 552 námietok bolo úplne zablokovaných 864. Na rozdaní 47 chýbali po ochrane Aegis a Volt proti sile 16 presne 2 body štítu. Ochrana Nexus doplnila blok, zabránila bonusu a Aegis začala ďalší ťah s jedným bodom štítu.
+
+Prešlo 804/804 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6c1 · Sila útokov a ochrana tímu
+
+[Východisko dd10ca8a](https://github.com/future255-top/office-nightmare/commit/dd10ca8ab5ff5a2355e7af8cad009a74ce30621e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76c1-meeting-dd10ca8a) · [Audit](docs/AUDIT_21.md#b76c1--sila-útokov-a-ochrana-tímu)
+
+- Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát.
+- Prešlo 804/804 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6e](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.6d · Celý súboj s Meeting Puppeteerom
 
 [Východisko 004c15bd](https://github.com/future255-top/office-nightmare/commit/004c15bde9515f4b4de454ef309d38716f07db34) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76d-meeting-004c15bd) · [Pravidlá](docs/BALANS_2.0.md#b76d) · [Audit](docs/AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom)

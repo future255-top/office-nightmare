@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.6c1 · Sila útokov a ochrana tímu
+
+- Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát.
+- [Kontrola](docs/AUDIT_21.md#b76c1--sila-útokov-a-ochrana-tímu) · Prešlo 804/804 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.6d · Celý súboj s Meeting Puppeteerom
 
 - Druhá fáza sa riadi HP bossa na začiatku ťahu. Bonus námietky rastie po 3 najviac na 6 a úplný blok ho vynuluje.

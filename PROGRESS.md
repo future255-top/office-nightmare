@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6c1 · Sila útokov a ochrana tímu
+
+Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát. [Podrobnosti](docs/AUDIT_21.md#b76c1--sila-útokov-a-ochrana-tímu)
+
+Prešlo 804/804 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.6e](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.6d · Celý súboj s Meeting Puppeteerom
 
 [Simulátor](docs/AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom) prehrá poradu až po výhru, prehru alebo remízu a ukáže dôsledok každej dostupnej akcie oproti ukončeniu ťahu.
