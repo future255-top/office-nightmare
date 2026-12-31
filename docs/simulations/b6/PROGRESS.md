@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1m overené v simulátore
+
+[Hydra a Keeper](effects.mjs) fungujú v jednom boji. Keeper pridá bod energie iba pri štarte. Hydra vráti najviac tri body po prvom úplnom bloku, aj keď tím zablokuje tri zásahy naraz. Každý fragment má vlastný záznam o použití. Obnova z JSON neprehrá účinky a odpoveď bossa sa vyhodnotí raz.
+
+Prešlo 159/159 testov B6 vrátane [13 nových](loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Porovnanie štyroch zostáv](PROGRESS_2.0.md) ukázalo aj situáciu, keď nevyužitá energia oddiali pasívku Chronosa. Zatiaľ je overená jedna dvojica. Počet slotov v hre ostáva otvorený.
+
 ## 31. 12. 2026 · B6.1l overené v simulátore
 
 [Výber pred bojom](slots.mjs) podporuje porovnanie jedného, dvoch a troch slotov. Po Keeperovi možno z dvojice Hydra a Keeper vytvoriť iba jednu dvojicu. Tretí slot vtedy nepridá ďalšiu možnosť. Z deviatich fragmentov pred finále vznikne 36 dvojíc a 84 trojíc. Pri návrate so všetkými desiatimi je to 45 dvojíc a 120 trojíc.
@@ -82,4 +88,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1m · Hydra a Keeper v jednom boji.** Overiť prvý súbeh účinkov, samostatnú evidenciu ich použitia a obnovu bez opätovného pridania energie alebo odrazu. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1n · Dashboard s Hydrou a Keeperom.** Overiť prvú trojicu a jej podmnožiny. Zistiť, kedy zosilnenie prvého štítu zmení čiastočný blok na úplný a spustí Hydru. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

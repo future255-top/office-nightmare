@@ -5,7 +5,7 @@ import {intent as inboxIntent} from '../b4/inbox.mjs'
 import {resolve as hydra21} from '../b4/v21/hydra.mjs'
 import {resolve as keeper21} from '../b4/v21/keeper.mjs'
 import {fragmentSlot} from './fragments.mjs'
-import {checkReturn} from './slots.mjs'
+import {checkReturn, restoreLoadout} from './slots.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
 const teamShields = new Set(cards.filter(card => card.effect === 'shieldAll').map(card => card.key))
@@ -21,8 +21,17 @@ function trigger(fragment, turn, result) {
   return null
 }
 
-// New fights only. Resume by restoring heroes and fragment together, including
-// the already adjusted energy and any cards played during the first turn.
+// Only called with newly created state. Restoring a fight never runs a trigger.
+function activateStart(fragment, heroes) {
+  const activation = trigger(fragment, heroes.turn)
+  if (activation) {
+    heroes.energy += activation.energy
+    if (!Number.isSafeInteger(heroes.energy)) throw new RangeError('Invalid starting energy')
+    fragment.triggeredAt = heroes.turn
+  }
+  return activation
+}
+
 export function beginFragmentBattle(ledger, party, options, encounter) {
   const {equipped: id} = fragmentSlot(ledger)
   const heroes = begin(party, options)
@@ -34,12 +43,7 @@ export function beginFragmentBattle(ledger, party, options, encounter) {
   }
   if (id === 'auditor') fragment.actions = []
   if (id === 'hallucination') fragment.lastDraw = null
-  const activation = trigger(fragment, heroes.turn)
-  if (activation) {
-    heroes.energy += activation.energy
-    if (!Number.isSafeInteger(heroes.energy)) throw new RangeError('Invalid starting energy')
-    fragment.triggeredAt = heroes.turn
-  }
+  const activation = activateStart(fragment, heroes)
   return {heroes, fragment, activation}
 }
 
@@ -526,17 +530,16 @@ function shortenPenalty(fragment, model, input, result) {
   return {id: fragment.id, turn, ...event, remaining: event.duration - 1}
 }
 
-// One joint turn. The adapter runs inside resolveBossTurn, before B3 can
-// grant delayed healing, energy or a fresh hand after a lethal counter.
+function checkReturnModel(bossId, model) {
+  const compatible = (bossId === 'hydra' && model.resolve === hydra21) ||
+    (bossId === 'keeper' && model.resolve === keeper21)
+  if (!model[bossId] && !compatible) throw new RangeError('Wrong boss for challenge return')
+}
+
 export function resolveFragmentTurn(ledger, battle, model, opening, effects, next) {
   checkBattle(ledger, battle)
   const {heroes, fragment} = battle
-  if (fragment.id === 'corporate') {
-    const {bossId} = fragment
-    const compatible = (bossId === 'hydra' && model.resolve === hydra21) ||
-      (bossId === 'keeper' && model.resolve === keeper21)
-    if (!model[bossId] && !compatible) throw new RangeError('Wrong boss for challenge return')
-  }
+  if (fragment.id === 'corporate') checkReturnModel(fragment.bossId, model)
   if (fragment.id === 'auditor' && model.auditor) {
     // Both layers inspect the very same casts, never a concatenation of logs.
     const supplied = effects?.actions
@@ -547,20 +550,8 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
     }
     effects = {...effects, actions}
   }
-  let activation = null
-  const adapter = {
-    resolve(input, modifiers) {
-      const result = model.resolve(input, modifiers)
-      if (fragment.id === 'sas') {
-        activation = shortenPenalty(fragment, model, input, result)
-        return result
-      }
-      const event = trigger(fragment, heroes.turn, result)
-      if (event) activation = applyCounter(model, result, event)
-      return result
-    }
-  }
-  const step = resolveBossTurn(heroes, adapter, opening, effects, next)
+  const {activations, ...step} = resolveImpact(heroes, [fragment], model, opening, effects, next)
+  const activation = activations[0] ?? null
   const triggeredAt = activation?.turn ?? fragment.triggeredAt
   const battleAfter = {...step, fragment: {...fragment, turn: step.heroes.turn, triggeredAt}, activation}
   if (fragment.id === 'hallucination') battleAfter.fragment.lastDraw = null
@@ -574,4 +565,115 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
     if (battleAfter.activation) step.opening.sh = step.heroes.team.map(h => h.shield)
   }
   return battleAfter
+}
+
+// One B4 result, even when several fragments are equipped. Apply counters
+// before B3 decides whether to advance the turn, heal or deal again.
+function resolveImpact(heroes, fragments, model, opening, effects, next) {
+  const activations = []
+  const adapter = {
+    resolve(input, modifiers) {
+      const result = model.resolve(input, modifiers)
+      for (const fragment of fragments) {
+        if (fragment.id === 'sas') {
+          const penalty = shortenPenalty(fragment, model, input, result)
+          if (penalty) activations.push(penalty)
+          continue
+        }
+        const event = trigger(fragment, heroes.turn, result)
+        if (event) activations.push(applyCounter(model, result, event))
+      }
+      return result
+    }
+  }
+  const step = resolveBossTurn(heroes, adapter, opening, effects, next)
+  return {...step, activations}
+}
+
+// B6.1m · Compare the empty, Hydra, Keeper and paired variants. The simulator
+// keeps the confirmed loadout and a unique attempt ID outside the battle save.
+function checkedSetup(setup) {
+  const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
+  const {battleId, encounter} = setup
+  if (typeof battleId !== 'string' || !battleId || battleId !== battleId.trim() ||
+      (encounter && battleId !== encounter.battleId)) {
+    throw new RangeError('Invalid loadout battle ID')
+  }
+  if (selected.some(id => id !== 'keeper' && id !== 'hydra')) {
+    throw new RangeError('Unsupported fragment in loadout battle')
+  }
+  return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
+}
+
+export function beginLoadoutBattle(setup, party, options) {
+  const {selected, ...identity} = checkedSetup(setup)
+  const heroes = begin(party, options)
+  const fragments = selected.map(id => ({id, triggeredAt: null}))
+  const activations = fragments.map(f => activateStart(f, heroes)).filter(Boolean)
+  return {heroes, state: {...identity, turn: heroes.turn, fragments}, activations}
+}
+
+function checkLoadoutBattle(setup, battle) {
+  const {selected, campaignId, capacity, battleId, bossId} = checkedSetup(setup)
+  const {state, heroes, opening, result} = battle ?? {}
+  if (!state || state.campaignId !== campaignId || state.battleId !== battleId ||
+      state.bossId !== bossId || state.capacity !== capacity ||
+      !Number.isSafeInteger(state.turn) || state.turn < 1 ||
+      state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
+      ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
+      heroes.charge > limits.charge || !Array.isArray(heroes.team) || !heroes.team.length ||
+      !heroes.round || !Array.isArray(heroes.fire) ||
+      !Array.isArray(state.fragments) || state.fragments.length !== selected.length) {
+    throw new RangeError('Mismatched loadout battle')
+  }
+  // B3 keeps cards belonging to fallen heroes on the terminal impact.
+  if (heroes.boss && heroes.team.some(h => h.hp > 0)) checkDeal(heroes)
+  for (const [i, id] of selected.entries()) {
+    const fragment = state.fragments[i]
+    if (fragment?.id !== id) throw new RangeError('Mismatched loadout fragment')
+    const used = fragment.triggeredAt
+    // A lethal Hydra counter leaves B3 on the impact turn.
+    const lethal = used === state.turn && heroes.boss === 0 && opening === null &&
+      result?.outcome === 'win' && result.fullBlocks > 0
+    const pending = used === null && !(result?.outcome === 'active' && result.fullBlocks > 0)
+    const valid = id === 'keeper' ? used === 1 :
+      pending || (Number.isSafeInteger(used) && used > 0 && used < state.turn) || lethal
+    if (!valid) throw new RangeError('Invalid loadout trigger history')
+  }
+}
+
+export function restoreLoadoutBattle(setup, saved) {
+  checkLoadoutBattle(setup, saved)
+  return structuredClone(saved)
+}
+
+// These two fragments have no card or ultimate triggers. Keep the announced
+// opening while B3 resolves the action once, including all hero passives.
+function actionStep(battle, heroes) {
+  const step = {heroes, state: structuredClone(battle.state), activations: []}
+  if (battle.opening) step.opening = structuredClone(battle.opening)
+  return step
+}
+
+export function resolveLoadoutCard(setup, battle, key, parts) {
+  checkLoadoutBattle(setup, battle)
+  if (!Array.isArray(parts)) throw new RangeError('Expected ordered card effects')
+  return actionStep(battle, resolveCard(battle.heroes, key, parts))
+}
+
+export function resolveLoadoutUltimate(setup, battle, id) {
+  checkLoadoutBattle(setup, battle)
+  return actionStep(battle, ultimate(battle.heroes, id))
+}
+
+export function resolveLoadoutTurn(setup, battle, model, opening, effects, next) {
+  checkLoadoutBattle(setup, battle)
+  const state = structuredClone(battle.state)
+  if (state.bossId) checkReturnModel(state.bossId, model)
+  const step = resolveImpact(battle.heroes, state.fragments, model, opening, effects, next)
+  state.turn = step.heroes.turn
+  for (const event of step.activations) {
+    state.fragments.find(f => f.id === event.id).triggeredAt = event.turn
+  }
+  return {...step, state}
 }

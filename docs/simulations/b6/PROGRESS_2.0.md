@@ -1,5 +1,60 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1m · Hydra a Keeper v jednom boji · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [1a0d6695f922e98a76ee80ff395ac72e48040453](https://github.com/future255-top/office-nightmare/commit/1a0d6695f922e98a76ee80ff395ac72e48040453). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1m-1a0d6695). Všetkých 18 miestnych súborov súhlasilo s GitHubom. Vstupných 146 testov B6 prešlo.
+
+### Kedy pomôže druhý slot
+
+Pri syntetickom štarte s dvoma bodmi energie použije Aegis Validáciu dát za 1 na seba. Ak má ešte 2 body, pridá Záložnú kópiu. Proti Chybe vzorca za 13 tak dosiahne štít 8 alebo 13. Hydra začína na 80 HP bez štítu.
+
+| Fragmenty | Energia pred kartami | Štít Aegis | Strata HP Aegis | HP bossa po odpovedi |
+|---|---:|---:|---:|---:|
+| Žiadne | 2 | 8 | 5 | 80 |
+| Hydra | 2 | 8 | 5 | 80 |
+| Keeper | 3 | 13 | 0 | 80 |
+| Hydra a Keeper | 3 | 13 | 0 | 77 |
+
+Pri bežnom štarte so 4 bodmi a samotnej Hydre minú Validácia dát, Záložná kópia a Absolútna hodnota presne 4. Pasívka Chronosa pridá 1 poškodenie a po protiútoku zostane bossovi 68 HP. S Keeperom pri rovnakom poradí ostane 1 energia a bossovi 69 HP. Keď Aegis pred Chronosom použije ešte Úder štítom za 7 poškodenia, Chronos opäť minie posledný bod a bossovi ostane 61 HP. Ide o konkrétne poradie kariet v simulátore. Vplyv na úspešnosť kampane zostáva otvorený.
+
+### Rozhranie pre B7
+
+K [plánu z B6.1l](slots.mjs) pridaj potvrdený výber `loadout` a jedinečné `battleId`. Pri návrate sa musí zhodovať s ID v `encounter`. V celom pokuse používaj rovnaké nastavenie. [Nové funkcie](effects.mjs) podporujú štyri zostavy z tabuľky. Ak výber obsahuje iný fragment, vyvolajú `RangeError`. Pre všetkých desať samostatných účinkov ostáva pôvodné rozhranie B6.1c až B6.1k.
+
+```js
+import * as hydra from '../b4/v21/hydra.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard, restoreLoadoutBattle, resolveLoadoutTurn} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper']}
+const encounter = {campaignId: 'A', battleId: 'return-1', mode: 'challenge', bossId: 'hydra'}
+const plan = {ledger, capacity: 2, encounter}
+const request = {campaignId: 'A', battleId: 'return-1', selected: ['keeper', 'hydra']}
+const choice = equipLoadout(plan, initialLoadout(plan), request, 'before-battle')
+const setup = {...plan, battleId: encounter.battleId, loadout: choice.after}
+const party = ['aegis', 'chronos', 'ember']
+const start = beginLoadoutBattle(setup, party, {energy: 2, hand: ['v', 'g']})
+const opening = {turn: 1, before: 80, life: start.heroes.team.map(h => h.hp)}
+const first = resolveLoadoutCard(setup, start, 'v', [{type: 'shield', amount: 8, target: 'aegis'}])
+const saved = JSON.parse(JSON.stringify({...first, opening}))
+const loaded = restoreLoadoutBattle(setup, saved)
+const ready = resolveLoadoutCard(setup, loaded, 'g', party.map(target => ({type: 'shield', amount: 5, target})))
+const step = resolveLoadoutTurn(setup, ready, hydra, ready.opening)
+```
+
+- `beginLoadoutBattle` patrí iba novému pokusu. Ulož celý potvrdený výstup vrátane hrdinov, `state.fragments` a avíza. Prvé avízo dodá B7. Obnova z JSON neprehrá štart ani minuté karty. Pri chybe ponechaj pôvodné údaje.
+- Karty a ulti spracujú `resolveLoadoutCard` a `resolveLoadoutUltimate`. Pole `activations` opisuje účinky započítané v danom kroku. Čas použitia každého fragmentu uchováva `triggeredAt`. Náhľad nepotvrdzuj ako ďalšiu akciu.
+- `resolveLoadoutTurn` zavolá spoločný ťah raz. Po ohni, ozvene a odraze sa pri pokračujúcom boji vyhodnotí prvý úplný blok. Aj úplné pohltenie protiútoku štítom spotrebuje Hydru. Smrteľný zásah zruší ďalšie rozdanie, energiu a odložené liečenie.
+
+### Skúšky B6.1m
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Súbeh](loadout.test.mjs), pôvodné účinky, sloty, SAS a Corporate | 65/65 vrátane 13 nových testov. Pri troch úplných blokoch prebehla jedna odpoveď bossa, jedna aktivácia Hydry a jeden odraz. |
+| Priame porovnanie s B3 a B4 | 10 bossov × 4 zostavy × 5 hodnôt HP × 4 štíty bossa × 2 úrovne ochrany tímu = 1 600 prípadov. Pri nule alebo jednom úplnom bloku slúžila ozvena za 3 ako nezávislá referencia poškodenia Hydry. |
+| Hranica odrazu | Pri bloku za 13 je odraz 6. Pôvodný test chybne čakal 8. Opravená skúška pokrýva 6 až 10 HP bossa pred odrazom. |
+| Povinné regresie | 159/159 B6 a 305/305 B1 až B4 s profilmi v21, bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
 ## B6.1l · Porovnanie slotov pred bojom · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1l-b58c1e2e). Všetkých 16 miestnych súborov súhlasilo s GitHubom. Vstupných 135 testov B6 prešlo.

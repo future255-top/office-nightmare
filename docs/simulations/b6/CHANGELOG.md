@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1m
+
+- [Spoločný boj Hydry a Keepera](effects.mjs) používa rovnaké pravidlá štartu a odpovede bossa ako pôvodný jeden slot. Uložený stav rozlišuje kampaň, pokus, výber a ťah použitia každého fragmentu.
+- [Trinásť nových testov](loadout.test.mjs) pokrýva aj tri úplné bloky v jednom ťahu, pohltenie protiútoku štítom, remízu, ukončenie boja pred ďalším rozdaním a oba kompatibilné profily v21.
+- [Rozhranie pre B7](PROGRESS_2.0.md) prijíma v tejto skúške iba Hydru, Keepera, ich dvojicu alebo prázdny výber. Ostatné fragmenty zostávajú použiteľné jednotlivo cez pôvodné rozhranie. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1l
 
 - [Výber zostavy](slots.mjs) pre jeden až tri sloty prijíma pôvodnú voľbu a ukladá samostatný výber. Pred bojom možno vymeniť celú zostavu. Pri odmietnutí zostáva predošlá voľba zachovaná.
