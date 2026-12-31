@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7c · Prvý cyklus Grand Auditora
+
+- Tri rôzne schopnosti ochránia štíty pred odobratím. Po správe sa zistenia vynulujú a posledné dve schopnosti ostanú v histórii.
+- [Kontrola](docs/AUDIT_21.md#b77c--prvý-cyklus-grand-auditora). Prešlo 16 944 prvých cyklov a 50 832 odpovedí bossa. Prešlo 833/833 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.7a1 · Komu patrí siedma odmena
 
 - Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu.

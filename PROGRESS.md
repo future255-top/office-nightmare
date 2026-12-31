@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7c · Prvý cyklus Grand Auditora
+
+[Simulátor](docs/AUDIT_21.md#b77c--prvý-cyklus-grand-auditora) prehrá všetky tri útoky auditu, odstránenie štítov a zosilnenie Záverečnej správy.
+
+Prešlo 16 944 prvých cyklov a 50 832 odpovedí bossa. Prešlo 833/833 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.7d](BACKLOG.md#b7) pre krok „Celý súboj s Grand Auditorom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.7a1 · Komu patrí siedma odmena
 
 Náhľad pred ôsmym bojom rozlíši oprávneného víťaza, plne vylepšeného hrdinu, náhradníka a práve zachráneného hrdinu. [Podrobnosti](docs/AUDIT_21.md#b77a1--komu-patrí-siedma-odmena)

@@ -617,6 +617,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b77b--karty-proti-grand-auditorovi)
 
+## B7.7c
+
+[Prvý cyklus](simulations/b7-auditor.mjs) používa `stepAuditorCycle` a `cycleRules`. Nedostatok dôkazov pred zásahom odoberie najviac 5 zo štítu každého živého hrdinu, pokiaľ tím v ťahu nepoužil tri rôzne schopnosti. Odobratá ochrana sa nezapočíta do bloku. Pri smrteľnom horení sa útok aj odobratie zrušia. Záverečná správa pridá 4 body za každé zistenie.
+
+[Merania](AUDIT_21.md#b77c--prvý-cyklus-grand-auditora)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

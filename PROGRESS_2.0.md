@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7c · Prvý cyklus Grand Auditora
+
+[Východisko df32e187](https://github.com/future255-top/office-nightmare/commit/df32e187ead0a92a293183b4f274476502a1efd0) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77c-auditor-df32e187) · [Pravidlá](docs/BALANS_2.0.md#b77c) · [Audit](docs/AUDIT_21.md#b77c--prvý-cyklus-grand-auditora)
+
+- Tri rôzne schopnosti ochránia štíty pred odobratím. Po správe sa zistenia vynulujú a posledné dve schopnosti ostanú v histórii.
+- Prešlo 16 944 prvých cyklov a 50 832 odpovedí bossa. Prešlo 833/833 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7d](BACKLOG.md#b7) pre krok „Celý súboj s Grand Auditorom“. Preveriť fázu pri 84 HP, opakované kontroly, limit troch zistení, náhľady a všetky tri výsledky.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.7a1 · Komu patrí siedma odmena
 
 [Východisko 6b27d900](https://github.com/future255-top/office-nightmare/commit/6b27d9005328ca407836ba33bbd622cd8bc56484) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77a1-auditor-6b27d900) · [Audit](docs/AUDIT_21.md#b77a1--komu-patrí-siedma-odmena)
