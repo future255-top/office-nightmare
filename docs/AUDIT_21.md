@@ -1,6 +1,6 @@
 # Kontrola Office Nightmares 21.0 · 31. 12. 2026
 
-[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [B7.3e](#b73e--opakovanie-štvrtého-boja) · [B7.3f](#b73f--výhra-nad-dashboard-colossom) · [B7.4a](#b74a--vstup-do-piateho-boja) · [B7.4b](#b74b--karty-proti-query-architectovi) · [B7.4c](#b74c--prvý-cyklus-query-architecta) · [B7.4d](#b74d--celý-súboj-s-query-architectom) · [Ďalší krok B7.4e](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
+[Hydra B8](#prevzatie-b8-pre-hydru) · [Dávky D1 až D3](#prevzatie-dávok-b8) · [Využitie kariet a ulti](#prevzatie-b82b) · [Prevzatie B5](#prevzatie-b5) · [Výmeny B7.1d](#b71d--výmeny-proti-keeperovi) · [Elixir B7.1e](#b71e--elixir-proti-keeperovi) · [Opakovanie B7.1f](#b71f--opakovanie-keepera) · [Vstup B7.2a](#b72a--vstup-do-tretieho-boja) · [Cyklus B7.2b](#b72b--prvý-cyklus-inbox-overlorda) · [Hex a Aurora B7.2c1](#b72c1--hex-a-aurora) · [Volt, Nexus a Nox B7.2c2](#b72c2--volt-nexus-a-nox) · [Celý súboj B7.2d](#b72d--celý-súboj-s-inbox-overlordom) · [Opakovanie B7.2e](#b72e--opakovanie-inboxu) · [Návrat B7.2e1](#b72e1--návrat-z-menu-a-výziev) · [B7.2f](#b72f--výhra-nad-inboxom) · [B7.2g](#b72g--prvá-kuchynka) · [B7.3a](#b73a--vstup-do-štvrtého-boja) · [B7.3b](#b73b--cielenie-na-kryštály-a-bossa) · [B7.3c](#b73c--prvý-cyklus-útokov) · [B7.3d](#b73d--celý-súboj-s-dashboard-colossom) · [B7.3e](#b73e--opakovanie-štvrtého-boja) · [B7.3f](#b73f--výhra-nad-dashboard-colossom) · [B7.4a](#b74a--vstup-do-piateho-boja) · [B7.4b](#b74b--karty-proti-query-architectovi) · [B7.4c](#b74c--prvý-cyklus-query-architecta) · [B7.4d](#b74d--celý-súboj-s-query-architectom) · [B7.4e](#b74e--opakovanie-piateho-boja) · [Ďalší krok B7.4f](../BACKLOG.md#b7) · [Pravidlá kvality](KVALITA_2.0.md) · [Model kampane](BALANS_2.0.md)
 
 **Východisko 8A.2** na [commite 6297b616](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Posúdená nasadená [v21.0](PWA_V21.md), obsah filmov, sedem záchran a sedem máp. Ručné hranie v Chrome na oddelenej kópii nasadenia zahŕňalo Hydru, Volt, odmenu a úvod Keepera. Závery o ďalších vetvách a hraničných stavoch vychádzajú aj z kódu a simulácií. Čitateľnosť na telefóne je odhad zo škálovania. Reálny Android, dlhé hranie, úplné offline uloženie a posluch na zariadení ešte čakajú na overenie.
 
@@ -1166,6 +1166,21 @@ Medián bol 12 ťahov, 90. percentil 23 a 367 bojov trvalo viac ako 30 ťahov. N
 **Samostatný test mimo dávky.** Na rozdaní 47 s Prehriatím II má Aegis v 19. ťahu 1 HP a boss 19 HP. Pri okamžitom ukončení ťahu tím prehrá. Ulti, Úder štítom a Validácia dát odrazia 6 bodov, po čom ďalšia Validácia a Úder štítom ukončia boj výhrou. Pri odložení ulti na ďalší ťah podľa uloženého postupu zomrú obaja po odraze za 8. Remízu sme obnovili pri každom možnom prerušení záznamu.
 
 Prešlo 11 824 celých bojov, 726/726 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+## B7.4e · Opakovanie piateho boja
+
+[Pravidlá](BALANS_2.0.md#b74e)
+
+Z 5 912 vstupov sme vybrali všetkých 264 bez odmeny, každý desiaty vstup zo základnej dávky a osem doplnkových variantov. Po odpočítaní prekryvov išlo o 32 vylepšení II, 541 výmen a 264 prázdnych volieb. Pri 105 návratoch sme skontrolovali aj výber výzvy a menu. Porovnal sa celý úvodný stav a evidencia kampane.
+
+Na rozdaní 47 prešla aj postupnosť remíza, prehra a opakovanie. Zmena na tri náhrady a návrat k pôvodnej trojici zachovali staršie odmeny aj kuchynku. Preverili sme tiež neplatné identifikátory a duplicitné akcie.
+
+```sh
+node --test docs/simulations/b7-query-retry.test.mjs
+node docs/simulations/b7-query-retry-check.mjs
+```
+
+Zhodovalo sa 837 opakovaní. Prešlo 731/731 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
 ## Prevzatie B8 pre Hydru
 

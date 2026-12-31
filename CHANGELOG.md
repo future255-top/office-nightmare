@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4e · Opakovanie piateho boja
+
+- Po zmene tímu sa prepočíta štvrtá odmena. Skoršie odmeny aj kuchynka zostávajú zachované.
+- [Kontrola](docs/AUDIT_21.md#b74e--opakovanie-piateho-boja). Zhodovalo sa 837 opakovaní. Prešlo 731/731 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4d · Celý súboj s Query Architectom
 
 - Na rozdaní 47 vedú tri pokračovania od 19. ťahu ku všetkým trom výsledkom. Remízový záznam sa dá obnoviť po každom rozhodnutí.

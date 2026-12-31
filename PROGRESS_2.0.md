@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4e · Opakovanie piateho boja
+
+[Východisko e5704d72](https://github.com/future255-top/office-nightmare/commit/e5704d72fbee08a3095d2cdef2c61620e05e55d3) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74e-query-e5704d72) · [Pravidlá](docs/BALANS_2.0.md#b74e) · [Audit](docs/AUDIT_21.md#b74e--opakovanie-piateho-boja)
+
+- Po zmene tímu sa prepočíta štvrtá odmena. Skoršie odmeny aj kuchynka zostávajú zachované.
+- Zhodovalo sa 837 opakovaní. Prešlo 731/731 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.4f](BACKLOG.md#b7) pre krok „Výhra nad Query Architectom“. Overiť piatu záchranu, liečenie a odmenu podľa posledného víťazného pokusu aj po výmene celej zostavy.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.4d · Celý súboj s Query Architectom
 
 [Východisko 775465ac](https://github.com/future255-top/office-nightmare/commit/775465ac9ec5bfe5681611f60cc8c514c305711d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74d-query-775465ac) · [Pravidlá](docs/BALANS_2.0.md#b74d) · [Audit](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom)

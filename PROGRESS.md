@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.4e · Opakovanie piateho boja
+
+[Simulátor](docs/AUDIT_21.md#b74e--opakovanie-piateho-boja) po prehre umožní opakovanie, zmenu zostavy alebo návrat cez menu a výzvy. Remíza hneď obnoví rovnaký boj.
+
+Zhodovalo sa 837 opakovaní. Prešlo 731/731 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.4f](BACKLOG.md#b7) pre krok „Výhra nad Query Architectom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.4d · Celý súboj s Query Architectom
 
 [Simulátor](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom) dokončí piaty súboj vrátane druhej fázy, výhry, prehry a remízy.

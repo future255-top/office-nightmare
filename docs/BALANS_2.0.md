@@ -499,6 +499,14 @@ Pri jedinom preživšom druhá časť INNER JOIN prepadne. Vyradenie bossa karto
 
 [Merania](AUDIT_21.md#b74d--celý-súboj-s-query-architectom)
 
+## B7.4e
+
+[Záznam B7.4e](simulations/b7-query-retry.mjs) používa `replayQueryAttempts`. Každá akcia musí patriť k aktuálnemu pokusu a správnej pozícii v histórii. Po prehre sa dá prejsť do menu, vybrať výzvu jedného z prvých štyroch bossov a vrátiť sa. Plnenie výziev ostáva v B6.
+
+Pri zmene zostavy B5 znova otvorí iba výber po štvrtej výhre. Ak zostava nemá oprávnenú kartu, treba výslovne odoslať `null`. Pri návrate k účastníkom výhry je dostupná odmena znova povinná. Stav `victory-pending` zatiaľ nič nepripíše.
+
+[Merania](AUDIT_21.md#b74e--opakovanie-piateho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
