@@ -671,6 +671,12 @@ Po `settleAuditor` sa oslobodenie ďalšieho hrdinu nevyžaduje. [Výber po bež
 
 [Merania](AUDIT_21.md#b78e--opakovanie-deviateho-boja)
 
+## B7.8f
+
+[Kontrola výhry B7.8f](simulations/b7-hallucination-win-check.mjs) nezávisle prepočíta liečenie každého účastníka a porovná celú ekonomiku s výsledkom `settleHallucination`. Deviata výhra je zastávka v kuchynke bez bežnej odmeny. Záverečná zostava ešte nie je určená.
+
+[Merania](AUDIT_21.md#b78f--výhra-nad-hallucination-engine)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

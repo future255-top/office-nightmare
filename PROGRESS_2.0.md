@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.8f · Výhra nad Hallucination Engine
+
+[Východisko 028fd5c1](https://github.com/future255-top/office-nightmare/commit/028fd5c101fbb1387497d1f50be630deb7ccb5c1) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78f-hallucination-028fd5c1) · [Pravidlá](docs/BALANS_2.0.md#b78f) · [Audit](docs/AUDIT_21.md#b78f--výhra-nad-hallucination-engine)
+
+- Výsledok vychádza z posledného víťazného pokusu. Skoršie voľby, zranenia rezervy aj desať odomknutých hrdinov zostávajú v kampani.
+- Prešlo všetkých 134 víťazných záznamov zo siedmich trás. Prešlo 880/880 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.8g](BACKLOG.md#b7) pre krok „Tretia kuchynka“. Prepojiť oddych a vylepšenie II po deviatej výhre s výberom trojice pre finále.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.8e · Opakovanie deviateho boja
 
 [Východisko 3052070e](https://github.com/future255-top/office-nightmare/commit/3052070ed533f278588ce1367ac1f493be5aebc7) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b78e-hallucination-3052070e) · [Pravidlá](docs/BALANS_2.0.md#b78e) · [Audit](docs/AUDIT_21.md#b78e--opakovanie-deviateho-boja)

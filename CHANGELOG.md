@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.8f · Výhra nad Hallucination Engine
+
+- Výsledok vychádza z posledného víťazného pokusu. Skoršie voľby, zranenia rezervy aj desať odomknutých hrdinov zostávajú v kampani.
+- [Kontrola](docs/AUDIT_21.md#b78f--výhra-nad-hallucination-engine). Prešlo všetkých 134 víťazných záznamov zo siedmich trás. Prešlo 880/880 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.8e · Opakovanie deviateho boja
 
 - Návrat z výziev zachová zaplatené karty. Zastarané potvrdenie odrazu alebo karty nový pokus odmietne.

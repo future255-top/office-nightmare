@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.8f · Výhra nad Hallucination Engine
+
+[Simulátor](docs/AUDIT_21.md#b78f--výhra-nad-hallucination-engine) po deviatej výhre obnoví zdravie účastníkov a otvorí tretiu kuchynku. Ďalší hrdina už nepribudne.
+
+Prešlo všetkých 134 víťazných záznamov zo siedmich trás. Prešlo 880/880 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.8g](BACKLOG.md#b7) pre krok „Tretia kuchynka“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.8e · Opakovanie deviateho boja
 
 [Simulátor](docs/AUDIT_21.md#b78e--opakovanie-deviateho-boja) po prehre obnoví pôvodnú zostavu aj hádanku alebo prepočíta zmenu ôsmej odmeny. Remíza hneď otvorí ďalší pokus.
