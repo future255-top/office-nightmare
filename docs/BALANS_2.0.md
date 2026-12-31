@@ -409,6 +409,14 @@ Pracovné pravidlá pre B8.5 držia všetky údery jednej karty na tom istom cie
 
 [Merania](AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa)
 
+## B7.3c
+
+Pri verzii `B7.3c/dashboard-cycle/model/1` prijíma [prehratie](simulations/b7-dashboard.mjs) aj `['end']` až po tretiu odpoveď. Cez `resolveBossTurn` vyhodnotí útok, horenie, ochranu, odraz a obnovu raz. V prvej fáze pri treťom útoku stačí jeden funkčný kryštál na obnovu slabšieho. Pri zhode má prednosť Filter. Štít sa obnoví na 2 za každý funkčný kryštál.
+
+Pri aktívnom spojení stojí obnova jednu energiu ďalšieho ťahu aj pri plných kryštáloch. Spolu s pôžičkou preto môže zostať iba 2 zo 4. Po zničení oboch kryštálov sa spojenie preruší. Úvodný cyklus končí po rozdaní štvrtej ruky.
+
+[Merania](AUDIT_21.md#b73c--prvý-cyklus-útokov)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

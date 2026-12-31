@@ -1,12 +1,14 @@
 // B7.3b · One log of decisions from the paid fourth encounter.
 import {isDeepStrictEqual as same} from 'node:util'
 import {byId} from './b2-cards.mjs'
-import {ultimate} from './b3-abilities.mjs'
+import {deal} from './b7-trio.mjs'
+import {resolveBossTurn,ultimate} from './b3-abilities.mjs'
 import * as model from './b4/dashboard.mjs'
 import {startDashboard} from './b7-dashboard-entry.mjs'
 import {castModelCard} from './b7-model-cards.mjs'
 
 export const rules='B7.3b/dashboard-cards/model/1'
+export const cycleRules='B7.3c/dashboard-cycle/model/1'
 const effects=s=>({redirect:s.redirect??null,weakPower:s.weakPower??3,perBlock:s.perBlock,guard:s.guard})
 const health=h=>h.team.map(t=>t.hp)
 const current=(opening,h)=>({...opening,boss:h.boss,ward:h.ward,life:health(h),e:h.energy,sh:h.team.map(t=>t.shield)})
@@ -71,13 +73,32 @@ export function stepDashboardCard(s,move){
  return play(s,move)
 }
 
+// The B3/B4 bridge resolves fire, retaliation, repair and the energy
+// penalty once. Draw only from cards belonging to the actual survivors.
+function respond(s){
+ const {heroes,opening,result}=resolveBossTurn(s.heroes,model,s.opening,effects(s),
+  {energy:4-s.loan,regen:s.regen})
+ const next=deal(heroes,s.rng,s.heroes.pile,s.discard.concat(s.heroes.hand),!!opening)
+ const state={...next,opening,deck:s.deck,outcome:result.outcome,previousDirect:0,
+  blockFirstCombo:result.next.blockFirstCombo}
+ return {state,result,hits:[]}
+}
+
+export function stepDashboardCycle(s,move){
+ if(s.outcome!=='active')throw Error('Súboj sa už skončil')
+ if(s.heroes.turn>model.dashboard.cycle.length)throw Error('Úvodný cyklus sa už skončil')
+ if(Array.isArray(move)&&move.length===1&&move[0]==='end')return respond(s)
+ return stepDashboardCard(s,move)
+}
+
 export function replayDashboard(record){
- if(record?.rules!==rules||!Array.isArray(record.moves)||
+ if(![rules,cycleRules].includes(record?.rules)||!Array.isArray(record.moves)||
     !same(Object.keys(record).sort(),['entry','moves','rules']))throw Error('Neplatný záznam Dashboardu')
+ const advance=record.rules===cycleRules?stepDashboardCycle:stepDashboardCard
  const initial=dashboardBattle(startDashboard(record.entry)),steps=[]
  let final=initial
  for(const move of record.moves){
-  const step=stepDashboardCard(final,move)
+  const step=advance(final,move)
   steps.push(step)
   final=step.state
  }

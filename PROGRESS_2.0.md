@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3c · Prvý cyklus útokov
+
+[Východisko 2be1a36c](https://github.com/future255-top/office-nightmare/commit/2be1a36c207f9f1da24f318d3dd3fa4243f23ff4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73c-dashboard-2be1a36c) · [Pravidlá](docs/BALANS_2.0.md#b73c) · [Audit](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov)
+
+- Prvý cyklus Dashboard Colossa vyhodnotí oslabenie, blokovanie, horenie, opravu aj cenu ďalšieho ťahu. Rozbitie oboch kryštálov preruší obnovu.
+- V 6 966 behoch prešlo 20 898 odpovedí. Prešlo 670/670 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.3d](BACKLOG.md#b7) pre krok „Druhá fáza a celý boj“. Pokračovať od štvrtej ruky až po výsledok. Skontrolovať hranicu 60 HP aj potlačenie prvého bonusu kombinácie a zachovať staršie verzie záznamov.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.3b · Cielenie na kryštály a bossa
 
 [Východisko b7155e28](https://github.com/future255-top/office-nightmare/commit/b7155e2845f64fefee3aacf15f92394782805b29) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73b-dashboard-b7155e28) · [Pravidlá](docs/BALANS_2.0.md#b73b) · [Audit](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa)

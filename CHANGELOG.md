@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3c · Prvý cyklus útokov
+
+- Prvý cyklus Dashboard Colossa vyhodnotí oslabenie, blokovanie, horenie, opravu aj cenu ďalšieho ťahu. Rozbitie oboch kryštálov preruší obnovu.
+- [Kontrola](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov). V 6 966 behoch prešlo 20 898 odpovedí. Prešlo 670/670 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.3b · Cielenie na kryštály a bossa
 
 - Dashboard Colossus, Filter a DAX sú tri samostatné ciele. Pri rozbití Filtra v prvom ťahu klesne sila útoku z 20 na 14.

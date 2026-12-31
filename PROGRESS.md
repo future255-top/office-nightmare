@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3c · Prvý cyklus útokov
+
+[Simulátor](docs/AUDIT_21.md#b73c--prvý-cyklus-útokov) po troch odpovediach Dashboard Colossa zachová preživších, poradie kariet a stav kryštálov do štvrtej ruky.
+
+V 6 966 behoch prešlo 20 898 odpovedí. Prešlo 670/670 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.3d](BACKLOG.md#b7) pre krok „Druhá fáza a celý boj“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.3b · Cielenie na kryštály a bossa
 
 [Simulátor](docs/AUDIT_21.md#b73b--cielenie-na-kryštály-a-bossa) pri každom priamom zásahu prepočíta zdravie cieľa, štít a avízo. Prebytok po rozbití kryštálu sa neprenesie na bossa.
