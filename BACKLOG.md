@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**31. 12. 2026 · Po [B7.6d](docs/AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom) pokračovať [B7.6e](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**31. 12. 2026 · Po [B7.6e](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja) pokračovať [B7.6f](#b7) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -156,7 +156,9 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.6c1 · Sila útokov a ochrana tímu](docs/AUDIT_21.md#b76c1--sila-útokov-a-ochrana-tímu) · Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát.
 
-**Ďalej B7.6e · Opakovanie siedmeho boja.** Overiť remízu, návrat z výziev, opravu zostavy po prehre a zachovanie typu druhej kuchynky.
+[B7.6e · Opakovanie siedmeho boja](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja) po prehre obnoví siedmy boj, umožní zmeniť zostavu v rámci zaplatenej voľby a po remíze rovno zopakuje rozdanie.
+
+**Ďalej B7.6f · Výhra nad Meeting Puppeteerom.** Overiť siedmu záchranu, zdravie všetkých desiatich hrdinov a oprávnenosť odmeny pred ôsmym bojom.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.
 

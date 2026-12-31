@@ -593,6 +593,12 @@ Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhod
 
 [Merania](AUDIT_21.md#b76d--celý-súboj-s-meeting-puppeteerom)
 
+## B7.6e
+
+[Návrat k porade](simulations/b7-meeting-retry.mjs) používa spoločný [výber po kuchynke](simulations/b7-kitchen-retry.mjs). Po prehre sa otvoria predošlé výzvy 1 až 6. Pri novom pokuse sa zahodia hlasy, bonus a poradie predošlej porady. `meetingTurn` ponúka porovnania len v aktívnom boji a `confirmMeetingMove` pridá práve jednu nanovo overenú voľbu.
+
+[Merania](AUDIT_21.md#b76e--opakovanie-siedmeho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

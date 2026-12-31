@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.6e · Opakovanie siedmeho boja
+
+- Voľby po prehre pri štvrtej a siedmej kapitole používajú spoločné pravidlá kuchynky. Potvrdenie akcie odmietne dvojklik aj zmenu z iného priebehu.
+- [Kontrola](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja). Prešlo 642 opakovaní a 296 samostatných potvrdení. Všetkých 296 opakovaných potvrdení bolo odmietnutých. Prešlo 807/807 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.6c1 · Sila útokov a ochrana tímu
 
 - Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát.

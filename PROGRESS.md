@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6e · Opakovanie siedmeho boja
+
+[Simulátor](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja) po prehre obnoví siedmy boj, umožní zmeniť zostavu v rámci zaplatenej voľby a po remíze rovno zopakuje rozdanie.
+
+Prešlo 642 opakovaní a 296 samostatných potvrdení. Všetkých 296 opakovaných potvrdení bolo odmietnutých. Prešlo 807/807 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.6f](BACKLOG.md#b7) pre krok „Výhra nad Meeting Puppeteerom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.6c1 · Sila útokov a ochrana tímu
 
 Na 5 776 vstupoch prešlo 11 552 prvých cyklov. Pri voľbe prvej alebo poslednej dostupnej karty sa poradie útokov obrátilo 3 008-krát. [Podrobnosti](docs/AUDIT_21.md#b76c1--sila-útokov-a-ochrana-tímu)

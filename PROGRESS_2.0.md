@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6e · Opakovanie siedmeho boja
+
+[Východisko 095e0e82](https://github.com/future255-top/office-nightmare/commit/095e0e82e57582ae94341bb67010748342d2f664) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76e-meeting-095e0e82) · [Pravidlá](docs/BALANS_2.0.md#b76e) · [Audit](docs/AUDIT_21.md#b76e--opakovanie-siedmeho-boja)
+
+- Voľby po prehre pri štvrtej a siedmej kapitole používajú spoločné pravidlá kuchynky. Potvrdenie akcie odmietne dvojklik aj zmenu z iného priebehu.
+- Prešlo 642 opakovaní a 296 samostatných potvrdení. Všetkých 296 opakovaných potvrdení bolo odmietnutých. Prešlo 807/807 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6f](BACKLOG.md#b7) pre krok „Výhra nad Meeting Puppeteerom“. Overiť siedmu záchranu, zdravie všetkých desiatich hrdinov a oprávnenosť odmeny pred ôsmym bojom.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.6c1 · Sila útokov a ochrana tímu
 
 [Východisko dd10ca8a](https://github.com/future255-top/office-nightmare/commit/dd10ca8ab5ff5a2355e7af8cad009a74ce30621e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76c1-meeting-dd10ca8a) · [Audit](docs/AUDIT_21.md#b76c1--sila-útokov-a-ochrana-tímu)
