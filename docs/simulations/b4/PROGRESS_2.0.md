@@ -1,5 +1,23 @@
 # B4.1 · Záznamy o overení
 
+<a id="audit"></a>
+
+## B4.1 · Záverečný audit · 31. 12. 2026
+
+Pred zásahom sa 64 zo 64 miestnych súborov zhodovalo s [72b95a3](https://github.com/future255-top/office-nightmare/commit/72b95a371710ccfe9c59b0ac5e72e73cba432b0e). [Overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1-audit-72b95a37) ukazuje na rovnaký commit. Na porovnanie slúžilo [c8d3ea2](https://github.com/future255-top/office-nightmare/commit/c8d3ea23554b27ec34ac08c2b5ae8fc9f5ad6325) z vetvy hlavného agenta. [Odovzdanie](ODOVZDANIE.md) uvádza presné príkazy, počty a rozdiely. Zdroje desiatich modelov a spoločný výpočet ťahu zostali bez zmeny.
+
+### Spoločné skúšky
+
+[Štyri testy auditu](audit.test.mjs) kontrolujú profily a všetkých 35 názvov, poškodenie a obranu, zrušenie odpovede pri porážke a rozhranie pre názvy v21. Pre každý zo siedmich neprázdnych výberov živých pozícií vzniklo 63 situácií. Zahŕňajú 32 krokov prvých cyklov, 29 krokov v druhých fázach a obe voľby pri Druhých dverách.
+
+- Pri štyroch možnostiach presmerovania, dvoch stavoch oslabenia a štyroch rozloženiach štítov vzniklo 14 112 kontrol. Porovnali sa náhľady, ciele, skutočné bloky, straty HP, odraz, postup ťahu a nemennosť vstupov.
+- V 882 prípadoch porážky priamym zásahom alebo ohňom neprišiel útok, protizásah ani ďalší ťah.
+- Pri prvom priamom porovnaní s testom hlavného agenta prešlo 6 zo 7 skúšok. Prvý nesúlad bol názov Časová pečiatka oproti Poslednému podpisu. Po použití [dvoch názvov v21](v21/labels.mjs) prešlo všetkých sedem vrátane kontroly šiestich zámerných chýb. Pôvodný test aj referenčné dáta ostali nezmenené.
+
+[Voliteľná skúška s B3](check-heroes.mjs) počítala zhodný úvodný stav oddelene cez B3 a B4. Z 120 trojíc, šiestich poradí, siedmich skupín preživších a desiatich bossov vzniklo 50 400 vstupov. Ďalších 8 640 použilo ulti živej Aegis. Rozpis sily podľa cieľov pochádza z B4. Test porovnáva spracovanie tejto sily, horenia a odrazu. Nejde o nezávislé overenie výberu cieľa cez B3. To pri prvých dvoch bossoch pokrýva porovnanie s kampaňou.
+
+Samostatne prešlo 181 testov B4, 36 testov B1 a B2 a kampaň. Pri spoločnej kontrole s modulmi hlavného agenta prešlo 295 testov vrátane uvedených 217, kampaň, Q0.1 a Q0.2. Všetky výsledky sú z numerických a programových skúšok bez nasadenia.
+
 <a id="nazvy"></a>
 
 ## B4.1j.1 · Názvy schopností podľa príbehu · 31. 12. 2026

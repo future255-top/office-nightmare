@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1 · Audit a odovzdanie
+
+- [Spoločný audit](audit.test.mjs) doplnil štyri testy pre desať bossov. [Kontrola s B3](check-heroes.mjs) porovnáva spracovanie rovnakého útoku a obrany na zadaných zostavách.
+- [Vstup pre v21](v21/labels.mjs) umožňuje porovnať Hydru a Keepera s historickými názvami bez zásahu do schválených názvov, bojových výpočtov a klienta.
+- [Odovzdanie](ODOVZDANIE.md) zaznamenáva rozdiely vetiev, príkazy na zopakovanie, rozsah skúšok aj ďalšie kroky hlavného agenta.
+
 ## 31. 12. 2026 · B4.1j.1
 
 - [Kontrola príbehových názvov](PROGRESS.md#nazvy) zahŕňa všetkých 10 bossov. V modeloch a očakávaniach testov sa zmenilo 20 názvov. Query Architect si ponecháva tri príkazy SQL.

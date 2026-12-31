@@ -1,5 +1,13 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1 · Záverečný audit a odovzdanie
+
+**Všetkých desať modelov je pripravených na prevzatie.** [Odovzdanie hlavnému agentovi](ODOVZDANIE.md) obsahuje príkazy, rozdiely oproti v21, vstupy jednotlivých bossov a otvorené úlohy. Zmeny zostávajú na `b4-bosses`. Spoločné uzavretie B4.1 po prevzatí patrí hlavnému agentovi.
+
+Prešlo 181 miestnych testov B4 a 36 testov B1 a B2. S modulmi hlavného agenta v pamäti prešlo spolu 295 testov a samostatne aj kampaň. V 63 838 porovnaných ťahoch Hydry a Keepera sa po použití názvov v21 zhodovali všetky kontrolované výstupy. [Úvodné situácie s B3](PROGRESS_2.0.md#audit) preverili 59 040 kombinácií. Obťažnosť bossov 3 až 10 zatiaľ čaká na meranie.
+
+Pri porovnaní s pôvodnou kampaňou použi `docs/simulations/b4/v21`. Pri práci s príbehom používaj [schválené názvy](PROGRESS.md#nazvy).
+
 <a id="nazvy"></a>
 
 ## 31. 12. 2026 · B4.1j.1 · Názvy schopností podľa príbehu

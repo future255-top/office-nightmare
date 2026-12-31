@@ -12,9 +12,10 @@
 - [x] **B4.1i · Hallucination Engine** — [pracovný model](hallucination.mjs), [testy](hallucination.test.mjs) a [odovzdanie voľby podvrhov, odolnosti a ceny](PROGRESS_2.0.md#hallucination). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1j · Corporate Nightmare** — [pracovný model](corporate.mjs), [testy](corporate.test.mjs) a [odovzdanie záznamu cieľa, KPI a voľby pri Druhých dverách](PROGRESS_2.0.md#corporate). Čísla čakajú na overenie obťažnosti.
 - [x] **B4.1j.1 · Príbehové názvy** — [35 názvov desiatich bossov](PROGRESS.md#nazvy), analytická téma a väzba na dej. [Rozdiely voči kampani a overenie](PROGRESS_2.0.md#nazvy).
-- [ ] **Odovzdanie B4.1** — po kontrole desiatich modelov odovzdať výsledky hlavnému chatu. Upozorniť na dva odlišné názvy v klientovi, avízach a výučbe Hydry a Keepera. Prevzatie zmien a B4.2 po dokončení B3 patria hlavnému chatu.
+- [x] **Záverečný audit a príprava odovzdania B4.1** — [spoločné skúšky](PROGRESS_2.0.md#audit), [rozhranie pre názvy v21](v21/labels.mjs) a [pokyny na prevzatie](ODOVZDANIE.md).
+- [ ] **Hlavný agent · prevzatie** — porovnať aktuálne SHA, zopakovať spoločné testy s `B4_MODELS=docs/simulations/b4/v21`, vyriešiť predvolenú cestu pre v21 a skontrolovať oba názvy vo výučbe. Až po prevzatí uzavrieť spoločnú B4.1 a dokončiť B4.2.
 
-Poznámka pre Q6 a Q7 v [audite](../../AUDIT_21.md) zostáva otvorená. Pri poklese 39 → 21 HP sa ochrana preruší, ale text avíza stále uvádza štít 11. Zobrazenie sa v B4 nemení.
+Pri poklese 39 → 21 HP sa ochrana Hydry preruší. Starší text na východiskovej vetve uvádzal štít 11. [Náhľad na v2-3d](https://github.com/future255-top/office-nightmare/blob/c8d3ea23554b27ec34ac08c2b5ae8fc9f5ad6325/v2/live/forecast.mjs) už pri 18/18 rozlišuje priame prerušenie a prerušenie ohňom. Vizuálnu kontrolu na telefóne ponechať hlavnému agentovi.
 
 Pre spoločný simulátor zostáva zapojiť voľbu odhodenia pred hraním, overiť limit pri doberaní a odstránenie spamu pred miešaním. Pri meraní porovnať cenu stratenej karty s ušetrenými HP aj s menším počtom živých hrdinov.
 
