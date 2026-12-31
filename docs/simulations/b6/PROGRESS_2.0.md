@@ -1,5 +1,58 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1q · SAS vo viacerých slotoch · 31. 12. 2026
+
+Vetva `b6-fragments` začínala na [abf88e09223ed5cad20d7ba44a940eb72c012415](https://github.com/future255-top/office-nightmare/commit/abf88e09223ed5cad20d7ba44a940eb72c012415). Pred úpravami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1q-abf88e09). Všetkých 22 miestnych súborov súhlasilo s GitHubom. Vstupných 197 testov B6 prešlo.
+
+### Kedy sa oplatí úplný blok
+
+Pri návrate k [SAS Necromancerovi](../b4/sas.mjs) zahrá Aegis na seba Validáciu dát II. V druhom ťahu tím nepridáva ďalšiu ochranu. Cena v tabuľke patrí bežnej karte Aegis so základnou cenou 1 na začiatku tretieho ťahu.
+
+| Fragmenty | Prvý štít | Prvý skrátený postih | HP Aegis po dvoch útokoch | HP bossa | Cena karty |
+|---|---:|---|---:|---:|---:|
+| Hydra a SAS | 10 | Opakovaný výpočet | 36 | 160 | 2 |
+| Hydra a Dashboard | 13 | Žiadny | 43 | 157 | 2 |
+| Hydra, Dashboard a SAS | 13 | Chýbajúca hodnota | 43 | 157 | 1 |
+
+Pri štíte 10 stratí Aegis najskôr 3 HP. SAS skráti Opakovaný výpočet z dvoch dávok na jednu. Druhý útok spôsobí 6 + 3 poškodenia a príplatok za kartu už ostane. Pri štíte 13 Aegis prvý útok úplne zablokuje. Hydra vráti 3 body a Aegis začne ďalší ťah so štítom 1. Druhý útok jej uberie 5 HP. Ak je SAS stále pripravený, zruší príplatok.
+
+### Rozhranie pre B7
+
+[Výber](slots.mjs) aj [boj](effects.mjs) zachovávajú rozhranie B6.1m. Pri návrate odovzdaj ID pokusu aj v potvrdení výberu. Pre obnovu ulož celý potvrdený výstup. Skrátený Opakovaný výpočet potrebuje pôvodného nositeľa v `opening.macro` aj čas použitia v `state.fragments`.
+
+```js
+import * as sas from '../b4/sas.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard, restoreLoadoutBattle, resolveLoadoutTurn} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas']}
+const attempt = {campaignId: 'A', battleId: 'return-5'}
+const plan = {ledger, capacity: 3, encounter: {...attempt, mode: 'challenge', bossId: 'sas'}}
+const choice = {...attempt, selected: ['sas', 'hydra', 'dashboard']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const start = beginLoadoutBattle(setup, ['aegis', 'chronos', 'ember'], {boss: 160, maxBoss: 160, hand: ['v']})
+const opening = sas.start(start.heroes.team.map(h => h.hp))
+const guard = resolveLoadoutCard(setup, start, 'v', [{type: 'shield', amount: 10, target: 'aegis'}])
+const first = resolveLoadoutTurn(setup, guard, sas, opening)
+const saved = restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(first)))
+const second = resolveLoadoutTurn(setup, saved, sas, saved.opening)
+const price = sas.cost(second.opening, {owner: 0, cost: 1})
+```
+
+Pri jednom volaní `resolveLoadoutTurn` vyhodnotí B4 útok iba raz. Nasleduje protiútok Hydry. Ak boj pokračuje, SAS skráti prvý nový postih pred obnovou energie v B3. Dashboard môže potom posilniť nový štít Aegis. V syntetickom druhom ťahu s existujúcim štítom 6 na Chronosovi nastali všetky tri aktivácie. Hydra a SAS zaznamenali ťah 2, Dashboard ťah 3. Pri smrteľnom protiútoku nevznikne ďalší ťah.
+
+### Skúšky B6.1q
+
+| Skúška | Overený výsledok |
+|---|---|
+| [SAS v zostavách](sas-loadout.test.mjs) a súvisiace testy B6 | 117/117 vrátane 13 nových testov. Pri kapacitách 1, 2 a 3 bolo dostupných 7, 22 a 42 zostáv vrátane prázdnej. Počty zostáv s fragmentom SAS boli postupne 1, 6 a 16. |
+| Hranica bloku Chýbajúcej hodnoty | 42 zostáv × 2 fázy × 3 pozície nositeľa × 3 úrovne ochrany nositeľa × 4 štíty bossa = 3 024 porovnaní. Aspoň jeden ďalší hrdina vždy zablokoval celý zásah. |
+| Ďalšie postihy | Pri 61 a 60 HP Dashboard Colossa sa overila strata energie a blok prvej kombinácie. Pri Hallucination Engine sa preverilo odpustenie príplatku, zmena fázy a ukončenie boja. |
+| Povinné regresie | 210/210 B6 a 305/305 B1 až B4 s profilmi v21, bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
+Zaradenie postihov zostáva podľa B6.1g pracovné. Z bossov 7 až 10 reaguje SAS zatiaľ iba na Cenu ilúzie. Prínos pre zvyšok kampane treba zmerať pred rozhodnutím o balanse.
+
 ## B6.1p · Query vo viacerých slotoch · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [4220e2842549584124efa2ca445f7a7673c19abf](https://github.com/future255-top/office-nightmare/commit/4220e2842549584124efa2ca445f7a7673c19abf). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1p-4220e284). Všetkých 21 miestnych súborov súhlasilo s GitHubom. Vstupných 182 testov B6 prešlo.

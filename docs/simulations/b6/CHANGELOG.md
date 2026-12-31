@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1q
+
+- [SAS v zostavách](effects.mjs) skracuje postih až po protiútoku Hydry. Poradie nezávisí od výberu slotov. Smrteľný protiútok zabráni spotrebovaniu SAS aj posilneniu nového štítu.
+- [Trinásť nových testov](sas-loadout.test.mjs) preverilo aj príplatok za kartu, oba postihy Dashboard Colossa, Cenu ilúzie a obnovenie uloženého súboja. [Kontrola podporovaných kombinácií](loadout.test.mjs) povoľuje prvých šesť fragmentov do troch slotov.
+- [Rozhranie pre B7](PROGRESS_2.0.md) zachováva samostatné časy aktivácií vrátane účinkov na hranici ťahov. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1p
 
 - [Query](effects.mjs) používa rovnaké pravidlo bonusu v pôvodnom jednom slote aj pri kombináciách. Ak akcia poskytne tímu štít a zároveň zasiahne štít bossa, Dashboard aj Query si zaznamenajú vlastné použitie.

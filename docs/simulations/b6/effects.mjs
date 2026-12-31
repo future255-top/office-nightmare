@@ -578,18 +578,17 @@ export function resolveFragmentTurn(ledger, battle, model, opening, effects, nex
 // before B3 decides whether to advance the turn, heal or deal again.
 function resolveImpact(heroes, fragments, model, opening, effects, next) {
   const activations = []
+  const hydra = fragments.find(f => f.id === 'hydra')
+  const sas = fragments.find(f => f.id === 'sas')
   const adapter = {
     resolve(input, modifiers) {
       const result = model.resolve(input, modifiers)
-      for (const fragment of fragments) {
-        if (fragment.id === 'sas') {
-          const penalty = shortenPenalty(fragment, model, input, result)
-          if (penalty) activations.push(penalty)
-          continue
-        }
-        const event = trigger(fragment, heroes.turn, result)
-        if (event) activations.push(applyCounter(model, result, event))
-      }
+      // The counter may end combat. Only a surviving penalty can spend SAS,
+      // regardless of the order in which the player equipped the fragments.
+      const counter = hydra && trigger(hydra, heroes.turn, result)
+      if (counter) activations.push(applyCounter(model, result, counter))
+      const penalty = sas && shortenPenalty(sas, model, input, result)
+      if (penalty) activations.push(penalty)
       return result
     }
   }
@@ -597,7 +596,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–p · Compare up to three of the first five fragments. The simulator
+// B6.1m–q · Compare up to three of the first six fragments. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -606,7 +605,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query'].includes(id))) {
+  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query', 'sas'].includes(id))) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -625,6 +624,8 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
   if (id === 'dashboard' || id === 'query') return used === null || (recorded && used <= state.turn)
+  // SAS shortens only a post-impact penalty. A full block can leave it unused.
+  if (id === 'sas') return used === null || (recorded && used < state.turn)
   // Hydra fires on the first complete block with combat still active.
   // A lethal counter leaves B3 on the impact turn.
   if (used === null) return !(result?.outcome === 'active' && result.fullBlocks > 0)
@@ -717,7 +718,7 @@ export function resolveLoadoutTurn(setup, battle, model, opening, effects, next)
   for (const event of step.activations) {
     state.fragments.find(f => f.id === event.id).triggeredAt = event.turn
   }
-  // Hydra can fire on impact, then Dashboard on the next turn in the same step.
+  // Both impact events precede any fresh shield granted at the turn boundary.
   const dashboard = state.fragments.find(f => f.id === 'dashboard')
   const bonus = boostTurnStart(step, dashboard)
   if (bonus) step.activations.push(bonus)
