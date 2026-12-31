@@ -1,5 +1,59 @@
 # B4.1 · Záznamy o overení
 
+<a id="auditor"></a>
+
+## B4.1h · Grand Auditor · 31. 12. 2026
+
+Východisko na `b4-bosses` je [07de83e643df811458a239b0194659004190a977](https://github.com/future255-top/office-nightmare/commit/07de83e643df811458a239b0194659004190a977). Pred úpravami vznikla [záloha](https://github.com/future255-top/office-nightmare/tree/backup/b4-before-b4-1h-07de83e6) s rovnakým SHA. Identifikátory všetkých 58 súborov pracovnej kópie zodpovedali tomuto commitu.
+
+**Pracovný návrh.** V [ôsmom stretnutí 8A](../../8A_SCENAR_KAMPANE.md#8-the-grand-auditor) Auditor otvára knihu rozhodnutí. [Model](auditor.mjs) spája [cenu opakovania](../../BALANS_2.0.md#bossovia) s [tromi schopnosťami](../../../BOSSES.md). Dĺžka histórie, pravidlá ochrany a [číselné hodnoty](PROGRESS.md) sú návrhom pre simulátor.
+
+### Ako odovzdať ťah
+
+1. Začať cez `start(life)`. Ďalej použiť `after`. Počas ťahu zachovať `before`, `recent` a `findings` z jeho začiatku. Po liečení zachovať aj `openingLife`. Druhá fáza platí od nového avíza pri 84 HP alebo menej. Samostatný útok mieri na živého s najviac HP pri avíze, pri zhode na skoršie miesto. Presmerovanie platí iba pre samostatný útok.
+2. Do `effects.actions` vložiť všetky potvrdené karty a ulti tohto ťahu v poradí použitia. Položka `{owner, key}` obsahuje živú pozíciu 0–2 a jedinečný kľúč aktívnej schopnosti. V [kampani](../../../v2/live/combat.mjs) použiť `event.owner` a `event.id`. Pre [katalóg B2](../b2-cards.mjs) použiť `card.key` a oddelené kľúče ulti. Úroveň ani cieľ kľúč nemenia. Pri výmene karty použiť nový kľúč. Príslušnosť karty, cenu a dostupnosť kontroluje volajúci. Pasívnu schopnosť, jednotlivé zásahy, horenie a odraz nepridávať.
+3. Na náhľad ďalšej karty zavolať `intent(state, {...effects, actions: [...actions, candidate]})`. Výstup `lastRepeated` ukáže, či sa posledný kľúč nachádzal medzi dvoma bezprostredne predchádzajúcimi. `repeats` spočíta opakovania v tomto ťahu, `added` nové prehrešky do limitu troch a `findings` ich celkový počet. Aj dve zhody naraz spôsobia iba jeden prehrešok za jednu akciu. Po zrušení voľby kandidáta zahodiť. Výstup náhľadu neprepisuje vstupnú históriu.
+4. Pri Kontrole postupu pridá prvé opakovanie v danom ťahu 4 k sile útoku. Pri Závažnom zistení rozhoduje počet rôznych kľúčov v aktuálnom ťahu `distinct`. Pole `needed` udáva, koľko ešte chýba na ochranu štítov. Aj opakovanie z predošlého ťahu sa môže počítať ako prvé použitie tejto schopnosti v novom ťahu. Prehrešok pritom zostáva.
+5. Po kartách poslať do `resolve(state, effects)` aktuálne HP a štíty pred odobratím. Ak hráč pri Závažnom zistení nezahral tri rôzne schopnosti, Auditor odoberie každému živému hrdinovi až 5 bodov štítu. Pole `stripped` v náhľade predpovedá odobratie, `result.stripped` udáva skutočne odobraté body. Tie sa nepočítajú do bloku ani odrazu. Pole `interrupted` hlási zabránenie odobratiu pri pokračujúcom boji, v ostatných prípadoch je `null`.
+6. [Spoločný výpočet](turn.mjs) rieši záverečnú dávku ohňa, zásah, oslabenie o 3 alebo 4, bloky a odraz. Smrteľný oheň zruší aj odoberanie štítov. Záverečná správa započíta aj poslednú akciu pred jej zásahom. Potom `after.findings` klesne na nulu. `after.recent` nesie najviac dva posledné kľúče od staršieho po novší aj cez prázdny ťah. Pri výhre, prehre a remíze sa vymaže aj história.
+
+### Rozdanie 28 · Rovnaké tri karty v inom poradí
+
+V prvom ťahu tím vynechá akcie. V druhom použije iba Absolútnu hodnotu. Pred tretím útokom má tím 24, 24 a 20 HP a Auditor 160 HP. V oboch poradiach ostáva jedna energia, prvý hrdina má štít 8 a oslabenie znižuje útok o 3. Bossovi zostane 152 HP.
+
+| Poradie pred Záverečnou správou | Prehrešky | Sila po oslabení | Strata HP tímu |
+|---|---:|---:|---:|
+| Absolútna hodnota → Validácia dát → Chybná formula | 1 | 19 | 11 |
+| Validácia dát → Chybná formula → Absolútna hodnota | 0 | 15 | 7 |
+
+Príklad druhého riadka z koreňa repozitára cez `node --input-type=module`.
+
+```js
+import {start, resolve} from './docs/simulations/b4/auditor.mjs'
+const a = {owner: 1, key: 'a'}
+const first = resolve(start([48, 32, 28])).after
+const second = resolve({...first, boss: 160}, {actions: [a]}).after
+const actions = [{owner: 0, key: 'v'}, {owner: 2, key: 'w'}, a]
+const r = resolve({...second, boss: 152, sh: [8, 0, 0], weak: true}, {actions})
+console.log(r.strike.findings, r.strike.force, r.loss[0]) // 0 15 7
+```
+
+### Rozdanie 2 · Ochrana štítov
+
+Pri Závažnom zistení v prvej fáze dá Záložná kópia každému štít 5. Chybná formula zníži priamy zásah z 8 na 5. Pri ukončení ťahu po dvoch kartách zmiznú všetky tri štíty a tím stratí 15 HP. Za poslednú energiu môže Chronos zahrať Absolútnu hodnotu. Tretia odlišná schopnosť zachová štíty a všetci traja celý zásah zablokujú.
+
+### Skúšky Grand Auditora
+
+| Príkaz z koreňa v Node.js 24.24.0 | Výsledok |
+|---|---|
+| `node --test docs/simulations/b4/*.test.mjs` | 140 zo 140, z toho Auditor 19, Meeting 18, SAS 18, Query 17, Dashboard 15, Inbox 15, Keeper 19 a Hydra 19 |
+| `node --test docs/simulations/b[12]-*.test.mjs` | 36 z 36 |
+| `node v2/campaign/test.mjs` | Prešli kampaň, Q0.1 a Q0.2 vrátane oboch hrateľných bossov, odmien, obnovy a ukladania. |
+
+[Testy](auditor.test.mjs) porovnali 1 600 usporiadaných dvojíc kľúčov zo 40 kariet. Pre tri rôzne kľúče preverili všetky postupnosti dĺžky 0 až 5 so všetkými rozdeleniami do troch ťahov, spolu 6 652 prípadov. Ďalších 49 152 stavov zahŕňalo hodnoty troch štítov od 0 do 15, obe fázy, oslabenie o 0, 3 alebo 4 a oba výsledky obrany proti odobratiu.
+
+Výpočtové skúšky histórie zahŕňajú aj umelé postupnosti bez kontroly balíka a ceny. Rozdania a jednotlivé účinky kariet v príkladoch pochádzajú z kampane, útoky Auditora počíta iba návrh. Ôsmy súboj v kampani ešte chýba. Dostupnosť obrany naprieč zostavami, úroveň III a úspešnosť ľudí zostávajú otvorené. Pásmo 35–50 % je cieľ na prvý pokus priemerného hráča.
+
 <a id="meeting"></a>
 
 ## B4.1g · Meeting Puppeteer · 31. 12. 2026

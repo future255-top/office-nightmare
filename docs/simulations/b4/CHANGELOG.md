@@ -1,5 +1,11 @@
 # B4.1 · Zmeny
 
+## 31. 12. 2026 · B4.1h
+
+- [Grand Auditor](auditor.mjs) sleduje opakovanie schopností, odoberá ochranu pred plošným útokom a posilňuje správu podľa počtu prehreškov.
+- [19 testov](auditor.test.mjs) preveruje históriu, zmeny kariet, hranicu 85 a 84 HP, poradie odobratia štítov a odrazu aj koniec boja.
+- [Odovzdanie](PROGRESS_2.0.md#auditor) ukazuje vplyv poradia troch kariet a obranu proti odstráneniu štítov. Predchádzajúce modely, klient aj živý balans ostali bez zmien.
+
 ## 31. 12. 2026 · B4.1g
 
 - [Meeting Puppeteer](meeting.mjs) má pracovný model hlasovania, prednosti hrdinov na porade a rastúcej sily diskusie. Náhľad ukazuje poradie ďalších útokov a pri diskusii chýbajúci štít.

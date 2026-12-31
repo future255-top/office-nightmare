@@ -1,8 +1,26 @@
 # B4.1 · Postup modelovania bossov
 
+## 31. 12. 2026 · B4.1h · Grand Auditor
+
+Na vetve `b4-bosses` je otestovaných **8 z 10** modelov. [Grand Auditor](auditor.mjs) má v pracovnom návrhu 168 HP. Sleduje posledné dve schopnosti celého tímu aj cez hranicu ťahu. Ak hráč zopakuje jednu z nich, Auditor zapíše jeden prehrešok. V jednom cykle sa počítajú najviac tri.
+
+| Poradie a avízo | Fáza I · 85–168 HP | Fáza II · 1–84 HP |
+|---|---|---|
+| 1. Kontrola postupu | 16 na jedného, pri opakovaní 20 | 19 na jedného, pri opakovaní 23 |
+| 2. Závažné zistenie | 8 každému živému | 10 každému živému |
+| 3. Záverečná správa | 18 až 30 na jedného | 21 až 33 na jedného |
+
+- **Kontrola postupu.** Ak sa v tomto ťahu zopakuje schopnosť, sila zásahu vzrastie o 4 iba raz. Každé opakovanie sa však počíta do správy až po strop troch prehreškov.
+- **Závažné zistenie.** Auditor pred zásahom odoberie každému živému až 5 bodov štítu. Tri rôzne schopnosti v tomto ťahu ochránia všetky štíty. Môže ich použiť aj jediný hrdina.
+- **Záverečná správa.** Každý prehrešok pridá 4 body poškodenia. Po správe sa počet prehreškov vynuluje. Posledné dve schopnosti zostanú v pamäti pre ďalšiu kontrolu.
+
+[Príklady z rozdaní 28 a 2](PROGRESS_2.0.md#auditor) · [Testy](auditor.test.mjs). Cieľ 35–50 % výhier na prvý pokus zatiaľ čaká na meranie.
+
+**Ďalej** nasleduje [B4.1i · Hallucination Engine](BACKLOG.md).
+
 ## 31. 12. 2026 · B4.1g · Meeting Puppeteer
 
-Na vetve `b4-bosses` je otestovaných **7 z 10** modelov. [Meeting Puppeteer](meeting.mjs) má v pracovnom návrhu 152 HP. Každé tri ťahy sa začínajú hlasovaním o programe porady.
+[Meeting Puppeteer](meeting.mjs) má v pracovnom návrhu 152 HP. Každé tri ťahy sa začínajú hlasovaním o programe porady.
 
 | Avízo | Fáza I · 77–152 HP | Fáza II · 1–76 HP |
 |---|---|---|
@@ -15,8 +33,6 @@ Na vetve `b4-bosses` je otestovaných **7 z 10** modelov. [Meeting Puppeteer](me
 - **Nekonečná diskusia.** Ak štít nepokryje celý zásah, ďalšia diskusia zosilnie o 3, spolu najviac o 6. Úplný blok tento bonus vynuluje.
 
 [Príklady z rozdaní 4 a 2](PROGRESS_2.0.md#meeting) · [Testy](meeting.test.mjs). Pásmo 45–60 % výhier na prvý pokus je cieľ. Skutočnú obťažnosť po druhom oddychu treba zmerať.
-
-**Ďalej** nasleduje [B4.1h · Grand Auditor](BACKLOG.md).
 
 ## 31. 12. 2026 · B4.1f · SAS Necromancer
 
