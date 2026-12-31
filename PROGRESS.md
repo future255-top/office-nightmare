@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.3e · Opakovanie štvrtého boja
+
+[Simulátor](docs/AUDIT_21.md#b73e--opakovanie-štvrtého-boja) po remíze obnoví boj automaticky. Po prehre umožní návrat z menu aj výziev, zmenu zostavy a nový pokus.
+
+Zhodovalo sa 2 322 opakovaní. Prešlo 698/698 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.3f](BACKLOG.md#b7) pre krok „Výhra nad Dashboard Colossom“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.3d1 · Náhľad do konca súboja
 
 [Simulátor](docs/AUDIT_21.md#b73d1--náhľad-do-konca-súboja) · Porovnanie cieľov funguje v oboch fázach. Ukáže potlačený bonus, ďalšie avízo a pri ukončení boja aj rozhodujúcu udalosť.

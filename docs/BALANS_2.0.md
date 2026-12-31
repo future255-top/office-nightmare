@@ -440,6 +440,14 @@ Cena, základný účinok aj pasívky ostávajú. Samostatné podmienky ako pora
 
 [Merania](AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom)
 
+## B7.3e
+
+[Záznam pokusov](simulations/b7-dashboard-retry.mjs) vo verzii `B7.3e/dashboard-attempts/model/1` obsahuje vstup B7.3a a rozhodnutia. [Spoločný postup](simulations/b7-model-attempts.mjs) overí identifikátor pokusu a pozíciu v prehrávaní. Výsledok určí súboj. Po remíze B5 hneď otvorí rovnaký boj. Pri prehre čaká na opakovanie alebo potvrdenú zmenu zostavy.
+
+Počas prestávky sú dostupné menu a výber výziev prvých troch bossov. Návrat obnoví prehru, staré voľby stratia platnosť. Vykonanie výziev a pripísanie fragmentov patrí do B6. Pri zmene zostavy možno za oddych ponechať iba oddych. Po vylepšení možno zmeniť oprávnenú kartu II. B5 vždy vychádza z pôvodnej kuchynky. Stav `victory-pending` oddeľuje dohratie boja od pripísania výhry.
+
+[Merania](AUDIT_21.md#b73e--opakovanie-štvrtého-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

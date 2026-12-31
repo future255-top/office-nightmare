@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.3e · Opakovanie štvrtého boja
+
+- Dashboard Colossus aj Inbox používajú spoločné prehrávanie pokusov. Po prehre zostane zachovaný druh voľby v kuchynke. Pri zmene karty sa predchádzajúce vylepšenie zruší.
+- [Kontrola](docs/AUDIT_21.md#b73e--opakovanie-štvrtého-boja). Zhodovalo sa 2 322 opakovaní. Prešlo 698/698 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.3d1 · Náhľad do konca súboja
 
 - Porovnanie cieľov funguje v oboch fázach. Ukáže potlačený bonus, ďalšie avízo a pri ukončení boja aj rozhodujúcu udalosť.

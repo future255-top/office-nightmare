@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.3e · Opakovanie štvrtého boja
+
+[Východisko 01bbd6a6](https://github.com/future255-top/office-nightmare/commit/01bbd6a6cda88f893df764726868807a56322dad) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73e-dashboard-01bbd6a6) · [Pravidlá](docs/BALANS_2.0.md#b73e) · [Audit](docs/AUDIT_21.md#b73e--opakovanie-štvrtého-boja)
+
+- Dashboard Colossus aj Inbox používajú spoločné prehrávanie pokusov. Po prehre zostane zachovaný druh voľby v kuchynke. Pri zmene karty sa predchádzajúce vylepšenie zruší.
+- Zhodovalo sa 2 322 opakovaní. Prešlo 698/698 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.3f](BACKLOG.md#b7) pre krok „Výhra nad Dashboard Colossom“. Z posledného víťazného pokusu odvodiť zdravie tímu, štvrtú záchranu a nárok na odmenu. Overiť aj zmeny zostavy po prehre.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.3d1 · Náhľad do konca súboja
 
 [Východisko e83a990a](https://github.com/future255-top/office-nightmare/commit/e83a990a4125434289476775eb4f038abc4ddd8e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b73d1-forecast-e83a990a) · [Kontrola](docs/AUDIT_21.md#b73d1--náhľad-do-konca-súboja)
