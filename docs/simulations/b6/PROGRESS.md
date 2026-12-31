@@ -1,5 +1,11 @@
 # B6 · Fragmenty moci a dobrovoľné výzvy
 
+## 31. 12. 2026 · B6.1b overené v simulátore
+
+Po prvej potvrdenej výhre nad Keeperom sa odomkne jeden prázdny slot. Pred ďalším súbojom si hráč môže vybrať Hydru, Keepera alebo iný už získaný fragment. Zmena nahradí pôvodnú voľbu a zachová všetky vlastníctva. Pri návrate k skoršiemu bossovi aj po obnove zostane výber zachovaný.
+
+Prešlo 19/19 [testov B6](fragments.test.mjs) vrátane ôsmich nových, 305/305 spoločných testov B1 až B4 a všetky tri kontroly kampane. [Rozhranie pre B7 a výsledky](PROGRESS_2.0.md). Výber zatiaľ nemení priebeh boja.
+
 ## 31. 12. 2026 · B6.1a overené v simulátore
 
 Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragment raz za kampaň. Opätovný priechod zachová všetkých desať pôvodných záznamov. Remíza s Keeperom pri rozdaní 47 ponechá hráčovi iba dovtedy získané fragmenty.
@@ -8,4 +14,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1b** sprístupní po výhre nad Keeperom jeden slot na výber z vlastnených fragmentov vrátane Hydry. Vybavenie, účinky, výzvy a zapojenie do hry sú zatiaľ [otvorené úlohy](BACKLOG.md). Na vetve `b6-fragments` sa mení iba priečinok B6.
+**B6.1c · Hydra a Keeper.** Overiť prvý úplný blok a energiu v prvom ťahu. Samostatne skontrolovať viac úplných blokov v jedinom ťahu a súbeh s odrazom. [Otvorené úlohy](BACKLOG.md) zahŕňajú aj ďalšie účinky, porovnanie slotov a výzvy.
