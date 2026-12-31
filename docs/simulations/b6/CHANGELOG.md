@@ -1,5 +1,10 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.2e
+
+- [Query Architect](query-challenges.mjs) získal tri výzvy a voliteľné podmienky pre jediný bonus za najviac 3 HP. Základná voľba pri štíte bossa zostáva dostupná.
+- [Skúšky](query-challenges.test.mjs) pokrývajú prvý priechod, návrat, obnovu a jednorazové odmeny. Zmeny ostali v simulátore B6.
+
 ## 31. 12. 2026 · B6.2d
 
 - [Dashboard Colossus](dashboard-challenges.mjs) získal tri výzvy a výber príjemcov bonusu pri tímovej ochrane. Bonus ostáva 3 body spolu.

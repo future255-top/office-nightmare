@@ -9,6 +9,7 @@ import {checkReturn, restoreLoadout} from './slots.mjs'
 import {hydraRewards, keeperTurns, claimedOptions} from './challenges.mjs'
 import {inboxChallenges} from './inbox-challenges.mjs'
 import {dashboardChallenges} from './dashboard-challenges.mjs'
+import {queryChallenges} from './query-challenges.mjs'
 import {hydraCounterPower} from './hydra-challenges.mjs'
 
 const cardOwner = new Map(cards.map(card => [card.key, card.heroId]))
@@ -148,21 +149,32 @@ function boostTurnStart({heroes, opening}, fragment) {
   return activation
 }
 
-// B6.1f · Only a direct attack that spent ward qualifies. A card may
-// consume ward through a passive alone, e.g. Volt's second support card.
-// For an ultimate, B3 spends ward here only on its direct hits.
-function queryTrigger(heroes, fragment, previous, parts) {
+// A selected challenge rule replaces the ward condition. Inspect the
+// resolved cast before the bonus so it can never trigger itself.
+function queryTrigger(heroes, fragment, previous, key, parts, rule) {
   if (fragment.id !== 'query' || fragment.triggeredAt !== null || !heroes.boss) return null
-  if (previous.ward <= heroes.ward) return null
-  if (parts && !parts.some(p => p.type === 'hit' && p.amount > 0 && !p.pierce)) return null
+  if (rule) {
+    if (heroes.boss >= previous.boss) return null
+    if (rule === 'commit') {
+      if (key !== undefined) return null
+    } else {
+      if (!parts?.some(p => p.type === 'hit' && p.amount > 0)) return null
+      if (rule === 'join' && !Object.keys(previous.round.played).some(id => id !== cardOwner.get(key))) return null
+      if (rule === 'delete' && (!previous.energy || heroes.energy !== 0)) return null
+    }
+  } else {
+    // A support card can consume ward through a passive alone.
+    if (previous.ward <= heroes.ward) return null
+    if (parts && !parts.some(p => p.type === 'hit' && p.amount > 0 && !p.pierce)) return null
+  }
   return {id: fragment.id, turn: heroes.turn, power: 3}
 }
 
 // B3 finishes the entire action, including Volt's shield-break check, first.
 // Query changes the HP loss of that action without another hit or cast.
-function actionBonus(heroes, fragment, previous, key, parts, rule) {
-  if (fragment.id === 'dashboard') return boostShield(heroes, fragment, previous, key, parts, rule)
-  const event = queryTrigger(heroes, fragment, previous, parts)
+function actionBonus(heroes, fragment, previous, key, parts, state) {
+  if (fragment.id === 'dashboard') return boostShield(heroes, fragment, previous, key, parts, state?.dashboardRule)
+  const event = queryTrigger(heroes, fragment, previous, key, parts, state?.queryRule)
   if (!event) return null
   const damage = Math.min(heroes.boss, event.power)
   heroes.boss -= damage
@@ -682,10 +694,11 @@ function checkedSetup(setup) {
   const identity = {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
   const options = claimedOptions(setup, selected)
   if (options.length) identity.options = options
-  if (setup.dashboardRule !== undefined) {
-    const goal = dashboardChallenges.find(g => g.rule === setup.dashboardRule)
-    if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable Dashboard rule')
-    identity.dashboardRule = goal.rule
+  for (const [field, goals] of [['dashboardRule', dashboardChallenges], ['queryRule', queryChallenges]]) {
+    if (setup[field] === undefined) continue
+    const goal = goals.find(g => g.rule === setup[field])
+    if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable fragment rule')
+    identity[field] = goal.rule
   }
   if (setup.keeperTurn !== undefined) {
     if (!selected.includes('keeper') || (setup.keeperTurn !== 1 &&
@@ -763,7 +776,7 @@ function checkLoadoutAudit(fragment, {heroes, opening, result, state}) {
 }
 
 function checkLoadoutBattle(setup, battle) {
-  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, dashboardRule,
+  const {selected, campaignId, capacity, battleId, bossId, keeperTurn, dashboardRule, queryRule,
     options, hydraRewards: expected} = checkedSetup(setup)
   const {state, heroes, opening, activations = []} = battle ?? {}
   const actual = state?.hydraRewards
@@ -776,7 +789,8 @@ function checkLoadoutBattle(setup, battle) {
     throw new RangeError('Mismatched Hydra rewards')
   }
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
-      state.bossId !== bossId || state.capacity !== capacity || state.dashboardRule !== dashboardRule ||
+      state.bossId !== bossId || state.capacity !== capacity ||
+      state.dashboardRule !== dashboardRule || state.queryRule !== queryRule ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
       ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
@@ -857,7 +871,7 @@ function actionStep(battle, heroes, key, parts) {
   const step = {heroes, state: structuredClone(battle.state), activations: []}
   if (battle.opening) step.opening = structuredClone(battle.opening)
   for (const fragment of step.state.fragments) {
-    const event = actionBonus(heroes, fragment, battle.heroes, key, parts, step.state.dashboardRule)
+    const event = actionBonus(heroes, fragment, battle.heroes, key, parts, step.state)
     if (event) step.activations.push(event)
   }
   // B6.1s · Count the whole cast after Query can end combat. A shield from

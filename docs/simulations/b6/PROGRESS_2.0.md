@@ -1,5 +1,48 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.2e · Query Architect · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [dad5557b034b2da03070e7699b4270ea15a14d53](https://github.com/future255-top/office-nightmare/commit/dad5557b034b2da03070e7699b4270ea15a14d53). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2e-dad5557b). S GitHubom súhlasilo všetkých 40 miestnych súborov. Vstupných 332 testov prešlo.
+
+### Zachránený záznam
+
+[Pravidlá Query Architecta](query-challenges.mjs) spájajú ochranu dvojice, udržanie kariet v ruke a správne poradie akcií. Všetky tri výzvy vyžadujú potvrdenú výhru. Pri remíze, prehre a náhľade sa nič nepridelí.
+
+| Výzva | Podmienka počas boja | Alternatívna aktivácia fragmentu |
+|---|---|---|
+| Zhodné kľúče | Úplne zablokovať obe časti jedného INNER JOIN. Osamelý hrdina nestačí. | `join` pri útočnej karte, ak už v rovnakom ťahu zahral kartu iný hrdina. |
+| Ani riadok nazmar | Zažiť aspoň jeden DELETE a pri každom vykonanom DELETE pokryť minimálne 8 bodov. | `delete` pri útočnej karte, ktorá minie poslednú energiu. |
+| COMMIT | Zablokovať vymazanie a hneď v ďalšom ťahu prerušiť ROLLBACK dvoma po sebe idúcimi akciami, pri ktorých boss stratí HP. | `commit` pri ulti, ktorá priamo uberie HP bossa. |
+
+Pri nepárnom poškodení z INNER JOIN dostane prvý cieľ väčšiu časť. Pri DELETE môže hrdina utrpieť zranenie a stále zachrániť ďalšiu ruku. Hranica 8 platí aj pri krátkej ruke, kde by sa posledná karta zachovala automaticky. Smrteľné horenie pred útokom nevytvorí žiadnu príležitosť. Pri smrteľnej odpovedi tímu platia skutočné bloky JOIN a DELETE. Pri ROLLBACK treba potvrdené prerušenie v B4. Ak odraz ukončil boj skôr, samotná absencia liečenia nestačí.
+
+### Prvý priechod a rozhranie pre B7
+
+Aegis, Chronos a Ember použili základné karty I a ulti Aegis. V druhom, piatom a ôsmom ťahu Validácia dát zachránila všetky tri nasledujúce ruky. V treťom a šiestom prerušili Absolútna hodnota a Súčet hodnôt liečenie. V štvrtom pokryli Záložná kópia a ulti Aegis obe časti INNER JOIN. HP bossa po jednotlivých krokoch boli 134, 115, 93, 85, 67, 45, 23, 4 a 0.
+
+Pre `bossId: 'query'` odovzdať B4 v `effects.actionLoss` jednu hodnotu za každú akciu vrátane núl. Zahrnúť okamžité účinky a prípadný bonus fragmentu v tej istej položke. Nepripájať koncové horenie, ozvenu alebo odraz. Dve straty 8 a 4 prerušia liečenie. Pri poradí 8, 0, 4 sa boss v prvej fáze vylieči o 10. Útok za 8, pasívka Chronosa za 1 a bonus Query za 3 takisto znamenajú jedinú položku 12.
+
+Keďže pri meraní B6.1v nemal Query v úvodných dvoch ťahoch postupu príležitosť aktivovať sa, prevzaté odmeny ponúkajú aj využitie proti bossom bez štítu. Pred bojom vybrať najviac jednu možnosť cez `setup.queryRule`. Nahrádza pôvodnú podmienku zásahu do štítu. Všetky tri možnosti vyžadujú skutočnú stratu HP a živého bossa po akcii. Pridajú najviac 3 poškodenia raz za boj. Bez voľby zostáva pôvodné pravidlo. Pri obnove nemožno voľbu vymeniť.
+
+Príklad prvého ťahu proti SAS po prevzatí Zhodných kľúčov.
+
+```js
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard} from './effects.mjs'
+const ledger = {campaignId: 'A', owned: ['hydra','keeper','inbox','dashboard','query']}
+const challenges = {campaignId: 'A', completed: ['query-join'], claimed: ['query-join']}
+const plan = {ledger, challenges, capacity: 1, battleId: 'next', bossId: 'sas'}
+const choice = {campaignId: 'A', selected: ['query']}
+const loadout = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle').after
+const setup = {...plan, loadout, queryRule: 'join'}
+const ready = beginLoadoutBattle(setup, ['aegis','chronos','ember'],
+  {boss: 160, maxBoss: 160, hand: ['v','a']})
+const guard = resolveLoadoutCard(setup, ready, 'v', [{type: 'shield', target: 'aegis', amount: 8}])
+const attack = resolveLoadoutCard(setup, guard, 'a', [{type: 'hit', amount: 8}])
+```
+
+[Skúšky](query-challenges.test.mjs) overili aj odmietnutie cudzích a rozporných záznamov. Prešlo 12/12 nových skúšok, 344/344 B6, 305/305 B1 až B4 s profilmi v21 a všetky tri kontroly kampane. Hodnoty odmien sú pracovné. Pevné rozdania dokladajú splniteľnosť, frekvenciu úspechu musí zmerať B7.
+
 ## B6.2d · Dashboard Colossus · 31. 12. 2026
 
 Vstupné SHA vetvy `b6-fragments` bolo [659e68a3156978cf81acf04fa566bb645617c5f6](https://github.com/future255-top/office-nightmare/commit/659e68a3156978cf81acf04fa566bb645617c5f6). Pred zmenami vznikla [overená záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2d-659e68a3). S GitHubom súhlasilo všetkých 38 miestnych súborov. Vstupných 324 testov prešlo.
