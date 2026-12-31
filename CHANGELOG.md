@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.7a · Vstup do ôsmeho boja
+
+- Zdravie aj karty sa prenášajú z oboch kuchyniek a predošlých volieb. Zostava bez oprávnenej karty môže pokračovať bez odmeny.
+- [Kontrola](docs/AUDIT_21.md#b77a--vstup-do-ôsmeho-boja). Prešlo 8 472 vstupov do ôsmeho boja na siedmich trasách. Prešlo 823/823 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.6e1 · Návrat k pôvodnej zostave
 
 - V 30 scenároch po dvoch prehrách sa pôvodný tím vrátil s rovnakými HP a kartami. Prešlo všetkých 60 kontrol zmien zostavy aj návraty zo šiestich výziev.

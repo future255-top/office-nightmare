@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.7a · Vstup do ôsmeho boja
+
+[Východisko 09c7b1bb](https://github.com/future255-top/office-nightmare/commit/09c7b1bb14e6d9a9efd7987ec52a5587e55506c2) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b77a-auditor-09c7b1bb) · [Pravidlá](docs/BALANS_2.0.md#b77a) · [Audit](docs/AUDIT_21.md#b77a--vstup-do-ôsmeho-boja)
+
+- Zdravie aj karty sa prenášajú z oboch kuchyniek a predošlých volieb. Zostava bez oprávnenej karty môže pokračovať bez odmeny.
+- Prešlo 8 472 vstupov do ôsmeho boja na siedmich trasách. Prešlo 823/823 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.7b](BACKLOG.md#b7) pre krok „Karty proti Grand Auditorovi“. Prepojiť potvrdené karty a ulti s históriou dvoch schopností a overiť opakovania aj počet rôznych schopností.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.6e1 · Návrat k pôvodnej zostave
 
 [Východisko 8e5e0027](https://github.com/future255-top/office-nightmare/commit/8e5e0027d5ad119d00f4c2b0ce558499acad085e) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76e1-meeting-8e5e0027) · [Audit](docs/AUDIT_21.md#b76e1--návrat-k-pôvodnej-zostave)

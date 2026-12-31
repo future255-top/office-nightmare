@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.7a · Vstup do ôsmeho boja
+
+[Simulátor](docs/AUDIT_21.md#b77a--vstup-do-ôsmeho-boja) po siedmej záchrane pripraví odmenu, zostavu a prvú ruku proti Grand Auditorovi.
+
+Prešlo 8 472 vstupov do ôsmeho boja na siedmich trasách. Prešlo 823/823 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Nasleduje [B7.7b](BACKLOG.md#b7) pre krok „Karty proti Grand Auditorovi“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.6e1 · Návrat k pôvodnej zostave
 
 V 30 scenároch po dvoch prehrách sa pôvodný tím vrátil s rovnakými HP a kartami. Prešlo všetkých 60 kontrol zmien zostavy aj návraty zo šiestich výziev. [Podrobnosti](docs/AUDIT_21.md#b76e1--návrat-k-pôvodnej-zostave)
