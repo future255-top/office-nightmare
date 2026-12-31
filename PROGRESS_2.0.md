@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.6a · Vstup do siedmeho boja
+
+[Východisko 4363cbeb](https://github.com/future255-top/office-nightmare/commit/4363cbebb75942607a9f5c9df944f826fb1f2932) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76a-meeting-4363cbeb) · [Pravidlá](docs/BALANS_2.0.md#b76a) · [Audit](docs/AUDIT_21.md#b76a--vstup-do-siedmeho-boja)
+
+- Na rovnakom rozdaní sa po oddychu a vylepšení môže zmeniť prvý cieľ. Zdravie a predchádzajúce vylepšenia sa prenášajú podľa zvoleného tímu.
+- Overili sme 5 776 vstupov na 15 priechodoch vrátane 93 obnovení z JSON. Prešlo 785/785 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.6b](BACKLOG.md#b7) pre krok „Karty proti Meeting Puppeteerovi“. Pripojiť karty a ulti k hlasovaniu. Zaznamenať iba majiteľa potvrdenej akcie a prepočítavať dostupnosť pri každej zmene ruky alebo energie.
+- Iba simulátor a dokumentácia. Testy v Node.js, bez skúšky na telefóne a bez nasadenia.
+
 ## 2026-12-31 · B7.5g · Druhá kuchynka
 
 [Východisko 9aed3b7f](https://github.com/future255-top/office-nightmare/commit/9aed3b7fee2f106e2eba009f354d85fb88472e3d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75g-kitchen-9aed3b7f) · [Pravidlá](docs/BALANS_2.0.md#b75g) · [Audit](docs/AUDIT_21.md#b75g--druhá-kuchynka)

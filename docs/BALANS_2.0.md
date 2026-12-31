@@ -567,6 +567,14 @@ Voľba `heal` obnoví zdravie všetkých deviatich postáv vrátane náhradníko
 
 [Merania](AUDIT_21.md#b75g--druhá-kuchynka)
 
+## B7.6a
+
+[Vstup do boja](simulations/b7-meeting-entry.mjs) používa `startMeeting({rules,kitchen})` s verziou `B7.6a/meeting-entry/model/1`. Vstupom je potvrdená druhá kuchynka po výhre nad SAS Necromancerom. Na porovnanie možností po jednej výhre slúži `prepareMeeting(sas)`.
+
+Prvý útok cieli na hrdinu s najvyšším zdravím na začiatku ťahu. Pri zhode rozhoduje skoršie miesto. Ohlásené poradie ďalších útokov je zatiaľ predpoveďou pri okamžitom ukončení ťahu.
+
+[Merania](AUDIT_21.md#b76a--vstup-do-siedmeho-boja)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.

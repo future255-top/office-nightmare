@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 · B7.6a · Vstup do siedmeho boja
+
+- Na rovnakom rozdaní sa po oddychu a vylepšení môže zmeniť prvý cieľ. Zdravie a predchádzajúce vylepšenia sa prenášajú podľa zvoleného tímu.
+- [Kontrola](docs/AUDIT_21.md#b76a--vstup-do-siedmeho-boja) · Overili sme 5 776 vstupov na 15 priechodoch vrátane 93 obnovení z JSON. Prešlo 785/785 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Bez zásahu do hráčskej verzie a bez nasadenia.
+
 ## 2026-12-31 · B7.5g · Druhá kuchynka
 
 - Druhá kuchynka zachová poradie trojice, prvú kuchynku aj skoršie výmeny kariet. Oddych umožní okamžitý návrat vyradených hrdinov.

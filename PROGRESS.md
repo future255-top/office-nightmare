@@ -1,5 +1,13 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.6a · Vstup do siedmeho boja
+
+[Simulátor](docs/AUDIT_21.md#b76a--vstup-do-siedmeho-boja) prenáša výber z druhej kuchynky do siedmeho boja a určí cieľ Tichého súhlasu.
+
+Overili sme 5 776 vstupov na 15 priechodoch vrátane 93 obnovení z JSON. Prešlo 785/785 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Ďalej [B7.6b](BACKLOG.md#b7) pre krok „Karty proti Meeting Puppeteerovi“. Hrateľná verzia 21.0 ostáva bez zmeny.
+
 ## 2026-12-31 · B7.5g · Druhá kuchynka
 
 [Simulátor](docs/AUDIT_21.md#b75g--druhá-kuchynka) po šiestej výhre ponúkne oddych všetkých deviatich hrdinov alebo jedno oprávnené vylepšenie na II.
