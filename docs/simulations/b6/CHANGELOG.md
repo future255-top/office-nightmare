@@ -1,5 +1,11 @@
 # B6 · História zmien
 
+## 31. 12. 2026 · B6.1p
+
+- [Query](effects.mjs) používa rovnaké pravidlo bonusu v pôvodnom jednom slote aj pri kombináciách. Ak akcia poskytne tímu štít a zároveň zasiahne štít bossa, Dashboard aj Query si zaznamenajú vlastné použitie.
+- [Pätnásť nových testov](query-loadout.test.mjs) pokrýva aj pasívku a ulti Volt, výmenu Inboxu, kombinácie s Hydrou a obnovu pri dobití štítu. [Kontrola povolených zostáv](loadout.test.mjs) teraz zahŕňa prvých päť fragmentov do troch slotov.
+- [Príklad pre B7](PROGRESS_2.0.md) používa štít získaný Hydrou v treťom ťahu. Klient, živý balans a nasadenie ostali bez zmeny.
+
 ## 31. 12. 2026 · B6.1o
 
 - [Výmena Inboxu](effects.mjs) používa spoločné pravidlá pre pôvodný jeden slot aj nové zostavy. Pri viacerých slotoch kontroluje aj ID pokusu. Náhľad a zamietnutie vrátia dôvod bez nového stavu.

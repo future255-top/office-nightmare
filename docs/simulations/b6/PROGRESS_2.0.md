@@ -1,5 +1,64 @@
 # B6 · Rozhranie simulátora a overenie
 
+## B6.1p · Query vo viacerých slotoch · 31. 12. 2026
+
+Vstupné SHA vetvy `b6-fragments` bolo [4220e2842549584124efa2ca445f7a7673c19abf](https://github.com/future255-top/office-nightmare/commit/4220e2842549584124efa2ca445f7a7673c19abf). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1p-4220e284). Všetkých 21 miestnych súborov súhlasilo s GitHubom. Vstupných 182 testov B6 prešlo.
+
+### Ako sa líši Query od Hydry
+
+Pracovný bonus Query sa uplatní raz po celej karte alebo ulti, ktorá priamym zásahom spotrebovala aspoň 1 bod štítu bossa. Živý boss stratí najviac 3 HP, aj keď štít pohltil celý útok. Pri obídení štítu, nulovom zásahu alebo samotnej pasívke sa bonus neminie. Protiútok Hydry po úplnom bloku naopak najskôr zasiahne zvyšný štít bossa.
+
+Keď Hydra v treťom ťahu získa štít 11, Absolútna hodnota za 8 ho v ďalšom ťahu zníži na 3. Query zníži HP z 80 na 77. Dashboard následne posilní Validáciu dát II z 10 na 13. Aegis úplne zablokuje útok. Protiútok Hydry spotrebuje posledné 3 body štítu bossa. Zostane mu 77 HP.
+
+### Príklad pre B7
+
+[Zostavu](slots.mjs) a ID pokusu zachovaj počas celého boja. Pre nový pokus použi nové ID. Príklad s kompatibilnou Hydrou v21 obnoví uložený stav pred útokom aj po ňom.
+
+```js
+import * as hydra from '../b4/v21/hydra.mjs'
+import {initialLoadout, equipLoadout} from './slots.mjs'
+import {beginLoadoutBattle, resolveLoadoutCard, restoreLoadoutBattle, resolveLoadoutTurn} from './effects.mjs'
+
+const ledger = {campaignId: 'A', owned: ['hydra', 'keeper', 'inbox', 'dashboard', 'query']}
+const attempt = {campaignId: 'A', battleId: 'return-4'}
+const plan = {ledger, capacity: 3, encounter: {...attempt, mode: 'challenge', bossId: 'hydra'}}
+const choice = {...attempt, selected: ['query', 'dashboard', 'hydra']}
+const ready = equipLoadout(plan, initialLoadout(plan), choice, 'before-battle')
+const setup = {...plan, battleId: attempt.battleId, loadout: ready.after}
+const resume = b => restoreLoadoutBattle(setup, JSON.parse(JSON.stringify(b)))
+const start = beginLoadoutBattle(setup, ['aegis', 'volt', 'chronos'])
+const opening = {turn: 1, before: 80, life: start.heroes.team.map(h => h.hp)}
+const first = resolveLoadoutTurn(setup, start, hydra, opening)
+const second = resolveLoadoutTurn(setup, first, hydra, first.opening)
+const third = resolveLoadoutTurn(setup, second, hydra, second.opening, {}, {hand: ['v', 'a']})
+const attack = resolveLoadoutCard(setup, resume(third), 'a', [{type: 'hit', amount: 8}])
+const guard = resolveLoadoutCard(setup, resume(attack), 'v', [{type: 'shield', target: 'aegis', amount: 10}])
+const step = resolveLoadoutTurn(setup, guard, hydra, guard.opening)
+```
+
+Ukladaj celý potvrdený výstup vrátane `state.fragments`, hrdinov a avíza. Pole `activations` opisuje už započítané účinky. Po smrteľnom bonuse už nevolaj odpoveď bossa. Pre [ROLLBACK](../b4/query.mjs) zaznamenaj do `effects.actionLoss` jeden rozdiel HP za každú potvrdenú kartu alebo ulti vrátane núl. Rozdiel už zahŕňa všetky zásahy aj bonus Query.
+
+### Vplyv poradia na ROLLBACK
+
+V syntetickom treťom ťahu začínal Query Architect so 156 HP a štítom 4. Výboj za 7 spolu s bonusom Query ubral 6 HP. Validácia dát II s Dashboardom umožnila protiútok Hydry za 3 po zásahu bossa. Dve po sebe idúce straty HP prerušili liečenie.
+
+| Poradie kariet | Záznam strát HP | Liečenie | Konečné HP bossa |
+|---|---|---:|---:|
+| Validácia dát, Výboj | 0, 6 | 6 | 153 |
+| Validácia dát, Výboj, Absolútna hodnota | 0, 6, 8 | 0 | 139 |
+| Výboj, Validácia dát, Absolútna hodnota | 6, 0, 8 | 10 | 149 |
+
+### Skúšky B6.1p
+
+| Skúška | Overený výsledok |
+|---|---|
+| [Query v zostavách](query-loadout.test.mjs), pôvodné Query, sloty, dvojica, trojica, Inbox a Dashboard | 87/87 vrátane 15 nových testov. |
+| Priamy, nulový a prenikavý zásah | 26 zostáv vrátane prázdnej × 6 hodnôt HP × 13 štítov × 3 typy zásahu = 6 084 porovnaní. |
+| Ulti Volt | 11 zostáv s Query × 8 hodnôt HP × 25 štítov = 2 200 skúšok. Prvý zásah rozbil štít pri sile 1 až 6. Bonus Query prišiel až po celej ulti. |
+| Povinné regresie | 197/197 B6 a 305/305 B1 až B4 s profilmi v21, bez preskočení. Tri úspešné kontroly [kampane](../../../v2/campaign/test.mjs) vrátane Q0.1 a Q0.2. |
+
+Zásah a ochrana v jednej karte boli syntetickou skúškou dvoch spúšťačov. Pracovná sila bonusu ani počet slotov pre živú hru sa tým neurčili.
+
 ## B6.1o · Inbox vo viacerých slotoch · 31. 12. 2026
 
 Vetva `b6-fragments` začínala na [61428d2738c2cf967f16a8410db99522b96fd5f6](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6). Pred zmenami vznikla [overená záloha rovnakého SHA](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-1o-61428d27). Všetkých 20 miestnych súborov súhlasilo s GitHubom. Vstupných 171 testov B6 prešlo.

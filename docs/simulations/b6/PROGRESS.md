@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 31. 12. 2026 · B6.1p overené v simulátore
+
+[Query Architect](effects.mjs) funguje aj v zostavách s Hydrou, Keeperom, Inboxom a Dashboardom. Pri prvom priamom útoku, ktorý spotrebuje štít bossa, zníži po celej akcii jeho zostávajúce HP najviac o 3. Samotná pasívka Volt ani protiútok Hydry bonus nespotrebujú.
+
+Prešlo 197/197 testov B6 vrátane [15 nových](query-loadout.test.mjs), 305/305 spoločných testov B1 až B4 a tri kontroly kampane. [Skúšky pre B7](PROGRESS_2.0.md) zahŕňajú všetkých 26 zostáv z prvých piatich fragmentov do troch slotov vrátane prázdnej. V 11 z nich je Query. Počet slotov aj sila bonusu zostávajú otvorené do meraní obťažnosti.
+
 ## 31. 12. 2026 · B6.1o overené v simulátore
 
 [Inbox](effects.mjs) umožňuje jednu bezplatnú výmenu v prvom ťahu aj v kombináciách s Hydrou, Keeperom a Dashboardom. Náhľad neodhalí náhradu. Výmena zachová energiu, nabitie ulti aj štíty. Oracle a Dashboard môžu reagovať až na skutočné dobratie a získanie štítu.
@@ -100,4 +106,4 @@ Prvé potvrdené víťazstvo nad každým z desiatich bossov pridá jeho fragmen
 
 ## Ďalší krok
 
-**B6.1p · Query vo viacerých slotoch.** Overiť bonus pri priamom útoku do štítu bossa a odlíšiť ho od protiútoku Hydry. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).
+**B6.1q · SAS vo viacerých slotoch.** Overiť skrátenie prvého postihu pri súbehu s protiútokom Hydry, ochranou Dashboardu a prechodom do ďalšieho ťahu. Ďalšie úlohy sú v [miestnom zozname](BACKLOG.md).

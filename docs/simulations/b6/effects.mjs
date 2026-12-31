@@ -123,11 +123,23 @@ function boostTurnStart({heroes, opening}, fragment) {
 // B6.1f · Only a direct attack that spent ward qualifies. A card may
 // consume ward through a passive alone, e.g. Volt's second support card.
 // For an ultimate, B3 spends ward here only on its direct hits.
-function queryTrigger({heroes, fragment}, previous, parts) {
+function queryTrigger(heroes, fragment, previous, parts) {
   if (fragment.id !== 'query' || fragment.triggeredAt !== null || !heroes.boss) return null
   if (previous.ward <= heroes.ward) return null
   if (parts && !parts.some(p => p.type === 'hit' && p.amount > 0 && !p.pierce)) return null
   return {id: fragment.id, turn: heroes.turn, power: 3}
+}
+
+// B3 finishes the entire action, including Volt's shield-break check, first.
+// Query changes the HP loss of that action without another hit or cast.
+function actionBonus(heroes, fragment, previous, key, parts) {
+  if (fragment.id === 'dashboard') return boostShield(heroes, fragment, previous, key, parts)
+  const event = queryTrigger(heroes, fragment, previous, parts)
+  if (!event) return null
+  const damage = Math.min(heroes.boss, event.power)
+  heroes.boss -= damage
+  fragment.triggeredAt = event.turn
+  return {...event, damage}
 }
 
 // B6.1i · v21 keys identify the hero's ultimate, independent of party order.
@@ -193,16 +205,7 @@ function afterAction(battle, heroes, key, parts) {
     if (event) applyAuditShield(step, event)
     return step
   }
-  // B3 finishes the whole action first, including Volt's shield-break check.
-  // This is additional HP loss on that action, never another hit or cast.
-  const event = queryTrigger(step, battle.heroes, parts)
-  if (event) {
-    const damage = Math.min(heroes.boss, event.power)
-    heroes.boss -= damage
-    step.fragment.triggeredAt = event.turn
-    step.activation = {...event, damage}
-  }
-  step.activation ??= boostShield(heroes, step.fragment, battle.heroes, key, parts)
+  step.activation = actionBonus(heroes, step.fragment, battle.heroes, key, parts)
   return step
 }
 
@@ -594,7 +597,7 @@ function resolveImpact(heroes, fragments, model, opening, effects, next) {
   return {...step, activations}
 }
 
-// B6.1m–o · Compare up to three of the first four fragments. The simulator
+// B6.1m–p · Compare up to three of the first five fragments. The simulator
 // keeps the confirmed loadout and a unique attempt ID outside the battle save.
 function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
@@ -603,7 +606,7 @@ function checkedSetup(setup) {
       (encounter && battleId !== encounter.battleId)) {
     throw new RangeError('Invalid loadout battle ID')
   }
-  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard'].includes(id))) {
+  if (selected.some(id => !['hydra', 'keeper', 'inbox', 'dashboard', 'query'].includes(id))) {
     throw new RangeError('Unsupported fragment in loadout battle')
   }
   return {campaignId, capacity, battleId, bossId: encounter?.bossId ?? null, selected}
@@ -621,7 +624,7 @@ function validTrigger({id, triggeredAt: used}, {state, heroes, opening, result})
   if (id === 'keeper') return used === 1
   if (id === 'inbox') return used === null || used === 1
   const recorded = Number.isSafeInteger(used) && used > 0
-  if (id === 'dashboard') return used === null || (recorded && used <= state.turn)
+  if (id === 'dashboard' || id === 'query') return used === null || (recorded && used <= state.turn)
   // Hydra fires on the first complete block with combat still active.
   // A lethal counter leaves B3 on the impact turn.
   if (used === null) return !(result?.outcome === 'active' && result.fullBlocks > 0)
@@ -682,14 +685,15 @@ export function exchangeLoadoutCard(setup, battle, request) {
   return {reason, step}
 }
 
-// Preserve the announced opening. Inspect only the resolved action including
-// all hero passives, using the same target priority as a single Dashboard.
+// One resolved B3 action may grant a shield and damage a ward. Record both
+// bonuses independently, preserving the original announcement for B4.
 function actionStep(battle, heroes, key, parts) {
   const step = {heroes, state: structuredClone(battle.state), activations: []}
   if (battle.opening) step.opening = structuredClone(battle.opening)
-  const dashboard = step.state.fragments.find(f => f.id === 'dashboard')
-  const event = boostShield(heroes, dashboard, battle.heroes, key, parts)
-  if (event) step.activations.push(event)
+  for (const fragment of step.state.fragments) {
+    const event = actionBonus(heroes, fragment, battle.heroes, key, parts)
+    if (event) step.activations.push(event)
+  }
   return step
 }
 
