@@ -146,6 +146,8 @@ Hlavný chat overil [B7.1a · prehratie Hydry](docs/AUDIT_21.md#b71a--prehratie-
 
 [B7.6a · Vstup do siedmeho boja](docs/AUDIT_21.md#b76a--vstup-do-siedmeho-boja) prenáša výber z druhej kuchynky do siedmeho boja a určí cieľ Tichého súhlasu.
 
+[B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi](docs/AUDIT_21.md#b75e1--náhľad-a-potvrdenie-ťahu-proti-sas-necromancerovi) · Simulátor porovná ukončenie ťahu s jednotlivými kartami a ulti, zohľadní prirážku a oddelí ciele obnovených záznamov. Potvrdenie kontroluje pokus aj predošlé akcie.
+
 **Ďalej B7.6b · Karty proti Meeting Puppeteerovi.** Pripojiť karty a ulti k hlasovaniu. Zaznamenať iba majiteľa potvrdenej akcie a prepočítavať dostupnosť pri každej zmene ruky alebo energie.
 
 Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia práce](AGENTS.md). Pri preberaní B6 previazať identifikátory kampane B5 a B6 a preveriť prerušenie zápisu medzi odmenou a fragmentom. Ďalšie paralelné úlohy potom prideľuje hlavný chat.

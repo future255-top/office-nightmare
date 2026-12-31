@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi
+
+[Východisko 26fce7da](https://github.com/future255-top/office-nightmare/commit/26fce7dac7796d1d4aa6726bffa9d53cc6da5d48) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b75-sas-preview-26fce7da) · [B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi](docs/AUDIT_21.md#b75e1--náhľad-a-potvrdenie-ťahu-proti-sas-necromancerovi)
+
+Simulátor porovná ukončenie ťahu s jednotlivými kartami a ulti, zohľadní prirážku a oddelí ciele obnovených záznamov. Potvrdenie kontroluje pokus aj predošlé akcie. Na 412 vstupoch prešlo 39 194 porovnaní vrátane 1 236 možností ulti a 267 samostatných potvrdení. Prešlo 789/789 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
+Plán 16/52. Ďalej [B7.6b](BACKLOG.md#b7). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2026-12-31 · B7.6a · Vstup do siedmeho boja
 
 [Východisko 4363cbeb](https://github.com/future255-top/office-nightmare/commit/4363cbebb75942607a9f5c9df944f826fb1f2932) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b76a-meeting-4363cbeb) · [Pravidlá](docs/BALANS_2.0.md#b76a) · [Audit](docs/AUDIT_21.md#b76a--vstup-do-siedmeho-boja)

@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2026-12-31 · B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi
+
+[B7.5e1 · Náhľad a potvrdenie ťahu proti SAS Necromancerovi](docs/AUDIT_21.md#b75e1--náhľad-a-potvrdenie-ťahu-proti-sas-necromancerovi) · Simulátor porovná ukončenie ťahu s jednotlivými kartami a ulti, zohľadní prirážku a oddelí ciele obnovených záznamov. Potvrdenie kontroluje pokus aj predošlé akcie.
+
+Na 412 vstupoch prešlo 39 194 porovnaní vrátane 1 236 možností ulti a 267 samostatných potvrdení. Prešlo 789/789 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B7.6b](BACKLOG.md#b7).
+
 ## 2026-12-31 · B7.6a · Vstup do siedmeho boja
 
 [Simulátor](docs/AUDIT_21.md#b76a--vstup-do-siedmeho-boja) prenáša výber z druhej kuchynky do siedmeho boja a určí cieľ Tichého súhlasu.
