@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 · B7.4f · Výhra nad Query Architectom
+
+- Piata odmena patrí účastníkom posledného víťazného pokusu, ktorí pokračujú v ďalšom boji. Vyradení oddychujú.
+- [Kontrola](docs/AUDIT_21.md#b74f--výhra-nad-query-architectom). Zhodovalo sa 1 751 výhier na siedmich trasách. Prešlo 735/735 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2026-12-31 · B7.4e · Opakovanie piateho boja
 
 - Po zmene tímu sa prepočíta štvrtá odmena. Skoršie odmeny aj kuchynka zostávajú zachované.

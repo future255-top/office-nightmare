@@ -1,5 +1,14 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2026-12-31 · B7.4f · Výhra nad Query Architectom
+
+[Východisko dc8c55c6](https://github.com/future255-top/office-nightmare/commit/dc8c55c66f1029045b20d317ed6f9d16bce768ea) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74f-query-dc8c55c6) · [Pravidlá](docs/BALANS_2.0.md#b74f) · [Audit](docs/AUDIT_21.md#b74f--výhra-nad-query-architectom)
+
+- Piata odmena patrí účastníkom posledného víťazného pokusu, ktorí pokračujú v ďalšom boji. Vyradení oddychujú.
+- Zhodovalo sa 1 751 výhier na siedmich trasách. Prešlo 735/735 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 16/52. Ďalej [B7.5a](BACKLOG.md#b7) pre krok „Vstup do šiesteho boja“. Potvrdiť zostavu a piatu odmenu, preniesť zranenia aj balík a preveriť avízo prvého útoku SAS Necromancera.
+- Iba simulátor a dokumentácia. Bez nasadenia alebo zmeny profilu. Testy prebehli v Node.js, bez skúšky na telefóne.
+
 ## 2026-12-31 · B7.4e · Opakovanie piateho boja
 
 [Východisko e5704d72](https://github.com/future255-top/office-nightmare/commit/e5704d72fbee08a3095d2cdef2c61620e05e55d3) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b74e-query-e5704d72) · [Pravidlá](docs/BALANS_2.0.md#b74e) · [Audit](docs/AUDIT_21.md#b74e--opakovanie-piateho-boja)

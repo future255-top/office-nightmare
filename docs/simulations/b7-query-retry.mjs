@@ -22,9 +22,9 @@ function change(state,event,type){
  return required(reviseAttempt(state,{type,ticket,team,order:found?.order??null}))
 }
 
-const {replay,read}=modelAttempts({rules,visitRules:rules,startEntry:startQuery,
+const {replay,read,settle}=modelAttempts({rules,visitRules:rules,startEntry:startQuery,
  battle:queryBattle,openingFor:queryOpening,advance:stepQueryFight,change})
-export {read as replayQueryAttempts}
+export {read as replayQueryAttempts,settle as settleQuery}
 
 export function queryRewardsAfterLoss(record,ticket,team){
  return options(replay(record).state,ticket,team).map(({order})=>rewardFor(order))

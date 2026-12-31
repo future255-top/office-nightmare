@@ -507,6 +507,12 @@ Pri zmene zostavy B5 znova otvorí iba výber po štvrtej výhre. Ak zostava nem
 
 [Merania](AUDIT_21.md#b74e--opakovanie-piateho-boja)
 
+## B7.4f
+
+[Potvrdenie výhry](simulations/b7-query-retry.mjs) cez `settleQuery` prehrá všetky pokusy a odovzdá B5 skutočné životy a poradie účastníkov. Iba výhra otvorí piatu odmenu. Predošlé nákupy ani rozhodnutie v kuchynke sa nemenia. Zranenie hrdinu na lavičke môže pretrvať aj po skončení povinného oddychu.
+
+[Merania](AUDIT_21.md#b74f--výhra-nad-query-architectom)
+
 ## Overovanie
 
 1. **B7.** Jeden opakovateľný výpočet pre samostatný ťah, súboj a všetkých desať stretnutí. Porovnať prvé dva boje s v21. Ukladať verziu pravidiel, počiatočné číslo náhody, voľby a postupnosť akcií. Prenášať zdravie, poradie siedmich rôznych záchran, sady, body, výmeny, zranenia, kuchynky, fragmenty a výzvy. Žiadne zásahy do hráčskeho uloženia.
