@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B10.4 · Výmena a alternatívy Aegisa
+
+[Výsledky](docs/simulations/b8-campaign/B10_OPTIONS.md) · 5 712 bojov s rovnakou úrovňou a 672 skúšok výmeny bez prezradenia karty. Žiadna zmena sily hrdinov. Záloha `backup/v2-before-b104-2c06b7bc`.
+
 ## 2027-01-01 · B10.3a · Hranice kombinácií a voľba Nadčasov
 
 [Hraničné skúšky](docs/simulations/b8-campaign/B10_COVERAGE.md) · 300 testov prešlo. Schválené Nadčasy +3 % HP a +5 % sila. Záloha `backup/v2-before-b103a-b8038e37`.

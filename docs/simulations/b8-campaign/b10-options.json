@@ -1,0 +1,160 @@
+{
+ "total": {
+  "n": 336,
+  "original": 212,
+  "balance": {
+   "swaps": 28,
+   "gain": 1,
+   "loss": 4,
+   "wins": 209
+  },
+  "cost": {
+   "swaps": 336,
+   "gain": 73,
+   "loss": 40,
+   "wins": 245
+  }
+ },
+ "keeper": {
+  "40000": {
+   "n": 84,
+   "original": 69,
+   "balance": {
+    "swaps": 14,
+    "gain": 1,
+    "loss": 2,
+    "wins": 68
+   },
+   "cost": {
+    "swaps": 84,
+    "gain": 12,
+    "loss": 9,
+    "wins": 72
+   }
+  },
+  "50000": {
+   "n": 84,
+   "original": 49,
+   "balance": {
+    "swaps": 0,
+    "gain": 0,
+    "loss": 0,
+    "wins": 49
+   },
+   "cost": {
+    "swaps": 84,
+    "gain": 15,
+    "loss": 6,
+    "wins": 58
+   }
+  },
+  "60000": {
+   "n": 84,
+   "original": 25,
+   "balance": {
+    "swaps": 0,
+    "gain": 0,
+    "loss": 0,
+    "wins": 25
+   },
+   "cost": {
+    "swaps": 84,
+    "gain": 34,
+    "loss": 8,
+    "wins": 51
+   }
+  },
+  "70000": {
+   "n": 84,
+   "original": 69,
+   "balance": {
+    "swaps": 14,
+    "gain": 0,
+    "loss": 2,
+    "wins": 67
+   },
+   "cost": {
+    "swaps": 84,
+    "gain": 12,
+    "loss": 17,
+    "wins": 64
+   }
+  }
+ },
+ "teams": {
+  "13": {
+   "aegis": {
+    "wins": 218,
+    "turns": 11.0
+   },
+   "elixir": {
+    "wins": 130,
+    "turns": 11.0
+   },
+   "aurora": {
+    "wins": 240,
+    "turns": 11.0
+   },
+   "oracle": {
+    "wins": 106,
+    "turns": 11.0
+   },
+   "ember": {
+    "wins": 86,
+    "turns": 9.0
+   }
+  },
+  "14": {
+   "aegis": {
+    "wins": 316,
+    "turns": 7.0
+   },
+   "elixir": {
+    "wins": 308,
+    "turns": 7.0
+   },
+   "aurora": {
+    "wins": 272,
+    "turns": 7.0
+   },
+   "oracle": {
+    "wins": 242,
+    "turns": 7.0
+   },
+   "ember": {
+    "wins": 200,
+    "turns": 6.0
+   },
+   "nexus": {
+    "wins": 290,
+    "turns": 7.0
+   }
+  },
+  "15": {
+   "aegis": {
+    "wins": 302,
+    "turns": 9.0
+   },
+   "elixir": {
+    "wins": 294,
+    "turns": 9.0
+   },
+   "aurora": {
+    "wins": 310,
+    "turns": 10.0
+   },
+   "oracle": {
+    "wins": 270,
+    "turns": 8.0
+   },
+   "ember": {
+    "wins": 250,
+    "turns": 8.0
+   },
+   "nexus": {
+    "wins": 242,
+    "turns": 9.0
+   }
+  }
+ }
+}
