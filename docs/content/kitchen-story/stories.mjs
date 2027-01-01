@@ -38,11 +38,11 @@ Výnimka|Požiadala som o výnimku na používanie lyžičky.|A čo ti napísali
 Rukopis|To prečiarknutie poznám.|Nehovor, že…|Ja. Chcela som skrátiť formulár na jednu stranu.|Podarilo sa. Polovica ľudí ho teraz ani nevypĺňa.|Mala som škrtnúť vlastný podpis.
 Nové znenie|Prečítaš si jednu vetu?|Ak v nej nebude „v zmysle vyššie uvedeného“.|Kto narazí na chybu, môže požiadať o opravu.|Aj bez pečiatky?|Dobrá poznámka. Dopisujem tie tri slová.
 `],
-[0,'Mimo grafu','Odmietne skresliť report','Pod grafom je miesto aj na nepríjemnú vetu.',`
+[0,'Mimo grafu','Odmietne skresliť výkaz','Pod grafom je miesto aj na nepríjemnú vetu.',`
 Farby|Keď má niekto zlý týždeň, dám mu v grafe svetlejšiu farbu.|Aby sa menej trápil?|Aby mal chuť skúsiť to znova.|Čo ak potrebuje pomoc už dnes?|Dúfala som, že si ju vypýta.
 Os|Pozri, aký pekný rast.|Kde sa začína zvislá os?|Tesne pod najnižšou hodnotou. Je to viditeľnejšie.|Rozdiel je jeden telefonát.|Jeden človek. To predsa stojí za zmienku.
 Pod čiarou|Našla som poznámku od kolegyne. Prosila o druhý pár rúk.|V ktorom riadku?|Pod grafom. Pri tlači som ho odrezala.|Kvôli miestu?|Chcela som, aby odchádzali z porady spokojní. Ona odišla sama.
-Celá strana|Už sa mi to zmestí na stranu.|Zmenšila si písmo?|Vyhodila som ozdobný nadpis. Jej poznámka je hore.|A ak ju budú chcieť dať preč?|Poviem, že bez nej report nepodpíšem. Potom si prisadnem k nej.
+Celá strana|Už sa mi to zmestí na stranu.|Zmenšila si písmo?|Vyhodila som ozdobný nadpis. Jej poznámka je hore.|A ak ju budú chcieť dať preč?|Poviem, že bez nej výkaz nepodpíšem. Potom si prisadnem k nej.
 `],
 [2,'Ticho v zásuvke','Vypne','Nie každé svetielko je volanie o pomoc.',`
 Vibrácie|Počuješ to? Zase mi píšu!|To je lyžička na chladničke.|Fíha. A ja som jej už skoro odpísala.|Čo také?|Jasné, hneď som tam!

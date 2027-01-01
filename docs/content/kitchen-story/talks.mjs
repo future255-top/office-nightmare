@@ -39,7 +39,7 @@ Nemrzí ťa, čo si povedala?|Trochu. Elixir potrebovala chvíľu pokoja a ja so
 Prečo si posunula stoličku?|Aby sa dalo odísť bez vysvetľovania.|Ako si vybrať tretie miesto?|Nenechaj ho obsadiť zo zvyku. Pozri aj ostatných.|Kde si našla čierne pero?|V kolonke na biely atrament. Výborný úkryt.
 `,
 `
-Čo by si rád stihol?|Opýtať sa každého, či niečo nepotrebuje. A vypočuť odpoveď.|Čo ešte skontrolovať?|Teraz je posledná kuchynka. Nastavenia, ktoré tu zvolíš, ostanú do konca.|Koľko ukazujú hodiny?|Tri rôzne časy. Priemer vyzerá celkom dôveryhodne.
+Čo by si rád stihol?|Opýtať sa každého, či niečo nepotrebuje. A vypočuť odpoveď.|Čo ešte skontrolovať?|Toto je posledná kuchynka. Zvolená obťažnosť a vetvy nám zostanú až do konca.|Koľko ukazujú hodiny?|Tri rôzne časy. Priemer vyzerá celkom dôveryhodne.
 Čo počuješ spoza dverí?|Kroky. Tentoraz čakám, kým ma niekto požiada, aby som otvorila.|Môže ísť Nexus dozadu?|Jej miesto v trojici vyberieš ty. Dôležité je, aby išla s nami.|Prečo má kľučka návlek?|Statická elektrina. Raz ma kopla. Odvtedy máme hranice.
 Ešte sa hneváš?|Áno. Ale už viem, na koho. To mi dosť šetrí hlas.|Čo ak sa niečo zamkne?|Najprv si over, čo máš ešte k dispozícii. Potom môžeš nadávať.|Čo budeš robiť po návrate?|Vypnem si v pošte všetky upozornenia. Začnem tým o vypnutí upozornení.
 Máš dosť síl?|Prvý raz dnes môžem povedať áno a nemusím sa pritom usmievať.|Koho máme ošetriť?|Už sme sa zotavili všetci. Pokojne si vyber aj niekoho, kto predtým padol.|Ako chutí núdzová dávka?|Po kartóne. Obal chutil o niečo lepšie.

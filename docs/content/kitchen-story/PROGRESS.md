@@ -44,3 +44,4 @@
 - KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37. Nasleduje KS44.
 - KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom. Nasleduje KS45.
 - KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37. Nasleduje KS46.
+- KS46 · Slovenské názvy a ochrana voliteľných odhalení. Nasleduje KS47.

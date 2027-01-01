@@ -34,3 +34,11 @@ export function notebook(story,profile={}){
  if(story.credits&&available(profile).some(x=>x.id==='ORIGIN'))notes.push({id:'Origin',source:'ORIGIN',speaker:'record',text:'V archíve je sprístupnený pôvodný výkaz nočnej služby.'})
  return notes
 }
+// Preserve entitlement in MP37. A pickup is not consent to read an optional dossier.
+export function documentNotice(story,profile,id){
+ if(!/^DOC-(0[1-9]|1[0-5])$/.test(id)||!profile.documents?.includes(id)||
+  !story.documents?.includes(id)&&!story.credits)return null
+ if(id==='DOC-15'&&!story.credits)return null
+ return {id,label:'Dokument uložený v osobnom spise.',
+  spoilerWarning:!story.seen.includes(testimony.id),autoOpen:false}
+}

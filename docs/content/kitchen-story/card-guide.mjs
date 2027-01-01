@@ -13,7 +13,7 @@ aegis-duplicity|Rozhoduje vlastný štít Aegis pri údere.|Ochrana iba na inom 
 aegis-zaloha|Každý živý člen má samostatný štít.|Nezachráni už vyradeného hrdinu ani nepresunie nevyužitú ochranu.|Pri vlne môže byť časť tímu úplne chránená, aj keď silnejší zásah inde prenikne.
 aegis-sklad|Aegis preberá útok pôvodne určený jednému cieľu.|Plošná vlna sa na Aegis nezúži.|Pri útoku na zraneného kolegu skontroluj po presmerovaní štít aj zdravie Aegis.
 ember-formula|Oslabenie zmení silu nasledujúceho útoku.|Ak protivník iba posilňuje svoju obranu, v tej chvíli nemá čo zasiahnuť slabšie.|Pri vlne porovnaj avízo pre každého. Ember pomôže ochrániť viac kolegov naraz.
-ember-pretazenie|Dávky ohňa sa ukladajú len po limit.|Ak je rad plný, ďalšia dávka sa nepridá.|Keď ostáva miesto na jedinú dávku, druhá sa nezmestí. Prvé horenie môže posilniť pasívka Ember.
+ember-pretazenie|Dávky ohňa sa ukladajú len po limit.|Ak je rad plný, ďalšia dávka sa nepridá.|Keď ostáva miesto na jedinú dávku, druhá sa nezmestí. Prvé horenie môže posilniť pasívna schopnosť Ember.
 ember-odchylka|Prvý úder je okamžitý. Ďalší účinok sa počíta za každého, komu štít pokryje celý kladný zásah v tomto ťahu.|Ak zásah prenikne čo len o bod, tento cieľ sa neráta. Ani štít bez zásahu, posilnenie bossa či jeho skorá porážka blok nevytvoria.|Pri vlne na celý tím a úplnej ochrane všetkých dostane Ember plný bonus. Ak prejde zásah iba cez jeden štít, rátajú sa ostatné dva.
 ember-makro|Ember pridá oheň a pri hrozbe pre viac cieľov aj ochranu zvolenému spojencovi.|Pri jednotlivom cieli nevznikne plošná podmienka pre štít.|Pri vlne sleduj vybraného spojenca. Oheň patrí bossovi, štít len tomuto hrdinovi.
 elixir-obnova|Elixir premení nepoužitú časť liečenia na ochranu.|Ak sa všetko zmestí do chýbajúcich HP, nezostane nič na štít.|Pri úplne zdravom cieli sa celá dávka premení na štít.
@@ -24,7 +24,7 @@ oracle-vestba|Oracle odhalí len povolený vrch zásoby. Vyberáš jednu z ponú
 oracle-zle-znamenie|Sila závisí od skoršieho dodatočného dobratia v tomto ťahu.|Úvodné rozdanie ani neskoršie dobratie už tento úder nezosilní.|Ak sa už prejavila Predtucha, Oracle má potvrdené dobratie navyše.
 oracle-suhvezdie|Oracle spája tímovú ochranu s ďalším dobratím.|Pri zablokovanom dobratí nemusí pribudnúť karta ani pasívny bonus.|Pri prvom úspešnom dobratí navyše si všimni, prečo má Oracle viac ochrany.
 oracle-dve-cesty|Na výmenu treba vrátiť inú kartu z ruky.|Samotné Dve cesty nemôžu byť vlastnou náhradou.|Ak sa vráti zlacnená karta, zľava sa neprenesie na novú.
-hex-zapis-do-knihy|Hex zanechá na cieli kliatbu s obmedzeným trvaním.|Po uplynutí trvania už cieľ nie je prekliaty.|Prvá kliatba v ťahu môže poškodiť aj cieľ za štítom vďaka pasívke Hex.
+hex-zapis-do-knihy|Hex zanechá na cieli kliatbu s obmedzeným trvaním.|Po uplynutí trvania už cieľ nie je prekliaty.|Prvá kliatba v ťahu môže poškodiť aj cieľ za štítom vďaka pasívnej schopnosti Hex.
 hex-pecat|Sila obrany vychádza z oslabenia najbližšieho útoku.|Druhé slabšie oslabenie nemusí znížiť avízo ešte viac.|Pri už oslabenom bossovi porovnaj výsledné avízo. Pečať sama nevytvára kliatbu.
 hex-puta|Úder skontroluje aktívnu kliatbu v okamihu zásahu.|Ak už vypršala, štít môže úder zachytiť.|Pri prekliatom cieli ostane štít stáť, hoci HP klesnú.
 hex-dodatok|Predĺžiť možno len existujúcu kliatbu Hex.|Bez nej karta nemá čo predĺžiť a nedá sa použiť.|Ak kliatba práve končí, over po zásahu nový údaj o trvaní.
@@ -40,7 +40,7 @@ nexus-spojenie|Vyberáš príjemcu štítu. Liečenie sleduje najviac chýbajúc
 nexus-siet|Bonus k ochrane vyžaduje plné zdravie celej trojice.|Ak niekomu HP chýbajú, základný štít stále platí.|Pri zdravej skupine sa rozdiel prejaví na všetkých príjemcoch.
 nexus-pulz|Počítajú sa ďalší živí členovia tímu so štítom.|Vlastný štít Nexus sám úder nezosilní.|Ak je chránený iba jeden ďalší člen, pridá sa jeho podiel.
 nexus-dvojity-uzol|Nexus ošetrí zvoleného a ďalšieho živého s najväčšou stratou zdravia.|Osamelý cieľ nedostane druhú dávku za chýbajúceho kolegu.|Ak určíš najviac zraneného ručne, druhá časť si nájde iného.
-nox-obsidian|Nox vedie úder priamo do zdravia.|Obídený štít sa tým nerozbije a neznamená nechráneného bossa.|Keď HP klesnú a štít zostane, podmienka pasívky ešte nemusí platiť.
+nox-obsidian|Nox vedie úder priamo do zdravia.|Obídený štít sa tým nerozbije a neznamená nechráneného bossa.|Keď HP klesnú a štít zostane, podmienka pasívnej schopnosti ešte nemusí platiť.
 nox-dve-dyky|Druhý úder prejde štítom aj po slabšom prvom zásahu.|Prvý bežný zásah nemusí prejsť do zdravia.|Keď prvá dýka rozbije poslednú ochranu, druhá už zasiahne nechránený cieľ.
 nox-ukryt|Posilnenie patrí hrdinovi, ktorý je jediným cieľom avíza.|Pri plošnej hrozbe alebo inom cieli ostáva základná ochrana.|Po zmene cieľa si všimni, či chránená osoba ešte spĺňa podmienku.
 nox-zhasnutie|Rozhoduje nulová energia hneď po platbe.|Ak niečo zostane, základný zásah sa nezdvojnásobí.|Zľava môže zmeniť zostatok. Neskorší návrat energie už neprepíše okamih zásahu.

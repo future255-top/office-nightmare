@@ -1,5 +1,5 @@
 // id / earliest stage or confirmed win / prerequisites / term / short / detail / first public observation
-export const sections=['Základy hry','Priebeh súboja','Energia','Karty a targeting','Hrdinovia','Pasívne schopnosti','Ulti','Kombinácie','Odmeny','Špecializácie','Bossovia','Kuchynka','Zranenia a obnova','Obťažnosť','Ukladanie a návrat','Úspechy','Tajomstvá','Opakovaná hrateľnosť','Slovník pojmov','Časté otázky']
+export const sections=['Základy hry','Priebeh súboja','Energia','Karty a výber cieľa','Hrdinovia','Pasívne schopnosti','Ulti','Kombinácie','Odmeny','Špecializácie','Bossovia','Kuchynka','Zranenia a obnova','Obťažnosť','Ukladanie a návrat','Úspechy','Tajomstvá','Opakovaná hrateľnosť','Slovník pojmov','Časté otázky']
 const groups=[
 `
 goal 1 -|Cieľ boja|Zníž zdravie bossa na nulu a udrž niekoho na nohách.|Ak padnú obe strany naraz, skontroluj výsledok. Remíza neposunie kampaň.|prvý vstup do boja
@@ -37,11 +37,11 @@ deck 3 party|Balíček|Zo zostavy vzniká spoločný balíček.|Každý člen pr
 bench w1 rescue|Rezerva|Kolegovia mimo zostavy čakajú v rezerve.|Ich bežné karty nemáš v ruke. Po návrate do zostavy zostávajú ich potvrdené vylepšenia zachované.|prvý hrdina mimo trojice
 required 8 party|Povinná účasť|Pred ďalším stretnutím bude potrebná konkrétna kolegyňa.|Oznámenie vysvetlí jej úlohu. Zvyšné dve miesta vyberáš ty, povinná účasť platí aj pri opakovaní.|prvé upozornenie D4
 `,`
-passive 3 party|Pasívna schopnosť|Pasívka sa spustí sama, keď nastane jej podmienka.|Nemusíš ju hrať ako kartu. Skontroluj, či jej majiteľ patrí do zostavy a môže sa zapojiť.|prvé vysvetlenie pasívky
-trigger 3 passive|Spúšťač|Dôležité je, čo sa naozaj stalo.|Plánované liečenie a obnovené HP nemusia byť rovnaké. Over, ktorý výsledok pasívka sleduje.|potvrdená reakcia
-once 3 passive|Raz za ťah|Niektoré pasívky reagujú iba na prvú vhodnú udalosť.|Ďalšia rovnaká akcia môže mať normálny účinok bez ďalšieho bonusu. Nový ťah obnoví limit.|vyčerpaný limit
+passive 3 party|Pasívna schopnosť|Pasívna schopnosť sa spustí sama po splnení podmienky.|Nemusíš ju hrať ako kartu. Skontroluj, či jej majiteľ patrí do zostavy a môže sa zapojiť.|prvé vysvetlenie pasívky
+trigger 3 passive|Spúšťač|Dôležité je, čo sa naozaj stalo.|Plánované liečenie a obnovené HP nemusia byť rovnaké. Over, čo spúšťa pasívnu schopnosť.|potvrdená reakcia
+once 3 passive|Raz za ťah|Niektoré pasívne schopnosti reagujú iba na prvú vhodnú udalosť.|Ďalšia rovnaká akcia môže mať normálny účinok bez ďalšieho bonusu. Nový ťah obnoví limit.|vyčerpaný limit
 delay 3 passive|Oneskorený účinok|Niektoré výhody sa prejavia až neskôr.|Rozlišuj okamih získania a začiatok ďalšieho ťahu. Cieľ musí stále spĺňať podmienku.|odložená reakcia
-passiveHelp 3 passive|Kontrola pasívky|Pri zmene tímu si pozri, kedy nový člen pomáha.|Porovnaj, či tím vôbec vytvára udalosť, na ktorú pasívka reaguje. Samotná prítomnosť nemusí stačiť.|detail pri zostave
+passiveHelp 3 passive|Kontrola pasívnej schopnosti|Pri zmene tímu si pozri, kedy nový člen pomáha.|Over, či spoluhráči dokážu splniť podmienku pasívnej schopnosti. Samotná prítomnosť nemusí stačiť.|detail pri zostave
 `,`
 charge 1 energy|Nabíjanie ulti|Skutočne zaplatená energia za karty nabíja spoločnú ulti.|Vrátenie energie samo nepridá náboj. Sleduj spoločný ukazovateľ po každej potvrdenej platbe.|prírastok náboja
 ultimate 1 charge|Použitie ulti|Pri plnom nabití môžeš zvoliť ulti jedného živého hrdinu.|Skontroluj cenu a cieľ. Celý tím má v tomto boji jedno použitie, takže výber patrí tebe.|prvá legálna aktivácia
@@ -58,7 +58,7 @@ rewardPair 2 pair fourth|Dvojica s odmenou|Aj dodatočná karta môže byť sú�
 reward w1 goal|Prvá odmena|Vylepši jednu kartu niekoho z víťaznej trojice.|Po Hydre vyberáš z deviatich základných kariet. Zachránený kolega sa pridá až po výhre. Vylepšenie zostáva aj v rezerve.|otvorená odmena
 upgrade w1 reward|Vylepšenie|Vyššia úroveň mení konkrétny účinok karty.|Vedľa pôvodného opisu si pozri nový. Nie každá karta získa väčší zásah, môže sa zmeniť aj trvanie.|možnosť zvýšiť úroveň
 fourth w2 reward|Štvrtá karta|Po druhej osobnej výhre získa hrdina štvrtú kartu.|Počíta sa účasť vo víťaznej trojici. Karta pribudne aj pri zastávke v kuchynke. Zatiaľ je neaktívna.|skutočne získaná dodatočná karta
-equip w2 fourth|Výbava|Hrdina má v boji tri aktívne karty.|Mimo balíčka môžeš vlastnenú kartu vylepšiť a neskôr zaradiť. V zostave kariet si ponechaj útok. Hex potrebuje aj zdroj kliatby.|odomknutá úprava výbavy
+equip w2 fourth|Výbava|Hrdina má v boji tri aktívne karty.|Mimo balíčka môžeš vlastnenú kartu vylepšiť a neskôr zaradiť. Každému hrdinovi ponechaj útok. Hex potrebuje aj zdroj kliatby.|odomknutá úprava výbavy
 mulligan 2 hand|Úvodná výmena|Pred prvým pokusom proti Keeperovi môžeš naslepo vymeniť jednu kartu.|Môžeš si aj nechať celú ruku. Pri výmene ide odložená karta naspodok zásoby. Voľba sa uloží. Po prehre sa výmena neopakuje.|skutočne ponúknutá výmena
 fragment w1 reward|Fragment|Fragment je samostatná súčasť výbavy s vlastným pravidlom.|Prečítaj si, čo ho spustí. Získanie fragmentu ešte nemusí znamenať, že je vybavený.|prvý sprístupnený fragment
 slots w1 fragment|Miesta na fragmenty|Výbava má obmedzený počet miest.|Pri plnej výbave porovnaj účinok nového fragmentu s tým, o ktorý výmenou prídeš.|výber fragmentu
@@ -74,7 +74,7 @@ arena 1 intent|Pravidlo arény|Miestnosť môže zmeniť priebeh útoku.|Všíma
 phase 2 intent|Nová fáza|Boss zmenil správanie. Prečítaj si nové avízo.|Doterajší rytmus nemusí pokračovať. Zisti, čo sa zmenilo pri cieli alebo pri podmienke útoku.|potvrdený prechod
 power 9 required|Príbehová schopnosť|V tomto stretnutí môžeš zasiahnuť aj osobitnou schopnosťou.|Použitie potvrdzuješ ručne. Počkaj na platnú príležitosť, účinok vysvetľuje jej vlastný opis.|dostupnosť zásahu
 pressure 1 intent|Rastúci tlak|Pri dlhšom boji sa môže zvýšiť hrozba.|Sleduj aktualizovanú silu útoku. Prepočítaná hodnota v avíze už zahŕňa prejavenú zmenu.|potvrdené zosilnenie
-support 15 party|Podpora spoza bojiska|Pôvodná trojica zostáva na bojisku. Ostatní pomáhajú zvonka.|Dve posily poskytujú karty a jedna pasívnu podporu. Ďalší štyria pomáhajú v príbehu.|príchod podpory
+support 15 party|Podpora spoza bojiska|Pôvodná trojica zostáva na bojisku. Ostatní pomáhajú zvonka.|Dvaja kolegovia poskytnú karty a ďalší pasívnu schopnosť. Ďalší štyria pomáhajú v príbehu.|príchod podpory
 protocol 15 support|Posledný protokol|Pri nabíjaní sleduj stav protokolu a jeho postup.|Po prerušení sa rytmus zmení. Porovnaj potvrdený výsledok s predošlým avízom.|prvé nabíjanie protokolu
 `,`
 kitchen w3 -|Prestávka|V kuchynke sa všetci dostupní hrdinovia zotavia.|Po vstupnej scéne môžeš skúmať okolie a pripraviť tím. Odchod potvrdíš pri dverách.|vstup do C2

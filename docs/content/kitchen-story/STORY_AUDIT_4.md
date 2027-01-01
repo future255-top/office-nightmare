@@ -24,3 +24,8 @@ V arcs4.mjs má každá postava vlastný konflikt, opravu aj následok odmietnut
 ## Architekt
 
 Texty v clues4.mjs sú voliteľný zápisník, bez ďalšej scény. Zápisy 1–3 ukazujú omyl pri dverách z dvoch uhlov. V 4–7 prevládne ochrana za cenu slobody. V 8–11 sú už viditeľné rozpory v dátumoch, počtoch a origináloch. V 12–14 sa ukáže monopol na kontrolu a vopred napísaný rozsudok. Až v 15. kapitole pri stole zaznie osobná spomienka na návrat z práce. Po siedmom rovnakom výsledku opakuje obvinenie. Záver má jedinú potvrdenú cestu. Pondelková oprava výkazu sa zaobíde bez dôkazu o skutočnosti sna. Samostatný bonus až po titulkoch vysvetľuje pôvodný podpis. Ani plný profil nepridá spomienky do rozbehnutého úvodu.
+## Jazyk a hranica osobného spisu
+
+V hráčskych textoch používame pasívna schopnosť a pasívne schopnosti vrátane pádových tvarov. Výber cieľa má slovenský názov. Aurora hovorí o výkaze. Údaj o poslednej kuchynke sa vzťahuje iba na obťažnosť a vetvy. Zostavu a vybavené karty nemožno označiť za navždy uzamknuté. V reláciách sa používajú herné identity. Kontrola celého korpusu zahŕňa opakovanie, kontaktné údaje a dĺžku strany. Jedinečnosť dlhých replík sa kontroluje v hlavnej sade KS19, nie pri opakovaných popisoch pravidiel.
+
+Pri kontrole zdroja MP37 bolo zistené, že už DOC-01 zámerne obsahuje ľudskú stopu. Pri automatickom náleze preto documentNotice vráti iba potvrdenie a príznak upozornenia. Otvorenie v osobnom spise je vedomé rozhodnutie čitateľa. Odmeny ani texty MP37 sa nemenia. Pri obnove staršieho profilu nezobraziť titul alebo telo z cudzieho priechodu v hlavnom deji.

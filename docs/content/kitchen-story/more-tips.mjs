@@ -93,7 +93,7 @@ Pri novom telefóne si over, či sa preniesol aj budík. Najlepšie pred pondelk
 Ak si stratil kurzor, skús pohnúť myšou na vedľajšom stole. Možno ste si ich vymenili.
 Po online školení ešte chvíľu nemávaj. Možno si iba prepol na inú kartu.
 Ak máš v kalendári prázdne popoludnie, nemusíš to hneď hlásiť ako chybu.
-Zober si cez prestávku knihu. Aj päť strán je výlet mimo oddelenia.
+Cez prestávku otvor knihu. Prvých päť strán sa zaobíde bez schválenia vedúceho.
 Prvý deň po dovolenke vybaľ najprv spomienky. Kufor už vie čakať.
 Na ceste z práce skús vystúpiť o zastávku skôr. Ak prší, túto radu sme nevydali.
 Piatkový koláč nakrájaj na malé kúsky. Viac kolegov potom môže povedať, že si dali iba jeden.
@@ -101,5 +101,5 @@ Ak vidíš kolegu niesť dve kávy, najprv over, či sú naozaj pre dvoch.
 Na vianočný večierok si zapamätaj aspoň jeden vtip bez názvu oddelenia.
 Pracovné výročie môžeš osláviť aj tým, že si konečne nastavíš správny čas na stolových hodinách.
 Ak ťa cestou po vodu napadne riešenie, dones aj vodu.
-Skús po práci chvíľu nič neoptimalizovať. Aj západ slnka funguje bez pripomienok.
+Západ slnka dnes prebehne bez pripomienok. Nikomu z vedenia neprišla pozvánka.
 `.trim().split('\n')

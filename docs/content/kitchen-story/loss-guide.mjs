@@ -13,7 +13,7 @@ const cases=[
  stampMoved:'Pečať sa presunula. Väčší zásah smeruje k držiteľovi podpisu platnému na konci ťahu.',
  pressureLeak:'Tlak termínu prekonal obranu. Rozhodujúca je zobrazená sila na konkrétnom cieli.',
  strongerHit:'Po zmene fázy rovnaký útok zasiahol silnejšie. Prepočet zo začiatku boja už neplatí.',
- readyUnused:'Ulti bola dostupná aj zaplatiteľná. Pri Keeperovi si pred použitím over aj energiu, ktorá zostane.'
+ readyUnused:'Na nabitú ulti ti zostávalo dosť energie. Pri Keeperovi si pred použitím over aj energiu, ktorá zostane.'
 },{
  duplicateRetained:'Po odhodení ostala v ruke kópia. Pri triedení skontroluj aj počet zostávajúcich duplikátov.',
  replyBoosted:'Odpovedať všetkým zosilnelo pre správy v ruke. Rozhoduje ich stav pri vyhodnotení.',

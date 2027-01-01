@@ -1,12 +1,12 @@
 # Čas čítania a tempo
 
-Zdrojom je pace4.mjs s referenciami KS47. Hlavná trasa má 2705 slov vrátane druhého prológu (68 slov), všetkých záchran, štyroch príchodov do kuchynky, štyroch využitých schopností a základných titulkov podľa pace.mjs. Ďalších 30332 slov patrí voliteľným a alternatívnym textom. Celý inventár má 33037 slov.
+Zdrojom je pace4.mjs s referenciami KS47. Hlavná trasa má 2705 slov vrátane druhého prológu (68 slov), všetkých záchran, štyroch príchodov do kuchynky, štyroch využitých schopností a základných titulkov podľa pace.mjs. Ďalších 30336 slov patrí voliteľným a alternatívnym textom. Celý inventár má 33041 slov.
 
 | Slov/min | Hlavná trasa | Zvyšok katalógu | Priamo | S prieskumom | Celý inventár |
 |---|---:|---:|---:|---:|---:|
-| 120 | 22,54 | 252,77 | 252,08 | 275,37 | 504,85 |
-| 180 | 15,03 | 168,51 | 244,57 | 260,09 | 413,08 |
-| 240 | 11,27 | 126,38 | 240,81 | 252,45 | 367,19 |
+| 120 | 22,54 | 252,80 | 252,08 | 275,38 | 504,88 |
+| 180 | 15,03 | 168,53 | 244,57 | 260,10 | 413,10 |
+| 240 | 11,27 | 126,40 | 240,81 | 252,46 | 367,21 |
 
 Všetky časy sú v minútach. Prvé dva časy sú iba čítanie. Posledné tri zahŕňajú boje, opakovania, prvý prológ a réžiu mimo textu. Z mediánu D5 pre štít 12 odpočítavame pôvodných 57,5 minúty mimo boja. Zostáva 204,5 minúty vrátane opakovaní pri 75 sekundách na ťah. Medián dvoch opakovaní predstavuje približne minútu prechodov po 30 sekundách, už zahrnutú. Ďalší pokus pridá 0,5 minúty a 1,25 minúty za každý dodatočný ťah.
 
@@ -14,7 +14,7 @@ Predpokladáme prvý prológ 5 minút a 2,25 sekundy a ďalších 20 minút na v
 
 ## Kde ubrzdiť výklad
 
-- Pri troch prvých rozhodnutiach oddeliť prologickú voľbu, skutočné oslobodenie a výber odmeny. Nerekapitulovať už videnú záchranu.
+- Pri troch prvých rozhodnutiach oddeliť voľbu v prológu, skutočné oslobodenie a výber odmeny. Nerekapitulovať už videnú záchranu.
 - Po tretej výhre neotvárať naraz príručku, osobné kapitoly a predmety. Ticho po otázke Ember je súčasťou scény. Pri záchrane neskôr ponechať vždy len ďalšiu osobnú časť.
 - Pravidlo pozastavenia a otázka o mlčaní na porade majú 105 a 102 znakov. Rozdeľujú sa na hranici slov po najviac 96 znakov bez ďalšieho hlasu. Verdikt o chybe a imitácia krátkej odpovede sú zámerné. V pôvodnej príbehovej sade sa neopakujú celé repliky nad 20 znakov.
 - Pred druhými dverami prerušiť spontánnu reč. Nepridávať k dlhej scéne ďalšiu generickú repliku fázy. Zápisník a encyklopédiu čítať na vyžiadanie.
@@ -26,7 +26,7 @@ Predpokladáme prvý prológ 5 minút a 2,25 sekundy a ďalších 20 minút na v
 |---|---:|---:|---:|---:|
 | Hlavná os | 1699 | 14,16 | 9,44 | 7,08 |
 | Kuchynka | 372 | 3,10 | 2,07 | 1,55 |
-| Otázky | 1675 | 13,96 | 9,31 | 6,98 |
+| Otázky | 1677 | 13,97 | 9,32 | 6,99 |
 | Osobné kapitoly | 1172 | 9,77 | 6,51 | 4,88 |
 | Spontánne rozhovory | 734 | 6,12 | 4,08 | 3,06 |
 | Predmety | 1062 | 8,85 | 5,90 | 4,42 |
@@ -38,17 +38,17 @@ Predpokladáme prvý prológ 5 minút a 2,25 sekundy a ďalších 20 minút na v
 | Varianty | 95 | 0,79 | 0,53 | 0,40 |
 | Nové rozhovory | 213 | 1,77 | 1,18 | 0,89 |
 | Zápisník | 204 | 1,70 | 1,13 | 0,85 |
-| Príručka | 2535 | 21,13 | 14,08 | 10,56 |
+| Príručka | 2533 | 21,11 | 14,07 | 10,55 |
 | Hrdinovia | 396 | 3,30 | 2,20 | 1,65 |
-| Karty | 2143 | 17,86 | 11,91 | 8,93 |
+| Karty | 2146 | 17,88 | 11,92 | 8,94 |
 | Vetvy | 725 | 6,04 | 4,03 | 3,02 |
 | Príbehové zásahy | 51 | 0,42 | 0,28 | 0,21 |
 | Recepty | 3979 | 33,16 | 22,11 | 16,58 |
 | Denník bossov | 651 | 5,42 | 3,62 | 2,71 |
-| Rady | 987 | 8,22 | 5,48 | 4,11 |
+| Rady | 989 | 8,24 | 5,49 | 4,12 |
 | Pripomienky | 62 | 0,52 | 0,34 | 0,26 |
 | Herné tipy | 1773 | 14,78 | 9,85 | 7,39 |
-| Pracovné tipy | 1997 | 16,64 | 11,09 | 8,32 |
+| Pracovné tipy | 1996 | 16,63 | 11,09 | 8,32 |
 | Dokumenty MP37 | 1528 | 12,73 | 8,49 | 6,37 |
 | Úspechy MP37 | 478 | 3,98 | 2,66 | 1,99 |
 | Bojové repliky BD29 | 6750 | 56,25 | 37,50 | 28,13 |

@@ -125,3 +125,13 @@ test('Architektova minulosť až pri vlastnom stole, archív až po titulkoch',(
  s.seen.shift()
  assert.deepEqual(notebook(s,profile),[])
 })
+import {documentNotice} from './clues4.mjs'
+test('Nález dokumentu MP37 neprečíta Architektovu minulosť',()=>{
+ const s={documents:['DOC-01'],seen:[]}
+ const p={documents:['DOC-01','DOC-15']}
+ const entry=documentNotice(s,p,'DOC-01')
+ assert.equal(entry.autoOpen,false);assert.equal(entry.spoilerWarning,true)
+ assert.equal(documentNotice(s,p,'DOC-15'),null)
+ assert.equal(documentNotice(s,{documents:[]},'DOC-01'),null)
+ assert.equal(documentNotice({...s,seen:[testimony.id]},p,'DOC-01').spoilerWarning,false)
+})
