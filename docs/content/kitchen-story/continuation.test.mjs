@@ -65,3 +65,35 @@ test('Rezerva nepozná použitie moci ani súkromný dokument bez dôkazu',()=>{
  assert.ok(names({witnesses:{9:['chronos']}}).includes('R-chronos-power'))
  assert.ok(names({shownPages:[{hero:'chronos',id:'DOC-01'}]}).includes('R-chronos-doc'))
 })
+import {relationships,exchanges} from './relations4.mjs'
+import {create,step,save,restore} from './kitchen.mjs'
+test('45 jedinečných vzťahov, 10 doplnení, nikdy navyše nad limit C2',()=>{
+ assert.equal(new Set(relationships.map(r=>r.pair.join())).size,45)
+ assert.equal(exchanges.length,10)
+ for(const r of relationships){
+  assert.ok(r.habit&&r.conflict&&r.humor)
+  assert.equal(!r.existing.length,!!r.extra)
+ }
+ const hits=new Set()
+ for(let n=0;n<150&&hits.size<10;n++){
+  let s=create('pair'+n)
+  for(const win of [3,6,9,12]){
+   s=step(s,{type:'enter',win,team:['chronos','aegis',required[win]??'ember'],rescued:roster('elixir',win).slice(3),salt:n,wins:Object.fromEntries(cast.map(h=>[h,0]))})
+   s=step(s,{type:'skip'})
+   for(let j=0;j<2;j++){
+    s=step(s,{type:'ambient',idle:40,relationships:true})
+    if(s.active.startsWith('S-R')){
+     assert.ok(exchanges.find(x=>x.id===s.active).lines.every(x=>s.present.includes(x.speaker)))
+     if(!hits.has(s.active))assert.equal(restore(save(s)).active,s.active)
+     hits.add(s.active)
+    }
+    s=step(s,{type:'pause'})
+   }
+   assert.throws(()=>step(s,{type:'ambient',idle:40}))
+   const h=[9,12].includes(win)?(win===9?'aurora':'nexus'):null
+   if(h)s=step(s,{type:'team',team:['chronos','aegis',h]})
+   s=step(s,{type:'leave'})
+  }
+ }
+ assert.equal(hits.size,10)
+})

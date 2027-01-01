@@ -38,3 +38,4 @@
 - KS37 · Dôkazy problémov a pravidlá mlčania. Nasleduje KS38.
 - KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu. Nasleduje KS39.
 - KS39 · Prítomnosť a znalosť udalostí na siedmich trasách. Nasleduje KS40.
+- KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov. Nasleduje KS41.

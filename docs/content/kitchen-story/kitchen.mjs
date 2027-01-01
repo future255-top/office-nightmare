@@ -2,6 +2,7 @@ import {cast,visits,objects,layout} from './room.mjs'
 import {scenes} from './scenes.mjs'
 import {stories} from './stories.mjs'
 import {talks} from './talks.mjs'
+import {exchanges} from './relations4.mjs'
 import {ambient} from './ambient.mjs'
 import {interactions} from './objects.mjs'
 
@@ -21,7 +22,7 @@ export const cards={
 }
 export const contracts=['Home Office','Pracovný deň','Nadčasy']
 const chapters=stories.flatMap(x=>x.chapters)
-const scripts=[...scenes,...chapters,...ambient]
+const scripts=[...scenes,...chapters,...ambient,...exchanges]
 const script=id=>scripts.find(x=>x.id===id)
 const here=(s,x)=>x.visit===s.visit&&x.requires.every(h=>s.present.includes(h))
 const validTeam=(team,pool)=>Array.isArray(team)&&team.length===3&&new Set(team).size===3&&
@@ -195,7 +196,7 @@ function apply(s,c) {
       break
     case 'ambient': {
       requireThat(view(s).canChat&&Number.isFinite(c.idle)&&c.idle>=(heardHere(s)?30:12))
-      const choices=ambient.filter(a=>here(s,a)&&!s.heard.includes(a.id))
+      const choices=(c.relationships===true?[...ambient,...exchanges]:ambient).filter(a=>here(s,a)&&!s.heard.includes(a.id))
       const pick=choices[(s.visit+heardHere(s)+checksum(s.id)+s.rescued.reduce((n,h,i)=>n+(i+1)*cast.indexOf(h),0))%choices.length]
       requireThat(pick)
       s.heard.push(pick.id)
