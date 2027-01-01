@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.QA2 · Kombinácie fragmentov
+
+[Vstup ab9e78db](https://github.com/future255-top/office-nightmare/commit/ab9e78db440f44afed9638186848ea9c66b8c2c4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa2-ab9e78db)
+
+Všetky priebežné stavy vlastníctva pri kapacitách 1 až 3. Pre každú zostavu tri nastavenia prevzatých odmien v oboch poradiach, spolu 1 056 krátkych priebehov. Pri minulej aktivácii Dashboardu prešiel nepresný súčet nad Number.MAX_SAFE_INTEGER. Výsledok akcie, nový ťah aj obnova v B6 teraz odmietajú neplatné súčty. Rovnakú kontrolu odporúčam pri priamom použití B3. Ďalšie skúšky rozlišujú preliečenie, smrť pred prenosom, zľavu po dobratí, prenos, odloženú energiu, horenie a odraz. Žiadny zásah do B3 ani do balansu.
+
+Prešlo 7/7 cielených skúšok, 403/403 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA3 · Odolnosť ukladania.
+
 ## 1. 1. 2027 · B6.QA1 · Audit všetkých 30 výziev
 
 [Vstup dc00c59e](https://github.com/future255-top/office-nightmare/commit/dc00c59ee72f16d5b0be4475b96b4dd4af42c4e1) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa1-dc00c59e)

@@ -804,6 +804,7 @@ function checkLoadoutBattle(setup, battle) {
       !Array.isArray(state.fragments) || state.fragments.length !== selected.length) {
     throw new RangeError('Mismatched loadout battle')
   }
+  checkTotals(heroes)
   // B3 keeps cards belonging to fallen heroes on the terminal impact.
   if (heroes.boss && heroes.team.some(h => h.hp > 0)) checkDeal(heroes)
   for (const [i, id] of selected.entries()) {
@@ -873,7 +874,14 @@ export function repeatLoadoutDraw(setup, battle, request, effects = {}) {
 
 // One resolved B3 action may grant a shield and damage a ward. Record both
 // bonuses independently, preserving the original announcement for B4.
+function checkTotals(heroes) {
+  const valid = n => Number.isSafeInteger(n) && n >= 0
+  if (!valid(heroes.energy) || heroes.team.some(h => !valid(h.shield) || !valid(h.hp) ||
+      !valid(h.max) || !h.max || h.hp > h.max)) throw new RangeError('Invalid loadout totals')
+}
+
 function actionStep(battle, heroes, key, parts) {
+  checkTotals(heroes)
   const step = {heroes, state: structuredClone(battle.state), activations: []}
   if (battle.opening) step.opening = structuredClone(battle.opening)
   for (const fragment of step.state.fragments) {
@@ -928,6 +936,7 @@ function advanceLoadoutTurn(battle, model, opening, effects, next) {
 }
 
 function applyTurnStart(step) {
+  checkTotals(step.heroes)
   const {keeperTurn, fragments} = step.state
   if (step.opening && keeperTurn === step.heroes.turn) {
     const keeper = fragments.find(f => f.id === 'keeper')

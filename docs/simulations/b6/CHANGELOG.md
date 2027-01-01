@@ -1,5 +1,9 @@
 # B6 · História zmien
 
+## 1. 1. 2027 · B6.QA2 · Kombinácie fragmentov
+
+- Overených 176 zostáv s odmenami, z toho 130 pred finále a 46 ďalších iba pri návrate. B6 odmieta nebezpečné súčty štítov.
+
 ## 1. 1. 2027 · B6.QA1 · Audit všetkých 30 výziev
 
 - [Tabuľka výziev](VYZVY.md) obsahuje 30 overených podmienok, pracovné odmeny aj riziká.
