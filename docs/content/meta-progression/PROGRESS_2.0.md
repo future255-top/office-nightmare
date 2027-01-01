@@ -34,3 +34,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP28 · B11.1 cez 21 trás a zmlúv, 1822 párových akcií, 933 volieb odmien a 450 výmen
 - [x] MP29 · D5 a KS20 cez 336 ukončených kampaní s kontrolou 5040 výhier a 672 rezerv
 - [x] MP30 · Firewall až Archivár s opakovaním, obnovou čítania a potvrdeným návratom do C2
+- [x] MP31 · Porovnanie celej obnovy pri 28 výpadkoch, 171 bodoch KS a uprostred reakcie BD18
