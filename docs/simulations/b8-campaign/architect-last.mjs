@@ -1,4 +1,5 @@
-import {recipes,base} from './synergy.mjs'
+import {allRecipes as recipes} from './synergy.mjs'
+import {cards as base} from '../b2-cards.mjs'
 import {resolveBossTurn,ultimate,canUseUltimate,cardCost} from '../b3-abilities.mjs'
 import {resolveTurn} from '../b4/turn.mjs'
 import {deal,observeParts} from '../b7-trio.mjs'
@@ -72,7 +73,7 @@ export function match(h,f,k,ordinary){
  const matches=ending.get(k)??[]
  for(const {id,keys:[a,b]} of matches){
   if(!f.order.includes(a))continue
-  if(id>45){
+  if(id>45&&id<=55){
    if(ordinary&&!f.secret&&f.real.includes(a)&&f.real.indexOf(b)>f.real.indexOf(a))f.secret=true
   }else{
    f.pairs.add(id)
@@ -100,12 +101,13 @@ function cardMove(h,f){
  for(const k of h.hand){
   const c=byKey.get(k)
   if(cardCost(h,k)>h.energy+Number(f.discount>0)||c.effect==='scry'&&!h.pile.length)continue
+  if(k==='Hex-3'&&h.turn>h.curseUntil||k==='Oracle-3'&&h.hand.length<2)continue
   let value=power.get(k)
   if(k==='r')value=21
   if(k==='Oracle-0')value=7
   if(!value&&f.left===1&&!f.pause&&!f.broken)value=c.effect==='shieldAll'?14:6
-  if(ending.get(k).some(r=>r.id<=45&&f.order.includes(r.keys[0])&&!f.pairs.has(r.id)))value+=8
-  if(value>best){best=value;move=c.effect==='scry'?[k,0]:c.target==='ally'?[k,target(h)]:[k]}
+  if(ending.get(k).some(r=>r.keys.length===2&&f.order.includes(r.keys[0])&&!f.pairs.has(r.id)))value+=8
+  if(value>best){best=value;move=k==='Oracle-3'?[k,h.hand.find(x=>x!==k)]:c.effect==='scry'?[k,0]:c.target==='ally'?[k,target(h)]:[k]}
  }
  return move
 }
@@ -160,7 +162,7 @@ export function finish(input,max,choice=[]){
      const [k]=move
      if(f.discount>0){h.round.discount=k;f.discount--}
      s[observeParts]=parts=>{f.parts=parts}
-     s=castModelCard(s,move,null,()=>({}),()=>({target:f.left===1?[0,1,2]:[]}),combat)
+     s=castModelCard(s,move,{intent:()=>({target:f.left===1?[0,1,2]:[]})},()=>({}),()=>({target:f.left===1?[0,1,2]:[]}),combat)
      delete s[observeParts]
      s.previousHero=byKey.get(k).heroId
     }

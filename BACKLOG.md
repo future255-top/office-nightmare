@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.16 · 2027-01-01.** Schválených 240 HP pre Architekta. [Kampaň s 15 bossmi](docs/simulations/b8-campaign/KAMPAN_15.md) má 778 dokončení z 840 ciest, 62 zastavení na Inboxe. Pri 60 s na ťah je odhad mediánu 4 h 1 min (777 ciest bez limitu). B9 otvorené – preveriť +4 HP pri opakovaní Inboxu, čitateľnosť kryštálov, tempo po Auditorovi a dlhé závery. Klient bez zmeny.
+
 **B8.5.15 · 2027-01-01.** Schválená podpora D. [Porovnanie 192, 216 a 240 HP](docs/simulations/b8-campaign/ARCHITEKT.md) odporúča na test 240 HP, druhé dvere pri 144 a posily pri 96. Medián záveru 4 ťahy, do rozsahu 4–6 spadlo 40,5 % záverov s preneseným stavom. Overiť priebeh s jedným živým hrdinom a jeden limit pred posilami. Prešlo 48 testov. Voľba HP čaká na schválenie. Klient bez zmeny.
 
 **B8.5.14 · 2027-01-01.** Hallucination Engine C používa výhradne kartové ilúzie. Na bojisku sa falošné verzie hrdinov neobjavia. [Meranie](docs/simulations/b8-campaign/illusion.json) pri 139 vstupoch a šanciach odhalenia 0, 50, 75 a 100 % dalo 51, 88, 107 a 131 výhier hráča. Prešlo 42 testov. Pred ladením overiť čitateľnosť na telefóne. Nasleduje diskusia o Architektovi. Klient bez zmeny.

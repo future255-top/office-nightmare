@@ -1,5 +1,5 @@
 import {prototype} from './prototypes.mjs'
-import {recipes} from './synergy.mjs'
+import {recipes,allRecipes} from './synergy.mjs'
 import {cards} from '../b2-cards.mjs'
 import {cardRecord} from '../b2-card-audit.mjs'
 const basic=prototype('Replicator',0,true)
@@ -12,10 +12,10 @@ export function imitation(slot){
  if(['weaken','curse'].includes(effect))return ['weak',2]
  return ['attack',Math.min(8,Math.floor(value/2))]
 }
-export function interruption(played,targets,secret){
+export function interruption(played,targets,secret,list=recipes){
  const k=played.at(-1)
  let amount=0
- for(const {keys} of recipes){
+ for(const {keys} of list){
   if(keys.at(-1)!==k)continue
   let i=0
   for(const key of played)if(key===keys[i])i++
@@ -41,7 +41,7 @@ function report(s){
  }
  return out
 }
-export function replicator(seed){
+export function replicator(seed,expanded=false){
  function step(s,move){
   const a=s.scan,k=move[0]
   if(k==='end'){
@@ -68,7 +68,7 @@ export function replicator(seed){
   n.weakCopy=weak
   const id=owner.get(k),copies={...a.copies}
   if(!a.broken&&a.targets.includes(id)&&!copies[id])copies[id]=imitation(s.deck.find(c=>c.key===k))
-  const broken=Math.max(a.broken,interruption(n.played,a.targets,s.secret))
+  const broken=Math.max(a.broken,interruption(n.played,a.targets,s.secret,expanded?allRecipes:recipes))
   n.heroes.boss=Math.max(0,n.heroes.boss-(broken-a.broken))
   if(!n.heroes.boss)n.outcome='win'
   n.secret=s.secret||broken===15

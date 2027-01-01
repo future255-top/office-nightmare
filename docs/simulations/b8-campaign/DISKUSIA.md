@@ -1,5 +1,7 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+**Aktuálne výsledky sú v [kampani s 15 bossmi](KAMPAN_15.md).** Nasledujúce úvodné porovnanie patrí staršej trase s desiatimi bossmi.
+
 **Najprv by som s hráčmi preveril zacielenie na Dashboarde a tempo deviateho boja.** Na Dashboarde dokázala samotná zmena cieľa obrátiť 63 zo 70 výsledkov. Hallucination zastavila 162 z 230 nedokončených kontrolných ciest aj po opakovaniach. Sú to odlišné problémy. Pri prvom treba zistiť, či hráč pochopí avízo kryštálov. Pri druhom, či ešte chce skúšať iný postup.
 
 **Stav k 1. januáru 2027.** Výpočty B8 sú uzavreté. Výber variantov pre B9 a samotné ladenie čakajú na spoločnú diskusiu B8.5. V hre v21 ostali dva súboje. Všetky čísla nižšie patria simulátoru.
@@ -9,6 +11,8 @@
 Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilniť kombinácie medzi hrdinami a vytvárať pravidelné príležitosti na silné ťahy.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
+
+**B8.5.16 · 2027-01-01.** Schválených 240 HP pre Architekta. [Kampaň s 15 bossmi](KAMPAN_15.md) má 778 dokončení z 840 ciest, 62 zastavení na Inboxe. Pri 60 s na ťah je odhad mediánu 4 h 1 min (777 ciest bez limitu). B9 otvorené – preveriť +4 HP pri opakovaní Inboxu, čitateľnosť kryštálov, tempo po Auditorovi a dlhé závery. Klient bez zmeny.
 
 **B8.5.15 · 2027-01-01.** Schválená podpora D. [Porovnanie 192, 216 a 240 HP](ARCHITEKT.md) odporúča na test 240 HP, druhé dvere pri 144 a posily pri 96. Medián záveru 4 ťahy, do rozsahu 4–6 spadlo 40,5 % záverov s preneseným stavom. Overiť priebeh s jedným živým hrdinom a jeden limit pred posilami. Prešlo 48 testov. Voľba HP čaká na schválenie. Klient bez zmeny.
 

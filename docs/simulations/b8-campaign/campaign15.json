@@ -1,0 +1,674 @@
+{
+  "overall": {
+    "n": 840,
+    "finished": 778,
+    "clean": 777,
+    "blocked": {
+      "3": 62
+    },
+    "turns": [
+      153.0,
+      182.0,
+      211.0
+    ],
+    "retries": [
+      1.0,
+      3.0,
+      7.0
+    ],
+    "teams": 6,
+    "heroes": 7,
+    "secondsToGoal": [
+      59.7,
+      99.2
+    ],
+    "times": {
+      "30": [
+        134.5,
+        150.0,
+        166.0,
+        0
+      ],
+      "45": [
+        172.75,
+        195.5,
+        218.75,
+        9
+      ],
+      "60": [
+        211.0,
+        241.0,
+        271.5,
+        410
+      ],
+      "75": [
+        249.25,
+        286.5,
+        324.25,
+        740
+      ],
+      "90": [
+        287.5,
+        332.0,
+        377.0,
+        600
+      ]
+    }
+  },
+  "groups": {
+    "none": {
+      "n": 280,
+      "finished": 262,
+      "clean": 262,
+      "blocked": {
+        "3": 18
+      },
+      "turns": [
+        154.0,
+        188.0,
+        219.0
+      ],
+      "retries": [
+        1.0,
+        3.0,
+        7.0
+      ],
+      "teams": 6.0,
+      "heroes": 8.5,
+      "secondsToGoal": [
+        57.8,
+        96.1
+      ],
+      "times": {
+        "30": [
+          135.0,
+          153.0,
+          170.0,
+          0
+        ],
+        "45": [
+          173.5,
+          199.75,
+          224.75,
+          2
+        ],
+        "60": [
+          212.0,
+          246.75,
+          279.5,
+          154
+        ],
+        "75": [
+          250.5,
+          293.75,
+          334.7,
+          256
+        ],
+        "90": [
+          289.0,
+          340.75,
+          389.9,
+          186
+        ]
+      }
+    },
+    "hydra": {
+      "n": 280,
+      "finished": 258,
+      "clean": 258,
+      "blocked": {
+        "3": 22
+      },
+      "turns": [
+        154.0,
+        183.0,
+        210.0
+      ],
+      "retries": [
+        1.0,
+        3.0,
+        6.0
+      ],
+      "teams": 5.5,
+      "heroes": 8.5,
+      "secondsToGoal": [
+        59.5,
+        98.9
+      ],
+      "times": {
+        "30": [
+          135.35,
+          150.25,
+          165.5,
+          0
+        ],
+        "45": [
+          173.68,
+          195.75,
+          217.75,
+          4
+        ],
+        "60": [
+          212.0,
+          241.5,
+          270.0,
+          153
+        ],
+        "75": [
+          250.5,
+          287.25,
+          322.5,
+          247
+        ],
+        "90": [
+          289.0,
+          333.0,
+          375.0,
+          199
+        ]
+      }
+    },
+    "keeper": {
+      "n": 280,
+      "finished": 258,
+      "clean": 257,
+      "blocked": {
+        "3": 22
+      },
+      "turns": [
+        148.0,
+        173.0,
+        211.0
+      ],
+      "retries": [
+        1.0,
+        2.0,
+        6.0
+      ],
+      "teams": 5,
+      "heroes": 6,
+      "secondsToGoal": [
+        62.8,
+        104.4
+      ],
+      "times": {
+        "30": [
+          132.0,
+          145.5,
+          166.0,
+          0
+        ],
+        "45": [
+          169.0,
+          188.75,
+          218.75,
+          3
+        ],
+        "60": [
+          206.0,
+          232.0,
+          271.5,
+          103
+        ],
+        "75": [
+          243.0,
+          275.25,
+          324.25,
+          237
+        ],
+        "90": [
+          280.0,
+          318.5,
+          377.0,
+          215
+        ]
+      }
+    },
+    "False": {
+      "n": 420,
+      "finished": 389,
+      "clean": 389,
+      "blocked": {
+        "3": 31
+      },
+      "turns": [
+        148.0,
+        181.0,
+        211.0
+      ],
+      "retries": [
+        1.0,
+        3.0,
+        7.0
+      ],
+      "teams": 4,
+      "heroes": 5,
+      "secondsToGoal": [
+        60.0,
+        99.8
+      ],
+      "times": {
+        "30": [
+          132.0,
+          149.5,
+          166.1,
+          0
+        ],
+        "45": [
+          169.0,
+          194.75,
+          219.05,
+          2
+        ],
+        "60": [
+          206.0,
+          240.0,
+          271.6,
+          195
+        ],
+        "75": [
+          243.0,
+          285.25,
+          324.35,
+          360
+        ],
+        "90": [
+          280.0,
+          330.5,
+          377.1,
+          299
+        ]
+      }
+    },
+    "True": {
+      "n": 420,
+      "finished": 389,
+      "clean": 388,
+      "blocked": {
+        "3": 31
+      },
+      "turns": [
+        157.0,
+        184.5,
+        211.0
+      ],
+      "retries": [
+        1.0,
+        3.0,
+        6.0
+      ],
+      "teams": 9.0,
+      "heroes": 10.0,
+      "secondsToGoal": [
+        58.7,
+        97.7
+      ],
+      "times": {
+        "30": [
+          137.0,
+          151.5,
+          165.5,
+          0
+        ],
+        "45": [
+          176.25,
+          197.75,
+          218.25,
+          7
+        ],
+        "60": [
+          215.5,
+          244.0,
+          271.0,
+          215
+        ],
+        "75": [
+          254.75,
+          290.12,
+          323.75,
+          380
+        ],
+        "90": [
+          294.0,
+          336.25,
+          376.5,
+          301
+        ]
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "first": 840,
+      "wins": 840,
+      "pct": 100.0,
+      "attempts": 840,
+      "stuck": 0,
+      "firstTurns": [
+        5.0,
+        5.0,
+        7.0
+      ],
+      "hp": 108.0,
+      "limits": 0,
+      "fullTeam": 840,
+      "pairs": 126,
+      "extra": 0,
+      "triples": 0,
+      "avgTurns": 5.7
+    },
+    {
+      "stage": 2,
+      "first": 840,
+      "wins": 630,
+      "pct": 75.0,
+      "attempts": 1428,
+      "stuck": 0,
+      "firstTurns": [
+        8.0,
+        9.5,
+        13.1
+      ],
+      "hp": 92.5,
+      "limits": 0,
+      "fullTeam": 0,
+      "pairs": 672,
+      "extra": 0,
+      "triples": 0,
+      "avgTurns": 10.2
+    },
+    {
+      "stage": 3,
+      "first": 840,
+      "wins": 568,
+      "pct": 67.6,
+      "attempts": 1366,
+      "stuck": 62,
+      "firstTurns": [
+        7.0,
+        12.0,
+        18.0
+      ],
+      "hp": 89.0,
+      "limits": 0,
+      "fullTeam": 134,
+      "pairs": 1676,
+      "extra": 346,
+      "triples": 0,
+      "avgTurns": 12.3
+    },
+    {
+      "stage": 4,
+      "first": 778,
+      "wins": 296,
+      "pct": 38.0,
+      "attempts": 1260,
+      "stuck": 0,
+      "firstTurns": [
+        10.0,
+        11.0,
+        13.0
+      ],
+      "hp": 108.0,
+      "limits": 0,
+      "fullTeam": 20,
+      "pairs": 758,
+      "extra": 0,
+      "triples": 0,
+      "avgTurns": 11.7
+    },
+    {
+      "stage": 5,
+      "first": 778,
+      "wins": 640,
+      "pct": 82.3,
+      "attempts": 930,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        9.0,
+        14.0
+      ],
+      "hp": 81.0,
+      "limits": 0,
+      "fullTeam": 370,
+      "pairs": 770,
+      "extra": 238,
+      "triples": 0,
+      "avgTurns": 9.5
+    },
+    {
+      "stage": 6,
+      "first": 778,
+      "wins": 678,
+      "pct": 87.1,
+      "attempts": 878,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        8.0,
+        13.0
+      ],
+      "hp": 69.0,
+      "limits": 0,
+      "fullTeam": 348,
+      "pairs": 712,
+      "extra": 200,
+      "triples": 0,
+      "avgTurns": 8.9
+    },
+    {
+      "stage": 7,
+      "first": 778,
+      "wins": 778,
+      "pct": 100.0,
+      "attempts": 778,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        8.0,
+        9.0
+      ],
+      "hp": 108.0,
+      "limits": 0,
+      "fullTeam": 750,
+      "pairs": 402,
+      "extra": 0,
+      "triples": 0,
+      "avgTurns": 7.7
+    },
+    {
+      "stage": 8,
+      "first": 778,
+      "wins": 651,
+      "pct": 83.7,
+      "attempts": 905,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        8.0,
+        11.0
+      ],
+      "hp": 87.0,
+      "limits": 0,
+      "fullTeam": 346,
+      "pairs": 1080,
+      "extra": 101,
+      "triples": 0,
+      "avgTurns": 8.8
+    },
+    {
+      "stage": 9,
+      "first": 778,
+      "wins": 546,
+      "pct": 70.2,
+      "attempts": 1079,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        9.0,
+        13.0
+      ],
+      "hp": 80.0,
+      "limits": 0,
+      "fullTeam": 264,
+      "pairs": 989,
+      "extra": 148,
+      "triples": 8,
+      "avgTurns": 9.6
+    },
+    {
+      "stage": 10,
+      "first": 778,
+      "wins": 775,
+      "pct": 99.6,
+      "attempts": 781,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        8.0,
+        10.0
+      ],
+      "hp": 104.0,
+      "limits": 0,
+      "fullTeam": 712,
+      "pairs": 746,
+      "extra": 13,
+      "triples": 0,
+      "avgTurns": 8.1
+    },
+    {
+      "stage": 11,
+      "first": 778,
+      "wins": 772,
+      "pct": 99.2,
+      "attempts": 784,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        8.0,
+        12.0
+      ],
+      "hp": 83.0,
+      "limits": 0,
+      "fullTeam": 632,
+      "pairs": 704,
+      "extra": 12,
+      "triples": 0,
+      "avgTurns": 8.6
+    },
+    {
+      "stage": 12,
+      "first": 778,
+      "wins": 644,
+      "pct": 82.8,
+      "attempts": 912,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        9.0,
+        12.0
+      ],
+      "hp": 75.0,
+      "limits": 0,
+      "fullTeam": 336,
+      "pairs": 1041,
+      "extra": 130,
+      "triples": 27,
+      "avgTurns": 9.5
+    },
+    {
+      "stage": 13,
+      "first": 778,
+      "wins": 716,
+      "pct": 92.0,
+      "attempts": 840,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        9.0,
+        15.0
+      ],
+      "hp": 103.0,
+      "limits": 0,
+      "fullTeam": 530,
+      "pairs": 838,
+      "extra": 101,
+      "triples": 8,
+      "avgTurns": 9.6
+    },
+    {
+      "stage": 14,
+      "first": 778,
+      "wins": 663,
+      "pct": 85.2,
+      "attempts": 894,
+      "stuck": 0,
+      "firstTurns": [
+        7.0,
+        9.0,
+        12.0
+      ],
+      "hp": 89.0,
+      "limits": 0,
+      "fullTeam": 230,
+      "pairs": 777,
+      "extra": 51,
+      "triples": 24,
+      "avgTurns": 9.2
+    },
+    {
+      "stage": 15,
+      "first": 778,
+      "wins": 475,
+      "pct": 61.1,
+      "attempts": 1148,
+      "stuck": 0,
+      "firstTurns": [
+        8.0,
+        12.0,
+        21.0
+      ],
+      "hp": 73.0,
+      "limits": 1,
+      "fullTeam": null,
+      "pairs": 1367,
+      "extra": 155,
+      "triples": 9,
+      "avgTurns": 13.5
+    }
+  ],
+  "attempts": 14823,
+  "events": {
+    "pairs": 12658,
+    "extra": 1495,
+    "secret": 76,
+    "ult": 14823,
+    "redirect": 14334,
+    "memory": 486,
+    "fragment": 7290,
+    "found": 3140,
+    "total": 4307
+  },
+  "phase3": {
+    "n": 957,
+    "turns": [
+      3.0,
+      4.0,
+      13.0
+    ],
+    "both": 957,
+    "target": 405,
+    "win": 778
+  },
+  "probes": {
+    "stuck": 31,
+    "heal4": 23,
+    "heal8": 25,
+    "old": 148,
+    "focus": 389,
+    "n": 420
+  },
+  "withSecret": 74
+}

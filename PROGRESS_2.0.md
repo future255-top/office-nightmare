@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.16 · Celá kampaň
+
+Schválených 240 HP pre Architekta. [Kampaň s 15 bossmi](docs/simulations/b8-campaign/KAMPAN_15.md) má 778 dokončení z 840 ciest, 62 zastavení na Inboxe. Pri 60 s na ťah je odhad mediánu 4 h 1 min (777 ciest bez limitu). B9 otvorené – preveriť +4 HP pri opakovaní Inboxu, čitateľnosť kryštálov, tempo po Auditorovi a dlhé závery. Klient bez zmeny. Prešlo 132 testov. Záloha `backup/v2-before-b8516-8397f437`.
+
 ## 2027-01-01 · B8.5.15 · Architekt a posily
 
 Schválená podpora D. [Porovnanie 192, 216 a 240 HP](docs/simulations/b8-campaign/ARCHITEKT.md) odporúča na test 240 HP, druhé dvere pri 144 a posily pri 96. Medián záveru 4 ťahy, do rozsahu 4–6 spadlo 40,5 % záverov s preneseným stavom. Overiť priebeh s jedným živým hrdinom a jeden limit pred posilami. Prešlo 48 testov. Voľba HP čaká na schválenie. Klient bez zmeny. Záloha `backup/v2-before-b8515-db011542`.

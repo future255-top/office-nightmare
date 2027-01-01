@@ -1,0 +1,206 @@
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+import {initial,order,paths} from './length.mjs'
+import {models} from './models.mjs'
+import {engine,base,allRecipes} from './synergy.mjs'
+import {decision} from './play.mjs'
+import {aim,greeting} from './novice.mjs'
+import {initialHealth,recoverVictory,combatVitals} from '../b5/recovery.mjs'
+import {FIRST_RESCUES,routeFor} from '../b1-routes.mjs'
+import {cards,byId} from '../b2-cards.mjs'
+import {resolvePurchase} from '../b5/purchases.mjs'
+import {startHydra,stepHydra,hydraIntent} from '../b7-hydra.mjs'
+import {keeperOpening} from '../b7-keeper-entry.mjs'
+import {stepKeeper,keeperIntent} from '../b7-keeper.mjs'
+import {modelMoves} from '../b7-model-moves.mjs'
+import {makeArena} from '../k14-arena.mjs'
+import {prototype} from './prototypes.mjs'
+import {archivist} from './archivist.mjs'
+import {devourer} from './kpi.mjs'
+import {replicator} from './replicator.mjs'
+import {administrator} from './admin.mjs'
+import {illusion} from './illusion.mjs'
+import {choices} from './architect-opening.mjs'
+import {finish} from './architect-last.mjs'
+const arena=makeArena()
+const slots=base.map(c=>({id:c.id,tier:'I'}))
+const key=x=>byId.get(x.id).key
+const owner=x=>byId.get(x.id).heroId
+const simple=(intent,step)=>({intent,step,moves:modelMoves,special:()=>[]})
+const roles=['average','defender','expert','average','expert','attacker']
+const starters=['aegis','chronos','ember']
+function mix(n){
+ n=Math.imul(n^(n>>>16),0x7feb352d)
+ n=Math.imul(n^(n>>>15),0x846ca68b)
+ return (n^(n>>>16))>>>0
+}
+function prepare(p,team,stage,attempt){
+ const book={mode:'choice',campaignNo:1,points:0,credits:[],wins:[{boss:stage-1,offers:true,participants:p.last}],slots:p.slots}
+ const options=[]
+ if(stage>1&&(stage-1)%3)for(const slot of p.slots){
+  const id=owner(slot)
+  if(!team.includes(id)||!p.last.includes(id))continue
+  const extra=cards.find(c=>c.heroId===id&&c.kind==='additional')
+  for(const swap of [true,false]){
+   if(swap&&(p.owned[extra.id]||key(slot)==='Hex-0'||stage===2&&['C','E'].includes(extra.key)))continue
+   const change=swap?{cardId:extra.id,tier:'I',replace:slot.id}:{cardId:slot.id,tier:'II'}
+   const result=resolvePurchase(book,{campaignNo:1,team,...change})
+   if(result.result)options.push({slots:result.slots,add:result.result.to,score:(swap?10:0)+(id===p.last[attempt%3]?2:0)})
+  }
+ }
+ const chosen=options.sort((a,b)=>b.score-a.score)[0]
+ let selected=chosen?.slots??p.slots
+ const owned={...p.owned}
+ if(chosen)owned[chosen.add.id]=chosen.add
+ // Re-equip only owned cards; retain the attack source for Hex.
+ if(stage>=3)for(const id of team){
+  const own=Object.values(owned).filter(c=>owner(c)===id)
+  if(own.length!==4)continue
+  const opts=own.flatMap(c=>{
+   if(key(c)==='Hex-0')return []
+   const hand=own.filter(x=>x!==c)
+   if(!hand.some(x=>['attack','detonate','echo','burn','bash','counter','coverFire','serum','curse','conditionalPierce','chain','pierce','double'].includes(byId.get(x.id).effect)))return []
+   const deck=selected.filter(x=>owner(x)!==id).concat(hand)
+   const keys=new Set(deck.filter(x=>team.includes(owner(x))).map(key))
+   const score=allRecipes.filter(r=>r.keys.every(k=>keys.has(k))).reduce((n,r)=>n+(r.keys.length===3?3:1),0)
+   return [{deck,score:score+hand.filter(x=>x.tier==='II').length+(byId.get(c.id).kind==='base'?0.5:0)}]
+  })
+  selected=opts.sort((a,b)=>b.score-a.score)[attempt>=3?1:0]?.deck??selected
+ }
+ return {slots:selected,owned,add:chosen?.add}
+}
+function start(p,stage,team,slots,seed,accuracy){
+ const id=paths[15][stage-1]
+ if(id===1)return [simple(hydraIntent,stepHydra),startHydra(seed)]
+ if(id===2){
+  const {hp,maxHp}=combatVitals(p.hp)
+  const deck=slots.filter(c=>team.includes(owner(c)))
+  const draw={hand:[],pile:[],discard:deck.map(key),rng:seed}
+  arena.draw(draw,5)
+  const first=keeperOpening(team,hp,maxHp,draw,x=>x)
+  const extra=deck.find(c=>byId.get(c.id).kind==='additional')
+  const upgrade=deck.find(c=>c.tier==='II')
+  const swap=extra?{key:key(extra),replace:base.find(c=>c.heroId===owner(extra)&&!deck.some(x=>x.id===c.id)).key}:null
+  return [simple(keeperIntent,stepKeeper),{...first,lastActor:null,swap,upgrade:upgrade?key(upgrade):null}]
+ }
+ const s=initial({...p,seed},id,team,slots)
+ if(id==='Firewall'){
+  const fw=prototype(id,seed,true)
+  return [fw,fw.startProtocols(s)]
+ }
+ const m=id==='Archivist'?archivist(seed):id==='KPI'?devourer(seed,true):id==='Replicator'?replicator(seed,true):
+  id==='Admin'?administrator(seed,'hold',true):id===9?illusion(seed,{accuracy}):models[id]
+ return [m,m.start?m.start(s):s]
+}
+export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,focus=false){
+ let [m,s]=start(p,stage,team,slots,seed,accuracy)
+ const id=paths[15][stage-1],final=stage===15
+ const rank=stage===1?1:stage<=4?2:stage<14?3:4
+ const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m)
+ const stats={startHP:s.heroes.team.reduce((t,x)=>t+x.hp,0),turns:0,redirect:0,blocked:false,fragment:0,phase3:0,used:0,memory:stage>=14&&!!greeting(id,previous)}
+ if(stage>=3&&loadout==='keeper'){s.heroes.energy++;stats.fragment++}
+ let prior={},turn=0,repeat=null,test,guard,plays,door=false
+ for(let action=0;s.outcome==='active';action++){
+  if(s.heroes.turn>120||action>=1024){s.outcome='limit';break}
+  const h=s.heroes,plan=m.intent(s)
+  stats.turns=h.turn
+  if(turn!==h.turn&&!plan.pending){
+   turn=h.turn
+   const target=aim(rank,h.team,plan,prior,mix(seed+turn)/2**32,[7,9,15].includes(stage))
+   const follow=prior.follow!=null
+   prior={cool:follow}
+   if(target!==null&&s.redirect==null){
+    const alt={...s,redirect:target},q=m.intent(alt)
+    if(q.target.length===1&&q.target[0]===target&&q.name===plan.name&&q.forces[target]===plan.forces[plan.target[0]]){
+     s=alt;prior.cool=true;stats.redirect++
+     if(!follow&&rank>=3)prior.follow=target
+    }
+   }
+   guard=false;plays=0
+   test=final&&(turn-1)%3===0&&s.cover===undefined?(repeat??(seed+Math.floor(turn/3))%3):null
+  }
+  const legal=m.moves(s)
+  const crystal=focus&&stage===4&&legal.some(x=>x[1]==='filter'||x[1]==='dax')
+  const move=decision(m,s,style,crystal?legal.filter(x=>x[1]!=='boss'):legal),k=move[0]
+  if(k==='mirror'){stats.found=(stats.found??0)+move[1].length;stats.total=(stats.total??0)+m.puzzle(s).copies}
+  if(k==='cover')door=true
+  if(k==='end'&&final&&test!=null){
+   if([guard,!h.energy,plays>=3][test]){h.ward+=6;repeat=null}
+   else{
+    const again=repeat!==null
+    h.boss=Math.max(0,h.boss-(again?12:8))
+    if(again){h.ward=0;h.round.bonusEnergy++}
+    repeat=plan.phase===2&&!again?test:null
+   }
+   if(!h.boss){s.outcome='win';break}
+  }
+  const step=skill.play(s,move)
+  s=step.state
+  if(k==='end'){
+   prior.blocked=step.result.fullBlocks>0
+   stats.blocked||=prior.blocked
+   if(stage>=3&&loadout==='hydra'&&!stats.fragment&&prior.blocked&&s.outcome==='active'){
+    stats.fragment++
+    const a=s.heroes,absorbed=Math.min(3,a.ward)
+    a.ward-=absorbed;a.boss=Math.max(0,a.boss-3+absorbed)
+    s.opening.boss=a.boss;s.opening.ward=a.ward
+    if(s.actionLoss)s.opening.before=a.boss
+    if(!a.boss)s.outcome='win'
+   }
+   if(final&&door&&s.heroes.boss<=48&&s.outcome==='active'){
+    const options=choices(team)
+    const r=finish(s,240,options[mix(seed+303)%options.length])
+    stats.phase3=r.turn;stats.used=r.used;stats.turns+=r.turn;s.outcome=r.outcome
+    break
+   }
+  }else if(!['cover','mirror','discard','keys'].includes(k)){
+   guard||=s.heroes.team.some((t,j)=>t.shield>h.team[j].shield)
+   if(!k.startsWith('!'))plays++
+  }
+ }
+ const c=skill.count
+ return {...stats,team,win:s.outcome==='win',limit:s.outcome==='limit',life:s.heroes.team.map(t=>t.hp),pairs:c.pairs,
+  extra:c.used.filter(n=>n>55).length,secret:c.triples,ult:c.ult}
+}
+export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=null){
+ const p={route:routeFor(rescue),hp:initialHealth(),slots,last:[],owned:Object.fromEntries(slots.map(c=>[c.id,c])),usage:{}}
+ const rows=[]
+ for(let stage=1;stage<=15;stage++){
+  if(stage>1&&(stage-1)%3===0)p.hp=initialHealth(p.route.slice(0,stage-1))
+  let previous=null
+  for(const [attempt,style] of roles.entries()){
+   const team=stage<=2?starters:order(p,rotate&&stage>=8,attempt)
+   assert(team.length===3&&team.every(id=>!p.hp[id].down))
+   const gear=prepare(p,team,stage,attempt)
+   const rng=mix(seed*65537+stage*251+attempt*89)||1
+   if(probe&&stage===3&&attempt>=probe.after){
+    const hp=structuredClone(p.hp),{maxHp}=combatVitals(hp)
+    for(const id of team)hp[id].hp=Math.min(maxHp[id],hp[id].hp+probe.heal)
+    const r=duel({...p,hp},stage,team,gear.slots,rng,style,loadout,accuracy,previous)
+    rows.push({...r,stage,attempt})
+    if(r.win)break
+    continue
+   }
+   const r=duel(p,stage,team,gear.slots,rng,style,loadout,accuracy,previous,probe?.focus)
+   rows.push({...r,stage,attempt,offer:gear.add?key(gear.add):null})
+   previous={boss:paths[15][stage-1],blocked:r.blocked}
+   if(!r.win)continue
+   if(stage===15)break
+   const report={life:r.life}
+   if(stage<=7)report.rescued=p.route[stage-1]
+   p.hp=recoverVictory(p.hp,{boss:Math.min(stage,10),participants:team},report).health
+   p.slots=gear.slots;p.owned=gear.owned;p.last=team
+   for(const hero of team)p.usage[hero]=(p.usage[hero]??0)+1
+   break
+  }
+  if(!rows.at(-1).win||stage===probe?.stop)break
+ }
+ return {seed,rescue,rotate,loadout,won:rows.at(-1).stage===15&&rows.at(-1).win,rows}
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const [first,count,gear='keeper',step='1']=process.argv.slice(2)
+ for(let seed=+first;seed<+first+(+count);seed+=+step)for(const rescue of FIRST_RESCUES)for(const rotate of [false,true]){
+  try{console.log(JSON.stringify(campaign(seed,rescue,rotate,gear)))}
+  catch(e){console.error({seed,rescue,rotate,gear});throw e}
+ }
+}

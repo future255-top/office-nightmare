@@ -15,6 +15,10 @@ function load(file,offset){
  })
 }
 export const recipes=[...load('KOMBA.md',0),...load('TAJNE.md',45)]
+// IDs 46–55 belong to secret trios. Reward IDs 46–75 use offset 10.
+export const rewardPairs=load('ODMENOVE_KOMBA.md',10)
+export const allRecipes=recipes.concat(rewardPairs)
+const allEndings=new Map(cards.map(c=>[c.key,allRecipes.filter(r=>r.keys.at(-1)===c.key)]))
 const endings=new Map(base.map(c=>[c.key,recipes.filter(r=>r.keys.at(-1)===c.key)]))
 export function setup(b,team,seed,energy=5){
  const rule=b===8?audit:final
@@ -37,9 +41,9 @@ function hit(h,n,pierce=false){
  h.boss=Math.max(0,h.boss-n+stop)
 }
 function draw(h){
- while(h.pile.length&&h.hand.length<7){
+ while(h.pile.length&&h.hand.length<(h.round.handLimit??7)){
   const k=h.pile.shift()
-  if(!living(h).some(t=>t.id===base.find(c=>c.key===k).heroId))continue
+  if(!living(h).some(t=>t.id===cards.find(c=>c.key===k).heroId))continue
   h.hand.push(k)
   const oracle=living(h).find(t=>t.id==='oracle')
   if(oracle&&!h.round.triggered.includes('oracle')){
@@ -56,11 +60,14 @@ function sync(s){
  return s
 }
 // mode 0: no recipes, A: refunds, B: effects, C: both, P: both without secrets.
-export function engine(b,mode,energy=5,rescueTurns=2){
- const m=models[b],count={pairs:0,triples:0,refunds:0,cards:0,ult:0,turns:0,used:[],rescues:0}
+export function engine(b,mode,energy=5,rescueTurns=2,model=null){
+ const m=model??models[b],lookup=model?allEndings:endings
+ let previous=null
+ const count={pairs:0,triples:0,refunds:0,cards:0,ult:0,turns:0,used:[],rescues:0}
  let rescueUntil=0,seen=new Map(),paid=0,secret=false,late=[],peek=[]
  function end(s){
   const h=s.heroes
+  const guard=s.guard,red=s.redirect,aim=model?m.intent(s).target:[]
   let step=m.step(s,['end'])
   // Replay with exactly the missing life for the first lethal hit.
   // Opening aim stays locked and the model computes casualties before dealing.
@@ -79,6 +86,10 @@ export function engine(b,mode,energy=5,rescueTurns=2){
   const full=i=>r.blocked[i]>0&&!r.loss[i]
   if(r.strike&&!r.strike.fortify)for(const {id,i} of late){
    const t=a.team[i]
+   if(id===59&&guard?.slot===red&&r.guardCounter&&r.strike.target.length===1)hit(a,3)
+   if(id===60&&red!=null&&aim.includes(red)&&r.strike.target.length===1)heal(a.team[red],3)
+   if(id===67&&full(i))heal(t,3)
+   if(id===69&&r.fullBlocks)hit(a,3)
    if(id===10&&r.fullBlocks)hit(a,2)
    if(id===11&&t?.hp){const x=Math.min(rest[i],3,t.max-t.hp);heal(t,x);rest[i]-=x}
    if(id===15&&r.guardCounter)hit(a,3)
@@ -92,28 +103,31 @@ export function engine(b,mode,energy=5,rescueTurns=2){
    a.energy+=energy-4
    for(const {id,i,x} of late){
     if(id===8||id===45)shield(a.team[i],Math.min(3,rest[i]))
+    if(id===66&&a.team[i]?.hp)shield(a.team[i],Math.max(0,Math.min(3,r.after.life[i]+x-a.team[i].max)))
+    if(id===68)draw(a)
     if(id===47)hit(a,x,true)
     if(id===50){n.opening.weak=true;n.weakPower=3}
     if(id===53)a.team.forEach((t,j)=>shield(t,Math.min(3,rest[j])))
    }
   }
-  seen.clear();paid=0;late=[];peek=[]
+  if(n.actionLoss&&n.opening)n.opening.before=a.boss
+  seen.clear();previous=null;paid=0;late=[];peek=[]
   return {...step,state:sync(n)}
  }
  function play(s,move){
   const [k,i]=move,h=s.heroes
   count.turns=h.turn
   if(k==='end')return end(s)
-  if(k==='cover')return m.step(s,move)
-  if(k.startsWith('!')){count.ult++;if(k==='!'+h.team.findIndex(t=>t.id==='oracle'))peek=[];return m.step(s,move)}
+  if(['cover','discard','mirror','keys'].includes(k))return m.step(s,move)
+  if(k.startsWith('!')){previous=null;count.ult++;if(k==='!'+h.team.findIndex(t=>t.id==='oracle'))peek=[];return m.step(s,move)}
   count.cards++
-  const matches=(endings.get(k)??[]).filter(({id,keys:[a,b]})=>
-   seen.has(a)&&(id<=45||(!secret&&seen.has(b)&&seen.get(a).pos<seen.get(b).pos)))
+  const matches=(lookup.get(k)??[]).filter(({id,keys:[a,b]})=>
+   seen.has(a)&&(id<=45||id>=56||(!secret&&seen.has(b)&&seen.get(a).pos<seen.get(b).pos)))
    .sort((a,b)=>seen.get(a.keys[0]).pos-seen.get(b.keys[0]).pos)
   const active=[],beforePaid=paid
   for(const r of matches){
    if(mode==='0')continue
-   if(r.id>45){
+   if(r.id>45&&r.id<=55){
     if(mode==='P')continue
     secret=true;count.triples++
    }else{
@@ -124,6 +138,8 @@ export function engine(b,mode,energy=5,rescueTurns=2){
    if(mode!=='A')active.push(r.id)
   }
   const on=id=>active.includes(id)
+  const last=previous
+  previous=k
   const target=key=>h.team[seen.get(key)?.i]?.id
   // Only cards in the base deck, tier I. Skip ward for the indicated hit.
   const dawn=seen.get('Aurora-1')?.pos===0
@@ -133,14 +149,20 @@ export function engine(b,mode,energy=5,rescueTurns=2){
   if(on(33)&&seen.get('Oracle-0').drew.includes(k))skip=Math.max(0,h.ward-8)
   if(on(28)&&target('l')==='volt')strip=3
   if(on(37)&&s.opening.weak)strip=Math.min(3,Math.max(0,h.ward-8))
-  skip=Math.min(skip,h.ward)
+  if(on(57)&&last==='Nox-0')skip=Math.max(skip,Math.min(5,s.previousDirect??0))
+  if(on(71)&&h.curseUntil>=h.turn)skip=Math.max(skip,3)
+  if(on(73)&&h.team.filter(t=>t.hp&&t.id!=='nexus'&&t.shield).length===2)strip=3
+  if(on(78)&&h.curseUntil>=h.turn)skip=h.ward
+  skip=Math.min(skip,Math.max(0,h.ward-strip))
   const input=skip||strip?{...s,heroes:{...h,ward:Math.max(0,h.ward-strip-skip)}}:s
+  const priorAim=on(61)?m.intent({...s,redirect:undefined}).target:[]
   const step=m.step(input,move),n=step.state,a=n.heroes
-  a.ward+=skip
+  a.ward+=Math.min(skip,Math.max(0,h.ward-strip))
   const gained=a.team.flatMap((t,j)=>t.hp>h.team[j].hp?[j]:[])
   const drew=a.hand.filter(x=>!h.hand.includes(x))
   if(drew.length)peek=[]
-  const event={pos:seen.size,i,drew,gained,broken:h.ward>0&&!a.ward,
+  const event={bash:k==='d'&&h.team.some(t=>t.id==='aegis'&&t.shield),oracle:h.round.triggered.includes('oracle'),
+   shielded:k==='Aurora-0'&&h.team[i].hp===h.team[i].max,pos:seen.size,i,drew,gained,broken:h.ward>0&&!a.ward,
    blades:k==='Nox-1'?Number(h.ward-skip<6||!h.ward)+Number(h.boss>Math.max(0,6-h.ward+skip)+(!h.ward?2:0)):0}
   const hero=id=>a.team.find(t=>t.id===id)
   const defer=(id,i,x)=>late.push({id,i,x})
@@ -195,16 +217,48 @@ export function engine(b,mode,energy=5,rescueTurns=2){
     case 47:defer(id,null,Math.min(6,Math.floor((sum(h.fire)+Number(h.fire.length>0&&!h.round.triggered.includes('ember')))/2)));break
     case 48:{
      const top=a.pile.splice(0,3)
-     top.sort((x,y)=>base.find(c=>c.key===x).cost-base.find(c=>c.key===y).cost)
+     top.sort((x,y)=>cards.find(c=>c.key===x).cost-cards.find(c=>c.key===y).cost)
      a.pile.unshift(...top);draw(a);break
     }
     case 49:defer(id,i);break
     case 52:{const x=Math.min(6,a.ward);a.ward-=x;hit(a,Math.floor((6-x)/2),true);break}
     case 54:shield(wounded(a)[0],3*seen.get('Nox-1').blades);break
     case 55:{let pool=8;for(const t of wounded(a)){const gain=Math.min(t.max-t.hp,pool);heal(t,gain);pool-=gain}shield(hero('elixir'),pool);break}
+    case 56:if(last==='Volt-0')hit(a,Math.max(0,Math.min(2,(s.previousDirect??0)-5)));break
+    case 57:case 71:case 73:case 78:break
+    case 58:if(dawn&&last==='Aurora-1')shield(hero('aurora'),3);break
+    case 59:if(target('Volt-2')==='aegis')defer(id);break
+    case 60:if(target('l')==='aegis'&&seen.get('l').gained.includes(seen.get('l').i))defer(id);break
+    case 61:if(target('Nexus-0')==='aegis'&&priorAim.length===1)heal(a.team[priorAim[0]],3);break
+    case 62:if(h.fire.length===1)hit(a,3,true);break
+    case 63:if(h.fire.length)shield(a.team[seen.get('C').i],3);break
+    case 64:if(cursed&&a.fire.length>h.fire.length)a.fire[h.fire.length]+=2;break
+    case 65:if(n.regen)n.regen={...n.regen,amount:n.regen.amount+3};break
+    case 66:if(seen.get('Aurora-2').gained.includes(i)&&n.regen)defer(id,i,n.regen.amount);break
+    case 67:if(seen.get('Nox-2').i===i)defer(id,i);break
+    case 68:if(drew.length>=2)defer(id);break
+    case 69:if(seen.get('Oracle-3').drew.includes(k))defer(id);break
+    case 70:if(seen.get('Oracle-3').drew.includes(k))shield(a.team[i],3);break
+    case 72:if(!rawEnergy)hit(a,3,true);break
+    case 74:for(const j of seen.get('Aurora-3').gained)shield(a.team[j],2);break
+    case 75:if(seen.get('Oracle-2').drew.includes(k))draw(a);break
+    case 76:if(s.opening.weak)for(const t of living(a))if(t.hp*2>=t.max&&4*t.hp<3*t.max)heal(t,2);break
+    case 77:if(h.fire.length>=2)hit(a,3);break
+    case 79:if(a.team.every(t=>t.hp&&t.shield))allShield(1);break
+    case 80:case 81:case 82:{
+     const j=h.team.map((t,j)=>({t,j})).filter(v=>v.j!==i&&v.t.hp).sort((a,b)=>(b.t.max-b.t.hp)-(a.t.max-a.t.hp))[0]?.j
+     if(id===80&&seen.get('Oracle-0').drew.includes(k)){shield(a.team[i],2);shield(a.team[j],2)}
+     if(id===81&&seen.get('t').i===i)heal(a.team[j],3)
+     if(id===82&&seen.get('Aurora-0').i===i&&seen.get('Aurora-0').shielded)shield(a.team[j],3)
+     break
+    }
+    case 83:if(seen.get('d').bash)hit(a,3);break
+    case 84:if(!rawEnergy&&s.opening.weak)for(const j of single)shield(a.team[j],2);break
+    case 85:if(!rawEnergy&&seen.get('Oracle-1').oracle)draw(a);break
     default:throw Error('Unknown effect')
    }
   }
+  if(n.actionLoss?.length)n.actionLoss[n.actionLoss.length-1]=h.boss-a.boss
   seen.set(k,event)
   return {...step,state:sync(n)}
  }

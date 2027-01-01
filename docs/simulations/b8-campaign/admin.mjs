@@ -1,5 +1,5 @@
 import {prototype} from './prototypes.mjs'
-import {recipes} from './synergy.mjs'
+import {recipes,allRecipes} from './synergy.mjs'
 import {makeArena} from '../k14-arena.mjs'
 const basic=prototype('Admin',0,true),arena=makeArena()
 const shield=h=>h.team.reduce((t,x)=>t+x.shield,0)
@@ -25,13 +25,13 @@ export function activate(s,locks){
  if(locks.includes('access')&&h.hand.length>4)h.pile.unshift(h.hand.pop())
  return {...s,locks,damage:0,generated:0}
 }
-function check(s,n){
+function check(s,n,list){
  const h=n.heroes
  n.damage=s.damage+s.heroes.boss-h.boss
  n.generated=s.generated+Math.max(0,shield(h)-shield(s.heroes))
  const played=n.played.filter(ordinary)
  let pair=false,triple=false
- for(const {keys} of recipes){
+ for(const {keys} of list){
   let i=0
   for(const k of played)if(k===keys[i])i++
   if(i===keys.length){if(i===2)pair=true;else triple=true}
@@ -51,7 +51,7 @@ function check(s,n){
 function reduceHeal(s,h,before){
  if(s.locks.includes('heal'))h.team.forEach((t,i)=>{t.hp-=Math.ceil(Math.max(0,t.hp-before[i])/2)})
 }
-export function administrator(seed,policy='hold'){
+export function administrator(seed,policy='hold',expanded=false){
  function start(state){
   const s=structuredClone(state)
   return activate({...s,keys:0,wasted:0,secret:false},pick(s.heroes,seed))
@@ -67,12 +67,12 @@ export function administrator(seed,policy='hold'){
    else if(choice==='energy'){h.energy+=2;draw(n,2)}
    else throw Error('Neplatná voľba')
    if(!h.boss)n.outcome='win'
-   return {state:check(s,n)}
+   return {state:check(s,n,expanded?allRecipes:recipes)}
   }
   const r=basic.step(s,move),n=r.state
   if(k!=='end'){
    reduceHeal(s,n.heroes,s.heroes.team.map(t=>t.hp))
-   return {...r,state:check(s,n)}
+   return {...r,state:check(s,n,expanded?allRecipes:recipes)}
   }
   if(n.outcome!=='active')return r
   const h=n.heroes
