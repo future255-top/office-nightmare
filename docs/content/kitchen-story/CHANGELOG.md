@@ -27,3 +27,4 @@
 - KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami · handbook.mjs
 - KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet · card-guide.mjs
 - KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku · discovery-book.mjs
+- KS29 · Denník pätnástich bossov podľa pozorovaní · boss-guide.mjs

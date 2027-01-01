@@ -27,3 +27,4 @@
 - [x] KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami
 - [x] KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet
 - [x] KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku
+- [x] KS29 · Denník pätnástich bossov podľa pozorovaní
