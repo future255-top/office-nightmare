@@ -49,6 +49,10 @@ export function reread(s,c,id){
 }
 function observations(c){
  const signal=signals(c.facts??[])
+ if(c.campaign&&c.mode==='campaign')for(const id of c.observedLive??[]){
+  if(['done','inboxOpening'].includes(c.step)&&['wound','heal','party','deck','passive'].includes(id)||
+     c.step==='04a'&&id==='heal')signal.observed.push(id)
+ }
  if(c.wins>0){
   signal.observed.push('goal')
   signal.mastered.push('goal')

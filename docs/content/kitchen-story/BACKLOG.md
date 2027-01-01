@@ -33,3 +33,4 @@
 - [x] KS32 · Riadenie frekvencie a obnova výučby
 - [x] KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby
 - [x] KS34 · Pravidlá úvodu podľa B11.6a
+- [x] KS35 · Adaptér potvrdených krokov kampane

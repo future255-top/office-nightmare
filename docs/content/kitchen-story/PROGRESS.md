@@ -33,3 +33,4 @@
 - KS32 · Riadenie frekvencie a obnova výučby. Nasleduje KS33.
 - KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby. Pripravené na prevzatie.
 - KS34 · Pravidlá úvodu podľa B11.6a. Nasleduje KS35.
+- KS35 · Adaptér potvrdených krokov kampane. Nasleduje KS36.
