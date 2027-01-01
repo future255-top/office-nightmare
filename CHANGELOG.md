@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.8 · Pätnásť bossov
+
+Schválený cieľ 15 bossov a 4 až 6 hodín. [Porovnanie 10, 12 a 15 bossov](docs/simulations/b8-campaign/DLZKA.md) má 420 modelových trás a 94 spoločných dokončení bez limitu. Pri minúte na ťah vychádza medián 15-bossovej kampane na 5 hodín. Ide o odhad. Preveriť dlhé súboje KPI a Architekta a zmerať tempo na telefóne. Klient bez zmeny. Záloha `backup/v2-before-b858-10e80608`.
+
 ## 2027-01-01 · B8.5.7 · Priestor na skúšanie zostáv
 
 [Dĺžka kampane](docs/simulations/b8-campaign/DISKUSIA.md) je otvorený bod B8.5. Overený počet príležitostí na skúšanie zostáv a odmien pri 10, 12 a 15 bossoch. Bez zmeny kampane. Pred rozhodnutím porovnať aj dobrovoľné boje. Záloha `backup/v2-before-b857-27cd3aa1`.

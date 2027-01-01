@@ -10,6 +10,8 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.8 · 2027-01-01.** Schválený cieľ 15 bossov a 4 až 6 hodín. [Porovnanie 10, 12 a 15 bossov](DLZKA.md) má 420 modelových trás a 94 spoločných dokončení bez limitu. Pri minúte na ťah vychádza medián 15-bossovej kampane na 5 hodín. Ide o odhad. Preveriť dlhé súboje KPI a Architekta a zmerať tempo na telefóne. Klient bez zmeny. Prerokovať postupne Firewall, Archivára, KPI, Replikátora a Administrátora.
+
 **B8.5.7 · Koľko času ostáva na skúšanie zostáv**
 
 Otvorená otázka pred rozhodnutím o tempe odmien. Všetci hrdinovia sú odomknutí pred ôsmym bossom. Nová posila môže vo výberovom režime získať vlastnú odmenovú kartu najskôr po svojej prvej výhre, ak je oprávnená pokračovať. Porovnanie predpokladá prvú účasť pri ôsmom bossovi, kuchynku po každom treťom nefinálnom boji, jednu bežnú voľbu po ostatných výhrach a finále bez ďalšej príbehovej odmeny. Opakovania sa nerátajú.
@@ -22,7 +24,7 @@ Otvorená otázka pred rozhodnutím o tempe odmien. Všetci hrdinovia sú odomkn
 
 Ide o počet príležitostí, nie o simuláciu dlhšej kampane. Vylepšenie namiesto novej karty zníži počet získaných kariet. Zostáv je 120 a posledná posila patrí do 36 z nich. Pri desiatich bossoch je možné, že ju hráč prvýkrát nasadí až na deviateho bossa a v kuchynke už jej novú kartu nezíska.
 
-Návrh na diskusiu je preveriť 12 bossov s dvomi novými stretnutiami po poslednej záchrane a zachovanou záverečnou dvojicou. Alternatívou sú dva dobrovoľné skúšobné boje bez spotreby zdravia a odmien. Porovnať počet rôznych zostáv, ktoré hráč skutočne nasadil, prvé aj opakované použitie odmenových kariet, dĺžku hry a chuť pokračovať. Počet bossov ani ich poradie sa zatiaľ nemenia.
+Návrh na diskusiu je preveriť 12 bossov s dvomi novými stretnutiami po poslednej záchrane a zachovanou záverečnou dvojicou. Alternatívou sú dva dobrovoľné skúšobné boje bez spotreby zdravia a odmien. Porovnať počet rôznych zostáv, ktoré hráč skutočne nasadil, prvé aj opakované použitie odmenových kariet, dĺžku hry a chuť pokračovať. Neskoršie rozhodnutie B8.5.8 stanovuje cieľ 15 bossov.
 
 **B8.5.6 · 2027-01-01.** Schválený variant D s výberom troch aktívnych kariet pred každým bossom. [30 odmenových kombinácií](ODMENOVE_KOMBA.md) je návrh. Druhá šanca v simulátore platí dva ťahy. Prešlo 68 testov vrátane kontroly cien a výberu kariet. Implementácia vlastníctva, výberu a nových efektov zostáva otvorená. Klient bez zmeny.
 

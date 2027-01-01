@@ -1,0 +1,61 @@
+// Standalone pacing prototypes, only used in the length study.
+import {highest,resolveTurn} from '../b4/turn.mjs'
+import {resolveBossTurn,ultimate} from '../b3-abilities.mjs'
+import {castModelCard} from '../b7-model-cards.mjs'
+import {modelMoves} from '../b7-model-moves.mjs'
+import {deal} from '../b7-trio.mjs'
+import {modelParty} from '../b7-model-entry.mjs'
+export const draft={Firewall:158,Archivist:162,KPI:166,Replicator:170,Admin:174}
+export function prototype(id){
+ const max=draft[id]
+ const raw={
+  intent(o,e){
+   const living=o.life.flatMap((x,i)=>x?[i]:[])
+   const phase=o.before<=max/2?2:1,spread=o.turn%3===2
+   const aim=living.includes(e.redirect)?e.redirect:highest(living,o.openingLife)
+   const target=spread?living:[aim]
+   const penalty=id==='KPI'&&e.plays<3?4:0
+   const copy=id==='Replicator'?Math.min(5,Math.floor(e.direct/2)):0
+   const force=(spread?7:15)+(phase===2?2:0)+penalty+copy-(o.weak?e.weakPower:0)
+   return {name:id,target,spread,phase,force,forces:o.life.map((_,i)=>target.includes(i)?force:0)}
+  },
+  resolve(o,e){return resolveTurn(o,e,raw.intent(o,e))}
+ }
+ const effects=s=>({perBlock:s.perBlock,weakPower:s.weakPower??3,guard:s.guard,redirect:s.redirect,
+  plays:s.played.length,direct:s.previousDirect})
+ function intent(s){
+  if(s.outcome!=='active')return null
+  return raw.intent({...s.opening,life:s.heroes.team.map(t=>t.hp)},effects(s))
+ }
+ function fresh(s,blocked=[]){
+  const h=s.heroes
+  if(s.outcome==='active'&&id==='Firewall')h.ward=h.turn%2?7:0
+  if(id==='Admin'&&h.turn%2===0)h.energy=Math.max(0,h.energy-1)
+  return {...s,previousDirect:0,previousHero:null,played:[],blocked}
+ }
+ function battle(entry){
+  const {deck,heroes}=modelParty(entry)
+  const {life,rng}=entry.board
+  return fresh({deck,heroes,rng,discard:[],loan:0,perBlock:0,outcome:'active',
+   opening:{turn:1,boss:max,before:max,life,openingLife:life,weak:false,ward:0}})
+ }
+ function moves(s){return modelMoves(s).filter(([k])=>!s.blocked.includes(k))}
+ function step(s,move){
+  const [k]=move
+  if(k==='end'){
+   const {heroes,opening,result}=resolveBossTurn(s.heroes,raw,s.opening,effects(s),{energy:5-s.loan,regen:s.regen})
+   const n=deal(heroes,s.rng,heroes.pile,s.discard.concat(s.heroes.hand),!!opening,
+    id==='Admin'&&heroes.turn%2===1?4:5)
+   const banned=id==='Archivist'?s.played.filter(x=>!x.startsWith('!')).slice(-2):[]
+   return {state:fresh({...n,opening,deck:s.deck,outcome:result.outcome},banned),result}
+  }
+  const actor=k.startsWith('!')?s.heroes.team[Number(k[1])].id:s.deck.find(c=>c.key===k).owner
+  const next=k.startsWith('!')?{...s,heroes:ultimate(s.heroes,actor),previousDirect:0}:
+   castModelCard(s,move,raw,effects,intent)
+  next.previousHero=k.startsWith('!')?null:actor
+  next.played=s.played.concat(k)
+  if(!next.heroes.boss)next.outcome='win'
+  return {state:next}
+ }
+ return {battle,intent,moves,step,special:()=>[]}
+}
