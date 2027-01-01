@@ -3,3 +3,4 @@
 - [x] **BD1** Osobnosti
 - [x] **BD2** Hlasy správcov
 - [x] **BD3** Hrdinovia
+- [x] **BD4** Rozhovory dvojíc

@@ -3,3 +3,4 @@
 - **BD1** Osobnosti · 25 profilov a 25 rôznych identít.
 - **BD2** Hlasy správcov · 585 unikátnych viet a skupín ID.
 - **BD3** Hrdinovia · 270 jedinečných replík v 90 skupinách.
+- **BD4** Rozhovory dvojíc · 90 rozhovorov, 180 jedinečných replík.

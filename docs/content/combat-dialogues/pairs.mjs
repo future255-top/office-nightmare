@@ -1,0 +1,55 @@
+import {line} from './lines.mjs'
+// Preparation hero, finishing hero, approved combo, two alternative exchanges.
+const source=[
+["chronos","aegis","Časový štít","Čas vrátim po uzávierke.","Zatiaľ ručím štítom.","Koľko času si si požičal?","Presne na jeden poriadny úder."],
+["ember","chronos","Časovaná explózia","Nechala som ti to zovrieť.","Podľa súčtu už bod varu prešiel.","Tvoj stĺpec stále horí.","Tak ho konečne zrátaj!"],
+["elixir","chronos","Druhý dych","Dávku som rozdelila spravodlivo.","Aj za desatinnou čiarkou?","Absolútna hodnota. Žiadne mínus.","To hovoríš aj pri meraní teploty?"],
+["oracle","chronos","Výhľad do budúcnosti","Vidím ťa zajtra splácať.","Dnes mi to stačí.","Mám tú pôžičku aj vo výhľade?","Áno. Aj s budíkom."],
+["hex","chronos","Premlčacia lehota","Zapísala som všetky prehrešky.","Na súčet potrebujem širší hárok.","Môžem zaokrúhliť pokutu?","Iste. Smerom k bolesti."],
+["aurora","chronos","Prvá sekunda","Pustila som ti sem trochu rána.","Tak preto už vidím výsledok.","Pred kávou počítam pomalšie.","Úsvit sa ráta ako prvá šálka?"],
+["volt","chronos","Štvrtý výboj","Koľko bleskov si napočítal?","Po treťom mi preskočil kurzor.","Prosím, po jednom výboji.","Jasné! Na ktorú milisekundu?"],
+["nexus","chronos","Odložená splátka","Sieť vydrží aj odklad.","Výborne, posúvam splatnosť.","Dlhy už máme prepojené.","Nabudúce prepoj aj rozpočty."],
+["chronos","nox","Trhlina v čase","V súčte mi chýba jedna položka.","Odrezala som ju.","Rez sedí. Skontroluješ?","Na milimeter aj na cent."],
+["aegis","ember","Ohnivá hradba","Záloha je v bezpečí.","Tak idem skúsiť poistku.","Môžem trochu prikúriť?","Po kryt to vydrží."],
+["elixir","aegis","Zdravotná poistka","Priniesla som zvyšok dávky.","Pridám k nej pevný obal.","Tvoja starostlivosť má dobré krytie.","Prepláca ju aj poisťovňa?"],
+["oracle","aegis","Padajúca hviezda","Hviezdy ukázali na jedno miesto.","Trafil ho okraj štítu.","Čakala si takú ranu?","Počula som ju už včera."],
+["hex","aegis","Ochranná pečať","Pečať má aj ochrannú známku.","Tak ju prikryjem aj zhora.","Pod kupolou máš pokoj na čítanie.","Konečne slušná študovňa."],
+["aurora","aegis","Slnečný úder","Vidíš tam to svetlé miesto?","Áno. Teraz je tam odtlačok.","Štít sa po tebe leskne.","Aj obrana môže mať pekné ráno!"],
+["aegis","volt","Uzemnenie","Krytie overené. Skús to.","Už sa to priťahuje!","Kam mám zviesť zvyšok?","Ďalej od automatu na kávu."],
+["aegis","nexus","Spoločný front","Prikryla som celý tím.","Výborne, pulz prešiel všetkými uzlami.","Máme spojenie aj cez štít.","Nechala som priestor na dohodu."],
+["aegis","nox","Útok z tieňa","Koľko miesta potrebuješ za štítom?","Na dve čepele.","Krytie stačilo. Vďaka.","Aj nabudúce stačí kývnuť."],
+["ember","elixir","Vriace sérum","Zohriala som vzorku. Trošičku.","Skúmavka zmenila skupenstvo.","Sérum už nepotrebuje ohrievať.","Vidíš, šetrím nám energiu."],
+["ember","oracle","Chyba v predpovedi","Vo vzorci to škrípe.","Aj hviezdy od neho cúvajú.","Toto bolo zlé znamenie.","Výborne. Presne také som objednala."],
+["hex","ember","Prekliaty plameň","Písmo odolá aj ohňu.","To znie ako pozvanie.","Knižka sa ti trochu dymí.","Konečne pútavé čítanie."],
+["aurora","ember","Fénixove krídla","Krídla som roztiahla poriadne naširoko.","Dobre, iskry pôjdu bokom.","Máš na tie krídla poistku?","Práve si mi ju vybavila!"],
+["volt","ember","Skrat","Hromozvod je na mieste!","Tak čo ešte môže buchnúť?","Tvoja poistka alebo moja?","Dajme si preteky!"],
+["ember","nexus","Bezpečné spojenie","Pokazila som mu vzorec.","Skvelé, my sa zatiaľ spojíme.","Mohla si to oznámiť jemnejšie.","Nabudúce priložím smajlíka."],
+["ember","nox","Slepé miesto","Našla som mu chybičku.","Ja aj medzeru.","Ostrie sa zohrialo.","To máš u mňa zadarmo."],
+["oracle","elixir","Presná diagnóza","Ukázali sa mi dve kvapky.","Výborne, dvojitá dávka sedí.","Tak čo vraví výhľad?","Po tomto sére uvidíme jasnejšie."],
+["hex","elixir","Protijed","Pečať drží aj na skle.","Pekne, už mi nikto nevypije vzorku.","Čo píšeš na etiketu?","Vedľajší účinok býva spravodlivosť."],
+["elixir","aurora","Záchranné krídla","Trochu pre každého. Stačí?","Zvyšok prikryjem krídlami!","Už sa nám vracia farba.","Najmä tá tvoja ranná zlatá."],
+["elixir","volt","Vodivosť","Pozor na zvyšok v pohári.","Iskrenie je predsa súčasť zážitku!","Už môžem pridať prúd?","Až odložím kovovú lyžičku."],
+["elixir","nexus","Zacelená sieť","Rozdelila som to do pohárov.","Roznesiem ich po oddelení.","Každý uzol dostal svoj diel.","Pripíš tam aj prestávku na pitie."],
+["nox","elixir","Tichá záchrana","Tu nás nevidia.","Výborne, konečne čas na ošetrenie.","Mám ti ešte doliať?","Len potichu, prosím."],
+["oracle","hex","Neodvratný osud","Nad týmto visí zlé znamenie.","Pripútam ho, nech neuletí.","Putá som pre istotu zdvojila.","Aj druhá cesta je teda uzavretá."],
+["aurora","oracle","Ranná vízia","Aký krásny začiatok dňa!","Pre niekoho posledný pokojný okamih.","Vidím drobný tieň v predpovedi.","Aspoň vieme, kam posvietiť!"],
+["oracle","volt","Búrkový radar","Búrka prejde celou budovou.","Už prešla. Ešte raz?","Stihla si ma predpovedať?","Prvý blesk áno. Potom si zrýchlila."],
+["oracle","nexus","Hviezdna sieť","Každá hviezda pozná susednú.","Môžem ich pridať do skupiny?","Pulz obletel celé súhvezdie.","Teraz už vie, kam patrí."],
+["oracle","nox","Dvojitá predpoveď","Na oblohe pribudli dve čiary.","Moja robota. Obe.","Zavadzala mi jedna hviezda.","Aj tak už bola na odchode."],
+["aurora","hex","Svetelné putá","Nech ti na putá dobre svieti.","Teraz prečítam aj výluky.","Zviazané pekne na mašľu.","Vidíš, aj ty máš tvorivú chvíľku!"],
+["hex","volt","Hromová pečať","Na pečati je zákaz dotyku.","Blesk sa ráta ako dotyk?","Reťaz sa rozbehla sama!","Výpoveď svedka si poznačím."],
+["nexus","hex","Zdieľané putá","Prepojila som nás podľa dohody.","Druhú stranu som zaviazala pevnejšie.","Moje putá sa ťažšie rušia.","Dohodnime aspoň výpovednú lehotu."],
+["hex","nox","Rozsudok","V knihe mám dve voľné čiary.","Podpíšem sa dvakrát.","Mám orezať okraje?","Len prebytočné odseky."],
+["aurora","volt","Polárna žiara","Takto vyzerá východ slnka!","A takto zrýchlený záznam!","Rozsvietime aj chodbu?","Jasné, nech vidia cestu domov."],
+["aurora","nexus","Žiarivý pulz","Krídla dosiahli až k vám!","Áno, už nám svieti celá sieť.","Pulz sa vrátil trochu jasnejší.","Pribalila som mu dobrú náladu."],
+["nox","aurora","Zatmenie","Nechaj kúsok tieňa.","Veď práve tam si oddýchneme.","Slnko ti priveľmi nesvieti?","Mám vlastnú noc."],
+["volt","nexus","Rozvodná sieť","Tu je bezpečný kontakt!","Poprosím jeden aj na údržbu.","Máme spojenie so všetkými.","Tak im pošli trochu napätia!"],
+["volt","nox","Bleskový rez","Blesk bol dosť rýchly?","Ostrie už čakalo.","Pekne si odpútala pozornosť.","To mi vraveli aj na poradách!"],
+["nexus","nox","Úniková cesta","Sieť siaha až za roh.","Tam mám kanceláriu.","Úkryt je pre nás všetkých.","Konečne voľná zasadačka."]
+]
+export const pairLines=source.flatMap(([first,last,combo,a,b,c,d])=>{
+ const id='pair.'+first+'.'+last
+ const meta={first,last,combo}
+ return [line(id+'.1','pair',null,'combo',0,[first,last],[a,b],meta),
+         line(id+'.2','pair',null,'combo',0,[last,first],[c,d],meta)]
+})
