@@ -26,3 +26,13 @@ Po [tretej záchrane](B11_INBOX.md) je v [jadre kampane](../v2/campaign/path.mjs
 ## Rozšírenie po piatom súboji
 
 Od B11.9c možno potvrdený návrat použiť aj pri [Query Architectovi](B11_QUERY.md). Náhľad obsahuje všetky dotknuté záchrany, odomknutia a voľby oboch bossov. Výber po štvrtej aj piatej výhre sa eviduje podľa poradia bossa. Staršie záznamy iba so štvrtou voľbou zostávajú čitateľné. Vlastníctvo vylepšení v aktuálnej vetve príbehu sa znovu odvodí až po príslušnej výhre.
+
+## B11.11a · Deväť hrdinov po šiestej záchrane
+
+Prešlo 190 testov jadra kampane, 352 kontrol simulátora a skúška závislostí na troch zmluvách. Druhá návšteva zahŕňa 252 náhľadov trojíc na vzorovej trase.
+
+[Druhá návšteva](../v2/campaign/second-kitchen.mjs) nadväzuje na [šiestu záchranu](B11_SAS.md). Vo fáze free6 potvrdí commitKitchen(storage, p, ['enter']) jediný prechod do room2. Deväť hrdinov vrátane rezerv sa vylieči na maximum a zranenia sa odstránia. Zostávajú štyri potvrdené vylepšenia. Siedmy zajatý hrdina a špecializácie III zatiaľ nie sú dostupné.
+
+Rozhrania kitchenState, kitchenTeams a previewKitchen sa používajú rovnako ako pri prvej návšteve. Aj tu sú potvrdené voľby ['team', team, changes] a ['contract', name]. Hra uchová poradie trojice, odložené karty, získané úrovne a historicky najnižšiu obťažnosť. Pri obnove spätne vyhodnotí zmluvu pre štvrtý až šiesty súboj z rozhodnutí v prvej kuchynke. Druhá návšteva má oddelené udalosti. Starý náhľad návratu do prvej kuchynky po vstupe zanikne.
+
+[Test druhej návštevy](../v2/campaign/test-second-kitchen.mjs) overil 84 trojíc na každej z troch zmlúv na trase 47 s prvou záchranou Elixir. Zahŕňa opakovanú zmenu obťažnosti v prvej aj druhej kuchynke, výmenu a návrat vybavenia, neúspešný zápis a obnovu zo zálohy. [Skúška závislostí](../v2/campaign/check-platform.mjs) preverila dva samostatné postupy po šiestej výhre, vstup do druhej kuchynky aj návrat do prvej pred týmto vstupom. Ide o hernú logiku bez obrazovky. Nasleduje príprava na Meeting Puppeteera.

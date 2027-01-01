@@ -19,7 +19,7 @@ export function kitchenTeams(p){
  return partyOptions(routeIds(p),3).map(row=>row.members.slice())
 }
 
-function gear(book,available,inactive,team,changes,discoveries){
+export function gear(book,available,inactive,team,changes,discoveries){
  if(!Array.isArray(team)||team.length!==3||!available.some(t=>t.every(id=>team.includes(id))))
   throw Error('Neplatná zostava')
  return {...prepareCards(book,team,inactive,changes,discoveries),team:team.slice()}

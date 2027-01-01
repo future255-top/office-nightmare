@@ -9,8 +9,9 @@ export {queryTeams,previewQuery,queryEntry} from './query-opening.mjs'
 import {kitchenReturn,atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardClaim,currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
-import {returnCount,validKitchen,extendsKitchen,proposeKitchen,visited} from './first-kitchen.mjs'
-export {kitchenTeams,kitchenState,previewKitchen} from './first-kitchen.mjs'
+import {returnCount,validKitchen,extendsKitchen,visited} from './first-kitchen.mjs'
+import {validSecond,extendsSecond,beforeSecond,proposeKitchen,roomInventory} from './second-kitchen.mjs'
+export {kitchenTeams,kitchenState,previewKitchen} from './second-kitchen.mjs'
 import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from './inbox-path.mjs'
 export {currentInbox,retryOptions,inboxVictory} from './inbox-path.mjs'
 import {previewInbox,inboxEntry} from './inbox-opening.mjs'
@@ -25,7 +26,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -62,9 +63,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const fifth=beforeSas(p),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  const sixth=beforeSecond(p),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(p,fifth)
+   validSas(sixth,fifth)&&validSecond(p)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -217,7 +218,8 @@ export function readSave(storage){
   if(sameRun(copy,safe)&&returnCount(copy)!==returnCount(safe))
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&((safe.sasLog?.events.length??0)>(copy.sasLog?.events.length??0)||
+    (safe.phase===copy.phase&&((safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
+      (safe.sasLog?.events.length??0)>(copy.sasLog?.events.length??0)||
       (safe.queryLog?.events.length??0)>(copy.queryLog?.events.length??0)||
       (safe.dashboardLog?.events.length??0)>(copy.dashboardLog?.events.length??0)||
       (safe.kitchen?.events.length??0)>(copy.kitchen?.events.length??0)||
@@ -239,7 +241,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -252,6 +254,10 @@ function extendsFifth(old,p){
  const a=beforeSas(old),b=beforeSas(p)
  return extendsQuery(a,b)&&extendsFourth(beforeQuery(a),beforeQuery(b))
 }
+function extendsSixth(old,p){
+ const a=beforeSecond(old),b=beforeSecond(p)
+ return extendsSecond(old,p)&&extendsSas(a,b)&&extendsFifth(a,b)
+}
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
  if(p.mastery||p.edition&&['04a','keeper'].includes(p.phase)){
@@ -259,7 +265,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsSas(old,p)||!extendsFifth(old,p)||
+    !extendsSixth(old,p)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -302,8 +308,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atDashboard(p)||atQuery(p)||atSas(p)){
-  const read=atSas(p)?sasInventory:atQuery(p)?queryInventory:dashboardInventory
+ if(atDashboard(p)||atQuery(p)||atSas(p)||p.phase==='room2'){
+  const read=p.phase==='room2'?roomInventory:atSas(p)?sasInventory:atQuery(p)?queryInventory:dashboardInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
    .map(({key,tier})=>({key,rank:tier==='II'?2:1}))
  }
