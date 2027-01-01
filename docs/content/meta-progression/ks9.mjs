@@ -17,7 +17,7 @@ export function ks9(K){
 }
 const kindOf=type=>({enter:'enter',leave:'leave',difficulty:'difficulty',document:'document',
    branch:'equipment',team:'equipment',equip:'equipment'})[type]??'conversation'
-export async function kitchenStep(db,cmd,action,K){
+export async function kitchenStep(db,cmd,action,K,extra={}){
  check(action.type!=='return','Použi potvrdenú obnovu')
  // K.step is pure. No events from an uncommitted command leave this transaction.
  return submit(db,{...cmd,kind:kindOf(action.type)},s=>{
@@ -49,5 +49,5 @@ export async function kitchenStep(db,cmd,action,K){
    s.story.notes=[...x.notes]
    for(const [id,{hp,down,injured}] of Object.entries(x.health))s.health[id]={hp,down,injured}
    return {state:s,events:packetEvents(cmd.slot,packet,cmd.id),output:packet.events}
- },ks9(K))
+ },{...ks9(K),...extra})
 }

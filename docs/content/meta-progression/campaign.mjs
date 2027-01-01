@@ -47,14 +47,17 @@ export function validateState(s,codecs={}){
  for(const [id,x] of Object.entries(s.owned)){
    check(active.includes(card(id)?.heroId))
    keys(x,x.tier==='III'?['tier','branch']:['tier'])
-   check(['I','II'].includes(x.tier)||(x.tier==='III'&&['A','B'].includes(x.branch)&&s.chapter>=9))
+   check(['I','II'].includes(x.tier)||(x.tier==='III'&&['A','B'].includes(x.branch)&&s.chapter>=7))
  }
  for(const h of active){
    const eq=s.equipped[h]
    check(unique(eq)&&eq.length===3&&eq.every(id=>card(id)?.heroId===h&&Object.hasOwn(s.owned,id)))
    check(cards.filter(c=>c.heroId===h&&c.kind==='base').every(c=>s.owned[c.id]))
  }
- keys(s.story,['phase','seen','notes'])
+ if(Object.hasOwn(s.story,'ks')){
+   keys(s.story,['phase','seen','notes','ks','page'])
+   check(codecs.story?.(s.story,s)===true,'KS/1')
+ }else keys(s.story,['phase','seen','notes'])
  check(token(s.story.phase)&&[s.story.seen,s.story.notes,s.claims].every(a=>unique(a)&&a.every(token)))
  if(s.battle!==null){
    const b=s.battle

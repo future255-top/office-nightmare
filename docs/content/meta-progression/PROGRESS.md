@@ -30,3 +30,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie
 - [x] MP25 · Izolovaná zostava s kontrolou 198 vstupov Git a skúškou načítania modulov
 - [x] MP26 · Strojová mapa ID vrátane výmeny modelov 10 a 11 a odmenových kombinácií 56–85
+- [x] MP27 · Adaptéry KS/1 a bd-live-2 s kontrolou pozície a opravou dostupnosti III po siedmej výhre
