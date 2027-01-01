@@ -2,3 +2,4 @@
 - KS1 · Panoráma a réžia štyroch návštev · room.mjs, KITCHEN_DESIGN.md
 - KS2 · Štyri vstupné scény s časovaním a prechodom · scenes.mjs
 - KS3 · Desať osobných oblúkov a väzby na epilógy · stories.mjs, PERSONAL_STORIES.md
+- KS4 · Dobrovoľné rozhovory pri všetkých návštevách · talks.mjs
