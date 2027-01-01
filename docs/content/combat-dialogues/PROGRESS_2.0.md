@@ -35,3 +35,4 @@
 - **BD33** [Vstup](https://github.com/future255-top/office-nightmare/commit/9cf3dbbf0e19dab5d0feffce7edb8a26a241258d) · Tri politiky nad tými istými klientskými akciami. Nový režim splnil oba ciele v 232 z 258 bežných pokusov.
 - **BD34** [Vstup](https://github.com/future255-top/office-nightmare/commit/bd8cdc13b284ca04f1e1dd56fab8b040127ca5be) · 216 úvodov kampane rovnakého poslucháča. Pamäť chráni opakované pokusy bez prenosu stavu boja.
 - **BD35** [Vstup](https://github.com/future255-top/office-nightmare/commit/529f57c9e5c892757956d8d65e375dc0894a688f) · Doplnených 10 voliteľných viet. Overené tri pozície každého aktéra aj vylúčenie padlých.
+- **BD36** [Vstup](https://github.com/future255-top/office-nightmare/commit/167566d9718e19acd8b20f66964558fa40266d9d) · Všetkých 85 postupov overených v rozpoznávači. Oddelené objavy, energia, čakanie na úder a skutočný účinok.

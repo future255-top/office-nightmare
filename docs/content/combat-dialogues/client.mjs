@@ -31,10 +31,14 @@ export function comboEvidence(f,known){
   const id=e.id
   if(!Number.isInteger(id)||id<1||id>85||seen.has(id)||!known.includes(id)||
     !(turn.pairs.includes(id)||turn.secret===id&&turn.armed))return []
+  if(!end&&(turn.plays.at(-1)?.key!==f.id||f.before.combos?.pairs.includes(id)||
+    f.before.combos?.secret===id))return []
+  if(end&&!([10,11,46,60].includes(id)))return []
   seen.add(id)
   const effect={damage:e.damage??0,blocked:e.blocked??0,healing:e.healing??[],shields:e.shields??[]}
   const changed=effect.damage+effect.blocked+total(effect.healing)+total(effect.shields)>0
   return [{id,stage:end?'settled':e.pending?'pending':'immediate',energy:end?0:e.energy??0,
+   evaluated:!e.pending&&['damage','healing','shields','blocked'].every(k=>Object.hasOwn(e,k)),
    changed,...effect}]
  })
 }
