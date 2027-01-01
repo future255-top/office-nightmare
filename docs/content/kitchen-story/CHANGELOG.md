@@ -35,3 +35,4 @@
 - KS34 · Pravidlá úvodu podľa B11.6a · learning-map.mjs, boss-guide.mjs, discovery-book.mjs, LEARNING.md, INTEGRATION_3.md, STORY_AUDIT_4.md
 - KS35 · Adaptér potvrdených krokov kampane · live-tutor.mjs, reference4.mjs, verify-live4.mjs, tutor.mjs
 - KS36 · Prvých tridsať minút podľa skutočného priebehu · first-half-hour.mjs, learning-map.mjs, tutor.mjs, live-tutor.mjs, verify-live4.mjs
+- KS37 · Dôkazy problémov a pravidlá mlčania · evidence4.mjs, continuation.test.mjs, tutor.mjs, live-tutor.mjs

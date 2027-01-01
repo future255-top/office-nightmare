@@ -77,6 +77,7 @@ export function liveContext({path,combat,rewards,inbox},storage,p,previous,meta)
   if(receipt.id==='end'){
    facts.push('ended')
    if(t.turn>s.turn)facts.push('nextTurn')
+   c.exposure={turn:s.turn,unprotected:receipt.intent.forces.some((v,i)=>v>0&&!s.sh[i]&&t.life[i]<s.life[i])}
    if(s.life.some((hp,i)=>hp>t.life[i]))facts.push('hurt')
    if(s.life.some((hp,i)=>hp&&!t.life[i]))facts.push('fallen')
    if(receipt.intent.forces.some((v,i)=>v>0&&s.sh[i]>=v))facts.push('fullBlock')

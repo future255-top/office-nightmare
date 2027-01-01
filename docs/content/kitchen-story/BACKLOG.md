@@ -35,3 +35,4 @@
 - [x] KS34 · Pravidlá úvodu podľa B11.6a
 - [x] KS35 · Adaptér potvrdených krokov kampane
 - [x] KS36 · Prvých tridsať minút podľa skutočného priebehu
+- [x] KS37 · Dôkazy problémov a pravidlá mlčania

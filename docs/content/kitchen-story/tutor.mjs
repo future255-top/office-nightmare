@@ -98,8 +98,9 @@ export function tick(s,c){
  }
  if(next.active&&(sig.mastered.includes(next.active.id)||!allowed(next.active.id,c)||
     next.active.id==='mulligan'&&!sig.observed.includes('mulligan')))next.active=null
+ if(c.quiet){next.active=null;return next}
  if(next.used||s.mode==='off')return next
- const best=firstOptions(c,suggestions(c,next,sig)).find(a=>s.mode==='first'||!!sig.mistakes[a.id])
+ const best=firstOptions(c,suggestions(c,next,sig)).find(a=>(!c.focus||a.id===c.focus)&&(s.mode==='first'||!!sig.mistakes[a.id]||a.id===c.focus))
  if(!best)return next
  const key=best.reminder?'repeated':'taught'
  next[key]=unique([...next[key],best.id])
