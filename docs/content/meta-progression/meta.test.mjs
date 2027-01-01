@@ -148,3 +148,29 @@ test('MP7 · 3/5/15, defeat and interrupted battle',()=>{
  assert.throws(()=>resumeRush(all,log,{...snap,key:'runA-2'},x=>x))
  assert.throws(()=>startRush(all,'runA',4,setup))
 })
+import {daily,openDaily,scoreDaily} from './daily.mjs'
+test('MP8 · 1,096 UTC dates including 2028-02-29',()=>{
+ const seen=new Set(),counts={},history=[]
+ for(let i=0;i<1096;i++){
+   const date=new Date(Date.UTC(2027,0,1+i)).toISOString().slice(0,10)
+   const d=daily(date,'v2.0')
+   assert.deepEqual(d,daily(date,'v2.0'))
+   assert.equal(openDaily(all,date,'v2.0').mode,'daily')
+   assert.ok(legalDeck(d.team,d.deck)&&possible(d.deck).length>=3)
+   const key=[d.boss,...d.team,d.challenge].join('/')
+   assert.ok(!seen.has(key))
+   seen.add(key)
+   assert.ok(!history.slice(-14).some(x=>d.boss===x.boss))
+   assert.ok(!history.slice(-15).some(x=>x.team.join()===d.team.join()))
+   assert.ok(!history.slice(-6).some(x=>x.challenge===d.challenge))
+   history.push(d)
+   counts[d.boss]=(counts[d.boss]??0)+1
+ }
+ assert.equal(history.at(-1).date,'2029-12-31')
+ assert.ok(history.some(d=>d.date==='2028-02-29'))
+ assert.equal(Object.keys(counts).length,15)
+ assert.equal(Math.max(...Object.values(counts))-Math.min(...Object.values(counts)),1)
+ assert.throws(()=>daily('2027-02-29','v2'))
+ assert.throws(()=>daily('2028-02-29',''))
+ assert.throws(()=>openDaily({...all,credits:false},'2028-02-29','v2'))
+})

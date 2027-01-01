@@ -7,3 +7,4 @@
 - [x] MP5 · Archív po titulkoch a kontrola voľného súboja
 - [x] MP6 · Štyridsať výziev a kontrola výsledkov
 - [x] MP7 · Uzávierky s obnovou z denníka
+- [x] MP8 · Denná rotácia UTC a test 1 096 dní
