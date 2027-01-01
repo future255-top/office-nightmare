@@ -5,13 +5,14 @@ import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 import {bench} from './bench.mjs'
 const root=process.argv[2],base=pathToFileURL(resolve(root,'docs/simulations/b8-campaign')+'/').href
+const strict=process.argv[3]==='strict'
 const records={}
 let stage
 function watch(value,label){
  if(!value||typeof value!=='object')return value
  return new Proxy(value,{get(obj,k,receiver){
   if(typeof k==='string'&&!/^\d+$/.test(k)){
-   if(['hand','pile','discard','deck','rng','future','nextDraw','openingHand','strategy','seed'].includes(k))
+   if(['hand','pile','discard','deck','rng','future','nextDraw','openingHand','strategy','seed','decision','futureRoll','nextAction','privateChoice'].includes(k))
     throw Error('Forbidden read: '+label+'.'+k)
    if(!Array.isArray(obj)&&!label.startsWith('probe'))records[stage].fields.add(label+'.'+k)
   }
@@ -31,9 +32,25 @@ globalThis.__bdVisibility={
   records[stage].aimed++
   return fn(rank,watch(team,'team'),watch(plan,'aim'),watch(prior,'prior'),roll,mild)
  },
+ track(a,s,move,n){
+  records[stage].observed=(records[stage].observed??0)+1
+  a.track(watch(s,'before'),move,watch(n,'after'))
+ },
  price(a,s,p){
   records[stage].priced++
-  return a.change(watch(s,'s'),p)
+  if(!strict||!p)return a.change(watch(s,'s'),p)
+  // Inbox copies the public settlement envelope via {...p}. Permit opaque
+  // pass-through only. Its contents must not be inspected by the repricer.
+  if(stage===3&&p.hand){
+   const {hand,...rest}=p
+   const opaque=new Proxy(hand,{get(){throw Error('hand read')},ownKeys(){throw Error('hand spread')},
+    has(){throw Error('hand probe')},getOwnPropertyDescriptor(){throw Error('hand descriptor')}})
+   const result=a.change(watch(s,'s'),{...watch(rest,'cost'),hand:opaque})
+   assert.equal(result.hand,opaque)
+   records[stage].opaque=(records[stage].opaque??0)+1
+   return {...result,hand}
+  }
+  return a.change(watch(s,'s'),watch(p,'cost'))
  }
 }
 registerHooks({load(url,ctx,next){
@@ -42,6 +59,7 @@ registerHooks({load(url,ctx,next){
  let src=out.source.toString()
  for(const [a,b] of [
   ['actor.begin(s,original.intent(s),','globalThis.__bdVisibility.begin(stage,actor,s,original.intent(s),'],
+  ...(strict?[["actor.track(s,move,result.state)","globalThis.__bdVisibility.track(actor,s,move,result.state)"]]:[]),
   ['actor.change(s,plan)','globalThis.__bdVisibility.price(actor,s,plan)'],
   ['target=aim(rank,h.team','target=globalThis.__bdVisibility.aim(aim,rank,h.team']
  ]){
