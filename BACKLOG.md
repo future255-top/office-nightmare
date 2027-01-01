@@ -370,7 +370,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 - [x] **B10.1b** Zmerať Aegis a Ember na všetkých pozíciách a citlivosť úvodnej ruky Keepera.
 - [ ] **B10.1c** Dobrovoľné opakovanie preveriť s hráčmi. Porovnať iné podpory a prípadnú výmenu ruky bez znalosti budúcich kariet.
-- [ ] **B10.2** Porovnať tri obťažnosti.
+[Päť meraní](docs/simulations/b8-campaign/B10_DIFFICULTY.md) · 840 kampaní, zhoda Pracovného dňa s B10. Nadčasy 2 na zváženie. Záloha `backup/v2-before-b102-25313da8`.
+
+- [x] **B10.2** Porovnať tri obťažnosti.
 - [ ] **B10.3** Overiť kombinácie a špecializácie.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.

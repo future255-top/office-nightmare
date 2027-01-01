@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B10.2 · Obťažnosť
+
+[Päť meraní](docs/simulations/b8-campaign/B10_DIFFICULTY.md) · 840 kampaní, zhoda Pracovného dňa s B10. Nadčasy 2 na zváženie. Záloha `backup/v2-before-b102-25313da8`.
+
 ## 2027-01-01 · B10.1b · Zostavy a úvodná ruka
 
 [Kontrola zostáv a Keepera](docs/simulations/b8-campaign/B10_POSITIONS.md) · 12 354 alternatívnych bojov, zhoda všetkých 336 kontrol. Bez zmeny klienta. Záloha `backup/v2-before-b101b-a4e38006`.
