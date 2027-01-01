@@ -27,3 +27,23 @@ test('MP14 · real v21 board, RNG, hand, card and next turn',()=>{
  b.rng++
  assert.ok(!codecs.battle(b,s))
 })
+import {memory} from './storage.mjs'
+import {submit} from './autosave.mjs'
+test('MP15 · v21 confirmed card, only one debit after lost acknowledgement',async()=>{
+ const db=memory(install(empty(),1,fromPath(opening()),codecs))
+ const c={slot:1,run:'real',id:'paid',kind:'card',expected:0,time:1,confirmed:true}
+ let calls=0
+ const play=state=>{
+   const p=state.battle.payload,ctx=Combat.context(p.run),s=p.run.s
+   const k=s.hand.find(k=>Combat.usable(ctx,s,k)&&['a','w','v','u','g'].includes(k))
+   const {after}=Combat.action(ctx,s,k)
+   assert.ok(after.e<s.e)
+   state.battle=v21Battle(Path.saveTurn(p,{...p.run,s:after}),'initial')
+   calls++
+   return {state}
+ }
+ db.failOnce('after')
+ await assert.rejects(submit(db,c,play,codecs),/FAULT_after/)
+ assert.ok((await submit(db,c,play,codecs)).duplicate)
+ assert.equal(calls,1)
+})

@@ -16,3 +16,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP12 · Integračná dokumentácia, katalógy a odovzdanie
 - [x] MP13 · Audit rozhraní ON/1 a jediný zdroj zmeny obťažnosti
 - [x] MP14 · Tri kampane, úplný snapshot a porovnanie s v21
+- [x] MP15 · Atómový zápis a ochrana potvrdených akcií

@@ -28,3 +28,37 @@ test('MP14 · independent slots, common profile',()=>{
    assert.throws(()=>validateState({...initial(),...x}))
  }
 })
+import {memory,indexed,change} from './storage.mjs'
+import {submit,draft,kinds} from './autosave.mjs'
+const cmd=(id,expected=0,kind='scene')=>({id,expected,kind,time:1000+expected,confirmed:true,slot:1,run:'run'})
+const tick=state=>{state.playedMs++;return {state}}
+test('MP15 · staged writes, stale sessions and lost acknowledgement',async()=>{
+ for(const fault of ['read','before','staged','after']){
+   const db=memory(base())
+   const action={...cmd('award',0,'reward'),claim:'hydra'}
+   db.failOnce(fault)
+   await assert.rejects(submit(db,action,tick))
+   const retry=await submit(db,action,tick)
+   assert.equal(retry.duplicate,fault==='after')
+   const saved=await db.read()
+   assert.equal(saved.revision,1)
+   assert.equal(saved.slots[0].current.playedMs,1)
+   await assert.rejects(submit(db,{...action,id:'second',expected:1},tick),/CLAIMED/)
+ }
+ const db=memory(base())
+ assert.equal(draft(initial(),'hero').confirmed,false)
+ await assert.rejects(submit(db,{...cmd('no'),confirmed:false},tick))
+ const both=await Promise.allSettled([submit(db,cmd('left'),tick),submit(db,cmd('right'),tick)])
+ assert.equal(both.filter(x=>x.status==='fulfilled').length,1)
+ await assert.rejects(indexed(null))
+})
+test('MP15 · confirmed decision coverage',async()=>{
+ const db=memory(base())
+ for(const kind of ['card','ulti','target','confirm','turn','rescue','conversation','difficulty','enter','scene']){
+   const n=(await db.read()).revision
+   const c=cmd('x'+n,n,kind)
+   await submit(db,c,tick)
+   assert.ok((await submit(db,c,()=>assert.fail())).duplicate)
+ }
+ assert.equal((await db.read()).revision,10)
+})
