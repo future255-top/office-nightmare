@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "n": 40,
+    "started": 20,
+    "activated": 20,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 2,
+    "n": 40,
+    "started": 11,
+    "activated": 11,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 3,
+    "n": 40,
+    "started": 24,
+    "activated": 24,
+    "rescues": 0,
+    "better": 2,
+    "worse": 2
+  },
+  {
+    "id": 4,
+    "n": 40,
+    "started": 23,
+    "activated": 23,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 5,
+    "n": 40,
+    "started": 25,
+    "activated": 25,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 6,
+    "n": 40,
+    "started": 34,
+    "activated": 34,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 7,
+    "n": 40,
+    "started": 16,
+    "activated": 16,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 8,
+    "n": 40,
+    "started": 30,
+    "activated": 30,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  },
+  {
+    "id": 9,
+    "n": 40,
+    "started": 25,
+    "activated": 25,
+    "rescues": 0,
+    "better": 2,
+    "worse": 1
+  },
+  {
+    "id": 10,
+    "n": 40,
+    "started": 25,
+    "activated": 24,
+    "rescues": 0,
+    "better": 0,
+    "worse": 0
+  }
+]

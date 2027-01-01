@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.5.5 · Kombinácie v boji
+
+Schválených [45 dvojíc a 10 trojíc](docs/simulations/b8-campaign/KOMBA_TEST.md) má experimentálne účinky v samostatnom simulátore. Auditor a Architekt, 10 400 modelových bojov, 63 testov. Klient bez zmeny. B8.5 pokračuje odmenovými kartami. Otvorené sú náhradné kombinácie, ochrana pred stratou zdroja kliatby a dĺžka Druhej šance. Záloha `backup/v2-before-b855-751c5693`.
+
 ## 2027-01-01 · B8.5.4 · Tajné kombinácie
 
 Schválená dobrovoľná kniha, indície pre dvojice, trvalé objavy a spätná väzba až po zahraní. [Desať tajných trojkombinácií](docs/simulations/b8-campaign/TAJNE.md) sa pred objavom nezobrazuje. Konkrétne návrhy a efekty čakajú na posúdenie a simulácie. Štyri testy štruktúry a cien prešli. Bez nasadenia. Záloha `backup/v2-before-b854-1a6bc81e`.

@@ -1,0 +1,392 @@
+[
+  {
+    "hero": "chronos",
+    "out": "Absolútna hodnota",
+    "in": "Časová ozvena",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "chronos",
+    "out": "Požičaný čas",
+    "in": "Časová ozvena",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "chronos",
+    "out": "Súčet hodnôt",
+    "in": "Časová ozvena",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "aegis",
+    "out": "Validácia dát",
+    "in": "Zastupovanie",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "aegis",
+    "out": "Úder štítom",
+    "in": "Zastupovanie",
+    "blocked": 36,
+    "permitted": 0,
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "secret": 0
+  },
+  {
+    "hero": "aegis",
+    "out": "Záložná kópia",
+    "in": "Zastupovanie",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "ember",
+    "out": "Chybná formula",
+    "in": "Krycí oheň",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "ember",
+    "out": "Prehriatie",
+    "in": "Krycí oheň",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "ember",
+    "out": "Tepelná poistka",
+    "in": "Krycí oheň",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "elixir",
+    "out": "Prenos zostatku",
+    "in": "Automatická obnova",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "elixir",
+    "out": "Delená dávka",
+    "in": "Automatická obnova",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "elixir",
+    "out": "Dvojité sérum",
+    "in": "Automatická obnova",
+    "blocked": 36,
+    "permitted": 0,
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "secret": 0
+  },
+  {
+    "hero": "oracle",
+    "out": "Veštba",
+    "in": "Dve cesty",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "oracle",
+    "out": "Zlé znamenie",
+    "in": "Dve cesty",
+    "blocked": 36,
+    "permitted": 0,
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "secret": 0
+  },
+  {
+    "hero": "oracle",
+    "out": "Súhvezdie",
+    "in": "Dve cesty",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "hex",
+    "out": "Zápis do knihy",
+    "in": "Dodatok",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "hex",
+    "out": "Pečať",
+    "in": "Dodatok",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "hex",
+    "out": "Putá",
+    "in": "Dodatok",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "aurora",
+    "out": "Slnečný kotúč",
+    "in": "Nový deň",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "aurora",
+    "out": "Úsvit",
+    "in": "Nový deň",
+    "blocked": 36,
+    "permitted": 0,
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "secret": 0
+  },
+  {
+    "hero": "aurora",
+    "out": "Svetelné krídla",
+    "in": "Nový deň",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "volt",
+    "out": "Výboj",
+    "in": "Kondenzátor",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "volt",
+    "out": "Reťazový blesk",
+    "in": "Kondenzátor",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "volt",
+    "out": "Hromozvod",
+    "in": "Kondenzátor",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "nexus",
+    "out": "Spojenie",
+    "in": "Dvojitý uzol",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "nexus",
+    "out": "Sieť",
+    "in": "Dvojitý uzol",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "nexus",
+    "out": "Pulz",
+    "in": "Dvojitý uzol",
+    "blocked": 36,
+    "permitted": 0,
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "secret": 0
+  },
+  {
+    "hero": "nox",
+    "out": "Obsidián",
+    "in": "Zhasnutie",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "nox",
+    "out": "Dve dýky",
+    "in": "Zhasnutie",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  },
+  {
+    "hero": "nox",
+    "out": "Úkryt",
+    "in": "Zhasnutie",
+    "blocked": 0,
+    "permitted": 36,
+    "lost": [
+      15,
+      18,
+      3
+    ],
+    "secret": 1
+  }
+]

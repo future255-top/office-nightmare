@@ -1,0 +1,1232 @@
+{
+  "seeds": [
+    1,
+    47,
+    10001,
+    10003
+  ],
+  "rows": {
+    "0": {
+      "8": {
+        "n": 960,
+        "better": 0,
+        "worse": 0,
+        "seen": 0,
+        "pairs": 0,
+        "triples": 0,
+        "refunds": 0,
+        "cards": 37753,
+        "ult": 523,
+        "turns": 10802,
+        "rescues": 0,
+        "win": 631,
+        "draw": 0
+      },
+      "10": {
+        "n": 960,
+        "better": 0,
+        "worse": 0,
+        "seen": 0,
+        "pairs": 0,
+        "triples": 0,
+        "refunds": 0,
+        "cards": 61158,
+        "ult": 537,
+        "turns": 18148,
+        "rescues": 0,
+        "win": 405,
+        "draw": 0
+      },
+      "total": {
+        "n": 1920,
+        "better": 0,
+        "worse": 0,
+        "seen": 0,
+        "pairs": 0,
+        "triples": 0,
+        "refunds": 0,
+        "cards": 98911,
+        "ult": 1060,
+        "turns": 28950,
+        "rescues": 0,
+        "win": 1036,
+        "draw": 0
+      },
+      "beginner": {
+        "n": 960,
+        "better": 0,
+        "worse": 0,
+        "seen": 0,
+        "pairs": 0,
+        "triples": 0,
+        "refunds": 0,
+        "cards": 55357,
+        "ult": 100,
+        "turns": 15928,
+        "rescues": 0,
+        "win": 371,
+        "draw": 0
+      },
+      "average": {
+        "n": 960,
+        "better": 0,
+        "worse": 0,
+        "seen": 0,
+        "pairs": 0,
+        "triples": 0,
+        "refunds": 0,
+        "cards": 43554,
+        "ult": 960,
+        "turns": 13022,
+        "rescues": 0,
+        "win": 665,
+        "draw": 0
+      }
+    },
+    "A": {
+      "8": {
+        "n": 960,
+        "better": 52,
+        "worse": 19,
+        "seen": 726,
+        "pairs": 1774,
+        "triples": 6,
+        "refunds": 1774,
+        "cards": 38321,
+        "ult": 560,
+        "turns": 10703,
+        "rescues": 0,
+        "win": 664,
+        "draw": 0
+      },
+      "10": {
+        "n": 960,
+        "better": 73,
+        "worse": 37,
+        "seen": 737,
+        "pairs": 1764,
+        "triples": 5,
+        "refunds": 1764,
+        "cards": 60647,
+        "ult": 564,
+        "turns": 17655,
+        "rescues": 0,
+        "win": 441,
+        "draw": 0
+      },
+      "total": {
+        "n": 1920,
+        "better": 125,
+        "worse": 56,
+        "seen": 1463,
+        "pairs": 3538,
+        "triples": 11,
+        "refunds": 3538,
+        "cards": 98968,
+        "ult": 1124,
+        "turns": 28358,
+        "rescues": 0,
+        "win": 1105,
+        "draw": 0
+      },
+      "beginner": {
+        "n": 960,
+        "better": 79,
+        "worse": 34,
+        "seen": 842,
+        "pairs": 2197,
+        "triples": 7,
+        "refunds": 2197,
+        "cards": 56107,
+        "ult": 164,
+        "turns": 15800,
+        "rescues": 0,
+        "win": 416,
+        "draw": 0
+      },
+      "average": {
+        "n": 960,
+        "better": 46,
+        "worse": 22,
+        "seen": 621,
+        "pairs": 1341,
+        "triples": 4,
+        "refunds": 1341,
+        "cards": 42861,
+        "ult": 960,
+        "turns": 12558,
+        "rescues": 0,
+        "win": 689,
+        "draw": 0
+      }
+    },
+    "B": {
+      "8": {
+        "n": 960,
+        "better": 18,
+        "worse": 9,
+        "seen": 726,
+        "pairs": 1750,
+        "triples": 5,
+        "refunds": 0,
+        "cards": 37718,
+        "ult": 521,
+        "turns": 10791,
+        "rescues": 0,
+        "win": 640,
+        "draw": 0
+      },
+      "10": {
+        "n": 960,
+        "better": 14,
+        "worse": 7,
+        "seen": 737,
+        "pairs": 1741,
+        "triples": 4,
+        "refunds": 0,
+        "cards": 60348,
+        "ult": 537,
+        "turns": 17884,
+        "rescues": 0,
+        "win": 412,
+        "draw": 0
+      },
+      "total": {
+        "n": 1920,
+        "better": 32,
+        "worse": 16,
+        "seen": 1463,
+        "pairs": 3491,
+        "triples": 9,
+        "refunds": 0,
+        "cards": 98066,
+        "ult": 1058,
+        "turns": 28675,
+        "rescues": 0,
+        "win": 1052,
+        "draw": 0
+      },
+      "beginner": {
+        "n": 960,
+        "better": 21,
+        "worse": 5,
+        "seen": 842,
+        "pairs": 2124,
+        "triples": 8,
+        "refunds": 0,
+        "cards": 55189,
+        "ult": 98,
+        "turns": 15876,
+        "rescues": 0,
+        "win": 387,
+        "draw": 0
+      },
+      "average": {
+        "n": 960,
+        "better": 11,
+        "worse": 11,
+        "seen": 621,
+        "pairs": 1367,
+        "triples": 1,
+        "refunds": 0,
+        "cards": 42877,
+        "ult": 960,
+        "turns": 12799,
+        "rescues": 0,
+        "win": 665,
+        "draw": 0
+      }
+    },
+    "P": {
+      "8": {
+        "n": 960,
+        "better": 63,
+        "worse": 20,
+        "seen": 726,
+        "pairs": 1782,
+        "triples": 0,
+        "refunds": 1782,
+        "cards": 38204,
+        "ult": 559,
+        "turns": 10659,
+        "rescues": 0,
+        "win": 674,
+        "draw": 0
+      },
+      "10": {
+        "n": 960,
+        "better": 82,
+        "worse": 34,
+        "seen": 737,
+        "pairs": 1794,
+        "triples": 0,
+        "refunds": 1794,
+        "cards": 61256,
+        "ult": 563,
+        "turns": 17839,
+        "rescues": 0,
+        "win": 453,
+        "draw": 0
+      },
+      "total": {
+        "n": 1920,
+        "better": 145,
+        "worse": 54,
+        "seen": 1463,
+        "pairs": 3576,
+        "triples": 0,
+        "refunds": 3576,
+        "cards": 99460,
+        "ult": 1122,
+        "turns": 28498,
+        "rescues": 0,
+        "win": 1127,
+        "draw": 0
+      },
+      "beginner": {
+        "n": 960,
+        "better": 95,
+        "worse": 34,
+        "seen": 842,
+        "pairs": 2227,
+        "triples": 0,
+        "refunds": 2227,
+        "cards": 56286,
+        "ult": 162,
+        "turns": 15844,
+        "rescues": 0,
+        "win": 432,
+        "draw": 0
+      },
+      "average": {
+        "n": 960,
+        "better": 50,
+        "worse": 20,
+        "seen": 621,
+        "pairs": 1349,
+        "triples": 0,
+        "refunds": 1349,
+        "cards": 43174,
+        "ult": 960,
+        "turns": 12654,
+        "rescues": 0,
+        "win": 695,
+        "draw": 0
+      }
+    },
+    "C": {
+      "8": {
+        "n": 960,
+        "better": 63,
+        "worse": 20,
+        "seen": 726,
+        "pairs": 1781,
+        "triples": 6,
+        "refunds": 1781,
+        "cards": 38202,
+        "ult": 558,
+        "turns": 10658,
+        "rescues": 0,
+        "win": 674,
+        "draw": 0
+      },
+      "10": {
+        "n": 960,
+        "better": 82,
+        "worse": 34,
+        "seen": 737,
+        "pairs": 1793,
+        "triples": 5,
+        "refunds": 1793,
+        "cards": 61251,
+        "ult": 563,
+        "turns": 17839,
+        "rescues": 0,
+        "win": 453,
+        "draw": 0
+      },
+      "total": {
+        "n": 1920,
+        "better": 145,
+        "worse": 54,
+        "seen": 1463,
+        "pairs": 3574,
+        "triples": 11,
+        "refunds": 3574,
+        "cards": 99453,
+        "ult": 1121,
+        "turns": 28497,
+        "rescues": 0,
+        "win": 1127,
+        "draw": 0
+      },
+      "beginner": {
+        "n": 960,
+        "better": 95,
+        "worse": 34,
+        "seen": 842,
+        "pairs": 2225,
+        "triples": 7,
+        "refunds": 2225,
+        "cards": 56280,
+        "ult": 161,
+        "turns": 15844,
+        "rescues": 0,
+        "win": 432,
+        "draw": 0
+      },
+      "average": {
+        "n": 960,
+        "better": 50,
+        "worse": 20,
+        "seen": 621,
+        "pairs": 1349,
+        "triples": 4,
+        "refunds": 1349,
+        "cards": 43173,
+        "ult": 960,
+        "turns": 12653,
+        "rescues": 0,
+        "win": 695,
+        "draw": 0
+      }
+    }
+  },
+  "frequency": [
+    72,
+    23,
+    63,
+    52,
+    36,
+    74,
+    124,
+    58,
+    64,
+    88,
+    97,
+    150,
+    52,
+    124,
+    88,
+    104,
+    87,
+    20,
+    76,
+    45,
+    156,
+    124,
+    68,
+    53,
+    53,
+    42,
+    40,
+    40,
+    48,
+    106,
+    34,
+    266,
+    49,
+    89,
+    18,
+    65,
+    55,
+    63,
+    75,
+    123,
+    161,
+    92,
+    115,
+    104,
+    38,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    3
+  ],
+  "withCombo": [
+    47,
+    18,
+    53,
+    38,
+    27,
+    49,
+    79,
+    42,
+    50,
+    60,
+    59,
+    81,
+    34,
+    55,
+    61,
+    70,
+    68,
+    17,
+    54,
+    28,
+    74,
+    74,
+    44,
+    37,
+    39,
+    27,
+    33,
+    36,
+    42,
+    67,
+    31,
+    100,
+    37,
+    62,
+    18,
+    46,
+    47,
+    48,
+    51,
+    71,
+    87,
+    58,
+    77,
+    70,
+    35,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    3
+  ],
+  "changed": [],
+  "lineups": {
+    "aegis/aurora/chronos": {
+      "control": 13,
+      "wins": 14,
+      "pairs": 43,
+      "triples": 0
+    },
+    "aegis/aurora/elixir": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 39,
+      "triples": 0
+    },
+    "aegis/aurora/ember": {
+      "control": 8,
+      "wins": 8,
+      "pairs": 50,
+      "triples": 0
+    },
+    "aegis/aurora/hex": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 33,
+      "triples": 0
+    },
+    "aegis/aurora/nexus": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 40,
+      "triples": 0
+    },
+    "aegis/aurora/nox": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 30,
+      "triples": 0
+    },
+    "aegis/aurora/oracle": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 87,
+      "triples": 0
+    },
+    "aegis/aurora/volt": {
+      "control": 12,
+      "wins": 12,
+      "pairs": 32,
+      "triples": 0
+    },
+    "aegis/chronos/elixir": {
+      "control": 13,
+      "wins": 13,
+      "pairs": 23,
+      "triples": 0
+    },
+    "aegis/chronos/ember": {
+      "control": 8,
+      "wins": 9,
+      "pairs": 18,
+      "triples": 2
+    },
+    "aegis/chronos/hex": {
+      "control": 11,
+      "wins": 11,
+      "pairs": 23,
+      "triples": 0
+    },
+    "aegis/chronos/nexus": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 28,
+      "triples": 0
+    },
+    "aegis/chronos/nox": {
+      "control": 12,
+      "wins": 14,
+      "pairs": 34,
+      "triples": 0
+    },
+    "aegis/chronos/oracle": {
+      "control": 4,
+      "wins": 8,
+      "pairs": 40,
+      "triples": 2
+    },
+    "aegis/chronos/volt": {
+      "control": 14,
+      "wins": 15,
+      "pairs": 35,
+      "triples": 0
+    },
+    "aegis/elixir/ember": {
+      "control": 7,
+      "wins": 8,
+      "pairs": 36,
+      "triples": 0
+    },
+    "aegis/elixir/hex": {
+      "control": 9,
+      "wins": 8,
+      "pairs": 26,
+      "triples": 0
+    },
+    "aegis/elixir/nexus": {
+      "control": 8,
+      "wins": 8,
+      "pairs": 40,
+      "triples": 0
+    },
+    "aegis/elixir/nox": {
+      "control": 12,
+      "wins": 12,
+      "pairs": 39,
+      "triples": 0
+    },
+    "aegis/elixir/oracle": {
+      "control": 6,
+      "wins": 5,
+      "pairs": 53,
+      "triples": 0
+    },
+    "aegis/elixir/volt": {
+      "control": 12,
+      "wins": 12,
+      "pairs": 23,
+      "triples": 0
+    },
+    "aegis/ember/hex": {
+      "control": 3,
+      "wins": 3,
+      "pairs": 26,
+      "triples": 0
+    },
+    "aegis/ember/nexus": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 34,
+      "triples": 0
+    },
+    "aegis/ember/nox": {
+      "control": 11,
+      "wins": 11,
+      "pairs": 24,
+      "triples": 0
+    },
+    "aegis/ember/oracle": {
+      "control": 1,
+      "wins": 2,
+      "pairs": 52,
+      "triples": 0
+    },
+    "aegis/ember/volt": {
+      "control": 9,
+      "wins": 12,
+      "pairs": 40,
+      "triples": 0
+    },
+    "aegis/hex/nexus": {
+      "control": 9,
+      "wins": 9,
+      "pairs": 27,
+      "triples": 0
+    },
+    "aegis/hex/nox": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 24,
+      "triples": 0
+    },
+    "aegis/hex/oracle": {
+      "control": 3,
+      "wins": 4,
+      "pairs": 17,
+      "triples": 0
+    },
+    "aegis/hex/volt": {
+      "control": 11,
+      "wins": 13,
+      "pairs": 26,
+      "triples": 0
+    },
+    "aegis/nexus/nox": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 24,
+      "triples": 0
+    },
+    "aegis/nexus/oracle": {
+      "control": 4,
+      "wins": 6,
+      "pairs": 48,
+      "triples": 0
+    },
+    "aegis/nexus/volt": {
+      "control": 11,
+      "wins": 12,
+      "pairs": 31,
+      "triples": 0
+    },
+    "aegis/nox/oracle": {
+      "control": 7,
+      "wins": 9,
+      "pairs": 24,
+      "triples": 0
+    },
+    "aegis/nox/volt": {
+      "control": 10,
+      "wins": 12,
+      "pairs": 30,
+      "triples": 0
+    },
+    "aegis/oracle/volt": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 32,
+      "triples": 0
+    },
+    "aurora/chronos/elixir": {
+      "control": 12,
+      "wins": 15,
+      "pairs": 33,
+      "triples": 0
+    },
+    "aurora/chronos/ember": {
+      "control": 7,
+      "wins": 9,
+      "pairs": 30,
+      "triples": 0
+    },
+    "aurora/chronos/hex": {
+      "control": 12,
+      "wins": 12,
+      "pairs": 28,
+      "triples": 0
+    },
+    "aurora/chronos/nexus": {
+      "control": 13,
+      "wins": 14,
+      "pairs": 28,
+      "triples": 0
+    },
+    "aurora/chronos/nox": {
+      "control": 13,
+      "wins": 14,
+      "pairs": 26,
+      "triples": 0
+    },
+    "aurora/chronos/oracle": {
+      "control": 5,
+      "wins": 7,
+      "pairs": 44,
+      "triples": 0
+    },
+    "aurora/chronos/volt": {
+      "control": 13,
+      "wins": 14,
+      "pairs": 30,
+      "triples": 0
+    },
+    "aurora/elixir/ember": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 29,
+      "triples": 0
+    },
+    "aurora/elixir/hex": {
+      "control": 11,
+      "wins": 11,
+      "pairs": 15,
+      "triples": 0
+    },
+    "aurora/elixir/nexus": {
+      "control": 11,
+      "wins": 12,
+      "pairs": 32,
+      "triples": 2
+    },
+    "aurora/elixir/nox": {
+      "control": 12,
+      "wins": 11,
+      "pairs": 31,
+      "triples": 0
+    },
+    "aurora/elixir/oracle": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 67,
+      "triples": 0
+    },
+    "aurora/elixir/volt": {
+      "control": 12,
+      "wins": 14,
+      "pairs": 26,
+      "triples": 3
+    },
+    "aurora/ember/hex": {
+      "control": 4,
+      "wins": 6,
+      "pairs": 33,
+      "triples": 0
+    },
+    "aurora/ember/nexus": {
+      "control": 7,
+      "wins": 8,
+      "pairs": 59,
+      "triples": 0
+    },
+    "aurora/ember/nox": {
+      "control": 6,
+      "wins": 6,
+      "pairs": 28,
+      "triples": 0
+    },
+    "aurora/ember/oracle": {
+      "control": 3,
+      "wins": 3,
+      "pairs": 85,
+      "triples": 0
+    },
+    "aurora/ember/volt": {
+      "control": 10,
+      "wins": 14,
+      "pairs": 40,
+      "triples": 0
+    },
+    "aurora/hex/nexus": {
+      "control": 11,
+      "wins": 12,
+      "pairs": 32,
+      "triples": 0
+    },
+    "aurora/hex/nox": {
+      "control": 9,
+      "wins": 11,
+      "pairs": 29,
+      "triples": 0
+    },
+    "aurora/hex/oracle": {
+      "control": 4,
+      "wins": 5,
+      "pairs": 32,
+      "triples": 0
+    },
+    "aurora/hex/volt": {
+      "control": 10,
+      "wins": 13,
+      "pairs": 22,
+      "triples": 0
+    },
+    "aurora/nexus/nox": {
+      "control": 12,
+      "wins": 12,
+      "pairs": 41,
+      "triples": 2
+    },
+    "aurora/nexus/oracle": {
+      "control": 7,
+      "wins": 8,
+      "pairs": 94,
+      "triples": 0
+    },
+    "aurora/nexus/volt": {
+      "control": 12,
+      "wins": 14,
+      "pairs": 51,
+      "triples": 0
+    },
+    "aurora/nox/oracle": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 39,
+      "triples": 0
+    },
+    "aurora/nox/volt": {
+      "control": 13,
+      "wins": 15,
+      "pairs": 33,
+      "triples": 0
+    },
+    "aurora/oracle/volt": {
+      "control": 9,
+      "wins": 10,
+      "pairs": 49,
+      "triples": 0
+    },
+    "chronos/elixir/ember": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 11,
+      "triples": 0
+    },
+    "chronos/elixir/hex": {
+      "control": 9,
+      "wins": 11,
+      "pairs": 25,
+      "triples": 0
+    },
+    "chronos/elixir/nexus": {
+      "control": 14,
+      "wins": 14,
+      "pairs": 23,
+      "triples": 0
+    },
+    "chronos/elixir/nox": {
+      "control": 14,
+      "wins": 14,
+      "pairs": 27,
+      "triples": 0
+    },
+    "chronos/elixir/oracle": {
+      "control": 5,
+      "wins": 4,
+      "pairs": 19,
+      "triples": 0
+    },
+    "chronos/elixir/volt": {
+      "control": 13,
+      "wins": 14,
+      "pairs": 26,
+      "triples": 0
+    },
+    "chronos/ember/hex": {
+      "control": 1,
+      "wins": 1,
+      "pairs": 22,
+      "triples": 0
+    },
+    "chronos/ember/nexus": {
+      "control": 4,
+      "wins": 5,
+      "pairs": 22,
+      "triples": 0
+    },
+    "chronos/ember/nox": {
+      "control": 6,
+      "wins": 7,
+      "pairs": 12,
+      "triples": 0
+    },
+    "chronos/ember/oracle": {
+      "control": 1,
+      "wins": 1,
+      "pairs": 15,
+      "triples": 0
+    },
+    "chronos/ember/volt": {
+      "control": 7,
+      "wins": 10,
+      "pairs": 23,
+      "triples": 0
+    },
+    "chronos/hex/nexus": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 27,
+      "triples": 0
+    },
+    "chronos/hex/nox": {
+      "control": 9,
+      "wins": 6,
+      "pairs": 13,
+      "triples": 0
+    },
+    "chronos/hex/oracle": {
+      "control": 0,
+      "wins": 1,
+      "pairs": 8,
+      "triples": 0
+    },
+    "chronos/hex/volt": {
+      "control": 9,
+      "wins": 10,
+      "pairs": 24,
+      "triples": 0
+    },
+    "chronos/nexus/nox": {
+      "control": 9,
+      "wins": 9,
+      "pairs": 16,
+      "triples": 0
+    },
+    "chronos/nexus/oracle": {
+      "control": 2,
+      "wins": 6,
+      "pairs": 24,
+      "triples": 0
+    },
+    "chronos/nexus/volt": {
+      "control": 11,
+      "wins": 11,
+      "pairs": 37,
+      "triples": 0
+    },
+    "chronos/nox/oracle": {
+      "control": 4,
+      "wins": 5,
+      "pairs": 20,
+      "triples": 0
+    },
+    "chronos/nox/volt": {
+      "control": 14,
+      "wins": 16,
+      "pairs": 23,
+      "triples": 0
+    },
+    "chronos/oracle/volt": {
+      "control": 6,
+      "wins": 9,
+      "pairs": 25,
+      "triples": 0
+    },
+    "elixir/ember/hex": {
+      "control": 9,
+      "wins": 8,
+      "pairs": 15,
+      "triples": 0
+    },
+    "elixir/ember/nexus": {
+      "control": 12,
+      "wins": 11,
+      "pairs": 26,
+      "triples": 0
+    },
+    "elixir/ember/nox": {
+      "control": 13,
+      "wins": 14,
+      "pairs": 30,
+      "triples": 0
+    },
+    "elixir/ember/oracle": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 20,
+      "triples": 0
+    },
+    "elixir/ember/volt": {
+      "control": 14,
+      "wins": 14,
+      "pairs": 18,
+      "triples": 0
+    },
+    "elixir/hex/nexus": {
+      "control": 14,
+      "wins": 15,
+      "pairs": 19,
+      "triples": 0
+    },
+    "elixir/hex/nox": {
+      "control": 12,
+      "wins": 13,
+      "pairs": 24,
+      "triples": 0
+    },
+    "elixir/hex/oracle": {
+      "control": 8,
+      "wins": 8,
+      "pairs": 4,
+      "triples": 0
+    },
+    "elixir/hex/volt": {
+      "control": 14,
+      "wins": 13,
+      "pairs": 16,
+      "triples": 0
+    },
+    "elixir/nexus/nox": {
+      "control": 14,
+      "wins": 15,
+      "pairs": 15,
+      "triples": 0
+    },
+    "elixir/nexus/oracle": {
+      "control": 11,
+      "wins": 9,
+      "pairs": 22,
+      "triples": 0
+    },
+    "elixir/nexus/volt": {
+      "control": 15,
+      "wins": 15,
+      "pairs": 23,
+      "triples": 0
+    },
+    "elixir/nox/oracle": {
+      "control": 12,
+      "wins": 12,
+      "pairs": 22,
+      "triples": 0
+    },
+    "elixir/nox/volt": {
+      "control": 15,
+      "wins": 15,
+      "pairs": 24,
+      "triples": 0
+    },
+    "elixir/oracle/volt": {
+      "control": 9,
+      "wins": 12,
+      "pairs": 25,
+      "triples": 0
+    },
+    "ember/hex/nexus": {
+      "control": 1,
+      "wins": 1,
+      "pairs": 8,
+      "triples": 0
+    },
+    "ember/hex/nox": {
+      "control": 3,
+      "wins": 6,
+      "pairs": 18,
+      "triples": 0
+    },
+    "ember/hex/oracle": {
+      "control": 0,
+      "wins": 0,
+      "pairs": 16,
+      "triples": 0
+    },
+    "ember/hex/volt": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 25,
+      "triples": 0
+    },
+    "ember/nexus/nox": {
+      "control": 8,
+      "wins": 10,
+      "pairs": 20,
+      "triples": 0
+    },
+    "ember/nexus/oracle": {
+      "control": 0,
+      "wins": 1,
+      "pairs": 49,
+      "triples": 0
+    },
+    "ember/nexus/volt": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 58,
+      "triples": 0
+    },
+    "ember/nox/oracle": {
+      "control": 0,
+      "wins": 2,
+      "pairs": 27,
+      "triples": 0
+    },
+    "ember/nox/volt": {
+      "control": 10,
+      "wins": 11,
+      "pairs": 44,
+      "triples": 0
+    },
+    "ember/oracle/volt": {
+      "control": 4,
+      "wins": 6,
+      "pairs": 35,
+      "triples": 0
+    },
+    "hex/nexus/nox": {
+      "control": 10,
+      "wins": 10,
+      "pairs": 19,
+      "triples": 0
+    },
+    "hex/nexus/oracle": {
+      "control": 3,
+      "wins": 4,
+      "pairs": 27,
+      "triples": 0
+    },
+    "hex/nexus/volt": {
+      "control": 9,
+      "wins": 13,
+      "pairs": 31,
+      "triples": 0
+    },
+    "hex/nox/oracle": {
+      "control": 5,
+      "wins": 4,
+      "pairs": 20,
+      "triples": 0
+    },
+    "hex/nox/volt": {
+      "control": 11,
+      "wins": 11,
+      "pairs": 18,
+      "triples": 0
+    },
+    "hex/oracle/volt": {
+      "control": 5,
+      "wins": 6,
+      "pairs": 14,
+      "triples": 0
+    },
+    "nexus/nox/oracle": {
+      "control": 7,
+      "wins": 7,
+      "pairs": 13,
+      "triples": 0
+    },
+    "nexus/nox/volt": {
+      "control": 11,
+      "wins": 12,
+      "pairs": 25,
+      "triples": 0
+    },
+    "nexus/oracle/volt": {
+      "control": 5,
+      "wins": 8,
+      "pairs": 25,
+      "triples": 0
+    },
+    "nox/oracle/volt": {
+      "control": 9,
+      "wins": 8,
+      "pairs": 20,
+      "triples": 0
+    }
+  }
+}
