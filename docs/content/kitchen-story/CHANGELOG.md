@@ -1,0 +1,2 @@
+# C2 · Zmeny · 1. 1. 2027
+- KS1 · Panoráma a réžia štyroch návštev · room.mjs, KITCHEN_DESIGN.md

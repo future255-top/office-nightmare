@@ -1,0 +1,2 @@
+# C2 · Stav balíka · 1. 1. 2027
+- [x] KS1 · Panoráma a réžia štyroch návštev
