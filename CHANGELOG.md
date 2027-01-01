@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.1h · Sedem trás bez voliteľného zbierania
+
+- Na rozdaní 47 prešlo sedem kontrolných histórií cez desať bossov s povolenými opakovaniami. Pri Elixir sa všetkých 56 vetiev od Inboxu po finále zhodlo s prehratím potvrdených krokov cez B7.
+- [Kontrola](docs/AUDIT_21.md#b81h--sedem-trás-bez-voliteľného-zbierania) · Prešlo 109/109 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2f · Opakovanie Keepera a zranenia
 
 - Zo 233 prehier pomohla zmena taktiky na obrancu 147-krát, Elixir namiesto Ember 149-krát a Zastupovanie namiesto Záložnej kópie 188-krát. Rovnaké kroky zopakovali prehru vo všetkých prípadoch.

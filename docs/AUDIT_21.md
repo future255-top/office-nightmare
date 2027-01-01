@@ -2011,6 +2011,20 @@ V samostatnej záťažovej vzorke 1 000 rozdaní postúpilo po obmedzenej hre 20
 
 Prešlo 106/106 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.1h · Sedem trás bez voliteľného zbierania
+
+Na rozdaní 47 prešlo sedem kontrolných histórií cez desať bossov s povolenými opakovaniami. Pri Elixir sa všetkých 56 vetiev od Inboxu po finále zhodlo s prehratím potvrdených krokov cez B7.
+
+[Výpočet](simulations/b8-campaign/measure.mjs) · [Ťahy](simulations/b8-campaign/play.mjs) · [Prenos](simulations/b8-campaign/paths.mjs) · [Kontroly](simulations/b8-campaign/play.test.mjs)
+
+`node docs/simulations/b8-campaign/measure.mjs 0 1` vytvorí prvý vstup. Argumenty sú počiatočný index od nuly, počet a krok. Rozdania 1–50 a 10 001–10 050 sú prekrížené so siedmimi prvými záchranami. Každý vstup má samostatný výsledok. Kód `measure(seed,rescue,{trace:true})` vráti aj príkazy konkrétnych vetiev a záznam kontrolného postupu.
+
+Každý zo siedmich štýlov začína vlastnou Hydrou. Pri prvom neúspechu sa táto cesta zastaví. Osobitne ide priemerný hráč s najviac tromi pokusmi na Keepera a šiestimi na neskoršie súboje. Po prehre môže zmeniť taktiku alebo zostavu. Ak nepostúpi, ďalším bossom nepriradíme fiktívny výsledok. Z jeho potvrdených vstupov meriame aj šesť štýlov pri rovnakom tíme a siedmu alternatívu s iným poradím hrdinov podľa záchran. Pri nej osobitne značíme aj zmenu odmeny.
+
+Prvé dva boje používajú doterajšie stratégie. Od Inboxu začiatočník volí prvú akciu, útočník okamžité poškodenie a obranca záchranu HP. Priemerný kombinuje obe hľadiská. Skúsený a expert preveria aj nasledujúcu akciu pri dvoch alebo troch kandidátoch. Expert hodnotí budúce dávky a dlh. Ide o obmedzené modely, bez nahliadnutia do budúcej ruky. Pri výbere tímu používame pevné priority vrátane Zastupovania zo skúšok Keepera. Tieto merania nie sú nezávislým potvrdením voľby odmeny. Zatiaľ bez fragmentov a bez návštev výziev.
+
+Prešlo 109/109 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

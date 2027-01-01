@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.1h · Sedem trás bez voliteľného zbierania
+
+[Východisko 12fa0c32](https://github.com/future255-top/office-nightmare/commit/12fa0c325eefd4200c452f40d9e43647bfa67c69) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-campaign-12fa0c32) · [Audit](docs/AUDIT_21.md#b81h--sedem-trás-bez-voliteľného-zbierania)
+
+- Na rozdaní 47 prešlo sedem kontrolných histórií cez desať bossov s povolenými opakovaniami. Pri Elixir sa všetkých 56 vetiev od Inboxu po finále zhodlo s prehratím potvrdených krokov cez B7.
+- Prešlo 109/109 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2f · Opakovanie Keepera a zranenia
 
 [Východisko 43f7ef22](https://github.com/future255-top/office-nightmare/commit/43f7ef2260c424f8f228f72336c538d2108e4dcc) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-keeper-retries-43f7ef22) · [Audit](docs/AUDIT_21.md#b82f--opakovanie-keepera-a-zranenia)
