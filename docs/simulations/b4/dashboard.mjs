@@ -27,12 +27,12 @@ export function start(life) {
   return {turn: 1, life: [...life], boss, before: boss, crystals, ward: capacity(crystals)}
 }
 
-function validate({turn, life, openingLife = life, sh, before, boss, crystals, ward}) {
+function validate({turn, life, openingLife = life, sh, before, boss, crystals, ward}, maximum = dashboard.maxHp) {
   checkParty(life)
   checkParty(openingLife)
   if (sh !== undefined) checkParty(sh)
   if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || !points(before) ||
-      before < boss || before > dashboard.maxHp) throw new RangeError('Invalid turn or boss HP')
+      before < boss || before > maximum) throw new RangeError('Invalid turn or boss HP')
   if (!crystals || !keys.every(k => points(crystals[k]) && crystals[k] <= dashboard.crystalHp)) {
     throw new RangeError('Expected HP for both data crystals')
   }
@@ -74,7 +74,12 @@ function repairTarget(crystals) {
 }
 
 export function intent(state, effects = {}) {
-  validate(state)
+  return contractIntent(state, effects, dashboard.maxHp)
+}
+
+export function contractIntent(state, effects, maximum) {
+  if (!points(maximum) || !maximum) throw new RangeError('Invalid Dashboard maximum')
+  validate(state, maximum)
   const {turn, before, boss, life, openingLife = life, crystals, weak = false} = state
   const {redirect = null, weakPower = 3} = effects
   const living = slots.filter(i => life[i] > 0)

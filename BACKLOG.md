@@ -427,7 +427,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Prvá návšteva](docs/B11_KITCHEN.md) · úplné liečenie šiestich postáv, výbava, zmena zmluvy a najnižšia obťažnosť pre úspechy. Prešlo 420 náhľadov zostáv, 103 testov a tri pôvodné kontroly. Bez UI a nasadenia. Záloha `backup/v2-before-b117-9359823e`.
 
 - [x] **B11.7** Prvá kuchynka v jadre kampane, zostavy a zmena obťažnosti.
-- [ ] **B11.8a** Pripojiť prvú ruku, kryštály a avízo Dashboard Colossa po odchode z kuchynky.
+[Štvrtý boss](docs/B11_DASHBOARD.md) · 420 otvorení, 140 porovnaní rozdaní s modelom a 512 kontrol cieľa či obmeny. Prešlo 115 testov kampane a Inboxu, tri pôvodné kontroly, 300 regresií, oba katalógy aj kontrola závislostí s náhradami klienta. Ďalej B11.8b. Bez UI, mobilného testu a nasadenia. Záloha `backup/v2-before-b118a-3d793a48`.
+
+- [x] **B11.8a** Prvá ruka, kryštály a avízo Dashboard Colossa po odchode z kuchynky.
 - [ ] **B11.8b** Cielenie kariet, poškodenie kryštálov a odpovede štvrtého bossa.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.

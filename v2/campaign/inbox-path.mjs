@@ -9,7 +9,7 @@ import {recoverParty} from '../live/opening-recovery.mjs'
 // only to reconstruct the actual entry, including previously fallen heroes.
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const inFight=p=>['inboxOpening','inbox'].includes(p.phase)
-export const afterInbox=p=>['free3','room'].includes(p.phase)
+export const afterInbox=p=>['free3','room','dashboardOpening'].includes(p.phase)
 export function beforeInbox(p){
  if(!afterInbox(p))return p
  return {...p,phase:'inboxOpening',pool:p.keeperPool,rescued:p.rescued.slice(0,2),difficulty:p.run.difficulty}

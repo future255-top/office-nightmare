@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.8a · Dashboard Colossus po kuchynke
+
+[Štvrtý boss](docs/B11_DASHBOARD.md) · 420 otvorení, 140 porovnaní rozdaní s modelom a 512 kontrol cieľa či obmeny. Prešlo 115 testov kampane a Inboxu, tri pôvodné kontroly, 300 regresií, oba katalógy aj kontrola závislostí s náhradami klienta. Ďalej B11.8b. Bez UI, mobilného testu a nasadenia. Záloha `backup/v2-before-b118a-3d793a48`.
+
 ## 2027-01-01 · B11.2c · Voľba pomoci po prehre
 
 [Voliteľná pomoc](docs/B11_CONTRACTS.md) · Hydra a Keeper, 72 možností naprieč zmluvami, energia v oboch prvých ťahoch. Prešlo 110 testov, tri staršie kontroly a overenie oboch katalógov. Záloha `backup/v2-before-b112c-0fafc7c2`.

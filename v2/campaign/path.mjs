@@ -1,3 +1,4 @@
+export {dashboardEntry} from './dashboard-opening.mjs'
 import {validKitchen,extendsKitchen,proposeKitchen,visited} from './first-kitchen.mjs'
 export {kitchenTeams,kitchenState,previewKitchen} from './first-kitchen.mjs'
 import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from './inbox-path.mjs'
@@ -14,7 +15,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -216,7 +217,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -371,4 +372,10 @@ export function confirmRetry(storage,p,choice,onDegraded){
   if(!retryChoices(old)?.some(c=>JSON.stringify(c)===JSON.stringify(help)))return null
   return saveTurn(old,retryRun(old.run,old.pool,help))
  },onDegraded)
+}
+
+
+// Lock the last kitchen configuration before exposing the new deal.
+export function confirmDashboard(storage,p,onDegraded){
+ return commitDecision(storage,p,null,old=>old.phase==='room'?go(old,'dashboardOpening'):null,onDegraded)
 }

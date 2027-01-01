@@ -6,7 +6,7 @@ import {partyOptions} from '../../docs/simulations/b3-parties.mjs'
 import {recruit} from '../../docs/simulations/k29-injury.mjs'
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
-export const visited=p=>p.phase==='room'
+export const visited=p=>['room','dashboardOpening'].includes(p.phase)
 export function kitchenTeams(p){
  if(p.phase!=='room'||p.kitchen?.visit!==1)return []
  return partyOptions(routeIds(p),3).map(row=>row.members.slice())
@@ -20,7 +20,7 @@ function gear(book,available,inactive,team,changes,discoveries){
 
 // Replay the decisions starting with the contract used by the first
 // three bosses. A later increase cannot erase a previous easier visit.
-function readRoom(p){
+export function readRoom(p){
  const win=inboxVictory(p)
  if(!win||win.book.pending||win.book.stage!==3)throw Error('Chýba tretia výhra')
  const available=partyOptions(routeIds(p),3).map(row=>row.members)
