@@ -402,7 +402,11 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 - [x] **B11.4b** V3, účinky kariet prvých štyroch hrdinov, objavy a obnova v polovici ťahu.
 - [ ] **B11.4c** Zvyšné účinky s rozšírením zostáv. Prepojiť objavy s profilom a knihou pri integrácii.
-- [ ] **B11.5** Pripojiť odmeny a špecializácie. Zachovať zmenu špecializácie iba v kuchynke.
+[Odmeny a výbava](docs/B11_REWARDS.md) · 11 testov pravidiel vrátane 80 volieb a 15 záznamov výhier. Kontrola generovania prešla. Záloha `backup/v2-before-b115a-a6715e5f`.
+
+- [x] **B11.5a** Spoločné pravidlá odmien, výber 80 vetiev a výbava.
+- [ ] **B11.5b** Prepojiť prvé dve odmeny s novou kampaňou, uložením a prípravou trojice pre Inbox.
+- [ ] **B11.5c** Overiť bojové účinky vyšších stupňov v klientovi podľa dostupnosti hrdinov a návštev kuchynky.
 - [ ] **B11.6** Prepojiť druhú odmenu, zostavu a tretí súboj s Inbox Overlordom.
 - [ ] **B11.7** Pripojiť prvú kuchynku a zmenu zmluvy po tretej výhre.
 

@@ -1,15 +1,9 @@
 // Independent B9.1f reward ledger. Rebuild from confirmed victories and choices.
 // Existing B2 III prototypes and live saves deliberately stay untouched.
 import {cards,byId} from '../b2-cards.mjs'
-import {readFileSync} from 'node:fs'
+import rows from './mastery-data.mjs'
 const ids=new Set(cards.map(c=>c.heroId))
-const entries=readFileSync(new URL('SPECIALIZACIE.md',import.meta.url),'utf8')
- .split('\n').filter(l=>l.startsWith('| `')).map(l=>{
-  const [key,name,A,B]=l.split('|').slice(1,-1).map(x=>x.trim())
-  const card=cards.find(c=>c.key===key.slice(1,-1))
-  if(!card||card.name!==name||!A||!B||A===B)throw Error('Invalid mastery entry '+key)
-  return [card.id,Object.freeze({A,B})]
- })
+const entries=rows.map(([id,A,B])=>[id,Object.freeze({A,B})])
 const branches=new Map(entries)
 if(entries.length!==40||branches.size!==40)throw Error('Expected 40 distinct cards')
 export const pathsFor=id=>branches.get(id)

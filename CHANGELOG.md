@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.5a · Odmeny D5 a špecializácie
+
+[Odmeny a výbava](docs/B11_REWARDS.md) · 11 testov pravidiel vrátane 80 volieb a 15 záznamov výhier. Kontrola generovania prešla. Záloha `backup/v2-before-b115a-a6715e5f`.
+
 ## 2027-01-01 · B11.4b · V3 a účinky v prvých súbojoch
 
 [Účinky kombinácií](docs/B11_COMBOS.md) · 10 postupov pre prvé štyri postavy v riadených situáciách. Prešlo 45 testov vrátane ukladania a pôvodný test kampane. Ďalej odmeny D. Záloha `backup/v2-before-b114b-3942318c`.
