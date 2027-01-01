@@ -43,3 +43,13 @@ Pomoc D vychádza z pôvodnej potvrdenej zostavy. Pri nepárnom počte prehier s
 Prvý balíček si kvôli porovnaniu zachová rozdané karty v21. Pri opakovaní po prehre dostane nový deterministický vstup podľa čísla pokusu. Remíza a ochranná kópia obnovujú presný začiatok toho istého pokusu. Nasadený klient zostáva bez zmeny.
 
 `node --test v2/campaign/test-recovery.mjs` pokrýva 384 porovnaní výberu pomoci a 128 porovnaní obnovy s modelmi, päť prehier na každého bossa a zmluvu, remízu, poškodené kópie a obe výhry na rozdaní 47. Pri Home Office zostávalo v pôvodnej trojici po Hydre len 6 využiteľných bodov liečenia. Na prvý opakovaný pokus patrila energia. Osobitne sa testuje aj hranica 8.
+
+## B11.3a · Jedna dobrovoľná výmena pred Keeperom
+
+V súlade s [B10.4](simulations/b8-campaign/B10_OPTIONS.md) je výmena v skúšobnej vetve D5 zatiaľ len pred prvým pokusom proti Keeperovi. Opakovanie po prehre dostáva samostatnú pomoc D. Po prechode do fázy `keeper` treba najskôr uložiť pozíciu. Funkcia `openingHand(p)` v [path.mjs](../v2/campaign/path.mjs) poskytne iba päť dvojíc pozícia a kľúč aktívnej karty, bez označenia odporúčanej voľby.
+
+- `confirmOpening(storage, p, null)` ponechá karty. Pri celom čísle 0 až 4 nahradí príslušnú kartu prvou zo zásoby a odloženú presunie na spodok. Stav generátora ostane rovnaký. Začatie hry bez výmeny znamená ponechanie ruky.
+- Zobraziť výsledok až po úspešnom návrate novej pozície. Návratová hodnota `null` znamená, že sa výsledok nemá ukázať. Pri staršom stave použiť aktuálne uloženie. Zápis zahŕňa rozhodnutie aj nový začiatok súboja pre prípad remízy alebo obnovy. Pomoc po prehre neotvára ďalšiu výmenu.
+- `node --test v2/campaign/test-opening.mjs` overuje 3 zmluvy × 108 kombinácií výberu odmeny, trasy a zostavy × 6 volieb na rozdaní 47. Ide o 1 944 technických prípadov, bez merania úspešnosti hráčov. Ďalšie skúšky overujú poškodenie kópie, odmietnutý zápis, oneskorené potvrdenie, opakovanie, remízu a dokončenie druhého boja po výmene s načítaním po každom kroku.
+
+Prepojenie s ovládaním, používateľský test na telefóne a nasadenie ostávajú otvorené. Do schválenia vizuálnej práce nemeníme panel kariet.

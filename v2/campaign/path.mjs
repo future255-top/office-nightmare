@@ -1,4 +1,4 @@
-import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry} from '../live/combat.mjs'
+import {context,dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry} from '../live/combat.mjs'
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
 import {recoverParty} from '../live/opening-recovery.mjs'
 import {roster} from '../../docs/simulations/k29-injury.mjs'
@@ -29,6 +29,9 @@ function validClaim(c){
  return c.kind==='NEW'&&!byKey.get(c.key).starter&&byKey.get(c.replace)?.starter&&
   tradable(c.replace)&&prize.owner(c.key)===prize.owner(c.replace)
 }
+const slotIndex=i=>Number.isInteger(i)&&i>=0&&i<5
+const locked=run=>run?.exchange!==undefined
+const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  if(!p||p.v!==21||index(p.phase)<0||![p.route,p.rescued,p.claims,p.seen].every(Array.isArray))return false
  if(p.difficulty!==undefined&&(!known(p.difficulty)||p.lowest!==p.difficulty))return false
@@ -49,6 +52,10 @@ function valid(p){
   if(!Array.isArray(entry.hand)||entry.hand.length!==5||!Array.isArray(entry.pile)||entry.pile.length!==4)return false
   if(attempt?!['hp','card','energy'].includes(aid):aid!=='none')return false
   if(keeper&&!Array.isArray(p.pool))return false
+  if(locked(p.run)&&(!keeper||(p.run.exchange!==null&&!slotIndex(p.run.exchange))))return false
+  const deck=[...entry.hand,...entry.pile]
+  const ids=parties[p.run.team??0]
+  if(!ids||new Set(deck).size!==9||!ids.flatMap(prize.slotsFor).every(k=>deck.includes(k)))return false
  }
  if(!!s.b!==keeper||!Number.isInteger(s.boss)||s.boss<0||!health(s.life)||![s.hand,s.pile,s.discard,s.sh,s.fire].every(Array.isArray))return false
  const won=outcome(s)==='win'
@@ -98,6 +105,12 @@ export function saveTurn(p,run){
  if(run.edition!==p.edition||run.difficulty!==p.difficulty||p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
  if(p.edition&&run.attempt!==p.run.attempt&&
     (outcome(p.run.s)!=='loss'||run.attempt!==p.run.attempt+1))return p
+ if(p.edition&&stage===2){
+  // An old callback must not restore the hand from before the decision.
+  if(p.run.exchange===null&&!locked(run)&&!sameEntry(run))run={...run,exchange:null}
+  if(p.run.exchange!==run.exchange)return p
+  if(!locked(run)&&(!sameEntry(run)||run.attempt))run={...run,exchange:null}
+ }
  const result=outcome(run.s)
  // The board keeps its final animation. Persist a playable start instead,
  // even if the player closes the app before the retry button appears.
@@ -147,7 +160,8 @@ export function readSave(storage){
  if(copy&&safe){
   if((safe.campaignNo??0)>(copy.campaignNo??0))return safe
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&safe.run?.attempt>copy.run?.attempt)))return safe
+    (safe.phase===copy.phase&&(safe.run?.attempt>copy.run?.attempt||
+      (safe.run?.attempt===copy.run?.attempt&&locked(safe.run)&&!locked(copy.run))))))return safe
  }
  return copy||safe||readSlot(storage,'office-nightmares:14:campaign',migrate)
 }
@@ -158,7 +172,7 @@ function writeSlot(storage,key,value){
 function protect(storage,p,value){
  if(battle(p)){
   const old=readSlot(storage,safeCheckpoint)
-  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize&&old.run.attempt===p.run.attempt)return
+  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize&&old.run.attempt===p.run.attempt&&old.run.exchange===p.run.exchange)return
   // Reconstruct from the locked entry even on a first load halfway through
   // a legacy fight. A card played on turn one is already a paid action.
   const start={...p,run:replayEntry(p.run,p.pool)}
@@ -171,6 +185,12 @@ function protect(storage,p,value){
 }
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
+ if(p.edition&&['04a','keeper'].includes(p.phase)){
+  const old=readSave(storage)
+  if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
+    old.run?.attempt>p.run.attempt&&old.phase===p.phase||
+    locked(old.run)&&old.run.exchange!==p.run.exchange))return false
+ }
  let value
  // One atomic localStorage write commits the entire transition. A failed
  // primary must not advance any recovery copy or consume a pending reward.
@@ -180,6 +200,30 @@ export function writeSave(storage,p,onDegraded){
  try{protect(storage,p,value)}catch{degraded=true}
  if(degraded)onDegraded?.()
  return true
+}
+// The choice surface exposes only the five equipped cards. Keeping the hand
+// is explicit null. No replacement is returned until the primary write succeeds.
+export function openingHand(p){
+ if(p?.edition!=='D5'||p.phase!=='keeper'||p.run?.attempt!==0||locked(p.run)||
+    p.run.s.turn!==1||!sameEntry(p.run)||!ready(p))return null
+ const {a}=context(p.run)
+ return p.run.s.hand.map((k,slot)=>({slot,key:a.active(k)}))
+}
+export function confirmOpening(storage,p,slot,onDegraded){
+ if(slot!==null&&!slotIndex(slot))return null
+ const current=readSave(storage)
+ if(!openingHand(current)||!openingHand(p)||!sameRun(current,p)||
+    current.run.team!==p.run.team||current.run.prize!==p.run.prize||
+    JSON.stringify(current.run.entry)!==JSON.stringify(p.run.entry))return null
+ const s=structuredClone(current.run.s)
+ if(slot!==null){
+  const old=s.hand[slot]
+  s.hand[slot]=s.pile.shift()
+  s.pile.push(old)
+ }
+ const run={...current.run,exchange:slot,s,entry:structuredClone(s)}
+ const next={...current,run}
+ return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
  let deck=prize.slotsFor(i).map(key=>({key,rank:1}))

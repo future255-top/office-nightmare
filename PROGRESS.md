@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.3a · Výmena naslepo pred Keeperom
+
+[Výmena jednej karty](docs/B11_CONTRACTS.md) · 1 944 technických prípadov. Prešlo 30 testov B11 aj staršie skúšky kampane a obnovy. Nasledujú kombinácie B11.4. Bez zmeny UI alebo vydania. Záloha `backup/v2-before-b113-39d4c59c`.
+
 ## 2027-01-01 · B11.2b · Obnova a pomoc po prehre
 
 [Pomoc D a regenerácia](docs/B11_CONTRACTS.md) · 22 testov enginu, kontrola v14/v21 a 300 regresií simulátora prešli. Obe výhry na rozdaní 47 cez všetky zmluvy. Záloha `backup/v2-before-b112b-b88b0870`.

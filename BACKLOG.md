@@ -391,7 +391,14 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Pomoc D a regenerácia](docs/B11_CONTRACTS.md) · 22 testov enginu, kontrola v14/v21 a 300 regresií simulátora prešli. Obe výhry na rozdaní 47 cez všetky zmluvy. Záloha `backup/v2-before-b112b-b88b0870`.
 
 - [x] **B11.2b** Porovnať prechod Hydra → Keeper s D5, regeneráciu a pomoc pri opakovaní.
-- [ ] **B11.3** Pred sprístupnením výmeny karty otestovať dobrovoľnú voľbu v súkromnom teste. Pokračovať prepojením s treťou bitkou a prvou kuchynkou.
+[Výmena jednej karty](docs/B11_CONTRACTS.md) · 1 944 technických prípadov. Prešlo 30 testov B11 aj staršie skúšky kampane a obnovy. Nasledujú kombinácie B11.4. Bez zmeny UI alebo vydania. Záloha `backup/v2-before-b113-39d4c59c`.
+
+- [x] **B11.3a** Dobrovoľná výmena pred Keeperom v engine s uložením a obnovou rozhodnutia.
+- [ ] **B11.3b** Po schválení práce na rozhraní pripojiť voľbu k súkromnému klientovi a preveriť na telefóne s hráčom pred sprístupnením.
+- [ ] **B11.4** Preniesť do bojového enginu kombinácie a energiu V3 bez prenosu. Začať dostupnými kartami, overiť poradie a obnovu v polovici ťahu.
+- [ ] **B11.5** Pripojiť odmeny a špecializácie. Zachovať zmenu špecializácie iba v kuchynke.
+- [ ] **B11.6** Prepojiť druhú odmenu, zostavu a tretí súboj s Inbox Overlordom.
+- [ ] **B11.7** Pripojiť prvú kuchynku a zmenu zmluvy po tretej výhre.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 
