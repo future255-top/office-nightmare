@@ -4,7 +4,7 @@ const mapNames=names=>names.map(name=>name.toLowerCase())
 const unlocked=ids=>Object.fromEntries(ids.map(id=>[id,{discovered:true}]))
 // p is the candidate returned by the host. A failed write must never teach a new rule.
 // No board, deck order, move ID, target recommendation or future rescue leaves this adapter.
-export function liveContext({path,combat,rewards,inbox},storage,p,previous,meta){
+export function liveContext({path,combat,rewards,inbox,limits},storage,p,previous,meta){
  if(!p?.mastery||p.edition!=='D5'||!path.ready(p)||!same(path.readSave(storage),p)||
     !same(JSON.parse(storage.getItem(path.checkpoint)),p))return null
  const {run,seq,receipt}=meta
@@ -36,6 +36,8 @@ export function liveContext({path,combat,rewards,inbox},storage,p,previous,meta)
    facts.push('priceVisible','ending')
    if(s.fire.length)revealed.push('fire')
    if(s.loan)revealed.push('loan')
+   c.ultShort=!!limits&&!s.used&&s.charge===ctx.a.cap&&ctx.a.cap>0&&s.e<limits.cost&&
+    s.life.some((hp,i)=>hp>0&&ctx.a.eligible(s,i))
    if([0,1,2].some(i=>combat.usable(ctx,s,'!'+i)))facts.push('ultLegal')
    if(step==='keeper'){
     add('pairRules')

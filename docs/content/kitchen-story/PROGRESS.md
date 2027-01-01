@@ -36,3 +36,4 @@
 - KS35 · Adaptér potvrdených krokov kampane. Nasleduje KS36.
 - KS36 · Prvých tridsať minút podľa skutočného priebehu. Nasleduje KS37.
 - KS37 · Dôkazy problémov a pravidlá mlčania. Nasleduje KS38.
+- KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu. Nasleduje KS39.

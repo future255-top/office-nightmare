@@ -7,7 +7,8 @@ export const bd=file=>import(at('bd','docs/content/combat-dialogues/'+file+'.mjs
 export const mp=file=>import(at('mp','docs/content/meta-progression/'+file+'.mjs'))
 export const path=await main('v2/campaign/path.mjs'),combat=await main('v2/live/combat.mjs')
 export const rewards=await main('v2/campaign/opening-rewards.mjs'),inbox=await main('v2/campaign/inbox-opening.mjs')
-export const api={path,combat,rewards,inbox}
+const {limits}=await main('docs/simulations/b3-abilities.mjs')
+export const api={path,combat,rewards,inbox,limits}
 export const {contracts}=await main('v2/live/contracts.mjs')
 export const {rescuable}=await main('v2/campaign/catalog.mjs')
 export const {hydraSteps,keeperSteps}=await main('v2/live/replay.mjs')

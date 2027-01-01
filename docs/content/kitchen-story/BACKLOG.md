@@ -36,3 +36,4 @@
 - [x] KS35 · Adaptér potvrdených krokov kampane
 - [x] KS36 · Prvých tridsať minút podľa skutočného priebehu
 - [x] KS37 · Dôkazy problémov a pravidlá mlčania
+- [x] KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu

@@ -36,3 +36,4 @@
 - KS35 · Adaptér potvrdených krokov kampane · live-tutor.mjs, reference4.mjs, verify-live4.mjs, tutor.mjs
 - KS36 · Prvých tridsať minút podľa skutočného priebehu · first-half-hour.mjs, learning-map.mjs, tutor.mjs, live-tutor.mjs, verify-live4.mjs
 - KS37 · Dôkazy problémov a pravidlá mlčania · evidence4.mjs, continuation.test.mjs, tutor.mjs, live-tutor.mjs
+- KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu · priority4.mjs, verify-priority4.mjs, reference4.mjs, live-tutor.mjs

@@ -36,3 +36,4 @@
 - KS35 · Vstup a bod obnovy `7d88063ea6a2b245f6f86f4ad2300f8c60260637`. 21 priechodov B11.6a, odmietnutie nezapísaného kroku a samostatný objav dvojice.
 - KS36 · Vstup a bod obnovy `0e8202c5a0272c4f3a07f8adb5542276b14911b6`. Na 21 trasách sa zhoduje poradie s path.steps, scény bez prekrytia, prvá ruka a prvá odmena bez nútenej akcie.
 - KS37 · Vstup a bod obnovy `bfae315d53f3a7fc93a80ff93c225d15ddb73ade`. Test zámernej úspory, potvrdených otázok, rôznych ťahov, nedostatku energie a opakovanej prehry.
+- KS38 · Vstup a bod obnovy `2628458e662a44986f7e38eead66d0b8acd71ff9`. Reálny zásah z B11.6a v dialogueBridge BD29 s liveEvents a adaptive. Obnova všetkých piatich priorít bez prekrytia.
