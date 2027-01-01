@@ -11,3 +11,4 @@
 - [x] **BD9** Redakčná kontrola a odovzdanie
 - [x] **BD10** Audit stabilných replík
 - [x] **BD11** Potvrdené udalosti D5
+- [x] **BD12** Tri stratégie časovania

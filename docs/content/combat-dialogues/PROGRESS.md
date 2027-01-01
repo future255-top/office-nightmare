@@ -11,3 +11,4 @@
 - **BD9** Redakčná kontrola a odovzdanie · 16/16 testov, 3 600 syntetických priebehov, 1 189 rôznych replík a 45 dvojíc zhodných s KOMBA.md.
 - **BD10** Audit stabilných replík · 18 testov prešlo.
 - **BD11** Potvrdené udalosti D5 · 20 testov prešlo.
+- **BD12** Tri stratégie časovania · 22 testov prešlo.

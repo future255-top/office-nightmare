@@ -5,6 +5,7 @@ import {storyLines} from './story.mjs'
 import {pairLines} from './pairs.mjs'
 import {architectLines} from './architect.mjs'
 
+import {strategies,windowFor} from './timing.mjs'
 const VERSION='bd-sk-2'
 function freeze(x){
  if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}
@@ -18,6 +19,7 @@ for(const x of catalog){
  byEvent.get(x.event).push(x)
 }
 const priority={
+ narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
  defeated:120,powerUsed:115,phase:110,interrupted:108,secondMiss:107,support:105,
  retry:100,open:100,critical:94,denied:91,mechanic:89,protocolHit:88,repeatForecast:86,
  flaw:85,powerReady:84,ultimate:80,heavy:79,combo:77,blocked:72,firstHit:70,
@@ -133,6 +135,7 @@ export function startDialogue(options,history=[]){
  check(['story','free'].includes(mode)&&typeof tutorial==='boolean')
  check(Array.isArray(history)&&history.length<=memoryMax&&unique(history)&&history.every(x=>byId.has(x)))
  const config={boss,party:[...party],seed,attempt,mode,tutorial,battleId}
+ if(options.timing!==undefined){check(strategies.includes(options.timing));config.timing=options.timing}
  const initial=[...history]
  let s={phase:1,turn:0,seq:0,last:-2,bossCount:0,heroCount:0,alive:[...party],spoken:[],used:[],
   memory:[...history],usedPower:false,ended:false}
@@ -150,9 +153,10 @@ export function startDialogue(options,history=[]){
   check(alive.length>0||['draw','loss','quit'].includes(outcome))
   const changed=phase>s.phase
   const active=outcome==='active'
-  const allowed=active?events.filter(e=>e.type!=='defeated'):outcome==='win'?[{type:'defeated'}]:[]
+  const allowed=active?events.filter(e=>e.type!=='defeated'):outcome==='win'?[{type:'defeated'},...events.filter(e=>e.type==='narrow')]:[]
   const ctx={...config,...s,turn,phase,alive,changed}
-  const choice=!blocked&&turn-s.last>=2?select(ctx,allowed):null
+  const window=blocked?null:config.timing?windowFor(ctx,allowed):turn-s.last>=2?allowed:null
+  const choice=window?select(ctx,window):null
   const next={...s,turn,phase,seq,alive:[...alive],ended:!active}
   if(blocked)next.last=turn
   if(events.some(e=>e.type==='powerUsed'&&byEvent.get('powerUsed').some(x=>eligible(x,e,ctx))))next.usedPower=true
