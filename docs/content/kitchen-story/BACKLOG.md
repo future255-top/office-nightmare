@@ -43,3 +43,4 @@
 - [x] KS42 · Postupné odhaľovanie Architektovej minulosti
 - [x] KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37
 - [x] KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom
+- [x] KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37

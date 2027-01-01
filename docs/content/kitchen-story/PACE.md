@@ -1,5 +1,7 @@
 # Rozsah a tempo
 
+Pôvodný report KS19. Pre aktuálne počty po redakcii používaj [tempo KS45](PACE_4.md).
+
 Výpočet z [dátových modulov](pace.mjs). Počítajú sa skupiny písmen alebo číslic vo viditeľnom texte. Réžia, mená rečníkov, bojové hlášky, tutoriál, obsah externých dokumentov a opakované prehratie sú mimo súčtu. Časy sú v minútach pri 120, 180 a 240 slovách za minútu. Zahŕňajú iba čítanie.
 
 | Skupina | Položiek | Slov | 120 | 180 | 240 |
