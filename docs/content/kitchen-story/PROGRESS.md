@@ -9,3 +9,4 @@
 - KS8 · Regresie trás, uloženia, odmien a obsahu. Nasleduje KS9.
 - KS9 · Redakcia, kontrola kompatibility a odovzdanie C2. Pripravené na nezávislé prevzatie.
 - KS10 · Príbehová biblia a hranice poznania. Nasleduje KS11.
+- KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich. Nasleduje KS12.

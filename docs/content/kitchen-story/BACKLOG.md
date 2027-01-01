@@ -9,3 +9,4 @@
 - [x] KS8 · Regresie trás, uloženia, odmien a obsahu
 - [x] KS9 · Redakcia, kontrola kompatibility a odovzdanie C2
 - [x] KS10 · Príbehová biblia a hranice poznania
+- [x] KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich
