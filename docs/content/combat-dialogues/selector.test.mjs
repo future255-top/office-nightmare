@@ -86,3 +86,13 @@ test('BD8 · special exchanges never cross into free play or wrong action',()=>{
   assert.deepEqual(run.advance(frame(1,'',{alive,events:[e]})),[])
  }
 })
+test('BD9 · both Architect transitions can speak in the same attempt across a save',()=>{
+ const run=startDialogue({...base,boss:'architect'})
+ run.advance(frame(1,'open'))
+ const second=run.advance(frame(2,'phase',{turn:3,phase:2}))
+ assert.match(second[0].id,/\.phase\./)
+ const resumed=restoreDialogue(JSON.parse(JSON.stringify(run.save())),'b')
+ const third=resumed.advance(frame(3,'phase',{turn:5,phase:3}))
+ assert.match(third[0]?.id??'',/^a\.3\.phase\./)
+ assert.deepEqual(resumed.advance(frame(4,'phase',{turn:7,phase:3})),[])
+})

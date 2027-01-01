@@ -79,8 +79,9 @@ export function trials(){
      reached.add(group.id)
      assert.ok(!group.phase||group.phase===f.phase)
      assert.ok(!group.boss||group.boss===boss)
-     assert.ok(!situations.has(group.event+group.kind))
-     situations.add(group.event+group.kind)
+     const key=group.event+group.kind+(group.event==='phase'?f.phase:'')
+     assert.ok(!situations.has(key))
+     situations.add(key)
      if(group.kind==='pair')p++
      if(group.kind==='story')assert.equal(config.mode,'story')
     }

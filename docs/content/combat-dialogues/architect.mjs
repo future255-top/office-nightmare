@@ -18,22 +18,22 @@ Kto nechal tie druhé dvere pootvorené?|Za druhými dverami už nebudem čakať
 Zopakujem to. Tentoraz dávajte pozor.|Ponechávam presne ten istý odhad.|Nebudem meniť správnu predpoveď.
 Dvakrát ste porušili rovnaký predpoklad!|Aj druhé meranie ste mi znehodnotili.|Prečo sa zase správate inak?
 Odstráňte tú prekážku z merania!|Váš štít mi zadržiava výsledok.|Dosť bolo schovávania za kolegov.
-Kto vám dovolil radiť sa medzi sebou?|Rozdelil som vám prácu jednotlivo!|Vaša dohoda mi narúša poradie.
+Konzultácie som vám predsa zakázal!|Rozdelil som vám prácu jednotlivo!|Vaša dohoda mi narúša poradie.
 `)
 phaseLines(3,['phase','support','charge','interrupted','protocolHit','critical'],`
 Na mojom zozname ste stále traja.|Ďalšie mená sem nepatria!|Zavrite tie dvere. Všetky!
 Tú pomoc som nikomu neschválil!|Kto sa pripojil spoza môjho stola?|Prestaňte prijímať cudzie podklady!
-Posledný protokol zaradí všetko na miesto.|Počas výpočtu sa už nikto nehýbte.|Tento postup sa nedá spochybniť.
+Posledný protokol obnoví poriadok.|Počas výpočtu sa už nikto nehýbte.|Tento postup sa nedá spochybniť.
 Protokol musí bežať. Veď som ho spustil!|To prerušenie sa nestalo.|Vráťte mi ten okamih pred výpadkom!
 Vidíte? Protokol má stále pravdu!|Takto to malo dopadnúť od začiatku.|Konečne poslúchate môj výpočet.
-Tie čísla tam pred chvíľou neboli.|Nepozerajte sa na ten údaj!|To obrazovka. Určite je to obrazovka.
+Tie čísla tam pred chvíľou neboli.|Nepozerajte sa na ten údaj!|Za to môže obrazovka. Určite!
 `)
 // Support comes from a confirmed reserve effect. No absent hero speaks.
 for(const [ally,text] of Object.entries({
  chronos:'Kto pustil Chronosa k môjmu rozpisu?',
  aegis:'Aegis predsa v tejto trojici chýba!',
  ember:'Aj spoza dverí mi Ember zasahuje do práce?',
- elixir:'S pomocou od Elixir som nerátal. Nemal som prečo!',
+ elixir:'Elixir? Jej pomoc som predsa zamietol!',
  oracle:'Oracle nemá právo dopĺňať moje odhady.',
  hex:'Hex mi zase píše na okraj!',
  aurora:'Nech Aurora prestane osvetľovať tie údaje!',

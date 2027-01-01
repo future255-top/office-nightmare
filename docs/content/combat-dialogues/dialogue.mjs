@@ -5,7 +5,7 @@ import {storyLines} from './story.mjs'
 import {pairLines} from './pairs.mjs'
 import {architectLines} from './architect.mjs'
 
-const VERSION='bd-sk-1'
+const VERSION='bd-sk-2'
 function freeze(x){
  if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}
  return x
@@ -93,7 +93,8 @@ function select(ctx,events){
  const heroLeft=(tutorial?1:2)-heroCount
  const picks=[]
  for(const e of events){
-  if(used.includes(e.type))continue
+  const occurrence=e.type==='phase'?'phase/'+ctx.phase:e.type
+  if(used.includes(occurrence))continue
   const types=[e.type]
   if(buddy[e.type])types.push(buddy[e.type])
   if(e.type==='defeated')types.push('victory')
@@ -103,7 +104,7 @@ function select(ctx,events){
   const rank=priority[e.type]
   const offer=(score,...items)=>{
    const groups=items.filter(Boolean)
-   if(groups.length)picks.push({score,groups,event:e.type})
+   if(groups.length)picks.push({score,groups,event:occurrence})
   }
   if(bossLeft&&heroLeft&&!tutorial){
    const story=pick('story')
@@ -145,7 +146,7 @@ export function startDialogue(options,history=[]){
   check(Number.isInteger(phase)&&phase>=s.phase&&phase<=phases(boss))
   check(Array.isArray(alive)&&unique(alive)&&alive.every(x=>s.alive.includes(x)))
   check(['active','win','loss','draw','quit'].includes(outcome)&&typeof blocked==='boolean')
-  check(Array.isArray(events)&&events.every(e=>e&&Object.hasOwn(priority,e.type)))
+  check(Array.isArray(events)&&events.every(e=>e&&typeof e.type==='string'&&Object.hasOwn(priority,e.type)))
   check(alive.length>0||['draw','loss','quit'].includes(outcome))
   const changed=phase>s.phase
   const active=outcome==='active'

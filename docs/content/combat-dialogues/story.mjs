@@ -12,11 +12,11 @@ function story(boss,source){
  })
 }
 story('auditor',`
-Kto vás splnomocnil nahliadnuť do protokolu?|Dátum na ňom. Prišla som ho skontrolovať.
-Od brány nesiem vaše obvinenie.|Potom už poznáte číslo konania.
+Kto vás splnomocnil nahliadnuť do protokolu?|Mám tu predvolanie na včerajšok.
+Pri bráne mi doručili vaše obvinenie.|Potom už poznáte číslo konania.
 Dátum účinnosti nájdete dole.|Výborne. Priestupok je o deň starší.
 Ako sa porušuje budúca smernica?|Predbežne. Kým ju schválime.
-Námietku prijímam len podľa platného znenia.|Práve tam je moja právna medzera.
+Námietku prijímam len podľa platného znenia.|Tam som našla právnu medzeru.
 Nechali ste voľné miesto medzi odsekmi.|Na tom chcete postaviť obhajobu?
 Túto položku musím stiahnuť.|Vidíte? Aj medzera má právnu váhu.
 Právna medzera zabrala. Škrtajte.|Zmenu zaznamenám do prílohy.
@@ -33,7 +33,7 @@ Prečo tu chýba celé oddelenie?|Kazilo nám cieľový priemer.
 Na čo vám bude to svetlo?|Pozriem sa, čo drží váš štít.
 Svetlo pravdy mám pripravené.|Na moje výsledky už svieti zelená.
 Kam zmizla ochrana za splnený plán?|Rozplynula sa, keď som ukázala celý výkaz.
-Svetlo pravdy odkrylo všetkých. Štít je preč.|Také osvetlenie skresľuje výkon!
+Svetlo pravdy vám vzalo štít za výkon.|Také osvetlenie skresľuje výkon!
 Teraz budem hodnotiť aj hraničné prípady.|Dobre. Za každým je človek.
 Vidím, ako tlačíte na výsledok.|Na konci obdobia je to bežné.
 Tie chýbajúce mená vo výkaze nenájdete.|Potom pôjdeme po pôvodných dátach.
@@ -42,13 +42,13 @@ Už viem, koho ste vynechali.|Pôvodné tabuľky má archív.
 story('replica',`
 Ktorý záznam si vyberieš?|Ten, čo sa nehýbe.
 Dva originály. Rovnaká sekunda.|Mám výborné načasovanie, však?
-Vidíš medzi nimi rozdiel?|Jeden dýcha podľa mňa.
+Vidíš medzi nimi rozdiel?|Jeden po mne opakuje aj nádych.
 Keď sa pohnem, prepíšeš ho.|Len dolaďujem podobnosť.
 Čo teraz urobíš?|Počkám, kým začneš hádať.
 Originál už viem odhaliť.|Aspoň mi ukáž postup.
 Prečo sa kópia zastavila?|Ukázala som na originál.
 Tento cyklus končí bez kópie.|Ani náčrt mi nezostal?
-Zvládnem sledovať aj dva pohyby.|Začni vlastným.
+Zvládnem sledovať aj dva pohyby.|Začni tým svojím.
 Pridávaš ďalšiu predlohu?|Na duet potrebujem dvoch.
 Ostal ti pravý záznam. Čo s ním?|Pozriem sa na prístup.
 Jediný originál. Prístup má Architekt.|Mne dovolil iba kopírovať.
@@ -60,8 +60,8 @@ Chybu smie hlásiť iba vlastník.|A overuje ju ten istý človek?
 Komu pošlem námietku proti vlastníkovi?|Vlastníkovi. Tak znie postup.
 K tej karte už prístup nemáte.|Ešte preverím jednu cestu späť.
 Môžem obnoviť spojenie so zadržanou kartou.|Taký prístup je neoprávnený.
-Ako sa karta vrátila do ruky?|Zrušila som zámok na pôvodnom spojení.
-Karta je späť. Zámok povolil.|Toto obídenie zaradím do hlásenia.
+Ako sa karta vrátila do ruky?|Odomkla som prístup k vrchnej karte.
+Karta je späť. Zámok povolil.|Tento incident budem hlásiť.
 Sprísňujem pravidlá pre celú skupinu.|Tak za skupinu podávam spoločnú námietku.
 Stále všetko schvaľuje rovnaký účet?|Výhradné práva zostávajú v platnosti.
 O tomto prístupe rozhodoval Architekt.|Ďakujem. Už vieme, komu položiť otázku.

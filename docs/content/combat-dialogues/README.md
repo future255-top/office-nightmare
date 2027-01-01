@@ -3,3 +3,25 @@
 Samostatný slovenský obsah pre mobilné bubliny. Východisko [88bcfe0f](https://github.com/future255-top/office-nightmare/commit/88bcfe0fae04208f1e2872b8d876f2eaf83e0cd9). Bez zápisu do hry, profilu alebo bojového generátora náhody.
 
 Poradie určuje [D4](../../simulations/b8-campaign/D4.md), účinky [D5](../../simulations/b8-campaign/D5.md) a hranice príbehu [rozhodnutia](../../ROZHODNUTIA_2.0.md). Hlasy vychádzajú z [diskusie](../../simulations/b8-campaign/DISKUSIA.md#osobnosti) a [útokov](../../simulations/b8-campaign/UTOKY_PRIBEH.md). Profily v PERSONALITIES.md sú réžia prejavu. Nepridávajú postavám schopnosti.
+
+## Obsah
+
+| Súbor | Rozsah | Repliky |
+|---|---|---:|
+| [bosses.mjs](bosses.mjs) | 15 bossov × 13 situácií × 3 varianty | 585 |
+| [heroes.mjs](heroes.mjs) | 10 hrdinov × 9 situácií × 3 varianty | 270 |
+| [pairs.mjs](pairs.mjs) | 45 dvojíc × 2 rozhovory × 2 hlasy | 180 |
+| [story.mjs](story.mjs) | 4 príbehové väzby × 12 výmen × 2 hlasy | 96 |
+| [architect.mjs](architect.mjs) | Ďalšie repliky pre tri fázy, 15 + 15 + 28 | 58 |
+| **Spolu** | **1 051 záznamov vrátane 138 rozhovorov** | **1 189** |
+
+Jedna replika patrí jednému rečníkovi. Dvojhlasná výmena tvorí jeden záznam. Katalóg je dostupný cez pomenovaný export `catalog` z [dialogue.mjs](dialogue.mjs).
+
+## Použitie
+
+- [Profily a hranice humoru](PERSONALITIES.md)
+- [Príklad, vstupy, ID a obnova](INTEGRATION.md)
+- [Výsledky, frekvencie a obmedzenia testu](TEST_REPORT.md)
+- [Odovzdanie hlavnému agentovi](HANDOFF.md)
+
+Z koreňa repozitára spusti `node --test docs/content/combat-dialogues/*.test.mjs`. Testy potrebujú len Node.js.

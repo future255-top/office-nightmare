@@ -8,3 +8,4 @@
 - [x] **BD6** Architekt
 - [x] **BD7** Výber dialógov
 - [x] **BD8** Automatické overenie
+- [x] **BD9** Redakčná kontrola a odovzdanie

@@ -53,7 +53,7 @@ test('BD8 · complete unordered pairs with both speaking orders and one combo di
   assert.deepEqual(ps[1].lines.map(l=>l.speaker),[ps[0].last,ps[0].first])
  }
 })
-test('BD8 · every combo and story pair can speak under valid conditions',()=>{
+test('BD8 · every combo pair can speak under valid conditions',()=>{
  for(const p of pairLines.filter(x=>x.id.endsWith('.1'))){
   const {first,last,combo}=p,party=[first,last,heroes.find(h=>h!==first&&h!==last)]
   const seen=new Set()
@@ -103,4 +103,12 @@ test('BD8 · every authored variant has a reachable trigger',()=>{
   assert.ok(seen.has(g.id),g.id)
  }
  assert.equal(seen.size,catalog.length)
+})
+test('BD9 · compact mobile copy without placeholders or missing punctuation',()=>{
+ for(const {text,id} of all){
+  const words=text.split(/\s+/).length
+  assert.ok(words>=3&&words<=14&&text.length<=64,id)
+  assert.match(text,/[.!?…]$/u,id)
+  assert.doesNotMatch(text,/\s{2}|[{}<>]|TODO|TBD|\s[,.!?]/u,id)
+ }
 })
