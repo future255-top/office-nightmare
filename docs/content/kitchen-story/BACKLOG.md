@@ -45,3 +45,4 @@
 - [x] KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom
 - [x] KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37
 - [x] KS46 · Slovenské názvy a ochrana voliteľných odhalení
+- [x] KS47 · Záverečná regresia a odovzdanie KS34 až KS47

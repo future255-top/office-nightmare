@@ -25,6 +25,18 @@ export function deliver(last,c,{voice,packet,critical=false,emotion=false,reward
 export function closeLesson(s,skip=false){
  return s.owner==='tutor'?{...s,state:dismiss(s.state,skip),owner:null}:s
 }
+// A confirmed opening is an observation, even if the first player command ends turn one.
+export function openingPacket(c,run){
+ if(c.source!=='commit'||!['hydra','keeper'].includes(c.step)||c.turn!==1||
+    c.features.keeperSwap||c.result!=='active'||run.s.turn!==1||run.s.b+1!==c.stage||
+    JSON.stringify(run.s)!==JSON.stringify(run.entry))return null
+ const s=run.s
+ const board={maxBoss:s.boss,boss:s.boss,ward:s.ward,team:c.team.map((id,i)=>({
+  id,hp:s.life[i],max:run.max[i],shield:s.sh[i]
+ }))}
+ return {source:'commit',model:c.stage,battleId:c.battle,turn:1,seq:1,phase:1,
+  outcome:c.result,steps:[{confirmed:true,action:'open',before:board,after:board}]}
+}
 // Build BD29's public packet from a receipt, without forwarding combat internals.
 export function speechPacket(c,receipt,{seq,phase,previousPhase,maximum,health}){
  if(c.source!=='commit'||!['hydra','keeper'].includes(c.step)||!receipt||!c.team||!c.battle)return null

@@ -9,7 +9,7 @@ export function liveContext({path,combat,rewards,inbox,limits},storage,p,previou
     !same(JSON.parse(storage.getItem(path.checkpoint)),p))return null
  const {run,seq,receipt}=meta
  if(!run||!Number.isSafeInteger(seq)||seq<1)throw Error('revision')
- if(previous&&previous.campaign!==p.campaignNo)throw Error('campaign')
+ if(previous&&(previous.run!==run||previous.campaign!==p.campaignNo))throw Error('campaign')
  const step=p.phase,wins=p.rescued.length,stage=path.index(step)>=path.index('done')?3:path.index(step)>=path.index('04a')?2:1
  const fighting=['hydra','keeper'].includes(step),r=p.run
  const facts=[],events=[],revealed=[],observedLive=[]
@@ -34,6 +34,7 @@ export function liveContext({path,combat,rewards,inbox,limits},storage,p,previou
    if(intent.target.length>1)facts.push('targets')
    if(!s.e)facts.push('noEnergy')
    facts.push('priceVisible','ending')
+   if(s.charge>0&&!s.used)revealed.push('charge')
    if(s.fire.length)revealed.push('fire')
    if(s.loan)revealed.push('loan')
    c.ultShort=!!limits&&!s.used&&s.charge===ctx.a.cap&&ctx.a.cap>0&&s.e<limits.cost&&

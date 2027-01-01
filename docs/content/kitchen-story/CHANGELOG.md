@@ -45,3 +45,4 @@
 - KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom · LOADING_AUDIT.md, loading-guide.mjs, loading4.mjs, verify-tips4.mjs
 - KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37 · pace4.mjs, PACE_4.md, PACE.md
 - KS46 · Slovenské názvy a ochrana voliteľných odhalení · learning-map.mjs, card-guide.mjs, talks.mjs, loss-guide.mjs, stories.mjs, more-tips.mjs, story.test.mjs, verify-language4.mjs, PACE_4.md, clues4.mjs, continuation.test.mjs, STORY_AUDIT_4.md
+- KS47 · Záverečná regresia a odovzdanie KS34 až KS47 · HANDOFF_4.md, INTEGRATION_4.md, TEST_REPORT_4.md, README.md, CURRENT_STATE.md, live-tutor.mjs, priority4.mjs, verify-live4.mjs

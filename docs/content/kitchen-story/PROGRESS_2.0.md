@@ -45,3 +45,4 @@
 - KS44 · Vstup a bod obnovy `3e451f3996e1362aeb44c3fbbb35a74ecf6eb1b3`. Dva cykly 150 + 150 textov, 16 275 čiastkových výberov podľa etapy, obnova, staré a predčasné udalosti.
 - KS45 · Vstup a bod obnovy `bcd3cc6dbf9b7f912b3938c81712e08ff0741b19`. Tri rýchlosti, výpočet D5 bez dvojitého započítania opakovaní, kontrola zalomenia a referencií.
 - KS46 · Vstup a bod obnovy `e86c445977340c62f32017852aabb8fd28165ccb`. Kontrola dĺžok a zdvojených viet, terminológie a súkromia. Čas čítania prepočítaný po redakcii.
+- KS47 · Vstup a bod obnovy `86315c58f3af5bf54733d84493762fc34a84eea6`. 63/63 testov KS a 63/63 pôvodných testov B11. Všetkých 21 priechodov s BD29, obnova, výmena a okamžité ukončenie prvého ťahu.
