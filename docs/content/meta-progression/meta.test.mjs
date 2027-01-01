@@ -78,3 +78,41 @@ test('MP5 · archive, 120 teams, foreign cards and branches',()=>{
  for(const item of [{id:'bad',tier:'I'},{id:'aegis-sklad',tier:'I'},{id:'chrono-rez',tier:'III'},setup.deck[1],null])
    assert.throws(()=>openFight(all,{...setup,deck:[item,...setup.deck.slice(1)]}))
 })
+import {prepare,judge,challenges} from './challenges.mjs'
+import {fullHP} from './battle.mjs'
+const witness=['chrono-rez','chrono-prepocet','chrono-uzavierka','ember-pretazenie','ember-odchylka','ember-makro','hex-zapis-do-knihy','hex-puta','hex-dodatok']
+function result(s){
+ const hp=fullHP(s.team)
+ return {outcome:'win',turns:5,start:hp,hp,energy:[5,5,5,5,5],plays:[],ults:[],combos:[],healing:0,penalties:0,finish:'other',breaks:[]}
+}
+test('MP6 · all challenge predicates with synthetic observations',()=>{
+ assert.ok(unique(challenges.map(c=>c.id))&&unique(challenges.map(c=>c.name)))
+ assert.deepEqual(Object.values(Object.groupBy(challenges,c=>c.group)).map(a=>a.length),[15,10,10,5])
+ for(const c of challenges){
+   let team=[...new Set([c.hero||'chronos','chronos','aegis','ember'])].slice(0,3)
+   const extra=c.modifier!=='base'&&!c.hero
+   if(extra)team=['chronos','ember','hex']
+   const deck=extra?witness.map(id=>({id,tier:'III',branch:'A'})):defaultDeck(team)
+   const s=prepare(all,c.id,{team,deck,boss:c.boss||'hydra',difficulty:'Nadčasy'})
+   const r=result(s)
+   r.start=s.start
+   if(s.energyOverride)r.energy.fill(3)
+   r.breaks=s.boss==='Admin'?['access']:s.boss==='Firewall'?['attack']:[]
+   if(c.rule.metric==='casters')r.ults=team
+   if(c.rule.metric==='combos'){
+     const ids=[2,5,20,62,64].slice(0,c.rule.target)
+     ids.forEach((id,i)=>{
+       r.plays.push(...recipes[id-1].cards.map(id=>({id,turn:i+1})))
+       r.combos.push({id,turn:i+1})
+     })
+   }else r.plays=deck.map(({id},i)=>({id,turn:[1,1,2,1,2,3,1,3,3][i]})).sort((a,b)=>a.turn-b.turn)
+   assert.ok(judge(all,c.id,s,r).success,c.name)
+   assert.ok(!judge(all,c.id,s,{...r,outcome:'loss'}).success)
+   if(c.boss)assert.throws(()=>prepare(all,c.id,{...s,boss:c.boss==='hydra'?'keeper':'hydra'}))
+   if(c.hero)assert.throws(()=>prepare(all,c.id,{...s,team:heroes.filter(x=>x.id!==c.hero).slice(0,3).map(x=>x.id),deck:defaultDeck(heroes.filter(x=>x.id!==c.hero).slice(0,3).map(x=>x.id))}))
+ }
+ assert.throws(()=>prepare(all,'CH-28',setup))
+ assert.ok(!judge(all,'CH-09',setup,{...result(setup),penalties:1}).success)
+ assert.ok(!judge(all,'CH-27',setup,result(setup)).success)
+ assert.ok(!judge(all,'CH-30',setup,result(setup)).success)
+})

@@ -5,3 +5,4 @@
 - [x] MP3 · Spis 04 a sprístupnenie Pôvodu Architekta
 - [x] MP4 · Tridsať interakcií v šiestich prostrediach
 - [x] MP5 · Archív po titulkoch a kontrola voľného súboja
+- [x] MP6 · Štyridsať výziev a kontrola výsledkov
