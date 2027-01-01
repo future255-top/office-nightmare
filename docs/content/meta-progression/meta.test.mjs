@@ -60,3 +60,21 @@ test('MP4 · thirty sequences, one effect per visit',()=>{
    assert.equal(e.steps.map(enterView('kitchen')).at(-1),null)
  }
 })
+import {openFight,defaultDeck,legalDeck,possible,archive} from './archive.mjs'
+const all={credits:true,defeated:bosses.map(x=>x.id)},team=['chronos','aegis','ember']
+const setup={team,boss:'auditor',difficulty:'Home Office',deck:defaultDeck(team)}
+test('MP5 · archive, 120 teams, foreign cards and branches',()=>{
+ assert.equal(archive({...all,credits:false}),null)
+ assert.throws(()=>openFight({...all,defeated:['hydra']},setup))
+ let n=0
+ for(const a of heroes)for(const b of heroes)for(const c of heroes)if(a.id<b.id&&b.id<c.id){
+   const team=[a.id,b.id,c.id]
+   for(const difficulty of archive(all).difficulties)
+     for(const boss of all.defeated)openFight(all,{team,boss,difficulty,deck:defaultDeck(team,'III','B')})
+   n++
+ }
+ assert.equal(n,120)
+ assert.ok(!legalDeck(['aegis','aegis','ember'],setup.deck))
+ for(const item of [{id:'bad',tier:'I'},{id:'aegis-sklad',tier:'I'},{id:'chrono-rez',tier:'III'},setup.deck[1],null])
+   assert.throws(()=>openFight(all,{...setup,deck:[item,...setup.deck.slice(1)]}))
+})
