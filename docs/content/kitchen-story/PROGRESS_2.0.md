@@ -3,3 +3,4 @@
 - KS2 · Vstup a bod obnovy `e312e7c09f3570e56d9b65285d2f96a8a491b165`. 48 replík, rastúce časy, réžia a oprávnené obsadenie pri každej návšteve.
 - KS3 · Vstup a bod obnovy `e4a7bc78f9f33db110d83540f802f198b9cda912`. 40 kapitol, 200 replík. Overené poradie, hovoriaci a prítomnosť partnerov.
 - KS4 · Vstup a bod obnovy `5b82bb96fdae39932dcdda54573119ecf06f5774`. 120 unikátnych uzlov. Pre každú dvojicu hrdina a návšteva tri otázky s odpoveďou.
+- KS5 · Vstup a bod obnovy `b090f9cf774955d713f07f691315dc0ea5daf486`. 52 rozhovorov so 155 replikami. Overené počty replík, obsadenie a dostupnosť stálej trojice pri skorých návštevách.

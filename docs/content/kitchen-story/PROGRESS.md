@@ -3,3 +3,4 @@
 - KS2 · Štyri vstupné scény s časovaním a prechodom. Nasleduje KS3.
 - KS3 · Desať osobných oblúkov a väzby na epilógy. Nasleduje KS4.
 - KS4 · Dobrovoľné rozhovory pri všetkých návštevách. Nasleduje KS5.
+- KS5 · Rozhovory dvojíc a trojíc na pozadí. Nasleduje KS6.

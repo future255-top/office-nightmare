@@ -3,3 +3,4 @@
 - [x] KS2 · Štyri vstupné scény s časovaním a prechodom
 - [x] KS3 · Desať osobných oblúkov a väzby na epilógy
 - [x] KS4 · Dobrovoľné rozhovory pri všetkých návštevách
+- [x] KS5 · Rozhovory dvojíc a trojíc na pozadí
