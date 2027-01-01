@@ -6,3 +6,4 @@
 - **BD4** Rozhovory dvojíc · 90 rozhovorov, 180 jedinečných replík.
 - **BD5** Príbehové výmeny · 48 výmen a 96 rôznych replík.
 - **BD6** Architekt · 58 osobitných replík navyše, z toho desať viazaných na zdroj pomoci.
+- **BD7** Výber dialógov · 3/3 skúšky výberu, tutoriálu a obnovy.

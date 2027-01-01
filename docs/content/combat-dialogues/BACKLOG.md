@@ -6,3 +6,4 @@
 - [x] **BD4** Rozhovory dvojíc
 - [x] **BD5** Príbehové výmeny
 - [x] **BD6** Architekt
+- [x] **BD7** Výber dialógov

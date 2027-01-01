@@ -3,7 +3,7 @@ const events='open firstHit strike blocked mechanic denied combo ultimate heavy 
 export const bossLines=[]
 function boss(id,mechanic,source){
  rows(source,13,3).forEach((group,i)=>group.forEach((text,j)=>{
-  const event=events[i]
+  const event=id==='hydra'&&events[i]==='phase'?'cycle':events[i]
   const phase=['open','retry'].includes(event)?1:event==='phase'?2:0
   const extra=['mechanic','denied'].includes(event)?{mechanic}:{}
   bossLines.push(line('b.'+id+'.'+event+'.'+(j+1),'boss',id,event,phase,[id],[text],extra))
