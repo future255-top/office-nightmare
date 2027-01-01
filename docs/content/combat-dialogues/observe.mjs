@@ -57,7 +57,7 @@ export function recorder(onFrame){
   const p={battleId:config.battleId,source:'commit',seq:++seq,turn,phase,previousPhase,model:config.model,steps,outcome}
   const f=onFrame?confirmedFrame(config,p):true
   if(!f)throw Error(JSON.stringify(p).slice(0,800))
-  onFrame?.(config,f)
+  onFrame?.(config,f,p)
   previousPhase=phase
   steps=[]
  }

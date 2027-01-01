@@ -1,4 +1,6 @@
-# Ako pripojiť slovenské dialógy
+# Mapovanie ID a pôvodný výber BD9
+
+Pre živé udalosti používaj [aktuálny integračný postup BD18](HANDOFF_2.md). Priamy výber nižšie je staršie rozhranie. Jeho výnimky zachytáva nový modul safe.mjs.
 
 Modul [dialogue.mjs](dialogue.mjs) beží bez knižníc v prostredí s ES modulmi, `structuredClone` a `Object.hasOwn`. Nepoužíva hodiny, DOM ani generátor náhody hry. Adaptér v klientovi patrí hlavnému agentovi.
 

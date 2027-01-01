@@ -4,6 +4,10 @@ Samostatný slovenský obsah pre mobilné bubliny. Východisko [88bcfe0f](https:
 
 Poradie určuje [D4](../../simulations/b8-campaign/D4.md), účinky [D5](../../simulations/b8-campaign/D5.md) a hranice príbehu [rozhodnutia](../../ROZHODNUTIA_2.0.md). Hlasy vychádzajú z [diskusie](../../simulations/b8-campaign/DISKUSIA.md#osobnosti) a [útokov](../../simulations/b8-campaign/UTOKY_PRIBEH.md). Profily v PERSONALITIES.md sú réžia prejavu. Nepridávajú postavám schopnosti.
 
+## Druhá etapa
+
+Aktuálny vstup pre klienta je [safe.mjs](safe.mjs). Začni dokumentom [HANDOFF_2.md](HANDOFF_2.md). Pozri aj [výsledky po postavách](STATISTICS.md), [párový test D5](D5.md) a [vzťahy 45 dvojíc](relationships.mjs).
+
 ## Obsah
 
 | Súbor | Rozsah | Repliky |
@@ -13,15 +17,16 @@ Poradie určuje [D4](../../simulations/b8-campaign/D4.md), účinky [D5](../../s
 | [pairs.mjs](pairs.mjs) | 45 dvojíc × 2 rozhovory × 2 hlasy | 180 |
 | [story.mjs](story.mjs) | 4 príbehové väzby × 12 výmen × 2 hlasy | 96 |
 | [architect.mjs](architect.mjs) | Ďalšie repliky pre tri fázy, 15 + 15 + 28 | 58 |
-| **Spolu** | **1 051 záznamov vrátane 138 rozhovorov** | **1 189** |
+| [context.mjs](context.mjs) | Reakcie na potvrdené udalosti a opakovania | 204 |
+| **Spolu** | **1 255 záznamov vrátane 138 rozhovorov** | **1 393** |
 
 Jedna replika patrí jednému rečníkovi. Dvojhlasná výmena tvorí jeden záznam. Katalóg je dostupný cez pomenovaný export `catalog` z [dialogue.mjs](dialogue.mjs).
 
 ## Použitie
 
 - [Profily a hranice humoru](PERSONALITIES.md)
-- [Príklad, vstupy, ID a obnova](INTEGRATION.md)
-- [Výsledky, frekvencie a obmedzenia testu](TEST_REPORT.md)
-- [Odovzdanie hlavnému agentovi](HANDOFF.md)
+- [Pôvodné rozhranie a mapa ID](INTEGRATION.md)
+- [Syntetické výsledky BD9](TEST_REPORT.md)
+- [Prvé odovzdanie BD9](HANDOFF.md)
 
 Z koreňa repozitára spusti `node --test docs/content/combat-dialogues/*.test.mjs`. Testy potrebujú len Node.js.
