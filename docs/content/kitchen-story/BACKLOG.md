@@ -25,3 +25,4 @@
 - [x] KS24 · Inbox, odovzdanie slova KS20 a učenie v C2
 - [x] KS25 · Pokročilé pravidlá a overené podmienky D2 až D5
 - [x] KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami
+- [x] KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet
