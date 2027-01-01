@@ -2,7 +2,12 @@
 
 ## Aktuálny plán
 
-**1. 1. 2027 · B1 až B8 sú uzavreté v simulátore.** Ďalej [spoločná diskusia B8.5](#b85) podľa [výsledkov](docs/simulations/b8-campaign/DISKUSIA.md). Bez rozhodnutia nezačínať B9. [Plán](ROADMAP_2.0.md) · [Audit](docs/AUDIT_21.md)
+**1. 1. 2027 · B1 až B8 sú uzavreté v simulátore.** [Sedem rozhodnutí po D5](docs/ROZHODNUTIA_2.0.md) je schválených. Ďalej preveriť prenos pravidiel do testovacieho klienta a dokončiť otvorené kontroly modelu. [Plán](ROADMAP_2.0.md) · [Audit](docs/AUDIT_21.md)
+
+- [ ] Pripraviť test v21 od prológu po druhú odmenu vrátane obnovy po prerušení, tutoriálu a merania na A36.
+- [ ] Preniesť do klienta schválené obťažnosti, tri uloženia, príručku, režimy po dohraní, osobný spis a kuchynku C2 po samostatných podblokoch.
+- [ ] Spracovať finále, osobné epilógy a bonusy za 15 dokumentov a 60 úspechov. Overiť jednu výslednú vetvu a opätovné prehratie scén.
+
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 

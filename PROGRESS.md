@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · Schválené zakončenie a sedem rozhodnutí
+
+[Spoločný návrh](docs/ROZHODNUTIA_2.0.md) potvrdzuje ľudský pôvod Architekta a jeden hlavný koniec. Ďalšie scény rozširujú príbeh. Otvorené zostáva, či sa nočná mora skutočne odohrala. Dokumentácia, klient bez zmeny. Záloha `backup/v2-before-ending-a14a557e`.
+
 ## 2027-01-01 · Dve rady pri načítaní
 
 [100 herných a 100 pracovných tipov](docs/loading/README.md), oddelené histórie, ručné pokračovanie po načítaní. Prešli štyri testy modulu a kontrola 100 dvojíc v samostatnej ukážke. Klient bez zmeny. Záloha `backup/v2-before-loading-1ba9bb0f`.
