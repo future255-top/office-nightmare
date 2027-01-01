@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.6b1 · Prvý cyklus a spam
+
+[Útoky Inboxu](docs/B11_INBOX.md) · 210 cyklov, 30 kariet a 10 ulti na každej zmluve. Prešlo 83 testov kampane a Inboxu, tri pôvodné kontroly a 300 regresií simulátora. Nasledujú účinky V3. Záloha `backup/v2-before-b116b1-d8b87ad0`.
+
 ## 2027-01-01 · B11.6a · Príprava na tretí súboj
 
 [Vstup do Inboxu](docs/B11_INBOX.md) · 210 prechodov po druhom víťazstve, z toho 70 porovnaní s modelom. Prešlo 62 testov kampane, 15 testov Inboxu a 300 regresií simulátora. Nasleduje B11.6b. Bez UI a nasadenia. Záloha `backup/v2-before-b116a-b18a49f7`.

@@ -30,3 +30,13 @@ node --test docs/simulations/b8-campaign/*.test.mjs
 node v2/campaign/build-recipes.mjs --check
 node v2/campaign/build-mastery.mjs --check
 ```
+
+## B11.6b1 · Spoločný výpočet útokov a kariet
+
+Po poslednom bode B11.6a preberajú súboj [pravidlá Inboxu](../v2/live/inbox-rules.mjs). Profil používa spoločné [akcie B7](simulations/b7-inbox-actions.mjs) aj pri ukončení ťahu. Pôvodný simulátor si ponecháva maximum 144, klient používa maximum svojej zmluvy. Hranica druhej fázy je stále 72 na začiatku ťahu. Oslabenie a zaokrúhlenie sa uplatnia pred štítom. Smrteľné horenie zruší útok aj ďalšiu vlnu.
+
+- Po Duplicitných správach zaberie spam jedno alebo dve miesta. Odhodenie rovnako veľkej časti pôvodnej ruky je voliteľné. Každá ponechaná správa pridá 3 k plošnému zásahu. Prvá karta či ulti uzavrie voľbu.
+- Hlásenie o incidente si pamätá pôvodné rozdanie. Odhodenie jednej oprávnenej karty zníži silu o 5. Alternatívny útok 3a sleduje najvyšší súčet HP a štítu, pri zmene štítov sa jeho cieľ môže presunúť. Pri 3a nie je možné zaplatiť kartou.
+- Hráč pred odpoveďou vidí prepočítané avízo. Náhodná voľba alternatívy aj prípadné presmerovanie sa vykonajú iba raz pri otvorení ťahu.
+
+[Testy prvého cyklu](../v2/campaign/test-inbox-rules.mjs) overujú 210 priebehov bez hrania kariet po otvorenie štvrtého ťahu. Z ich jednotlivých pozícií sa vetvia samostatné skúšky kariet a odpovedí. Na každej zmluve pokrývajú 30 základných kariet a 10 ulti s pripraveným nabitím. Sú to technické skúšky pravidiel, bez hodnotenia úspešnosti hráčov.

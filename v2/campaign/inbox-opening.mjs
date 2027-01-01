@@ -6,9 +6,10 @@ import {parties} from '../../docs/simulations/k15-rules.mjs'
 import {limit} from '../../docs/simulations/k29-injury.mjs'
 import {makeArena} from '../../docs/simulations/k14-arena.mjs'
 import {begin} from '../../docs/simulations/b3-abilities.mjs'
-import {inbox,contractIntent} from '../../docs/simulations/b4/inbox.mjs'
-import {encounterScale,contract} from '../live/contracts.mjs'
-import {fightSeed,noviceTarget} from '../live/opening-tactics.mjs'
+import {inbox} from '../../docs/simulations/b4/inbox.mjs'
+import {encounterScale} from '../live/contracts.mjs'
+import {inboxRules} from '../live/inbox-rules.mjs'
+import {fightSeed} from '../live/opening-tactics.mjs'
 
 const shuffle=makeArena()
 const byKey=new Map(cards.map(c=>[c.key,c]))
@@ -60,14 +61,8 @@ export function inboxEntry(p){
  const heroes=begin(team,{hp,maxHp,boss,maxBoss:boss,energy:4,hand:draw.hand,pile:draw.pile})
  const openingHand=draw.hand.map(id=>({id,owner:team.indexOf(byKey.get(id).heroId)}))
  const opening={turn:1,boss,before:boss,life,openingLife:life.slice(),sh:[0,0,0],e:4,ward:0,weak:false,spam:0,openingHand}
- const base=contractIntent(opening,{},boss)
- // C3-live subtracts one from a normal single-target attack, before
- // difficulty rounding. The opening is always the first flood.
- const force=scale.strike(base.force-1)
- const redirect=noviceTarget(seed,1,life,max,base.target[0],force,contract(p.difficulty).redirect)
- const target=redirect===undefined?base.target:[redirect]
- const announcement={...base,target,force,forces:life.map((_,i)=>target.includes(i)?force:0)}
- const battle={heroes,opening,rng:draw.rng,discard:[],loan:0,perBlock:0,outcome:'active',deck:slots,removed:null,previousDirect:0}
- if(redirect!==undefined)battle.redirect=redirect
- return {battle,announcement}
+ const state={heroes,opening,rng:draw.rng,discard:[],loan:0,perBlock:0,outcome:'active',deck:slots,removed:null,previousDirect:0}
+ const rules=inboxRules(p.difficulty,seed)
+ const battle=rules.announce(state)
+ return {battle,announcement:rules.intent(battle)}
 }

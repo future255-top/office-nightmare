@@ -11,7 +11,7 @@ export function noviceTarget(seed,turn,life,max,original,damage,redirect,prior){
  return [0,1,2].filter(i=>i!==original&&life[i]>Math.max(max[i]/2,damage))
   .sort((a,b)=>life[b]-life[a])[0]
 }
-function sample(seed,t){
+export function sample(seed,t){
  let v=Math.imul(seed^Math.imul(t,0x9e3779b1),0x45d9f3b)
  v=Math.imul(v^(v>>>16),0x45d9f3b)
  return ((v^(v>>>16))>>>0)/2**32

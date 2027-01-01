@@ -100,7 +100,11 @@ export function contractIntent(state, effects, maximum) {
 }
 
 export function resolve(state, effects = {}) {
-  const result = resolveTurn(state, effects, intent(state, effects))
+  return resolveInbox(state, effects, intent(state, effects))
+}
+
+export function resolveInbox(state, effects, plan) {
+  const result = resolveTurn(state, effects, plan)
   // The actual wave survives a phase change. Neither a lethal tick nor a
   // terminal exchange can leave mail for a later fight.
   result.after.spam = result.outcome === 'active' ? result.strike.outgoingSpam : 0
