@@ -46,8 +46,10 @@ export function pack(root,scope='full',slot){
 function validateSlot(row,codecs){
  keys(row,['current','previous','opening','kitchen','receipts','pending','delivered','offset','updated'])
  const s=validateState(row.current,codecs)
+ if(s.path4)check(codecs.replay4?.(s)===true,'REPLAY')
  for(const x of [row.previous,row.opening,row.kitchen])if(x!==null){
    check(validateState(x,codecs).run===s.run&&x.route.join()===s.route.join()&&x.playedMs<=s.playedMs)
+   if(x.path4)check(codecs.replay4?.(x)===true,'REPLAY')
  }
  if(row.opening)check(row.opening.battle&&row.opening.battle.id===s.battle?.id)
  if(row.kitchen)check(row.kitchen.kitchen&&!row.kitchen.battle)

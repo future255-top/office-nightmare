@@ -28,7 +28,9 @@ export function unlockCards(owned,equipped,h){
  equipped[h]??=ids
 }
 export function validateState(s,codecs={}){
- keys(s,'run chapter route rescued health team owned equipped difficulty lowest playedMs story kitchen battle dialogue claims'.split(' '))
+ const fields='run chapter route rescued health team owned equipped difficulty lowest playedMs story kitchen battle dialogue claims'.split(' ')
+ if(s&&Object.hasOwn(s,'path4'))fields.push('path4')
+ keys(s,fields)
  check(token(s.run)&&count(s.chapter)&&s.chapter>=1&&s.chapter<=15&&count(s.playedMs))
  check(unique(s.route)&&s.route.length===7&&s.route.every(h=>cast.slice(3).includes(h)))
  check(s.route.slice(1).join()===cast.slice(3).filter(h=>h!==s.route[0]).join(),'Poradie B1')
@@ -66,6 +68,7 @@ export function validateState(s,codecs={}){
    check(!mandatory[s.chapter]||s.team.includes(mandatory[s.chapter]))
    check(codecs.battle?.(b,s)===true,'Chýba platný adaptér boja')
  }
+ if(s.path4!==undefined)check(codecs.path4?.(s)===true,'B11.6a')
  if(s.kitchen!==null)check(codecs.kitchen?.(s.kitchen,s)===true,'Chybná kuchynka')
  if(s.dialogue!==null)check(codecs.dialogue?.(s.dialogue,s)===true,'Chybný dialóg')
  return s
