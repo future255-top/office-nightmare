@@ -34,7 +34,7 @@ function scan(s,seed,secret=false){
 function report(s){
  const a=s.scan
  const out={extra:0,shield:0,heal:0,weak:0}
- if(a.left!==1||a.broken)return out
+ if(s.replaceCopy||a.left!==1||a.broken)return out
  for(const id of a.targets){
   const [type,n]=a.copies[id]??['attack',4]
   out[['attack','energy'].includes(type)?'extra':type]+=n

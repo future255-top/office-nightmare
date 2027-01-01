@@ -79,7 +79,7 @@ export function intent(s, effects = {}) {
   const force = (phase === 1 ? move.power : move.late) + bonus - (weak ? weakPower : 0)
   const forces = slots.map(i => target.includes(i) ? force : 0)
   const needed = spread ? Math.max(0, move.required - log.distinct) : null
-  const stripped = slots.map(i => needed && life[i] ? Math.min(sh[i], move.strip) : 0)
+  const stripped = slots.map(i => !s.crossCheck && needed && life[i] ? Math.min(sh[i], move.strip) : 0)
   return {name: move.name, phase, target, force, forces, fortify: false, spread,
     bonus, needed, stripped, ...log}
 }

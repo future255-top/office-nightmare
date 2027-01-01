@@ -1,3 +1,4 @@
+import {personality,prepareAid,aidFor} from './personality.mjs'
 import {withTrialPlan} from '../b4/turn.mjs'
 import {increase,bonus,readClue} from './balance.mjs'
 import {pathToFileURL} from 'node:url'
@@ -94,14 +95,22 @@ function start(p,stage,team,slots,seed,accuracy){
   id==='Admin'?administrator(seed,'hold',true):id===9?illusion(seed,{accuracy}):models[id]
  return [m,m.start?m.start(s):s]
 }
-export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,focus=false,mode=null){
+export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,focus=false,mode=null,trial=null){
  let [m,s]=start(p,stage,team,slots,seed,accuracy)
  const id=paths[15][stage-1],final=stage===15
+ const actor=trial?.personal?personality(stage,seed,trial.light):null
+ const card=trial?prepareAid(s,trial.aid,slots.filter(x=>team.includes(owner(x))).map(x=>byId.get(x.id))):null
+ let announced=0
+ const original=m
  if(mode){
   const raw=m
-  const adjust=s=>plan=>increase(plan,bonus(mode,stage,s.heroes.turn))
+  const adjust=s=>plan=>increase(actor?actor.change(s,plan):plan,bonus(mode,stage,s.heroes.turn))
   m={...raw,intent:s=>adjust(s)(raw.intent(s)),
-     step:(s,move)=>withTrialPlan(adjust(s),()=>raw.step(s,move))}
+     step:(s,move)=>{
+      const result=withTrialPlan(adjust(s),()=>raw.step(s,move))
+      if(actor)actor.track(s,move,result.state)
+      return result
+     },special:(s,style)=>actor?.current?.id==='3a'?[]:raw.special(s,style)}
  }
  const rank=stage===1?1:stage<=4?2:stage<14?3:4
  const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m)
@@ -110,6 +119,10 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  let prior={},turn=0,repeat=null,test,guard,plays,door=false
  for(let action=0;s.outcome==='active';action++){
   if(s.heroes.turn>120||action>=1024){s.outcome='limit';break}
+  if(actor&&announced!==s.heroes.turn){
+   announced=s.heroes.turn
+   actor.begin(s,original.intent(s),repeat!==null&&(trial.fast||(announced-1)%3===0))
+  }
   const h=s.heroes,plan=m.intent(s)
   stats.turns=h.turn
   if(turn!==h.turn&&!plan.pending){
@@ -125,7 +138,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
     }
    }
    guard=false;plays=0
-   test=final&&(turn-1)%3===0&&s.cover===undefined?(repeat??(seed+Math.floor(turn/3))%3):null
+   test=final&&((turn-1)%3===0||trial?.fast&&repeat!==null)&&s.cover===undefined?(repeat??(seed+Math.floor(turn/3))%3):null
   }
   const legal=m.moves(s)
   const crystal=focus&&stage===4&&legal.some(x=>x[1]==='filter'||x[1]==='dax')
@@ -135,6 +148,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
   if(k==='end'&&final&&test!=null){
    if([guard,!h.energy,plays>=3][test]){h.ward+=6;repeat=null}
    else{
+    if(actor)actor.current.miss=true
     const again=repeat!==null
     h.boss=Math.max(0,h.boss-(again?12:8))
     if(again){h.ward=0;h.round.bonusEnergy++}
@@ -143,8 +157,10 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
    if(!h.boss){s.outcome='win';break}
   }
   const step=skill.play(s,move)
+  if(k==='end'&&actor)actor.settle(s,step)
   s=step.state
   if(k==='end'){
+   if(trial?.aid==='energy'&&h.turn===1&&s.outcome==='active')s.heroes.energy++
    prior.blocked=step.result.fullBlocks>0
    stats.blocked||=prior.blocked
    if(stage>=3&&loadout==='hydra'&&!stats.fragment&&prior.blocked&&s.outcome==='active'){
@@ -167,6 +183,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
   }
  }
  const c=skill.count
+ if(trial)Object.assign(stats,{aid:trial.aid,card,history:actor?.history,resolved:actor?.resolved})
  return {...stats,team,win:s.outcome==='win',limit:s.outcome==='limit',life:s.heroes.team.map(t=>t.hp),pairs:c.pairs,
   extra:c.used.filter(n=>n>55).length,secret:c.triples,ult:c.ult}
 }
@@ -191,13 +208,15 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
     continue
    }
    let entry=p
-   if(mode&&stage===3&&attempt>0){
+   const aid=probe?.trial?aidFor(probe.fast||probe.light?'D':probe.trial,attempt,team,p.hp,combatVitals(p.hp).maxHp):null
+   const keepInbox=!probe?.trial||probe.trial==='legacy'
+   if((keepInbox&&mode&&stage===3&&attempt>0)||aid==='hp'){
     const hp=structuredClone(p.hp),{maxHp}=combatVitals(hp)
     for(const id of team)hp[id].hp=Math.min(maxHp[id],hp[id].hp+4)
     entry={...p,hp}
    }
    const focus=mode?stage===4&&readClue(mix(seed+8743),attempt):probe?.focus
-   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode)
+   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode,probe?.trial?{personal:true,aid,light:probe.light,fast:probe.fast}:null)
    rows.push({...r,stage,attempt,offer:gear.add?key(gear.add):null})
    previous={boss:paths[15][stage-1],blocked:r.blocked}
    if(!r.win)continue

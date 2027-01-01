@@ -328,8 +328,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 ### B9
 
-- [ ] **B9.1b** C2 je základ ďalšieho merania. Schválená voliteľná pomoc D na jediný opakovaný pokus. Vybrať +4 HP každému aktívnemu hrdinovi, +1 energiu v každom z prvých dvoch ťahov, jednu zvolenú kartu v úvodnej ruke alebo pomoc odmietnuť. Pred testom oddeliť od pôvodného automatického bonusu Inboxu, aby sa pomoc nesčítala. Implementácia a meranie D ostávajú otvorené.
-- [ ] **B9.1c** Schválená riadená variabilita C, osobnosti bossov a prepojenie s príbehom. [Návrh pre 15 bossov](docs/simulations/b8-campaign/UTOKY_PRIBEH.md) obsahuje 31 nových akcií a štyri obmeny. Počty skontrolované. Konkrétne efekty a scény čakajú na posúdenie, bez simulácie a nasadenia. Porovnať po skupinách proti C2.
+- [x] **B9.1b** Pomoc D v simulátore, vrátane kontrolných volieb a odmietnutia. Automatická obnova Inboxu je v D vypnutá.
+- [x] **B9.1c** Schválené [akcie a osobnosti](docs/simulations/b8-campaign/UTOKY_PRIBEH.md) v offline modeli. Scény a hlášky v klientovi ostávajú otvorené.
+- [x] **B9.1d** [Porovnanie s C2](docs/simulations/b8-campaign/B9_OSOBNOSTI.md) na dvoch vzorkách. 2 184 simulácií, 38 837 súbojov, 142 testov prešlo. D dokončilo 166 zo 168 ciest v každej vzorke, medián dve opakovania, pri 75 s na ťah približne 4 h 25 min. Zostáva doladiť boje 7 a 12–14 a príležitosť na Neprípustnú odchýlku. Klient bez zmeny.
+- [ ] **B9.1e** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
 
 **B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
 

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1d · Osobnosti a pomoc D
+
+[Porovnanie s C2](B9_OSOBNOSTI.md) na dvoch vzorkách. 2 184 simulácií, 38 837 súbojov, 142 testov prešlo. D dokončilo 166 zo 168 ciest v každej vzorke, medián dve opakovania, pri 75 s na ťah približne 4 h 25 min. Zostáva doladiť boje 7 a 12–14 a príležitosť na Neprípustnú odchýlku. Klient bez zmeny.
+
 ## 2027-01-01 · B9.1c · Akcie a príbeh bossov
 
 Schválená riadená variabilita C, osobnosti bossov a prepojenie s príbehom. [Návrh pre 15 bossov](UTOKY_PRIBEH.md) obsahuje 31 nových akcií a štyri obmeny. Počty skontrolované. Konkrétne efekty a scény čakajú na posúdenie, bez simulácie a nasadenia.
