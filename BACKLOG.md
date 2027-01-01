@@ -367,7 +367,7 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 **[Výtvarné predlohy](docs/KVALITA_2.0.md#q1-výtvarné-predlohy)**
 
-- [ ] **Q1.0** Pred výtvarnou výrobou sa zastaviť a spolu s používateľom [rozhodnúť o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle). Porovnať polygonálnu verziu s vybranými návrhmi. Zapísať výslovnú voľbu, referencie a rozsah zmien. Dovtedy nezačínať Q1.1 ani žiadne skoršie vizuálne úpravy hry.
+- [ ] **Q1.0** [Bojisko V8](docs/BOJISKO_V8.md) má schválený polygonálny smer 2.5D. Po B10 predložiť plán prototypov Hydry a Keepera a počkať na súhlas. Panel kariet a detail zostávajú otvorené. Pred prvým vizuálnym zásahom potvrdiť rozsah a zachované časti.
 - [ ] **Q1.1** Uzamknúť identitu desiatich hrdinov podľa schváleného smeru, 01 a pôvodných predlôh. Zdokumentovať uhly, proporcie, odev, doplnky, ruky, zranenia, svetlo a kresbu. Súkromné predlohy nevkladať na GitHub.
 
 ### Q2
@@ -396,12 +396,16 @@ Schválené názvy v rozhraní sú **Pasívna schopnosť** a **Pasívne schopnos
 
 ### Q5
 
+[Plán V8](docs/BOJISKO_V8.md) · V8.1–3 · Spoločné predlohy filmu a boja, Hydra a Keeper, kontrola okien, poškodenia a svetla.
+
 **[Hydra a prechod do boja](docs/KVALITA_2.0.md#q5-hydra)**
 
 - [ ] **Q5.1** Zachovať morálnu dilemu, rozpad a počítadlo. Podľa filmu vyrobiť bojovú Hydru, zjednotiť anatómiu, veľkosť, znak a farby. Oživiť hlavy a ponechať zelený kruh.
 - [ ] **Q5.2** Odstrániť oslavu, avízo a nabíjanie po 0 HP. Jeden pád, jeden kľúč, jedna záchrana, správna mapa, 3 → 4, reakcia, odmena.
 
 ### Q6
+
+[Plán V8](docs/BOJISKO_V8.md) · V8.4–5 · Samostatne schváliť panel 3/5/7, preveriť 0–7 kariet a porovnať výkon oboch bojísk na A36.
 
 **[Súboje, náhľady a humor](docs/KVALITA_2.0.md#q6-čitateľnosť-súboja)**
 

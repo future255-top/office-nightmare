@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · V8, plán bojísk
+
+[Bojisko V8](docs/BOJISKO_V8.md) má schválený polygonálny smer 2.5D. Po B10 predložiť plán prototypov Hydry a Keepera a počkať na súhlas. Panel kariet a detail zostávajú otvorené. Overené zadanie, päť referencií a odkazy plánu. Bez zmien klienta, simulácií a nasadenia. Záloha `backup/v2-before-v8-88bcfe0f`. Pokračovať B9.1g a B10.1.
+
 ## 2027-01-01 · Schválené zakončenie a sedem rozhodnutí
 
 [Spoločný návrh](docs/ROZHODNUTIA_2.0.md) potvrdzuje ľudský pôvod Architekta a jeden hlavný koniec. Ďalšie scény rozširujú príbeh. Otvorené zostáva, či sa nočná mora skutočne odohrala. Dokumentácia, klient bez zmeny. Záloha `backup/v2-before-ending-a14a557e`.

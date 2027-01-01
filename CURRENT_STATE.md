@@ -8,7 +8,7 @@
 
 **Teraz [diskusia B8.5](docs/simulations/b8-campaign/DISKUSIA.md).** B1 až B8 sú dokončené v simulátore. Aktívny plán má 21/52 dokončených úloh. Spoločne rozhodnúť, ktoré varianty porovnať v B9. Počet ulti ani počet slotov sa v hre nezmenili.
 
-**[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
+**Q1.0 · čaká sa na schválenie realizácie.** [Bojisko V8](docs/BOJISKO_V8.md) má schválený polygonálny smer 2.5D. Po B10 predložiť plán prototypov Hydry a Keepera a počkať na súhlas. Panel kariet a detail zostávajú otvorené.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
 
