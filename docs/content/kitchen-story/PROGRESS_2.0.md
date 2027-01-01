@@ -12,3 +12,4 @@
 - KS11 · Vstup a bod obnovy `cc1d693420ca9999c8f3f7ba2ef5ccdc671cba50`. 45 vstupov, prechodov a následkov, jedno spoločné stretnutie. Kontrola identifikátorov, podmienok a hovoriacich.
 - KS12 · Vstup a bod obnovy `42ddd3c0eaba24ff896ec90ed1c9fd6d8fbacf6b`. 49 potvrdení, zhoda všetkých trás B1, 21 základných kariet B2 a sedem profilov B3 z referenčného SHA.
 - KS13 · Vstup a bod obnovy `af3f71ed3a9756644f59d05dd4f8916e2a247919`. 24 scén vrátane štyroch upozornení predchádzajúcich výberu, kontrola ID schopností oproti bojovým dialógom.
+- KS14 · Vstup a bod obnovy `155432241d81e83ba63c22c74b1453922487c0f5`. 60 jedinečných ID, overenie voľby, aktívnej trojice, prítomnosti, zámku budúcich reakcií a chybnej trasy.

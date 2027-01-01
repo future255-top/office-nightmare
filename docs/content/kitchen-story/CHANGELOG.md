@@ -12,3 +12,4 @@
 - KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich · campaign.mjs, approved.mjs
 - KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3 · rescues.mjs
 - KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí · witnesses.mjs
+- KS14 · Šesťdesiat podmienených reakcií mimo bojiska · continuity.mjs

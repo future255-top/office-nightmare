@@ -12,3 +12,4 @@
 - [x] KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich
 - [x] KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3
 - [x] KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí
+- [x] KS14 · Šesťdesiat podmienených reakcií mimo bojiska
