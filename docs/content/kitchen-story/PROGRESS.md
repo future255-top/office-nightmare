@@ -13,3 +13,4 @@
 - KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3. Nasleduje KS13.
 - KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí. Nasleduje KS14.
 - KS14 · Šesťdesiat podmienených reakcií mimo bojiska. Nasleduje KS15.
+- KS15 · Štyri prechody C2 a register prostredí V8. Nasleduje KS16.

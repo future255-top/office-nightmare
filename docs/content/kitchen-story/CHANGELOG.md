@@ -13,3 +13,4 @@
 - KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3 · rescues.mjs
 - KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí · witnesses.mjs
 - KS14 · Šesťdesiat podmienených reakcií mimo bojiska · continuity.mjs
+- KS15 · Štyri prechody C2 a register prostredí V8 · bridges.mjs, LOCATIONS.md
