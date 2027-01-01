@@ -96,7 +96,7 @@ export function play(s,id,style,m=bosses[id],observe=null){
  return {id,turns,actions,win:s.outcome==='win',life:s.heroes.team.map(t=>t.hp),used:[...used],refunds}
 }
 const policies=['average','defender','expert','average','expert','defender']
-export function advance(p,id,stage,rotate){
+export function advance(p,id,stage,rotate,model=null){
  const kitchen=(stage-1)%3===0
  if(kitchen)p.hp=initialHealth(p.route.slice(0,Math.min(7,stage-1)))
  for(const [attempt,policy] of policies.entries()){
@@ -104,7 +104,8 @@ export function advance(p,id,stage,rotate){
   assert(team.length===3&&new Set(team).size===3&&team.every(x=>!p.hp[x].down))
   const offer=kitchen?null:reward(p,team)
   const slots=offer?.slots??p.slots
-  const result=play(initial(p,id,team,slots),id,policy)
+  const state=initial(p,id,team,slots)
+  const result=model?play(model.start(state),id,policy,model):play(state,id,policy)
   p.rows.push({...result,stage,team,attempt,offer:offer?.key??null})
   if(!result.win)continue
   p.slots=slots;p.last=team

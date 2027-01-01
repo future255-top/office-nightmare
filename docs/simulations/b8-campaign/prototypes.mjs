@@ -7,17 +7,18 @@ import {deal} from '../b7-trio.mjs'
 import {modelParty} from '../b7-model-entry.mjs'
 export const draft={Firewall:158,Archivist:162,KPI:166,Replicator:170,Admin:174}
 // Explicit opt-in keeps the B8.5.8 pacing experiment reproducible.
-export function prototype(id,protocolSeed=null){
+export function prototype(id,protocolSeed=null,keepPile=false){
  const firewall=id==='Firewall'&&protocolSeed!==null
+ const metrics=id==='KPI'&&protocolSeed!==null
  const archive=id==='Archivist'&&protocolSeed!==null
  const max=draft[id]
  const raw={
   intent(o,e){
    const living=o.life.flatMap((x,i)=>x?[i]:[])
-   const phase=firewall?o.phase:archive?(o.before<81?2:1):(o.before<=max/2?2:1),spread=o.turn%3===2
+   const phase=firewall?o.phase:archive||metrics?(o.before<max/2?2:1):(o.before<=max/2?2:1),spread=o.turn%3===2
    const aim=living.includes(e.redirect)?e.redirect:highest(living,o.openingLife)
    const target=spread?living:[aim]
-   const penalty=id==='KPI'&&e.plays<3?4:0
+   const penalty=id==='KPI'&&!metrics&&e.plays<3?4:0
    const copy=id==='Replicator'?Math.min(5,Math.floor(e.direct/2)):0
    const boost=firewall?(o.protocol==='attack'?(phase===2?5:3):0):(phase===2?2:0)
    const force=(spread?7:15)+boost+penalty+copy-(o.weak?e.weakPower:0)
@@ -66,7 +67,7 @@ export function prototype(id,protocolSeed=null){
   const [k]=move
   if(k==='end'){
    const {heroes,opening,result}=resolveBossTurn(s.heroes,raw,s.opening,effects(s),{energy:5-s.loan,regen:s.regen})
-   const n=deal(heroes,s.rng,archive?s.heroes.pile:heroes.pile,s.discard.concat(s.heroes.hand),!!opening,
+   const n=deal(heroes,s.rng,(archive||metrics||keepPile)?s.heroes.pile:heroes.pile,s.discard.concat(s.heroes.hand),!!opening,
     id==='Admin'&&heroes.turn%2===1?4:id==='Archivist'&&s.archiveBonus?6:5)
    const banned=id==='Archivist'?s.played.filter(x=>!x.startsWith('!')).slice(-2):[]
    return {state:fresh({...n,opening,deck:s.deck,outcome:result.outcome},banned,s.opening),result}

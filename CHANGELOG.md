@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.11 · KPI Devourer
+
+KPI Devourer C, 166 HP. [Párové porovnanie](docs/simulations/b8-campaign/kpi.json) dalo 129/140 výhier pri ignorovaní KPI a 134/140 pri ich sabotovaní. Medián 8 ťahov v oboch skupinách, bez prekročenia limitu. Prešlo 19 testov. Pri ladení preveriť náročnosť a skoršie spustenie opravy, ktorá sa vyhodnotila iba 9-krát v 280 bojoch. Nasleduje diskusia o Replikátorovi. Klient bez zmeny. Záloha `backup/v2-before-b8511-8fe53d94`.
+
 ## 2027-01-01 · B8.5.10 · Archivár
 
 Archivár C s dvoma fázami a odmenou za tri pečate. [Výsledky](docs/simulations/b8-campaign/archivist.json) pri zachovaní balíčka sú 125/140 výhier hráča pri starom zamykaní, 136/140 pri pečatiach bez odmeny a 135/140 s odmenou. Medián s odmenou 8 ťahov. Prešlo 13 testov. Klient bez zmeny. Ďalší na diskusiu je KPI Devourer. Pred ladením B9 zopakovať merania piatich prototypov vrátane Firewallu a dĺžky kampane. Pri zmene ťahu sa pôvodne strácali nedobraté karty. Oprava je zapnutá iba v novej štúdii Archivára. Overiť nízku náročnosť desiateho boja. Záloha `backup/v2-before-b8510-1567979a`.

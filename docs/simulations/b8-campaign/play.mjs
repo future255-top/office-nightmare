@@ -51,7 +51,7 @@ export function decision(model,s,policy,legal=model.moves(s)){
  if(style==='beginner')return legal[0]
  const ranked=legal.map(move=>{
   const after=model.step(s,move).state
-  return {move,after,value:score(model,after,style)}
+  return {move,after,value:score(model,after,style)+(model.priority?.(after)??0)}
  }).sort(top)
  if(!['experienced','expert'].includes(style)||ranked[0].value===1e6)return ranked[0].move
  const width=style==='expert'?3:2
