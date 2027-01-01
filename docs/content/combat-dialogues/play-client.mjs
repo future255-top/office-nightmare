@@ -7,6 +7,11 @@ import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const [root,output,start='0',end='24',study]=process.argv.slice(2)
 const validate=study==='validation'
+const compare=process.argv[7]==='compare'
+function stable(_,v){
+ return v&&typeof v==='object'&&!Array.isArray(v)?
+  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v
+}
 const base=pathToFileURL(resolve(root,'v2')+'/').href
 const p=await import(base+'campaign/path.mjs')
 const {action,context,retryRun,outcome}=await import(base+'live/combat.mjs')
@@ -33,13 +38,18 @@ function decision(ctx,s,aggr){
 function run(difficulty,n,script){
  const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}
  const hash=createHash('sha256')
- let state,frames=0,prior,draws=0
+ const parts=compare?{game:createHash('sha256'),inbox:createHash('sha256')}:null
+ function observe(value,kind='game'){
+  hash.update(JSON.stringify(value)+'\n')
+  if(parts)parts[kind].update(JSON.stringify(value,stable)+'\n')
+ }
+ let state,frames=0,prior,draws=0,entryData
  const moves=[],duels=[]
  function persist(q){
   assert.ok(p.writeSave(storage,q),q.phase)
   state=p.readSave(storage)
   assert.equal(JSON.stringify(state),JSON.stringify(q))
-  hash.update(JSON.stringify(state)+'\n')
+  observe(state)
  }
  const seed=[47,3,7,6][n]??(700+n)
  persist(p.next(p.next(p.choose(p.next(p.startCampaign({campaignNo:n},difficulty)),'Elixir',seed))))
@@ -104,7 +114,7 @@ function run(difficulty,n,script){
     const f=action(ctx,s,key,aim)
     assert.ok(f)
     if(key==='end'&&!f.lethal)assert.deepEqual(f.intent.forces,f.strike.forces)
-    hash.update(JSON.stringify([op,f.before,f.after,f.intent,f.strike,f.combinations])+'\n')
+    observe([op,f.before,f.after,f.intent,f.strike,f.combinations])
     persist(p.saveTurn(before,{...before.run,s:f.after}))
     moves.push(op);frames++
     emit(before,f)
@@ -141,8 +151,14 @@ function run(difficulty,n,script){
   assert.ok(entry.announcement&&entry.battle.heroes.hand.length)
   assert.throws(()=>clientConfig(actual,context(actual.run),{profile:'probe'}))
   hash.update(JSON.stringify([actual,entry]))
+  if(parts){
+   parts.inbox.update(JSON.stringify([actual,entry],stable))
+   const {tactics,...rest}=entry.battle
+   entryData={tactics,core:createHash('sha256').update(JSON.stringify([actual,rest,entry.announcement],stable)).digest('hex')}
+  }
  }
- return {duels,moves,frames,hash:hash.digest('hex'),last:state.phase}
+ const sorted=parts?{entryData,game:parts.game.digest('hex'),inbox:parts.inbox.digest('hex')}:undefined
+ return {duels,moves,frames,hash:hash.digest('hex'),last:state.phase,sorted}
 }
 const rows=[]
 for(const difficulty of contracts)for(let n=+start;n<+end;n++){
@@ -150,6 +166,7 @@ for(const difficulty of contracts)for(let n=+start;n<+end;n++){
  const on=run(difficulty,n,off.moves)
  assert.equal(on.hash,off.hash)
  assert.equal(on.frames,off.frames)
- rows.push({difficulty,n,hash:on.hash,frames:on.frames,duels:on.duels,last:on.last})
+ assert.deepEqual(on.sorted,off.sorted)
+ rows.push({difficulty,n,hash:on.hash,frames:on.frames,duels:on.duels,last:on.last,sorted:on.sorted})
 }
 writeFileSync(output,JSON.stringify(rows))

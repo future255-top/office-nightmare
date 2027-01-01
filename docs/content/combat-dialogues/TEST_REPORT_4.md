@@ -31,3 +31,7 @@ Skutočné verejné funkcie `v2/live` a `v2/campaign` v Node s pamäťovým úlo
 - [Obnovenie](extremes-4.json) na pôvodných paketoch, [maratón](marathon-4.json) so zvýšenou poistkou a umelo pripravená remíza sú doplnkové skúšky. Reálna remíza vo vzorkách prirodzene nevznikla.
 
 Výsledky platia pre automatických hráčov, vybrané seedy a prvú záchranu Elixir pri klientských bojoch. Hodnotenie ľudského vnímania férovosti, humoru a ticha ostáva otvorené. Test nezahŕňa spustenie produkčného klienta, vykresľovanie ani systémové prerušenie telefónu.
+
+## BD42 · Kontrola posunu hlavnej vetvy
+
+[Porovnanie s c990a006](compatibility-4.json) opakuje rovnakých 432 ciest. V každej verzii sa oddelene overila bajtová zhoda vypnutej a zapnutej vrstvy. Medzi revíziami sa líšili všetky surové odtlačky. Porovnanie rovnakých trojíc vstupov, herných stavov a účinkov po utriedení kľúčov objektov nenašlo žiadny rozdiel v súbojoch Hydry a Keepera. Overili sme aj zhodu premietnutých udalostí. Pri 216 vstupoch Inboxu vysvetľuje zvyšný rozdiel pridaná položka `battle.tactics`. Po jej oddelení zostalo nula rozdielov. Samostatná kontrola 12 volieb opakovania Hydry použila `confirmRetry`. Modelové meranie na novšej vetve sa neopakovalo.

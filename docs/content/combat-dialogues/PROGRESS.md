@@ -41,3 +41,4 @@
 - **BD39** Kontrola inteligencie a pamäti bossov · 6 úspešných testov.
 - **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky · 13 úspešných testov.
 - **BD41** Párovaná regresia a nezávislá vzorka klienta · 72 úspešných testov.
+- **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility · 72 úspešných testov.

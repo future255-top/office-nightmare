@@ -41,3 +41,4 @@
 - **BD39** Štyri modelové úrovne, 20 736 klientskych dvojíc rozhodnutí a 48 trojíc opakovaných bojov bez vplyvu pozdravu na boj.
 - **BD40** 2 473 obnovení v klientskych stopách vrátane 324 počas výmeny. Samostatná remíza odrazom a diagnostika Elixir 50003.
 - **BD41** 11 630 modelových bojov, 1 037 klientskych párov bez rozdielu a 216 overených vstupov do Inboxu. Pôvodných 61 testov kampane prešlo.
+- **BD42** Návod, príklad, 18 povinných a dva voliteľné moduly. Zhodné udalosti na d8b87ad0 a c990a006 pri 1 037 pároch Hydry a Keepera. Bez zlúčenia alebo nasadenia.
