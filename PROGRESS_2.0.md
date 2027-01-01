@@ -1,5 +1,34 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8 · Výsledky celej kampane
+
+[Východisko 0f411afd](https://github.com/future255-top/office-nightmare/commit/0f411afdf5b58eee562ad2f9f58d91cfcd6e945d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-review-0f411afd) · [Audit](docs/AUDIT_21.md#b8--výsledky-celej-kampane)
+
+- Porovnanie B8.1 a meranie B8.2 sú uzavreté v simulátore. Bez opakovania vyhral obranca 214 zo 700 ciest, s tromi vybranými fragmentmi 357. Ďalším krokom je spoločná diskusia B8.5.
+- Prešlo 1409/1409 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán sa posunul na 21/52. Ďalej [B8.5](BACKLOG.md#b85). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
+### Stav po B8
+
+[Podklady a otázky pre B8.5](docs/simulations/b8-campaign/DISKUSIA.md) · [Vstupy a výsledky](docs/simulations/b8-campaign/KAMPAN.md) · [Prenos do ďalšieho boja](docs/simulations/b8-campaign/PRENOS.md)
+
+| Rozsah | Vytvorené / cieľ | Zmena od prevzatia B6 |
+|---|---|---|
+| Scenár | 19/19 častí (100 %), nasadené 4/19 (21 %) | Bez zmeny |
+| Simulátor | 10/10 hrdinov, 40/40 kariet, 10/10 pasívnych schopností, 10/10 ulti, 10/10 bossov (100 %) | Bez zmeny počtov |
+| Výzvy a výbava | 30/30 výziev, 10/10 fragmentov (100 %) | Všetky druhy odmien sa porovnali v celých bojoch, vrátane cielených vstupov |
+| Merania | 7/7 štýlov, 7/7 trás a 70/70 zastávok (100 %) | Uzavreté B8.1 a B8.2 |
+| Nasadená v21 | 2/10 bossov (20 %), 2/7 záchran (29 %), 4/10 hrdinov a 16/40 kariet (40 %) | Bez zmeny |
+| Aktívne úlohy | Q0 má 3/3, B1–B10 s B8.5 majú 18/21, Q1–Q14 majú 0/28 | Z 19/52 na 21/52 (40,4 %) |
+
+| Kontrola | Výsledok a hranice |
+|---|---|
+| Priebeh | 470/700 kontrolných trás dokončených pri možnosti revízie bez účinkov fragmentov. Zo 230 zastavení pripadá 162 na Hallucination. |
+| Odmeny | V bežnom postupe splnených 28/30 druhov výziev, v cielených skúškach aj ostatné dve. Dve cesty po oprave správne započítavajú vrátenú kartu. |
+| Opakovateľnosť | 1 409/1 409 testov simulátora, 198/198 hry a tri kontroly kampane. Zhodných 8 471 pokusov bez výbavy v dvoch implementáciách priechodu. |
+| Otvorené | Druhá ulti sa nezahrala. Úspešnosť ľudí, pocit rastu, ovládanie a výkon na telefóne sa nemerali. Stupeň III v okamžitej voľbe B5 nie je dostupný. |
+| Ďalší krok | Spoločná diskusia B8.5. Bez voľby používateľa nezačínať B9 ani výtvarnú prácu. |
+
 ## 2027-01-01 · B8.2m · Prenos účinkov do ďalších súbojov
 
 [Východisko 5d57b34a](https://github.com/future255-top/office-nightmare/commit/5d57b34a0b9f6f393b65e94ca5096db361414cae) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-whole-path-5d57b34a) · [Audit](docs/AUDIT_21.md#b82m--prenos-účinkov-do-ďalších-súbojov)

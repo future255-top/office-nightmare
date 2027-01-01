@@ -1,0 +1,72 @@
+# Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
+
+**Najprv by som s hráčmi preveril zacielenie na Dashboarde a tempo deviateho boja.** Na Dashboarde dokázala samotná zmena cieľa obrátiť 63 zo 70 výsledkov. Hallucination zastavila 162 z 230 nedokončených kontrolných ciest aj po opakovaniach. Sú to odlišné problémy. Pri prvom treba zistiť, či hráč pochopí avízo kryštálov. Pri druhom, či ešte chce skúšať iný postup.
+
+**Stav k 1. januáru 2027.** Výpočty B8 sú uzavreté. Výber variantov pre B9 a samotné ladenie čakajú na spoločnú diskusiu B8.5. V hre v21 ostali dva súboje. Všetky čísla nižšie patria simulátoru.
+
+## Kde sa hra láme
+
+[100 rozdaní na siedmich trasách](KAMPAN.md) dáva 700 ciest. Každý ďalší riadok obsahuje len cesty, ktoré postúpili. Prvý pokus na danej zastávke hrá priemerná taktika, aj keď hráč už predchádzajúceho bossa musel opakovať. Po prehre môže zmeniť taktiku, neskôr aj tím či odmenu. Žiadne účinky fragmentov. Pri Keeperovi sú povolené tri pokusy, od Inboxu šesť.
+
+| Boss | Výhry na prvý pokus | Priemer ťahov prvého pokusu | Výhry na prvý pokus s celým tímom nažive | Prešli aj s opakovaniami | Tu skončili |
+|---|---:|---:|---:|---:|---:|
+| Excel Hydra | 700/700 | 6,0 | 700 | 700 | 0 |
+| Deadline Keeper | 539/700 | 8,7 | 7 | 700 | 0 |
+| Inbox Overlord | 495/700 | 11,7 | 41 | 698 | 2 |
+| Dashboard Colossus | 186/698 | 12,7 | 0 | 695 | 3 |
+| Query Architect | 483/695 | 11,2 | 156 | 684 | 11 |
+| SAS Necromancer | 404/684 | 11,1 | 109 | 681 | 3 |
+| Meeting Puppeteer | 681/681 | 8,3 | 551 | 681 | 0 |
+| Grand Auditor | 181/681 | 8,7 | 7 | 632 | 49 |
+| Hallucination Engine | 295/632 | 13,1 | 65 | 470 | 162 |
+| Corporate Nightmare | 431/470 | 11,0 | 40 | 470 | 0 |
+
+Kontrolu dokončilo **470/700 (67,1 %)**. Pri prvej vzorke 254/350 a pri druhej 216/350. Finále vyhralo na prvý pokus 91,7 % tímov, ktoré sa k nemu dostali. Predchádzajúci výber úspešných tímov a oddych v kuchynke môžu výsledok výrazne ovplyvniť. Zo samotného percenta nemožno vyvodiť, že finále treba sťažiť.
+
+## Koľko zaváži štýl
+
+V samostatnom priechode **bez jedinej prehry** skončili začiatočník a útočník na 0 zo 700, priemer na 3, experimentátor na 13, expert na 17, skúsený na 24 a obranca na 214. Poradie experta a skúseného sa medzi vzorkami obrátilo. Expert uvažuje o väčšom počte pokračovaní a budúcich účinkoch, stále je to heuristika. Úspech obrancu upozorňuje, že zdravie zostávajúce po výhre má veľkú hodnotu.
+
+V [8 400 priechodoch s prenosom zdravia](PRENOS.md) prešiel obranca bez prehry 214/700 bez výbavy a 357/700 s Keeperom, Hydrou a po štvrtej výhre aj Dashboardom. Priemerná taktika prešla 3/700 a 10/700. Keď sme povolili najviac tri taktiky bez revízie zaplatenej zostavy, výsledok sa zmenil z 331/700 na 401/700. Je to iný režim opakovania ako v tabuľke vyššie. Každá cesta mala bežné príbehové odmeny, žiadna nepotrebovala opakované zbieranie výziev. Výsledky potvrdzujú možnosť dohrať aj bez zbierania. Nezaručujú ju na každom rozdaní.
+
+## Koľko priestoru zostáva po prvej ulti
+
+Každý boj umožnil nanajvýš jednu spoločnú ulti. Potenciál ďalšej možnosti odhaduje skutočne zaplatená energia po prvej ulti a ďalšie platné rozhodnutie. Posledný stĺpec vylučuje príležitosti vzniknuté až v poslednom ťahu. Pre Hydru je to [šesť stratégií na 300 rozdaniach](../../AUDIT_21.md#prevzatie-b82c), pre [Keepera sedem](../../AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi), od Inboxu [sedem na dosiahnutých kontrolných vstupoch](skills.json). Riadky majú rôzne menovatele.
+
+| Boss | Prvá ulti / boje | Ďalšia možnosť pred posledným ťahom / použité prvé ulti |
+|---|---:|---:|
+| Hydra | 1 500/1 800 | 1 025/1 500 |
+| Keeper | 1 831/2 100 | 1 797/1 831 |
+| Inbox | 4 037/4 900 | 3 989/4 037 |
+| Dashboard | 4 202/4 886 | 4 188/4 202 |
+| Query | 4 244/4 865 | 4 180/4 244 |
+| SAS | 4 052/4 788 | 4 009/4 052 |
+| Meeting | 4 225/4 767 | 4 183/4 225 |
+| Auditor | 4 163/4 767 | 4 051/4 163 |
+| Hallucination | 3 748/4 424 | 3 683/3 748 |
+| Corporate | 2 825/3 290 | 2 825/2 825 |
+
+Od tretieho bossa zostávalo po prvej ulti v priemere približne 9,7 ťahu. Na rozdaní 1 s prvou záchranou Elixir použil priemerný tím proti Hallucination ulti Aegis v 2. ťahu. Ďalšia možnosť by nastala v 4., boj trval 21. **Na výber pre B9 odporúčam porovnať súčasný limit s dvoma spoločnými použitiami.** Osobitne možno skúsiť pomalšie druhé nabitie alebo jedno použitie na hrdinu. Doterajší výpočet nemeria zmenu výsledku po druhej ulti.
+
+## O čom sa rozhodnúť
+
+| Téma | Príklad a slabina | Možnosti a odporúčanie |
+|---|---|---|
+| Ruka, balík a energia | Z 1 786 182 rozhodnutí od Inboxu bolo 425 835 bez zahrateľnej akcie a 131 079 s jedinou. Povinné konce po minutí energie sú v prvom počte. Pri Hydre na 47 ostala po druhom nabití iba jedna energia. | Najskôr preveriť poradie voľby kariet a vysvetlenie ceny ulti. Prípadnú zmenu veľkosti ruky skúšať oddelene. Samotné prázdne rozhodnutie ešte neznamená zlú ruku. |
+| Odmeny a kuchynka | Na rozdaní 1 s Nexus priviedol oddych tím pred Dashboard so 108 HP a k víťazstvu s 5 HP. Validácia dát II znamenala vstup so 63 HP a prehru. Pri 323 porovnaniach hlavného tímu priniesla II namiesto oddychu 16 výhier a vzala 77, pri 332 pároch s posilou získala 55 a vzala 11. | Zachovať voľbu a najskôr ukázať rozdiel HP aj vyradené postavy pred potvrdením. Potom zvážiť menšie liečenie pri II. Stupeň III súčasný režim okamžitej voľby neponúka. [Odmeny](ODMENY.md) |
+| Pasívne schopnosti a zostavy | Na 47 malo sedem trás spolu 49 záchran. Kartu aj pasívnu schopnosť reálne využilo 27 posíl. V párovaných bojoch sa schopnosť Aegis prejavila v 29 994 z 33 138 účastí, Oracle v 1 512 z 1 519. Počty účastí sú veľmi rozdielne. | Skúsiť dobrovoľnú príležitosť vyskúšať novú posilu bez straty bežnej odmeny. Porovnať s dnešným výberom. Frekvencia spustenia nemeria silu schopnosti. [Mapa](ODOMYKANIE.md) |
+| Zranenia | Po prvej výhre nad Keeperom ostali všetci traja nažive iba v 7 z 539 prípadov. Na 47 mohla po ňom nastúpiť len jedna zostava. V 46 pároch proti Auditorovi zranenie zhoršilo priebeh, ale prehrali aj tímy bez zranenia. | Overiť, či hráči chápu cenu návratu a chcú povinné striedanie. Zväčšenie regenerácie má zmysel merať zvlášť. [Zranenia](../b8-paired/RETRY.md) |
+| Fragmenty a opakovanie | Pri Keeperovi rovnaké ťahy zopakovali 233/233 prehier. Prechod na obranu zachránil 147. Na rozdaní 7 s Elixir zmena taktiky prešla bez výbavy, s Keeperom a Hydrou skončila pri SAS. | Po prehre ponúknuť zmenu postupu a možnosť odložiť výbavu. Najskôr porovnať jedno a dve miesta s možnosťou nechať ich voľné. [Vplyv výbavy](FRAGMENTY.md) |
+| Tempo a náročnosť | Na rozdaní 1 s Elixir pri priamej priorite bossa tím na Dashboarde prehral v 11. ťahu, pri priorite Filtra vyhral v 10. so 45 HP. Pri SAS závisel správny cieľ od taktiky. | Najprv preveriť čitateľnosť avíza a cieľa. Odložiť plošné znižovanie HP. Pri deviatom boji skúsiť, ako hráči znášajú opakovanie. [Taktiky](TAKTIKY.md) |
+| Náhoda a skúsenosť | Na rozdaní 1 s Elixir bojoval obranca proti Hallucination 36 ťahov a zachoval 76 HP. Priemer vyhral v 21. ťahu s 18 HP. V rôznych dávkach dokončil skúsený bez prehry 24 a 0 ciest. | Porovnať rýchlosť, prežitie i ďalšiu výhru spolu. Pri variante s lepším priemerom skontrolovať aj najhoršie rozdania. Výsledky korelujú medzi trasami. |
+| Zážitok a návrat | Na 47 sa posledná posila zapojila len proti Auditorovi, hoci mala tri kapitoly. Na každej trase čaká ešte nová obrana dverí priamo vo finále. | S hráčmi overiť, na čo sa po výhre tešia a kedy by už skončili. Skúsiť všetky opakovateľné systémy najneskôr pred ôsmym bossom, s tromi zostávajúcimi bojmi. Alternatívou je predstaviť posledný systém až pred deviatym s dvoma bojmi. |
+
+## Kedy má byť otvorené všetko
+
+Po Hydre príde prvá odmena. V súčasnej v21 sa ku Keeperovi z nových posíl môže pridať len Elixir. Model od Inboxu umožňuje aj ostatné zachránené postavy. Po Keeperovi možno prvýkrát vybaviť fragment. Kuchynka nasleduje po 3., 6. a 9. výhre. Všetkých desať postáv je dostupných pred Auditorom. Posledná záchrana býva Nox alebo Nexus. Posledný príbehový fragment použiteľný v ďalšom príbehovom boji patrí Hallucination. Corporate je už iba na dobrovoľné návraty. Vlastníctvo každej odmeny nie je podmienkou na prístup k systémom.
+
+[Mapa všetkých 70 zastávok](unlocks.json) oddeľuje ukážku, odomknutie a použitie. [Výzvy](challenges.json) sa v bežnom postupe splnili aspoň raz v 28 z 30 druhov, zostávajúce dve prešli pri [cielenej hre](targeted.json). Výber pravidiel výbavy ani počet ulti sa zatiaľ nezmenili.
+
+## Ako čítať výsledky
+
+Prvé dva boje sú naviazané na v21, zvyšných osem má pracovné parametre. [Záznam vstupov](index.json), [výsledky a kontrolné príklady](results.json) a [prenos zdravia](routes.json) sú reprodukovateľné v Node.js. Analýzy sa prekrývajú, preto sa ich počty nesčítavajú ako nezávislé hry. Zábavnosť, čas na mobile, ovládanie a správanie skutočných ľudí musí overiť hranie. Technické detaily sú v [audite](../../AUDIT_21.md).

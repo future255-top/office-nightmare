@@ -735,7 +735,9 @@ Pred [diskusiou B8.5](#b85--herný-dizajn-a-vyhodnotenie-simulácií) odlíšiť
 
 ## B8.5 · Herný dizajn a vyhodnotenie simulácií
 
-**Otvorené.** Dňa 31. 12. 2026 sme schválili zaradenie [spoločnej diskusie](../BACKLOG.md#b85) medzi B8 a B9. Otázky a potrebné údaje zbierame priebežne. Dovtedy hráme podľa súčasných pravidiel. Rozhodnutie o počte ulti aj ostatných zmenách ostáva otvorené.
+**Podklady sú pripravené.** [Súhrn B8 a otázky na spoločnú diskusiu](simulations/b8-campaign/DISKUSIA.md) zahŕňa všetkých desať bossov. Výber variantov ostáva otvorený.
+
+Dňa 31. 12. 2026 sme schválili zaradenie [spoločnej diskusie](../BACKLOG.md#b85) medzi B8 a B9. Otázky a potrebné údaje zbierame priebežne. Dovtedy hráme podľa súčasných pravidiel. Rozhodnutie o počte ulti aj ostatných zmenách ostáva otvorené.
 
 ### Spoločná diskusia pred ladením
 

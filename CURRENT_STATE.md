@@ -6,11 +6,32 @@
 
 **Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#stav-po-b6) je prevzatý. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, merania obťažnosti kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
-**[B8.5 · spoločná diskusia](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) je naplánovaná po B8.** Pred ladením prejdeme aj [počet ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [odomykanie možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Hydra má predstaviť základ. O tom, kedy sprístupniť poslednú mechaniku, rozhodneme po výsledkoch celej kampane. Aktívny plán má 19/52 dokončených úloh. Najbližší krok je [B8.1](BACKLOG.md#b8).
+**Teraz [diskusia B8.5](docs/simulations/b8-campaign/DISKUSIA.md).** B1 až B8 sú dokončené v simulátore. Aktívny plán má 21/52 dokončených úloh. Spoločne rozhodnúť, ktoré varianty porovnať v B9. Počet ulti ani počet slotov sa v hre nezmenili.
 
 **[Q1.0 · voľba vizuálneho štýlu](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) zostáva otvorená.** Pred výrobou grafiky sa zastaviť a spoločne rozhodnúť, či zachovať polygonálny štýl alebo použiť iný. Návrhy sú oddelené od hry. Zachovať doterajšie referencie pre porovnanie a vyžiadať si výslovnú voľbu pred začatím výtvarných úprav.
 
 [Pravidlá práce](AGENTS.md) · [Stav vývoja](PROGRESS_2.0.md) · [Otvorené úlohy](BACKLOG.md#aktuálny-plán) · [Zmeny](CHANGELOG.md)
+
+### Stav po B8
+
+[Podklady a otázky pre B8.5](docs/simulations/b8-campaign/DISKUSIA.md) · [Vstupy a výsledky](docs/simulations/b8-campaign/KAMPAN.md) · [Prenos do ďalšieho boja](docs/simulations/b8-campaign/PRENOS.md)
+
+| Rozsah | Vytvorené / cieľ | Zmena od prevzatia B6 |
+|---|---|---|
+| Scenár | 19/19 častí (100 %), nasadené 4/19 (21 %) | Bez zmeny |
+| Simulátor | 10/10 hrdinov, 40/40 kariet, 10/10 pasívnych schopností, 10/10 ulti, 10/10 bossov (100 %) | Bez zmeny počtov |
+| Výzvy a výbava | 30/30 výziev, 10/10 fragmentov (100 %) | Všetky druhy odmien sa porovnali v celých bojoch, vrátane cielených vstupov |
+| Merania | 7/7 štýlov, 7/7 trás a 70/70 zastávok (100 %) | Uzavreté B8.1 a B8.2 |
+| Nasadená v21 | 2/10 bossov (20 %), 2/7 záchran (29 %), 4/10 hrdinov a 16/40 kariet (40 %) | Bez zmeny |
+| Aktívne úlohy | Q0 má 3/3, B1–B10 s B8.5 majú 18/21, Q1–Q14 majú 0/28 | Z 19/52 na 21/52 (40,4 %) |
+
+| Kontrola | Výsledok a hranice |
+|---|---|
+| Priebeh | 470/700 kontrolných trás dokončených pri možnosti revízie bez účinkov fragmentov. Zo 230 zastavení pripadá 162 na Hallucination. |
+| Odmeny | V bežnom postupe splnených 28/30 druhov výziev, v cielených skúškach aj ostatné dve. Dve cesty po oprave správne započítavajú vrátenú kartu. |
+| Opakovateľnosť | 1 409/1 409 testov simulátora, 198/198 hry a tri kontroly kampane. Zhodných 8 471 pokusov bez výbavy v dvoch implementáciách priechodu. |
+| Otvorené | Druhá ulti sa nezahrala. Úspešnosť ľudí, pocit rastu, ovládanie a výkon na telefóne sa nemerali. Stupeň III v okamžitej voľbe B5 nie je dostupný. |
+| Ďalší krok | Spoločná diskusia B8.5. Bez voľby používateľa nezačínať B9 ani výtvarnú prácu. |
 
 ### Stav po B6
 
@@ -30,7 +51,7 @@
 
 ### Prípravné merania B8 na Keeperovi
 
-Na v21 bez fragmentov sme overili [šesť stratégií](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi), [rotáciu experimentátora](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir), [odmeny](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom) a [načasovanie ulti](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi). Merania sa prekrývajú. Ďalej preveriť opakovania Keepera a zranenia. Spoločná kampaň s B6 zostáva otvorená. Plán je na 17/52, bez zmeny nasadenej hry.
+Na v21 bez fragmentov sme overili [šesť stratégií](docs/AUDIT_21.md#b81f--prvý-pokus-proti-keeperovi), [rotáciu experimentátora](docs/AUDIT_21.md#b81g--experimentátor-a-striedanie-elixir), [odmeny](docs/AUDIT_21.md#b82d--vplyv-odmeny-na-súboj-s-keeperom) a [načasovanie ulti](docs/AUDIT_21.md#b82e--načasovanie-ulti-proti-keeperovi). Merania sa prekrývajú. [Opakovanie a zranenia](docs/simulations/b8-paired/RETRY.md) sú doplnené v B8.2f. Vtedajší stav bol 17/52.
 
 ### Stav po B7
 

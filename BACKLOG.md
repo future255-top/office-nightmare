@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**1. 1. 2027 · B1 až B7 sú uzavreté v simulátore.** Pokračovať porovnaním [B8](#b8) pred [diskusiou](#b85). [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**1. 1. 2027 · B1 až B8 sú uzavreté v simulátore.** Ďalej [spoločná diskusia B8.5](#b85) podľa [výsledkov](docs/simulations/b8-campaign/DISKUSIA.md). Bez rozhodnutia nezačínať B9. [Plán](ROADMAP_2.0.md) · [Audit](docs/AUDIT_21.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Zosúladiť prehľad oboch úloh B8 a zastaviť vývoj na spoločnú diskusiu B8.5.
+**B8.1 a B8.2 uzavreté.** [Podklady na diskusiu](docs/simulations/b8-campaign/DISKUSIA.md) · [Párované merania](docs/simulations/b8-campaign/KAMPAN.md) · [Výbava počas kampane](docs/simulations/b8-campaign/PRENOS.md)
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -263,38 +263,26 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 [B8.2m · Prenos účinkov do ďalších súbojov](docs/AUDIT_21.md#b82m--prenos-účinkov-do-ďalších-súbojov) · Na 8 400 priechodoch so 69 662 bojmi dokončil obranca bez prehry 214 zo 700 ciest bez výbavy a 357 s tromi vybranými fragmentmi. Priemerná taktika dokončila 3 a 10.
 
+[B8 · Výsledky celej kampane](docs/AUDIT_21.md#b8--výsledky-celej-kampane) · Porovnanie B8.1 a meranie B8.2 sú uzavreté v simulátore. Bez opakovania vyhral obranca 214 zo 700 ciest, s tromi vybranými fragmentmi 357. Ďalším krokom je spoločná diskusia B8.5.
+
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 
-[B8.1a až B8.2a na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. Prešlo U1 pre jeden boj, U2 pre 100 rozdaní a U3 pre ďalších 200 rozdaní. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch. [Odovzdanie](docs/simulations/b8-card-usage/ODOVZDANIE.md) obsahuje tabuľky a kontrolné príklady. Obe úlohy B8 ostávajú otvorené. Prípravné merania na Keeperovi vrátane experimentátora prebehli v izolovanej v21 bez fragmentov. Meranie celej kampane vrátane ďalších bossov, odmien a zranení čaká na spoločné zapojenie B6.
+[Prvé skúšky na Hydre](docs/AUDIT_21.md#prevzatie-b8-pre-hydru), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [využitie kariet](docs/AUDIT_21.md#prevzatie-b82b) sú súčasťou vyhodnotenia. V21 potvrdila 40 156 rozhodnutí šiestich stratégií v 1 800 bojoch proti Hydre.
 
-**Prevzaté T1 až T3.** [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) rozlišuje nabitie, príležitosť a použitie. Pri [diskusii B8.5](#b85) oddeliť 1 025 príležitostí pred posledným ťahom od 330 v poslednom ťahu. Z nich 157 prišlo až tesne pred víťaznou kartou. Zopakovať meranie pre ďalších bossov. Limit ulti ostáva otvorenou otázkou.
+**Prevzaté T1 až T3.** [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) rozlišuje nabitie, príležitosť a použitie. Pri [diskusii B8.5](#b85) oddeliť 1 025 príležitostí pred posledným ťahom od 330 v poslednom ťahu. Z nich 157 prišlo až tesne pred víťaznou kartou. Výsledky pre ostatných bossov sú v [súhrne](docs/simulations/b8-campaign/DISKUSIA.md). Limit ulti ostáva otvorenou otázkou.
 
-Pre [B8.5](#b85) vyhodnotiť aj ostatných bossov po dokončení simulácií kampane. Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.md#využitie-kariet-a-ulti-na-hydre) pre Záložnú kópiu, Požičaný čas a poradie volieb začiatočníka.
+Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.md#využitie-kariet-a-ulti-na-hydre) pre Záložnú kópiu, Požičaný čas a poradie volieb začiatočníka.
 
-- [ ] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
-- [ ] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania. Za celú kampaň pripraviť podklady k [ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [mapu postupného odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) pre všetkých desať bossov a sedem trás.
+- [x] **B8.1** V dávkach porovnať sedem štýlov od začiatočníka po experta a experimentátora na párovaných rozdaniach. Uchovať vstupy, varianty a výsledky.
+- [x] **B8.2** Merať šance na prvý pokus, dĺžku, zranenia, počet opakovaní a prínos každej odmeny. Zahrnúť priechod bez voliteľného zbierania. Za celú kampaň pripraviť podklady k [ulti](docs/BALANS_2.0.md#počet-ulti-v-boji) a [mapu postupného odomykania](docs/BALANS_2.0.md#postupné-odomykanie-možností) pre všetkých desať bossov a sedem trás.
 
 ### B8.5
 
-**[Herný dizajn a vyhodnotenie simulácií](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)**
+[Výsledky pre spoločnú diskusiu](docs/simulations/b8-campaign/DISKUSIA.md) · [Varianty ulti a odomykania](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)
 
-Pri hodnotení odmien preveriť [jedinú výhru v 528 behoch bez štvrtej odmeny](docs/AUDIT_21.md#b74f--výhra-nad-query-architectom). Oddeliť vplyv zmeny všetkých hrdinov, zloženia balíka a použitej stratégie. Z tejto vzorky nemožno určiť samotný účinok odmeny.
+[Taktiky a zranenia](docs/simulations/b8-campaign/TAKTIKY.md) pokrývajú osobitné ciele Dashboardu a SAS, vedomé dvojice pri Query, hlasovanie a stratu štítov pri Auditorovi. [Odmeny a kuchynky](docs/simulations/b8-campaign/ODMENY.md) rozlišujú vyradených hrdinov, úplnú výmenu trojice a minuté karty I. Bez zmeny pravidiel sa pri výmene celého tímu nedá oddeliť chýbajúca odmena od dôsledku striedania.
 
-Po siedmom boji zmerať, ako často už pokračujúci hrdinovia nemajú dostupnú odmenu. Oddeliť úplne vylepšené balíky od výmeny zostavy. Pri porade porovnať aj vedomé hlasovanie a plánovanie úplného bloku.
-
-Pri Grand Auditorovi porovnať [dve základné taktiky](docs/AUDIT_21.md#b77d--celý-súboj-s-grand-auditorom) s plánovaním poradia, uchovaním štítov a zámerným obmedzením opakovaní. Oddeliť vplyv zranení a tímov bez oprávnenej odmeny.
-
-Pri SAS Necromancerovi porovnať sústredený útok na bossa s ničením záznamov. Zmerať, ako často prirážka zablokuje zahranie karty a ako často nabitie navyše sprístupní ulti.
-
-Pri Query Architectovi zmerať [dlhé súboje](docs/AUDIT_21.md#b74d--celý-súboj-s-query-architectom) a účinok ROLLBACKU pri vedomom plánovaní dvojice zásahov. Osobitne preveriť zostavy so štítmi a liečením.
-
-Pri Hex preveriť [výmenu Zápisu do knihy za Dodatok](docs/AUDIT_21.md#b74b--karty-proti-query-architectovi). Porovnať vylúčenie tejto výmeny s vlastným účinkom Dodatku bez kliatby. Pri Dvoch cestách posúdiť zánik zľavy po vrátení karty.
-
-Po štvrtom boji zmerať, ako často pri skutočnej stratégii vznikne [zostava bez odmeny](docs/AUDIT_21.md#b74a--vstup-do-piateho-boja). Posúdiť, či ešte pred potvrdením ukázať, že pri výmene všetkých troch hrdinov hráč stratí možnosť vylepšenia alebo výmeny karty.
-
-Pri Dashboard Colossovi posúdiť [zoznam deviatich blokovaných bonusov](docs/BALANS_2.0.md#b73d) a čitateľnosť avíza. Na ďalších rozdaniach overiť [rozdiel medzi útokom na bossa a ničením kryštálov](docs/AUDIT_21.md#b73d--celý-súboj-s-dashboard-colossom) pri rôznych stratégiách a zistiť, prečo blok zasiahol prevažne Úder štítom.
-
-V [prvej kuchynke](docs/AUDIT_21.md#b72g--prvá-kuchynka) merať podľa stratégie, ako často po voľbe zostavy zostane iba oddych. Oddeliť návrat vyradeného hrdinu od nedostatku oprávnených kariet. Potom posúdiť, či treba upraviť poradie voľby zostavy a odmeny.
+V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako vysvetliť blokované bonusy a ako pracovať s kartou Dodatok pri výmene Zápisu do knihy. Zmena podmienky kliatby je možný experiment v B9. Dve cesty po vrátení karty rušia jej zľavu. Zmena tohto pravidla tiež vyžaduje výber variantu.
 
 - [ ] **B8.5** Po dokončení B8 zastaviť postup pred B9. Predložiť výsledky, slabé miesta, konkrétne rozdania, alternatívy a odporúčania. Spoločne rozhodnúť, ktoré mechaniky ponechať alebo porovnať, vrátane počtu ulti a toho, dokedy hráč objavuje nové možnosti. Určiť, pri ktorom bossovi už bude mať prístup ku všetkým systémom a koľko bojov ostane na ich využitie. Zaznamenať výber pre B9 a otázky pre hráčov.
 

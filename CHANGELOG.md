@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8 · Výsledky celej kampane
+
+- Porovnanie B8.1 a meranie B8.2 sú uzavreté v simulátore. Bez opakovania vyhral obranca 214 zo 700 ciest, s tromi vybranými fragmentmi 357. Ďalším krokom je spoločná diskusia B8.5.
+- [Kontrola](docs/AUDIT_21.md#b8--výsledky-celej-kampane) · Prešlo 1409/1409 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2m · Prenos účinkov do ďalších súbojov
 
 - Na 8 400 priechodoch so 69 662 bojmi dokončil obranca bez prehry 214 zo 700 ciest bez výbavy a 357 s tromi vybranými fragmentmi. Priemerná taktika dokončila 3 a 10.
