@@ -40,3 +40,4 @@
 - [x] **BD38** Férovosť 15 bossov a alternatívy pri skorom vyradení
 - [x] **BD39** Kontrola inteligencie a pamäti bossov
 - [x] **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky
+- [x] **BD41** Párovaná regresia a nezávislá vzorka klienta

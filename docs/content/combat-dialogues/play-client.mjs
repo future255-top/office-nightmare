@@ -5,7 +5,8 @@ import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const [root,output,start='0',end='24']=process.argv.slice(2)
+const [root,output,start='0',end='24',study]=process.argv.slice(2)
+const validate=study==='validation'
 const base=pathToFileURL(resolve(root,'v2')+'/').href
 const p=await import(base+'campaign/path.mjs')
 const {action,context,retryRun,outcome}=await import(base+'live/combat.mjs')
@@ -54,10 +55,11 @@ function run(difficulty,n,script){
     persist(confirmed)
    }
    const ctx=context(state.run)
-   const cfg=clientConfig(state,ctx,{profile:'probe',seed:seed*31+retry,draws})
+   const cfg=clientConfig(state,ctx,{profile:'probe',seed:seed*31+retry,draws,...(validate?{timing:'salient',personal:true}:{})})
    const bridge=script?clientBridge(cfg,prior):null
    const duel={cfg,team:state.run.team??0,packets:[],counts:{},spoken:0,turns:0,aid:state.run.aid,
     exchange:state.run.exchange,previews:0}
+   const pending=new Set()
    const add=k=>duel.counts[k]=(duel.counts[k]??0)+1
    function emit(before,f){
     if(!bridge)return
@@ -69,7 +71,17 @@ function run(difficulty,n,script){
     duel.packets.push(result.packet)
     for(const fact of result.facts){
      add(fact.type)
-     if(fact.type==='combination')add(fact.stage)
+     if(fact.type==='combination'){
+      add(fact.stage)
+      if(fact.stage==='pending')pending.add(fact.id)
+      if(fact.stage==='settled')assert.ok(pending.delete(fact.id))
+     }
+    }
+    if(validate&&pending.size&&f&&(f.id==='end'||outcome(f.after)!=='active')){
+     const reason=f.id!=='end'?'cardFinish':f.lethal?'burn':f.strike.fortify?'fortify':null
+     assert.ok(reason,'unaccounted pending combo')
+     for(const id of pending)(duel.expired??=[]).push({id,turn:f.before.turn,reason})
+     pending.clear()
     }
     for(let i=0;i<result.count;i++){
      const line=bridge.next(result.view)
@@ -115,6 +127,20 @@ function run(difficulty,n,script){
   const q=p.commitReward(state,t,choice)
   assert.notEqual(q,state)
   persist(boss==='hydra'?p.next(q):q)
+ }
+ if(validate&&state.phase==='done'){
+  const teams=p.inboxTeams(state)
+  assert.ok(teams.length)
+  const team=teams[n%teams.length].toReversed()
+  assert.equal(p.inboxEntry(state),null)
+  const committed=p.confirmInbox(storage,state,team)
+  assert.ok(committed)
+  const actual=p.readSave(storage),entry=p.inboxEntry(actual)
+  assert.deepEqual(actual,committed)
+  assert.deepEqual(entry,p.inboxEntry(committed))
+  assert.ok(entry.announcement&&entry.battle.heroes.hand.length)
+  assert.throws(()=>clientConfig(actual,context(actual.run),{profile:'probe'}))
+  hash.update(JSON.stringify([actual,entry]))
  }
  return {duels,moves,frames,hash:hash.digest('hex'),last:state.phase}
 }

@@ -40,3 +40,4 @@
 - **BD38** [Vstup](https://github.com/future255-top/office-nightmare/commit/1575dc9a74a7c7f2b2af6b2f3dc066047767d41b) · 11 630 opakovaných stôp, 97 730 porovnaní avíza a 17 úvodov so svedkom prežitia celého tímu.
 - **BD39** [Vstup](https://github.com/future255-top/office-nightmare/commit/1e586c7cb03453b8837bfb3b44bb11f72a7e2bb6) · Štyri modelové úrovne, 20 736 klientskych dvojíc rozhodnutí a 48 trojíc opakovaných bojov bez vplyvu pozdravu na boj.
 - **BD40** [Vstup](https://github.com/future255-top/office-nightmare/commit/44e9ea4b75e47588987f4dc2ad24054a56f2372a) · 2 473 obnovení v klientskych stopách vrátane 324 počas výmeny. Samostatná remíza odrazom a diagnostika Elixir 50003.
+- **BD41** [Vstup](https://github.com/future255-top/office-nightmare/commit/215278d65a58c8852f057a2fb9ed34c1becd07f3) · 11 630 modelových bojov, 1 037 klientskych párov bez rozdielu a 216 overených vstupov do Inboxu. Pôvodných 61 testov kampane prešlo.

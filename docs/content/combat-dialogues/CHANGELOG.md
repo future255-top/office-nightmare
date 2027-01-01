@@ -40,3 +40,4 @@
 - **BD38** 11 630 opakovaných stôp, 97 730 porovnaní avíza a 17 úvodov so svedkom prežitia celého tímu.
 - **BD39** Štyri modelové úrovne, 20 736 klientskych dvojíc rozhodnutí a 48 trojíc opakovaných bojov bez vplyvu pozdravu na boj.
 - **BD40** 2 473 obnovení v klientskych stopách vrátane 324 počas výmeny. Samostatná remíza odrazom a diagnostika Elixir 50003.
+- **BD41** 11 630 modelových bojov, 1 037 klientskych párov bez rozdielu a 216 overených vstupov do Inboxu. Pôvodných 61 testov kampane prešlo.
