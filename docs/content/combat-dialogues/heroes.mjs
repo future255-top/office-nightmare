@@ -20,18 +20,18 @@ Tentoraz začnem od konca.|Prepočítal som si vlastný postup.|Väčšia vzorka
 `)
 hero('aegis','protect','healed',`
 Aj hranou štítu sa dá odpovedať.|Cítim ten úder až v ramene.|Tak. Teraz máme priestor.
-Kryjem ťa. Dokonči to.|O môj štít sa môžeš oprieť.|Tu si v bezpečí.
+Kryjem ťa. Dokonči to.|O môj štít sa môžeš oprieť.|Štít máš na dosah.
 Ďakujem, rameno už poslúcha.|To mi pomohlo udržať štít.|Dobre padne, keď niekto podrží aj mňa.
 Držali sme spolu. Presne tak.|Na tvoj signál sa dá spoľahnúť.|Pekne sme sa vystriedali.
 Hovor si. Ja tu zostávam.|Cez nás to budeš mať ťažké.|Chceš ich vystrašiť? Skús najprv mňa.
 Sem, za moje rameno!|Zostaň pri mne. Vidím ťa.|Ustúp o krok, preberiem to.
 Na chvíľu ma vystriedajte.|Štít držím, ale ruka slabne.|Teraz mi kryte bok.
 Už môžeme spustiť štíty.|Skontrolujme, kto potrebuje pomoc.|Dobre ste mi kryli chrbát.
-Viem, kde sme nechali medzeru.|Skúsime si lepšie rozdeliť krytie.|Pôjdem prvá. Držte sa blízko.
+Tentoraz si postrážim aj boky.|Skúsime si lepšie rozdeliť krytie.|Štít mám pripravený. Poďme spolu.
 `)
 hero('ember','protect','healed',`
 A vraj sa tu nekúri.|Jejda. Pripieklo sa to.|Toto bola len malá iskra.
-Kryjem ťa, pozor na obočie.|Za plameňom je dnes voľné miesto.|Tadiaľto ti už nikto nevbehne.
+Kryjem ťa, pozor na obočie.|Za plameňom je dnes voľné miesto.|Dávaj pozor na horúci okraj.
 Uf, už mi nevrie krv.|Vďaka. Chvíľu sa zo mňa parilo.|Aj iskra občas potrebuje schladiť.
 Takto sa rozdúchava oheň!|Ty pripravíš, ja pripečiem.|Toto nám v kuchynke nedovolia.
 Už stačí? Chladne mi káva.|To malo znieť hrozivo?|Túto prednášku už poznám naspamäť.
@@ -41,7 +41,7 @@ Tak a máme po porade.|Niekto cíti spálenú uzávierku?|Toto mi z platu nestrh
 Dnes mám kratšiu zápalnú šnúru.|Tak ešte raz, pekne za horúca.|Minule to chcelo viac korenia.
 `)
 hero('elixir','protected','heal',`
-Malá dávka, výrazný účinok.|Takto chutí vlastná medicína.|To sérum má aj vedľajšie účinky.
+Malá dávka, výrazný účinok.|Takto chutí vlastná medicína.|Aj kvapka vie narobiť šarapatu.
 Ďakujem, obe ruky mám plné.|Pod tým štítom sa dobre dýcha.|Aspoň som nič nevyliala.
 Pomaly. Farba sa ti vracia.|Už je lepšie? Vidno to.|Trochu úľavy aj bez dovolenky.
 Výborný pomer prísad.|Na toto si zapíšem recept.|Ani kvapka nám nevyšla nazmar.
@@ -49,7 +49,7 @@ Na taký tlak odporúčam voľno.|Skús si k tomu sadnúť.|Toľko zlosti nalač
 Opatrne, už sa ledva držíš.|Vidím ťa. Zostaň na dosah.|Dýchaj so mnou, prosím.
 Chvíľku, aj ja potrebujem vydýchnuť.|Tentoraz si nechám dúšok pre seba.|Môže mi niekto podržať fľaštičku?
 Najprv vydýchnuť. Potom oslavovať.|Dnes miešam už len čaj.|Dáme si spoločnú prestávku?
-Dnes si lepšie rozdelíme dávky.|Minule som zabudla na vlastný pohár.|Skúsme to tentoraz bez naháňania.
+Dnes si lepšie rozdelíme dávky.|Pribalila som aj niečo pre seba.|Skúsme to tentoraz bez naháňania.
 `)
 hero('oracle','protect','healed',`
 Túto stopu som už kdesi videla.|Tak predsa sa tá vízia naplnila.|Zlé znamenie našlo adresáta.
@@ -60,7 +60,7 @@ Aj istota má svoj tieň.|V tom príbehu chýba posledná strana.|Počujem v tom
 Nad tebou sa sťahujú mraky.|Pozri hore. Práve teraz.|Urob krok ku mne, kým môžeš.
 Výhľad sa mi zužuje.|Teraz potrebujem vidieť len ďalší krok.|Ešte tu zostanem. Ak môžem.
 Tak predsa viedla cesta tadiaľto.|Dnes ma prekvapenie potešilo.|Na chvíľu nechám zajtrajšok na pokoji.
-Rovnaké dvere, iná možnosť.|Ten sen môžeme dokončiť inak.|Poznám začiatok. Ďalej uvidíme.
+Rovnaké dvere, iná možnosť.|V tom sne boli aj iné dvere.|Poznám začiatok. Ďalej uvidíme.
 `)
 hero('hex','protected','healed',`
 Podčiarkla som podstatnú časť.|Dodatok vstúpil do platnosti.|Tá poznámka pod čiarou štípe, však?
@@ -77,7 +77,7 @@ hero('aurora','protect','heal',`
 Vidíte tú medzierku? Trafila som ju!|Aj malý lúč sa dostal dnu.|Konečne sa nám rozjasnilo!
 Kúsok svetla aj nad tebou.|Tu máš krídlo navyše.|Podržím ti svetlo nad hlavou.
 Líca máš hneď jasnejšie.|Už sa ti vracia sila!|Už sa zase usmievaš!
-Spolu sme rozsvietili celé poschodie!|Pozrite, čo sa nám podarilo!|Tvoja polovica tomu dodala lesk.
+Spolu sme rozsvietili celé poschodie!|Tvoj nápad mi rozsvietil krídla!|Tvoja polovica tomu dodala lesk.
 Aj cez tie mraky ťa vidím.|Tie mraky sa raz minú.|Stále máme jeden druhého.
 Ešte kúsok, som pri tebe!|Vidím ťa aj cez tú tmu.|Poď sem, do svetla!
 Zostaňte pri mne, prosím.|Aj malá iskrička mi teraz pomôže.|Ešte mi svitá nádej.
@@ -92,7 +92,7 @@ Spojené! Čo dáme ďalej?|To medzi nami pekne preskočilo.|Toto zapojenie si m
 Kým dohovoríš, vybijem sa.|Môžeš preskočiť na koniec?|Áno, áno, napätie rastie.
 Pozor, letí to k tebe!|Rýchlo preč z dosahu!|Hej, ešte sa mi neodpájaj!
 Blikám už len na červeno.|Potrebujem sekundu. Možno dve.|Teraz by som brala nabíjačku.
-Vypli sme to! Už môžem skákať?|Kto ide so mnou po kávu?|Dobre, chvíľočku vydržím v pokoji.
+Už môžem pustiť prúd do kávovaru?|Kto ide so mnou po kávu?|Dobre, chvíľočku vydržím v pokoji.
 Už môžeme? Teraz?|Mám nápad, tentoraz počkám na signál.|Ďalší pokus, plné napätie!
 `)
 hero('nexus','protect','heal',`
@@ -108,7 +108,7 @@ Dohodnime si tentoraz jasný signál.|Skúsime si rozdeliť prácu inak.|Vezmime
 `)
 hero('nox','protect','healed',`
 Ostrie si našlo cestu.|Tichý rez. Čistý.|Tieň má hrany.
-Schovaj sa sem.|Tieň ťa kryje.|Tu ťa prehliadne.
+Schovaj sa sem.|Tieň ťa kryje.|Na chvíľu stíš dych.
 Vďaka. Zostávam tu.|Rana už mlčí.|Lepšie. Dlh ti vrátim.
 Ticho nám pristane.|Jeden pohyb, dve stopy.|Dobré načasovanie. Očividne.
 Skús to potichu.|Veľa slov. Málo ostria.|Ticho by znelo horšie.

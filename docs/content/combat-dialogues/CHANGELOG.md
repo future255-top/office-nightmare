@@ -9,3 +9,4 @@
 - **BD7** Deterministický výber s prioritami, odstupom, pamäťou, režimom tutoriálu a obnovou. Hydra používa nový cyklus bez fiktívnej druhej fázy.
 - **BD8** Cielené sondy vyvolali všetkých 1 051 záznamov. Dávka porovnala prehratie s obnovou aj bez nej.
 - **BD9** Druhé čítanie všetkých replík, samostatné reakcie na oba prechody Architekta, verzia bd-sk-2 a overený príklad pre integráciu.
+- **BD10** Kontrola 1 189 pôvodných ID, slovných podobností, načasovania príbehu a reakcií po vyradení. Pozri AUDIT.md.

@@ -9,3 +9,4 @@
 - [x] **BD7** Výber dialógov
 - [x] **BD8** Automatické overenie
 - [x] **BD9** Redakčná kontrola a odovzdanie
+- [x] **BD10** Audit stabilných replík

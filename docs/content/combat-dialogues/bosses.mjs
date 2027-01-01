@@ -19,7 +19,7 @@ Kto povolil úpravy hárka?|Zámok sme vložili do zlej bunky.|Ochranu sme nesti
 Vy ste si prepojili hárky?|Dva vstupy do jednej bunky?|Túto väzbu sme nepotiahli až dole.
 Toľko funkcií v jednom vzorci?|Taký rozsah presahuje náš hárok.|Všetky tri sme prestali rátať.
 Kam zmizol celý stĺpec?|Súčet sa nám prepadol pod tabuľku.|Jedna z nás chce obnoviť zálohu.
-Prepočítať celý zošit. Znova.|Druhý hárok preberá slovo.|Odteraz počítame aj skryté riadky.
+Prepočítať celý zošit. Znova.|Ozýva sa aj skrytý hárok.|Odteraz počítame aj skryté riadky.
 Ostala nám posledná desatinná čiarka.|Už sa nezmestíme ani do päty.|Ktorá hlava drží posledný riadok?
 Tretia hlava mala pravdu.|Zošit sa zatvára bez uloženia.|Výsledok je… prázdna bunka.
 Znovu ten istý hárok?|Dnes začína prostredná hlava.|Otvorili sme poslednú uloženú verziu.
@@ -56,13 +56,13 @@ Opäť otvárate staré vlákno?|Vítam vás v ďalšej kópii.|Minule sme zabud
 `)
 boss('dashboard','refresh',`
 Z tejto strany vyzerám výkonnejšie.|Zhasnite, prosím. Vyniknú mi grafy.|Najprv vám ukážem svoj lepší profil.
-Prvá škvrna na prezentácii.|Tú bodku pri osi tam nechcem.|Kto siahal na leštený povrch?
+Prvá škvrna na prezentácii.|Tú bodku pri osi tam nechcem.|Na displeji mi zostal odtlačok!
 Pozrite, aká nádherná krivka poklesu.|Tento záber pôjde na titulnú stranu.|Červená vám na grafe pristane.
 Štít mi zakryl celý výhľad.|Nulu pred vedením ukazovať nebudem.|Skúsim to zobraziť bez obrany.
 Čerstvé dáta, bez jedinej šmuhy.|Obnova mi prospela, však?|Zase sa v tom vidím.
 Obnova uviazla na úvodnom obrázku.|S týmto náhľadom mám vystúpiť?|Vráťte mi pôvodný lesk!
 Dve krivky sa práve pretli.|Takú väzbu som v legende nemal.|Toľko farieb mi pokazí legendu!
-To svetlo mi prepálilo projekciu!|Publikum má sledovať môj graf!|Chcem ten efekt do prezentácie.
+Projektor to nestíha vykresliť!|Publikum má sledovať môj graf!|Chcem ten efekt do prezentácie.
 Toto radšej ukážem v percentách.|Potrebujem oveľa dlhšiu zvislú os.|Prepnite na priaznivejšie obdobie.
 Teraz ten istý príbeh v inej mierke.|Zhasnite všetko okrem výsledkov.|Pristúpte bližšie k projekcii.
 Zmenšite okno, nech to nevidno.|Ešte chvíľu podržte titulný obrázok.|Z môjho grafu ostáva bodka.
@@ -73,7 +73,7 @@ boss('query','rollback',`
 Uveďte účel svojho výberu.|Kto z vás spĺňa podmienku vstupu?|Vašu požiadavku spracujem doslovne.
 Zmenil sa jeden riadok.|Tento zápis neobsahoval podmienku.|Našiel som prvú odchýlku v údajoch.
 Dotaz vrátil bolestivý výsledok.|Podmienka zásahu bola splnená.|Záznam upravený na mieste.
-Počet ovplyvnených riadkov je nula.|Obrana vylúčila všetky zhody.|Váš štít nespĺňa podmienku odstránenia.
+Počet ovplyvnených riadkov je nula.|Obrana vylúčila všetky zhody.|Na výstupe mi zostal iba štít.
 Vraciam sa k pôvodným hodnotám.|Rozpracované zmeny som odvolal.|Posledný zápis už neplatí.
 Na návrat nezostal platný bod.|Kto potvrdil tú transakciu?|Zmeny už nedokážem odvolať.
 Spojenie prebehlo bez môjho súhlasu.|Dva kľúče ukazujú na rovnaký cieľ.|Váš spoločný dotaz má zvláštny výsledok.
@@ -116,10 +116,10 @@ Vitajte na pokračovaní krátkej porady.|Obnovujem prerušené rokovanie.|Dnes 
 `)
 boss('firewall','protocol',`
 Preukazy ukážte aj zozadu.|Váš príchod vyhodnocujem ako podozrivý.|Pred vstupom odložte všetky výnimky.
-Prvý pokus o narušenie obvodu.|Kto nechal pootvorené dvere?|Na plášti evidujem cudzí odtlačok.
+Prvý pokus o narušenie obvodu.|Turniket hlási prvú poruchu.|Na plášti evidujem cudzí odtlačok.
 Zásielka prešla výstupnou kontrolou.|Varovanie sa vás už priamo týka.|Toto je preventívny zásah.
 Váš štít nemá kontrolnú nálepku.|Vlastná brána? Ukážte povolenie.|Cez tento materiál nevidím.
-Protokol prešiel kontrolou.|Pravidlo zostáva v platnosti.|Zásah podľa smernice vykonaný.
+Protokol prešiel kontrolou.|Pravidlo zostáva v platnosti.|Brána prijala nové pravidlo.
 Porucha pri overovaní pravidla.|Protokol neprešiel vlastnou kontrolou.|Túto výnimku preverím osobne.
 Dva preukazy na jeden priechod?|Niekto vám podržal dvere.|Spoločný vstup vyžaduje sprievod.
 Takú premávku som ešte nezachytil!|Všetky kontrolky svietia naraz.|Zadržte ten prúd pri bráne!
@@ -146,14 +146,14 @@ Opakovanú kontrolu vediem pod novým číslom.|Priniesli ste aj minulé vyjadre
 `)
 boss('kpi','goal',`
 Dnes budete tvoriť môj menovateľ.|Všetci ste súčasťou plánu. Blahoželám.|Výkon meriame od prvého nádychu.
-Prvá strata sa ešte zaokrúhli.|Pokles v medziach tolerancie.|To je iba odchýlka od plánu.
-Každý váš škrabanec sa počíta.|Práve ste mi zlepšili priemer.|Toto číslo ukážem vedeniu.
+Mínus skryjem v ročnom priemere.|Pokles v medziach tolerancie.|To je iba odchýlka od plánu.
+Každý váš škrabanec sa počíta.|Dosah na ľudí mám preukázaný.|Toto číslo ukážem vedeniu.
 Žiadny prírastok? Ani desatina?|Tá obrana mi kazí výkaz.|Zo štítu sa výkon nepočíta.
 Cieľ splnený, zásluhy pripíšte mne.|Plán je zelený. Konečne.|Za toto mi patrí prémia.
 Plnenie ostalo pod čiarou.|Kto pokazil môj priemer?|Chýbal mi kúsok do prémie.
 Takto sa zdvojuje produktivita?|Dve oddelenia vykázali spoločný výkon.|Potrebujem na vás nový ukazovateľ.
 Taký skok mi rozhodí ročný plán.|Mimoriadny výkon hláste vopred!|Toľko jednotiek za jediný úkon?
-Červená už siaha pod graf!|Tento mesiac do priemeru nezahrniem.|Kto mi zmenšil koláč?
+Túto stratu prepočítam na pracovníka.|Tento mesiac do priemeru nezahrniem.|Kto mi okresal osobné ohodnotenie?
 Odteraz sledujem aj desatinné miesta.|Zvolávam krízové hodnotenie výkonu.|Teraz pôjde o každý zlomok.
 Ešte stále sa môžem zaokrúhliť nahor.|Kde mám rezervu z minulého štvrťroka?|Aspoň jednu zelenú bunku!
 Prémia zostala na papieri.|Plán prežil. Ja sotva.|Vypadol som z vlastnej štatistiky.
@@ -177,7 +177,7 @@ Vašu čitateľskú kartu ešte mám.|Vraciate sa po ten istý zväzok?|Nechal s
 boss('replica','copy',`
 Začnite. Potrebujem len malú ukážku.|Kto z vás má najlepší rukopis?|Dnes budem originálny hneď po vás.
 Au. Takto to robíte?|Zaujímavý švih. Ešte raz?|Prvú ryhu si obkreslím.
-Sadlo mi to ako vlastné.|Všimli ste si ten štýl?|Aj ja viem urobiť dojem.
+Ten ťah si nechám v zbierke.|Všimli ste si ten štýl?|Aj ja viem urobiť dojem.
 Ten štít chcem tiež.|Ako ste poskladali tú obranu?|Z tejto strany to vyzerá ľahšie.
 Spoznávate svoj vlastný trik?|Moja kópia má lepší podpis.|Presne takto som to vymyslel.
 Ukážka sa mi rozpadla pod rukami.|Kam zmizla predloha?|Túto kópiu nikomu neukazujte.
@@ -212,7 +212,7 @@ Aj štít má svoj odraz.|Za sklom sa úder stratil.|Vidím obranu z oboch strá
 Tej podobnosti sa ťažko odoláva.|Aj napodobenina si získala dôveru.|Oko si doplnilo chýbajúci detail.
 Ktorá drobnosť ma prezradila?|Na chvíľu ste videli cez sklo.|Pekný postreh. Takmer nepríjemný.
 Dva pohyby vrhajú spoločný tieň.|V odraze ste začali opačne.|Kde sa končí jeden a začína druhý?
-Na okamih zmizli všetky tiene.|To svetlo prešlo aj cez rám.|Takú žiaru sklo dlho neudrží.
+Na okamih zmizli všetky tiene.|Zrkadlo na chvíľu zaváhalo.|V odraze sa to stalo dvakrát.
 Každá črepina ma ukazuje menšieho.|Rozpadá sa mi celý výjav.|V obraze zostala priveľká medzera.
 Druhý odraz sa pridáva k prvému.|Pozrite sa ešte raz. A ešte raz.|Teraz sa aj tieň rozdvojí.
 Ktorá črepina ma ešte drží?|Zostáva mi šírka vlasu.|Nežmurkajte. Mohol by som zmiznúť.
@@ -220,12 +220,12 @@ V ráme už nič nevidím.|Sklo je zrazu priehľadné.|Obraz dohasol skôr ako t
 Tento okamih sa vám už prisnil?|Znova pred tým istým sklom.|Minule ste stáli na druhej strane.
 `)
 boss('architect','prediction',`
-Váš prípad som uzavrel pred príchodom.|Všetky vaše možnosti mám na stole.|Môžete začať podľa môjho rozpisu.
-Malú odchýlku pripúšťam vo vstupoch.|Prvý zásah sa zmestí do tolerancie.|Presne na tomto mieste som čakal odpor.
+Váš prípad som uzavrel pred príchodom.|Program stretnutia som určil sám.|Môžete začať podľa môjho rozpisu.
+Malú odchýlku pripúšťam vo vstupoch.|Tú ryhu ste priniesli so sebou.|Presne na tomto mieste som čakal odpor.
 Výsledok zodpovedá môjmu podpisu.|Potvrdili ste môj predpoklad.|Takto končia nepresné zadania.
 Vaše krytie skresľuje meranie.|Účinok sa stratil na vašej strane.|Štít vylúčim z hodnotenia.
 Zvolili ste predpovedaný postup.|Odhad vyšiel do poslednej bodky.|Aj vaša improvizácia má určené miesto.
-Zase ste pokazili správny odhad.|Moja predpoveď platí pre správne vstupy.|Pohli ste sa mimo zadania.
+Zase ste dodali chybné údaje.|Moja predpoveď platí pre správne vstupy.|Pohli ste sa mimo zadania.
 Súčinnosť ste mali uviesť vopred.|Každého som posudzoval samostatne.|Takú dohodu ste mi nepredložili.
 Výnimočný výkon nemení pravidlo.|Tento výkyv zapíšem na váš účet.|Na jediný okamih ste prekročili odhad.
 Taký rozdiel vzniká nedbalosťou pri zadávaní.|Časť výstupu mi niekto zatajil.|Skontrolujte si vlastné podklady.

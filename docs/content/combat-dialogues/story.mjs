@@ -12,7 +12,7 @@ function story(boss,source){
  })
 }
 story('auditor',`
-Kto vás splnomocnil nahliadnuť do protokolu?|Mám tu predvolanie na včerajšok.
+Kto vás splnomocnil nahliadnuť do protokolu?|Na bráne mi odovzdali váš protokol.
 Pri bráne mi doručili vaše obvinenie.|Potom už poznáte číslo konania.
 Dátum účinnosti nájdete dole.|Výborne. Priestupok je o deň starší.
 Ako sa porušuje budúca smernica?|Predbežne. Kým ju schválime.
@@ -51,7 +51,7 @@ Tento cyklus končí bez kópie.|Ani náčrt mi nezostal?
 Zvládnem sledovať aj dva pohyby.|Začni tým svojím.
 Pridávaš ďalšiu predlohu?|Na duet potrebujem dvoch.
 Ostal ti pravý záznam. Čo s ním?|Pozriem sa na prístup.
-Jediný originál. Prístup má Architekt.|Mne dovolil iba kopírovať.
+Jeden originál. Kto má prístup?|Architekt. Mne dovolil iba kopírovať.
 `)
 story('admin',`
 Kto vás sem poslal s tým záznamom?|Prišla som overiť, kto mu nastavil práva.

@@ -7,7 +7,7 @@ function phaseLines(phase,events,source){
  }))
 }
 phaseLines(1,['open','forecast','mechanic','denied','retry'],`
-Kedysi by som vám ponúkol stoličky.|Zostavu som si poznačil. Môžeme začať.|Na vašom mieste by som ocenil poriadok.
+Sadnite si. Rozhodnutie už poznám.|Zostavu som si poznačil. Môžeme začať.|Na vašom mieste by som ocenil poriadok.
 Predpoklad vám oznámim vopred.|Pokojne sa rozhodnite sami. Mám to vyrátané.|Môj odhad nájdete v prvej kolónke.
 Odmena za presnosť mi právom patrí.|Tento bod môžeme spokojne uzavrieť.|Ďakujem za potvrdenie predpovede.
 Zrejme ste neporozumeli pokynom.|Odchýlka vznikla pri odovzdaní údajov.|Výpočet zachovám. Skontrolujte si postup.
@@ -18,7 +18,7 @@ Kto nechal tie druhé dvere pootvorené?|Za druhými dverami už nebudem čakať
 Zopakujem to. Tentoraz dávajte pozor.|Ponechávam presne ten istý odhad.|Nebudem meniť správnu predpoveď.
 Dvakrát ste porušili rovnaký predpoklad!|Aj druhé meranie ste mi znehodnotili.|Prečo sa zase správate inak?
 Odstráňte tú prekážku z merania!|Váš štít mi zadržiava výsledok.|Dosť bolo schovávania za kolegov.
-Konzultácie som vám predsa zakázal!|Rozdelil som vám prácu jednotlivo!|Vaša dohoda mi narúša poradie.
+Konzultácie som vám predsa zakázal!|Rozdelil som vám prácu jednotlivo!|Poradie som predsa rozoslal každému zvlášť!
 `)
 phaseLines(3,['phase','support','charge','interrupted','protocolHit','critical'],`
 Na mojom zozname ste stále traja.|Ďalšie mená sem nepatria!|Zavrite tie dvere. Všetky!
