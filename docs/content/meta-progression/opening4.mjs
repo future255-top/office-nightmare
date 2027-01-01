@@ -1,5 +1,5 @@
 // Pure adapter. Inject pinned game modules. No production storage or RNG.
-import {fresh,keys,clone,object} from './campaign.mjs'
+import {fresh,keys,clone,object,v21Check} from './campaign.mjs'
 import {cards,check,count} from './catalog.mjs'
 import {delivery} from './delivery.mjs'
 import {submit} from './autosave.mjs'
@@ -84,7 +84,7 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
    return bind(fresh(run,difficulty,lower(p.route)),p,clone(start),[])
  }
  const codecs={...delivery,...extra,
-   battle:(b,s)=>s.path4?b.engine==='B116a'&&count(b.rng):extra.battle?.(b,s),
+   battle:(b,s)=>s.path4?b.engine==='B116a'&&count(b.rng):(extra.battle??v21Check(P))(b,s),
    path4:s=>{
      const x=s.path4,p=pathOf(s)
      keys(x,['version','start','log','idle','check'])
@@ -99,7 +99,7 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
      if(start.previous!==null)keys(start.previous,['campaignNo','discoveries'])
      let p=begin(start)
      for(const a of log)p=transition(p,a).next
-     return equal(p,pathOf(s))
+     return equal(p,pathOf(s))&&p.claims.every((_,i)=>s.claims.includes('stage'+(i+1)))
    }}
  function step(db,cmd,a,observe){
    const kind=a.type==='play'?(a.op==='end'?'turn':a.op.startsWith('!')?'ulti':'card'):
