@@ -1,0 +1,428 @@
+{
+  "attempts": 10401,
+  "steps": 119260,
+  "grants": 6411,
+  "paid": 8911,
+  "earned": {
+    "hydra-team": 700,
+    "keeper-signature": 154,
+    "dashboard-filter": 636,
+    "query-commit": 599,
+    "sas-once": 285,
+    "sas-filled": 421,
+    "meeting-vote": 367,
+    "auditor-change": 626,
+    "auditor-proof": 173,
+    "auditor-clean": 612,
+    "hallucination-clock": 470,
+    "hallucination-change": 469,
+    "hallucination-price": 469,
+    "corporate-stop": 470,
+    "corporate-door": 388,
+    "inbox-clean": 203,
+    "sas-total": 226,
+    "query-delete": 207,
+    "inbox-incident": 76,
+    "hydra-error": 406,
+    "dashboard-offline": 485,
+    "corporate-sign": 144,
+    "dashboard-risk": 63,
+    "hydra-defense": 84,
+    "meeting-present": 115,
+    "keeper-deadline": 49,
+    "inbox-attachments": 8,
+    "query-join": 6
+  },
+  "first": {
+    "hydra-team": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 1,
+      "attempt": 1
+    },
+    "keeper-signature": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 2,
+      "attempt": 1
+    },
+    "dashboard-filter": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 4,
+      "attempt": 1
+    },
+    "query-commit": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 5,
+      "attempt": 1
+    },
+    "sas-once": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 6,
+      "attempt": 1
+    },
+    "sas-filled": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 6,
+      "attempt": 1
+    },
+    "meeting-vote": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 7,
+      "attempt": 1
+    },
+    "auditor-change": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 8,
+      "attempt": 2
+    },
+    "auditor-proof": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 8,
+      "attempt": 2
+    },
+    "auditor-clean": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 8,
+      "attempt": 2
+    },
+    "hallucination-clock": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 9,
+      "attempt": 1
+    },
+    "hallucination-change": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 9,
+      "attempt": 1
+    },
+    "hallucination-price": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 9,
+      "attempt": 1
+    },
+    "corporate-stop": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 10,
+      "attempt": 1
+    },
+    "corporate-door": {
+      "seed": 1,
+      "rescue": "elixir",
+      "boss": 10,
+      "attempt": 1
+    },
+    "inbox-clean": {
+      "seed": 1,
+      "rescue": "hex",
+      "boss": 3,
+      "attempt": 2
+    },
+    "sas-total": {
+      "seed": 1,
+      "rescue": "volt",
+      "boss": 6,
+      "attempt": 2
+    },
+    "query-delete": {
+      "seed": 1,
+      "rescue": "nexus",
+      "boss": 5,
+      "attempt": 1
+    },
+    "inbox-incident": {
+      "seed": 2,
+      "rescue": "elixir",
+      "boss": 3,
+      "attempt": 2
+    },
+    "hydra-error": {
+      "seed": 3,
+      "rescue": "elixir",
+      "boss": 1,
+      "attempt": 1
+    },
+    "dashboard-offline": {
+      "seed": 3,
+      "rescue": "elixir",
+      "boss": 4,
+      "attempt": 2
+    },
+    "corporate-sign": {
+      "seed": 3,
+      "rescue": "volt",
+      "boss": 10,
+      "attempt": 1
+    },
+    "dashboard-risk": {
+      "seed": 4,
+      "rescue": "elixir",
+      "boss": 4,
+      "attempt": 2
+    },
+    "hydra-defense": {
+      "seed": 5,
+      "rescue": "elixir",
+      "boss": 1,
+      "attempt": 1
+    },
+    "meeting-present": {
+      "seed": 8,
+      "rescue": "elixir",
+      "boss": 7,
+      "attempt": 1
+    },
+    "keeper-deadline": {
+      "seed": 13,
+      "rescue": "elixir",
+      "boss": 2,
+      "attempt": 2
+    },
+    "inbox-attachments": {
+      "seed": 15,
+      "rescue": "nexus",
+      "boss": 3,
+      "attempt": 1
+    },
+    "query-join": {
+      "seed": 29,
+      "rescue": "nox",
+      "boss": 5,
+      "attempt": 2
+    }
+  },
+  "tables": [
+    {
+      "1": {
+        "victories": 350,
+        "first": 350,
+        "eligible": {
+          "hydra-team": 350,
+          "hydra-error": 217,
+          "hydra-defense": 42
+        },
+        "none": 0,
+        "all": 28
+      },
+      "2": {
+        "victories": 350,
+        "first": 266,
+        "eligible": {
+          "keeper-signature": 70,
+          "keeper-deadline": 21
+        },
+        "none": 259,
+        "all": 0
+      },
+      "3": {
+        "victories": 350,
+        "first": 263,
+        "eligible": {
+          "inbox-clean": 87,
+          "inbox-incident": 47,
+          "inbox-attachments": 3
+        },
+        "none": 260,
+        "all": 0
+      },
+      "4": {
+        "victories": 347,
+        "first": 70,
+        "eligible": {
+          "dashboard-filter": 322,
+          "dashboard-offline": 246,
+          "dashboard-risk": 42
+        },
+        "none": 23,
+        "all": 32
+      },
+      "5": {
+        "victories": 346,
+        "first": 247,
+        "eligible": {
+          "query-commit": 307,
+          "query-delete": 123,
+          "query-join": 2
+        },
+        "none": 32,
+        "all": 0
+      },
+      "6": {
+        "victories": 345,
+        "first": 223,
+        "eligible": {
+          "sas-once": 136,
+          "sas-filled": 196,
+          "sas-total": 110
+        },
+        "none": 92,
+        "all": 54
+      },
+      "7": {
+        "victories": 345,
+        "first": 345,
+        "eligible": {
+          "meeting-vote": 197,
+          "meeting-present": 48
+        },
+        "none": 121,
+        "all": 0
+      },
+      "8": {
+        "victories": 317,
+        "first": 96,
+        "eligible": {
+          "auditor-change": 311,
+          "auditor-proof": 66,
+          "auditor-clean": 311
+        },
+        "none": 0,
+        "all": 66
+      },
+      "9": {
+        "victories": 254,
+        "first": 174,
+        "eligible": {
+          "hallucination-clock": 254,
+          "hallucination-change": 254,
+          "hallucination-price": 253
+        },
+        "none": 0,
+        "all": 253
+      },
+      "10": {
+        "victories": 254,
+        "first": 247,
+        "eligible": {
+          "corporate-stop": 254,
+          "corporate-door": 202,
+          "corporate-sign": 71
+        },
+        "none": 0,
+        "all": 58
+      }
+    },
+    {
+      "1": {
+        "victories": 350,
+        "first": 350,
+        "eligible": {
+          "hydra-team": 350,
+          "hydra-error": 189,
+          "hydra-defense": 42
+        },
+        "none": 0,
+        "all": 21
+      },
+      "2": {
+        "victories": 350,
+        "first": 273,
+        "eligible": {
+          "keeper-signature": 84,
+          "keeper-deadline": 28
+        },
+        "none": 238,
+        "all": 0
+      },
+      "3": {
+        "victories": 348,
+        "first": 232,
+        "eligible": {
+          "inbox-clean": 116,
+          "inbox-incident": 29,
+          "inbox-attachments": 5
+        },
+        "none": 227,
+        "all": 0
+      },
+      "4": {
+        "victories": 348,
+        "first": 116,
+        "eligible": {
+          "dashboard-filter": 314,
+          "dashboard-offline": 239,
+          "dashboard-risk": 21
+        },
+        "none": 34,
+        "all": 21
+      },
+      "5": {
+        "victories": 338,
+        "first": 236,
+        "eligible": {
+          "query-commit": 292,
+          "query-delete": 84,
+          "query-join": 4
+        },
+        "none": 46,
+        "all": 0
+      },
+      "6": {
+        "victories": 336,
+        "first": 181,
+        "eligible": {
+          "sas-filled": 225,
+          "sas-total": 116,
+          "sas-once": 149
+        },
+        "none": 72,
+        "all": 81
+      },
+      "7": {
+        "victories": 336,
+        "first": 336,
+        "eligible": {
+          "meeting-vote": 170,
+          "meeting-present": 67
+        },
+        "none": 138,
+        "all": 0
+      },
+      "8": {
+        "victories": 315,
+        "first": 85,
+        "eligible": {
+          "auditor-change": 315,
+          "auditor-clean": 301,
+          "auditor-proof": 107
+        },
+        "none": 0,
+        "all": 107
+      },
+      "9": {
+        "victories": 216,
+        "first": 121,
+        "eligible": {
+          "hallucination-clock": 216,
+          "hallucination-change": 215,
+          "hallucination-price": 216
+        },
+        "none": 0,
+        "all": 215
+      },
+      "10": {
+        "victories": 216,
+        "first": 184,
+        "eligible": {
+          "corporate-stop": 216,
+          "corporate-door": 186,
+          "corporate-sign": 73
+        },
+        "none": 0,
+        "all": 57
+      }
+    }
+  ]
+}

@@ -2075,6 +2075,18 @@ Podagent pripravil 3 686 porovnávaných a 110 prípravných bojov. V hlavnej k�
 
 Prešlo 124/124 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2k · Spoločná obnova a získavanie výziev
+
+Na 700 kontrolných trasách vzniklo pri 10 401 pokusoch 6 411 prvých výhier a 8 911 splnení. Bez vybavenia fragmentov sa pri bežnom postupe splnilo 28 druhov výziev z 30.
+
+[Spoločný záznam](simulations/b8-campaign/ledger.mjs) · [Obnova](simulations/b8-campaign/checkpoint.mjs) · [Výsledky](simulations/b8-campaign/challenges.json)
+
+Prehratie 119 260 krokov (odpoveď bossa alebo priame dorazenie) cez `projectAttempt` druhého agenta sa zhoduje s nezávislým prevodom hlavného agenta. B7 overí pohyby a lístok B5. B6 pri Auditorovi používa stále ID hrdinu aj v pamäti schopností. Obnova z jedného súboru v simulátore kontroluje predchádzajúci záznam a identitu behu. Nepodarený zápis, návrat ku staršej revízii, zamenený priechod a duplicitné prevzatie nemenia poslednú dobrú kópiu. Na opakovanie použi `node docs/simulations/b8-campaign/challenge-study.mjs /tmp/office-goals 0 1` a potom bez posledných dvoch čísel. Platí nastavenie `B4_MODELS=docs/simulations/b4/v21`.
+
+Prirodzene sa neobjavili Bez nadčasov a Mimo poradia. Zhodné kľúče sa objavili iba šesťkrát. Cielené varianty oddeliť od bežného postupu. Získané fragmenty sa v tejto dávke nevybavili, prevzaté odmeny nezmenili zdravie ani ekonomiku.
+
+Prešlo 129/129 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

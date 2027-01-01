@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2k · Spoločná obnova a získavanie výziev
+
+[Východisko 6f57fdcc](https://github.com/future255-top/office-nightmare/commit/6f57fdccbf7680739b89e09056d786a23cc86b2a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-challenges-6f57fdcc) · [Audit](docs/AUDIT_21.md#b82k--spoločná-obnova-a-získavanie-výziev)
+
+- Na 700 kontrolných trasách vzniklo pri 10 401 pokusoch 6 411 prvých výhier a 8 911 splnení. Bez vybavenia fragmentov sa pri bežnom postupe splnilo 28 druhov výziev z 30.
+- Prešlo 129/129 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 19/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2j · Ciele útokov a reakcie na avíza
 
 [Východisko 7c35fd86](https://github.com/future255-top/office-nightmare/commit/7c35fd86363e0e215ecf8e1defb1118fbdb3ebf4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-journal-7c35fd86) · [Audit](docs/AUDIT_21.md#b82j--ciele-útokov-a-reakcie-na-avíza)
