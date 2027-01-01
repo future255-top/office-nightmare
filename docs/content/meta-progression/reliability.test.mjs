@@ -62,3 +62,26 @@ test('MP15 · confirmed decision coverage',async()=>{
  }
  assert.equal((await db.read()).revision,10)
 })
+import {preview,restorePoint} from './recovery.mjs'
+test('MP16 · explicit rollback, stale plan, shared profile and claims',async()=>{
+ const db=memory(base())
+ const codecs={kitchen:v=>['closed','open'].includes(v),reopen:()=> 'open'}
+ await submit(db,cmd('left',0,'leave'),s=>{s.kitchen='closed';s.chapter=3;return {state:s}},codecs)
+ const stale=preview(await db.read(),1,'kitchen',codecs)
+ await submit(db,{...cmd('claim',1,'reward'),claim:'dashboard'},s=>{
+   s.chapter=5;s.owned['chrono-rez'].tier='II';s.playedMs=30;return {state:s}
+ },codecs)
+ const before=await db.read(),plan=preview(before,1,'kitchen',codecs)
+ assert.deepEqual(plan.lost.cards,['chrono-rez'])
+ assert.equal(plan.lost.elapsedMs,30)
+ const options={confirm:true,id:'restore',time:4}
+ await assert.rejects(restorePoint(db,plan,{...options,confirm:false},codecs),/CONFIRM/)
+ await assert.rejects(restorePoint(db,stale,options,codecs),/STALE/)
+ assert.deepEqual(await db.read(),before)
+ await restorePoint(db,plan,options,codecs)
+ assert.ok((await restorePoint(db,plan,options,codecs)).duplicate)
+ const after=await db.read()
+ assert.equal(after.slots[0].current.kitchen,'open')
+ assert.deepEqual(after.profile,before.profile)
+ await assert.rejects(submit(db,{...cmd('again',3,'reward'),claim:'dashboard'},tick,codecs),/CLAIMED/)
+})
