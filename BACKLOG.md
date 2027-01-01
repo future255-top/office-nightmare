@@ -2,7 +2,7 @@
 
 ## Aktuálny plán
 
-**1. 1. 2027 · Po [B7.9f](docs/AUDIT_21.md#b79f--výhra-vo-finále-a-uzavretie-kampane) pokračovať [B8.1](#b8) na `v2-3d`. [Dávky B8](docs/AUDIT_21.md#prevzatie-dávok-b8) aj [B8.2b · U1 až U3](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#b6) pokračuje samostatne. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté.** [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
+**1. 1. 2027 · B1 až B7 sú uzavreté v simulátore.** Pokračovať porovnaním [B8](#b8) pred [diskusiou](#b85). [Poradie a rozsah](ROADMAP_2.0.md) · [Merania](docs/AUDIT_21.md) · [Balans](docs/BALANS_2.0.md) · [Kvalita](docs/KVALITA_2.0.md)
 
 Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohody nemení stav úlohy. K podbloku pridať výsledok do oboch prehľadov postupu a do histórie zmien. Závislosť Q9 a Q10 riešiť najprv na trase so záchranou Elixir podľa roadmapy.
 
@@ -65,10 +65,10 @@ Zaškrtávať až po implementácii a kontrole príslušnej úlohy. Zápis dohod
 
 **[Fragmenty a 30 výziev](docs/BALANS_2.0.md#fragmenty-a-výzvy)**
 
-[Druhý chat](docs/simulations/b6/README.md) pracuje na `b6-fragments` iba v `docs/simulations/b6/`. Vo verzii [B6.1k](https://github.com/future255-top/office-nightmare/commit/b58c1e2e4bb2570afefdd4c413fd74ba6c14d1eb) majú pracovný účinok všetky fragmenty (10/10). V [B6.1m](https://github.com/future255-top/office-nightmare/commit/d5aac395261a53e5604eb3657e7668d9c26d5cec) sú overené kombinácie fragmentov Hydry a Keepera. V [B6.1n](https://github.com/future255-top/office-nightmare/commit/61428d2738c2cf967f16a8410db99522b96fd5f6) pribudol Dashboard. Ďalšie kombinácie, výzvy a prevzatie ostávajú otvorené. Následne preveriť spoločnú obnovu s B5 a B7.
+[Prevzatie B6](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev) · [Odovzdanie](docs/simulations/b6/ODOVZDANIE.md). Spoločné merania účinkov patria do B8.
 
-- [ ] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
-- [ ] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.
+- [x] **B6.1** Prepočítať fragment každého bossa, počet slotov 1 → 2 alebo 3, dostupnosť po Keeperovi a význam finálnej odmeny.
+- [x] **B6.2** Dopracovať šesť príkladov a navrhnúť ďalších 24 dobrovoľných výziev. Testovať prvé splnenie, návrat, súbeh a ochranu proti opakovanému získaniu.
 
 ### B7
 
@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Po overení prevziať B6. Skontrolovať spoločný záznam, výzvy, fragmenty a rozhodovanie o špeciálnych cieľoch.
+**Ďalej B8.1 · Párované meranie stratégií.** Preveriť spoločnú obnovu B5, B6 a B7 na 700 kontrolných trasách, potom taktiky a obsadenie slotov.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -252,6 +252,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.2h · Dve vzorky celej kampane](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane) · Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov.
 
 [B8.2i · Kuchynky a porovnanie odmien](docs/AUDIT_21.md#b82i--kuchynky-a-porovnanie-odmien) · V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier.
+
+[B6 · Prevzatie fragmentov a výziev](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev) · Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

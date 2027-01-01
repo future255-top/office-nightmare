@@ -1,5 +1,29 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B6 · Prevzatie fragmentov a výziev
+
+[Východisko ec952d6b](https://github.com/future255-top/office-nightmare/commit/ec952d6b32a41f26d25e410e14583a09a824435c) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b6-accept-ec952d6b) · [Audit](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev)
+
+- Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou.
+- Prešlo 1390/1390 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán sa posunul na 19/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
+### Stav po B6
+
+[Prevzatie zo samostatnej vetvy](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev) po B7.
+
+| Rozsah | Simulátor | Zmena od B7 |
+|---|---|---|
+| Fragmenty a výzvy | 10/10 a 30/30 (100 %) | Prevzaté 10 a 30 |
+| Výbava | 130 možností pred finále, po ňom ďalších 46 | 176 overených vrátane prázdnej |
+| Úlohy plánu | Q0 má 3/3, B1–B10 s B8.5 majú 16/21, Q1–Q14 majú 0/28 | Z 17/52 na 19/52 (36,5 %) |
+| Nasadená v21 | 2/10 bossov, 4/10 hrdinov, 16/40 kariet | Bez zmeny |
+
+| Kontrola | Výsledok |
+|---|---|
+| Regresie | 1390/1390 simulátora, 198/198 hry a tri kontroly kampane. |
+| Hranice | Výzvy a účinky sú v simulátore. Spoločná obnova a vplyv na boje sa preverujú v B8. Hranie ľudí nebolo merané. |
+
 ## 2027-01-01 · B8.2i · Kuchynky a porovnanie odmien
 
 [Východisko a45e7b31](https://github.com/future255-top/office-nightmare/commit/a45e7b3166645d7e65af3b0b5d9a0aaff0100732) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-rewards-a45e7b31) · [Audit](docs/AUDIT_21.md#b82i--kuchynky-a-porovnanie-odmien)

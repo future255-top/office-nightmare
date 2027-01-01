@@ -2055,6 +2055,16 @@ Na 507 dosiahnutých zastávkach v dvoch vzorkách zahral podagent 4 696 súbojo
 
 Prešlo 119/119 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B6 · Prevzatie fragmentov a výziev
+
+Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou.
+
+[Odovzdanie B6](simulations/b6/ODOVZDANIE.md) · [Podmienky a odmeny](simulations/b6/VYZVY.md) · [Druhá vetva](https://github.com/future255-top/office-nightmare/commit/1581ec78833e22f66df165733fe71ea377cb4526)
+
+V porovnaní od spoločného predka `0bfa7186` je presne 70 nových súborov, výlučne v `docs/simulations/b6/`. Pri prevzatí zostáva východisková verzia spoločného README aj novšie závislosti hlavnej vetvy. Spojenie zachováva oba rodičovské commity. Prehral som 29 výsledkov B7 bez výbavy a návrat cez B5. Záťažové sekvencie B6 sú syntetické. Pripravená je samostatná kontrola skutočných rozhodnutí v B8, vrátane vplyvu odmien a prenosu stavu. Klient ani balans sa nezmenili.
+
+Prešlo 1390/1390 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

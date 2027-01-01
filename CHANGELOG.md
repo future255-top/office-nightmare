@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B6 · Prevzatie fragmentov a výziev
+
+- Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou.
+- [Kontrola](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev) · Prešlo 1390/1390 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2i · Kuchynky a porovnanie odmien
 
 - V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier.
