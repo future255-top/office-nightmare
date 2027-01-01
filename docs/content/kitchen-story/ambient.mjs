@@ -35,7 +35,7 @@ const groups=[
 `
 5Nález číslo osem. V skrinke chýba téglik.|2Mám ho na hlave.|5Dobre. Mením na nesprávne umiestnený.
 6Chýba mi jedna sponka.|9Tú mám ja.|6Na čo?|9Aby sme nestratili druhú.
-1Sadneš si ešte na chvíľu?|3A ty?|1Ak mi urobíš miesto.
+1Sadneš si ešte na chvíľu?|3Zostaneš pri mne?|1Ak mi urobíš miesto.
 0Kto vyrovnal roh tej správy?|7Ja. Žehličkou na vlasy.|0Nebudem sa pýtať, kde si ju našla.
 4V hodinách sa niečo pohlo.|5Sekundovka?|4Kiežby.
 8Tento stôl je pre ôsmich.|7Dám k nemu druhý.|9Už nás rátaš správne.

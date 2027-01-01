@@ -6,3 +6,4 @@
 - [x] KS5 · Rozhovory dvojíc a trojíc na pozadí
 - [x] KS6 · Šesťdesiat interakcií a väzby na Osobný spis
 - [x] KS7 · Samostatný modul návštev, volieb a obnovy
+- [x] KS8 · Regresie trás, uloženia, odmien a obsahu
