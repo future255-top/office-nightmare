@@ -1,5 +1,9 @@
 # B6 · História zmien
 
+## 1. 1. 2027 · B6.QA6 · Integrácia a odovzdanie
+
+- [Odovzdanie](ODOVZDANIE.md) obsahuje postup, rozhrania a súbory na prevzatie. Overených 29 výsledkov B7 bez výbavy a návrat cez B5.
+
 ## 1. 1. 2027 · B6.QA5 · Príprava merania
 
 - [Meranie](MERANIE.md) rozlišuje použitie, nevyužitú príležitosť, priamy efekt a rozdiel voči kontrole pre desať fragmentov.

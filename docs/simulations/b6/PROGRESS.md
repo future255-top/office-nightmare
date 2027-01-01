@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 1. 1. 2027 · B6.QA6 · Integrácia a odovzdanie
+
+[Odovzdanie](ODOVZDANIE.md) obsahuje postup, rozhrania a súbory na prevzatie. Overených 29 výsledkov B7 bez výbavy a návrat cez B5.
+
+Prešlo 4/4 cielených skúšok, 429/429 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Balík uzavretý. Ďalšiu prácu prideľuje hlavný agent.
+
 ## 1. 1. 2027 · B6.QA5 · Príprava merania
 
 [Meranie](MERANIE.md) rozlišuje použitie, nevyužitú príležitosť, priamy efekt a rozdiel voči kontrole pre desať fragmentov.

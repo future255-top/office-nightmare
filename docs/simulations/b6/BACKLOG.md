@@ -37,4 +37,6 @@
 - [x] **B6.QA3 · Odolnosť ukladania** Izolovaný denník B6 kontroluje identitu, poradie a obnovenie z posledného platného záznamu. Odmieta aj duplicitné hlásenie aktivácie.
 - [x] **B6.QA4 · Dávkové skúšky** 10 020 deterministických syntetických postupností, každá prehratá dvakrát. Bez rozdielu, duplicity, straty alebo porušenia vlastníctva.
 - [x] **B6.QA5 · Príprava merania** [Meranie](MERANIE.md) rozlišuje použitie, nevyužitú príležitosť, priamy efekt a rozdiel voči kontrole pre desať fragmentov.
-- [ ] **B6.QA6 · Integrácia a odovzdanie**
+- [x] **B6.QA6 · Integrácia a odovzdanie** [Odovzdanie](ODOVZDANIE.md) obsahuje postup, rozhrania a súbory na prevzatie. Overených 29 výsledkov B7 bez výbavy a návrat cez B5.
+
+Pridelený balík skončil. [Odovzdanie](ODOVZDANIE.md) čaká na hlavného agenta.

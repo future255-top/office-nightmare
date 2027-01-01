@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.QA6 · Integrácia a odovzdanie
+
+[Vstup e2ede52d](https://github.com/future255-top/office-nightmare/commit/e2ede52d723d4525a55acb4caa14e23e57650bc2) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa6-e2ede52d)
+
+Referenčná hlavná vetva ec952d6b32a41f26d25e410e14583a09a824435c. Prevod záznamov bez výbavy prešiel na 10 výhrach, 10 prehrách a 9 remízach, spolu s návštevou Hydry pri prerušení Inboxu. Aj pri závislostiach hlavnej vetvy prešlo všetkých 429 testov B6. Spoločný zápis, prehrávanie vybavených fragmentov v B7, meranie B8 a zlúčenie ostávajú hlavnému agentovi. [Odovzdanie a zoznam 70 súborov](ODOVZDANIE.md).
+
+Prešlo 4/4 cielených skúšok, 429/429 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Balík uzavretý. Ďalšiu prácu prideľuje hlavný agent.
+
 ## 1. 1. 2027 · B6.QA5 · Príprava merania
 
 [Vstup 10fff096](https://github.com/future255-top/office-nightmare/commit/10fff0969e46f28bc1b27c208fc145d4d6bb3223) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa5-10fff096)
