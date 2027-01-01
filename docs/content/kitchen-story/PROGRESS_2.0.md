@@ -42,3 +42,4 @@
 - KS41 · Vstup a bod obnovy `674ffd2bd14f825c9e993109bf724c7b95a530fd`. Desať oblúkov, štyridsať kapitol a 1 024 zostáv epilógov.
 - KS42 · Vstup a bod obnovy `a414cbd6e09e8654df3152c973a118ef3f1cd550`. Pätnásť postupných záznamov, hranica výpovede, konca a bonusu, žiadny preskok pri chýbajúcom dôkaze.
 - KS43 · Vstup a bod obnovy `2f05d951b928c34d623bc36af774415898469f83`. 84 návštev, kontrola stavu po každej obnove, zmluvy, III, rezervné odmeny, rozhovory, odchod a návrat.
+- KS44 · Vstup a bod obnovy `3e451f3996e1362aeb44c3fbbb35a74ecf6eb1b3`. Dva cykly 150 + 150 textov, 16 275 čiastkových výberov podľa etapy, obnova, staré a predčasné udalosti.

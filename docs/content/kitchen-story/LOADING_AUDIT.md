@@ -14,3 +14,8 @@ Prečítaných 100 herných a 100 kancelárskych textov v docs/loading. Poradie 
 | Pracovné 1–100 | Kancelárska satira vrátane bežnej frázy Odpovedať všetkým. Bez receptov, osobných údajov alebo pravidiel boja. Bez opráv. |
 
 Zvyšné číselné príklady a tvrdenia platia pre referenčné B2/B3 a bežné dvojice. Pri zmene zdrojových kariet, poradia tipov či pravidiel treba audit zopakovať. Adaptér preberá iba catalog, pick a titles. Záznam pre otvorenú obrazovku uložiť spolu s históriou pred zobrazením, pri obnove rovnakej obrazovky ho vrátiť bez druhého žrebovania. Históriu považovať za internú, vrátane starších kampaní. Zobrazovať iba titles a texts.
+## KS44 · aktualizácia pre d8b87ad0
+
+Po novom má prednosť vrstva loading-guide.mjs s trinástimi hernými návrhmi vrátane druhého osobného víťazstva a výnimky Nadčasu. Pri 24 pracovných tipoch nahrádza všeobecné rady konkrétna kancelárska pointa. Pôvodný zdroj v docs/loading ostal zachovaný. Katalóg po projekcii má stále 150 + 150 položiek.
+
+Loading4 drží dva tipy v jednom stave. Pri obnove toho istého run a screen sa nevyberajú znovu. Pri návrate kampane do minulosti musí hostiteľ vrátiť aj zodpovedajúce číslo a stav obrazovky. Každé nové načítanie dostane ďalšie číslo. Pripravenosť iba odblokuje tlačidlo. Automatický časovač, dotyk mimo tlačidla ani stará udalosť nepotvrdia pokračovanie.

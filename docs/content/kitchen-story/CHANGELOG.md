@@ -42,3 +42,4 @@
 - KS41 · Odlišné osobné rozhodnutia a väzby na epilógy · arcs4.mjs, stories.mjs, continuation.test.mjs, STORY_AUDIT_4.md, story.test.mjs
 - KS42 · Postupné odhaľovanie Architektovej minulosti · clues4.mjs, continuation.test.mjs, STORY_AUDIT_4.md
 - KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37 · FIRST_KITCHEN_4.md, kitchen.mjs, kitchen4.mjs, verify-kitchen4.mjs
+- KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom · LOADING_AUDIT.md, loading-guide.mjs, loading4.mjs, verify-tips4.mjs

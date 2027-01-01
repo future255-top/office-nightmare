@@ -13,8 +13,36 @@ export const proposals={
  63:'Pečať oslabí najbližší útok. Pri viacerých oslabeniach si over výslednú silu v avíze.',
  75:'Pri Búrkovom fronte záleží aj na tom, ktorým zásahom sa štít rozbil.',
  80:'Spoločná sieť ochráni tím. Liečenie najslabšieho člena sa zastaví na jeho maxime HP.',
- 87:'Štvrtá karta rozšíri výber. Pred bojom skontroluj, ktoré tri karty má hrdina vo výbave.',
+ 87:'Po druhej osobnej výhre pribudne štvrtá karta. V balíčku sa objaví, až keď ju zaradíš do výbavy.',
+ 96:'Pri bežnom Nadčase môže byť ohrozený celý tím. Pri obmene sa riaď aktuálnym avízom.',
  90:'Ak už máš v tíme dostupné liečenie, pri výbere hrdinov si pozri, komu dokáže pomôcť.'
+}
+// Replacement proposals for originally generic advice. No edits to docs/loading.
+export const workplace={
+ 5:'Ak si posledný v kancelárii už tretí deň, zisti, či sa firma nepresťahovala.',
+ 8:'Pes pri práci z domu zvládol prvú časť zaškolenia. Pri slove prestávka už nosí vodidlo.',
+ 10:'Ak ti na večer zostalo voľné okno, nezdieľaj ho s človekom, ktorý organizuje porady.',
+ 40:'K tajomnému číslu vo vzorci pripíš dôvod. „Takto to vyšlo minule“ už v komentári je.',
+ 50:'Na obede sa predstav kolegovi z e-mailov. Konečne bude vedieť, že sa nevoláš S pozdravom.',
+ 51:'Pri práci z domu sa pred začiatkom prejdi okolo domu. Aj meškanie bude pôsobiť vierohodnejšie.',
+ 57:'Pri práci z domu započítaj aj cestu k chladničke. Zistíš, že už dávno pracuješ v teréne.',
+ 58:'Po práci v obývačke otoč notebook chrbtom k televízoru. Nemusí vedieť, čo robíš pre konkurenciu.',
+ 59:'Práčka po práci zahrá melódiu. Našej porade by stačilo, keby sa tiež sama vypla.',
+ 63:'Pri ďalšej urgentnej úlohe vypýtaj poradové číslo. Aj na urgente sa čaká.',
+ 66:'Na začiatku projektu si ujasnite, čo znamená hotovo. V piatok už bude mať každý vlastný slovník.',
+ 69:'Z desiatich rozrobených úloh jednu dokonči. Zvyšných deväť ti pripraví rozlúčku.',
+ 72:'Kolegovi po dovolenke daj minútu na fotky. Potom mu ukáž svoju zbierku červených vlajok v pošte.',
+ 77:'Pred vetou „To tu vie každý“ sa zamysli, komu si včera volal kvôli kódu od kopírky.',
+ 78:'Do poďakovania tímu dopíš aj mená. Inak si ho celé pripíše človek, ktorý ho prepošle ďalej.',
+ 79:'Keď kolega zachráni projekt, dopraj mu chvíľu pokoja. Aspoň kým sa mu prestane dymiť z klávesnice.',
+ 80:'Organizačnú štruktúru nájdeš na intranete. Tú funkčnú ti nakreslia pri obede na servítku.',
+ 92:'Ak si na voľný deň naplánuješ dvanásť úloh, pokojne si k nim vypýtaj aj stravný lístok.',
+ 94:'Zapíš si obed do kalendára. Ak sa niekto pridá, aspoň bude jasné, kto rezervuje stôl.',
+ 95:'Po celom dni vybavovania požiadaviek si zadaj jednu na večeru. Tentoraz je schvaľovateľ na tvojej strane.',
+ 96:'Na prechádzke si všimni, že stromy zvládli výmenu listov bez spoločného školenia.',
+ 97:'Ak sa ťa v práci spýtajú na plán rozvoja tvojho koníčka, pokojne odpovedz, že je v rekreačnom režime.',
+ 98:'Keď doma počúvaš príhodu z práce, počkaj s návrhom riešenia. Možno pred tebou sedí len rozprávač, nie klient.',
+ 99:'Do výročnej správy pridaj deň, keď nikto nezvolal poradu. Aj malé úspechy treba zviditeľniť.'
 }
 const needs={
  10:'reset',11:'block',15:'passive',16:'loan',17:'loan',18:'fire',19:'fire',23:'passive',24:'weak',
@@ -31,7 +59,7 @@ export function loadingBank(api,game,work){
  if(a.length!==100||b.length!==100||api.titles.join('|')!=='Herný tip|Tip, ktorý ti v hre nijak nepomôže')throw Error('loading source')
  const bank=[a.map(({text,gate},i)=>({text:proposals[i+1]??text,gate,index:i+1}))
     .concat(gameplay.map(([topic,text])=>({topic,text,gate:0}))),
-    b.concat(office.map(text=>({text,gate:0})))]
+    b.map(({text,gate},i)=>({text:workplace[i+1]??text,gate})).concat(office.map(text=>({text,gate:0})))]
  if(bank.some(rows=>rows.length!==150||new Set(rows.map(r=>r.text)).size!==150))throw Error('loading count')
  return bank
 }

@@ -42,3 +42,4 @@
 - KS41 · Odlišné osobné rozhodnutia a väzby na epilógy. Nasleduje KS42.
 - KS42 · Postupné odhaľovanie Architektovej minulosti. Nasleduje KS43.
 - KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37. Nasleduje KS44.
+- KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom. Nasleduje KS45.
