@@ -8,7 +8,7 @@ const endings={win:'VÍŤAZSTVO',loss:'PREHRA',draw:'REMÍZA'}
 const titles=['Bez titulu','Úplná dochádzka','Uzávierka splnená','Nočná zmena','Riešiteľ výziev']
 export function shareData(r){
  check(modes.includes(r.mode)&&teamOK(r.team)&&difficulties.includes(r.difficulty))
- check(count(r.turns)&&r.turns>0&&count(r.losses)&&Object.hasOwn(endings,r.outcome)&&titles.includes(r.title))
+ check(typeof r.outcome==='string'&&count(r.turns)&&r.turns>0&&count(r.losses)&&Object.hasOwn(endings,r.outcome)&&titles.includes(r.title))
  check(unique(r.achievements))
  const items=achievements.filter(a=>r.achievements.includes(a.id)).sort((a,b)=>b.rarity-a.rarity)
  check(items.length===r.achievements.length)

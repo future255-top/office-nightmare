@@ -9,7 +9,7 @@ import {judge} from './challenges.mjs'
 import {openDaily,scoreDaily} from './daily.mjs'
 import {replayRush} from './rush.mjs'
 
-const validID=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x)
+const validID=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(x)
 const add=(a,x)=>{if(!a.includes(x))a.push(x)}
 const blank=()=>({version:2,slots:[null,null,null],runs:[],defeated:[],credits:false,
  achievements:[],rewards:[],documents:[],secrets:[],scenes:[],equipped:[],
@@ -146,6 +146,7 @@ function mutate(p,e){
  }
  case 'document':{
    const archive=e.source==='archive'
+   check(archive?e.mode==='menu':e.mode==='campaign')
    const run=archive?p:runFor(p,e)
    const id=findDocument(e,archive?15:run.stage,!!run.credits)
    check(id,'Zamknutý dokument')
@@ -155,6 +156,7 @@ function mutate(p,e){
  }
  case 'secret':{
    const egg=discover(e.area,e.steps)
+   if(e.area==='battle')check(modes.includes(e.mode))
    check(egg)
    add(p.secrets,egg.id)
    v['egg.'+egg.id]=1
@@ -168,16 +170,16 @@ function mutate(p,e){
 }
 const campaign=['start','ending','difficulty','kitchen']
 function identity(e){
- check(validID(e.key)&&[...modes,'menu'].includes(e.mode))
+ check(typeof e.key==='string'&&/^[A-Za-z0-9_/-]{1,160}$/.test(e.key)&&[...modes,'menu'].includes(e.mode))
  if(campaign.includes(e.type))check(e.mode==='campaign')
  if(e.type==='rush')check(e.mode==='rush')
  if(e.type==='battle')return 'attempt/'+e.attempt
  if(e.type==='rush')return 'rush/'+e.log.run
  return 'event/'+e.key
 }
-function apply(p,e){
+function apply(p,e,index){
  const key=identity(e)
- const previous=p.log.find(x=>identity(x)===key)
+ const previous=index?(index.get(key)??index.get('key/'+e.key)):p.log.find(x=>identity(x)===key||x.key===e.key)
  if(previous){
    check(JSON.stringify({...previous,key:e.key})===JSON.stringify(e),'Konflikt ID udalosti')
    return {awards:[],rewards:[],scenes:[],duplicate:true}
@@ -191,6 +193,7 @@ function apply(p,e){
  for(const id of ['RWD-30','RWD-60'])if(ids.includes(id)&&(id!=='RWD-60'||p.credits))add(p.scenes,id)
  if(reader(p.documents,p.credits).scene)add(p.scenes,'ORIGIN')
  p.log.push(e)
+ if(index){index.set(key,e);index.set('key/'+e.key,e)}
  return {awards,rewards,scenes:p.scenes.filter(id=>!before.includes(id)),duplicate:false}
 }
 export function commit(profile,event){
@@ -217,7 +220,7 @@ export function exportProfile(p){
 }
 export function migrateV1(v){
  // Previous prototype used a JSON array under "events" and zero-based slots.
- check(v.version===1&&Array.isArray(v.events))
+ check(v.version===1&&Array.isArray(v.events)&&v.events.every(e=>!Object.hasOwn(e,'slot')||[0,1,2].includes(e.slot)))
  return {version:2,log:v.events.map(e=>Object.hasOwn(e,'slot')?{...e,slot:e.slot+1}:e)}
 }
 function safe(key,value){
@@ -236,11 +239,21 @@ export function importProfile(text){
  }
  check(Array.isArray(data.log))
  const p=blank()
- for(const e of data.log)apply(p,e)
+ const index=new Map()
+ for(const e of data.log)apply(p,e,index)
  p.equipped=equipment(p.achievements,p.equipped)
  return p
 }
 export function recover(primary,backup){
  try{return {profile:importProfile(primary),source:'primary'}}
  catch{return {profile:importProfile(backup),source:'backup'}}
+}
+
+// For same-device rollback keep the longer prefix. Never silently merge diverged saves.
+export function reconcile(current,backupText){
+ const restored=importProfile(backupText)
+ const common=Math.min(current.log.length,restored.log.length)
+ for(let i=0;i<common;i++)check(JSON.stringify(current.log[i])===JSON.stringify(restored.log[i]),
+    'Rozdielne profily – vyžaduje sa samostatná voľba zálohy')
+ return restored.log.length>current.log.length?restored:structuredClone(current)
 }

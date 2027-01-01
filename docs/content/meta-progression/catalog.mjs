@@ -163,7 +163,7 @@ export const code=(prefix,n)=>prefix+'-'+String(n).padStart(2,'0')
 export function check(value,msg='Neplatné údaje'){
   if(!value) throw new RangeError(msg)
 }
-export const unique=a=>Array.isArray(a)&&new Set(a).size===a.length
+export const unique=a=>Array.isArray(a)&&!a.includes(undefined)&&new Set(a).size===a.length
 export const count=n=>Number.isSafeInteger(n)&&n>=0
 export const teamOK=t=>unique(t)&&t.length===3&&t.every(id=>heroes.some(h=>h.id===id))
 export const knownBoss=id=>bosses.some(b=>id===b.id)

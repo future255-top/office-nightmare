@@ -97,7 +97,7 @@ test('MP6 · all challenge predicates with synthetic observations',()=>{
    const r=result(s)
    r.start=s.start
    if(s.energyOverride)r.energy.fill(3)
-   r.breaks=s.boss==='Admin'?['access']:s.boss==='Firewall'?['attack']:[]
+   r.breaks=s.boss==='Admin'?['access']:s.boss==='Firewall'?['repair']:[]
    if(c.rule.metric==='casters')r.ults=team
    if(c.rule.metric==='combos'){
      const ids=[2,5,20,62,64].slice(0,c.rule.target)
@@ -246,4 +246,134 @@ test('MP10 · archive, documents after credits, scenes and results',()=>{
  for(let i=0;i<2;i++)p=send(p,event('battle',{mode:'daily',date,version,attempt:'daily'+i,result:result(d)}))
  assert.equal(p.metrics.days,1)
  assert.deepEqual(importProfile(exportProfile(p)),p)
+})
+import {kitchenEvents} from './kitchen-adapter.mjs'
+test('MP11 · C2 confirmed events and deduplication',()=>{
+ let p=finished()
+ for(let visit=1;visit<=4;visit++){
+   const events=[{type:'recover',key:'run1/'+visit+'/recover/'+visit*3},{type:'inspect'}]
+   for(const d of documents.filter(x=>x.kitchen?.visit===visit)){
+     events.push({...d.kitchen,doc:d.id,type:'document',mode:'campaign',source:'kitchen',
+       key:'run1/'+visit+'/document/'+d.id})
+   }
+   const batch=kitchenEvents(1,visit,{campaign:'run1',events})
+   assert.equal(batch.length,4)
+   for(const e of batch){
+     p=send(p,e)
+     assert.ok(commit(p,e).duplicate)
+   }
+   assert.throws(()=>send(p,{...batch[1],object:'unknown',key:'bad'}))
+ }
+ assert.equal(p.metrics.visits,4)
+ assert.equal(p.documents.length,12)
+ assert.deepEqual(importProfile(exportProfile(p)),p)
+})
+test('MP11 · all 7,680 loadouts and 85 recipe witnesses',()=>{
+ const options=heroes.flatMap(h=>{
+   const d=cards.filter(c=>c.heroId===h.id)
+   return d.map(omit=>d.filter(c=>c!==omit).map(c=>({id:c.id,tier:'I'})))
+ })
+ let n=0,max=0
+ const found=new Set()
+ for(const a of options)for(const b of options)for(const c of options){
+   const team=[a,b,c].map(x=>card(x[0].id).heroId)
+   if(team[0]>=team[1]||team[1]>=team[2])continue
+   const deck=[...a,...b,...c]
+   assert.ok(legalDeck(team,deck))
+   const ids=possible(deck)
+   ids.forEach(x=>found.add(x))
+   max=Math.max(max,ids.length)
+   n++
+ }
+ assert.deepEqual([n,max,found.size],[7680,7,85])
+ for(const r of recipes){
+   assert.ok(r.cards.reduce((s,id)=>s+card(id).cost,0)<=5)
+   assert.ok(unique(r.cards.map(id=>card(id).heroId)))
+ }
+})
+test('MP11 · end-to-end synthetic profile reaches 60 once without a repeat finale',()=>{
+ let p=finished()
+ const push=e=>{const next=commit(p,e);p=next.profile;return next}
+ for(let i=1;i<=4;i++)push(event('kitchen',{...slot,visit:i}))
+ for(let n=2;n<=3;n++){
+   push(startCampaign(n))
+   const run={slot:n,run:'run'+n}
+   for(let i=1;i<=9;i++){
+     push({...campaignBattle(p,i),...run})
+     if(i%3===0)push(event('kitchen',{...run,visit:i/3}))
+   }
+ }
+ push(event('guide',{inBattle:true}))
+ for(const d of documents)push(event('document',{mode:'menu',source:'archive',doc:d.id}))
+ for(const e of secrets.slice(0,-1))push(event('secret',{mode:e.area==='battle'?'free':'menu',area:e.area,steps:e.steps}))
+ const battle=(s,r,props={})=>push(event('battle',{mode:'free',attempt:'t'+ ++seq,setup:s,result:r,...props}))
+ const special={...setup,boss:'hydra'}
+ for(const challenge of ['CH-26','CH-27','CH-29','CH-31','CH-32']){
+   const s=prepare(p,challenge,special)
+   const r=result(s)
+   if(s.energyOverride)r.energy.fill(3)
+   battle(s,r,{mode:'special',challenge})
+ }
+ push(event('rush',{mode:'rush',log:rushLog(3)}))
+ for(let i=1;i<=7;i++){
+   const date='2027-01-0'+i,version='v2.0',d=openDaily(p,date,version)
+   const r=result(d)
+   r.plays=d.deck.map((c,i)=>({id:c.id,turn:1+Math.floor(i/3)}))
+   if(d.challenge==='CH-35')r.ults=d.team
+   battle(d,r,{mode:'daily',date,version})
+ }
+ const hard={...special,difficulty:'Nadčasy',boss:'Admin'}
+ battle(hard,{...result(hard),breaks:['access','wall','power'],finish:'passive'})
+ battle({...hard,boss:'corporate'},{...result(hard),hp:[0,1,0]})
+ battle(special,{...result(special),outcome:'loss',hp:[0,0,0]})
+ for(const recipe of recipes){
+   const team=[...new Set([...recipe.cards.map(id=>card(id).heroId),'chronos','aegis','ember'])].slice(0,3)
+   const deck=team.flatMap(h=>cards.filter(c=>c.heroId===h)
+     .sort((a,b)=>Number(recipe.cards.includes(b.id))-Number(recipe.cards.includes(a.id)))
+     .slice(0,3).map(c=>({id:c.id,tier:'III',branch:'A'})))
+   const s={...hard,boss:'dashboard',team,deck}
+   battle(s,{...result(s),plays:recipe.cards.map(id=>({id,turn:1})),ults:[team[0]],combos:[{turn:1,id:recipe.id}]})
+ }
+ const t=['chronos','ember','hex'],s={...special,team:t,deck:witness.map(id=>({id,tier:'III',branch:'B'}))}
+ const plays=['hex-zapis-do-knihy','ember-pretazenie','chrono-prepocet','chrono-rez'].map(id=>({id,turn:1}))
+ battle(s,{...result(s),plays,combos:[{id:2,turn:1},{id:5,turn:1}]})
+ assert.equal(p.achievements.length,59,achievements.filter(a=>!p.achievements.includes(a.id)).map(a=>a.name).join(','))
+ const e=event('secret',{mode:'menu',area:'office',steps:secrets.at(-1).steps})
+ const last=push(e)
+ assert.deepEqual(last.rewards,['RWD-60'])
+ assert.deepEqual(last.scenes,['RWD-60'])
+ assert.deepEqual(push(e).scenes,[])
+ assert.equal(p.achievements.length,60)
+ assert.equal(p.rewards.length,9)
+ assert.deepEqual(importProfile(exportProfile(p)),p)
+})
+test('MP11 · invalid summaries and forbidden imports',()=>{
+ const p=finished(),e=campaignBattle(p,1)
+ for(const patch of [{turns:-1},{hp:[0,0,0]},{ults:['nox']},{combos:[{id:1,turn:1}]},
+   {hp:[999,0,0]},{energy:[4]},{outcome:'maybe'},{breaks:['wall']},{start:[0,0,0]}]){
+   assert.throws(()=>send(p,{...e,result:{...e.result,...patch}}))
+ }
+ for(const v of ['{}','null','{"data":{"version":3}}','{"version":1,"events":[{"slot":-1}]}'])
+   assert.throws(()=>importProfile(v))
+ assert.throws(()=>send(p,event('cosmetic',{id:'RWD-60',on:true})))
+ assert.throws(()=>send(p,event('battle',{mode:'rush',attempt:'test',setup,result:result(setup)})))
+})
+import {reconcile} from './profile.mjs'
+test('MP11 · older profile cannot silently remove progress',()=>{
+ const first=send(createProfile(),startCampaign())
+ const next=send(first,campaignBattle(first,1))
+ assert.deepEqual(reconcile(next,exportProfile(first)),next)
+ assert.deepEqual(reconcile(first,exportProfile(next)),next)
+ assert.throws(()=>reconcile(next,exportProfile(finished())))
+})
+test('MP11 · fixed daily vector and cross-mode isolation',()=>{
+ const d=daily('2028-02-29','v2.0')
+ assert.equal(d.seed,2038459106)
+ assert.equal(d.boss,'KPI')
+ assert.deepEqual(d.team,['ember','nexus','volt'])
+ assert.equal(d.challenge,'CH-31')
+ const f=finished()
+ assert.throws(()=>send(f,event('battle',{mode:'free',attempt:'x',setup,result:{...result(setup),energy:new Array(5)}})))
+ assert.throws(()=>send(f,event('document',{...slot,source:'kitchen',mode:'free',doc:'DOC-01',object:'board',visit:1})))
+ assert.throws(()=>send(f,event('battle',{mode:'free',attempt:'x',setup,result:{...result(setup),hp:new Array(3)}})))
 })

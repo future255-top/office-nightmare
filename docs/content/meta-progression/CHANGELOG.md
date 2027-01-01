@@ -10,3 +10,4 @@
 - [x] MP8 · Denná rotácia UTC a test 1 096 dní
 - [x] MP9 · Canvas a offline kontrola oboch formátov PNG
 - [x] MP10 · Profil troch kampaní, migrácia a obnova
+- [x] MP11 · Regresie, adaptér C2 a porovnanie s dátami GitHubu
