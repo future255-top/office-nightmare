@@ -22,3 +22,15 @@ BD18 očakáva normovaný tím a potvrdenú dávku. Do dialógovej snímky nikdy
 `clientConfig(p,ctx,{profile,draws,seed,timing})` vyžaduje začatú kampaň a pri prvom Keeperovi aj voľbu úvodnej ruky. `clientBridge` prijíma `kind:'start'` so zhodným počiatočným stavom alebo `kind:'action'` s pôvodným `frame`. Obe vyžadujú `source:'commit', written:true, battleId, seq, ctx, prior, current`. Potvrdenie vydáva dôveryhodný hostiteľ až po zápise. Adaptér kontroluje zhodu vstupu a výsledku so stavom kampane. Nezastupuje transakciu úložiska. Po remíze zvýšiť `draws` pred ďalším vstupom.
 
 Výstup `facts` zahŕňa aj čiastočné blokovanie, zmenu cieľa, pasívne liečenie a odložený výsledok. Tieto pozorovania samy nespúšťajú tvrdenie o plnom bloku či osobnom vyliečení. Do mostíka vstupuje len `packet`. Hra doplní pred každým `next` čerstvé hodnoty `view` a pri odchode zo scény zavolá `skip`.
+
+## BD32 · Skutočné klientské prechody bez zobrazenia
+
+[Výsledky](client-results.json). Nad čistou kópiou B11 voláme `startCampaign`, `choose`, `action`, `saveTurn`, `writeSave` a `readSave`. Zmena zostavy, potvrdenie ruky, odmeny aj pomoc prechádzajú verejnými funkciami. Kontrolný beh zvolí ťahy a druhý ich zopakuje. Každý pár porovnáva odtlačok usporiadaného záznamu celého uloženého stavu aj vstupu, výsledku, avíza a účinkov každého kroku. Zahŕňa životy, balík, energiu, ruku aj stav RNG. Pri rozdiele sa spracovanie zastaví.
+
+|Obťažnosť|Páry pokusov|Akcie na stranu|Výmeny ruky|Po druhej odmene|
+|---|---:|---:|---:|---:|
+|Home Office|166|4 278|60|72/72|
+|Pracovný deň|168|5 240|60|72/72|
+|Nadčasy|184|5 942|60|70/72|
+
+Zhodných 518 párov, 15 460 krokov na stranu. V zapnutej vetve 11 257 náhľadov bez doručenia, 276 dokončených postupov vrátane 125 odložených a 125 samostatných vyhodnotení. Štyri zostavy v každom režime. 86 odviet. Kontrolný hráč skúša okamžitý účinok legálnych ťahov, každú siedmu trasu začína zámerne pasívne kvôli odvetám. Dva behy na Nadčasoch dosiahli päť pokusov u Keepera. Strop určuje meranie. Vzorka neodhaduje úspešnosť ľudí. Neobsahuje prirodzenú remízu.

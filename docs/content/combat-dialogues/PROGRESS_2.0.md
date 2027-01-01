@@ -31,3 +31,4 @@
 - **BD29** [Vstup](https://github.com/future255-top/office-nightmare/commit/24edba8d00d1e013c3d2704456807eb2c1881d5c) · HANDOFF_3.md a reprodukcia dávok. Zhodných 7 agregátov, zhodné odtlačky oboch mostíkov, 45 základných položiek a 35 obmien doložených meraním.
 - **BD30** [Vstup](https://github.com/future255-top/office-nightmare/commit/3e47353d673adac900126a2bd5fc2f657616993c) · Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
 - **BD31** [Vstup](https://github.com/future255-top/office-nightmare/commit/64b6396aa0ac91f31d4c256703f50d5f6c4facba) · Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.
+- **BD32** [Vstup](https://github.com/future255-top/office-nightmare/commit/37163a8fc4e069b7179d653de4a8e7b6fb89c958) · Zhodných 518 párov klientských pokusov na troch obťažnostiach. 15 460 akcií na stranu.

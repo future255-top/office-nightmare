@@ -31,3 +31,4 @@
 - **BD29** HANDOFF_3.md a reprodukcia dávok. Zhodných 7 agregátov, zhodné odtlačky oboch mostíkov, 45 základných položiek a 35 obmien doložených meraním.
 - **BD30** Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
 - **BD31** Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.
+- **BD32** Zhodných 518 párov klientských pokusov na troch obťažnostiach. 15 460 akcií na stranu.

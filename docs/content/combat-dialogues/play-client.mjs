@@ -1,0 +1,129 @@
+// Headless paired campaign driver. No import from the simulation driver.
+import {clientBridge,clientConfig} from './client.mjs'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {createHash} from 'node:crypto'
+import {writeFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const [root,output,start='0',end='24']=process.argv.slice(2)
+const base=pathToFileURL(resolve(root,'v2')+'/').href
+const p=await import(base+'campaign/path.mjs')
+const {action,context,retryRun,outcome}=await import(base+'live/combat.mjs')
+const {contracts}=await import(base+'live/contracts.mjs')
+const {forecast}=await import(base+'live/forecast.mjs')
+const sum=a=>a.reduce((x,y)=>x+y,0)
+function decision(ctx,s,aggr){
+ let best=0,choice=['end',0]
+ for(const k of [...s.hand,'!0','!1','!2']){
+  for(const i of (!k.startsWith('!')&&ctx.a.targeted(k)?[0,1,2]:[0])){
+   const f=action(ctx,s,k,i)
+   if(!f)continue
+   const x=f.after,z=ctx.a.intent(x)
+   const absorbed=y=>y.sh.reduce((n,v,j)=>n+Math.min(v,z.forces[j]),0)
+   const gain=sum(x.life)-sum(s.life)
+   const score=(!x.boss?10000:0)+(s.boss-x.boss+s.ward-x.ward+(sum(x.fire)-sum(s.fire))*.7)*aggr+
+    (absorbed(x)-absorbed(s))*1.2+gain*1.35+(x.e-s.e)*1.5+(x.weak&&!s.weak?4:0)+
+    Number(k.startsWith('!'))*3+(f.combinations?.length??0)*2+2
+   if(score>best){best=score;choice=[k,i]}
+  }
+ }
+ return choice
+}
+function run(difficulty,n,script){
+ const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}
+ const hash=createHash('sha256')
+ let state,frames=0,prior,draws=0
+ const moves=[],duels=[]
+ function persist(q){
+  assert.ok(p.writeSave(storage,q),q.phase)
+  state=p.readSave(storage)
+  assert.equal(JSON.stringify(state),JSON.stringify(q))
+  hash.update(JSON.stringify(state)+'\n')
+ }
+ const seed=[47,3,7,6][n]??(700+n)
+ persist(p.next(p.next(p.choose(p.next(p.startCampaign({campaignNo:n},difficulty)),'Elixir',seed))))
+ for(const boss of ['hydra','keeper']){
+  if(state.phase!==boss)break
+  let won=false
+  for(let retry=0;retry<5&&!won;retry++){
+   if(retry&&outcome(state.run.s)==='loss')persist(p.saveTurn(state,retryRun(state.run,state.pool)))
+   if(p.openingHand(state)){
+    const slot=n%6===5?null:n%6
+    const confirmed=p.confirmOpening(storage,state,slot)
+    assert.ok(confirmed)
+    persist(confirmed)
+   }
+   const ctx=context(state.run)
+   const cfg=clientConfig(state,ctx,{profile:'probe',seed:seed*31+retry,draws})
+   const bridge=script?clientBridge(cfg,prior):null
+   const duel={cfg,team:state.run.team??0,packets:[],counts:{},spoken:0,turns:0,aid:state.run.aid,
+    exchange:state.run.exchange,previews:0}
+   const add=k=>duel.counts[k]=(duel.counts[k]??0)+1
+   function emit(before,f){
+    if(!bridge)return
+    const r={battleId:cfg.battleId,seq:duel.packets.length+1,source:'commit',written:true,
+     prior:before,current:state,ctx,kind:f?'action':'start',frame:f}
+    const result=bridge.accept(r)
+    assert.ok(result,[difficulty,n,boss,retry,r.seq,f?.id,JSON.stringify(bridge.status())].join('/'))
+    assert.equal(bridge.accept(r),null)
+    duel.packets.push(result.packet)
+    for(const fact of result.facts){
+     add(fact.type)
+     if(fact.type==='combination')add(fact.stage)
+    }
+    for(let i=0;i<result.count;i++){
+     const line=bridge.next(result.view)
+     assert.ok(line)
+     assert.ok(line.speaker===boss||result.view.alive.includes(line.speaker))
+     duel.spoken++
+    }
+   }
+   emit(state)
+   for(let j=0;j<600&&outcome(state.run.s)==='active';j++){
+    const before=state,s=before.run.s
+    const op=script?script[moves.length]:(retry===0&&n%7===0?['end',0]:decision(ctx,s,[1,1.7,.7][n%3]))
+    assert.ok(op)
+    const [key,aim]=op
+    if(bridge&&key!=='end'){
+     const preview=forecast(ctx,s,key,aim)
+     assert.equal(bridge.accept({source:'preview',frame:preview}),null)
+     duel.previews++
+    }
+    const f=action(ctx,s,key,aim)
+    assert.ok(f)
+    if(key==='end'&&!f.lethal)assert.deepEqual(f.intent.forces,f.strike.forces)
+    hash.update(JSON.stringify([op,f.before,f.after,f.intent,f.strike,f.combinations])+'\n')
+    persist(p.saveTurn(before,{...before.run,s:f.after}))
+    moves.push(op);frames++
+    emit(before,f)
+    duel.turns=s.turn
+    duel.result=outcome(f.after)
+    if(duel.result!=='active')break
+   }
+   assert.notEqual(duel.result,'active')
+   if(bridge)prior=bridge.memory()
+   duels.push(duel)
+   won=duel.result==='win'
+   if(duel.result==='draw')draws++
+  }
+  if(!won)break
+  draws=0
+  while(!state.phase.startsWith('prize'))state=p.next(state)
+  const teams=p.teams(state),t=teams.includes(n%4)?n%4:teams[0]
+  const choices=[0,1,2,3].flatMap(i=>p.offers(state,t,i))
+  const choice=choices.find(c=>c.key==='a')??choices[0]
+  const q=p.commitReward(state,t,choice)
+  assert.notEqual(q,state)
+  persist(boss==='hydra'?p.next(q):q)
+ }
+ return {duels,moves,frames,hash:hash.digest('hex'),last:state.phase}
+}
+const rows=[]
+for(const difficulty of contracts)for(let n=+start;n<+end;n++){
+ const off=run(difficulty,n)
+ const on=run(difficulty,n,off.moves)
+ assert.equal(on.hash,off.hash)
+ assert.equal(on.frames,off.frames)
+ rows.push({difficulty,n,hash:on.hash,frames:on.frames,duels:on.duels,last:on.last})
+}
+writeFileSync(output,JSON.stringify(rows))
