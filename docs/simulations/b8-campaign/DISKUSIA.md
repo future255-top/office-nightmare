@@ -10,6 +10,20 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.7 · Koľko času ostáva na skúšanie zostáv**
+
+Otvorená otázka pred rozhodnutím o tempe odmien. Všetci hrdinovia sú odomknutí pred ôsmym bossom. Nová posila môže vo výberovom režime získať vlastnú odmenovú kartu najskôr po svojej prvej výhre, ak je oprávnená pokračovať. Porovnanie predpokladá prvú účasť pri ôsmom bossovi, kuchynku po každom treťom nefinálnom boji, jednu bežnú voľbu po ostatných výhrach a finále bez ďalšej príbehovej odmeny. Opakovania sa nerátajú.
+
+| Bossovia | Boje po poslednej záchrane | Boje po odmene za 8. výhru | Bežné voľby v kampani |
+|---|---:|---:|---:|
+| 10 | 3 | 2 | 6 |
+| 12 | 5 | 4 | 8 |
+| 15 | 8 | 7 | 10 |
+
+Ide o počet príležitostí, nie o simuláciu dlhšej kampane. Vylepšenie namiesto novej karty zníži počet získaných kariet. Zostáv je 120 a posledná posila patrí do 36 z nich. Pri desiatich bossoch je možné, že ju hráč prvýkrát nasadí až na deviateho bossa a v kuchynke už jej novú kartu nezíska.
+
+Návrh na diskusiu je preveriť 12 bossov s dvomi novými stretnutiami po poslednej záchrane a zachovanou záverečnou dvojicou. Alternatívou sú dva dobrovoľné skúšobné boje bez spotreby zdravia a odmien. Porovnať počet rôznych zostáv, ktoré hráč skutočne nasadil, prvé aj opakované použitie odmenových kariet, dĺžku hry a chuť pokračovať. Počet bossov ani ich poradie sa zatiaľ nemenia.
+
 **B8.5.6 · 2027-01-01.** Schválený variant D s výberom troch aktívnych kariet pred každým bossom. [30 odmenových kombinácií](ODMENOVE_KOMBA.md) je návrh. Druhá šanca v simulátore platí dva ťahy. Prešlo 68 testov vrátane kontroly cien a výberu kariet. Implementácia vlastníctva, výberu a nových efektov zostáva otvorená. Klient bez zmeny.
 
 **B8.5.5 · 2027-01-01.** Schválených [45 dvojíc a 10 trojíc](KOMBA_TEST.md) má experimentálne účinky v samostatnom simulátore. Auditor a Architekt, 10 400 modelových bojov, 63 testov. Klient bez zmeny. B8.5 pokračuje odmenovými kartami. Otvorené sú náhradné kombinácie, ochrana pred stratou zdroja kliatby a dĺžka Druhej šance.

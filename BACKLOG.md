@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.7 · 2027-01-01.** [Dĺžka kampane](docs/simulations/b8-campaign/DISKUSIA.md) je otvorený bod B8.5. Overený počet príležitostí na skúšanie zostáv a odmien pri 10, 12 a 15 bossoch. Bez zmeny kampane. Pred rozhodnutím porovnať aj dobrovoľné boje.
+
 **B8.5.6 · 2027-01-01.** Schválený variant D s výberom troch aktívnych kariet pred každým bossom. [30 odmenových kombinácií](docs/simulations/b8-campaign/ODMENOVE_KOMBA.md) je návrh. Druhá šanca v simulátore platí dva ťahy. Prešlo 68 testov vrátane kontroly cien a výberu kariet. Implementácia vlastníctva, výberu a nových efektov zostáva otvorená. Klient bez zmeny.
 
 **B8.5.5 · 2027-01-01.** Schválených [45 dvojíc a 10 trojíc](docs/simulations/b8-campaign/KOMBA_TEST.md) má experimentálne účinky v samostatnom simulátore. Auditor a Architekt, 10 400 modelových bojov, 63 testov. Klient bez zmeny. B8.5 pokračuje odmenovými kartami. Otvorené sú náhradné kombinácie, ochrana pred stratou zdroja kliatby a dĺžka Druhej šance.

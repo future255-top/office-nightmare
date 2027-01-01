@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.5.7 · Priestor na skúšanie zostáv
+
+[Dĺžka kampane](docs/simulations/b8-campaign/DISKUSIA.md) je otvorený bod B8.5. Overený počet príležitostí na skúšanie zostáv a odmien pri 10, 12 a 15 bossoch. Bez zmeny kampane. Pred rozhodnutím porovnať aj dobrovoľné boje. Záloha `backup/v2-before-b857-27cd3aa1`.
+
 ## 2027-01-01 · B8.5.6 · Odmenové kombinácie
 
 Schválený variant D s výberom troch aktívnych kariet pred každým bossom. [30 odmenových kombinácií](docs/simulations/b8-campaign/ODMENOVE_KOMBA.md) je návrh. Druhá šanca v simulátore platí dva ťahy. Prešlo 68 testov vrátane kontroly cien a výberu kariet. Implementácia vlastníctva, výberu a nových efektov zostáva otvorená. Klient bez zmeny. Záloha `backup/v2-before-b856-c4f732ff`.
