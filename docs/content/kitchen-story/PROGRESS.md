@@ -15,3 +15,4 @@
 - KS14 · Šesťdesiat podmienených reakcií mimo bojiska. Nasleduje KS15.
 - KS15 · Štyri prechody C2 a register prostredí V8. Nasleduje KS16.
 - KS16 · Architekt, druhé dvere a podpora D. Nasleduje KS17.
+- KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov. Nasleduje KS18.
