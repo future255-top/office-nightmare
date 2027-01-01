@@ -29,3 +29,4 @@
 - KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku · discovery-book.mjs
 - KS29 · Denník pätnástich bossov podľa pozorovaní · boss-guide.mjs
 - KS30 · Situačné rady viazané na potvrdené udalosti prehry · loss-guide.mjs
+- KS31 · Dvojica tipov s históriou a samostatným návrhom opráv · more-tips.mjs, loading-guide.mjs, LOADING_AUDIT.md

@@ -29,3 +29,4 @@
 - KS28 · Vstup a bod obnovy `3cec08da572bb8270c2eb310e269dd537c1f4b3e`. Všetkých 85 názvov, ID a poradia kariet sa zhoduje s MP24. Neúplné postupnosti odmietnuté, pred objavom prázdny zoznam.
 - KS29 · Vstup a bod obnovy `52d4cb77b0b4a41dcb077569c4ca03b3ac062d05`. Prešlo 15 vstupov, skrytie budúcich fáz, rozlíšenie výsledku a príbehu aj opakovaný zásah.
 - KS30 · Vstup a bod obnovy `9ded89d70db28aecf1f3e5ad123155f46ba142cf`. 75 rôznych rád, päť na bossa. Neznámy dôvod, iný pokus, predpoveď a výhra nevrátili radu.
+- KS31 · Vstup a bod obnovy `3c981988de4a5b2942394b5d321bbd810a735556`. Preverených 200 pôvodných a 100 nových textov, obnova bez nového žrebovania a 325 výberov.
