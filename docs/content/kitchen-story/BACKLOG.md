@@ -31,3 +31,4 @@
 - [x] KS30 · Situačné rady viazané na potvrdené udalosti prehry
 - [x] KS31 · Dvojica tipov s históriou a samostatným návrhom opráv
 - [x] KS32 · Riadenie frekvencie a obnova výučby
+- [x] KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby

@@ -31,3 +31,4 @@
 - KS30 · Vstup a bod obnovy `9ded89d70db28aecf1f3e5ad123155f46ba142cf`. 75 rôznych rád, päť na bossa. Neznámy dôvod, iný pokus, predpoveď a výhra nevrátili radu.
 - KS31 · Vstup a bod obnovy `3c981988de4a5b2942394b5d321bbd810a735556`. Preverených 200 pôvodných a 100 nových textov, obnova bez nového žrebovania a 325 výberov.
 - KS32 · Vstup a bod obnovy `fc4d3df6964ba18e8455c9dd6d3af7063c79a37d`. Overené režimy prvej a ďalšej kampane, vypnutie, prednosť scén a hlasov, obnovenie a jediná pripomienka pri 100 opakovaniach.
+- KS33 · Vstup a bod obnovy `3f0478228fb9bc1a3ef75f339431460729ad240b`. 44/44 testov, 315 vstupov, 630 projekcií kariet a samostatná kontrola MP24 a BD18. Nula povinných slov navyše. Bez nasadenia.

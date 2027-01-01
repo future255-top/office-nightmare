@@ -34,3 +34,8 @@ Pracovať po menších overiteľných zmenách. Pred úpravou overiť vetvu, SHA
 ## Rozšírenie KS10–KS20
 
 Druhý balík pokrýva kampaň od potvrdenia prvého cieľa až po titulky a bonusy. Začni v [HANDOFF_2.md](HANDOFF_2.md). K dispozícii sú [príbehová biblia](STORY_BIBLE.md), [presné zapojenie](INTEGRATION_2.md), [rozsah textov](PACE.md) a [spoločné testy](TEST_REPORT_2.md).
+## KS21–KS33 · Variant C
+
+[Odovzdanie výučby](HANDOFF_3.md) · [Mapa](LEARNING.md) · [Pripojenie](INTEGRATION_3.md) · [Kontrola tipov](LOADING_AUDIT.md) · [Regresia a čas čítania](TEST_REPORT_3.md)
+
+Obsahové moduly fungujú samostatne. Príručka a denník poskytujú iba odomknuté projekcie. Pri prenose do klienta zachovať povinné oznamy KS20 a odlišovať ich od preskočiteľnej pomoci.

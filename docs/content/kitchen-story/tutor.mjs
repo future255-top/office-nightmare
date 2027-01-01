@@ -30,9 +30,9 @@ export function restoreTutor(json,run){
  if(s.repeated.some(id=>topics.get(id).repeat==='manual'||!(s.mastered.includes(id)||s.taught.includes(id))))throw Error('repeat')
  if(s.active!==null){
   const a=s.active
-  if(!s.used||s.mode==='off'||!s.unlocked.includes(a.id)||s.skipped.includes(a.id)||
+  if(Object.keys(a).sort().join()!=='id,issue,reminder,text'||!s.used||s.mode==='off'||!s.unlocked.includes(a.id)||s.skipped.includes(a.id)||
      typeof a.reminder!=='boolean'||(a.reminder?!s.repeated.includes(a.id):!s.taught.includes(a.id))||
-     ![topics.get(a.id).short,signals([a.issue]).mistakes[a.id]].includes(a.text)||!a.text)throw Error('active')
+     a.text!==(a.issue===null?topics.get(a.id).short:signals([a.issue]).mistakes[a.id])||!a.text)throw Error('active')
  }
  return s
 }
@@ -49,6 +49,10 @@ export function reread(s,c,id){
 }
 function observations(c){
  const signal=signals(c.facts??[])
+ if(c.wins>0){
+  signal.observed.push('goal')
+  signal.mastered.push('goal')
+ }
  for(const event of c.events??[]){
   const x=keeperSignals(c,event)
   signal.observed.push(...x.observed)
@@ -86,8 +90,8 @@ export function tick(s,c){
   if(c.lossAdvice||c.spokenLesson)next.used=true
   return next
  }
- if(next.active&&(next.mastered.includes(next.active.id)&&sig.mastered.includes(next.active.id)||
-    !allowed(next.active.id,c)))next.active=null
+ if(next.active&&(sig.mastered.includes(next.active.id)||!allowed(next.active.id,c)||
+    next.active.id==='mulligan'&&!sig.observed.includes('mulligan')))next.active=null
  if(next.used||s.mode==='off')return next
  const best=suggestions(c,next,sig).find(a=>s.mode==='first'||!!sig.mistakes[a.id])
  if(!best)return next

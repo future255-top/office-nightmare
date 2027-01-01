@@ -23,11 +23,19 @@ const phaseNotes={
  corporate:['Do rozhodovania vstúpili dvere.','Podpora prichádza spoza bojiska. Trojica zostáva na mieste.']
 }
 const amounts={lost:'Strata HP po obrane',blocked:'Pohltené obranou',shield:'Pridaný štít',healed:'Obnovené HP',removed:'Odobraté karty',extraCost:'Príplatok za schopnosť'}
+const outcomes={
+ lost:'Totoľko zdravia cieľ skutočne stratil po započítaní ochrany.',
+ blocked:'Táto časť úderu skončila v štíte. Do straty zdravia ju už nepridávaj.',
+ shield:'Ochrana sa zvýšila. Zdravie cieľa sa tým nedoplnilo.',
+ healed:'Do zdravia sa vrátila uvedená časť. Pri ďalšom útoku počítaj s novým stavom.',
+ removed:'O tieto karty sa zmenšila ruka pri vyhodnotení útoku.',
+ extraCost:'O túto hodnotu sa zvýšila cena oproti pôvodnej požiadavke.'
+}
 function report({name,effects}){
  if(typeof name!=='string'||!name.trim()||!Array.isArray(effects)||!effects.length)throw Error('attack')
  return {name,results:effects.map(({target,type,value})=>{
   if(!Object.hasOwn(amounts,type)||!Number.isSafeInteger(value)||value<0||typeof target!=='string'||!target.trim())throw Error('effect')
-  return {target,label:amounts[type],value}
+  return {target,label:amounts[type],value,explanation:outcomes[type]}
  })}
 }
 // Fold only committed events of a single run, in order, never forecasts.
