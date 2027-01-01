@@ -19,3 +19,4 @@
 - KS18 · Odmeny Osobného spisu a dodatočné odomknutie. Nasleduje KS19.
 - KS19 · Redakcia, prístupné dôkazy a rozsah čítania. Nasleduje KS20.
 - KS20 · Riadenie príbehu, regresie a odovzdanie kampane. Pripravené na prevzatie.
+- KS21 · Mapa učenia a miesta s vysokou záťažou. Nasleduje KS22.

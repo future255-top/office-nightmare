@@ -19,3 +19,4 @@
 - KS18 · Vstup a bod obnovy `0ff02ea166e2337b2597de94278e15c8f913fdc8`. Overené štyri ID a názvy proti katalógom profilu 2541c130. Pôvod a Posledný odchádza iba po titulkoch.
 - KS19 · Vstup a bod obnovy `735a2c85a73a74f8d1d87e68e477600b476bb648`. 1 370 textových položiek v rozpočte, 8 498 slov. Bezstratové delenie replík do 96 znakov a kontrola opakovaní.
 - KS20 · Vstup a bod obnovy `f9b5865480cd16834aab73d997f536e22ab65ac9`. 30/30 testov. 12 600 kontrol zostáv na trasách, 12 600 rozdelení podpory a 1 024 kombinácií epilógov. Kontrola mapovania dialógov a profilu v troch slotoch.
+- KS21 · Vstup a bod obnovy `d1bd6173e4ab1f7e041e995f28569fa95b6de3b4`. 110 jedinečných tém, 20 kapitol, kontrola predpokladov bez cyklov. Záloha backup/content-kitchen-story-before-ks21-d1bd6173.

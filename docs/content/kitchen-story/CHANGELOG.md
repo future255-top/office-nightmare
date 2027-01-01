@@ -19,3 +19,4 @@
 - KS18 · Odmeny Osobného spisu a dodatočné odomknutie · bonuses.mjs
 - KS19 · Redakcia, prístupné dôkazy a rozsah čítania · pace.mjs, PACE.md, campaign.mjs, continuity.mjs, bonuses.mjs
 - KS20 · Riadenie príbehu, regresie a odovzdanie kampane · README.md, story.test.mjs, HANDOFF_2.md, story-flow.mjs, INTEGRATION_2.md, campaign.mjs, TEST_REPORT_2.md
+- KS21 · Mapa učenia a miesta s vysokou záťažou · learning-map.mjs, LEARNING.md
