@@ -1,0 +1,32 @@
+{
+  "campaigns": 336,
+  "routes": {
+    "steady/elixir": 24,
+    "steady/oracle": 24,
+    "steady/hex": 24,
+    "steady/aurora": 24,
+    "steady/volt": 24,
+    "steady/nexus": 24,
+    "steady/nox": 24,
+    "rotate/elixir": 24,
+    "rotate/oracle": 24,
+    "rotate/hex": 24,
+    "rotate/aurora": 24,
+    "rotate/volt": 24,
+    "rotate/nexus": 24,
+    "rotate/nox": 24
+  },
+  "totals": {
+    "wins": 5040,
+    "loss": 776,
+    "limits": 1,
+    "upgrades": 3360,
+    "branches": 672,
+    "reserve": 672,
+    "powers": 959,
+    "support": 426,
+    "interrupts": 178,
+    "strikes": 361,
+    "mixed": 32
+  }
+}
