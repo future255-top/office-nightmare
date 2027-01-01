@@ -46,10 +46,10 @@ export function pack(root,scope='full',slot){
 function validateSlot(row,codecs){
  keys(row,['current','previous','opening','kitchen','receipts','pending','delivered','offset','updated'])
  const s=validateState(row.current,codecs)
- if(s.path4)check(codecs.replay4?.(s)===true,'REPLAY')
+ if(s.path4)check(codecs.replay4?.(s,row.receipts)===true,'REPLAY')
  for(const x of [row.previous,row.opening,row.kitchen])if(x!==null){
    check(validateState(x,codecs).run===s.run&&x.route.join()===s.route.join()&&x.playedMs<=s.playedMs)
-   if(x.path4)check(codecs.replay4?.(x)===true,'REPLAY')
+   if(x.path4)check(codecs.replay4?.(x,row.receipts)===true,'REPLAY')
  }
  if(row.opening)check(row.opening.battle&&row.opening.battle.id===s.battle?.id)
  if(row.kitchen)check(row.kitchen.kitchen&&!row.kitchen.battle)
@@ -105,6 +105,10 @@ export function unpack(current,text,codecs={}){
    const s=value.current
    check(count(stage)&&stage<=15&&(s.chapter<=stage+1||value.pending.length))
    if(old){
+     if(old.current.path4){
+       check(s.path4&&JSON.stringify(old.current.path4.start)===JSON.stringify(s.path4.start),'START_CONFLICT')
+       check(!!s.study===!!old.current.study,'STUDY_CONFLICT')
+     }
      check(old.current.run===s.run&&old.receipts.every((r,i)=>JSON.stringify(r)===JSON.stringify(value.receipts[i])),'DIVERGED')
      check(old.offset<=value.offset&&old.delivered.every((r,i)=>JSON.stringify(r)===JSON.stringify(value.delivered[i])))
      for(const msg of old.pending){

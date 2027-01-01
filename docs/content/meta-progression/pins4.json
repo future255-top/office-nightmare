@@ -274,7 +274,13 @@
    "docs/content/combat-dialogues/variants.test.mjs": "8259eb3ffd0d5c1f6697f6d35724798405022e4c",
    "docs/content/combat-dialogues/visibility.mjs": "165a4dd1ace29ec971ecb1a1ef15b83845a0f098",
    "docs/content/combat-dialogues/visibility.test.mjs": "91d193c312aa8b7ce3322e342049c495e5652672",
-   "docs/content/combat-dialogues/styles.json": "bd85f9581902dde166ef26c5426c03685ee5c55f"
+   "docs/content/combat-dialogues/styles.json": "bd85f9581902dde166ef26c5426c03685ee5c55f",
+   "docs/content/combat-dialogues/behaviour.json": "8009659fdfc6edca25f43b632682e57670f042e1",
+   "docs/content/combat-dialogues/patterns.json": "628da5db96568f19fc5b30e5c9689ab07efda2a0",
+   "docs/content/combat-dialogues/recall.json": "327dbd2b2d8eb2badf537c7e3d410bdc678721a1",
+   "docs/content/combat-dialogues/risks.json": "af619abaf0f005e3ed50c2ff46f6696380842ef0",
+   "docs/content/combat-dialogues/silence.json": "dadcef9df4ebb40c3a9156d56cdb6d1eab7cde4a",
+   "docs/content/combat-dialogues/visibility.json": "446f665150b97a0afc8b16382540c5e839fc5394"
   }
  }
 }

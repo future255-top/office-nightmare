@@ -93,10 +93,35 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
      const fields=project(p)
      return Object.entries(fields).every(([k,v])=>equal(v,s[k]))
    },
-   replay4:s=>{
+   safe4:(row,old,s,r)=>{
+     const p=pathOf(old),next=pathOf(s)
+     const changed=old.battle?.id!==s.battle?.id
+     const accepted=r.kind==='reward'||r.kind==='equipment'||r.kind==='confirm'
+     if(changed||accepted||r.kind==='dialogue'||next.retry==='draw'||
+       next.discoveries.length!==p.discoveries.length)row.previous=clone(s)
+     if(!s.battle)return
+     if(changed||r.kind==='equipment'||next.retry==='draw')row.opening=clone(s)
+     // Playing immediately is the host's implicit keep. Never expose a second swap.
+     if(P.openingHand(p)&&next.run.exchange===null&&r.kind!=='equipment'){
+       if(!old.study){
+         const keep={type:'exchange',slot:null}
+         const locked=transition(p,keep).next
+         row.opening=bind(clone(old),locked,old.path4.start,old.path4.log.concat(keep))
+         if(next.discoveries.length===p.discoveries.length)row.previous=clone(row.opening)
+       }else{
+         row.opening=null
+         row.previous=clone(s)
+       }
+     }
+   },
+   replay4:(s,receipts)=>{
      const {start,log}=s.path4
      keys(start,['difficulty','first','seed','previous'])
      if(start.previous!==null)keys(start.previous,['campaignNo','discoveries'])
+     const awards=log.filter(a=>a.type==='reward')
+     const evidence=receipts.filter(r=>r.kind==='reward')
+     check(awards.length===s.claims.length&&awards.every((a,i)=>
+       evidence[i]?.claim==='stage'+a.stage&&evidence[i].intent===JSON.stringify(a)),'REWARD_CONFLICT')
      let p=begin(start)
      for(const a of log)p=transition(p,a).next
      return equal(p,pathOf(s))&&p.claims.every((_,i)=>s.claims.includes('stage'+(i+1)))

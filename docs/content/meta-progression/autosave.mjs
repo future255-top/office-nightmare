@@ -38,6 +38,7 @@ export function checkpoint(slot,cmd,state,codecs){
    check(state.battle)
    slot.opening=clone(state)
  }else if(!state.battle)slot.opening=null
+ if(state.path4)codecs.safe4?.(slot,previous,state,r)
  if(r.kind==='leave'){
    check(state.kitchen!==null&&!state.battle)
    slot.kitchen=clone(state)

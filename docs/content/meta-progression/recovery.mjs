@@ -8,6 +8,15 @@ export function preview(root,slot,target='kitchen',codecs={}){
  check(['opening','kitchen','previous'].includes(target)&&row[target]&&!row.pending.length,'MISSING_OR_PENDING')
  const s=row.current,t=validateState(row[target],codecs)
  check(t.run===s.run)
+ if(s.path4){
+   const path=x=>x.battle?.payload??x.path4?.idle
+   const old=path(t),current=path(s)
+   check(old&&old.claims.length===current.claims.length&&old.rescued.length===current.rescued.length&&
+     old.run.attempt===current.run.attempt&&old.run.exchange===current.run.exchange&&
+     !!old.inbox===!!current.inbox&&current.discoveries.every(id=>old.discoveries.includes(id)),'OLDER_DECISION')
+   // Never rewind displayed lines, tutorial or previously discovered effects.
+   if(s.study)check(JSON.stringify(t.study)===JSON.stringify(s.study),'OLDER_STUDY')
+ }
  const changed=Object.keys(s.owned).filter(k=>JSON.stringify(s.owned[k])!==JSON.stringify(t.owned[k]))
  const lost={from:s.chapter,to:t.chapter,battle:s.battle?.id??null,phase:s.story.phase,
    targetPhase:t.story.phase,rescues:diff(s.rescued,t.rescued),cards:changed,

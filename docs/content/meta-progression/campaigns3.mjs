@@ -16,5 +16,5 @@ assert.equal(Object.keys(routes).length,14)
 assert.ok(Object.values(routes).every(n=>n===24))
 const result=JSON.stringify({campaigns:seen.size,routes,totals},null,2)+'\n'
 console.log(result)
-if(process.argv.includes('--record'))writeFileSync('campaigns3.json',result)
-else assert.equal(readFileSync('campaigns3.json','utf8'),result)
+if(process.argv.includes('--record'))writeFileSync(process.env.ON_MP4==='1'?'campaigns4.json':'campaigns3.json',result)
+else assert.equal(readFileSync(process.env.ON_MP4==='1'?'campaigns4.json':'campaigns3.json','utf8'),result)

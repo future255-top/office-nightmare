@@ -8,7 +8,8 @@ import {initialBook,victory,upgrade} from './.inputs/mp3/docs/simulations/b8-cam
 import {modelBoss} from './.inputs/mp3/docs/content/combat-dialogues/adapter.mjs'
 const map=JSON.parse(readFileSync('map3.json'))
 const cardId=key=>cards.find(c=>c.key===key).id
-const lines=file=>readFileSync('.inputs/'+file+'.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s))
+const input=process.env.ON_MP4==='1'?'.inputs/series4/':'.inputs/'
+const lines=file=>readFileSync(input+file+'.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s))
 export function* series(){
  for(const policy of ['steady','rotate'])for(const offset of [40000,60000]){
    const file=policy+'-'+offset,obs=lines('obs-'+file)

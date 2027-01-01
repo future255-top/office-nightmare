@@ -54,3 +54,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP48 · Štyri formy uloženia, 880 zápisov a oddelené pracovné vlákno pre studenú zálohu
 - [x] MP49 · Desaťtisíc riadených porúch, obnova C2, ochrana záchrany a 100 súbehov zápisov
 - [x] MP50 · Prvé rozdanie Inboxu pri 210 voľbách, štyroch zostavách so zranením a po obnove
+- [x] MP51 · Čistá regresia 206 + 158 testov a 336 kampaní D5, ochrana výmeny, checkpointov a potvrdení odmien

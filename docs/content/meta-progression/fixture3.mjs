@@ -6,6 +6,7 @@ export * as D5 from './.inputs/mp3/docs/simulations/b8-campaign/d5.mjs'
 export * as K from './.inputs/mp3/docs/content/kitchen-story/kitchen.mjs'
 export * as S from './.inputs/mp3/docs/content/kitchen-story/story-flow.mjs'
 export * as BD from './.inputs/mp3/docs/content/combat-dialogues/safe.mjs'
-const bank=catalog(...['herne','pracovne'].map(f=>readFileSync(new URL('./.inputs/mp3/docs/loading/'+f+'.md',import.meta.url),'utf8')))
+const sandbox=process.env.ON_MP4==='1'?'mp4':'mp3'
+const bank=catalog(...['herne','pracovne'].map(f=>readFileSync(new URL('./.inputs/'+sandbox+'/docs/loading/'+f+'.md',import.meta.url),'utf8')))
 export const tips=(progress,history,random)=>pick(bank,progress,history,random)
 export const sizes=bank.map(x=>x.length)
