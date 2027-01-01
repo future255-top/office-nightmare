@@ -2035,6 +2035,16 @@ V samostatnej kópii pripravil podagent kontrolu 70 zastávok, 97 pokusov a 4 45
 
 Prešlo 112/112 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2h · Dve vzorky celej kampane
+
+Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov.
+
+[Metóda, počty a obmedzenia](simulations/b8-campaign/KAMPAN.md) · [Register 700 vstupov](simulations/b8-campaign/index.json)
+
+Porovnanie od Inboxu zahŕňa 36 687 pokusov. Z 31 496 použití ulti vyšlo 31 108 príležitostí na ďalšie použitie pred posledným ťahom pri nezmenenom poradí akcií. Limit sa nemenil. Vlastné priechody s prvou prehrou ako koncom a kontrolné cesty s opakovaniami sú dve ďalšie, prekrývajúce sa merania.
+
+Prešlo 115/115 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

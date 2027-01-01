@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Vyhodnotiť 700 kombinácií rozdaní a záchran. Potom porovnať odmeny a po odovzdaní B6 zapojiť fragmenty aj výzvy.
+**Ďalej B8.1 · Párované meranie stratégií.** Skontrolovať odmeny a kuchynky. Po nezávislom audite B6 preveriť spoločnú obnovu, výzvy a účinky fragmentov.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -248,6 +248,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.1h · Sedem trás bez voliteľného zbierania](docs/AUDIT_21.md#b81h--sedem-trás-bez-voliteľného-zbierania) · Na rozdaní 47 prešlo sedem kontrolných histórií cez desať bossov s povolenými opakovaniami. Pri Elixir sa všetkých 56 vetiev od Inboxu po finále zhodlo s prehratím potvrdených krokov cez B7.
 
 [B8.2g · Čas od odomknutia k použitiu](docs/AUDIT_21.md#b82g--čas-od-odomknutia-k-použitiu) · V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi.
+
+[B8.2h · Dve vzorky celej kampane](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane) · Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

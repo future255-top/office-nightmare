@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.2h · Dve vzorky celej kampane
+
+- Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov.
+- [Kontrola](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane) · Prešlo 115/115 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2g · Čas od odomknutia k použitiu
 
 - V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi.

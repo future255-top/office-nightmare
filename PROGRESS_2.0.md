@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2h · Dve vzorky celej kampane
+
+[Východisko 7699c84b](https://github.com/future255-top/office-nightmare/commit/7699c84b5bd5f1a46d7b5a4ba15054e05d1f7f4d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-campaign-results-7699c84b) · [Audit](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane)
+
+- Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov.
+- Prešlo 115/115 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2g · Čas od odomknutia k použitiu
 
 [Východisko 6f8d1767](https://github.com/future255-top/office-nightmare/commit/6f8d17678c5e243c12091aba2eca1e834b005e0a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-unlocks-6f8d1767) · [Audit](docs/AUDIT_21.md#b82g--čas-od-odomknutia-k-použitiu)
