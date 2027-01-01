@@ -113,14 +113,16 @@ export function specialize(s,base,branch,i,intent,combat,cast){
  a.round.master={id,fired:fired&&!late}
  return n
 }
-export function record(trace,s,k){
+const otherAttacks=new Set(cards.filter(c=>c.heroId!=='ember'&&c.target==='boss'&&c.effect!=='weaken').map(c=>c.key))
+export function record(trace,s,k,previous=null){
  const m=s.heroes.round.master
  if(!trace||!m||m.id!==k+':'+s.deck.find(x=>x.key===k)?.branch)return
  trace.play.push(m.id)
  const slot=s.deck.find(x=>x.key===k)
  if(slot.d2&&(m.id==='a:B'||m.id==='h:B')){
   const owner=m.id==='a:B'?'chronos':'ember'
-  if(Object.keys(s.heroes.round.played).some(id=>id!==owner))pair(s.heroes,s.deck,[k],trace)
+  const eligible=slot.d3&&k==='h'?otherAttacks.has(previous):Object.keys(s.heroes.round.played).some(id=>id!==owner)
+  if(eligible)pair(s.heroes,s.deck,[k],trace)
  }
  if(m.fired)trace.fire.push(m.id)
 }

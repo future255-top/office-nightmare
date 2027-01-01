@@ -142,12 +142,14 @@ export function finish(input,max,choice=[],trace=null,free=[]){
  const result=outcome=>({turn,outcome,used:choice.slice(0,2).length-f.cards.length,interrupts:f.interrupts,strikes:f.strikes})
  for(turn=1;turn<=30;turn++){
   Object.assign(f,{used:false,parts:null,hex:false,discount:0,order:[],real:[],paid:0,first:true,broken:false})
+  let previous=null
   passive(s,f,turn)
   for(let i=0;i<24;i++){
    let h=s.heroes
    const old=h.team.map(t=>t.hp)
    const id=helper(h,f)
    if(id){
+    previous=null
     support(s,id,f);match(h,f,proxy[id],false)
    }else{
     const ult=h.team.find(t=>['chronos','ember','volt','nox','hex'].includes(t.id)&&canUseUltimate(h,t.id))
@@ -159,13 +161,14 @@ export function finish(input,max,choice=[],trace=null,free=[]){
      hit(state,n+extra,pierce||f.passive==='hex'&&f.first)
      f.first=false
     }}
-    if(ult){s.heroes=ultimate(h,ult.id,combat);s.previousHero=null;s.previousDirect=0}
+    if(ult){previous=null;s.heroes=ultimate(h,ult.id,combat);s.previousHero=null;s.previousDirect=0}
     else{
      const [k]=move
      if(f.discount>0){h.round.discount=k;f.discount--}
      s[observeParts]=parts=>{f.parts=parts}
      s=castModelCard(s,move,{intent:()=>({target:f.left===1?[0,1,2]:[]})},()=>({}),()=>({target:f.left===1?[0,1,2]:[]}),combat)
-     record(trace,s,k)
+     record(trace,s,k,previous)
+     previous=k
      if(free.includes(k))trace.reservePlays.push(k)
      delete s[observeParts]
      s.previousHero=byKey.get(k).heroId

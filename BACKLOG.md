@@ -336,7 +336,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B9.1f.2** Výmena vetiev výhradne v kuchynke v samostatnom modeli odmien.
 - [x] **B9.1f.3** [Odmeny D v simulátore proti C3 a 80 špecializácií](docs/simulations/b8-campaign/ODMENY_D.md). Klient bez zmeny.
 - [x] **B9.1f.4** [D2 proti D a C3](docs/simulations/b8-campaign/D2.md) so všetkými piatimi úpravami.
-- [ ] **B9.1f.5** Návrh na diskusiu. Reťazová reakcia, mechaniky Meetingu a Archivára, preverenie tempa pred zásahom do dĺžky hry.
+- [x] **B9.1f.5** [D3 proti D2 a skúška záveru](docs/simulations/b8-campaign/D3.md).
+- [ ] **B9.1f.6** Na diskusiu. Rozdiel zostáv pri Administrátorovi, význam nerozbitých pečatí a samostatná skúška Architekta.
 - [ ] **B9.1g** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
 
 **B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.

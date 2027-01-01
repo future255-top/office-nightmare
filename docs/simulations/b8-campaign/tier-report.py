@@ -14,7 +14,7 @@ for path in sys.argv[1:]:
   group=runs[x['name']]
   assert key not in group
   group[key]=x
-base=runs['C3-live']
+base=runs['D2' if 'D3' in runs else 'C3-live']
 assert len(base)==336
 def time(x,s=75):
  return 57.5+sum(y['turns'] for y in x['rows'])*s/60+(len(x['rows'])-15)*.5
@@ -55,7 +55,26 @@ def coverage(xs):
 out['coverage']=coverage(x for name,d in runs.items() if name!='pilot' for x in d.values())
 out['focus']=dict(n=len(focus),won=sum(x['won'] for x in focus),coverage=coverage(focus),
  target=[len(set(x['target'] for x in focus if any(x['target'] in y[k] for y in x['rows']))) for k in ['play','fire']])
-if 'D2' in runs:
+if 'D3' in runs:
+ assert set(runs) in ({'D2','D3'},{'D2','D3','late'})
+ assert all([r for r in x['rows'] if r['stage']<7]==[r for r in base[k]['rows'] if r['stage']<7] for k,x in runs['D3'].items())
+ out={name:out[name] for name in sorted(runs)}
+ if 'late' in runs:
+  assert all([r for r in x['rows'] if r['stage']<13]==[r for r in runs['D3'][k]['rows'] if r['stage']<13] for k,x in runs['late'].items())
+ for name,d in runs.items():
+  rows=[r for x in d.values() for r in x['rows']]
+  archive=[r for r in rows if r['stage']==10]
+  meeting=[r for r in rows if r['stage']==7]
+  assert all(r['broken']<=r['seals'] for r in archive)
+  out[name]['events']=dict(seals=sum(r['seals'] for r in archive),broken=sum(r['broken'] for r in archive),
+   reward=sum(r['broken']>=3 for r in archive),archiveFights=len(archive),
+   penalty=sum(r.get('penalty',0)>0 for r in meeting),meetingFights=len(meeting),
+   reaction=coverage(d.values())['h:B'],unique=sum(v[2]>0 for v in coverage(d.values()).values()),
+   byStage=[median(r['turns'] for r in rows if r['stage']==i and not r['attempt']) for i in range(1,16)])
+ delta=[time(x)-time(base[k]) for k,x in runs['D3'].items() if x['won'] and base[k]['won']]
+ out['D3']['slower']=sum(t>0 for t in delta)
+ out['D3']['same']=delta.count(0)
+elif 'D2' in runs:
  d=runs['D2']
  extra={}
  for name in ['mixed','D2']:

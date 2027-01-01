@@ -66,3 +66,17 @@ test('only third seal grants a free turn and sixth card',()=>{
   assert.equal(m.step(n,['end']).state.rest,false)
  }
 })
+
+test('D3 harder seals retain a visible solution in both phases',()=>{
+ assert.deepEqual(limits({boss:81},true),{phase:1,damage:12,shield:8,team:2})
+ assert.deepEqual(limits({boss:80},true),{phase:2,damage:16,shield:11,team:3})
+ for(let seed=1;seed<=50;seed++){
+  const m=archivist(seed,true,true),base=setup(2,seed%2?80:110)
+  const {seal,proof}=select(base,seed,null,true)
+  let s=m.start(base)
+  assert.equal(s.seal.need,limits(base.heroes,true)[seal.kind])
+  for(const move of proof)s=m.step(s,move).state
+  assert.equal(s.broken,1)
+  assert.equal(s.seal,null)
+ }
+})

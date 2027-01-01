@@ -179,7 +179,7 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
    a.energy+=refund;count.refunds+=refund
   }
   if(trace){
-   record(trace,n,k)
+   record(trace,n,k,last)
    for(const r of matches)if(active.includes(r.id)&&r.keys.length===2)pair(a,s.deck,r.keys,trace)
   }
   for(const id of active){

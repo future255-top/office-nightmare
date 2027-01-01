@@ -5,8 +5,9 @@ const owners=new Map(cards.map(c=>[c.key,c.heroId]))
 const shield=h=>h.team.reduce((n,t)=>n+t.shield,0)
 const ordinary=k=>!k.startsWith('!')
 const feasible=(s,key)=>basic.moves(s).filter(([k,t])=>k!==key&&t!==key)
-export function limits(h){
+export function limits(h,d3=false){
  const second=h.boss<81
+ if(d3)return {phase:second?2:1,damage:second?16:12,shield:second?11:8,team:second?3:2}
  return {phase:second?2:1,damage:second?10:8,shield:second?7:5,team:2}
 }
 function progress(seal,h){
@@ -39,8 +40,8 @@ function shuffle(items,seed){
  }
  return items
 }
-export function select(s,seed,previous){
- const h=s.heroes,l=limits(h)
+export function select(s,seed,previous,d3=false){
+ const h=s.heroes,l=limits(h,d3)
  if(l.phase===1&&h.turn%2!==0)return null
  const keys=[...new Set(basic.moves(s).map(([k])=>k).filter(ordinary))]
  if(keys.length<2)return null
@@ -57,10 +58,10 @@ export function select(s,seed,previous){
  }
  return null
 }
-export function archivist(seed,reward=true){
+export function archivist(seed,reward=true,d3=false){
  function start(s,broken=0,previous=null,rest=false){
   const next={...s,blocked:[],broken,rest,archiveBonus:false}
-  const picked=rest||s.outcome!=='active'?null:select(next,seed,previous)
+  const picked=rest||s.outcome!=='active'?null:select(next,seed,previous,d3)
   return {...next,seal:picked?.seal??null,marked:picked?.seal.key??null}
  }
  function intent(s){

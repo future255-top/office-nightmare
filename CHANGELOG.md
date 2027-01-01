@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B9.1f.5 · D3
+
+[D3 proti D2 a samostatný pilot záveru](docs/simulations/b8-campaign/D3.md). Všetky tri skupiny dokončili 336/336 ciest. Prešlo 179 testov. Klient bez zmeny. Záloha `backup/v2-before-d3-20de37cd`.
+
 ## 2027-01-01 · B9.1f.4 · D2
 
 [Päť úprav proti D a C3](docs/simulations/b8-campaign/D2.md). D2 dokončilo 336/336 ciest, medián 256 minút, 254 v pásme 4–6 hodín. Prešlo 98 testov. Klient bez zmeny. Záloha `backup/v2-before-d2-1e154af0`.
