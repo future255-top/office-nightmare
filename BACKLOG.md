@@ -376,7 +376,11 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Kontrola účinkov](docs/simulations/b8-campaign/B10_COVERAGE.md) · 286 testov prešlo, 336 meraných kampaní, 168 párov pri štyroch voliteľných opravách. Predvolené D5 a klient bez zmien. Záloha `backup/v2-before-b103-fc1c7cc9`.
 
 - [x] **B10.3** Cielené skúšky 85 kombinácií a 80 špecializácií, pokrytie počas kampane.
-- [ ] **B10.3a** Pred zapnutím opráv skontrolovať kombinácie s vyššími stupňami oslabenia, plošným útokom, posledným protokolom a obmedzením ruky.
+[Hraničné skúšky](docs/simulations/b8-campaign/B10_COVERAGE.md) · 300 testov prešlo. Schválené Nadčasy +3 % HP a +5 % sila. Záloha `backup/v2-before-b103a-b8038e37`.
+
+- [x] **B10.3a** Pred zapnutím opráv skontrolovať kombinácie s vyššími stupňami oslabenia, plošným útokom, posledným protokolom a obmedzením ruky.
+- [ ] **B10.4** Porovnať alternatívy Aegisa na rovnakom stupni a výmenu pri Keeperovi bez znalosti ďalšej karty.
+- [ ] **B11.1** Preniesť do enginu zmluvy a výpočet HP a sily útokov pre Hydru a Keepera. Bez zmeny vizuálu.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

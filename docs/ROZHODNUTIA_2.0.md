@@ -4,7 +4,7 @@
 
 ## 1. Obťažnosť
 
-Tri pracovné zmluvy. Home Office má oproti D5 o 10 % menej HP bossov a o 15 % slabšie zásahy, miernejšie rozhodovanie, väčšiu pomoc a regeneráciu. Pracovný deň vychádza z D5. Nadčasy pridajú 5 % HP a 10 % poškodenia, častejšie náročné útoky, rýchlejší tlak a slabšiu pomoc. Čísla overiť. Zmena po štarte výhradne v kuchynke, bezplatne. Po prehre sa nemení obťažnosť. Obsah a odmeny sú spoločné. Úspech za obťažnosť sa riadi najnižšou použitou úrovňou.
+Tri pracovné zmluvy. Home Office má oproti D5 o 10 % menej HP bossov a o 15 % slabšie zásahy, miernejšie rozhodovanie, väčšiu pomoc a regeneráciu. Pracovný deň vychádza z D5. Nadčasy podľa schváleného miernejšieho variantu Nadčasy 2 pridajú 3 % HP a 5 % poškodenia, častejšie náročné útoky, rýchlejší tlak a slabšiu pomoc. [Porovnanie v simulátore](simulations/b8-campaign/B10_DIFFICULTY.md). Overiť s hráčmi. Zmena po štarte výhradne v kuchynke, bezplatne. Po prehre sa nemení obťažnosť. Obsah a odmeny sú spoločné. Úspech za obťažnosť sa riadi najnižšou použitou úrovňou.
 
 ## 2. Uloženie
 

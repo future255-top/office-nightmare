@@ -49,3 +49,9 @@ for m in coverage revision; do
   diff "$w/$m.json" "$D/b10-$m.json"
 done
 ```
+
+## B10.3a · Hranice po schválení
+
+Výpadok systému pri poslednom bode energie zosilňuje Chybnú formulu o 2. Stupne I, II, III A a III B tak v cielenej skúške proti Auditorovi znižujú jednotlivý aj plošný zásah o 5, 6, 7 a 6. Ak základný model prijíma najviac 6 bodov oslabenia, posledný bod sa pri výpočte predpovede aj skutočného zásahu aplikuje na kladné sily pred rastom tlaku. Inbox má vlastnú hranicu 4. Hráč bez posledného bodu minutého Zhasnutím bonus nedostane. Overená zhoda avíza a vyhodnotenia aj zánik bonusu po útoku. Pre tieto skúšky používať obal s rewardPlan ako v campaign15.
+
+Pri Náhradnom termíne je prednosťou limit ďalšej ruky. Skúšky s limitom 5, 6 a 7 zachovajú všetkých deväť kariet a po štandardných piatich pridajú najviac jednu. Posledný protokol Architekta má oddelený systém. Kombinácia sa započíta ako dvojica na prerušenie a vráti energiu. Tento model nevyhodnocuje všetky osobitné bonusy, preto bežný bonus Výpadku netreba z tejto skúšky vyvodzovať. Pred zapojením do klienta rozhodnúť, ako sa majú prenášať medzi fázami. Štyri opravy zostávajú v režime revised kvôli reprodukcii D5.

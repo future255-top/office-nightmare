@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B10.3a · Hranice kombinácií a voľba Nadčasov
+
+[Hraničné skúšky](docs/simulations/b8-campaign/B10_COVERAGE.md) · 300 testov prešlo. Schválené Nadčasy +3 % HP a +5 % sila. Záloha `backup/v2-before-b103a-b8038e37`.
+
 ## 2027-01-01 · B10.3 · Kombinácie a špecializácie
 
 [Kontrola účinkov](docs/simulations/b8-campaign/B10_COVERAGE.md) · 286 testov prešlo, 336 meraných kampaní, 168 párov pri štyroch voliteľných opravách. Predvolené D5 a klient bez zmien. Záloha `backup/v2-before-b103-fc1c7cc9`.

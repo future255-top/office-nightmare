@@ -1,3 +1,4 @@
+import {setWeakBonus} from './b10-weak.mjs'
 import {makeArena} from '../k14-arena.mjs'
 import {dashboard} from '../b4/dashboard.mjs'
 import {settle,pair,record} from '../b7-mastery.mjs'
@@ -274,7 +275,7 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null,revis
     case 83:if(!revised&&seen.get('d').bash)hit(a,3);break
     case 84:
      if(!rawEnergy&&s.opening.weak){
-      if(revised)n.weakPower=(s.weakPower??3)+2
+      if(revised)setWeakBonus(n,s,b)
       else for(const j of single)shield(a.team[j],2)
      }
      break

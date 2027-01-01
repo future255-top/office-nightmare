@@ -1,3 +1,4 @@
+import {rewardPlan} from './b10-weak.mjs'
 import {temporary,advice,copyCost} from './d5.mjs'
 import {bossAt,required,storyEntry,line,storyAction,storyPlan} from './d4.mjs'
 import {meetingCost,latePressure} from './d3.mjs'
@@ -111,7 +112,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  if(mode){
   const raw=m
   const adjust=s=>plan=>{
-   const changed=storyPlan(s,actor?actor.change(s,plan):plan)
+   const changed=storyPlan(s,rewardPlan(s,actor?actor.change(s,plan):plan))
    const out=increase(p.d4?.shield&&stage===12?copyCost(s,changed):p.d3&&stage===7?meetingCost(s,changed,actor?.current?.id):changed,bonus(mode,stage,s.heroes.turn)+(p.d2?pressure(stage):0)+(stage===15&&p.boost&&s.heroes.turn>=4?p.boost:0)+(p.late?latePressure(stage,s.heroes.turn):0))
    return stage===2&&trial?.relief&&out?.forces?
     {...out,forces:out.forces.map(x=>Math.max(0,x-trial.relief))}:out
