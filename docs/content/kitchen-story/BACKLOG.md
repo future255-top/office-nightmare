@@ -23,3 +23,4 @@
 - [x] KS22 · Kontextový úvod s Hydrou
 - [x] KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou
 - [x] KS24 · Inbox, odovzdanie slova KS20 a učenie v C2
+- [x] KS25 · Pokročilé pravidlá a overené podmienky D2 až D5

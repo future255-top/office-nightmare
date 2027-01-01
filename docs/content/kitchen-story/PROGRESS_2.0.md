@@ -23,3 +23,4 @@
 - KS22 · Vstup a bod obnovy `3101dc4fae6f9553f81fc2d02a54f47c41842c00`. Cielené skúšky zvládnutia, odhaleného cieľa, preskočenia, nedostatku energie, nabitia a ulti.
 - KS23 · Vstup a bod obnovy `e2872b6c40c1b9090cb1973f7a522c28f4df50ab`. Overených sedem hraníc vrátane predvolene vypnutej výmeny, rozhodnutia bez odporúčania karty a potvrdeného prechodu.
 - KS24 · Vstup a bod obnovy `cd70d871922eaa5d5449e89212aad871134890a4`. Overené blokovanie počas príbehu a vstupu do kuchynky, osobný rozhovor, neprístupná III a potvrdený náhľad návratu.
+- KS25 · Vstup a bod obnovy `557f88405d99ca6d8bab53771b86cf0a56fa112a`. Kontrola dvoch vetiev pre 40 kariet, štyroch schopností a neprístupnej podpory.
