@@ -75,7 +75,7 @@ import {bossAt,unlockCards} from './campaign.mjs'
 import {defaultDeck} from './archive.mjs'
 import {fullHP} from './battle.mjs'
 import {documents} from './documents.mjs'
-import {unpack,pack} from './transfer.mjs'
+import {unpack,pack,importInto} from './transfer.mjs'
 
 const route=heroes.slice(3).map(h=>h.id)
 function b10(){
@@ -159,4 +159,41 @@ test('MP19 · real B10 → KS9, 4 visits, all attachments and resume',async()=>{
  assert.equal((await state()).phase,'room')
  assert.equal((await state()).bonuses.length,2)
  assert.deepEqual((await db.read()).profile,root.profile)
+})
+import * as B from './.inputs/bd/dialogue.mjs'
+import {bosses as dialogueBosses} from './.inputs/bd/roster.mjs'
+import {bosses} from './catalog.mjs'
+import {dialogueId} from './contracts.mjs'
+import {bd9,beginDialogue,advanceDialogue,dialogueStep} from './bd9.mjs'
+test('MP20 · original BD9, frame replay, memory across retry and v21 RNG isolation',async()=>{
+ assert.deepEqual(bosses.map(x=>dialogueId(x.id)),dialogueBosses)
+ const s=fromPath(opening()),bridge={...codecs,...bd9(B)}
+ s.dialogue=beginDialogue(B,s,{seed:184})
+ const db=memory(install(empty(),1,s,bridge))
+ const battleId=s.dialogue.saved.config.battleId
+ const f={battleId,turn:1,seq:1,alive:s.team,phase:1,events:[{type:'open'}]}
+ const c={slot:1,run:s.run,id:'frame1',time:1,confirmed:true,expected:0}
+ const first=await dialogueStep(db,c,f,B,bridge)
+ assert.ok(first.output.length>0)
+ const root=await db.read()
+ const copy=memory() 
+ await importInto(copy,0,pack(root),bridge)
+ assert.ok((await dialogueStep(copy,c,f,B,bridge)).duplicate)
+ const quiet=await dialogueStep(copy,{...c,id:'again',expected:1},f,B,bridge)
+ assert.deepEqual(quiet.output,[])
+ const after=await copy.read(),current=after.slots[0].current
+ assert.deepEqual(current.battle,s.battle)
+ assert.deepEqual(after.profile,root.profile)
+ assert.deepEqual(current.dialogue.last,first.output)
+ assert.deepEqual(current.dialogue.saved,root.slots[0].current.dialogue.saved)
+ assert.throws(()=>advanceDialogue(B,current,{...f,turn:2}))
+ const old=current.dialogue
+ advanceDialogue(B,current,{...f,seq:2,turn:2,events:[],outcome:'loss',alive:[]})
+ current.battle.id='retry'
+ const retry=beginDialogue(B,current,{seed:185,attempt:2},old)
+ assert.deepEqual(retry.saved.initial,old.saved.state.memory)
+ assert.ok(retry.saved.initial.length>0)
+ const damaged=structuredClone(retry)
+ damaged.saved.state.seq=90
+ assert.throws(()=>bridge.dialogue(damaged,current))
 })

@@ -21,3 +21,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP17 · Štyri rozsahy záloh, validácia a čítanie v21
 - [x] MP18 · Poradie a jednorazové spracovanie udalostí
 - [x] MP19 · Integrácia KS9 so štyrmi návštevami a trasou B10
+- [x] MP20 · História BD9, potlačenie opakovania a nezávislé RNG
