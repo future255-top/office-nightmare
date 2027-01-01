@@ -30,3 +30,4 @@
 - [x] **BD28** Párované súboje na troch obťažnostiach
 - [x] **BD29** Odovzdanie auditu a integračná kontrola
 - [x] **BD30** Mapa potvrdených stavov klienta D5
+- [x] **BD31** Adaptér potvrdených krokov klienta

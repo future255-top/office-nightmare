@@ -16,3 +16,9 @@ Zdroj [d8b87ad0](https://github.com/future255-top/office-nightmare/tree/d8b87ad0
 | `inbox-opening` | po `confirmInbox` je uložená zostava a výbava, `inboxEntry` odvodí `battle,announcement` | `run.s` stále patrí Keeperovi. V tejto revízii chýba potvrdený bojový krok Inboxu. Jeho modelové útoky sa neposielajú do klientského mostíka. |
 
 BD18 očakáva normovaný tím a potvrdenú dávku. Do dialógovej snímky nikdy neposielať zásobu, ruku ani RNG. Identifikátor udalosti prideľuje hostiteľ po úspešnom zápise. V klientovi samostatný verejný denník potvrdených krokov zatiaľ chýba.
+
+## BD31 · Hranica zápisu
+
+`clientConfig(p,ctx,{profile,draws,seed,timing})` vyžaduje začatú kampaň a pri prvom Keeperovi aj voľbu úvodnej ruky. `clientBridge` prijíma `kind:'start'` so zhodným počiatočným stavom alebo `kind:'action'` s pôvodným `frame`. Obe vyžadujú `source:'commit', written:true, battleId, seq, ctx, prior, current`. Potvrdenie vydáva dôveryhodný hostiteľ až po zápise. Adaptér kontroluje zhodu vstupu a výsledku so stavom kampane. Nezastupuje transakciu úložiska. Po remíze zvýšiť `draws` pred ďalším vstupom.
+
+Výstup `facts` zahŕňa aj čiastočné blokovanie, zmenu cieľa, pasívne liečenie a odložený výsledok. Tieto pozorovania samy nespúšťajú tvrdenie o plnom bloku či osobnom vyliečení. Do mostíka vstupuje len `packet`. Hra doplní pred každým `next` čerstvé hodnoty `view` a pri odchode zo scény zavolá `skip`.

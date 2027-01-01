@@ -30,3 +30,4 @@
 - **BD28** 12 504 behov na 3 126 vstupoch, zvlášť 504 prirodzených ciest s 8 719 pokusmi. Nadčasy podľa extra2.
 - **BD29** HANDOFF_3.md a reprodukcia dávok. Zhodných 7 agregátov, zhodné odtlačky oboch mostíkov, 45 základných položiek a 35 obmien doložených meraním.
 - **BD30** Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
+- **BD31** Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.

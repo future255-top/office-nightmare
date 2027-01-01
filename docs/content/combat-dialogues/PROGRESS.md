@@ -30,3 +30,4 @@
 - **BD28** Párované súboje na troch obťažnostiach · 5 úspešných testov.
 - **BD29** Odovzdanie auditu a integračná kontrola · 51 úspešných testov.
 - **BD30** Mapa potvrdených stavov klienta D5 · 13 úspešných testov.
+- **BD31** Adaptér potvrdených krokov klienta · 14 úspešných testov.

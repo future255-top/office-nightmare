@@ -30,3 +30,4 @@
 - **BD28** [Vstup](https://github.com/future255-top/office-nightmare/commit/661ae25ff3ea9a35a7f7f4bb1fefddeced31ba98) · 12 504 behov na 3 126 vstupoch, zvlášť 504 prirodzených ciest s 8 719 pokusmi. Nadčasy podľa extra2.
 - **BD29** [Vstup](https://github.com/future255-top/office-nightmare/commit/24edba8d00d1e013c3d2704456807eb2c1881d5c) · HANDOFF_3.md a reprodukcia dávok. Zhodných 7 agregátov, zhodné odtlačky oboch mostíkov, 45 základných položiek a 35 obmien doložených meraním.
 - **BD30** [Vstup](https://github.com/future255-top/office-nightmare/commit/3e47353d673adac900126a2bd5fc2f657616993c) · Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
+- **BD31** [Vstup](https://github.com/future255-top/office-nightmare/commit/64b6396aa0ac91f31d4c256703f50d5f6c4facba) · Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.
