@@ -4,9 +4,34 @@
 
 Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Kliknutie na názov otvorí príslušnú scénu. Číslo vľavo označuje časť filmu. Číslo v názve stretnutia označuje poradie bossa.
 
-**Stav**
+**Aktuálna výroba od 1. 1. 2027** sa riadi [registrom scén](8A_REGISTER_SCEN.md). Všetky filmy vrátane oboch prológov pripravujeme nanovo. Pôvodný V4 R4 zostáva záväznou predlohou vzhľadu hrdinov. Pôvodné tabuľky, pokyny na zachovanie strihu a nasadenie v21.0 nižšie dokumentujú staršiu verziu s desiatimi stretnutiami. Pre novú verziu platí 15 bossov, štyri kuchynky a [aktuálne rozhodnutia o závere](ROZHODNUTIA_2.0.md).
+
+**Historický stav**
 
 Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#záznam-03--excel-hydra-r2). [Vydanie 21.0](PWA_V21.md) obsahuje aj časť 04 pred bojom a po ňom, [schválené prechody](#návrh-prechodov-v-kampani) a sedem [predstavení](#predstavenie-zachránenej-postavy). Nové zábery a poradie po prvej voľbe čakajú na posúdenie v hre. Časti 05 až 19 zostávajú v pláne.
+
+## Príprava na boj
+
+**Jeden spoločný predbojový film na bossa. V kampani je 15 nástupov.** Nevyrábať verzie podľa výberu, poradia ani počtu dostupných hrdinov. Ani posledný záber sa nevyrába pre jednotlivé trojice.
+
+Každá scéna, po ktorej bezprostredne nasleduje hrateľný súboj, sa skončí viditeľnou prípravou na stret. Posledná replika má dozvuk v pohybe. Hrdinovia sa obrátia k hrozbe, zaujmú postoj alebo pripravia schopnosť. Boss odpovie pohybom. Prvý zásah a rozhodnutie o karte zostanú v hre.
+
+**Obsadenie filmu.** Bežný nástup vedú Chronos, Aegis a Ember. Spoločný film je rovnaký pre všetky hráčske zostavy. Pri štyroch povinných stretnutiach dostane pred bojom vlastný viditeľný moment aj príslušná hrdinka. Je súčasťou tej istej scény s pôvodnou trojicou. Ukázať, prečo je pri tomto stretnutí osobne dôležitá. Štyri postavy v príbehu neznamenajú štyri miesta na bojisku. V boji obsadí jedno z troch miest, ďalšie dve vyberá hráč. Nepriraďovať jej pevný bojový slot. Ostatné príbehové výstupy a skupinové scény tým zostávajú zachované.
+
+| Poradie boja | Boss | Povinná hrdinka | Návrh posledného detailu |
+|---|---|---|---|
+| 9 | Grand Auditor | Hex | Prst zastane pri prázdnom riadku na podpis. Hex zdvihne pohľad od knihy. |
+| 10 | KPI Devourer | Aurora | Aurora nastaví svetlo na spodný okraj výkazu a postaví sa pred graf. |
+| 12 | Replikátor | Nox | Nox stíchne uprostred pohybu. Ruka zostane na rukoväti dýky. |
+| 13 | Administrátor | Nexus | Nexus zdvihne palicu medzi oba konce spojenia. Zámok zostáva zatvorený. |
+
+Čísla označujú bossov v pätnásťbojovej kampani. Pri réžii použiť [príbehové stretnutia KS47](https://github.com/future255-top/office-nightmare/blob/152eb3c304656f6c4e713eedc37ee05de511c69c/docs/content/kitchen-story/witnesses.mjs) a [obsadenie D4](simulations/b8-campaign/d4.mjs). Neprezradiť použitie voliteľnej schopnosti ani výsledok zásahu.
+
+**Strih do hry.** Spoločný nástup ukončiť detailom bossa, očí, rekvizity alebo priestoru. Celé bojisko s rozostavením ukáže až hra podľa potvrdeného výberu. Zladiť smer pohľadu, svetlo, poškodenie miestnosti a pohyb bossa. Na zvuku nechať cez strih doznieť rovnaký ruch. Strihať pred zásahom. Pri integrácii preveriť nezmenenú aj úplne inú povolenú trojicu a povinnú hrdinku na každom z troch miest. Na všetky skúšky použiť ten istý film.
+
+Po siedmej záchrane zachovať výstupy ďalších postáv podľa scenára. Ak vystupujú pred bojom, ich dejový moment zaradiť pred záverečnú prípravu. Povinný výstup z KS47 (face) vložiť do spoločnej scény iba raz. Reakcie na použitie či nevyužitie schopnosti, karty a bojové hlášky patria do hry podľa skutočného priebehu.
+
+Pravidlo platí aj pri návrate zo scény do ďalšej fázy boja. Nevzťahuje sa na prechod do menu, voľby, kuchynky ani ďalšieho filmu. Prológ 01 končí titulom a menu. Pri Hydre patrí bojová príprava na koniec 03a po dialógu. Prechod 02 → 03a patrí medzi dva filmy. Príklady posledných záberov sú v [registri](8A_REGISTER_SCEN.md).
 
 ## Obraz, pohyb a zvuk
 

@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2027-01-01 · 8A · Prerábka príbehových scén
+
+Pre všetky filmy vrátane oboch prológov použiť [register scén](docs/8A_REGISTER_SCEN.md) a [pravidlo jedného nástupu na bossa](docs/8A_PLAN_SCEN.md#príprava-na-boj). Pri rozpore s pôvodným poradím 19 častí má prednosť register pre 15 bossov a štyri kuchynky. V4 R4 určuje vzhľad hrdinov. Hráčovu zostavu zobrazí až hra. Pri preberaní súhrnov oddeliť výrobu, schválenie a nasadenie.
+
 ## 2026-12-31 · Schválený plán kvality a vyváženia
 
 Hlavný vývoj pokračuje na `v2-3d`. Pri štarte pozri [stav](CURRENT_STATE.md), [roadmapu 2.0](ROADMAP_2.0.md), najnovší [checkpoint](PROGRESS_2.0.md) a [aktívny backlog](BACKLOG.md#aktuálny-plán). Nasadená základňa je [v21.0](docs/PWA_V21.md). Staršie dátované zápisy zachovávajú históriu. Pri rozpore s dohodou z 31. 12. majú pre ďalšiu prácu prednosť tieto rozhodnutia.

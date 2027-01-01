@@ -2,6 +2,8 @@
 
 **Blok 8A · Schválené 30. 12. 2026 · Obsahuje celý dej vrátane konca.**
 
+> **Prerábka od 1. 1. 2027.** Pre poradie pätnástich bojov, štyri kuchynky, bonusy a čísla filmov použiť [register scén](8A_REGISTER_SCEN.md). Priamy strih do súboja sa riadi [pravidlom spoločného nástupu](8A_PLAN_SCEN.md#príprava-na-boj). Pôvodné repliky nižšie zachovávame ako zdroj. Pri novšom schválenom závere platia [rozhodnutia kampane](ROZHODNUTIA_2.0.md).
+
 Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. Platí poradie scén, replík a odhalení uvedené nižšie. Pri prepísaných scénach platí najnovšie schválené znenie. Texty pri menách patria postavám, citované hlásenia patria na obrazovku. Dejové poznámky sú pre tvorcov.
 
 **Stav v hre.** [Prvý prológ V4 R4](../PROLOGUE_2.0.md) zostáva bez zmien. Druhý prológ [Prvá záchrana R4](8A_PLAN_SCEN.md#záznam-02--prvá-záchrana-r4) je schválený ako samostatný film a interaktívny náhľad. [Hrateľná verzia R2](../prologue-prototypes/story02/README.md) má ešte pôvodné repliky. Tento zápis je scenár celej plánovanej kampane. Nič z neho sa týmto krokom nezapína v hre.
@@ -38,7 +40,7 @@ Architekt je súčasť stroja, ktorá mala zachytiť sporné ľudské rozhodnuti
 
 V kryštáli človek nemôže ublížiť sebe ani druhým. Architekt je presvedčený, že siedmich ľudí zachránil. Hráč sa to dozvie až pri Colossovi. Prvou stopou je počítadlo po Hydre.
 
-Architekt sa dokáže naučiť bojovú taktiku a opraviť každý detail ilúzie. Keď výsledok spochybní jeho vlastný úsudok, zakaždým označí za chybu človeka. Slovo „nepredvídateľné“ preňho znamená „nesprávne“. Pri oboch dverách dostane možnosť svoj postup prehodnotiť. Chronos ju druhýkrát využije.
+Architekt bol človekom. Jeho minulosť neodhaľovať predčasne. V boji môže obmeniť reakciu, vlastné chyby si však neprizná ani si z nich nevytvára lepšiu stratégiu. Keď výsledok spochybní jeho vlastný úsudok, zakaždým označí za chybu človeka. Slovo „nepredvídateľné“ preňho znamená „nesprávne“. Pri oboch dverách dostane možnosť svoj postup prehodnotiť. Chronos ju druhýkrát využije.
 
 ## Kto môže byť v zábere
 
@@ -47,7 +49,7 @@ Architekt sa dokáže naučiť bojovú taktiku a opraviť každý detail ilúzie
 - Portréty pri výbere a herné oznámenie skutočnej záchrany sú súčasť rozhrania. Po Hydre sa odomkne zvolená postava. Ďalšie záchrany v plánovanej trase po výhrach 2 až 7 preskočia už zachránených. Text neurčuje ich menovité poradie. Scény ukazujú kľúč, pulz alebo otvorenú cestu bez prisúdenia novej repliky konkrétnemu zachránenému človeku.
 - Pred scénou **Opäť desiati** a pri každom pokračovaní overiť sedem rôznych zachránených identít v tejto kampani. Sú to Elixir, Oracle, Hex, Aurora, Volt, Nexus a Nox. Samotné číslo bossa, vybraný kryštál, počet členov zostavy či všetky postavy dostupné v prototype nestačia. Pri neúplnom alebo neznámom stave platí trojica a scény vyžadujúce plnú desiatku sa nespustia.
 - Stretnutia pred bojom, po ňom a medzi fázami sú príbehové scény. Zostavu do kartového boja vyberá hráč. Ak sa niekedy replika presunie priamo do boja, hovoriaci musí byť skutočne prítomný. Príbehová pomoc celej skupiny vo finále neurčuje kombináciu kariet ani konkrétne bojové animácie.
-- [Kuchynka](K2_9_KUCHYNKA.md) patrí iba za 3., 6. a 9. víťazstvo. Ostáva jediná herná voľba medzi uzdravením družiny a vylepšením jednej karty na II. Ostatné dilemy prežívajú postavy v deji. Prehratie, preskočenie ani obnovenie scény nesmie opakovať odmenu alebo záchranu.
+- V rozšírenej kampani sa [kuchynka](ROZHODNUTIA_2.0.md#6-kuchynka) otvára po 3., 6., 9. a 12. víťazstve. Vstupná scéna a voľná panoráma nadväzujú na tú istú miestnosť. Prehratie, preskočenie ani obnovenie scény nesmie opakovať odmenu alebo záchranu.
 - Pri 0 HP je postava vyradená z boja. Môže prežiť, zostať omráčená alebo zomrieť až po súboji. Ak ešte hovorí alebo koná, musí byť zrejmé, čo jej stav dovoľuje. [Návrhy pre všetkých desať bossov](8A_PLAN_SCEN.md#čo-sa-stane-po-porážke) nadväzujú na posledný obraz boja.
 
 ## Prológ č. 1

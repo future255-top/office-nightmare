@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · 8A · Príprava na boj
+
+[Režijné pravidlo](docs/8A_PLAN_SCEN.md#príprava-na-boj) pre všetky priame prechody do boja. Pôvodná trojica vedie spoločný nástup, štyri povinné hrdinky majú pred svojím bojom vlastný výstup. [Register scén](docs/8A_REGISTER_SCEN.md) zachováva 01–19 a pridáva podčasti, rozsah výroby, závislosti a formát súhrnu pre zadanie R5. Kontrola dokumentácie pokrýva 15 spoločných nástupov, obsadenie podľa D4 a KS47, štyri kuchynky, sedem predstavení a odkazy. Iba dokumentácia, film a klient ostávajú bez zmeny. Záloha `backup/v2-before-8a-ready-1f75805e`.
+
 ## 2027-01-01 · B11.9c · Piata záchrana a odmena
 
 [Query Architect](docs/B11_QUERY.md) · Ukladanie, opakovanie, remíza odrazom, piata záchrana a jedna voľba karty. Po návrate do kuchynky opätovne prejdené dva súboje bez dvojitej odmeny. Prešlo 183 testov kampane a Inboxu, tri pôvodné kontroly, oba katalógy a kontrola závislostí na troch zmluvách. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b119c-aaeaf197`.

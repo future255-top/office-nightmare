@@ -20,6 +20,8 @@ Temný dospelý polygonálny štýl 2.5D. Boss vzadu, trojica v popredí, stred 
 
 Pre každú miestnosť založiť spoločnú predlohu pre film a boj. Zapísať identifikátor miesta a scény, smer kamery, horizont, polohy okien, dverí, nábytku, svetiel, charakteristických predmetov a stav poškodenia pred udalosťou a po nej. Pri prechode z filmu porovnať posledný a prvý záber. Rozbitý predmet sa po strihu sám neopraví. Pri zodpovedajúcom pohľade je vľavo hrad a historické mesto, vpravo downtown s Eurovea Tower. Pri otočení kamery overiť výhľad podľa polohy miestnosti.
 
+Pri [príprave na boj](8A_PLAN_SCEN.md#príprava-na-boj) odlíšiť postavy príbehu od vybranej zostavy. Na prvom celku bojiska zobraziť tri skutočné postavy v poradí hráča. Pre každého bossa použiť jediný nástup podľa [registra](8A_REGISTER_SCEN.md). Nadviazať cez detail, smer pohybu a zvuk spoločný filmu a hre. Zostavu vykreslí až hra.
+
 ## Navrhované podbloky po schválení
 
 1. **V8.1 · Predloha a meranie.** Zálohovať aktuálnu verziu. Na Samsungu A36 na šírku zaznamenať rovnaký priebeh oboch bojov, rozlíšenie, FPS, najdlhšie snímky a prvé kúzlo. Pripraviť dve predlohy miestností a skontrolovať zhodu so scénami.
