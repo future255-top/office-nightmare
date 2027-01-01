@@ -23,3 +23,4 @@
 - [x] MP15 · Atómový zápis a ochrana potvrdených akcií
 - [x] MP16 · Náhľad straty a potvrdená obnova bezpečného bodu
 - [x] MP17 · Štyri rozsahy záloh, validácia a čítanie v21
+- [x] MP18 · Poradie a jednorazové spracovanie udalostí

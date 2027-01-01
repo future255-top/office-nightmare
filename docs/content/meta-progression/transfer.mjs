@@ -66,10 +66,11 @@ export function validateRoot(root,codecs={}){
  for(const [i,row] of root.slots.entries())if(row!==null){
    validateSlot(row,codecs)
    check(row.current.run===root.profile.slots[i])
-   const run=root.profile.runs.find(r=>r.id===row.current.run)
+   const projected=row.pending.length?codecs.pending?.(root,i+1):root.profile
+   const run=projected?.runs.find(r=>r.id===row.current.run)
    check(run&&row.current.chapter<=run.stage+1&&row.current.rescued.length<=run.stage)
-   if(!row.pending.length)check(run.difficulty===row.current.difficulty&&difficulties[run.lowest]===row.current.lowest)
-   else codecs.pending?.(root,i+1)
+   check(run.difficulty===row.current.difficulty&&difficulties[run.lowest]===row.current.lowest)
+
  }
  return root
 }
@@ -96,7 +97,7 @@ export function unpack(current,text,codecs={}){
    if(value===null){check(n===3&&!old&&stage===null);continue}
    validateSlot(value,codecs)
    const s=value.current
-   check(count(stage)&&stage<=15&&s.chapter<=stage+1)
+   check(count(stage)&&stage<=15&&(s.chapter<=stage+1||value.pending.length))
    if(old){
      check(old.current.run===s.run&&old.receipts.every((r,i)=>JSON.stringify(r)===JSON.stringify(value.receipts[i])),'DIVERGED')
      check(old.offset<=value.offset&&old.delivered.every((r,i)=>JSON.stringify(r)===JSON.stringify(value.delivered[i])))
