@@ -29,3 +29,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP23 · Desaťtisíc prechodov a meranie histórie
 - [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie
 - [x] MP25 · Izolovaná zostava s kontrolou 198 vstupov Git a skúškou načítania modulov
+- [x] MP26 · Strojová mapa ID vrátane výmeny modelov 10 a 11 a odmenových kombinácií 56–85
