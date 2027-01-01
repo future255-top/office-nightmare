@@ -114,13 +114,19 @@ export function unpack(current,text,codecs={}){
          check(proof.id===id&&proof.hash===digest(JSON.stringify(event)),'LOST_EVENT')
        }else check(JSON.stringify(msg)===JSON.stringify(value.pending[msg.seq-value.offset-1]),'LOST_EVENT')
      }
-     if(old.receipts.length===value.receipts.length)check(JSON.stringify(old.current)===JSON.stringify(s),'CONFLICT')
+     if(old.receipts.length===value.receipts.length){
+       for(const field of ['current','opening','previous','kitchen','updated'])
+         check(JSON.stringify(old[field])===JSON.stringify(value[field]),'CONFLICT')
+       check(old.offset+old.pending.length===value.offset+value.pending.length,'QUEUE_CONFLICT')
+     }
+     check(s.playedMs>=old.current.playedMs,'CLOCK_ROLLBACK')
    }
    next.slots[slot-1]=value
    if(d.scope==='full')check(next.profile.runs.find(r=>r.id===s.run)?.stage===stage,'STAGE')
    if(d.scope!=='full'){
      check(!value.pending.length,'DRAIN_FIRST')
      const run=next.profile.runs.find(r=>r.id===s.run)
+     if(run)check(run.stage<=stage&&run.lowest>=difficulties.indexOf(s.lowest),'OLDER_CAMPAIGN')
      if(!run||run.stage!==stage||run.difficulty!==s.difficulty||difficulties[run.lowest]!==s.lowest){
        next.profile=commit(next.profile,{type:'attach',mode:'campaign',slot,run:s.run,stage,
          key:'attach/'+slot+'/'+current.revision+'/'+envelope.check,difficulty:s.difficulty,lowest:s.lowest}).profile
