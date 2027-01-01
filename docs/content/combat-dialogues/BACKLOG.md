@@ -27,3 +27,4 @@
 - [x] **BD25** Osem štýlov a tri intenzity reakcie
 - [x] **BD26** Potvrdené mechaniky a odmenové dvojice
 - [x] **BD27** Rozostupy hlasov a ticho v dlhom súboji
+- [x] **BD28** Párované súboje na troch obťažnostiach

@@ -27,3 +27,4 @@
 - **BD25** Porovnanie D5 a troch úprav na 1 680 vstupoch, spolu 6 720 izolovaných súbojov.
 - **BD26** Voliteľný adaptér overuje všetkých 30 receptov a zachováva pôvodné ID replík. Kontrola BD18 zopakovala 384 rámcov a 144 obnovení.
 - **BD27** Porovnanie BD18, rozšírenej rezervy a troch časovaní na 5 817 pároch. Adaptívny režim mal 61 rozhovorov v 4 414 bežných pokusoch.
+- **BD28** 12 504 behov na 3 126 vstupoch, zvlášť 504 prirodzených ciest s 8 719 pokusmi. Nadčasy podľa extra2.

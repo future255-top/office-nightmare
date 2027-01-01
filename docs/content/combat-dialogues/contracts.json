@@ -1,0 +1,2771 @@
+{
+ "commonRouteBoss": 1026,
+ "data": {
+  "home": {
+   "hp": 90,
+   "force": 85,
+   "campaigns": 168,
+   "cleared": 168,
+   "natural": {
+    "n": 2562,
+    "wins": 2520,
+    "limits": 0,
+    "retries": 42,
+    "turns": 20401
+   },
+   "naturalByBoss": {
+    "hydra": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 882
+    },
+    "keeper": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1263
+    },
+    "inbox": {
+     "n": 171,
+     "wins": 168,
+     "limits": 0,
+     "retries": 3,
+     "turns": 1353
+    },
+    "dashboard": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1321
+    },
+    "query": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1168
+    },
+    "sas": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1164
+    },
+    "meeting": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1059
+    },
+    "firewall": {
+     "n": 169,
+     "wins": 168,
+     "limits": 0,
+     "retries": 1,
+     "turns": 1602
+    },
+    "auditor": {
+     "n": 170,
+     "wins": 168,
+     "limits": 0,
+     "retries": 2,
+     "turns": 1267
+    },
+    "kpi": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1491
+    },
+    "archivist": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1153
+    },
+    "replica": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1172
+    },
+    "admin": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 2245
+    },
+    "hallucination": {
+     "n": 186,
+     "wins": 168,
+     "limits": 0,
+     "retries": 18,
+     "turns": 1284
+    },
+    "architect": {
+     "n": 186,
+     "wins": 168,
+     "limits": 0,
+     "retries": 18,
+     "turns": 1977
+    }
+   },
+   "all": {
+    "D5": {
+     "n": 1050,
+     "wins": 1032,
+     "limits": 0,
+     "turns": 8194,
+     "changedRolls": 0,
+     "ult": 1050,
+     "pairs": 913,
+     "sequencesChanged": 0,
+     "gained": 0,
+     "lost": 0
+    },
+    "voice": {
+     "n": 1050,
+     "wins": 1034,
+     "limits": 0,
+     "turns": 8198,
+     "changedRolls": 159,
+     "ult": 1050,
+     "pairs": 923,
+     "sequencesChanged": 137,
+     "gained": 2,
+     "lost": 0
+    },
+    "react": {
+     "n": 1050,
+     "wins": 1034,
+     "limits": 0,
+     "turns": 8184,
+     "changedRolls": 195,
+     "ult": 1050,
+     "pairs": 925,
+     "sequencesChanged": 160,
+     "gained": 2,
+     "lost": 0
+    },
+    "strong": {
+     "n": 1050,
+     "wins": 1032,
+     "limits": 0,
+     "turns": 8192,
+     "changedRolls": 244,
+     "ult": 1050,
+     "pairs": 910,
+     "sequencesChanged": 197,
+     "gained": 2,
+     "lost": 2
+    }
+   },
+   "byBoss": {
+    "hydra": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 336,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 336,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 336,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 336,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "keeper": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "inbox": {
+     "D5": {
+      "n": 70,
+      "wins": 67,
+      "limits": 0,
+      "turns": 525,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 25,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 67,
+      "limits": 0,
+      "turns": 525,
+      "changedRolls": 1,
+      "ult": 70,
+      "pairs": 25,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 67,
+      "limits": 0,
+      "turns": 525,
+      "changedRolls": 1,
+      "ult": 70,
+      "pairs": 25,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 67,
+      "limits": 0,
+      "turns": 525,
+      "changedRolls": 2,
+      "ult": 70,
+      "pairs": 25,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "dashboard": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 546,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 546,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 546,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 546,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "query": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 54,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 11,
+      "ult": 70,
+      "pairs": 55,
+      "sequencesChanged": 9,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 11,
+      "ult": 70,
+      "pairs": 55,
+      "sequencesChanged": 9,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 492,
+      "changedRolls": 11,
+      "ult": 70,
+      "pairs": 55,
+      "sequencesChanged": 9,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "sas": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 493,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 18,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 495,
+      "changedRolls": 24,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 24,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "meeting": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 446,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 17,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 446,
+      "changedRolls": 4,
+      "ult": 70,
+      "pairs": 17,
+      "sequencesChanged": 4,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 446,
+      "changedRolls": 6,
+      "ult": 70,
+      "pairs": 17,
+      "sequencesChanged": 4,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 446,
+      "changedRolls": 8,
+      "ult": 70,
+      "pairs": 17,
+      "sequencesChanged": 6,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "firewall": {
+     "D5": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 664,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 103,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 667,
+      "changedRolls": 30,
+      "ult": 70,
+      "pairs": 109,
+      "sequencesChanged": 21,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 650,
+      "changedRolls": 45,
+      "ult": 70,
+      "pairs": 116,
+      "sequencesChanged": 34,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 651,
+      "changedRolls": 47,
+      "ult": 70,
+      "pairs": 116,
+      "sequencesChanged": 34,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "auditor": {
+     "D5": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 517,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 86,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 517,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 86,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 517,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 86,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 69,
+      "limits": 0,
+      "turns": 517,
+      "changedRolls": 8,
+      "ult": 70,
+      "pairs": 83,
+      "sequencesChanged": 7,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "kpi": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 612,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 125,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 609,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 126,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 611,
+      "changedRolls": 18,
+      "ult": 70,
+      "pairs": 123,
+      "sequencesChanged": 15,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 612,
+      "changedRolls": 24,
+      "ult": 70,
+      "pairs": 123,
+      "sequencesChanged": 21,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "archivist": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 455,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 43,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 457,
+      "changedRolls": 20,
+      "ult": 70,
+      "pairs": 46,
+      "sequencesChanged": 18,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 457,
+      "changedRolls": 24,
+      "ult": 70,
+      "pairs": 43,
+      "sequencesChanged": 19,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 457,
+      "changedRolls": 24,
+      "ult": 70,
+      "pairs": 43,
+      "sequencesChanged": 19,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "replica": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 30,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 489,
+      "changedRolls": 20,
+      "ult": 70,
+      "pairs": 37,
+      "sequencesChanged": 20,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 489,
+      "changedRolls": 32,
+      "ult": 70,
+      "pairs": 36,
+      "sequencesChanged": 31,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 488,
+      "changedRolls": 35,
+      "ult": 70,
+      "pairs": 36,
+      "sequencesChanged": 34,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "admin": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 936,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 261,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 944,
+      "changedRolls": 31,
+      "ult": 70,
+      "pairs": 258,
+      "sequencesChanged": 23,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 945,
+      "changedRolls": 30,
+      "ult": 70,
+      "pairs": 260,
+      "sequencesChanged": 20,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 951,
+      "changedRolls": 44,
+      "ult": 70,
+      "pairs": 249,
+      "sequencesChanged": 26,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "hallucination": {
+     "D5": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 483,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 483,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 483,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 63,
+      "limits": 0,
+      "turns": 483,
+      "changedRolls": 3,
+      "ult": 70,
+      "pairs": 48,
+      "sequencesChanged": 3,
+      "gained": 0,
+      "lost": 2
+     }
+    },
+    "architect": {
+     "D5": {
+      "n": 70,
+      "wins": 62,
+      "limits": 0,
+      "turns": 701,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 66,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 701,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 65,
+      "sequencesChanged": 14,
+      "gained": 2,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 701,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 65,
+      "sequencesChanged": 14,
+      "gained": 2,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 701,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 65,
+      "sequencesChanged": 14,
+      "gained": 2,
+      "lost": 0
+     }
+    }
+   }
+  },
+  "day": {
+   "hp": 100,
+   "force": 100,
+   "campaigns": 168,
+   "cleared": 168,
+   "natural": {
+    "n": 2906,
+    "wins": 2520,
+    "limits": 1,
+    "retries": 386,
+    "turns": 27914
+   },
+   "naturalByBoss": {
+    "hydra": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 952
+    },
+    "keeper": {
+     "n": 218,
+     "wins": 168,
+     "limits": 0,
+     "retries": 50,
+     "turns": 2126
+    },
+    "inbox": {
+     "n": 219,
+     "wins": 168,
+     "limits": 0,
+     "retries": 51,
+     "turns": 2600
+    },
+    "dashboard": {
+     "n": 177,
+     "wins": 168,
+     "limits": 0,
+     "retries": 9,
+     "turns": 1557
+    },
+    "query": {
+     "n": 181,
+     "wins": 168,
+     "limits": 0,
+     "retries": 13,
+     "turns": 1463
+    },
+    "sas": {
+     "n": 175,
+     "wins": 168,
+     "limits": 0,
+     "retries": 7,
+     "turns": 1454
+    },
+    "meeting": {
+     "n": 175,
+     "wins": 168,
+     "limits": 0,
+     "retries": 7,
+     "turns": 1239
+    },
+    "firewall": {
+     "n": 198,
+     "wins": 168,
+     "limits": 0,
+     "retries": 30,
+     "turns": 2172
+    },
+    "auditor": {
+     "n": 203,
+     "wins": 168,
+     "limits": 0,
+     "retries": 35,
+     "turns": 1814
+    },
+    "kpi": {
+     "n": 184,
+     "wins": 168,
+     "limits": 0,
+     "retries": 16,
+     "turns": 2268
+    },
+    "archivist": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1288
+    },
+    "replica": {
+     "n": 179,
+     "wins": 168,
+     "limits": 0,
+     "retries": 11,
+     "turns": 1535
+    },
+    "admin": {
+     "n": 193,
+     "wins": 168,
+     "limits": 0,
+     "retries": 25,
+     "turns": 2394
+    },
+    "hallucination": {
+     "n": 214,
+     "wins": 168,
+     "limits": 0,
+     "retries": 46,
+     "turns": 1756
+    },
+    "architect": {
+     "n": 254,
+     "wins": 168,
+     "limits": 1,
+     "retries": 86,
+     "turns": 3296
+    }
+   },
+   "all": {
+    "D5": {
+     "n": 1050,
+     "wins": 884,
+     "limits": 0,
+     "turns": 9561,
+     "changedRolls": 0,
+     "ult": 1050,
+     "pairs": 1057,
+     "sequencesChanged": 0,
+     "gained": 0,
+     "lost": 0
+    },
+    "voice": {
+     "n": 1050,
+     "wins": 901,
+     "limits": 0,
+     "turns": 9537,
+     "changedRolls": 201,
+     "ult": 1050,
+     "pairs": 1041,
+     "sequencesChanged": 183,
+     "gained": 28,
+     "lost": 11
+    },
+    "react": {
+     "n": 1050,
+     "wins": 900,
+     "limits": 0,
+     "turns": 9528,
+     "changedRolls": 228,
+     "ult": 1050,
+     "pairs": 1032,
+     "sequencesChanged": 199,
+     "gained": 27,
+     "lost": 11
+    },
+    "strong": {
+     "n": 1050,
+     "wins": 897,
+     "limits": 0,
+     "turns": 9536,
+     "changedRolls": 275,
+     "ult": 1050,
+     "pairs": 1039,
+     "sequencesChanged": 230,
+     "gained": 27,
+     "lost": 14
+    }
+   },
+   "byBoss": {
+    "hydra": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 378,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 378,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 378,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 378,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "keeper": {
+     "D5": {
+      "n": 70,
+      "wins": 47,
+      "limits": 0,
+      "turns": 594,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 30,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 57,
+      "limits": 0,
+      "turns": 626,
+      "changedRolls": 28,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 28,
+      "gained": 10,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 57,
+      "limits": 0,
+      "turns": 626,
+      "changedRolls": 28,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 28,
+      "gained": 10,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 57,
+      "limits": 0,
+      "turns": 626,
+      "changedRolls": 28,
+      "ult": 70,
+      "pairs": 22,
+      "sequencesChanged": 28,
+      "gained": 10,
+      "lost": 0
+     }
+    },
+    "inbox": {
+     "D5": {
+      "n": 70,
+      "wins": 46,
+      "limits": 0,
+      "turns": 730,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 30,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 46,
+      "limits": 0,
+      "turns": 730,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 30,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 46,
+      "limits": 0,
+      "turns": 730,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 30,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 45,
+      "limits": 0,
+      "turns": 727,
+      "changedRolls": 5,
+      "ult": 70,
+      "pairs": 30,
+      "sequencesChanged": 5,
+      "gained": 0,
+      "lost": 1
+     }
+    },
+    "dashboard": {
+     "D5": {
+      "n": 70,
+      "wins": 61,
+      "limits": 0,
+      "turns": 628,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 21,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 617,
+      "changedRolls": 27,
+      "ult": 70,
+      "pairs": 29,
+      "sequencesChanged": 27,
+      "gained": 9,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 617,
+      "changedRolls": 29,
+      "ult": 70,
+      "pairs": 29,
+      "sequencesChanged": 27,
+      "gained": 9,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 617,
+      "changedRolls": 29,
+      "ult": 70,
+      "pairs": 29,
+      "sequencesChanged": 27,
+      "gained": 9,
+      "lost": 0
+     }
+    },
+    "query": {
+     "D5": {
+      "n": 70,
+      "wins": 61,
+      "limits": 0,
+      "turns": 592,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 61,
+      "limits": 0,
+      "turns": 594,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 56,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 61,
+      "limits": 0,
+      "turns": 596,
+      "changedRolls": 16,
+      "ult": 70,
+      "pairs": 55,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 61,
+      "limits": 0,
+      "turns": 596,
+      "changedRolls": 16,
+      "ult": 70,
+      "pairs": 55,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "sas": {
+     "D5": {
+      "n": 70,
+      "wins": 63,
+      "limits": 0,
+      "turns": 589,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 45,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 63,
+      "limits": 0,
+      "turns": 589,
+      "changedRolls": 2,
+      "ult": 70,
+      "pairs": 45,
+      "sequencesChanged": 1,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 63,
+      "limits": 0,
+      "turns": 589,
+      "changedRolls": 2,
+      "ult": 70,
+      "pairs": 45,
+      "sequencesChanged": 1,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 63,
+      "limits": 0,
+      "turns": 589,
+      "changedRolls": 3,
+      "ult": 70,
+      "pairs": 46,
+      "sequencesChanged": 1,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "meeting": {
+     "D5": {
+      "n": 70,
+      "wins": 63,
+      "limits": 0,
+      "turns": 497,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 11,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 55,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 8
+     },
+     "react": {
+      "n": 70,
+      "wins": 55,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 8
+     },
+     "strong": {
+      "n": 70,
+      "wins": 55,
+      "limits": 0,
+      "turns": 494,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 14,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 8
+     }
+    },
+    "firewall": {
+     "D5": {
+      "n": 70,
+      "wins": 61,
+      "limits": 0,
+      "turns": 757,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 103,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 755,
+      "changedRolls": 25,
+      "ult": 70,
+      "pairs": 100,
+      "sequencesChanged": 17,
+      "gained": 3,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 744,
+      "changedRolls": 36,
+      "ult": 70,
+      "pairs": 96,
+      "sequencesChanged": 24,
+      "gained": 3,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 757,
+      "changedRolls": 42,
+      "ult": 70,
+      "pairs": 89,
+      "sequencesChanged": 27,
+      "gained": 3,
+      "lost": 0
+     }
+    },
+    "auditor": {
+     "D5": {
+      "n": 70,
+      "wins": 59,
+      "limits": 0,
+      "turns": 610,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 99,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 58,
+      "limits": 0,
+      "turns": 611,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 92,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 1
+     },
+     "react": {
+      "n": 70,
+      "wins": 58,
+      "limits": 0,
+      "turns": 611,
+      "changedRolls": 11,
+      "ult": 70,
+      "pairs": 96,
+      "sequencesChanged": 11,
+      "gained": 0,
+      "lost": 1
+     },
+     "strong": {
+      "n": 70,
+      "wins": 57,
+      "limits": 0,
+      "turns": 611,
+      "changedRolls": 16,
+      "ult": 70,
+      "pairs": 95,
+      "sequencesChanged": 15,
+      "gained": 0,
+      "lost": 2
+     }
+    },
+    "kpi": {
+     "D5": {
+      "n": 70,
+      "wins": 64,
+      "limits": 0,
+      "turns": 815,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 145,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 66,
+      "limits": 0,
+      "turns": 795,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 137,
+      "sequencesChanged": 14,
+      "gained": 2,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 66,
+      "limits": 0,
+      "turns": 794,
+      "changedRolls": 19,
+      "ult": 70,
+      "pairs": 136,
+      "sequencesChanged": 19,
+      "gained": 2,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 66,
+      "limits": 0,
+      "turns": 798,
+      "changedRolls": 31,
+      "ult": 70,
+      "pairs": 143,
+      "sequencesChanged": 23,
+      "gained": 2,
+      "lost": 0
+     }
+    },
+    "archivist": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 531,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 50,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 526,
+      "changedRolls": 17,
+      "ult": 70,
+      "pairs": 49,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 528,
+      "changedRolls": 19,
+      "ult": 70,
+      "pairs": 47,
+      "sequencesChanged": 16,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 528,
+      "changedRolls": 22,
+      "ult": 70,
+      "pairs": 47,
+      "sequencesChanged": 19,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "replica": {
+     "D5": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 592,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 96,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 591,
+      "changedRolls": 2,
+      "ult": 70,
+      "pairs": 97,
+      "sequencesChanged": 1,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 592,
+      "changedRolls": 8,
+      "ult": 70,
+      "pairs": 98,
+      "sequencesChanged": 6,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 65,
+      "limits": 0,
+      "turns": 590,
+      "changedRolls": 10,
+      "ult": 70,
+      "pairs": 100,
+      "sequencesChanged": 8,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "admin": {
+     "D5": {
+      "n": 70,
+      "wins": 59,
+      "limits": 0,
+      "turns": 827,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 249,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 59,
+      "limits": 0,
+      "turns": 803,
+      "changedRolls": 24,
+      "ult": 70,
+      "pairs": 242,
+      "sequencesChanged": 19,
+      "gained": 2,
+      "lost": 2
+     },
+     "react": {
+      "n": 70,
+      "wins": 59,
+      "limits": 0,
+      "turns": 803,
+      "changedRolls": 28,
+      "ult": 70,
+      "pairs": 238,
+      "sequencesChanged": 21,
+      "gained": 2,
+      "lost": 2
+     },
+     "strong": {
+      "n": 70,
+      "wins": 59,
+      "limits": 0,
+      "turns": 800,
+      "changedRolls": 40,
+      "ult": 70,
+      "pairs": 243,
+      "sequencesChanged": 30,
+      "gained": 2,
+      "lost": 2
+     }
+    },
+    "hallucination": {
+     "D5": {
+      "n": 70,
+      "wins": 52,
+      "limits": 0,
+      "turns": 575,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 55,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 54,
+      "limits": 0,
+      "turns": 578,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 56,
+      "sequencesChanged": 14,
+      "gained": 2,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 53,
+      "limits": 0,
+      "turns": 578,
+      "changedRolls": 13,
+      "ult": 70,
+      "pairs": 54,
+      "sequencesChanged": 13,
+      "gained": 1,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 52,
+      "limits": 0,
+      "turns": 577,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 54,
+      "sequencesChanged": 14,
+      "gained": 1,
+      "lost": 1
+     }
+    },
+    "architect": {
+     "D5": {
+      "n": 70,
+      "wins": 43,
+      "limits": 0,
+      "turns": 846,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 74,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 43,
+      "limits": 0,
+      "turns": 850,
+      "changedRolls": 6,
+      "ult": 70,
+      "pairs": 72,
+      "sequencesChanged": 6,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 43,
+      "limits": 0,
+      "turns": 848,
+      "changedRolls": 5,
+      "ult": 70,
+      "pairs": 72,
+      "sequencesChanged": 5,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 43,
+      "limits": 0,
+      "turns": 848,
+      "changedRolls": 5,
+      "ult": 70,
+      "pairs": 72,
+      "sequencesChanged": 5,
+      "gained": 0,
+      "lost": 0
+     }
+    }
+   }
+  },
+  "extra2": {
+   "hp": 103,
+   "force": 105,
+   "campaigns": 168,
+   "cleared": 162,
+   "natural": {
+    "n": 3251,
+    "wins": 2454,
+    "limits": 0,
+    "retries": 791,
+    "turns": 33380
+   },
+   "naturalByBoss": {
+    "hydra": {
+     "n": 168,
+     "wins": 168,
+     "limits": 0,
+     "retries": 0,
+     "turns": 980
+    },
+    "keeper": {
+     "n": 256,
+     "wins": 168,
+     "limits": 0,
+     "retries": 88,
+     "turns": 2637
+    },
+    "inbox": {
+     "n": 295,
+     "wins": 163,
+     "limits": 0,
+     "retries": 127,
+     "turns": 3803
+    },
+    "dashboard": {
+     "n": 186,
+     "wins": 163,
+     "limits": 0,
+     "retries": 23,
+     "turns": 1679
+    },
+    "query": {
+     "n": 206,
+     "wins": 163,
+     "limits": 0,
+     "retries": 43,
+     "turns": 1816
+    },
+    "sas": {
+     "n": 182,
+     "wins": 163,
+     "limits": 0,
+     "retries": 19,
+     "turns": 1710
+    },
+    "meeting": {
+     "n": 209,
+     "wins": 163,
+     "limits": 0,
+     "retries": 46,
+     "turns": 1531
+    },
+    "firewall": {
+     "n": 217,
+     "wins": 163,
+     "limits": 0,
+     "retries": 54,
+     "turns": 2448
+    },
+    "auditor": {
+     "n": 222,
+     "wins": 163,
+     "limits": 0,
+     "retries": 59,
+     "turns": 2104
+    },
+    "kpi": {
+     "n": 211,
+     "wins": 163,
+     "limits": 0,
+     "retries": 48,
+     "turns": 2825
+    },
+    "archivist": {
+     "n": 163,
+     "wins": 163,
+     "limits": 0,
+     "retries": 0,
+     "turns": 1288
+    },
+    "replica": {
+     "n": 196,
+     "wins": 163,
+     "limits": 0,
+     "retries": 33,
+     "turns": 1641
+    },
+    "admin": {
+     "n": 213,
+     "wins": 163,
+     "limits": 0,
+     "retries": 50,
+     "turns": 2877
+    },
+    "hallucination": {
+     "n": 235,
+     "wins": 163,
+     "limits": 0,
+     "retries": 72,
+     "turns": 2043
+    },
+    "architect": {
+     "n": 292,
+     "wins": 162,
+     "limits": 0,
+     "retries": 129,
+     "turns": 3998
+    }
+   },
+   "all": {
+    "D5": {
+     "n": 1026,
+     "wins": 725,
+     "limits": 0,
+     "turns": 9755,
+     "changedRolls": 0,
+     "ult": 1026,
+     "pairs": 1138,
+     "sequencesChanged": 0,
+     "gained": 0,
+     "lost": 0
+    },
+    "voice": {
+     "n": 1026,
+     "wins": 752,
+     "limits": 0,
+     "turns": 9821,
+     "changedRolls": 120,
+     "ult": 1026,
+     "pairs": 1140,
+     "sequencesChanged": 106,
+     "gained": 28,
+     "lost": 1
+    },
+    "react": {
+     "n": 1026,
+     "wins": 749,
+     "limits": 0,
+     "turns": 9787,
+     "changedRolls": 165,
+     "ult": 1026,
+     "pairs": 1119,
+     "sequencesChanged": 142,
+     "gained": 30,
+     "lost": 6
+    },
+    "strong": {
+     "n": 1026,
+     "wins": 757,
+     "limits": 0,
+     "turns": 9829,
+     "changedRolls": 219,
+     "ult": 1026,
+     "pairs": 1134,
+     "sequencesChanged": 181,
+     "gained": 38,
+     "lost": 6
+    }
+   },
+   "byBoss": {
+    "hydra": {
+     "D5": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 392,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 392,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 392,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 70,
+      "limits": 0,
+      "turns": 392,
+      "changedRolls": 14,
+      "ult": 70,
+      "pairs": 0,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "keeper": {
+     "D5": {
+      "n": 70,
+      "wins": 45,
+      "limits": 0,
+      "turns": 594,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 20,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 50,
+      "limits": 0,
+      "turns": 607,
+      "changedRolls": 9,
+      "ult": 70,
+      "pairs": 24,
+      "sequencesChanged": 9,
+      "gained": 5,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 50,
+      "limits": 0,
+      "turns": 607,
+      "changedRolls": 9,
+      "ult": 70,
+      "pairs": 24,
+      "sequencesChanged": 9,
+      "gained": 5,
+      "lost": 0
+     },
+     "strong": {
+      "n": 70,
+      "wins": 50,
+      "limits": 0,
+      "turns": 607,
+      "changedRolls": 9,
+      "ult": 70,
+      "pairs": 24,
+      "sequencesChanged": 9,
+      "gained": 5,
+      "lost": 0
+     }
+    },
+    "inbox": {
+     "D5": {
+      "n": 70,
+      "wins": 26,
+      "limits": 0,
+      "turns": 730,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 43,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 70,
+      "wins": 26,
+      "limits": 0,
+      "turns": 730,
+      "changedRolls": 0,
+      "ult": 70,
+      "pairs": 43,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 70,
+      "wins": 23,
+      "limits": 0,
+      "turns": 718,
+      "changedRolls": 12,
+      "ult": 70,
+      "pairs": 34,
+      "sequencesChanged": 12,
+      "gained": 1,
+      "lost": 4
+     },
+     "strong": {
+      "n": 70,
+      "wins": 29,
+      "limits": 0,
+      "turns": 741,
+      "changedRolls": 34,
+      "ult": 70,
+      "pairs": 36,
+      "sequencesChanged": 29,
+      "gained": 7,
+      "lost": 4
+     }
+    },
+    "dashboard": {
+     "D5": {
+      "n": 68,
+      "wins": 48,
+      "limits": 0,
+      "turns": 624,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 47,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 65,
+      "limits": 0,
+      "turns": 655,
+      "changedRolls": 22,
+      "ult": 68,
+      "pairs": 46,
+      "sequencesChanged": 22,
+      "gained": 17,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 65,
+      "limits": 0,
+      "turns": 653,
+      "changedRolls": 23,
+      "ult": 68,
+      "pairs": 44,
+      "sequencesChanged": 22,
+      "gained": 17,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 65,
+      "limits": 0,
+      "turns": 653,
+      "changedRolls": 23,
+      "ult": 68,
+      "pairs": 44,
+      "sequencesChanged": 22,
+      "gained": 17,
+      "lost": 0
+     }
+    },
+    "query": {
+     "D5": {
+      "n": 68,
+      "wins": 46,
+      "limits": 0,
+      "turns": 563,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 52,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 49,
+      "limits": 0,
+      "turns": 560,
+      "changedRolls": 14,
+      "ult": 68,
+      "pairs": 63,
+      "sequencesChanged": 14,
+      "gained": 3,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 49,
+      "limits": 0,
+      "turns": 560,
+      "changedRolls": 13,
+      "ult": 68,
+      "pairs": 62,
+      "sequencesChanged": 13,
+      "gained": 3,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 49,
+      "limits": 0,
+      "turns": 560,
+      "changedRolls": 15,
+      "ult": 68,
+      "pairs": 62,
+      "sequencesChanged": 14,
+      "gained": 3,
+      "lost": 0
+     }
+    },
+    "sas": {
+     "D5": {
+      "n": 68,
+      "wins": 60,
+      "limits": 0,
+      "turns": 665,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 60,
+      "limits": 0,
+      "turns": 665,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 60,
+      "limits": 0,
+      "turns": 665,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 60,
+      "limits": 0,
+      "turns": 665,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 49,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "meeting": {
+     "D5": {
+      "n": 68,
+      "wins": 43,
+      "limits": 0,
+      "turns": 493,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 5,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 43,
+      "limits": 0,
+      "turns": 493,
+      "changedRolls": 1,
+      "ult": 68,
+      "pairs": 6,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 43,
+      "limits": 0,
+      "turns": 493,
+      "changedRolls": 1,
+      "ult": 68,
+      "pairs": 6,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 43,
+      "limits": 0,
+      "turns": 493,
+      "changedRolls": 1,
+      "ult": 68,
+      "pairs": 6,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "firewall": {
+     "D5": {
+      "n": 68,
+      "wins": 58,
+      "limits": 0,
+      "turns": 715,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 106,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 58,
+      "limits": 0,
+      "turns": 713,
+      "changedRolls": 9,
+      "ult": 68,
+      "pairs": 104,
+      "sequencesChanged": 4,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 57,
+      "limits": 0,
+      "turns": 711,
+      "changedRolls": 20,
+      "ult": 68,
+      "pairs": 99,
+      "sequencesChanged": 13,
+      "gained": 0,
+      "lost": 1
+     },
+     "strong": {
+      "n": 68,
+      "wins": 58,
+      "limits": 0,
+      "turns": 743,
+      "changedRolls": 22,
+      "ult": 68,
+      "pairs": 101,
+      "sequencesChanged": 14,
+      "gained": 1,
+      "lost": 1
+     }
+    },
+    "auditor": {
+     "D5": {
+      "n": 68,
+      "wins": 45,
+      "limits": 0,
+      "turns": 631,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 94,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 45,
+      "limits": 0,
+      "turns": 631,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 94,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 45,
+      "limits": 0,
+      "turns": 631,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 94,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 45,
+      "limits": 0,
+      "turns": 631,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 94,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "kpi": {
+     "D5": {
+      "n": 68,
+      "wins": 46,
+      "limits": 0,
+      "turns": 913,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 188,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 46,
+      "limits": 0,
+      "turns": 913,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 188,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 47,
+      "limits": 0,
+      "turns": 899,
+      "changedRolls": 7,
+      "ult": 68,
+      "pairs": 190,
+      "sequencesChanged": 7,
+      "gained": 1,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 48,
+      "limits": 0,
+      "turns": 898,
+      "changedRolls": 20,
+      "ult": 68,
+      "pairs": 191,
+      "sequencesChanged": 17,
+      "gained": 2,
+      "lost": 0
+     }
+    },
+    "archivist": {
+     "D5": {
+      "n": 68,
+      "wins": 68,
+      "limits": 0,
+      "turns": 538,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 72,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 68,
+      "limits": 0,
+      "turns": 537,
+      "changedRolls": 20,
+      "ult": 68,
+      "pairs": 69,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 68,
+      "limits": 0,
+      "turns": 537,
+      "changedRolls": 21,
+      "ult": 68,
+      "pairs": 69,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 68,
+      "limits": 0,
+      "turns": 537,
+      "changedRolls": 21,
+      "ult": 68,
+      "pairs": 69,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "replica": {
+     "D5": {
+      "n": 68,
+      "wins": 54,
+      "limits": 0,
+      "turns": 565,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 103,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 56,
+      "limits": 0,
+      "turns": 561,
+      "changedRolls": 14,
+      "ult": 68,
+      "pairs": 104,
+      "sequencesChanged": 13,
+      "gained": 2,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 56,
+      "limits": 0,
+      "turns": 565,
+      "changedRolls": 15,
+      "ult": 68,
+      "pairs": 103,
+      "sequencesChanged": 13,
+      "gained": 2,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 56,
+      "limits": 0,
+      "turns": 567,
+      "changedRolls": 18,
+      "ult": 68,
+      "pairs": 104,
+      "sequencesChanged": 16,
+      "gained": 2,
+      "lost": 0
+     }
+    },
+    "admin": {
+     "D5": {
+      "n": 68,
+      "wins": 42,
+      "limits": 0,
+      "turns": 869,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 239,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 41,
+      "limits": 0,
+      "turns": 884,
+      "changedRolls": 7,
+      "ult": 68,
+      "pairs": 237,
+      "sequencesChanged": 7,
+      "gained": 0,
+      "lost": 1
+     },
+     "react": {
+      "n": 68,
+      "wins": 41,
+      "limits": 0,
+      "turns": 876,
+      "changedRolls": 18,
+      "ult": 68,
+      "pairs": 234,
+      "sequencesChanged": 14,
+      "gained": 0,
+      "lost": 1
+     },
+     "strong": {
+      "n": 68,
+      "wins": 41,
+      "limits": 0,
+      "turns": 862,
+      "changedRolls": 30,
+      "ult": 68,
+      "pairs": 243,
+      "sequencesChanged": 21,
+      "gained": 0,
+      "lost": 1
+     }
+    },
+    "hallucination": {
+     "D5": {
+      "n": 68,
+      "wins": 42,
+      "limits": 0,
+      "turns": 585,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 56,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 42,
+      "limits": 0,
+      "turns": 585,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 56,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 42,
+      "limits": 0,
+      "turns": 585,
+      "changedRolls": 2,
+      "ult": 68,
+      "pairs": 54,
+      "sequencesChanged": 2,
+      "gained": 0,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 42,
+      "limits": 0,
+      "turns": 585,
+      "changedRolls": 2,
+      "ult": 68,
+      "pairs": 54,
+      "sequencesChanged": 2,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "architect": {
+     "D5": {
+      "n": 68,
+      "wins": 32,
+      "limits": 0,
+      "turns": 878,
+      "changedRolls": 0,
+      "ult": 68,
+      "pairs": 64,
+      "sequencesChanged": 0,
+      "gained": 0,
+      "lost": 0
+     },
+     "voice": {
+      "n": 68,
+      "wins": 33,
+      "limits": 0,
+      "turns": 895,
+      "changedRolls": 10,
+      "ult": 68,
+      "pairs": 57,
+      "sequencesChanged": 9,
+      "gained": 1,
+      "lost": 0
+     },
+     "react": {
+      "n": 68,
+      "wins": 33,
+      "limits": 0,
+      "turns": 895,
+      "changedRolls": 10,
+      "ult": 68,
+      "pairs": 57,
+      "sequencesChanged": 9,
+      "gained": 1,
+      "lost": 0
+     },
+     "strong": {
+      "n": 68,
+      "wins": 33,
+      "limits": 0,
+      "turns": 895,
+      "changedRolls": 10,
+      "ult": 68,
+      "pairs": 57,
+      "sequencesChanged": 9,
+      "gained": 1,
+      "lost": 0
+     }
+    }
+   }
+  }
+ }
+}
