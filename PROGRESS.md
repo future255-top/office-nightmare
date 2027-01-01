@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B9.1c · Akcie a príbeh bossov
+
+Schválená riadená variabilita C, osobnosti bossov a prepojenie s príbehom. [Návrh pre 15 bossov](docs/simulations/b8-campaign/UTOKY_PRIBEH.md) obsahuje 31 nových akcií a štyri obmeny. Počty skontrolované. Konkrétne efekty a scény čakajú na posúdenie, bez simulácie a nasadenia.
+
 ## 2027-01-01 · B9.1 · Pomoc po prehre a kontrola akcií
 
 C2 je základ ďalšieho merania. Schválená voliteľná pomoc D na jediný opakovaný pokus. Vybrať +4 HP každému aktívnemu hrdinovi, +1 energiu v každom z prvých dvoch ťahov, jednu zvolenú kartu v úvodnej ruke alebo pomoc odmietnuť. Pred testom oddeliť od pôvodného automatického bonusu Inboxu, aby sa pomoc nesčítala. Implementácia a meranie D ostávajú otvorené.
