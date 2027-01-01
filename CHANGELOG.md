@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.8d · Opakovanie a štvrtá záchrana
+
+[Postup po súboji](docs/B11_DASHBOARD.md) · 21 priechodov s načítaním po každom rozhodnutí. Overené opakovanie s iným tímom, pomoc pri plnom zdraví, remíza a obnova pri chybe zápisu. Prešlo 20 testov postupu pri Dashboard Colossovi a Inbox Overlordovi. Záloha `backup/v2-before-b118d-c990a006`.
+
 ## 2027-01-01 · B11.8c · Celý súboj a porovnanie s D5
 
 [Dashboard Colossus](docs/B11_DASHBOARD.md) · 160 priebehov sa zhodlo so simulátorom. Automat vyhral 29/80 s voľným výberom cieľa a 72/80 s prednosťou kryštálov. Prešlo 21 súvisiacich testov Dashboardu a Inboxu. Záloha `backup/v2-before-b118c-3908e587`.

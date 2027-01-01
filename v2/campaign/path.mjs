@@ -1,3 +1,5 @@
+import {beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard} from './dashboard-path.mjs'
+export {currentDashboard,dashboardRetryOptions,dashboardVictory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
 import {validKitchen,extendsKitchen,proposeKitchen,visited} from './first-kitchen.mjs'
 export {kitchenTeams,kitchenState,previewKitchen} from './first-kitchen.mjs'
@@ -15,7 +17,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -51,6 +53,12 @@ const slotIndex=i=>Number.isInteger(i)&&i>=0&&i<5
 const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
+ try{
+  const base=beforeDashboard(p)
+  return validThroughKitchen(base)&&validDashboardPath(p,base)
+ }catch{return false}
+}
+function validThroughKitchen(p){
  if(!p||p.v!==21||index(p.phase)<0||![p.route,p.rescued,p.claims,p.seen].every(Array.isArray))return false
  if(p.difficulty!==undefined&&(!known(p.difficulty)||!visited(p)&&p.lowest!==p.difficulty))return false
  if(p.difficulty===undefined&&p.lowest!==undefined)return false
@@ -198,7 +206,8 @@ export function readSave(storage){
  if(copy&&safe){
   if((safe.campaignNo??0)>(copy.campaignNo??0))return safe
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&((safe.kitchen?.events.length??0)>(copy.kitchen?.events.length??0)||
+    (safe.phase===copy.phase&&((safe.dashboardLog?.events.length??0)>(copy.dashboardLog?.events.length??0)||
+      (safe.kitchen?.events.length??0)>(copy.kitchen?.events.length??0)||
       (safe.inboxLog?.events.length??0)>(copy.inboxLog?.events.length??0)||safe.run?.attempt>copy.run?.attempt||
       (safe.run?.attempt===copy.run?.attempt&&locked(safe.run)&&!locked(copy.run))))))return safe
  }
@@ -217,7 +226,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -229,7 +238,8 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsInbox(old,p)||!extendsKitchen(old,p)||
+    !extendsInbox(beforeDashboard(old),beforeDashboard(p))||!extendsKitchen(beforeDashboard(old),beforeDashboard(p))||
+    !extendsDashboard(old,p)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -378,4 +388,8 @@ export function confirmRetry(storage,p,choice,onDegraded){
 // Lock the last kitchen configuration before exposing the new deal.
 export function confirmDashboard(storage,p,onDegraded){
  return commitDecision(storage,p,null,old=>old.phase==='room'?go(old,'dashboardOpening'):null,onDegraded)
+}
+
+export function commitDashboard(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeDashboard,onDegraded)
 }

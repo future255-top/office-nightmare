@@ -436,7 +436,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Dashboard Colossus](docs/B11_DASHBOARD.md) · 160 priebehov sa zhodlo so simulátorom. Automat vyhral 29/80 s voľným výberom cieľa a 72/80 s prednosťou kryštálov. Prešlo 21 súvisiacich testov Dashboardu a Inboxu. Záloha `backup/v2-before-b118c-3908e587`.
 
 - [x] **B11.8c** Celý súboj, kombinácie V3, dlh a porovnanie so simulátorom D5.
-- [ ] **B11.8d** Obnova, opakovanie s pomocou D a štvrtá záchrana.
+[Postup po súboji](docs/B11_DASHBOARD.md) · 21 priechodov s načítaním po každom rozhodnutí. Overené opakovanie s iným tímom, pomoc pri plnom zdraví, remíza a obnova pri chybe zápisu. Prešlo 20 testov postupu pri Dashboard Colossovi a Inbox Overlordovi. Záloha `backup/v2-before-b118d-c990a006`.
+
+- [x] **B11.8d** Obnova, opakovanie s pomocou D a štvrtá záchrana.
 - [ ] **B11.8e** Výber odmeny víťaznej trojice a ochrana pred duplicitou.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.

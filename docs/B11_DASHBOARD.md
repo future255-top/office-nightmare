@@ -38,3 +38,14 @@ Tento krok sa končí pred prvou akciou. B11.8b musí prevziať maximum zmluvy a
 | Uprednostnenie živých kryštálov pred priamym zásahom do bossa | 72 |
 
 Výsledok ukazuje význam voľby cieľa pri tejto stratégii. Nie je to odhad úspešnosti ľudí. Pri výučbe vysvetliť vzťah kryštálov a štítu, zachovať slobodný výber cieľa a neoznačovať ďalšiu kartu. Ďalšie skúšky na troch zmluvách používajú skutočnú trasu kampane, kontrolujú nedostupné ciele a prehratie rozhodnutí cez JSON.
+
+## B11.8d · Opakovanie, uloženie a štvrtá záchrana
+
+Každú kartu, ulti aj koniec ťahu potvrdí `commitDashboard(storage, p, move)`. Hra má použiť vrátenú pozíciu až po úspešnom zápise. `currentDashboard(p)` obnoví boj z výberu v kuchynke a postupnosti rozhodnutí. HP a kryštály sa vypočítajú znovu. Cache posledných ôsmich prehratí každého bossa je lokálna a pri čítaní vracia kópiu.
+
+- Po prehre `dashboardRetryOptions(p)` vráti 20 trojíc. Pri výbere tímu a voliteľnej zmene neaktívnej karty pre jednotlivých hrdinov poskytne `dashboardRetryOptions(p, team, changes)` výbavu a zoznam `help`. Budúca ruka zostane skrytá.
+- Príkaz `['retry', team, changes, help]` otvorí nový pokus. Voľba `'none'` je bez pomoci, `'energy'` dá jednu energiu navyše v prvých dvoch ťahoch a `['card', key]` zaručí kartu medzi piatimi. Návrat po prehre vychádza z plného zdravia po kuchynke. Voľba HP by nepridala žiadne životy, preto ju tento súboj neponúka ani nespotrebuje.
+- Remíza vráti pôvodné rozdanie, tím, číslo pokusu aj pomoc. Objavené kombinácie ostanú. Značku remízy môže doplniť iba vyhodnotenie súboja.
+- Výhra uloží naraz stav `free4`, obnovu životov vrátane zranení a štvrtú záchranu podľa trasy. `dashboardVictory(p)` rozlišuje víťaznú trojicu, padlých, novo zachráneného hrdinu a odomknuté karty.
+
+[Kontroly postupu](../v2/campaign/test-dashboard-path.mjs) prechádzajú všetkých sedem prvých záchran na troch zmluvách s načítaním po každom rozhodnutí. Ďalšie prípady overujú zmenu tímu po prehre, remízu odrazom, pokazený zápis, oneskorené potvrdenie aj obnovu z najnovšej čitateľnej kópie pri chýbajúcom hlavnom zázname.
