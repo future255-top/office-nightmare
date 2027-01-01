@@ -1,0 +1,77 @@
+{
+  "store": "memory",
+  "total": 10000,
+  "counts": {
+    "card": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "rescue": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "reward": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "exchange": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "delivery": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "C2": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "scene": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "conversation": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "turn": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    },
+    "import": {
+      "read": 200,
+      "before": 200,
+      "checked": 200,
+      "staged": 200,
+      "after": 200
+    }
+  },
+  "races": 100
+}

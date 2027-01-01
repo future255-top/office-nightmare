@@ -52,3 +52,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP46 · Prenos B11.6a, odmietnutie poškodených dát a kontrola starších v21, D5, ON/1 a profilu v1
 - [x] MP47 · Kontrola náhrady IndexedDB a pripravená skúška so zatvorením aktívnej transakcie, Chromium chýba
 - [x] MP48 · Štyri formy uloženia, 880 zápisov a oddelené pracovné vlákno pre studenú zálohu
+- [x] MP49 · Desaťtisíc riadených porúch, obnova C2, ochrana záchrany a 100 súbehov zápisov

@@ -15,6 +15,7 @@ export function memory(initial=empty()){
    async cas(expected,next){
      point('before')
      gate(root,expected,next)
+     point('checked')
      const staged=clone(next)
      point('staged')
      root=staged
