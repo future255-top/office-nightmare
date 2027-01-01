@@ -1,0 +1,216 @@
+{
+ "1": {
+  "actions": {
+   "1a": 140,
+   "Chyba vzorca": 196,
+   "Ochrana dát": 196,
+   "Trojité hodnotenie": 224
+  },
+  "announced": 924,
+  "blocked": 3192,
+  "executed": 756,
+  "fullTargets": 182,
+  "incoming": 8694
+ },
+ "2": {
+  "actions": {
+   "2a": 84,
+   "Nadčas": 558,
+   "Tlak termínu": 692,
+   "Časová pečiatka": 557
+  },
+  "announced": 2056,
+  "blocked": 14446,
+  "executed": 1891,
+  "fullTargets": 622,
+  "incoming": 33099
+ },
+ "3": {
+  "actions": {
+   "3a": 418,
+   "Duplicitné správy": 938,
+   "Hlásenie o incidente": 371,
+   "Odpovedať všetkým": 860
+  },
+  "announced": 2753,
+  "blocked": 20639,
+  "executed": 2587,
+  "fullTargets": 594,
+  "incoming": 50696
+ },
+ "4": {
+  "actions": {
+   "4a": 64,
+   "Filter ohrozených": 528,
+   "Miera rizika": 520,
+   "Obnova dát": 308,
+   "Prerušený vzťah": 129
+  },
+  "announced": 1705,
+  "blocked": 14299,
+  "executed": 1549,
+  "fullTargets": 483,
+  "incoming": 28092
+ },
+ "5": {
+  "actions": {
+   "5a": 60,
+   "DELETE": 455,
+   "INNER JOIN": 480,
+   "ROLLBACK": 400
+  },
+  "announced": 1563,
+  "blocked": 12079,
+  "executed": 1395,
+  "fullTargets": 353,
+  "incoming": 24954
+ },
+ "6": {
+  "actions": {
+   "6a": 117,
+   "Celkový súčet": 74,
+   "Chýbajúca hodnota": 304,
+   "Obnovené záznamy": 206,
+   "Opakovaný výpočet": 358,
+   "Spojenie tabuliek": 240
+  },
+  "announced": 1458,
+  "blocked": 9603,
+  "executed": 1299,
+  "fullTargets": 551,
+  "incoming": 22770
+ },
+ "7": {
+  "actions": {
+   "7a": 241,
+   "7b": 79,
+   "Povinná účasť": 154,
+   "Tichý súhlas": 453,
+   "Zamietnutá námietka": 269
+  },
+  "announced": 1359,
+  "blocked": 11349,
+  "executed": 1196,
+  "fullTargets": 272,
+  "incoming": 26346
+ },
+ "8": {
+  "actions": {
+   "8a": 406,
+   "8b": 139,
+   "8c": 185,
+   "area": 540,
+   "one": 607
+  },
+  "announced": 2044,
+  "blocked": 15099,
+  "executed": 1877,
+  "fullTargets": 568,
+  "incoming": 35368
+ },
+ "9": {
+  "actions": {
+   "9a": 336,
+   "9b": 185,
+   "Nedostatok dôkazov": 241,
+   "Záverečná správa": 506,
+   "Záznam o pochybení": 442
+  },
+  "announced": 1875,
+  "blocked": 14143,
+  "executed": 1710,
+  "fullTargets": 409,
+  "incoming": 30767
+ },
+ "10": {
+  "actions": {
+   "11a": 235,
+   "11b": 163,
+   "11c": 102,
+   "11d": 147,
+   "area": 677,
+   "one": 777
+  },
+  "announced": 2259,
+  "blocked": 26878,
+  "executed": 2101,
+  "fullTargets": 825,
+  "incoming": 46932
+ },
+ "11": {
+  "actions": {
+   "10a": 153,
+   "10b": 360,
+   "10c": 96,
+   "area": 227,
+   "one": 348
+  },
+  "announced": 1343,
+  "blocked": 9671,
+  "executed": 1184,
+  "fullTargets": 692,
+  "incoming": 19386
+ },
+ "12": {
+  "actions": {
+   "12a": 214,
+   "12b": 66,
+   "12c": 9,
+   "12d": 92,
+   "area": 362,
+   "one": 546
+  },
+  "announced": 1455,
+  "blocked": 11387,
+  "executed": 1289,
+  "fullTargets": 379,
+  "incoming": 23955
+ },
+ "13": {
+  "actions": {
+   "13a": 248,
+   "13b": 396,
+   "13c": 49,
+   "13d": 264,
+   "area": 566,
+   "one": 637
+  },
+  "announced": 2319,
+  "blocked": 31637,
+  "executed": 2160,
+  "fullTargets": 1704,
+  "incoming": 46586
+ },
+ "14": {
+  "actions": {
+   "14a": 37,
+   "14b": 83,
+   "14c": 12,
+   "Cena ilúzie": 441,
+   "Falošný odraz": 558,
+   "Naučený vzorec": 361
+  },
+  "announced": 1655,
+  "blocked": 11387,
+  "executed": 1492,
+  "fullTargets": 324,
+  "incoming": 30611
+ },
+ "15": {
+  "actions": {
+   "15a": 265,
+   "15b": 165,
+   "15c": 71,
+   "15d": 79,
+   "Chyba modelu": 254,
+   "Ochranný protokol": 452,
+   "Prepočet rizika": 358,
+   "Ľudská chyba": 744
+  },
+  "announced": 2388,
+  "blocked": 16472,
+  "executed": 2388,
+  "fullTargets": 366,
+  "incoming": 43826
+ }
+}

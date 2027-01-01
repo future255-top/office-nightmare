@@ -347,6 +347,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] [Dve rady pri načítaní](docs/loading/README.md). Pripravených 100 + 100 textov, výber podľa postupu, modul ručného prechodu.
 - [ ] Zapojiť dve rady do klienta a Kancelárskej príručky. Uložiť históriu na zariadení, overiť offline spustenie, rozloženie a tlačidlo Pokračovať na A36.
 - [ ] **B9.1f.8** Návrh prvého hráčskeho testu od Firewallu cez Auditora a kuchynku po KPI. Príbeh, avíza a ručné ovládanie v klientovi. Preveriť aj náročný štart 6 pri Architektovi.
+[Meranie D5](docs/simulations/b8-campaign/B9_AUDIT.md) · 168 kampaní, 24 874 vyhodnotení bez rozdielu síl, 213 testov prešlo. Hráčske tempo ostáva otvorené. Klient bez zmien. Záloha `backup/v2-before-b9g-68a86fff`.
+
 - [ ] **B9.1g** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
 
 **B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
