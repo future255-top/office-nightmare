@@ -124,6 +124,11 @@ function mutate(p,e){
    p.slots[e.slot-1]=e.run
    break
  }
+ case 'retire':
+   runFor(p,e)
+   check(e.key==='retire/'+e.run)
+   p.slots[e.slot-1]=null
+   break
  case 'start':
    check([1,2,3].includes(e.slot)&&validID(e.run)&&!p.runs.some(x=>x.id===e.run)&&difficulties.includes(e.difficulty))
    p.slots[e.slot-1]=e.run
@@ -199,7 +204,7 @@ function mutate(p,e){
  default:throw Error('Neznáma udalosť')
  }
 }
-const campaign=['attach','clear','start','ending','difficulty','kitchen']
+const campaign=['retire','attach','clear','start','ending','difficulty','kitchen']
 function identity(e){
  check(typeof e.key==='string'&&/^[A-Za-z0-9_/-]{1,160}$/.test(e.key)&&[...modes,'menu'].includes(e.mode))
  if(campaign.includes(e.type))check(e.mode==='campaign')

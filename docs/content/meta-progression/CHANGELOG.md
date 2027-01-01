@@ -46,3 +46,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP40 · Zhodný boj po obnove pri 176 akciách vrátane tajnej trojice 46 a odloženého účinku
 - [x] MP41 · Tridsať prehier, tri formy pomoci D, šesť volieb výmeny a skutočná remíza 0/0
 - [x] MP42 · Ochrana potvrdení, neaktívnej úrovne a obnoveného HP vyradených hrdinov po Keeperovi
+- [x] MP43 · Striedanie troch kampaní s oddeleným RNG, pomocou a bezpečným odstránením skúšobného slotu
