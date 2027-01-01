@@ -85,7 +85,7 @@ function result(s){
  const hp=fullHP(s.team)
  return {outcome:'win',turns:5,start:hp,hp,energy:[5,5,5,5,5],plays:[],ults:[],combos:[],healing:0,penalties:0,finish:'other',breaks:[]}
 }
-test('MP6 · all challenge predicates with synthetic observations',()=>{
+test('MP6 + MP22 · challenge predicates, reset, interrupted save and retry',async()=>{
  assert.ok(unique(challenges.map(c=>c.id))&&unique(challenges.map(c=>c.name)))
  assert.deepEqual(Object.values(Object.groupBy(challenges,c=>c.group)).map(a=>a.length),[15,10,10,5])
  for(const c of challenges){
@@ -107,6 +107,7 @@ test('MP6 · all challenge predicates with synthetic observations',()=>{
      })
    }else r.plays=deck.map(({id},i)=>({id,turn:[1,1,2,1,2,3,1,3,3][i]})).sort((a,b)=>a.turn-b.turn)
    assert.ok(judge(all,c.id,s,r).success,c.name)
+   await exercise({mode:'special',setup:s,challenge:c.id},r)
    assert.ok(!judge(all,c.id,s,{...r,outcome:'loss'}).success)
    if(c.boss)assert.throws(()=>prepare(all,c.id,{...s,boss:c.boss==='hydra'?'keeper':'hydra'}))
    if(c.hero)assert.throws(()=>prepare(all,c.id,{...s,team:heroes.filter(x=>x.id!==c.hero).slice(0,3).map(x=>x.id),deck:defaultDeck(heroes.filter(x=>x.id!==c.hero).slice(0,3).map(x=>x.id))}))
@@ -415,4 +416,57 @@ test('MP21 · 60 × 5 including the actual first event and recovery',async t=>{
    assert.ok(retried.duplicate&&!retried.awards.length&&!retried.rewards.length&&!retried.scenes.length,'duplicate')
    assert.ok(restored.achievements.includes(a.id)&&restored.metrics[metric]>=target,'restore')
  })
+})
+import {empty} from './campaign.mjs'
+import {pack,unpack} from './transfer.mjs'
+import {memory} from './storage.mjs'
+import {begin,resume,reset,saveArchive,settle,archiveCodec} from './archive-save.mjs'
+const verify=(snap,plan)=>snap.boss===plan.boss&&snap.rng===17
+async function exercise(source,r){
+ const db=memory({...empty(),profile:finished()})
+ await begin(db,0,{...source,attempt:'abandoned'})
+ await reset(db,1,'abandoned')
+ const root=await begin(db,2,{...source,attempt:'try1'})
+ const x=resume(root.profile,root.archive)
+ const snap={key:x.key,boss:x.plan.boss,rng:17,revision:1}
+ await assert.rejects(saveArchive(db,3,{...snap,rng:5},verify))
+ const active=await saveArchive(db,3,snap,verify)
+ const restored=unpack(empty(),pack(active),archiveCodec(verify))
+ assert.deepEqual(resume(restored.profile,restored.archive,verify),{...x,snapshot:snap})
+ const copy=memory(restored)
+ const lost=await settle(copy,restored.revision,x.key,{...r,outcome:'loss'},verify)
+ assert.equal(lost.archive,null)
+ assert.equal(lost.profile.metrics.losses,1)
+ await assert.rejects(begin(copy,lost.revision,{...source,attempt:'try1'}))
+ const retry=await begin(copy,lost.revision,{...source,attempt:'try2'})
+ assert.deepEqual(resume(retry.profile,retry.archive).plan,x.plan)
+ const win=await settle(copy,retry.revision,'try2',r)
+ assert.equal(win.archive,null)
+ assert.equal(win.profile[source.mode==='daily'?'daily':'challenges'].at(-1).success,true)
+ await assert.rejects(settle(copy,retry.revision,'try2',r))
+}
+test('MP22 · daily and each rush across every round trip',async()=>{
+ const date='2028-02-29',version='v2.0'
+ await exercise({mode:'daily',date,version},result(daily(date,version)))
+ for(const size of [3,5,15]){
+   const source={size,mode:'rush',setup}
+   let db=memory({...empty(),profile:finished()})
+   await begin(db,0,{...source,attempt:'reset'})
+   await reset(db,1,'reset')
+   await begin(db,2,{...source,attempt:'lost'})
+   const failed=await settle(db,3,'lost-1',{...result(setup),outcome:'loss'})
+   assert.equal(failed.profile.rush[0].losses,1)
+   let root=await begin(db,4,{...source,attempt:'winner'})
+   for(let i=1;i<=size;i++){
+     const x=resume(root.profile,root.archive)
+     const saved=await saveArchive(db,root.revision,{key:x.key,boss:x.plan.boss,revision:i,rng:17},verify)
+     const loaded=unpack(empty(),pack(saved),archiveCodec(verify))
+     db=memory(loaded)
+     const y=resume(loaded.profile,loaded.archive,verify)
+     assert.deepEqual(x.plan,y.plan)
+     root=await settle(db,loaded.revision,y.key,{...result(y.plan),start:y.plan.start},verify)
+   }
+   assert.equal(root.archive,null)
+   assert.equal(root.profile.rush.at(-1).wins,size)
+ }
 })

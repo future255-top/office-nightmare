@@ -23,3 +23,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP19 · Integrácia KS9 so štyrmi návštevami a trasou B10
 - [x] MP20 · História BD9, potlačenie opakovania a nezávislé RNG
 - [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10
+- [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok

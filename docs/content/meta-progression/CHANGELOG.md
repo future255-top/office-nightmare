@@ -23,3 +23,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP19 · Integrácia KS9 so štyrmi návštevami a trasou B10
 - [x] MP20 · História BD9, potlačenie opakovania a nezávislé RNG
 - [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10
+- [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok
