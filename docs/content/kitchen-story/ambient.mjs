@@ -15,7 +15,7 @@ const groups=[
 9V skrinke niečo dýcha.|0Je tam vrecko s kávou.|9Takže sme na tom podobne.
 3Mlieko bez laktózy je vľavo.|5A to bez označenia?|3To je farba na stenu.
 4Keď sa obzrieš, niečo sa zmení.|6Už vidím. Prestalo kvapkať.|4Podložila som tam špongiu.
-7Hej, vieš chytať?|8Čo letí?|7Hrozno!
+7Hej, vieš chytať?|3Čo letí?|7Hrozno!
 `,
 `
 0Máme štyri minúty do porady.|2Tak to ju ešte stihneme zrušiť.|1Najprv nájdime toho, kto ju zvolal.

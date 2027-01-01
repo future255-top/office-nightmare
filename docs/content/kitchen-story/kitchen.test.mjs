@@ -370,3 +370,80 @@ test('validator catches duplicate ids, bad links and ghost actors',()=>{
   assert.throws(()=>validate({links:[{...documents[0],object:'missing'},...documents.slice(1)]}))
   assert.throws(()=>validate({background:[{...ambient[0],requires:['unknown']},...ambient.slice(1)]}))
 })
+test('all spontaneous scripts can be selected by the scheduler on legal B1 routes',()=>{
+  const seen=new Set()
+  for(const first of route) {
+    const r=[first,...route.filter(x=>x!==first)]
+    const bases=visits.map(v=>arrive(v.visit,r))
+    for(let i=0;i<100;i++){
+      for(const base of bases){
+        // Recreate each visit under a different campaign id, with no combat RNG.
+        const s=send({...base,id:'story-'+i},'ambient',{idle:12})
+        seen.add(s.active)
+      }
+    }
+  }
+  assert.equal(seen.size,52)
+})
+
+test('outbox matches the meta adapter and ignores repeated collection',async()=>{
+  let s=create('demo')
+  const packets=[]
+  const act=async command=>s=await confirm(s,command,async p=>packets.push(p))
+  await act(input(1))
+  assert.equal(packets[0].events[0].key,'demo/1/recover/3')
+  await act({type:'skip'})
+  await act({type:'inspect',object:'board'})
+  assert.throws(()=>send(s,'document',{object:'board',doc:'DOC-15'}))
+  await act({type:'document',object:'board'})
+  const doc=packets.at(-1)
+  assert.equal(doc.visit,1)
+  assert.deepEqual(doc.events,[{key:'demo/1/document/DOC-01',type:'document',mode:'campaign',
+    source:'kitchen',object:'board',visit:1,doc:'DOC-01'}])
+  await act({type:'document',object:'board'})
+  assert.deepEqual(packets.at(-1).events,[])
+  await act({type:'difficulty',value:'Nadčasy'})
+  assert.equal(packets.at(-1).events[0].at,3)
+  assert.equal(packets.at(-1).events[0].difficulty,'Nadčasy')
+  await act({type:'difficulty',value:'Nadčasy'})
+  assert.deepEqual(packets.at(-1).events,[])
+})
+
+test('one continuous saved campaign reaches ten extended credits without duplicate notes',()=>{
+  let s=create('all')
+  for(const v of visits) {
+    s=step(s,input(v.visit))
+    s=finish(s)
+    for(const h of s.present){
+      while(nextChapter(s,h)){
+        s=finish(send(s,'chapter',{id:nextChapter(s,h).id}))
+      }
+    }
+    s=roundtrip(leave(s))
+  }
+  assert.deepEqual(new Set(s.notes),new Set(cast))
+  assert.equal(s.notes.length,10)
+  assert.equal(s.read.filter(id=>id.startsWith('P-')).length,40)
+  assert.equal(s.read.filter(id=>id.startsWith('IN-')).length,4)
+})
+test('each B1 route can read 105 questions across saves and all 120 are reachable',()=>{
+  const all=new Set()
+  for(const first of route) {
+    const r=[first,...route.filter(x=>x!==first)]
+    let s=create('questions-'+first)
+    for(const v of visits) {
+      s=send(step(s,input(v.visit,r)),'skip')
+      for(const q of view(s).talks) {
+        s=send(s,'talk',{id:q.id})
+        assert.deepEqual(view(s).panel.line,{speaker:q.speaker,text:q.text})
+        assert.ok(s.present.includes(q.speaker))
+        all.add(q.id)
+      }
+      s=roundtrip(leave(s))
+    }
+    assert.equal(s.read.filter(id=>id.startsWith('Q-')).length,105)
+    assert.equal(s.notes.length,0)
+    assert.equal(s.bonuses.length,2)
+  }
+  assert.equal(all.size,120)
+})

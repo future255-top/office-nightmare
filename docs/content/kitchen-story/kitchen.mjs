@@ -196,7 +196,7 @@ function apply(s,c) {
     case 'ambient': {
       requireThat(view(s).canChat&&Number.isFinite(c.idle)&&c.idle>=(heardHere(s)?30:12))
       const choices=ambient.filter(a=>here(s,a)&&!s.heard.includes(a.id))
-      const pick=choices[(s.visit+heardHere(s)+s.id.length+s.rescued.reduce((n,h,i)=>n+(i+1)*cast.indexOf(h),0))%choices.length]
+      const pick=choices[(s.visit+heardHere(s)+checksum(s.id)+s.rescued.reduce((n,h,i)=>n+(i+1)*cast.indexOf(h),0))%choices.length]
       requireThat(pick)
       s.heard.push(pick.id)
       s.active=pick.id
@@ -205,7 +205,7 @@ function apply(s,c) {
     case 'inspect': inspect(s,c.object); break
     case 'document': {
       const x=interactions.find(o=>o.visit===s.visit&&o.object===c.object)
-      requireThat(x?.doc&&s.hits[x.id],'No inspected attachment')
+      requireThat(x?.doc&&s.hits[x.id]&&(c.doc===undefined||c.doc===x.doc),'No inspected attachment')
       if(!s.found.includes(x.doc)) {
         s.found.push(x.doc)
         emit(s,'document',x.doc,{source:'kitchen',mode:'campaign',visit:s.visit,object:x.object,doc:x.doc})
@@ -214,6 +214,7 @@ function apply(s,c) {
     }
     case 'difficulty':
       requireThat(contracts.includes(c.value))
+      if(s.difficulty!==c.value) emit(s,'difficulty',s.history.length+1,{mode:'campaign',at:v.win,difficulty:c.value})
       s.difficulty=c.value
       if(contracts.indexOf(c.value)<contracts.indexOf(s.lowest)) s.lowest=c.value
       break
@@ -275,6 +276,6 @@ export function restore(json) {
 export async function confirm(state,command,persist) {
   const s=step(state,command)
   await persist({campaign:s.id,expected:state.history.length,revision:s.history.length,
-    snapshot:save(s),checkpoint:command.type==='enter'||command.type==='leave',events:structuredClone(s.events)})
+    visit:s.visit,snapshot:save(s),checkpoint:command.type==='enter'||command.type==='leave',events:structuredClone(s.events)})
   return s
 }

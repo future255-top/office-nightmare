@@ -16,7 +16,7 @@ Od linky k oknu vedú mokré stopy. Z odkvapkávača sa dvíha para, posledná o
 
 ## 2 · Po SAS · deväť ľudí
 
-Oproti prvej návšteve je pod chladničkou mláčka, pravé dvierka skrinky visia na jednom závese a cez starú stopu po obálke steká sadza. Jedna trubica zhasla. Svetlo monitora sa odráža na studenej káve. Záchvev kompresora, dutý úder kvapky do misky, vzdialený hrom. Kamera ide od opravenej omietky k dvom stoličkám. Chronos a Ember sedia vedľa seba, Aegis stojí pri nástenke. Šesť kolegýň podľa mapy mlčky podáva utierku alebo odtiahne kábel od vody. Dozvuk ruchu prejde do tichého podkladu. Na návrate sa zvýrazní slovom Meeting.
+Oproti prvej návšteve je pod chladničkou mláčka, pravé dvierka skrinky visia na jednom závese a cez starú stopu po obálke steká sadza. Jedna trubica zhasla. Svetlo monitora sa odráža na studenej káve. Záchvev kompresora, dutý úder kvapky do misky, vzdialený hrom. Kamera ide od opravenej omietky k dvom stoličkám. Chronos a Ember sedia vedľa seba, Aegis stojí pri nástenke. Šesť kolegýň podľa mapy mlčky podáva utierku alebo odtiahne kábel od vody. Dozvuk ruchu prejde do tichého podkladu. Po návrate kamery sa zvýrazní názov ďalšieho súboja Meeting.
 
 ## 3 · Po Auditorovi · desať ľudí
 

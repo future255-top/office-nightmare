@@ -7,3 +7,4 @@
 - KS6 · Šesťdesiat interakcií a väzby na Osobný spis · objects.mjs
 - KS7 · Samostatný modul návštev, volieb a obnovy · kitchen.mjs
 - KS8 · Regresie trás, uloženia, odmien a obsahu · ambient.mjs, kitchen.test.mjs
+- KS9 · Redakcia, kontrola kompatibility a odovzdanie C2 · INTEGRATION.md, stories.mjs, README.md, objects.mjs, kitchen.mjs, TEST_REPORT.md, ambient.mjs, kitchen.test.mjs, talks.mjs, HANDOFF.md, KITCHEN_DESIGN.md

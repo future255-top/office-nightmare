@@ -16,7 +16,7 @@ Dve uchá|Chytíš druhý koniec?|Áno. Kam to nesieme?|Len po stôl. A potom si
 `],
 [1,'Rozpísaná správa','Odloží nahnevanú správu','Koncept prežil noc. Nadávky nie.',`
 Predmet|Mám rozpísaný mail. Predmet je krátky.|Ako krátky?|Tri výkričníky.|A čo je vnútri?|Zatiaľ ďalších osem. Rozbieham sa.
-Odpovedať všetkým|Dám do kópie celé oddelenie.|Aj tých, čo pri tom neboli?|Aspoň sa dozvedia, ako sa so mnou jedná.|Čo chceš, aby urobili?|Chcem, aby mi konečne niekto odpovedal.
+Odpovedať všetkým|Dám do kópie celé oddelenie.|Aj tých, čo pri tom neboli?|Aspoň sa dozvedia, ako so mnou zaobchádzajú.|Čo chceš, aby urobili?|Chcem, aby mi konečne niekto odpovedal.
 Podpis|Prečítala som si ho nahlas. Znel ako on.|Ktorý riadok?|„O ďalších návrhoch sa nebude diskutovať.“|Ten by si odo mňa nechcela dostať.|A ja som ho skoro poslala aj tebe.
 Koncept|Stráž mi na chvíľu prst.|Ktorý?|Ten nad odoslaním. Vieš čo? Už netreba.|Čo si tam nechala?|„Zajtra si to prejdeme?“ Zvyšok nechám vychladnúť.
 `],
@@ -47,8 +47,8 @@ Celá strana|Už sa mi to zmestí na stranu.|Zmenšila si písmo?|Vyhodila som o
 [2,'Ticho v zásuvke','Vypne','Nie každé svetielko je volanie o pomoc.',`
 Vibrácie|Počuješ to? Zase mi píšu!|To je lyžička na chladničke.|Fíha. A ja som jej už skoro odpísala.|Čo také?|Jasné, hneď som tam!
 Pohotovosť|Viem si naraz čítať správy, miešať kávu a počúvať ťa.|Čo som povedala?|Že… Počkaj, ešte mi tu niečo bliká.|Povedala som, že mi chýbaš.|Veď som predsa celý čas tu.
-Batéria|Keď vypnem zvuk, mám pocit, že niekoho sklamem.|Mňa si včera nechala uprostred vety.|Prepáč. Zodvihla som telefón aj pri tvojom stole.|A kto volal?|Automat. Chcel vedieť, či som spokojná.
-Päť minút|Vypínam. Tri, dva…|Môžem to stlačiť za teba?|Už je to. Aké je tu zrazu ticho.|A čo teraz?|Dopovieš mi včerajšok? Od tej časti pri okne.
+Batéria|Keď vypnem zvuk, mám pocit, že niekoho sklamem.|Minule si ma nechala uprostred vety.|Prepáč. Zodvihla som telefón aj pri tvojom stole.|A kto volal?|Automat. Chcel vedieť, či som spokojná.
+Päť minút|Vypínam. Tri, dva…|Môžem to stlačiť za teba?|Už je to. Aké je tu zrazu ticho.|A čo teraz?|Dopovieš mi to? Od tej časti pri okne.
 `],
 [1,'Jeden stôl','Zvolá spoločný obed','V pozvánke je len čas a číslo stola.',`
 Prostredník|Každý mi povedal, kde chce sedieť.|A ty?|Ja budem chodiť medzi stolmi. Aby sa nikto necítil sám.|A kde budeš jesť?|To som do plánu nezahrnula.

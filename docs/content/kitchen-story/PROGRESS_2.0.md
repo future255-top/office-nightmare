@@ -7,3 +7,4 @@
 - KS6 · Vstup a bod obnovy `34b5aad27e53321237eab8927463e2ec914ee400`. 15 predmetov × 4 stavy, druhé preskúmanie a podmienená reakcia. DOC-01 až DOC-12 zhodné s mapou meta-progression b3a17b19, posledné tri len cez archív.
 - KS7 · Vstup a bod obnovy `d165dc3823c685b280500450fd059ec41956f498`. Prechod 3 → 6 → 9 → 12 s návratmi a obnovou. Dve vylepšenia mimo víťaznej trojice, bez zmeny enginu.
 - KS8 · Vstup a bod obnovy `4023d277325bb9196a7f31cfa141fa55e69991b5`. 14/14 testov. 5 040 poradí a 20 160 návštev, 823 rôznych textov vrátane otázok. Odstránené opakovanie otázky Elixir.
+- KS9 · Vstup a bod obnovy `f0eba299aac3d7ff021a2171d33d53dfc655aecf`. 18/18 testov, 823 rôznych textových položiek, overených 48 udalostí cez adaptér troch slotov. Klient ani nasadenie sa nemenili.

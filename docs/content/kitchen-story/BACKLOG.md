@@ -7,3 +7,4 @@
 - [x] KS6 · Šesťdesiat interakcií a väzby na Osobný spis
 - [x] KS7 · Samostatný modul návštev, volieb a obnovy
 - [x] KS8 · Regresie trás, uloženia, odmien a obsahu
+- [x] KS9 · Redakcia, kontrola kompatibility a odovzdanie C2

@@ -82,7 +82,7 @@ Na doske vidno otlačené písmo.|Pri bočnom svetle vystúpi ryha po podpise.|9
 `,
 cups:`
 Všetky ušká smerujú doľava.|Jeden hrnček má uško namaľované.|2Ten darujem človeku, čo objednával riad.
-Pri útlej šálke stojí obrovský hrnček.|Na dne oboch je rovnaké množstvo kávy.|3Na veľkosti porcie sme sa zhodli.
+Pri malej šálke stojí obrovský hrnček.|Na dne oboch je rovnaké množstvo kávy.|3Na veľkosti porcie sme sa zhodli.
 Desať rôznych hrnčekov na jednom podnose.|Dajú sa zoradiť podľa obitých okrajov.|8Každý pozná svoj. To stačí.
 Porcelán pri hrmení jemne zacinká.|Utierka medzi hrnčekmi ich utíši.|1Teraz budeme počuť aj kroky.
 `,

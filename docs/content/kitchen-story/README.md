@@ -1,0 +1,32 @@
+# Kuchynka C2 · Office Nightmares 2.0
+
+Samostatné slovenské scenáre a stavový modul pre štyri prestávky v kampani. Balík nemá externé závislosti. Obsahuje návrhy réžie, zvuku a pohybu pre budúce spracovanie v klientovi. Zdrojové dáta sú exporty ES modulov.
+
+| Po víťazstve | V miestnosti | Čo sa zmení | Ďalej |
+|---|---:|---|---|
+| 3 · Inbox | 6 | Káva, úľava a prvá otázka o čase | Dashboard |
+| 6 · SAS | 9 | Poruchy, pochybnosti o Architektovi | Meeting |
+| 9 · Auditor | 10 | Dva výpisy, rozhodnutie zostať | KPI s Aurorou |
+| 12 · Replikátor | 10 | Núdzové svetlo a posledná príprava | Administrátor s Nexus |
+
+## Kde začať
+
+- [Priestor, svetlo a mobilné ovládanie](KITCHEN_DESIGN.md) a [súradnice](room.mjs).
+- [Vstupné scény](scenes.mjs) obsahujú 48 replík s réžiou. [Desať osobných príbehov](PERSONAL_STORIES.md) vedie na [40 kapitol](stories.mjs) s 200 replikami.
+- [Dobrovoľné otázky](talks.mjs) majú 120 samostatných odpovedí. Na jednej trase sa ponúkne 18 + 27 + 30 + 30 otázok. [Rozhovory pri čakaní](ambient.mjs) tvoria samostatný výber 52 scén, najviac dve za návštevu.
+- [Predmety](objects.mjs) majú 60 stavov, každý s reakciou na opakovanie a podmienenou replikou. Dokumenty sa pripájajú cez ID.
+- [Modul](kitchen.mjs) a [dohoda s klientom](INTEGRATION.md) opisujú aj ukladanie, návraty a hranicu zodpovednosti kampane.
+- [Výsledky](TEST_REPORT.md), [odovzdanie](HANDOFF.md) a [body obnovy](PROGRESS_2.0.md).
+
+## Lokálna kontrola
+
+Z koreňa repozitára v Node.js 24 bez inštalácie balíkov
+
+```sh
+cd docs/content/kitchen-story
+node --test kitchen.test.mjs
+```
+
+## Ďalšia práca
+
+Pracovať po menších overiteľných zmenách. Pred úpravou overiť vetvu, SHA a zálohu. Čítať potrebné časti dokumentácie a zmenené súbory. Neopakovať rozbor nezmeneného kódu. Približne každú minútu stručne oznámiť postup a prekážky. Pri otázke „Stav?“ odpovedať a pokračovať. Počas vývoja cielene testovať, pred odovzdaním vykonať celú regresiu a zhrnúť výsledky. Po bloku aktualizovať miestne záznamy, zapísať commit bez force a overiť rozsah aj obsah na GitHube. Úspora času nesmie oslabiť ochranu dát, kvalitu textov ani testy.
