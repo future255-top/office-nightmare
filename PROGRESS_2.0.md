@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.12 · Replikátor a situačné hlášky
+
+Replikátor C, 170 HP. [Simulácia](docs/simulations/b8-campaign/replica.json) dala 101 výhier hráča zo 140, medián 9 ťahov. Boss prehovoril trikrát v 60 bojoch a štyrikrát v 80. V 70 bojoch hrdinovia reagovali dvakrát, v 63 raz a v siedmich zostali ticho. Prešlo 28 testov. Nasleduje diskusia o Administrátorovi. Klient bez zmeny. Záloha `backup/v2-before-b8512-42a68b58`.
+
 ## 2027-01-01 · B8.5.11 · KPI Devourer
 
 KPI Devourer C, 166 HP. [Párové porovnanie](docs/simulations/b8-campaign/kpi.json) dalo 129/140 výhier pri ignorovaní KPI a 134/140 pri ich sabotovaní. Medián 8 ťahov v oboch skupinách, bez prekročenia limitu. Prešlo 19 testov. Pri ladení preveriť náročnosť a skoršie spustenie opravy, ktorá sa vyhodnotila iba 9-krát v 280 bojoch. Nasleduje diskusia o Replikátorovi. Klient bez zmeny. Záloha `backup/v2-before-b8511-8fe53d94`.

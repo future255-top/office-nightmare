@@ -10,20 +10,21 @@ export const draft={Firewall:158,Archivist:162,KPI:166,Replicator:170,Admin:174}
 export function prototype(id,protocolSeed=null,keepPile=false){
  const firewall=id==='Firewall'&&protocolSeed!==null
  const metrics=id==='KPI'&&protocolSeed!==null
+ const replica=id==='Replicator'&&protocolSeed!==null
  const archive=id==='Archivist'&&protocolSeed!==null
  const max=draft[id]
  const raw={
   intent(o,e){
    const living=o.life.flatMap((x,i)=>x?[i]:[])
-   const phase=firewall?o.phase:archive||metrics?(o.before<max/2?2:1):(o.before<=max/2?2:1),spread=o.turn%3===2
+   const phase=firewall?o.phase:archive||metrics||replica?(o.before<max/2?2:1):(o.before<=max/2?2:1),spread=o.turn%3===2
    const aim=living.includes(e.redirect)?e.redirect:highest(living,o.openingLife)
    const target=spread?living:[aim]
    const penalty=id==='KPI'&&!metrics&&e.plays<3?4:0
-   const copy=id==='Replicator'?Math.min(5,Math.floor(e.direct/2)):0
+   const copy=id==='Replicator'&&!replica?Math.min(5,Math.floor(e.direct/2)):0
    const boost=firewall?(o.protocol==='attack'?(phase===2?5:3):0):(phase===2?2:0)
    const force=(spread?7:15)+boost+penalty+copy-(o.weak?e.weakPower:0)
    const notice=firewall?{protocol:o.protocol,remaining:o.protocol==='repair'?Math.max(0,12-o.before+o.boss):null}:{}
-   return {...notice,name:id,target,spread,phase,force,forces:o.life.map((_,i)=>target.includes(i)?force:0)}
+   return {...notice,name:id,target,spread,phase,force,forces:o.life.map((_,i)=>target.includes(i)?force+(replica&&i===aim?e.extra:0):0)}
   },
   resolve(o,e){
    const r=resolveTurn(o,e,raw.intent(o,e))
@@ -37,7 +38,7 @@ export function prototype(id,protocolSeed=null,keepPile=false){
   }
  }
  const effects=s=>({perBlock:s.perBlock,weakPower:s.weakPower??3,guard:s.guard,redirect:s.redirect,
-  plays:s.played.length,direct:s.previousDirect})
+  plays:s.played.length,direct:s.previousDirect,extra:s.replicaExtra??0})
  function intent(s){
   if(s.outcome!=='active')return null
   return raw.intent({...s.opening,boss:s.heroes.boss,life:s.heroes.team.map(t=>t.hp)},effects(s))
@@ -74,7 +75,7 @@ export function prototype(id,protocolSeed=null,keepPile=false){
   }
   const actor=k.startsWith('!')?s.heroes.team[Number(k[1])].id:s.deck.find(c=>c.key===k).owner
   const next=k.startsWith('!')?{...s,heroes:ultimate(s.heroes,actor),previousDirect:0}:
-   castModelCard(s,move,raw,effects,intent)
+   castModelCard(s,move,raw,effects,intent,replica?s.combat:undefined)
   next.previousHero=k.startsWith('!')?null:actor
   next.played=s.played.concat(k)
   if(!next.heroes.boss)next.outcome='win'

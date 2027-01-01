@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.12 · 2027-01-01.** Replikátor C, 170 HP. [Simulácia](docs/simulations/b8-campaign/replica.json) dala 101 výhier hráča zo 140, medián 9 ťahov. Boss prehovoril trikrát v 60 bojoch a štyrikrát v 80. V 70 bojoch hrdinovia reagovali dvakrát, v 63 raz a v siedmich zostali ticho. Prešlo 28 testov. Nasleduje diskusia o Administrátorovi. Klient bez zmeny.
+
 **B8.5.11 · 2027-01-01.** KPI Devourer C, 166 HP. [Párové porovnanie](docs/simulations/b8-campaign/kpi.json) dalo 129/140 výhier pri ignorovaní KPI a 134/140 pri ich sabotovaní. Medián 8 ťahov v oboch skupinách, bez prekročenia limitu. Prešlo 19 testov. Pri ladení preveriť náročnosť a skoršie spustenie opravy, ktorá sa vyhodnotila iba 9-krát v 280 bojoch. Nasleduje diskusia o Replikátorovi. Klient bez zmeny.
 
 **B8.5.10 · 2027-01-01.** Archivár C s dvoma fázami a odmenou za tri pečate. [Výsledky](docs/simulations/b8-campaign/archivist.json) pri zachovaní balíčka sú 125/140 výhier hráča pri starom zamykaní, 136/140 pri pečatiach bez odmeny a 135/140 s odmenou. Medián s odmenou 8 ťahov. Prešlo 13 testov. Klient bez zmeny. Ďalší na diskusiu je KPI Devourer. Pred ladením B9 zopakovať merania piatich prototypov vrátane Firewallu a dĺžky kampane. Pri zmene ťahu sa pôvodne strácali nedobraté karty. Oprava je zapnutá iba v novej štúdii Archivára. Overiť nízku náročnosť desiateho boja.
@@ -374,7 +376,7 @@ Schválené názvy v rozhraní sú **Pasívna schopnosť** a **Pasívne schopnos
 
 - [ ] **Q6.1** Vylepšiť kontaktné tiene, postoje, odozvu, kotvy efektov a výber cieľa. Stabilizovať ruku a zväčšiť detaily kariet, ulti a pasívnych schopností.
 - [ ] **Q6.2** Ukázať prerušenie 18/18, čistú energiu, bloky, odraz, horenie, kombinácie, očakávanú ujmu, Nadčas a držiteľa Podpisu ešte pred použitím. [Základ náhľadu](docs/AUDIT_21.md#náhľad-zásahu) je na vývojovej vetve. Doplniť najmä rozdiel v strate HP pre každý dostupný cieľ pred potvrdením a vysvetlenie okamžitých tímových kariet. Pri prenose [príbehových názvov](docs/simulations/b4/PROGRESS.md#nazvy) do klienta zmeniť avízo, opis zásahu, výučbu a testy spolu. Hydra má Trojité hodnotenie a Keeper Časovú pečiatku.
-- [ ] **Q6.3** Zaviesť [situačné bubliny](docs/KVALITA_2.0.md#hlášky-v-boji) bez nových scén. Prvú výmenu pri návrate ku Keeperovi overiť s rôznymi zostavami. Viesť zásobník 15–25 situácií na bossa, v bežnom boji najviac 2–3 výmeny. Strážiť tón, dostupnosť hovoriaceho, kolízie a opakovanie.
+- [ ] **Q6.3** Zaviesť [situačné bubliny](docs/KVALITA_2.0.md#hlášky-v-boji) bez nových scén. Prvú výmenu pri návrate ku Keeperovi overiť s rôznymi zostavami. Viesť zásobník 15–25 situácií na bossa, pre všetkých 15 bossov v bežnom boji 3–4 hlášky bossa a najviac dve vhodné odpovede živých hrdinov. Medzi výmenami aspoň jeden ťah ticha. Pri kratšom boji menej. Pridať tri formulácie opakovaných situácií, občasný situačný humor a obmenu pri ďalšom pokuse. Simulátor má banku Replikátora, doplniť ostatných 14. Strážiť tón, dostupnosť hovoriaceho, kolízie a opakovanie.
 
 ### Q7
 
