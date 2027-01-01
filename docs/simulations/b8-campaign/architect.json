@@ -1,0 +1,247 @@
+{
+  "groups": [
+    {
+      "both": 0,
+      "endings": {
+        "win": 360
+      },
+      "hp": 192,
+      "interrupted": 27,
+      "long": 6,
+      "mean": 3.083,
+      "median": 3.0,
+      "mode": "clean",
+      "n": 360,
+      "noCard": 360,
+      "short": 259,
+      "strike": 101,
+      "support": false,
+      "target": 95,
+      "totalMedian": null
+    },
+    {
+      "both": 7894,
+      "endings": {
+        "win": 12600
+      },
+      "hp": 192,
+      "interrupted": 2808,
+      "long": 16,
+      "mean": 2.327,
+      "median": 2.0,
+      "mode": "clean",
+      "n": 12600,
+      "noCard": 164,
+      "short": 11450,
+      "strike": 1204,
+      "support": true,
+      "target": 1134,
+      "totalMedian": null
+    },
+    {
+      "both": 0,
+      "endings": {
+        "loss": 4,
+        "win": 356
+      },
+      "hp": 216,
+      "interrupted": 38,
+      "long": 29,
+      "mean": 4.411,
+      "median": 4.0,
+      "mode": "clean",
+      "n": 360,
+      "noCard": 360,
+      "short": 82,
+      "strike": 268,
+      "support": false,
+      "target": 249,
+      "totalMedian": null
+    },
+    {
+      "both": 10735,
+      "endings": {
+        "loss": 5,
+        "win": 12595
+      },
+      "hp": 216,
+      "interrupted": 4220,
+      "long": 271,
+      "mean": 3.428,
+      "median": 3.0,
+      "mode": "clean",
+      "n": 12600,
+      "noCard": 0,
+      "short": 7385,
+      "strike": 4415,
+      "support": true,
+      "target": 4944,
+      "totalMedian": null
+    },
+    {
+      "both": 0,
+      "endings": {
+        "loss": 37,
+        "win": 323
+      },
+      "hp": 240,
+      "interrupted": 51,
+      "long": 59,
+      "mean": 5.628,
+      "median": 5.0,
+      "mode": "clean",
+      "n": 360,
+      "noCard": 360,
+      "short": 5,
+      "strike": 330,
+      "support": false,
+      "target": 296,
+      "totalMedian": null
+    },
+    {
+      "both": 11742,
+      "endings": {
+        "loss": 132,
+        "win": 12468
+      },
+      "hp": 240,
+      "interrupted": 4880,
+      "long": 1406,
+      "mean": 4.659,
+      "median": 4.0,
+      "mode": "clean",
+      "n": 12600,
+      "noCard": 0,
+      "short": 2556,
+      "strike": 7600,
+      "support": true,
+      "target": 8638,
+      "totalMedian": null
+    },
+    {
+      "both": 0,
+      "endings": {
+        "loss": 26,
+        "win": 294
+      },
+      "hp": 192,
+      "interrupted": 5,
+      "long": 26,
+      "mean": 3.3,
+      "median": 3.0,
+      "mode": "full",
+      "n": 320,
+      "noCard": 320,
+      "short": 229,
+      "strike": 106,
+      "support": false,
+      "target": 65,
+      "totalMedian": 11.0
+    },
+    {
+      "both": 6840,
+      "endings": {
+        "loss": 300,
+        "win": 10900
+      },
+      "hp": 192,
+      "interrupted": 1895,
+      "long": 475,
+      "mean": 2.503,
+      "median": 2.0,
+      "mode": "full",
+      "n": 11200,
+      "noCard": 7,
+      "short": 9169,
+      "strike": 2004,
+      "support": true,
+      "target": 1556,
+      "totalMedian": 10.0
+    },
+    {
+      "both": 0,
+      "endings": {
+        "loss": 89,
+        "win": 231
+      },
+      "hp": 216,
+      "interrupted": 9,
+      "long": 53,
+      "mean": 4.584,
+      "median": 3.0,
+      "mode": "full",
+      "n": 320,
+      "noCard": 320,
+      "short": 177,
+      "strike": 198,
+      "support": false,
+      "target": 90,
+      "totalMedian": 12.0
+    },
+    {
+      "both": 10131,
+      "endings": {
+        "loss": 844,
+        "win": 10356
+      },
+      "hp": 216,
+      "interrupted": 2824,
+      "long": 1359,
+      "mean": 3.795,
+      "median": 3.0,
+      "mode": "full",
+      "n": 11200,
+      "noCard": 0,
+      "short": 7159,
+      "strike": 3967,
+      "support": true,
+      "target": 2682,
+      "totalMedian": 11.0
+    },
+    {
+      "both": 0,
+      "endings": {
+        "loss": 176,
+        "win": 144
+      },
+      "hp": 240,
+      "interrupted": 11,
+      "long": 67,
+      "mean": 5.556,
+      "median": 4.5,
+      "mode": "full",
+      "n": 320,
+      "noCard": 320,
+      "short": 146,
+      "strike": 287,
+      "support": false,
+      "target": 107,
+      "totalMedian": 13.0
+    },
+    {
+      "both": 10889,
+      "endings": {
+        "loss": 2242,
+        "win": 8958
+      },
+      "hp": 240,
+      "interrupted": 3200,
+      "long": 2233,
+      "mean": 5.028,
+      "median": 4.0,
+      "mode": "full",
+      "n": 11200,
+      "noCard": 0,
+      "short": 4435,
+      "strike": 6813,
+      "support": true,
+      "target": 4532,
+      "totalMedian": 13.0
+    }
+  ],
+  "prefix": {
+    "limit": 1,
+    "loss": 39,
+    "reached": 320
+  }
+}

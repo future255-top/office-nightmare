@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.15 · 2027-01-01.** Schválená podpora D. [Porovnanie 192, 216 a 240 HP](docs/simulations/b8-campaign/ARCHITEKT.md) odporúča na test 240 HP, druhé dvere pri 144 a posily pri 96. Medián záveru 4 ťahy, do rozsahu 4–6 spadlo 40,5 % záverov s preneseným stavom. Overiť priebeh s jedným živým hrdinom a jeden limit pred posilami. Prešlo 48 testov. Voľba HP čaká na schválenie. Klient bez zmeny.
+
 **B8.5.14 · 2027-01-01.** Hallucination Engine C používa výhradne kartové ilúzie. Na bojisku sa falošné verzie hrdinov neobjavia. [Meranie](docs/simulations/b8-campaign/illusion.json) pri 139 vstupoch a šanciach odhalenia 0, 50, 75 a 100 % dalo 51, 88, 107 a 131 výhier hráča. Prešlo 42 testov. Pred ladením overiť čitateľnosť na telefóne. Nasleduje diskusia o Architektovi. Klient bez zmeny.
 
 **B8.5.13 · 2027-01-01.** Administrátor C s odložiteľnými kľúčmi a dvoma fázami. [Meranie](docs/simulations/b8-campaign/admin.json) zo 139 rovnakých vstupov dalo 98 výhier bez použitia, 119 pri prvej príležitosti, 117 pri voľnom načasovaní a 117 pri čakaní na druhú fázu. Prešlo 38 testov. Hallucination má 88 výhier hráča pri správnom rozpoznaní a 51 pri ignorovaní odrazov. Ďalej prediskutovať čitateľnosť odrazov a silu plošného útoku. Bez nasadenia.

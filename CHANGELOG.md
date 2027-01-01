@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.15 · Architekt a posily
+
+Schválená podpora D. [Porovnanie 192, 216 a 240 HP](docs/simulations/b8-campaign/ARCHITEKT.md) odporúča na test 240 HP, druhé dvere pri 144 a posily pri 96. Medián záveru 4 ťahy, do rozsahu 4–6 spadlo 40,5 % záverov s preneseným stavom. Overiť priebeh s jedným živým hrdinom a jeden limit pred posilami. Prešlo 48 testov. Voľba HP čaká na schválenie. Klient bez zmeny. Záloha `backup/v2-before-b8515-db011542`.
+
 ## 2027-01-01 · B8.5.14 · Hallucination Engine
 
 Hallucination Engine C používa výhradne kartové ilúzie. Na bojisku sa falošné verzie hrdinov neobjavia. [Meranie](docs/simulations/b8-campaign/illusion.json) pri 139 vstupoch a šanciach odhalenia 0, 50, 75 a 100 % dalo 51, 88, 107 a 131 výhier hráča. Prešlo 42 testov. Pred ladením overiť čitateľnosť na telefóne. Nasleduje diskusia o Architektovi. Klient bez zmeny. Záloha `backup/v2-before-b8514-72f67c65`.

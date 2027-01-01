@@ -10,6 +10,8 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.15 · 2027-01-01.** Schválená podpora D. [Porovnanie 192, 216 a 240 HP](ARCHITEKT.md) odporúča na test 240 HP, druhé dvere pri 144 a posily pri 96. Medián záveru 4 ťahy, do rozsahu 4–6 spadlo 40,5 % záverov s preneseným stavom. Overiť priebeh s jedným živým hrdinom a jeden limit pred posilami. Prešlo 48 testov. Voľba HP čaká na schválenie. Klient bez zmeny.
+
 **B8.5.14 · 2027-01-01.** Hallucination Engine C používa výhradne kartové ilúzie. Na bojisku sa falošné verzie hrdinov neobjavia. [Meranie](illusion.json) pri 139 vstupoch a šanciach odhalenia 0, 50, 75 a 100 % dalo 51, 88, 107 a 131 výhier hráča. Prešlo 42 testov. Pred ladením overiť čitateľnosť na telefóne. Nasleduje diskusia o Architektovi. Klient bez zmeny.
 
 [Model C](illusion.mjs) ponecháva 176 HP a pôvodný trojťahový cyklus. Oddelená úloha nemení ruku ani tím. Pri 88 HP a menej sa zobrazia dve chybné karty, inak jedna. Typy chýb sú symbol, portrét na karte, hodiny a tieň. Za každú prehliadnutú ilúziu +5 k útoku. Obe odhalené znížia silu útoku o 3, pri ďalšom oslabení platí silnejšie. Každá správne rozpoznaná ilúzia dá bod. V druhej fáze môže raz za boj pridať bod tajná trojica. Po troch bodoch boss stratí 15 HP a odolnosť na najbližší výskyt Naučeného vzorca vrátane prebiehajúceho, hráč získa jednu energiu v danom ťahu. Prebytočný bod zostane.
