@@ -24,3 +24,4 @@
 - KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou · keeper-guide.mjs
 - KS24 · Inbox, odovzdanie slova KS20 a učenie v C2 · inbox-guide.mjs
 - KS25 · Pokročilé pravidlá a overené podmienky D2 až D5 · advanced-guide.mjs
+- KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami · handbook.mjs
