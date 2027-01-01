@@ -1,0 +1,80 @@
+{
+ "reset": {
+  "campaigns": 216,
+  "attempts": 518,
+  "afterLoss": 86,
+  "maxBytes": 36,
+  "synonyms": 70,
+  "counts": {
+   "open": {
+    "n": 518,
+    "compared": 514,
+    "repeat": 154
+   },
+   "line": {
+    "n": 2295,
+    "compared": 2231,
+    "repeat": 694
+   },
+   "family": {
+    "n": 2295,
+    "compared": 2289,
+    "repeat": 109
+   },
+   "afterLoss": {
+    "n": 86,
+    "compared": 84,
+    "repeat": 28
+   },
+   "exchange": {
+    "n": 260,
+    "compared": 249,
+    "repeat": 38
+   },
+   "joke": {
+    "n": 15,
+    "compared": 12,
+    "repeat": 8
+   }
+  }
+ },
+ "persistent": {
+  "campaigns": 216,
+  "attempts": 518,
+  "afterLoss": 86,
+  "maxBytes": 1018,
+  "synonyms": 95,
+  "counts": {
+   "open": {
+    "n": 518,
+    "compared": 514,
+    "repeat": 0
+   },
+   "line": {
+    "n": 2294,
+    "compared": 2232,
+    "repeat": 175
+   },
+   "family": {
+    "n": 2294,
+    "compared": 2288,
+    "repeat": 97
+   },
+   "afterLoss": {
+    "n": 86,
+    "compared": 84,
+    "repeat": 0
+   },
+   "exchange": {
+    "n": 261,
+    "compared": 250,
+    "repeat": 19
+   },
+   "joke": {
+    "n": 15,
+    "compared": 12,
+    "repeat": 6
+   }
+  }
+ }
+}

@@ -33,3 +33,4 @@
 - [x] **BD31** Adaptér potvrdených krokov klienta
 - [x] **BD32** Párované súboje Hydry a Keepera
 - [x] **BD33** Časovanie podľa významu potvrdenej udalosti
+- [x] **BD34** Úsporná pamäť počutých viet
