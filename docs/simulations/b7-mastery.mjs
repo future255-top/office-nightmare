@@ -15,6 +15,7 @@ export function specialize(s,base,branch,i,intent,combat,cast){
  const heal=(a,n)=>give(a,n,'heal')
  const aims=()=>intent(s).target
  const cursed=h.turn<=h.curseUntil,prev=s.previousHero==='volt'
+ const d2=s.deck.find(x=>x.key===k)?.d2
  let fired=true,late=false,input=s
  if(branch==='A'&&power[k])c.value=power[k]
  else switch(id){
@@ -22,7 +23,7 @@ export function specialize(s,base,branch,i,intent,combat,cast){
  case 'a:B':case 'h:B':fired=false;break
  case 'r:A':p.debt=0;break
  case 'r:B':case 'Hex-3:B':draw();break
- case 'u:B':if(fired=h.fire.length>=2)c.extras.push({type:'ignite',amount:4});break
+ case 'u:B':if(fired=h.fire.length>=(d2?1:2))c.extras.push({type:'ignite',amount:4});break
  case 'B:A':p.echoCap=8;fired=s.previousDirect>5;break
  case 'B:B':{
   const a=live.find(a=>a.id===s.previousHero)
@@ -116,6 +117,11 @@ export function record(trace,s,k){
  const m=s.heroes.round.master
  if(!trace||!m||m.id!==k+':'+s.deck.find(x=>x.key===k)?.branch)return
  trace.play.push(m.id)
+ const slot=s.deck.find(x=>x.key===k)
+ if(slot.d2&&(m.id==='a:B'||m.id==='h:B')){
+  const owner=m.id==='a:B'?'chronos':'ember'
+  if(Object.keys(s.heroes.round.played).some(id=>id!==owner))pair(s.heroes,s.deck,[k],trace)
+ }
  if(m.fired)trace.fire.push(m.id)
 }
 export function pair(h,deck,keys,trace){

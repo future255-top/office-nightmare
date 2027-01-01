@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B9.1f.4 · D2
+
+[Päť úprav proti D a C3](docs/simulations/b8-campaign/D2.md). D2 dokončilo 336/336 ciest, medián 256 minút, 254 v pásme 4–6 hodín. Prešlo 98 testov. Klient bez zmeny. Záloha `backup/v2-before-d2-1e154af0`.
+
 ## 2027-01-01 · B9.1f.3 · Odmeny D v celej kampani
 
 [Porovnanie s C3](docs/simulations/b8-campaign/ODMENY_D.md) zahŕňa 6 × 336 štartov a 160 cielených ciest. Všetkých 80 vetiev overených v simulátore. Miešaná skupina dokončila 336 ciest, medián 265,75 minúty. Ďalej preveriť Keepera spolu s Inboxom a zriedkavé efekty. Klient bez zmeny. Záloha `backup/v2-before-b91f3-90f51b4d`.

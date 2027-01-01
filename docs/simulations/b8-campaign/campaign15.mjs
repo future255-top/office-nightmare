@@ -1,3 +1,4 @@
+import {restore,reserve,pressure} from './d2.mjs'
 import {initialBook,victory,options as offers,upgrade} from './mastery.mjs'
 import {personality,prepareAid,aidFor} from './personality.mjs'
 import {withTrialPlan} from '../b4/turn.mjs'
@@ -106,7 +107,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  if(mode){
   const raw=m
   const adjust=s=>plan=>{
-   const out=increase(actor?actor.change(s,plan):plan,bonus(mode,stage,s.heroes.turn))
+   const out=increase(actor?actor.change(s,plan):plan,bonus(mode,stage,s.heroes.turn)+(p.d2?pressure(stage):0))
    return stage===2&&trial?.relief&&out?.forces?
     {...out,forces:out.forces.map(x=>Math.max(0,x-trial.relief))}:out
   }
@@ -119,6 +120,10 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  }
  const rank=stage===1?1:stage<=4?2:stage<14?3:4
  const trace=p.book?{play:[],fire:[]}:null
+ if(p.d2){
+  trace.reservePlays=[]
+  for(const slot of s.deck??[])if(slot.branch)slot.d2=true
+ }
  const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m,trace)
  const stats={startHP:s.heroes.team.reduce((t,x)=>t+x.hp,0),turns:0,redirect:0,blocked:false,fragment:0,phase3:0,used:0,memory:stage>=14&&!!greeting(id,previous)}
  if(stage>=3&&loadout==='keeper'){s.heroes.energy++;stats.fragment++}
@@ -167,6 +172,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
    if(!h.boss){s.outcome='win';break}
   }
   const step=skill.play(s,move)
+  if(p.d2&&p.free.includes(k))trace.reservePlays.push(k)
   if(k==='end'&&actor)actor.settle(s,step)
   s=step.state
   if(k==='end'){
@@ -183,7 +189,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
    }
    if(final&&door&&s.heroes.boss<=48&&s.outcome==='active'){
     const options=choices(team)
-    const r=finish(s,240,options[mix(seed+303)%options.length],trace)
+    const r=finish(s,240,options[mix(seed+303)%options.length],trace,p.d2?p.free:[])
     stats.phase3=r.turn;stats.used=r.used;stats.turns+=r.turn;s.outcome=r.outcome
     break
    }
@@ -200,6 +206,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
 export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=null){
  const p={route:routeFor(rescue),hp:initialHealth(),slots,last:[],owned:Object.fromEntries(slots.map(c=>[c.id,c])),usage:{}}
  if(probe?.master)p.book=initialBook()
+ if(probe?.d2){p.d2=true;p.free=[]}
  const mode=probe?.mode
  const rows=[]
  for(let stage=1;stage<=15;stage++){
@@ -250,6 +257,10 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
      }
     }
     p.book=victory(p.book,stage,team,changes)
+    if(p.d2&&[9,12].includes(stage)){
+     row.free=reserve(p.book,team,p.hp,p.usage,salt)
+     p.free.push(row.free.key)
+    }
     if(p.book.pending){
      const branch=policy==='mixed'?(salt%2?'A':'B'):policy
      const pool=offers(p.book).filter(x=>!x.branch||x.branch===branch)
@@ -265,6 +276,7 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
    const report={life:r.life}
    if(stage<=7)report.rescued=p.route[stage-1]
    p.hp=recoverVictory(entry.hp,{boss:Math.min(stage,10),participants:team},report).health
+   if(p.d2&&stage===2)rows.at(-1).healed=restore(p.hp)
    p.slots=gear.slots;p.owned=gear.owned;p.last=team
    for(const hero of team)p.usage[hero]=(p.usage[hero]??0)+1
    break

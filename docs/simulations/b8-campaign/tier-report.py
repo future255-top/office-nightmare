@@ -55,4 +55,27 @@ def coverage(xs):
 out['coverage']=coverage(x for name,d in runs.items() if name!='pilot' for x in d.values())
 out['focus']=dict(n=len(focus),won=sum(x['won'] for x in focus),coverage=coverage(focus),
  target=[len(set(x['target'] for x in focus if any(x['target'] in y[k] for y in x['rows']))) for k in ['play','fire']])
+if 'D2' in runs:
+ d=runs['D2']
+ extra={}
+ for name in ['mixed','D2']:
+  group=list(runs[name].values())
+  c=coverage(group)
+  extra[name]=dict(inboxHP=median(y['startHP'] for x in group for y in x['rows'] if y['stage']==3 and not y['attempt']),
+     triggered=sum(bool(v[2]) for v in c.values()),branches={k:c[k] for k in ['a:B','h:B','u:B']})
+ for rotate in [False,True]:
+  paid=[]
+  for x in d.values():
+   if x['rotate']!=rotate:continue
+   free=[y for y in x['rows'] if 'free' in y]
+   if x['won']:assert [y['stage'] for y in free]==[9,12]
+   for y in free:
+    assert y['win'] and y['free']['hero'] not in y['team']
+    paid.append(any(y['free']['key'] in z['reservePlays'] for z in x['rows'] if z['stage']>y['stage']))
+  extra['rotate' if rotate else 'steady']=[sum(paid),len(paid)]
+ extra['heal']=median(y['healed'] for x in d.values() for y in x['rows'] if 'healed' in y)
+ delta=[time(x)-time(runs['mixed'][k]) for k,x in d.items() if x['won'] and runs['mixed'][k]['won']]
+ extra['pairedD']=median(delta)
+ extra['fasterD']=sum(t<0 for t in delta)
+ out['comparison']=extra
 print(json.dumps(out,indent=1,sort_keys=True))

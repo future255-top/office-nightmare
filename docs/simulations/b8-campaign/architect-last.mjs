@@ -134,7 +134,7 @@ function protocol(f){
   return r
  }}
 }
-export function finish(input,max,choice=[],trace=null){
+export function finish(input,max,choice=[],trace=null,free=[]){
  let s=structuredClone(input)
  s.heroes.boss+=max-192;s.heroes.maxBoss=max
  const f={trace,deck:s.deck,cards:choice.slice(0,2),passive:choice[2],left:3,pairs:new Set(),interrupts:0,strikes:0}
@@ -166,6 +166,7 @@ export function finish(input,max,choice=[],trace=null){
      s[observeParts]=parts=>{f.parts=parts}
      s=castModelCard(s,move,{intent:()=>({target:f.left===1?[0,1,2]:[]})},()=>({}),()=>({target:f.left===1?[0,1,2]:[]}),combat)
      record(trace,s,k)
+     if(free.includes(k))trace.reservePlays.push(k)
      delete s[observeParts]
      s.previousHero=byKey.get(k).heroId
     }
