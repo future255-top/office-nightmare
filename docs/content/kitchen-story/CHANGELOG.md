@@ -4,3 +4,4 @@
 - KS3 · Desať osobných oblúkov a väzby na epilógy · stories.mjs, PERSONAL_STORIES.md
 - KS4 · Dobrovoľné rozhovory pri všetkých návštevách · talks.mjs
 - KS5 · Rozhovory dvojíc a trojíc na pozadí · ambient.mjs
+- KS6 · Šesťdesiat interakcií a väzby na Osobný spis · objects.mjs
