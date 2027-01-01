@@ -19,3 +19,4 @@
 - [x] **BD17** Bezpečné doručenie a obnova
 - [x] **BD18** Odovzdanie živých dialógov
 - [x] **BD19** Mapa správania D5
+- [x] **BD20** Predvídateľnosť útokov
