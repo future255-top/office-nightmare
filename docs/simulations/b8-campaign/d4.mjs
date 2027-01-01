@@ -12,6 +12,7 @@ export function storyEntry(p,n){
  }
  const own=Object.values(p.owned).filter(x=>byId.get(x.id).heroId===hero)
  if(own.every(x=>x.tier==='I')){
+  if(p.d4?.shield)return {...entry,temporary:true}
   const c=own.find(x=>byId.get(x.id).kind==='base')
   p.book.owned[c.id]={tier:'II'}
   p.owned[c.id]={id:c.id,tier:'II'}

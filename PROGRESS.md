@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B9.1f.7 · D5
+
+[Porovnanie D5 a D4](docs/simulations/b8-campaign/D5.md). Štít 12 odporúčaný na hráčsky test. Obe verzie dokončili 335/336 štartov. Prešlo 213 testov. Klient bez zmeny. Záloha `backup/v2-before-d5-f033f10c`.
+
 ## 2027-01-01 · B9.1f.6 · D4
 
 [Štyri povinné hrdinky, príbeh a porovnanie s D3](docs/simulations/b8-campaign/D4.md). KPI je desiaty, Archivár jedenásty. D4 +3 dokončilo 335/336 porovnateľných štartov. Na jednom štarte sa tím zastavil pri Auditorovi. Prešlo 209 testov. Klient bez zmeny. Záloha `backup/v2-before-d4-71e858cf`.

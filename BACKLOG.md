@@ -338,7 +338,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B9.1f.4** [D2 proti D a C3](docs/simulations/b8-campaign/D2.md) so všetkými piatimi úpravami.
 - [x] **B9.1f.5** [D3 proti D2 a skúška záveru](docs/simulations/b8-campaign/D3.md).
 - [x] **B9.1f.6** [D4 a D3, povinní hrdinovia, štyri stratégie a tri finále](docs/simulations/b8-campaign/D4.md).
-- [ ] **B9.1f.7** Preveriť náhradnú dvojicu po prehre pri Auditorovi, podmienky bezplatného II, vplyv zámkov a štít Archivára. Príbehové scény, avíza a ručné spustenie schopností čakajú na klienta.
+- [x] **B9.1f.7** [D5 a D4 v simulátore](docs/simulations/b8-campaign/D5.md). Vyskúšané štíty 12 a 16, dočasná II, rada pri Auditorovi, KPI, kópie a meranie zámkov.
+- [ ] **B9.1f.8** Návrh prvého hráčskeho testu od Firewallu cez Auditora a kuchynku po KPI. Príbeh, avíza a ručné ovládanie v klientovi. Preveriť aj náročný štart 6 pri Architektovi.
 - [ ] **B9.1g** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
 
 **B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
