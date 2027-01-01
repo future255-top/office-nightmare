@@ -21,3 +21,4 @@
 - [x] **BD19** Mapa správania D5
 - [x] **BD20** Predvídateľnosť útokov
 - [x] **BD21** Štyri úrovne a skryté údaje
+- [x] **BD22** Návrhy osobností

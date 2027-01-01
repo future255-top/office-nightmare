@@ -21,3 +21,4 @@
 - **BD19** Mapa 15 bossov a 35 obmien s pravidlami cieľov, reakcií a oprávnených odchýlok modelu. Záloha backup/content-combat-dialogues-bd18-471edb6f.
 - **BD20** 5 817 pokusov D5 a 420 kontrolných rozdaní. Porovnanie frekvencií, sekvencií a troch dĺžok úvodu podľa súpera.
 - **BD21** Samostatné meranie na štyroch kampaniach. 625 volieb akcie, 625 volieb cieľa a 22 823 prepočtov osobnosti bez zakázaného prístupu.
+- **BD22** Samostatné profily 15 bossov, preferencie, tvrdohlavosť, omyl a okamih zmeny taktiky. Návrhy nemenia povinné mechaniky ani aktívne pravidlá.
