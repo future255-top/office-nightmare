@@ -29,7 +29,7 @@ Vylúhovať|Tri minúty. Kým sa vylúhuje, nikam nejdem.|Mám niečo prevziať?
 [0,'Prázdne políčko','Prestane predvídať všetky problémy','Zajtrajšok môže mať aj vlastné plány.',`
 Dážď|Na stole vidím tri kruhy po pohároch.|Sú tu len dva.|Tretí tu býva, keď niekto príde s mokrým dáždnikom.|Mám ho odložiť pri dverách?|Už som tam dala vedro.
 Predstih|Raz som sa ospravedlnila za rozbitú šálku ešte pred raňajkami.|A potom spadla?|Nie. Celý deň ju nikto nevzal do ruky.|To je úspech?|Večer sme pili z odmerky.
-Pozvánka|Vravela som si, že ťa na obed nepozvem.|Mám taký zlý výhľad na popoludnie?|V duchu som už počula tvoje odmietnutie.|Dnes mám čas.|Vzala som ti odpoveď. Prepáč.
+Pozvánka|Vravela som si, že ťa na obed nepozvem.|Mám taký zlý výhľad na popoludnie?|V duchu som už počula tvoje odmietnutie.|Dnes mám čas.|Tak sa spýtam. Máš chuť na polievku?
 Voľné miesto|Na zajtra som nechala v diári jedno prázdne políčko.|Čo sa vtedy stane?|To zistíme pri obede. Prídeš?|Áno. Mám niečo priniesť?|Prekvapenie. Tentoraz sa nepozriem.
 `],
 [2,'Malé písmo','Opraví smernicu','Výnimku smie navrhnúť aj ten, komu pravidlo ublížilo.',`
@@ -47,14 +47,14 @@ Celá strana|Už sa mi to zmestí na stranu.|Zmenšila si písmo?|Vyhodila som o
 [2,'Ticho v zásuvke','Vypne','Nie každé svetielko je volanie o pomoc.',`
 Vibrácie|Počuješ to? Zase mi píšu!|To je lyžička na chladničke.|Fíha. A ja som jej už skoro odpísala.|Čo také?|Jasné, hneď som tam!
 Pohotovosť|Viem si naraz čítať správy, miešať kávu a počúvať ťa.|Čo som povedala?|Že… Počkaj, ešte mi tu niečo bliká.|Povedala som, že mi chýbaš.|Veď som predsa celý čas tu.
-Batéria|Keď vypnem zvuk, mám pocit, že niekoho sklamem.|Minule si ma nechala uprostred vety.|Prepáč. Zodvihla som telefón aj pri tvojom stole.|A kto volal?|Automat. Chcel vedieť, či som spokojná.
+Batéria|Keď vypnem zvuk, mám pocit, že niekoho sklamem.|Minule si ma nechala uprostred vety.|Ten hovor pri tvojom stole mohol počkať.|A kto volal?|Automat. Chcel vedieť, či som spokojná.
 Päť minút|Vypínam. Tri, dva…|Môžem to stlačiť za teba?|Už je to. Aké je tu zrazu ticho.|A čo teraz?|Dopovieš mi to? Od tej časti pri okne.
 `],
 [1,'Jeden stôl','Zvolá spoločný obed','V pozvánke je len čas a číslo stola.',`
 Prostredník|Každý mi povedal, kde chce sedieť.|A ty?|Ja budem chodiť medzi stolmi. Aby sa nikto necítil sám.|A kde budeš jesť?|To som do plánu nezahrnula.
 Odkaz|Mám ti odkázať, že tá poznámka nebola myslená zle.|Kto mi to chcel povedať?|Sľúbila som, že nepoviem.|Tak komu mám odpovedať?|Zase mne. Už vidím, kam to vedie.
 Spojenie|Vždy, keď sa dvaja pohádajú, sadnem si medzi nich.|Niekedy cez teba ani nevidím na druhú stranu.|Bála som sa, čo si poviete.|Možno len „prepáč“.|To by ste mali počuť jedna od druhej.
-Pozvanie|Zajtra obed. Jeden stôl. Kto môže, príde.|Bez programu?|Jediný bod je polievka. Aj ten je dobrovoľný.|Nechám ti miesto uprostred?|Radšej na kraji. Tentoraz sa aj ja najem.
+Pozvanie|Zajtra obed. Jeden stôl. Kto môže, príde.|Bez programu?|Jediný bod je polievka. Aj ten je dobrovoľný.|Nechám ti miesto uprostred?|Na kraji. Odtiaľ dočiahnem na soľ.
 `],
 [2,'Vlastným písmom','Predstaví vlastný nápad','Pod návrhom je môj podpis. Prvýkrát.',`
 Podpis|Kto tu nechal ten nákres?|Ty. Videla som ťa.|Pýtam sa, kto ho tu nechal na očiach.|Ja. Páči sa mi.|To je nepríjemné.

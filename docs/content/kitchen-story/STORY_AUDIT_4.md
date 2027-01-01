@@ -14,3 +14,10 @@ Pôvodný balík 57e4efea je na backup/content-kitchen-story-before-ks34-57e4efe
 | Inbox | Päť zachránených a pôvodných spolu. Výber nezobrazuje rozdanie. Potvrdením vznikne prvá ruka a avízo Duplicitných správ. B11.6a končí tu. |
 
 Kontrola prešla mechanické výroky v katalógoch, dialógoch, kuchynke a príručke vrátane dostupnosti a číselných tvrdení. Referenčné popisy budúcich bossov ostávajú uzamknuté do pozorovania. Zmeny tipov a jazykovú kontrolu zachytávajú ďalšie časti.
+## Postavy a vzťahy
+
+V presence4.mjs rozhodujú skutočné zdravotné príznaky. Bez potvrdenia spoločného zážitku nevstúpi do súkromnej reakcie spomienka na cudzí zásah alebo dokument. Oslobodená postava v tej istej kapitole ešte nemohla strážiť cestu z rezervy. Pôvodný prológ, hlasy zajatcov, prenosy D4 a pomoc mimo bojiska majú vlastné scenáre.
+
+Matica relations4.mjs má 45 vzťahov. Z pôvodných rozhovorov sa dalo doložiť 35 dvojíc vrátane trojrozhovorov. Nových desať výmen viaže postavy na spoločné pracovné návyky. Vstupujú do rovnakého limitu dvoch rozhovorov. Pôvodný výber zostáva reprodukovateľný.
+
+V arcs4.mjs má každá postava vlastný konflikt, opravu aj následok odmietnutia voľby. Oracle sa namiesto ďalšieho ospravedlnenia spýta na obed, Volt pomenuje zbytočný hovor, Nexus si vyberie stoličku pri soli. Tým sa jej posledný rozhovor spojí s epilógom. Záznam prínosu k rozhodnutiu je autorská interpretácia vrátane motívov z náhľadu. Nespúšťa ďalšie povinné repliky.

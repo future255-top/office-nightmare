@@ -97,3 +97,11 @@ test('45 jedinečných vzťahov, 10 doplnení, nikdy navyše nad limit C2',()=>{
  }
  assert.equal(hits.size,10)
 })
+import {arcs} from './arcs4.mjs'
+test('Desať odlišných rozhodnutí, opráv a záverov',()=>{
+ for(const field of ['hero','start','flaw','repair','relation','decision','change','lossOfChoice']){
+  assert.ok(arcs.every(x=>x[field]?.trim()))
+  assert.equal(new Set(arcs.map(x=>x[field])).size,10)
+ }
+ for(const a of arcs)assert.equal(a.chapters[3],a.ending)
+})

@@ -39,3 +39,4 @@
 - KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu · priority4.mjs, verify-priority4.mjs, reference4.mjs, live-tutor.mjs
 - KS39 · Prítomnosť a znalosť udalostí na siedmich trasách · presence4.mjs, continuation.test.mjs
 - KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov · relations4.mjs, kitchen.mjs, continuation.test.mjs
+- KS41 · Odlišné osobné rozhodnutia a väzby na epilógy · arcs4.mjs, stories.mjs, continuation.test.mjs, STORY_AUDIT_4.md, story.test.mjs

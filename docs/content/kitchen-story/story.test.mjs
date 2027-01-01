@@ -330,7 +330,7 @@ test('unique ids, resolvable speakers, contractions and reading report',()=>{
     for(const l of s.lines)assert.ok(s.participants.includes(l.speaker)&&l.text.trim()===l.text&&l.text.length,s.id)
   }
   assert.equal(whole.length,1370)
-  assert.equal(pool,8498)
+  assert.equal(pool,8497)
   assert.equal(core,2705)
   for(const t of whole){
     assert.equal(pages(t).join(' '),t)

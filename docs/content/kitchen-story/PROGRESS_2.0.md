@@ -39,3 +39,4 @@
 - KS38 · Vstup a bod obnovy `2628458e662a44986f7e38eead66d0b8acd71ff9`. Reálny zásah z B11.6a v dialogueBridge BD29 s liveEvents a adaptive. Obnova všetkých piatich priorít bez prekrytia.
 - KS39 · Vstup a bod obnovy `6fb6a8bd144461cd1821e85a603d85c84ac7bdce`. 105 vstupov do kapitol, 28 kuchyniek a 2 100 zmien zdravotných príznakov. Znalosť stránky a zásahu vyžaduje potvrdenie.
 - KS40 · Vstup a bod obnovy `9199eb0314b0934d7b393166c0a8133c34232b26`. Overená dostupnosť každého nového rozhovoru, obnova, zachovaný limit dvoch aj pôvodné výbery.
+- KS41 · Vstup a bod obnovy `674ffd2bd14f825c9e993109bf724c7b95a530fd`. Desať oblúkov, štyridsať kapitol a 1 024 zostáv epilógov.
