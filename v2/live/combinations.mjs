@@ -15,7 +15,7 @@ export function discoveredRecipes(ids,equipped=null){
  const known=new Set(ids)
  return [...byId.values()].filter(r=>known.has(r.id)&&(!equipped||r.keys.every(k=>equipped.includes(k))))
 }
-export const newTurn=(secret=null)=>({plays:[],pairs:[],secret})
+export const newTurn=(secret=null)=>({plays:[],pairs:[],secret,armed:false})
 // Only ordinary cards enter this history. A secret may span intervening
 // actions but not a turn boundary. Pair priority follows the earliest opener.
 export function afterCard(turn,key,aim=null,healed=false){
@@ -40,5 +40,5 @@ export function afterCard(turn,key,aim=null,healed=false){
   }
   earned.push(r.id)
  }
- return {turn:{plays,pairs,secret},earned,refund:pairs.length-turn.pairs.length}
+ return {turn:{plays,pairs,secret,armed:turn.armed||secret!==turn.secret},earned,refund:pairs.length-turn.pairs.length}
 }

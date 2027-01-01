@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.4b · V3 a účinky v prvých súbojoch
+
+[Účinky kombinácií](docs/B11_COMBOS.md) · 10 postupov pre prvé štyri postavy v riadených situáciách. Prešlo 45 testov vrátane ukladania a pôvodný test kampane. Ďalej odmeny D. Záloha `backup/v2-before-b114b-3942318c`.
+
 ## 2027-01-01 · B11.4a · Poradie kombinácií
 
 [Katalóg a vyhodnotenie](docs/B11_COMBOS.md) · 85 postupov porovnaných s modelom, 4 testy a kontrola zostavenia prešli. Nasledujú účinky v prvých dvoch súbojoch. Záloha `backup/v2-before-b114a-3df1b5b3`.

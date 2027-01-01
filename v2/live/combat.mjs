@@ -1,3 +1,5 @@
+import {newTurn} from './combinations.mjs'
+import {completeCard,settleOpening} from './opening-combos.mjs'
 import {recoverParty,support,prepare} from './opening-recovery.mjs'
 import {openingTactics,fightSeed} from './opening-tactics.mjs'
 import {contract,encounterScale} from './contracts.mjs'
@@ -25,10 +27,12 @@ const settings={echoCap:5,serumShift:1,bashBonus:3,aimCover:true,
 export function rules(prize='',team=0,trialII=false,difficulty,run){
  const scale=encounterScale(difficulty)
  if(run?.edition==='D5')scale.tactics=openingTactics(run.seed,contract(difficulty),run.attempt)
+ if(run?.v3)scale.response=settleOpening
  return game(team,team||prize?'normal':'hydra',prize,trialII,light,{...settings,scale})
 }
-export function dealt(seed=9485,rescue=null,difficulty,edition){
+export function dealt(seed=9485,rescue=null,difficulty,edition,v3=false){
  const run={...(difficulty===undefined?{}:{difficulty}),seed,rescue,prize:'',reward:null}
+ if(v3&&edition==='D5')run.v3=true
  if(edition==='D5')return openAttempt({...run,edition,attempt:0},roster())
  return {...run,s:context(run).begin(seed)}
 }
@@ -50,6 +54,7 @@ function openAttempt(run,pool){
  const {a}=context(next)
  const seed=run.attempt?fightSeed(run.seed,b+1,run.attempt):b?keeperSeed(run.seed):run.seed
  const s={...a.begin(b,seed,life),loan:0}
+ if(run.v3)s.combos=newTurn()
  prepare(s,a,aid)
  return {...next,s,entry:structuredClone(s)}
 }
@@ -158,7 +163,7 @@ export function usable(ctx,s,k){
 // No lookup of teammates, their visual anchors, or their animation tracks.
 export function action(ctx,s,k,aim=0){
  const {a}=ctx
- if(!usable(ctx,s,k)||(!k.startsWith('!')&&k!=='end'&&a.targeted(k)&&!s.life[aim]))return null
+ if(!usable(ctx,s,k)||(!k.startsWith('!')&&k!=='end'&&a.targeted(k)&&(!Number.isInteger(aim)||!s.life[aim])))return null
  const before=s,x=structuredClone(s),ending=k==='end',ult=k[0]==='!'
  const id=ending?k:ult?'!'+a.slots[+k[1]]:a.active(k)
  const owner=ending?-1:ult?+k[1]:a.owner(k)
@@ -167,6 +172,14 @@ export function action(ctx,s,k,aim=0){
  const intent=a.intent(s)
  if(ending)ctx.advance(x,[])
  else ctx.cast(x,k,aim)
+ let combinations
+ if(s.combos){
+  if(ending){
+   combinations=x.comboResult??[]
+   delete x.comboResult
+   x.combos=newTurn(s.combos.secret)
+  }else if(!ult)combinations=completeCard(a,s,x,id,aim)
+ }
  const hits=[]
  let hp=s.boss,ward=s.ward
  const hit=(kind,at,amount,bypass=false)=>{
@@ -182,11 +195,13 @@ export function action(ctx,s,k,aim=0){
   hit('direct',at,raw)
   if(id==='u'&&doses.length)hit('fire',1.42,doses.reduce((v,n)=>v+n,core),true)
   if(!ult&&x.plus)hit('echo',id==='a'?.77:id==='B'?1.685:doses.length?1.89:1.31,1)
+  if(combinations)for(const effect of combinations)if(effect.damage||effect.blocked)
+   hit('combo',hits.at(-1)?.at??at,effect.damage+effect.blocked,effect.id===62)
  }else if(hp>x.boss||ward>x.ward) hits.push({kind:ending?'fire':'direct',at,block:Math.max(0,ward-x.ward),lost:hp-x.boss,hp:x.boss,ward:x.ward})
  if(hp===0&&hits.length)hits.at(-1).ward=x.ward
  const echo=hits.find(v=>v.kind==='echo')?.at??null
  const duration=Math.max((echo||0)+.59,({a:1.17,u:doses.length?2.08:1.65,B:1.93,r:2.26,'!1':3.2,'!2':2.05,'!0':2.05,end:1.32}[id]??1.07))
- return cue({id,owner,aim,rank,raw,power,bonus,at,hits,duration,doses,core,echo,passive:echo!=null,
+ return cue({...(combinations?.length?{combinations}:{}),id,owner,aim,rank,raw,power,bonus,at,hits,duration,doses,core,echo,passive:echo!=null,
   hp:s.boss,ward:s.ward,turn:s.turn,life:s.life,resolved:{hp:x.boss,ward:x.ward},before,after:x,intent,
   refund:rank+1},ctx)
 }

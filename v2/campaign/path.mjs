@@ -1,3 +1,5 @@
+import {validTurn} from '../live/opening-combos.mjs'
+import {validDiscoveries} from '../live/combinations.mjs'
 import {context,dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry} from '../live/combat.mjs'
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
 import {recoverParty} from '../live/opening-recovery.mjs'
@@ -16,10 +18,16 @@ export function fresh(previous,difficulty,edition){
  const campaignNo=(previous?.campaignNo??0)+1
  return {...(edition?{edition}:{}),...(difficulty===undefined?{}:{difficulty,lowest:difficulty}),v:21,campaignNo,phase:'01',route:[],rescued:[],seen:[],claims:[],run:null,elapsed:0}
 }
+// Explicit development entry. Older saves and the released default keep their rules.
+export function startCampaign(previous,difficulty){
+ const discoveries=previous?.discoveries??[]
+ if(!validDiscoveries(discoveries))throw Error('Neplatné objavy')
+ return {...fresh(previous,difficulty,'D5'),discoveries:discoveries.slice()}
+}
 export const sequence=name=>rescuable.includes(name)?[name,...rescuable.filter(n=>n!==name)]:[]
 export function choose(p,name,seed=1+Math.floor(Math.random()*1e8)){
  if(p.phase!=='02'||p.route.length||!rescuable.includes(name))return p
- return {...p,route:sequence(name),run:dealt(seed,name,p.difficulty,p.edition),elapsed:0,branch:'outro'}
+ return {...p,route:sequence(name),run:dealt(seed,name,p.difficulty,p.edition,!!p.discoveries),elapsed:0,branch:'outro'}
 }
 const battle=p=>p.phase==='hydra'||p.phase==='keeper'
 const health=hp=>Array.isArray(hp)&&hp.length===3&&hp.every(n=>Number.isInteger(n)&&n>=0)
@@ -37,6 +45,8 @@ function valid(p){
  if(p.difficulty!==undefined&&(!known(p.difficulty)||p.lowest!==p.difficulty))return false
  if(p.difficulty===undefined&&p.lowest!==undefined)return false
  if(p.edition!==undefined&&(p.edition!=='D5'||!known(p.difficulty)))return false
+ if(p.discoveries!==undefined&&(p.edition!=='D5'||!validDiscoveries(p.discoveries)))return false
+ if(p.run&&!!p.run.v3!==!!p.discoveries)return false
  if(p.run&&(p.run.difficulty!==p.difficulty||p.run.edition!==p.edition))return false
  if(p.run&&p.edition&&(!Number.isSafeInteger(p.run.attempt)||p.run.attempt<0||!p.run.s?.tactics))return false
  if(p.campaignNo!=null&&(!Number.isSafeInteger(p.campaignNo)||p.campaignNo<1))return false
@@ -48,6 +58,10 @@ function valid(p){
  if(!s||!p.run.seed||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
  if(p.edition){
   const {entry,aid,attempt}=p.run
+  if(p.discoveries){
+   if(!validTurn(s.combos)||!validTurn(entry?.combos,true))return false
+   if(!s.combos.pairs.every(id=>p.discoveries.includes(id))||s.combos.secret&&!p.discoveries.includes(s.combos.secret))return false
+  }else if(s.combos||entry?.combos)return false
   if(!entry||entry.turn!==1||entry.b!==s.b||!entry.tactics||!health(entry.life)||!entry.life.every(Boolean))return false
   if(!Array.isArray(entry.hand)||entry.hand.length!==5||!Array.isArray(entry.pile)||entry.pile.length!==4)return false
   if(attempt?!['hp','card','energy'].includes(aid):aid!=='none')return false
@@ -111,6 +125,13 @@ export function saveTurn(p,run){
   if(p.run.exchange!==run.exchange)return p
   if(!locked(run)&&(!sameEntry(run)||run.attempt))run={...run,exchange:null}
  }
+ if(!!run.v3!==!!p.discoveries)return p
+ if(run.v3){
+  if(!validTurn(run.s.combos))return p
+  const {pairs,secret}=run.s.combos
+  const found=secret?[...pairs,secret]:pairs
+  if(found.some(id=>!p.discoveries.includes(id)))p={...p,discoveries:[...new Set([...p.discoveries,...found])]}
+ }
  const result=outcome(run.s)
  // The board keeps its final animation. Persist a playable start instead,
  // even if the player closes the app before the retry button appears.
@@ -150,7 +171,7 @@ const backup=checkpoint+':backup'
 function readSlot(storage,key,decode=restore){
  try{return decode(JSON.parse(storage.getItem(key)))}catch{return null}
 }
-export const sameRun=(a,b)=>a.edition===b.edition&&a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
+export const sameRun=(a,b)=>!!a.discoveries===!!b.discoveries&&a.edition===b.edition&&a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
 export function readSave(storage){
  const current=readSlot(storage,checkpoint)
  if(current)return current
@@ -172,7 +193,7 @@ function writeSlot(storage,key,value){
 function protect(storage,p,value){
  if(battle(p)){
   const old=readSlot(storage,safeCheckpoint)
-  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize&&old.run.attempt===p.run.attempt&&old.run.exchange===p.run.exchange)return
+  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize&&old.run.attempt===p.run.attempt&&old.run.exchange===p.run.exchange&&old.discoveries?.length===p.discoveries?.length)return
   // Reconstruct from the locked entry even on a first load halfway through
   // a legacy fight. A card played on turn one is already a paid action.
   const start={...p,run:replayEntry(p.run,p.pool)}

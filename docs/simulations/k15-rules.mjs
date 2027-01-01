@@ -172,6 +172,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    if(s.reflect)reflected=Math.min(8,Math.floor(absorbed/2))
    hit(s,echo+reflected)
    scale?.tactics?.settle(s,blocks)
+   if(s.combos)scale?.response?.(s,{blocks,forces,target,life,slots})
   }
   return {tick,echo,reflected,target,force,fortify,forces,special}
  }

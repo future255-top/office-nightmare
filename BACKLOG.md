@@ -398,7 +398,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Katalóg a vyhodnotenie](docs/B11_COMBOS.md) · 85 postupov porovnaných s modelom, 4 testy a kontrola zostavenia prešli. Nasledujú účinky v prvých dvoch súbojoch. Záloha `backup/v2-before-b114a-3df1b5b3`.
 
 - [x] **B11.4a** Rozpoznať poradie všetkých dvojíc a tajných trojíc.
-- [ ] **B11.4b** V3, účinky kariet prvých štyroch hrdinov, objavy a obnova v polovici ťahu.
+[Účinky kombinácií](docs/B11_COMBOS.md) · 10 postupov pre prvé štyri postavy v riadených situáciách. Prešlo 45 testov vrátane ukladania a pôvodný test kampane. Ďalej odmeny D. Záloha `backup/v2-before-b114b-3942318c`.
+
+- [x] **B11.4b** V3, účinky kariet prvých štyroch hrdinov, objavy a obnova v polovici ťahu.
 - [ ] **B11.4c** Zvyšné účinky s rozšírením zostáv. Prepojiť objavy s profilom a knihou pri integrácii.
 - [ ] **B11.5** Pripojiť odmeny a špecializácie. Zachovať zmenu špecializácie iba v kuchynke.
 - [ ] **B11.6** Prepojiť druhú odmenu, zostavu a tretí súboj s Inbox Overlordom.
