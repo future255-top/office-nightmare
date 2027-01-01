@@ -1,6 +1,8 @@
 # Office Nightmares 2.0 · Register filmových scén
 
-**8A · 1. 1. 2027 · Plán prerábky, revízia 1**
+**8A · 2. 1. 2027 · Plán prerábky, revízia 2**
+
+[Filmová akcia B+](8A_AKCIA_B_PLUS.md) povoľuje prvý zásah i protiútok pred bojom. Po dokončení výmeny sa hrdinovia znova zídu vedľa seba, kamera ich opustí a ukáže pripraveného bossa, ktorý vyčkáva. Skutočnú zostavu ukáže až hra. Pri každom nástupe si pozri príslušný riadok B+ vrátane zamýšľanej medzifázy. Stav výroby sa tým nemení.
 
 Pôvodné čísla 01–19 ostávajú. Nové podčasti majú bodku. Riadky sú v poradí hrania, číslo za B označuje súboj. Napríklad 13a je film pred deviatym bossom. Písmeno a znamená nástup, b následok výhry, 03c je návrat z mapy. Toto sú výrobné označenia. Nemeň podľa nich kľúče uložených hier.
 
@@ -14,10 +16,10 @@ Prerábame aj oba prológy. Pôvodný schválený záber je predloha. Novú verz
 |---|---|---|
 | 01 | Výroba · prvý prológ | Jeden film z deviatich úsekov nižšie. Od rána po titul a menu. Zachovať fialovú projekciu, ľudskú podobu Architekta neukazovať. |
 | 02 | Výroba · Prvá záchrana | Po voľbe Nová hra nadviazať na sedem tepov. Pred voľbou, čakanie bez limitu a spoločné pokračovanie oddelene. Portrét a kryštál určí hra. Tri páry zelených očí zľava, sprava, v strede. Nadviaže 03a. |
-| 03a | Výroba · verdikt Hydry | V8 open space. Po poslednej replike trojica zaujme postoj. Návrh strihu cez oči strednej hlavy a začiatok nádychu. Výdych ani škoda sa nespustia vo filme. |
+| 03a | Výroba · verdikt Hydry | V8 open space. Pred dialógom výmena úderov a zásah štítu. Po verdikte sa trojica zíde vedľa seba. Kamera prejde nad štítom na tri vyčkávajúce hlavy. Rozbitý stôl zostane na okraji. |
 | 03b | Výroba · kľúč | Začať po dopade troch hláv. Posledný výdych, prasknutie znaku, kľúč. Pripraviť napojenie na prasklinu vybraného kryštálu. Jediný rozpad, potom samostatné predstavenie a mapa podľa výberu. |
 | 03c | Výroba · počítadlo | Po mape sa 3 zmení na 4, reagujú Ember a Chronos. Význam ostáva skrytý až do 07. Odložiť čistý záber zasadačky a tikot pre 04. |
-| 04a | Výroba · Keeper | V8 zasadačka, jantár a bronz. Hodinky v pravej ruke, ľavá voľná. Po príprave trojice strih napríklad na ručičku v pohybe. Použiť rovnakú os a tikot pri vstupe do hry. |
+| 04a | Výroba · Keeper | V8 zasadačka, jantár a bronz. Hodinky v pravej ruke, ľavá voľná. Po súboji o čas sa Chronos vráti k ostatným. Cez ciferník prejsť na Keepera pripraveného v pokoji. Použiť rovnakú os a tikot pri vstupe do hry. |
 | 04b | Výroba · dvere od panelu | Po poslednom tiknutí a zhasnutí siluety vidíme iba Chronosov uhol. Traja prešli prahom, zelené 3/3, uzáver, štít a poranené zápästie Ember. Skryť príčinu návratu. |
 | 05b.K2 | Výrez · druhá kamera | Vyrábať spolu s 04b po zjednotení pôdorysu a časovania. Iba záznam udalosti v zasadačke a chodbe. Bez rámu monitora, reakcií v novej miestnosti a bez Overlorda. Prehrať až po výhre B03. |
 | 06 | Rozpis · prvá kuchynka | Využiť existujúci režijný rozpis R1. Overiť TO-C2-1 a IN-1, dve šálky, utierku, jazvu a Chronosov pohľad. Finálny obraz počká na zhodu pôdorysu, výhľadu a prechodu do voľnej panorámy C2. |
@@ -97,7 +99,7 @@ Pri každej zmene agent odovzdá používateľovi jeden stručný súhrn na prep
 
 - **Dátum, ID, názov, revízia** a prípadná nahrádzaná verzia.
 - **Stav výroby** od rozpisu cez skúšobný strih po export. Ktoré zábery pribudli, ktoré chýbajú, dĺžka, MP4, ZIP, prípadne interaktívny náhľad.
-- **Nadväznosť** na predošlý a ďalší krok. Pri boji posledná snímka, smer, zvuk, prvý očakávaný herný pohľad a čo má doplniť hra.
+- **Nadväznosť** na predošlý a ďalší krok. Pri boji uviesť časy posledného kontaktu, návratu skupiny, pohybu kamery, vyčkávania bossa a prestrihu. Priložiť poslednú snímku, poškodenie, smer, zvuk, prvý očakávaný herný pohľad a čo má doplniť hra.
 - **Kontroly** predlohy, osoby, obraz bez zvuku, mix, texty, časovanie, zariadenie, stav archívu. Uviesť výsledok a neoverené body.
 - **Schválenie a nasadenie** uviesť oddelene s dôkazom alebo „nepotvrdené“. Ďalší krok, chýbajúci podklad a rozhodnutie, ak je potrebné.
 

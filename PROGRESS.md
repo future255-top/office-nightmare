@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-02 · 8A · Filmová akcia B+
+
+[Pravidlá B+](docs/8A_AKCIA_B_PLUS.md) a [register R2](docs/8A_REGISTER_SCEN.md) povoľujú prvý zásah vo filme. Hrdinovia sa po výmene postavia vedľa seba, kamera prejde na vyčkávajúceho bossa a hra zobrazí hráčovu zostavu. Spresnená réžia 03a a 04a bez zmeny dialógov. Kontrola dokumentácie pokrýva 15 nástupov, 10 akčných výmen, 5 navrhovaných prechodov, 4 povinné hrdinky a zhodu so zadaním R6. Záloha `backup/v2-before-8a-bplus-f5af9c60`. Bez výroby videí, zásahu do hry alebo nasadenia.
+
 ## 2027-01-01 · 8A · Príprava na boj
 
 [Režijné pravidlo](docs/8A_PLAN_SCEN.md#príprava-na-boj) pre všetky priame prechody do boja. Pôvodná trojica vedie spoločný nástup, štyri povinné hrdinky majú pred svojím bojom vlastný výstup. [Register scén](docs/8A_REGISTER_SCEN.md) zachováva 01–19 a pridáva podčasti, rozsah výroby, závislosti a formát súhrnu pre zadanie R5. Kontrola dokumentácie pokrýva 15 spoločných nástupov, obsadenie podľa D4 a KS47, štyri kuchynky, sedem predstavení a odkazy. Iba dokumentácia, film a klient ostávajú bez zmeny. Záloha `backup/v2-before-8a-ready-1f75805e`.

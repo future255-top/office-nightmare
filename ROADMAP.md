@@ -1,5 +1,9 @@
 # Aktualizačné bloky
 
+## 2027-01-02 · Akcia v príbehových scénach
+
+[Réžia B+](docs/8A_AKCIA_B_PLUS.md) dopĺňa [výrobný register](docs/8A_REGISTER_SCEN.md). Pri 03a a 04a porovnať návrat hrdinov k sebe a vyčkávajúceho bossa s prvým herným pohľadom. Potom preveriť Keeperovu premenu a 04b s 05b.K2. Integrácia, skúška na A36 a rozšírenie na ďalšie arény zostávajú samostatnými krokmi podľa Q1.0.
+
 ## 2027-01-01 · Vizuálny smer 2.0
 
 [Bojisko V8](docs/BOJISKO_V8.md) má schválený polygonálny smer 2.5D. Po B10 predložiť plán prototypov Hydry a Keepera a počkať na súhlas. Panel kariet a detail zostávajú otvorené.

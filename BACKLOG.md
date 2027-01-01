@@ -468,6 +468,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [ ] **Q1.0** [Bojisko V8](docs/BOJISKO_V8.md) má schválený polygonálny smer 2.5D. Po B10 predložiť plán prototypov Hydry a Keepera a počkať na súhlas. Panel kariet a detail zostávajú otvorené. Pred prvým vizuálnym zásahom potvrdiť rozsah a zachované časti.
 
 - [x] **8A · Register a zadanie R5** [Čísla scén, povolený rozsah prípravy a súhrny](docs/8A_REGISTER_SCEN.md) pre 15 bossov, 4 kuchynky a 7 predstavení. Iba dokumentácia.
+- [x] **8A · B+** [Filmová réžia](docs/8A_AKCIA_B_PLUS.md), register, pokyny pre R6 a odovzdanie po zásahu. Iba dokumentácia.
+- [ ] **8A · Kontrola 03a a 04a** Pri prevzatí skontrolovať dokončený kontakt, spoločný postoj, odchod kamery, vyčkávanie bossa, poškodenie miestnosti a hudbu. 04b a 05b.K2 zdieľajú tú istú udalosť.
+- [ ] **8A · Integrácia B+** Po schválení príslušného podbloku preveriť zostavy, zhodu stavu s filmom a bez neho, Keeperovu zmenu fázy, preskočenie, chýbajúce video, opakovanie, návrat z pozadia a A36. Zoznam piatich medzifáz pred výrobou zosúladiť so spúšťačmi klienta.
 - [ ] **8A · Preberanie scén** Podľa súhrnov evidovať ID, revíziu, testy, schválenie a integráciu oddelene. Začať 01. Pri 05 uvoľniť iba 05b.K2 po zosúladení s 04b. Pred celou 05 overiť vzhľad Inbox Overlorda a miestnosť.
 - [ ] **8A · Príprava na boj** Pri prerábke aj nových scénach dodržať [obsadenie a záverečný strih](docs/8A_PLAN_SCEN.md#príprava-na-boj). Pri integrácii overiť zmenený tím aj povinné hrdinky v rôznych pozíciách.
 - [ ] **Q1.1** Uzamknúť identitu desiatich hrdinov podľa schváleného smeru, 01 a pôvodných predlôh. Zdokumentovať uhly, proporcie, odev, doplnky, ruky, zranenia, svetlo a kresbu. Súkromné predlohy nevkladať na GitHub.

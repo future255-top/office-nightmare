@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2027-01-02 · Filmová akcia B+
+
+Pri prerábke platí [B+](docs/8A_AKCIA_B_PLUS.md) a [register](docs/8A_REGISTER_SCEN.md). Prvý zásah aj protiútok môžu byť vo filme. Po výmene sa príbehové postavy zídu vedľa seba. Kamera prejde na pripraveného bossa, ktorý vyčkáva. Až hra zobrazí vybranú trojicu a rozhodne o výsledku. Film nesmie meniť bojové hodnoty. Schválenie réžie nemení rozsah schválených vizuálnych prác.
+
 ## 2027-01-01 · 8A · Prerábka príbehových scén
 
 Pre všetky filmy vrátane oboch prológov použiť [register scén](docs/8A_REGISTER_SCEN.md) a [pravidlo jedného nástupu na bossa](docs/8A_PLAN_SCEN.md#príprava-na-boj). Pri rozpore s pôvodným poradím 19 častí má prednosť register pre 15 bossov a štyri kuchynky. V4 R4 určuje vzhľad hrdinov. Hráčovu zostavu zobrazí až hra. Pri preberaní súhrnov oddeliť výrobu, schválenie a nasadenie.

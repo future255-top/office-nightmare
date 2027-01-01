@@ -2,7 +2,7 @@
 
 **Blok 8A · Schválené 30. 12. 2026 · Obsahuje celý dej vrátane konca.**
 
-> **Prerábka od 1. 1. 2027.** Pre poradie pätnástich bojov, štyri kuchynky, bonusy a čísla filmov použiť [register scén](8A_REGISTER_SCEN.md). Priamy strih do súboja sa riadi [pravidlom spoločného nástupu](8A_PLAN_SCEN.md#príprava-na-boj). Pôvodné repliky nižšie zachovávame ako zdroj. Pri novšom schválenom závere platia [rozhodnutia kampane](ROZHODNUTIA_2.0.md).
+> **Prerábka od 1. 1. 2027.** Pre poradie pätnástich bojov, štyri kuchynky, bonusy a čísla filmov použiť [register scén](8A_REGISTER_SCEN.md). Priamy strih do súboja sa riadi [pravidlom spoločného nástupu](8A_PLAN_SCEN.md#príprava-na-boj) a [réžiou B+ pre 15 bossov](8A_AKCIA_B_PLUS.md). Po prípadných zásahoch sa hrdinovia znova postavia vedľa seba. Kamera ich opustí, ukáže vyčkávajúceho bossa a až potom prevezme obraz hra. Pôvodné repliky nižšie zachovávame ako zdroj. Pri novšom schválenom závere platia [rozhodnutia kampane](ROZHODNUTIA_2.0.md).
 
 Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. Platí poradie scén, replík a odhalení uvedené nižšie. Pri prepísaných scénach platí najnovšie schválené znenie. Texty pri menách patria postavám, citované hlásenia patria na obrazovku. Dejové poznámky sú pre tvorcov.
 
@@ -303,6 +303,8 @@ Chronos otvorí cestu medzi kancelárskymi dverami. V tme sa postupne rozsvieti 
 
 Po potvrdení výberu trojica vstúpi do deformovaného open space. Po stenách sa posúvajú zelené tabuľky. Jedna hlava posudzuje užitočnosť, druhá potrebu pomoci a tretia osobné väzby.
 
+*03a · Pred dialógom.* Chronos zbadá pohyb v skle. Ustúpi pred čeľusťami, hlava rozdrví bočný stôl. Ember zasiahne krídlo ohňom. Hydra odrazí úder a Aegis štítom zachytí trosky. Na chvíľu počuť padajúce papiere.
+
 **Prvá hlava** „Rozhodnutie bolo prijaté.“
 
 **Druhá hlava** „Jeden dostal prednosť.“
@@ -339,6 +341,8 @@ Tri hlavy sa narovnajú.
 
 **Hydra spoločne** „Rozhodnutie bez dostatočných údajov. Prvá chyba.“
 
+*03a · Odovzdanie boja.* Chronos a Ember sa zídu pri Aegis. Všetci traja stoja vedľa seba. Kamera prejde ponad štít a ustáli sa na Hydre. Všetky tri hlavy ich sledujú, pripravené a pokojné. Hra preberie pohľad na Hydru a otvorí záber na hráčovu zostavu. Rozbitý stôl ostáva na svojom mieste.
+
 ### Po súboji · Počítadlo
 
 *Návrh prechodu z boja do časti 03.* Hydra už leží na zemi. Všetky tri hlavy zostali tam, kde dopadli. Kamera klesne k papuli strednej hlavy. Posledný výdych odfúkne drobné zelené úlomky po podlahe. Na chvíľu počuť len ich šuchot.
@@ -366,6 +370,8 @@ Na poškodenom monitore sa zmení údaj.
 
 Obrovské hodiny v zasadačke idú rôznou rýchlosťou. Niektoré sa zastavujú. Keeper drží vreckové hodinky.
 
+*04a · Spor o čas.* Chronos spomalí letiaci predmet. Keeper ho zaklapnutím hodiniek úplne zastaví. Predmet dopadne bokom. Keeper opäť otvorí hodinky.
+
 **Deadline Keeper** „Človek má zvláštny vzťah k času.“
 
 **Deadline Keeper** „Keď ho má dostatok, premrhá ho. Keď mu zostáva posledná sekunda, žiada ďalšiu.“
@@ -379,6 +385,8 @@ Obrovské hodiny v zasadačke idú rôznou rýchlosťou. Niektoré sa zastavujú
 Keeper zaklapne hodinky.
 
 **Deadline Keeper** „Taký čas ti nikto nezaručí.“
+
+*04a · Odovzdanie boja.* Chronos sa zaradí vedľa Aegis a Ember. Kamera prejde od ich pohľadu cez ciferník na Keepera. Stojí pripravený, hodinky v pravej ruke. Počas krátkeho vyčkávania prevezme jeho obraz aj tikot hra.
 
 Počas stretnutia možno ukázať, ako mechanizmus obnoví poškodený článok zlatej reťaze. Divák neskôr pochopí, prečo bolo treba ísť až k navijaku.
 

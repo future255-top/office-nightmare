@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2027-01-02 · Akcia v príbehových scénach
+
+[Réžia B+](docs/8A_AKCIA_B_PLUS.md) dopĺňa [výrobný register](docs/8A_REGISTER_SCEN.md). Pri 03a a 04a porovnať návrat hrdinov k sebe a vyčkávajúceho bossa s prvým herným pohľadom. Potom preveriť Keeperovu premenu a 04b s 05b.K2. Integrácia, skúška na A36 a rozšírenie na ďalšie arény zostávajú samostatnými krokmi podľa Q1.0.
+
 ## Schválený plán z 31. 12. 2026
 
 **Po [B8](CURRENT_STATE.md#stav-po-b8) je na rade [spoločná diskusia B8.5](docs/simulations/b8-campaign/DISKUSIA.md).** Q0.1 až [Q0.3](docs/AUDIT_21.md#kontrola-q03), B1.1–B1.2 a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23) prešli kontrolou na vývojovej vetve. V simulátore sú opravené HP, kontrola siedmich záchran a údaje kariet podľa kampane. Hodnoty rezerv aj III ostávajú pracovné. [B3.1](docs/BALANS_2.0.md#b31) doplnil 10 pasívnych schopností a 10 ulti v simulátore. [B3.2](docs/BALANS_2.0.md#b32) preveril 45 dvojíc, 120 trojíc a výber pred Keeperom. [Audit](docs/AUDIT_21.md) · [Aktívne úlohy](BACKLOG.md#aktuálny-plán) · [Checkpoint](PROGRESS_2.0.md) · [História zmien](CHANGELOG.md)
