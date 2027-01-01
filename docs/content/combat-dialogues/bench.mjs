@@ -1,4 +1,4 @@
-// Node-only observer for ff5d6e79. Each contract gets a separate process.
+// Node-only observer for ff5d6e79 and d8b87ad0. Each contract gets a separate process.
 // No edits to the source repository. Refuse ambiguous anchors.
 import {registerHooks} from 'node:module'
 import {pathToFileURL} from 'node:url'
@@ -38,10 +38,12 @@ export async function bench(root,contract='day',experiment={}){
    if(!initial)initial=JSON.stringify([h.team.map(t=>[t.id,t.hp]),h.hand,h.pile,s.rng,h.energy,h.boss])
    offer=null
    row.actions.push(now)
+   if(experiment.fair)now.announcement=p.pending?null:[...(p.target??[])]
    experiment.window?.(context,now)
   },
   pre(plan,miss,test,again){
    expected=plan.forces
+   if(experiment.fair)now.finalTarget=[...(plan.target??[])]
    if(test!=null&&row.model===15)Object.assign(now,{miss:!!miss,test})
   },
   post(h,z,n,count){
@@ -50,6 +52,10 @@ export async function bench(root,contract='day',experiment={}){
    const f=strike.forces
    Object.assign(now,{f,targets:targets(f),full:z.fullBlocks>0,blocked:sum(z.blocked),loss:sum(z.loss),out:n.heroes.team.map(t=>t.hp),
     mismatch:JSON.stringify(expected)!==JSON.stringify(f),combos:count.pairs+count.triples})
+   if(experiment.fair){
+    now.aimMismatch=JSON.stringify(now.finalTarget)!==JSON.stringify(strike.target??[])
+    now.covered=!!h.team.some(t=>t.shield>0)
+   }
    experiment.settle?.(context,now)
   },
   protocol(h,r,f){

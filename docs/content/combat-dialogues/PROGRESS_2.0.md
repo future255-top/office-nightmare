@@ -37,3 +37,4 @@
 - **BD35** [Vstup](https://github.com/future255-top/office-nightmare/commit/529f57c9e5c892757956d8d65e375dc0894a688f) · Doplnených 10 voliteľných viet. Overené tri pozície každého aktéra aj vylúčenie padlých.
 - **BD36** [Vstup](https://github.com/future255-top/office-nightmare/commit/167566d9718e19acd8b20f66964558fa40266d9d) · Všetkých 85 postupov overených v rozpoznávači. Oddelené objavy, energia, čakanie na úder a skutočný účinok.
 - **BD37** [Vstup](https://github.com/future255-top/office-nightmare/commit/3e97ca5102e4e2b016e0e4c252bc7e14478cb45c) · Kontrola a sedem izolovaných alternatív na 36 pôvodných pokusoch. Bez zmeny balansu.
+- **BD38** [Vstup](https://github.com/future255-top/office-nightmare/commit/1575dc9a74a7c7f2b2af6b2f3dc066047767d41b) · 11 630 opakovaných stôp, 97 730 porovnaní avíza a 17 úvodov so svedkom prežitia celého tímu.

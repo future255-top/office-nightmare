@@ -1,0 +1,3547 @@
+{
+ "all": {
+  "battles": 11630,
+  "tracked": 97730,
+  "changed": 8665,
+  "outcome": {
+   "win": 10014,
+   "loss": 1615,
+   "limit": 1
+  },
+  "noResponse": 0,
+  "firstKO": 17,
+  "weak": 356,
+  "forced": 0,
+  "limited": 119,
+  "afterBlock": 2156,
+  "afterBlockKO": 2,
+  "loop": 29,
+  "newTarget": 4845,
+  "review": 331,
+  "mismatch": 0
+ },
+ "byMode": {
+  "home": {
+   "battles": 2562,
+   "tracked": 17589,
+   "changed": 1465,
+   "outcome": {
+    "win": 2520,
+    "loss": 42
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 23,
+   "forced": 0,
+   "limited": 21,
+   "afterBlock": 497,
+   "afterBlockKO": 0,
+   "loop": 1,
+   "newTarget": 925,
+   "review": 59,
+   "mismatch": 0
+  },
+  "day": {
+   "battles": 5817,
+   "tracked": 50130,
+   "changed": 4514,
+   "outcome": {
+    "win": 5040,
+    "loss": 776,
+    "limit": 1
+   },
+   "noResponse": 0,
+   "firstKO": 9,
+   "weak": 198,
+   "forced": 0,
+   "limited": 59,
+   "afterBlock": 1104,
+   "afterBlockKO": 1,
+   "loop": 21,
+   "newTarget": 2456,
+   "review": 171,
+   "mismatch": 0
+  },
+  "extra2": {
+   "battles": 3251,
+   "tracked": 30011,
+   "changed": 2686,
+   "outcome": {
+    "win": 2454,
+    "loss": 797
+   },
+   "noResponse": 0,
+   "firstKO": 8,
+   "weak": 135,
+   "forced": 0,
+   "limited": 39,
+   "afterBlock": 555,
+   "afterBlockKO": 1,
+   "loop": 7,
+   "newTarget": 1464,
+   "review": 101,
+   "mismatch": 0
+  }
+ },
+ "byBoss": {
+  "hydra": {
+   "battles": 672,
+   "tracked": 3164,
+   "changed": 0,
+   "outcome": {
+    "win": 672
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 0,
+   "forced": 0,
+   "limited": 0,
+   "afterBlock": 0,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 0,
+   "review": 0,
+   "mismatch": 0
+  },
+  "keeper": {
+   "battles": 885,
+   "tracked": 7769,
+   "changed": 1754,
+   "outcome": {
+    "win": 672,
+    "loss": 213
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 0,
+   "forced": 0,
+   "limited": 0,
+   "afterBlock": 189,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 880,
+   "review": 0,
+   "mismatch": 0
+  },
+  "inbox": {
+   "battles": 896,
+   "tracked": 9712,
+   "changed": 935,
+   "outcome": {
+    "win": 667,
+    "loss": 229
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 118,
+   "forced": 0,
+   "limited": 4,
+   "afterBlock": 133,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 555,
+   "review": 0,
+   "mismatch": 0
+  },
+  "dashboard": {
+   "battles": 722,
+   "tracked": 5823,
+   "changed": 561,
+   "outcome": {
+    "win": 667,
+    "loss": 55
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 83,
+   "forced": 0,
+   "limited": 0,
+   "afterBlock": 220,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 380,
+   "review": 0,
+   "mismatch": 0
+  },
+  "query": {
+   "battles": 736,
+   "tracked": 5482,
+   "changed": 480,
+   "outcome": {
+    "win": 667,
+    "loss": 69
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 47,
+   "forced": 0,
+   "limited": 4,
+   "afterBlock": 196,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 316,
+   "review": 0,
+   "mismatch": 0
+  },
+  "sas": {
+   "battles": 704,
+   "tracked": 5169,
+   "changed": 258,
+   "outcome": {
+    "win": 667,
+    "loss": 37
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 11,
+   "forced": 0,
+   "limited": 1,
+   "afterBlock": 25,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 210,
+   "review": 0,
+   "mismatch": 0
+  },
+  "meeting": {
+   "battles": 725,
+   "tracked": 4468,
+   "changed": 527,
+   "outcome": {
+    "win": 667,
+    "loss": 58
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 8,
+   "forced": 0,
+   "limited": 9,
+   "afterBlock": 133,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 392,
+   "review": 0,
+   "mismatch": 0
+  },
+  "firewall": {
+   "battles": 772,
+   "tracked": 7696,
+   "changed": 281,
+   "outcome": {
+    "win": 667,
+    "loss": 105
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 12,
+   "forced": 0,
+   "limited": 8,
+   "afterBlock": 157,
+   "afterBlockKO": 0,
+   "loop": 11,
+   "newTarget": 163,
+   "review": 0,
+   "mismatch": 0
+  },
+  "auditor": {
+   "battles": 796,
+   "tracked": 6391,
+   "changed": 449,
+   "outcome": {
+    "win": 667,
+    "loss": 129
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 27,
+   "forced": 0,
+   "limited": 11,
+   "afterBlock": 82,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 228,
+   "review": 0,
+   "mismatch": 0
+  },
+  "kpi": {
+   "battles": 745,
+   "tracked": 8352,
+   "changed": 235,
+   "outcome": {
+    "win": 667,
+    "loss": 78
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 12,
+   "forced": 0,
+   "limited": 0,
+   "afterBlock": 252,
+   "afterBlockKO": 0,
+   "loop": 15,
+   "newTarget": 178,
+   "review": 0,
+   "mismatch": 0
+  },
+  "archivist": {
+   "battles": 667,
+   "tracked": 4418,
+   "changed": 174,
+   "outcome": {
+    "win": 667
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 0,
+   "forced": 0,
+   "limited": 24,
+   "afterBlock": 219,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 130,
+   "review": 0,
+   "mismatch": 0
+  },
+  "replica": {
+   "battles": 722,
+   "tracked": 5176,
+   "changed": 97,
+   "outcome": {
+    "win": 667,
+    "loss": 55
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 3,
+   "forced": 0,
+   "limited": 11,
+   "afterBlock": 51,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 73,
+   "review": 0,
+   "mismatch": 0
+  },
+  "admin": {
+   "battles": 759,
+   "tracked": 9137,
+   "changed": 289,
+   "outcome": {
+    "win": 667,
+    "loss": 92
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 1,
+   "forced": 0,
+   "limited": 0,
+   "afterBlock": 332,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 216,
+   "review": 0,
+   "mismatch": 0
+  },
+  "hallucination": {
+   "battles": 832,
+   "tracked": 6079,
+   "changed": 208,
+   "outcome": {
+    "win": 667,
+    "loss": 165
+   },
+   "noResponse": 0,
+   "firstKO": 0,
+   "weak": 18,
+   "forced": 0,
+   "limited": 9,
+   "afterBlock": 137,
+   "afterBlockKO": 0,
+   "loop": 0,
+   "newTarget": 176,
+   "review": 0,
+   "mismatch": 0
+  },
+  "architect": {
+   "battles": 997,
+   "tracked": 8894,
+   "changed": 2417,
+   "outcome": {
+    "win": 666,
+    "loss": 330,
+    "limit": 1
+   },
+   "noResponse": 0,
+   "firstKO": 17,
+   "weak": 16,
+   "forced": 0,
+   "limited": 38,
+   "afterBlock": 30,
+   "afterBlockKO": 2,
+   "loop": 3,
+   "newTarget": 948,
+   "review": 331,
+   "mismatch": 0
+  }
+ },
+ "examples": {
+  "noResponse": [],
+  "firstKO": [
+   {
+    "mode": "day",
+    "path": "50005/volt/steady",
+    "index": [
+     10,
+     4,
+     17
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 1,
+     "phase": 1,
+     "action": "Ľudská chyba",
+     "index": 0,
+     "from": [
+      0
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      47,
+      14,
+      23
+     ],
+     "force": [
+      0,
+      18,
+      0
+     ],
+     "loss": 14
+    }
+   }
+  ],
+  "weak": [
+   {
+    "mode": "home",
+    "path": "50005/elixir/steady",
+    "index": [
+     10,
+     0,
+     2
+    ],
+    "boss": "inbox",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "Duplicitné správy",
+     "index": 6,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      9,
+      6,
+      0
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 2
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50003/hex/steady",
+    "index": [
+     8,
+     2,
+     3
+    ],
+    "boss": "dashboard",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "Filter ohrozených",
+     "index": 6,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      10,
+      10,
+      14
+     ],
+     "force": [
+      20,
+      0,
+      0
+     ],
+     "loss": 9
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50001/elixir/steady",
+    "index": [
+     6,
+     0,
+     4
+    ],
+    "boss": "query",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "ROLLBACK",
+     "index": 5,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      1,
+      6,
+      16
+     ],
+     "force": [
+      13,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50005/nexus/steady",
+    "index": [
+     10,
+     5,
+     5
+    ],
+    "boss": "sas",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "Opakovaný výpočet",
+     "index": 5,
+     "from": [
+      1
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      2,
+      15,
+      14
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40005/elixir/steady",
+    "index": [
+     4,
+     0,
+     7
+    ],
+    "boss": "meeting",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 5,
+     "phase": 2,
+     "action": "7a",
+     "index": 4,
+     "from": [
+      1
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      9,
+      28,
+      18
+     ],
+     "force": [
+      8,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "day",
+    "path": "40005/nexus/steady",
+    "index": [
+     4,
+     5,
+     8
+    ],
+    "boss": "firewall",
+    "attempt": 1,
+    "turns": 12,
+    "outcome": "win",
+    "step": {
+     "turn": 10,
+     "phase": 2,
+     "action": "8b",
+     "index": 9,
+     "from": [
+      0,
+      1
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      7,
+      7,
+      6
+     ],
+     "force": [
+      10,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50001/aurora/steady",
+    "index": [
+     6,
+     3,
+     8
+    ],
+    "boss": "auditor",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "9b",
+     "index": 6,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      16,
+      9,
+      2
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 13
+    }
+   },
+   {
+    "mode": "day",
+    "path": "40003/volt/steady",
+    "index": [
+     2,
+     4,
+     14
+    ],
+    "boss": "kpi",
+    "attempt": 1,
+    "turns": 18,
+    "outcome": "loss",
+    "step": {
+     "turn": 16,
+     "phase": 2,
+     "action": "one",
+     "index": 15,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      7,
+      3,
+      5
+     ],
+     "force": [
+      24,
+      0,
+      0
+     ],
+     "loss": 7
+    }
+   },
+   {
+    "mode": "day",
+    "path": "40005/aurora/steady",
+    "index": [
+     4,
+     3,
+     13
+    ],
+    "boss": "replica",
+    "attempt": 1,
+    "turns": 13,
+    "outcome": "win",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "12a",
+     "index": 5,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      2,
+      4,
+      5
+     ],
+     "force": [
+      15,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "extra2",
+    "path": "40002/nox/steady",
+    "index": [
+     1,
+     6,
+     14
+    ],
+    "boss": "admin",
+    "attempt": 1,
+    "turns": 15,
+    "outcome": "win",
+    "step": {
+     "turn": 13,
+     "phase": 2,
+     "action": "13a",
+     "index": 12,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      8,
+      2,
+      11
+     ],
+     "force": [
+      13,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50004/elixir/steady",
+    "index": [
+     9,
+     0,
+     13
+    ],
+    "boss": "hallucination",
+    "attempt": 1,
+    "turns": 11,
+    "outcome": "win",
+    "step": {
+     "turn": 10,
+     "phase": 2,
+     "action": "Falošný odraz",
+     "index": 9,
+     "from": null,
+     "to": [
+      1
+     ],
+     "hp": [
+      3,
+      4,
+      0
+     ],
+     "force": [
+      0,
+      19,
+      0
+     ],
+     "loss": 4
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50001/aurora/steady",
+    "index": [
+     6,
+     3,
+     14
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "Prepočet rizika",
+     "index": 6,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      12,
+      17,
+      1
+     ],
+     "force": [
+      20,
+      0,
+      0
+     ],
+     "loss": 12
+    }
+   }
+  ],
+  "forced": [],
+  "limited": [
+   {
+    "mode": "home",
+    "path": "40004/aurora/rotate",
+    "index": [
+     15,
+     3,
+     2
+    ],
+    "boss": "inbox",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 1,
+     "phase": 1,
+     "action": "Duplicitné správy",
+     "index": 0,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      44,
+      25,
+      23
+     ],
+     "force": [
+      12,
+      0,
+      0
+     ],
+     "loss": 12
+    }
+   },
+   {
+    "mode": "day",
+    "path": "50003/nox/steady",
+    "index": [
+     8,
+     6,
+     4
+    ],
+    "boss": "query",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "loss",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "ROLLBACK",
+     "index": 5,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      0,
+      5,
+      0
+     ],
+     "force": [
+      0,
+      15,
+      0
+     ],
+     "loss": 5
+    }
+   },
+   {
+    "mode": "extra2",
+    "path": "40004/elixir/steady",
+    "index": [
+     3,
+     0,
+     6
+    ],
+    "boss": "sas",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "loss",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "Chýbajúca hodnota",
+     "index": 6,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      0,
+      0,
+      5
+     ],
+     "force": [
+      0,
+      0,
+      8
+     ],
+     "loss": 5
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50005/hex/steady",
+    "index": [
+     10,
+     2,
+     6
+    ],
+    "boss": "meeting",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 2,
+     "phase": 1,
+     "action": "7a",
+     "index": 1,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      48,
+      28,
+      29
+     ],
+     "force": [
+      0,
+      0,
+      22
+     ],
+     "loss": 22
+    }
+   },
+   {
+    "mode": "day",
+    "path": "40006/oracle/rotate",
+    "index": [
+     17,
+     1,
+     8
+    ],
+    "boss": "firewall",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 3,
+     "phase": 1,
+     "action": "one",
+     "index": 2,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      24,
+      17,
+      27
+     ],
+     "force": [
+      0,
+      0,
+      18
+     ],
+     "loss": 18
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40002/oracle/rotate",
+    "index": [
+     13,
+     1,
+     8
+    ],
+    "boss": "auditor",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 1,
+     "action": "Záznam o pochybení",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      18,
+      20,
+      22
+     ],
+     "force": [
+      0,
+      0,
+      14
+     ],
+     "loss": 14
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40004/volt/steady",
+    "index": [
+     3,
+     4,
+     10
+    ],
+    "boss": "archivist",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 1,
+     "action": "10b",
+     "index": 3,
+     "from": [
+      0,
+      1,
+      2
+     ],
+     "to": [
+      0,
+      1,
+      2
+     ],
+     "hp": [
+      45,
+      19,
+      14
+     ],
+     "force": [
+      5,
+      5,
+      5
+     ],
+     "loss": 15
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50002/nox/rotate",
+    "index": [
+     19,
+     6,
+     11
+    ],
+    "boss": "replica",
+    "attempt": 1,
+    "turns": 5,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 2,
+     "action": "area",
+     "index": 3,
+     "from": [
+      0,
+      1,
+      2
+     ],
+     "to": [
+      0,
+      1,
+      2
+     ],
+     "hp": [
+      15,
+      10,
+      18
+     ],
+     "force": [
+      13,
+      13,
+      13
+     ],
+     "loss": 36
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50005/elixir/rotate",
+    "index": [
+     22,
+     0,
+     13
+    ],
+    "boss": "hallucination",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 2,
+     "phase": 1,
+     "action": "Naučený vzorec",
+     "index": 1,
+     "from": [
+      0,
+      1,
+      2
+     ],
+     "to": [
+      0,
+      1,
+      2
+     ],
+     "hp": [
+      30,
+      24,
+      29
+     ],
+     "force": [
+      7,
+      7,
+      7
+     ],
+     "loss": 21
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50001/hex/steady",
+    "index": [
+     6,
+     2,
+     14
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 1,
+     "action": "Ľudská chyba",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      31,
+      18,
+      30
+     ],
+     "force": [
+      0,
+      0,
+      19
+     ],
+     "loss": 14
+    }
+   }
+  ],
+  "afterBlock": [
+   {
+    "mode": "home",
+    "path": "40004/elixir/steady",
+    "index": [
+     3,
+     0,
+     1
+    ],
+    "boss": "keeper",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 1,
+     "action": "Tlak termínu",
+     "index": 3,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      39,
+      21,
+      19
+     ],
+     "force": [
+      0,
+      12,
+      0
+     ],
+     "loss": 4
+    }
+   },
+   {
+    "mode": "home",
+    "path": "50002/elixir/steady",
+    "index": [
+     7,
+     0,
+     2
+    ],
+    "boss": "inbox",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 1,
+     "action": "Duplicitné správy",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      35,
+      17,
+      21
+     ],
+     "force": [
+      0,
+      0,
+      12
+     ],
+     "loss": 12
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40003/hex/steady",
+    "index": [
+     2,
+     2,
+     3
+    ],
+    "boss": "dashboard",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 3,
+     "phase": 1,
+     "action": "Obnova dát",
+     "index": 2,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      41,
+      26,
+      26
+     ],
+     "force": [
+      0,
+      12,
+      0
+     ],
+     "loss": 2
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40002/elixir/steady",
+    "index": [
+     1,
+     0,
+     4
+    ],
+    "boss": "query",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 2,
+     "phase": 1,
+     "action": "DELETE",
+     "index": 1,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      39,
+      25,
+      25
+     ],
+     "force": [
+      0,
+      14,
+      0
+     ],
+     "loss": 4
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     5
+    ],
+    "boss": "sas",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 5,
+     "phase": 2,
+     "action": "Celkový súčet",
+     "index": 4,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      28,
+      8,
+      14
+     ],
+     "force": [
+      26,
+      0,
+      0
+     ],
+     "loss": 15
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40004/elixir/steady",
+    "index": [
+     3,
+     0,
+     6
+    ],
+    "boss": "meeting",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 2,
+     "phase": 1,
+     "action": "7a",
+     "index": 1,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      48,
+      28,
+      32
+     ],
+     "force": [
+      0,
+      0,
+      22
+     ],
+     "loss": 22
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40003/nox/steady",
+    "index": [
+     2,
+     6,
+     7
+    ],
+    "boss": "firewall",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 3,
+     "phase": 1,
+     "action": "one",
+     "index": 2,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      20,
+      23,
+      22
+     ],
+     "force": [
+      0,
+      0,
+      13
+     ],
+     "loss": 8
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     8
+    ],
+    "boss": "auditor",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 3,
+     "phase": 1,
+     "action": "Záverečná správa",
+     "index": 2,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      24,
+      23,
+      29
+     ],
+     "force": [
+      0,
+      13,
+      0
+     ],
+     "loss": 8
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/hex/steady",
+    "index": [
+     0,
+     2,
+     9
+    ],
+    "boss": "kpi",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 8,
+     "phase": 2,
+     "action": "one",
+     "index": 7,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      48,
+      21,
+      27
+     ],
+     "force": [
+      0,
+      0,
+      20
+     ],
+     "loss": 16
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/hex/steady",
+    "index": [
+     0,
+     2,
+     10
+    ],
+    "boss": "archivist",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 2,
+     "action": "one",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      46,
+      21,
+      25
+     ],
+     "force": [
+      0,
+      0,
+      15
+     ],
+     "loss": 15
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40002/aurora/steady",
+    "index": [
+     1,
+     3,
+     11
+    ],
+    "boss": "replica",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 2,
+     "action": "12a",
+     "index": 3,
+     "from": [
+      0
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      36,
+      17,
+      18
+     ],
+     "force": [
+      12,
+      0,
+      0
+     ],
+     "loss": 3
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40002/elixir/steady",
+    "index": [
+     1,
+     0,
+     12
+    ],
+    "boss": "admin",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "one",
+     "index": 6,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      43,
+      28,
+      28
+     ],
+     "force": [
+      0,
+      20,
+      0
+     ],
+     "loss": 1
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     13
+    ],
+    "boss": "hallucination",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "Cena ilúzie",
+     "index": 5,
+     "from": [
+      2
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      31,
+      28,
+      31
+     ],
+     "force": [
+      0,
+      0,
+      20
+     ],
+     "loss": 20
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40006/elixir/steady",
+    "index": [
+     5,
+     0,
+     14
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 10,
+    "outcome": "win",
+    "step": {
+     "turn": 5,
+     "phase": 1,
+     "action": "15a",
+     "index": 4,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      19,
+      24,
+      25
+     ],
+     "force": [
+      0,
+      20,
+      0
+     ],
+     "loss": 20
+    }
+   }
+  ],
+  "afterBlockKO": [
+   {
+    "mode": "day",
+    "path": "50004/hex/steady",
+    "index": [
+     9,
+     2,
+     15
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 27,
+    "outcome": "win",
+    "step": {
+     "turn": 13,
+     "phase": 2,
+     "action": "Prepočet rizika",
+     "index": 12,
+     "from": [
+      0
+     ],
+     "to": [
+      0,
+      2
+     ],
+     "hp": [
+      39,
+      0,
+      12
+     ],
+     "force": [
+      19,
+      0,
+      19
+     ],
+     "loss": 26
+    }
+   }
+  ],
+  "loop": [
+   {
+    "mode": "home",
+    "path": "40003/nox/rotate",
+    "index": [
+     14,
+     6,
+     7
+    ],
+    "boss": "firewall",
+    "attempt": 1,
+    "turns": 35,
+    "outcome": "win",
+    "step": {
+     "turn": 22,
+     "phase": 2,
+     "action": "one",
+     "index": 21,
+     "from": [
+      1
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      26,
+      28,
+      28
+     ],
+     "force": [
+      0,
+      14,
+      0
+     ],
+     "loss": 8
+    }
+   },
+   {
+    "mode": "day",
+    "path": "40005/hex/rotate",
+    "index": [
+     16,
+     2,
+     10
+    ],
+    "boss": "kpi",
+    "attempt": 1,
+    "turns": 22,
+    "outcome": "loss",
+    "step": {
+     "turn": 19,
+     "phase": 2,
+     "action": "11b",
+     "index": 18,
+     "from": [],
+     "to": [],
+     "hp": [
+      11,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "day",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     16
+    ],
+    "boss": "architect",
+    "attempt": 2,
+    "turns": 80,
+    "outcome": "win",
+    "step": {
+     "turn": 21,
+     "phase": 1,
+     "action": "Ochranný protokol",
+     "index": 20,
+     "from": [],
+     "to": [],
+     "hp": [
+      0,
+      33,
+      26
+     ],
+     "force": [
+      0,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   }
+  ],
+  "newTarget": [
+   {
+    "mode": "home",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     1
+    ],
+    "boss": "keeper",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 2,
+     "phase": 1,
+     "action": "Nadčas",
+     "index": 1,
+     "from": [
+      0
+     ],
+     "to": [
+      0,
+      1,
+      2
+     ],
+     "hp": [
+      46,
+      23,
+      28
+     ],
+     "force": [
+      3,
+      3,
+      3
+     ],
+     "loss": 9
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     2
+    ],
+    "boss": "inbox",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "Hlásenie o incidente",
+     "index": 5,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      18,
+      1,
+      7
+     ],
+     "force": [
+      18,
+      0,
+      0
+     ],
+     "loss": 7
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     3
+    ],
+    "boss": "dashboard",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 7,
+     "phase": 2,
+     "action": "Filter ohrozených",
+     "index": 6,
+     "from": [
+      1
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      21,
+      21,
+      16
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 3
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     4
+    ],
+    "boss": "query",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 3,
+     "phase": 2,
+     "action": "ROLLBACK",
+     "index": 2,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      22,
+      23,
+      26
+     ],
+     "force": [
+      13,
+      0,
+      0
+     ],
+     "loss": 2
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     5
+    ],
+    "boss": "sas",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 6,
+     "phase": 2,
+     "action": "Opakovaný výpočet",
+     "index": 5,
+     "from": [
+      1
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      25,
+      20,
+      0
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/hex/steady",
+    "index": [
+     0,
+     2,
+     6
+    ],
+    "boss": "meeting",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 2,
+     "action": "Tichý súhlas",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      25,
+      22,
+      26
+     ],
+     "force": [
+      15,
+      0,
+      0
+     ],
+     "loss": 2
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     7
+    ],
+    "boss": "firewall",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 1,
+     "phase": 1,
+     "action": "one",
+     "index": 0,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      28,
+      27,
+      31
+     ],
+     "force": [
+      13,
+      0,
+      0
+     ],
+     "loss": 2
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     8
+    ],
+    "boss": "auditor",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 2,
+     "action": "9b",
+     "index": 3,
+     "from": [
+      1
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      24,
+      15,
+      29
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 3
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40003/oracle/steady",
+    "index": [
+     2,
+     1,
+     9
+    ],
+    "boss": "kpi",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 1,
+     "action": "11a",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      45,
+      28,
+      34
+     ],
+     "force": [
+      12,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     10
+    ],
+    "boss": "archivist",
+    "attempt": 1,
+    "turns": 7,
+    "outcome": "win",
+    "step": {
+     "turn": 4,
+     "phase": 2,
+     "action": "one",
+     "index": 3,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      43,
+      23,
+      27
+     ],
+     "force": [
+      15,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40004/elixir/steady",
+    "index": [
+     3,
+     0,
+     11
+    ],
+    "boss": "replica",
+    "attempt": 1,
+    "turns": 6,
+    "outcome": "win",
+    "step": {
+     "turn": 1,
+     "phase": 1,
+     "action": "one",
+     "index": 0,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      46,
+      20,
+      27
+     ],
+     "force": [
+      13,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/hex/steady",
+    "index": [
+     0,
+     2,
+     12
+    ],
+    "boss": "admin",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 3,
+     "phase": 1,
+     "action": "one",
+     "index": 2,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      48,
+      28,
+      32
+     ],
+     "force": [
+      14,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/oracle/steady",
+    "index": [
+     0,
+     1,
+     13
+    ],
+    "boss": "hallucination",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 5,
+     "phase": 2,
+     "action": "14a",
+     "index": 4,
+     "from": [
+      2
+     ],
+     "to": [
+      0
+     ],
+     "hp": [
+      31,
+      28,
+      31
+     ],
+     "force": [
+      9,
+      0,
+      0
+     ],
+     "loss": 0
+    }
+   },
+   {
+    "mode": "home",
+    "path": "40001/elixir/steady",
+    "index": [
+     0,
+     0,
+     14
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 8,
+    "outcome": "win",
+    "step": {
+     "turn": 1,
+     "phase": 1,
+     "action": "Ľudská chyba",
+     "index": 0,
+     "from": [
+      0
+     ],
+     "to": [
+      2
+     ],
+     "hp": [
+      28,
+      24,
+      21
+     ],
+     "force": [
+      0,
+      0,
+      15
+     ],
+     "loss": 15
+    }
+   }
+  ],
+  "review": [
+   {
+    "mode": "home",
+    "path": "40001/hex/steady",
+    "index": [
+     0,
+     2,
+     14
+    ],
+    "boss": "architect",
+    "attempt": 1,
+    "turns": 9,
+    "outcome": "win",
+    "step": {
+     "turn": 1,
+     "phase": 1,
+     "action": "Ľudská chyba",
+     "index": 0,
+     "from": [
+      0
+     ],
+     "to": [
+      1
+     ],
+     "hp": [
+      48,
+      28,
+      32
+     ],
+     "force": [
+      0,
+      15,
+      0
+     ],
+     "loss": 15
+    }
+   }
+  ],
+  "mismatch": []
+ },
+ "openings": [
+  {
+   "mode": "day",
+   "path": "50005/volt/steady",
+   "index": [
+    10,
+    4,
+    17
+   ],
+   "attempt": 1,
+   "seed": 312310157,
+   "team": [
+    "aegis",
+    "ember",
+    "chronos"
+   ],
+   "hp": [
+    47,
+    14,
+    23
+   ],
+   "force": [
+    0,
+    18,
+    0
+   ],
+   "out": [
+    47,
+    0,
+    23
+   ],
+   "checks": 3154,
+   "complete": false,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     29,
+     14,
+     23
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 0,
+    "down": false,
+    "out": [
+     47,
+     14,
+     23
+    ],
+    "steps": [
+     [
+      "r"
+     ],
+     [
+      "C",
+      0
+     ],
+     [
+      "d"
+     ],
+     [
+      "u"
+     ],
+     [
+      "v",
+      0
+     ],
+     [
+      "!0"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "40004/hex/rotate",
+   "index": [
+    15,
+    2,
+    15
+   ],
+   "attempt": 1,
+   "seed": 794955772,
+   "team": [
+    "volt",
+    "oracle",
+    "hex"
+   ],
+   "hp": [
+    19,
+    15,
+    18
+   ],
+   "force": [
+    0,
+    18,
+    0
+   ],
+   "out": [
+    19,
+    0,
+    18
+   ],
+   "checks": 20065,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     1,
+     15,
+     18
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 7,
+    "down": false,
+    "out": [
+     19,
+     8,
+     18
+    ],
+    "steps": [
+     [
+      "Volt-2",
+      1
+     ],
+     [
+      "Oracle-0",
+      1
+     ],
+     [
+      "Hex-1"
+     ],
+     [
+      "Oracle-3",
+      "Hex-2"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "50001/oracle/rotate",
+   "index": [
+    18,
+    1,
+    14
+   ],
+   "attempt": 1,
+   "seed": 2782514392,
+   "team": [
+    "volt",
+    "oracle",
+    "hex"
+   ],
+   "hp": [
+    16,
+    15,
+    18
+   ],
+   "force": [
+    0,
+    0,
+    18
+   ],
+   "out": [
+    16,
+    15,
+    0
+   ],
+   "checks": 3478,
+   "complete": true,
+   "witness": {
+    "loss": 12,
+    "down": false,
+    "out": [
+     4,
+     15,
+     18
+    ],
+    "steps": [
+     [
+      "Volt-2",
+      0
+     ]
+    ]
+   },
+   "best": {
+    "loss": 10,
+    "down": false,
+    "out": [
+     16,
+     5,
+     18
+    ],
+    "steps": [
+     [
+      "Volt-2",
+      1
+     ],
+     [
+      "Oracle-0",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "60001/nox/steady",
+   "index": [
+    24,
+    6,
+    14
+   ],
+   "attempt": 1,
+   "seed": 3227844910,
+   "team": [
+    "ember",
+    "chronos",
+    "elixir"
+   ],
+   "hp": [
+    18,
+    18,
+    34
+   ],
+   "force": [
+    0,
+    18,
+    0
+   ],
+   "out": [
+    27,
+    0,
+    34
+   ],
+   "checks": 1966,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     18,
+     18,
+     16
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 13,
+    "down": false,
+    "out": [
+     27,
+     26,
+     21
+    ],
+    "steps": [
+     [
+      "C",
+      0
+     ],
+     [
+      "B"
+     ],
+     [
+      "r"
+     ],
+     [
+      "h"
+     ],
+     [
+      "!2"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "60004/hex/steady",
+   "index": [
+    27,
+    2,
+    16
+   ],
+   "attempt": 1,
+   "seed": 3401611597,
+   "team": [
+    "aegis",
+    "ember",
+    "chronos"
+   ],
+   "hp": [
+    26,
+    17,
+    17
+   ],
+   "force": [
+    0,
+    18,
+    0
+   ],
+   "out": [
+    26,
+    0,
+    17
+   ],
+   "checks": 848,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     8,
+     17,
+     17
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 17,
+    "down": true,
+    "out": [
+     26,
+     0,
+     17
+    ],
+    "steps": [
+     [
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "70002/nox/steady",
+   "index": [
+    31,
+    6,
+    15
+   ],
+   "attempt": 1,
+   "seed": 2528102671,
+   "team": [
+    "aegis",
+    "ember",
+    "chronos"
+   ],
+   "hp": [
+    32,
+    14,
+    22
+   ],
+   "force": [
+    0,
+    14,
+    0
+   ],
+   "out": [
+    32,
+    0,
+    22
+   ],
+   "checks": 1274,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     14,
+     14,
+     22
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 6,
+    "down": false,
+    "out": [
+     26,
+     14,
+     22
+    ],
+    "steps": [
+     [
+      "h"
+     ],
+     [
+      "r"
+     ],
+     [
+      "u"
+     ],
+     [
+      "w"
+     ],
+     [
+      "!0"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "60003/nexus/rotate",
+   "index": [
+    38,
+    5,
+    14
+   ],
+   "attempt": 1,
+   "seed": 2516799163,
+   "team": [
+    "oracle",
+    "hex",
+    "nexus"
+   ],
+   "hp": [
+    24,
+    20,
+    16
+   ],
+   "force": [
+    0,
+    0,
+    18
+   ],
+   "out": [
+    24,
+    20,
+    0
+   ],
+   "checks": 1056,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     6,
+     20,
+     16
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 1,
+    "down": false,
+    "out": [
+     24,
+     22,
+     15
+    ],
+    "steps": [
+     [
+      "Oracle-0",
+      0
+     ],
+     [
+      "Oracle-1"
+     ],
+     [
+      "Oracle-2"
+     ],
+     [
+      "Nexus-2"
+     ],
+     [
+      "Nexus-0",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "70002/aurora/rotate",
+   "index": [
+    43,
+    3,
+    15
+   ],
+   "attempt": 1,
+   "seed": 2528102671,
+   "team": [
+    "aurora",
+    "volt",
+    "oracle"
+   ],
+   "hp": [
+    34,
+    19,
+    16
+   ],
+   "force": [
+    0,
+    0,
+    18
+   ],
+   "out": [
+    34,
+    19,
+    0
+   ],
+   "checks": 667,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     16,
+     19,
+     16
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 5,
+    "down": false,
+    "out": [
+     34,
+     21,
+     13
+    ],
+    "steps": [
+     [
+      "Oracle-0",
+      1
+     ],
+     [
+      "Oracle-2"
+     ],
+     [
+      "Aurora-2"
+     ],
+     [
+      "Oracle-1"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "day",
+   "path": "70003/aurora/rotate",
+   "index": [
+    44,
+    3,
+    17
+   ],
+   "attempt": 1,
+   "seed": 1774672760,
+   "team": [
+    "hex",
+    "nexus",
+    "nox"
+   ],
+   "hp": [
+    16,
+    16,
+    27
+   ],
+   "force": [
+    18,
+    0,
+    0
+   ],
+   "out": [
+    0,
+    16,
+    27
+   ],
+   "checks": 443,
+   "complete": true,
+   "witness": {
+    "loss": 18,
+    "down": false,
+    "out": [
+     16,
+     16,
+     9
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 12,
+    "down": false,
+    "out": [
+     18,
+     4,
+     27
+    ],
+    "steps": [
+     [
+      "Nexus-0",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "40001/volt/steady",
+   "index": [
+    0,
+    4,
+    17
+   ],
+   "attempt": 1,
+   "seed": 2660447135,
+   "team": [
+    "aegis",
+    "ember",
+    "chronos"
+   ],
+   "hp": [
+    29,
+    14,
+    18
+   ],
+   "force": [
+    0,
+    19,
+    0
+   ],
+   "out": [
+    29,
+    0,
+    18
+   ],
+   "checks": 560,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     10,
+     14,
+     18
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 7,
+    "down": false,
+    "out": [
+     29,
+     7,
+     18
+    ],
+    "steps": [
+     [
+      "r"
+     ],
+     [
+      "h"
+     ],
+     [
+      "B"
+     ],
+     [
+      "d"
+     ],
+     [
+      "!0"
+     ],
+     [
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "50004/oracle/steady",
+   "index": [
+    9,
+    1,
+    18
+   ],
+   "attempt": 1,
+   "seed": 3303281651,
+   "team": [
+    "ember",
+    "chronos",
+    "elixir"
+   ],
+   "hp": [
+    18,
+    21,
+    34
+   ],
+   "force": [
+    19,
+    0,
+    0
+   ],
+   "out": [
+    0,
+    21,
+    34
+   ],
+   "checks": 562,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     18,
+     21,
+     15
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 14,
+    "down": false,
+    "out": [
+     27,
+     29,
+     20
+    ],
+    "steps": [
+     [
+      "C",
+      0
+     ],
+     [
+      "h"
+     ],
+     [
+      "u"
+     ],
+     [
+      "a"
+     ],
+     [
+      "!2"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "50004/hex/steady",
+   "index": [
+    9,
+    2,
+    18
+   ],
+   "attempt": 2,
+   "seed": 35959872,
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "hp": [
+    29,
+    17,
+    34
+   ],
+   "force": [
+    0,
+    19,
+    0
+   ],
+   "out": [
+    45,
+    0,
+    34
+   ],
+   "checks": 5828,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     29,
+     17,
+     15
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 2,
+    "down": false,
+    "out": [
+     29,
+     17,
+     32
+    ],
+    "steps": [
+     [
+      "v",
+      2
+     ],
+     [
+      "l",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "50004/aurora/steady",
+   "index": [
+    9,
+    3,
+    16
+   ],
+   "attempt": 1,
+   "seed": 3303281651,
+   "team": [
+    "ember",
+    "chronos",
+    "elixir"
+   ],
+   "hp": [
+    21,
+    17,
+    34
+   ],
+   "force": [
+    0,
+    19,
+    0
+   ],
+   "out": [
+    21,
+    0,
+    34
+   ],
+   "checks": 398,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     21,
+     17,
+     15
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 17,
+    "down": true,
+    "out": [
+     21,
+     0,
+     34
+    ],
+    "steps": [
+     [
+      "u"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "50005/hex/steady",
+   "index": [
+    10,
+    2,
+    21
+   ],
+   "attempt": 1,
+   "seed": 312310157,
+   "team": [
+    "aegis",
+    "ember",
+    "chronos"
+   ],
+   "hp": [
+    26,
+    17,
+    19
+   ],
+   "force": [
+    0,
+    0,
+    19
+   ],
+   "out": [
+    26,
+    17,
+    0
+   ],
+   "checks": 356,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     7,
+     17,
+     19
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 14,
+    "down": false,
+    "out": [
+     26,
+     17,
+     5
+    ],
+    "steps": [
+     [
+      "u"
+     ],
+     [
+      "B"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "40001/nexus/rotate",
+   "index": [
+    12,
+    5,
+    20
+   ],
+   "attempt": 1,
+   "seed": 2660447135,
+   "team": [
+    "aurora",
+    "volt",
+    "hex"
+   ],
+   "hp": [
+    34,
+    30,
+    16
+   ],
+   "force": [
+    0,
+    0,
+    16
+   ],
+   "out": [
+    34,
+    30,
+    0
+   ],
+   "checks": 740,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     15,
+     30,
+     16
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 9,
+    "down": false,
+    "out": [
+     25,
+     30,
+     16
+    ],
+    "steps": [
+     [
+      "Hex-1"
+     ],
+     [
+      "Aurora-0",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "50003/nexus/rotate",
+   "index": [
+    20,
+    5,
+    20
+   ],
+   "attempt": 1,
+   "seed": 755355627,
+   "team": [
+    "volt",
+    "oracle",
+    "hex"
+   ],
+   "hp": [
+    30,
+    30,
+    15
+   ],
+   "force": [
+    0,
+    0,
+    19
+   ],
+   "out": [
+    30,
+    30,
+    0
+   ],
+   "checks": 344,
+   "complete": true,
+   "witness": {
+    "loss": 19,
+    "down": false,
+    "out": [
+     11,
+     30,
+     15
+    ],
+    "steps": []
+   },
+   "best": {
+    "loss": 8,
+    "down": false,
+    "out": [
+     22,
+     30,
+     15
+    ],
+    "steps": [
+     [
+      "Hex-1"
+     ],
+     [
+      "Volt-2",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "extra2",
+   "path": "50006/hex/rotate",
+   "index": [
+    23,
+    2,
+    18
+   ],
+   "attempt": 1,
+   "seed": 3137735685,
+   "team": [
+    "oracle",
+    "hex",
+    "nexus"
+   ],
+   "hp": [
+    15,
+    16,
+    16
+   ],
+   "force": [
+    19,
+    0,
+    0
+   ],
+   "out": [
+    0,
+    22,
+    22
+   ],
+   "checks": 6800,
+   "complete": true,
+   "witness": {
+    "loss": 13,
+    "down": false,
+    "out": [
+     15,
+     18,
+     3
+    ],
+    "steps": [
+     [
+      "Nexus-0",
+      2
+     ]
+    ]
+   },
+   "best": {
+    "loss": 6,
+    "down": false,
+    "out": [
+     9,
+     18,
+     16
+    ],
+    "steps": [
+     [
+      "Nexus-0",
+      0
+     ],
+     [
+      "Oracle-0",
+      0
+     ],
+     [
+      "Oracle-2"
+     ]
+    ]
+   }
+  }
+ ]
+}

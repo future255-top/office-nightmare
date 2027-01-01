@@ -37,3 +37,4 @@
 - [x] **BD35** Reakcie desiatich hrdinov na vlastnú ulti
 - [x] **BD36** Mapa 85 receptov V3 a ich potvrdených výsledkov
 - [x] **BD37** Rozbor piatich zastavení na Inboxe
+- [x] **BD38** Férovosť 15 bossov a alternatívy pri skorom vyradení

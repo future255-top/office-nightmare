@@ -37,3 +37,4 @@
 - **BD35** Doplnených 10 voliteľných viet. Overené tri pozície každého aktéra aj vylúčenie padlých.
 - **BD36** Všetkých 85 postupov overených v rozpoznávači. Oddelené objavy, energia, čakanie na úder a skutočný účinok.
 - **BD37** Kontrola a sedem izolovaných alternatív na 36 pôvodných pokusoch. Bez zmeny balansu.
+- **BD38** 11 630 opakovaných stôp, 97 730 porovnaní avíza a 17 úvodov so svedkom prežitia celého tímu.
