@@ -4,3 +4,4 @@
 - [x] **BD2** Hlasy správcov
 - [x] **BD3** Hrdinovia
 - [x] **BD4** Rozhovory dvojíc
+- [x] **BD5** Príbehové výmeny
