@@ -5,7 +5,18 @@ import * as M from './catalog.mjs'
 import {mandatory} from './campaign.mjs'
 import {achievements} from './achievements.mjs'
 import {documents} from './documents.mjs'
-import {order,chapters,required} from './.inputs/mp3/docs/content/kitchen-story/campaign.mjs'
+import {extras} from './.inputs/mp3/docs/content/kitchen-story/bonuses.mjs'
+import {stories} from './.inputs/mp3/docs/content/kitchen-story/stories.mjs'
+import {scenes} from './.inputs/mp3/docs/content/kitchen-story/scenes.mjs'
+import {witnesses} from './.inputs/mp3/docs/content/kitchen-story/witnesses.mjs'
+import {bridges} from './.inputs/mp3/docs/content/kitchen-story/bridges.mjs'
+import {variants} from './.inputs/mp3/docs/content/kitchen-story/continuity.mjs'
+import {documents as found} from './.inputs/mp3/docs/content/kitchen-story/objects.mjs'
+import {ambient} from './.inputs/mp3/docs/content/kitchen-story/ambient.mjs'
+import {talks} from './.inputs/mp3/docs/content/kitchen-story/talks.mjs'
+import * as E from './.inputs/mp3/docs/content/kitchen-story/ending.mjs'
+import * as A from './.inputs/mp3/docs/content/kitchen-story/architect.mjs'
+import {reunion,order,chapters,required} from './.inputs/mp3/docs/content/kitchen-story/campaign.mjs'
 import {rescues,route} from './.inputs/mp3/docs/content/kitchen-story/rescues.mjs'
 import {modelBoss,secrets} from './.inputs/mp3/docs/content/combat-dialogues/adapter.mjs'
 import {catalog} from './.inputs/mp3/docs/content/combat-dialogues/dialogue.mjs'
@@ -47,12 +58,25 @@ const combos=allRecipes.map(({id,keys})=>{
  return [id,id>55?id-10:id>45?id-45:id,p?.id??(id<=55?'triple':null)]
 })
 const ids=a=>{const out=a.map(x=>x.id);assert.ok(M.unique(out));return out}
-const result={heroes:B.heroes,bosses,routes,deck,combos,contracts:C.contracts.map(C.contract),
+assert.deepEqual(K.contracts,C.contracts)
+for(const h of M.heroes){
+ assert.equal(K.maxHP[h.id],h.hp)
+ assert.deepEqual(K.cards[h.id],cards.filter(c=>c.heroId===h.id).map(x=>x.id))
+}
+assert.equal(found.length,15)
+assert.equal(found.filter(d=>d.source==='kitchen').length,12)
+for(const {doc,object,visit,source} of found)assert.deepEqual(documents.find(d=>d.id===doc).kitchen,source==='archive'?null:{object,visit})
+const storyIds=ids([reunion,...rescues,...variants,...scenes,...ambient,...extras,...stories.flatMap(s=>s.chapters),
+ ...bridges.map(b=>b.approach),...witnesses.flatMap(w=>[w.notice,w.face,w.used,w.unused,w.won,w.echo]),
+ ...chapters.flatMap(x=>[x.entry,x.phase,x.win].filter(Boolean)),A.testimony,A.doors([]),A.doors(B.heroes),
+ A.support(B.heroes.slice(0,3),B.heroes.slice(3,5),B.heroes[5]),...Object.values(A.protocol),A.threshold,
+ E.lastError,E.offer,E.choice,E.preview,E.question,E.accepted,E.monday,...E.epilogues.flatMap(e=>[e.base,e.extended]),E.after])
+const result={storyIds,kitchenDocuments:found,talks:ids(talks),heroes:B.heroes,bosses,routes,deck,combos,contracts:C.contracts.map(C.contract),
  achievements:ids(achievements),documents:ids(documents),chapters:ids(chapters.flatMap(x=>[x.entry,x.phase,x.win].filter(Boolean))),
- dialogue:ids(catalog),lines:ids(catalog.flatMap(x=>x.lines)).length,
+ dialogue:ids(catalog),lines:ids(catalog.flatMap(x=>x.lines)),
  protocol:{ks:['interrupted','resolved'],d5:'interrupts/strikes absent in b10-run rows',repeat:'KS once per battle'},
  missing:['BD18 reward recipes 56-85 have no dedicated pair entry','v21 battle only stages 1-2']}
 const json=JSON.stringify(result,null,1)+'\n'
 if(process.argv.includes('--record'))writeFileSync('map3.json',json)
 else assert.equal(readFileSync('map3.json','utf8'),json)
-console.log('map',deck.length,combos.length,result.dialogue.length,result.lines)
+console.log('map',deck.length,combos.length,result.dialogue.length,result.lines.length,result.storyIds.length)

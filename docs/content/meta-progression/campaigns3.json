@@ -27,6 +27,8 @@
     "support": 426,
     "interrupts": 178,
     "strikes": 361,
-    "mixed": 32
+    "mixed": 32,
+    "terminal": 134,
+    "cues": 268
   }
 }

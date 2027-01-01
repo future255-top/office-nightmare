@@ -6,7 +6,7 @@ import {digest} from './transfer.mjs'
 const eventKey=e=>e.type==='battle'?'battle/'+e.attempt:'event/'+e.key
 const idPattern=/^[A-Za-z0-9_/-]{1,175}$/
 function verifyEvent(e,row,slot){
- check(['battle','difficulty','kitchen','document','ending','secret','guide'].includes(e.type))
+ check(['battle','clear','difficulty','kitchen','document','ending','secret','guide'].includes(e.type))
  check(e.mode==='campaign'&&typeof e.key==='string'&&idPattern.test(e.key))
  if(!['secret','guide'].includes(e.type))check(e.slot===slot&&e.run===row.current.run)
 }

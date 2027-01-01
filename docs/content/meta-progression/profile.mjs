@@ -1,4 +1,4 @@
-import {check,count,card,bosses,modes,difficulties,unique} from './catalog.mjs'
+import {heroes,mandatory as requiredAt,check,count,teamOK,card,bosses,modes,difficulties,unique} from './catalog.mjs'
 import {evaluate} from './achievements.mjs'
 import {equipment,unlocked,toggle} from './rewards.mjs'
 import {findDocument,reader} from './documents.mjs'
@@ -87,7 +87,7 @@ function resultEntry(p,e){
  if(e.mode==='campaign'){
    const run=runFor(p,e),n=bosses.find(b=>b.id===s.boss)?.stage
    check(n&&n<=run.stage+1&&s.difficulty===run.difficulty)
-   const mandatory={9:'hex',10:'aurora',12:'nox',13:'nexus'}[n]
+   const mandatory=requiredAt[n]
    check(!mandatory||s.team.includes(mandatory))
    lowest=run.lowest
    if(r.outcome==='win'){
@@ -142,6 +142,23 @@ function mutate(p,e){
    remember(p,'visits',e.run+'/'+e.visit)
    break
  }
+ // Confirmed stage boundary for hosts that cannot supply a battle transcript.
+ // Sets only the same boss flag as resultEntry. No inference about cards or HP.
+ case 'clear':{
+   const run=runFor(p,e),boss=bosses[run.stage]
+   check(boss&&e.stage===boss.stage&&e.boss===boss.id&&e.difficulty===run.difficulty)
+   check(e.key===e.run+'/clear/'+e.stage&&teamOK(e.team))
+   const rescuable=heroes.slice(3).map(x=>x.id)
+   check(rescuable.includes(e.first))
+   const available=heroes.slice(0,3).map(x=>x.id).concat([e.first,...rescuable.filter(x=>x!==e.first)].slice(0,e.stage-1))
+   check(e.team.every(id=>available.includes(id)))
+   const required=requiredAt[e.stage]
+   check(!required||e.team.includes(required))
+   run.stage=e.stage
+   add(p.defeated,e.boss)
+   v['boss.'+e.boss]=1
+   break
+ }
  case 'battle':resultEntry(p,e);break
  case 'rush':{
    const {summary,status}=replayRush(p,e.log)
@@ -182,7 +199,7 @@ function mutate(p,e){
  default:throw Error('Neznáma udalosť')
  }
 }
-const campaign=['attach','start','ending','difficulty','kitchen']
+const campaign=['attach','clear','start','ending','difficulty','kitchen']
 function identity(e){
  check(typeof e.key==='string'&&/^[A-Za-z0-9_/-]{1,160}$/.test(e.key)&&[...modes,'menu'].includes(e.mode))
  if(campaign.includes(e.type))check(e.mode==='campaign')

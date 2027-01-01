@@ -28,7 +28,7 @@ export function* series(){
 }
 export function replay(run,{hook=()=>{},inspect=()=>{},preview=false}={}){
  const id='r'+run.seed+run.rescue+run.policy,order=route(run.rescue)
- const stats={wins:0,loss:0,limits:0,upgrades:0,branches:0,reserve:0,powers:0,support:0,interrupts:0,strikes:0,mixed:0}
+ const stats={wins:0,loss:0,limits:0,upgrades:0,branches:0,reserve:0,powers:0,support:0,interrupts:0,strikes:0,mixed:0,terminal:0,cues:0}
  let story=S.startStory(id,run.rescue),room=K.create(id,C.contracts[1]),book=initialBook(),profile=createProfile(),history
  const event=(type,fields={})=>{
    const e={type,slot:1,run:id,mode:'campaign',key:id+'/'+type+'/'+stats.wins,...fields}
@@ -102,9 +102,13 @@ export function replay(run,{hook=()=>{},inspect=()=>{},preview=false}={}){
      stats.support++
      stats.interrupts+=result.interrupts
      stats.strikes+=result.strikes
-     // KS accepts only one cue. Mixed order is a test policy, not inferred chronology.
+     const timeline=row.obs.timeline
+     assert.equal(timeline.filter(x=>x.kind==='interrupted').length,result.interrupts)
+     assert.equal(timeline.filter(x=>x.kind==='resolved').length,result.strikes)
      if(result.interrupts&&result.strikes)stats.mixed++
-     if(result.interrupts||result.strikes)fight('protocol',{outcome:result.interrupts?'interrupted':'resolved'})
+     stats.terminal+=timeline.filter(x=>x.continued===false).length
+     const cue=timeline.find(x=>x.kind==='interrupted'||x.continued)
+     if(cue){fight('protocol',{outcome:cue.kind});stats.cues++}
    }
    if(!win){
      if(row.limit)stats.limits++
@@ -116,7 +120,7 @@ export function replay(run,{hook=()=>{},inspect=()=>{},preview=false}={}){
    fight('win',stage<=7?{freed:order[stage-1]}:{})
    assert.deepEqual(story.rescued,order.slice(0,stage))
    // Import progress boundaries only. No invented combat metrics.
-   event('attach',{stage,difficulty:room.difficulty,lowest:room.lowest})
+   event('clear',{first:run.rescue,stage,boss:map.bosses[stage-1].id,team,difficulty:room.difficulty})
    book=victory(book,stage,team)
    if(row.earned){
      const [key,v]=row.earned.split(':')
@@ -129,6 +133,9 @@ export function replay(run,{hook=()=>{},inspect=()=>{},preview=false}={}){
    if(stage%3===0)visit(row,run.rows[i+1])
  }
  assert.equal(stats.wins,15)
+ assert.deepEqual(profile.defeated,map.bosses.map(x=>x.id))
+ assert.equal(profile.achievements.filter(x=>+x.slice(4)<=15).length,15)
+ assert.equal(profile.metrics.noUlt,undefined)
  assert.equal(profile.metrics.visits,4)
  assert.equal(profile.credits,false)
  for(const value of preview?['preview','back','allow','back','allow','confirm']:['allow','confirm']){

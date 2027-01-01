@@ -168,3 +168,5 @@ export const count=n=>Number.isSafeInteger(n)&&n>=0
 export const teamOK=t=>unique(t)&&t.length===3&&t.every(id=>heroes.some(h=>h.id===id))
 export const knownBoss=id=>bosses.some(b=>id===b.id)
 export const card=id=>cards.find(c=>c.id===id)
+
+export const mandatory=Object.freeze({9:'hex',10:'aurora',12:'nox',13:'nexus'})

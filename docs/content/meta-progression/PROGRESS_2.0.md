@@ -39,3 +39,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP33 · Bezstratová kompresia histórie a skúška 40 kampaní, 400 návštev a 1080 udalostí
 - [x] MP34 · Prenos troch kampaní s ochranou checkpointov, frontu a starších importov
 - [x] MP35 · Jeden koniec bez dokumentov, neskorší 60. úspech, galéria KS20 a nová kampaň
+- [x] MP36 · Audit P0 až P3, potvrdené výhry bez fiktívnych metrík a chronológia posledného protokolu

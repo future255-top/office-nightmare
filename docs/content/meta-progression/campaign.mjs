@@ -1,4 +1,4 @@
-import {check,heroes,cards,card,teamOK,unique,difficulties,count,bosses} from './catalog.mjs'
+import {mandatory,check,heroes,cards,card,teamOK,unique,difficulties,count,bosses} from './catalog.mjs'
 import {createProfile,commit} from './profile.mjs'
 import {token,versions} from './contracts.mjs'
 
@@ -10,7 +10,7 @@ export function keys(x,names){
 export const slotOK=i=>[1,2,3].includes(i)
 const cast=heroes.map(h=>h.id)
 export const bossAt=chapter=>bosses[chapter-1]?.id
-export const mandatory={9:'hex',10:'aurora',12:'nox',13:'nexus'}
+export {mandatory}
 export function empty(){
  return {format:versions.campaign,revision:0,slots:[null,null,null],profile:createProfile(),archive:null}
 }
