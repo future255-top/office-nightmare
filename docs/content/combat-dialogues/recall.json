@@ -1,0 +1,30 @@
+{
+  "hallucination": {
+    "matches": 24,
+    "previousBlock": 3,
+    "identical": 72,
+    "lines": {
+      "none": 0,
+      "recognise": 24,
+      "block": 24
+    },
+    "mentions": 3
+  },
+  "architect": {
+    "matches": 24,
+    "previousBlock": 18,
+    "identical": 72,
+    "lines": {
+      "none": 0,
+      "recognise": 24,
+      "block": 24
+    },
+    "mentions": 18
+  },
+  "forecasts": {
+    "repeat": 158,
+    "secondMiss": 52,
+    "variation": 158,
+    "withoutRepeat": 0
+  }
+}

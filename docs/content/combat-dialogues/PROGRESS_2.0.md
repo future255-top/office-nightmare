@@ -22,3 +22,4 @@
 - **BD20** [Vstup](https://github.com/future255-top/office-nightmare/commit/2624056e009d1f86bfcacaddaa51c5c8472e4ca0) · 5 817 pokusov D5 a 420 kontrolných rozdaní. Porovnanie frekvencií, sekvencií a troch dĺžok úvodu podľa súpera.
 - **BD21** [Vstup](https://github.com/future255-top/office-nightmare/commit/3dbc441349a107034ff9571167041c8da6928cab) · Samostatné meranie na štyroch kampaniach. 625 volieb akcie, 625 volieb cieľa a 22 823 prepočtov osobnosti bez zakázaného prístupu.
 - **BD22** [Vstup](https://github.com/future255-top/office-nightmare/commit/5d9281b408cfe448df13d9961283657c9026e363) · Samostatné profily 15 bossov, preferencie, tvrdohlavosť, omyl a okamih zmeny taktiky. Návrhy nemenia povinné mechaniky ani aktívne pravidlá.
+- **BD23** [Vstup](https://github.com/future255-top/office-nightmare/commit/0ff6c810a56c8b85f6f3c548303d4ed65f91d139) · 48 odviet v troch režimoch, 144 zhodných prehratí, 52 druhých omylov zo 158 opakovaní.
