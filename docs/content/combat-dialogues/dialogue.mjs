@@ -1,4 +1,5 @@
 import {allowPair,relationships} from './relationships.mjs'
+import {reward} from './rewards.mjs'
 import {secrets} from './adapter.mjs'
 import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
@@ -25,7 +26,7 @@ const priority={
  recall:101,narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
  defeated:120,powerUsed:115,phase:110,interrupted:108,secondMiss:107,support:105,
  retry:100,open:100,critical:94,denied:91,mechanic:89,protocolHit:88,repeatForecast:86,
- flaw:85,powerReady:84,ultimate:80,heavy:79,combo:77,blocked:72,firstHit:70,
+ flaw:85,powerReady:84,ultimate:80,heavy:79,combo:77,rewardCombo:77,blocked:72,firstHit:70,
  cycle:69,forecast:68,charge:68,strike:64,criticalHero:62,danger:60,protect:55,heal:55,hit:50,threat:48
 }
 const check=ok=>{if(!ok)throw new RangeError('Neplatný vstup bojového dialógu')}
@@ -70,6 +71,11 @@ function eligible(x,e,ctx){
  if(actorEvents.has(e.type)&&!alive.includes(e.actor))return false
  if(['protect','heal'].includes(e.type)&&(!alive.includes(e.target)||e.target===e.actor))return false
  if(['danger','threat','criticalHero'].includes(e.type)&&!alive.includes(e.target))return false
+ if(e.type==='rewardCombo'){
+  const r=reward(e.recipe)
+  if(!r||x.kind==='pair'||r.combo!==e.combo||r.first!==e.first||r.last!==e.last||
+    e.actor!==r.last||!alive.includes(r.first)||!alive.includes(r.last))return false
+ }
  if(e.type==='combo'){
   if(!alive.includes(e.first)||!alive.includes(e.last)||e.actor!==e.last)return false
   const p=pairLines.find(p=>p.first===e.first&&p.last===e.last&&p.combo===e.combo)
@@ -110,9 +116,9 @@ function select(ctx,events){
  const heroLeft=(tutorial?1:2)-heroCount
  const picks=[]
  for(const e of events){
-  const occurrence=e.type==='phase'?'phase/'+ctx.phase:e.type
+  const occurrence=e.type==='phase'?'phase/'+ctx.phase:e.type==='rewardCombo'?'combo':e.type
   if(used.includes(occurrence))continue
-  const types=[e.type]
+  const types=[e.type==='rewardCombo'?'combo':e.type]
   if(buddy[e.type])types.push(buddy[e.type])
   if(e.type==='defeated')types.push('victory')
   const candidates=types.flatMap(t=>byEvent.get(t)??[]).filter(x=>eligible(x,e,ctx)&&

@@ -25,3 +25,4 @@
 - **BD23** [Vstup](https://github.com/future255-top/office-nightmare/commit/0ff6c810a56c8b85f6f3c548303d4ed65f91d139) · 48 odviet v troch režimoch, 144 zhodných prehratí, 52 druhých omylov zo 158 opakovaní.
 - **BD24** [Vstup](https://github.com/future255-top/office-nightmare/commit/0bd9291a89f47ef9e1553be4294b372fa7b78ec0) · Kontrola 50 130 posledných avíz bez rozdielu síl. Filter obranných slučiek po doplnení obnovy zachytil aj Elixir 50003 pri limite a pri 193 ťahoch.
 - **BD25** [Vstup](https://github.com/future255-top/office-nightmare/commit/212f0512bd08384755592bac50ca34545e764804) · Porovnanie D5 a troch úprav na 1 680 vstupoch, spolu 6 720 izolovaných súbojov.
+- **BD26** [Vstup](https://github.com/future255-top/office-nightmare/commit/e0f2c2a1877669c54741fceb78ff02f3f67d20cd) · Voliteľný adaptér overuje všetkých 30 receptov a zachováva pôvodné ID replík. Kontrola BD18 zopakovala 384 rámcov a 144 obnovení.

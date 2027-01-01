@@ -1,3 +1,4 @@
+import {confirmedLiveFrame} from './events.mjs'
 import {confirmedFrame} from './adapter.mjs'
 import {liveDialogue,readMemory,initialMemory} from './memory.mjs'
 import {catalog} from './dialogue.mjs'
@@ -40,7 +41,7 @@ export function dialogueBridge(options,prior=null,snapshot=null,lookup=id=>texts
   try{
    if(packet?.source!=='commit'||packet.battleId!==cfg.battleId)return 0
    if(Number.isSafeInteger(packet.seq)&&packet.seq<=last)return 0
-   const f=confirmedFrame(cfg,packet)
+   const f=(cfg.liveEvents===true?confirmedLiveFrame:confirmedFrame)(cfg,packet)
    check(f&&f.seq===last+1)
    if(muted)f.blocked=true
    consume(f)

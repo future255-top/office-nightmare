@@ -1,4 +1,4 @@
-// Test-only Node 24 hooks. Pinned to a4e3800. Patches live only for this process.
+// Test-only Node 24 hooks. BD18 and ff5d6e7. Patches live only for this process.
 import {registerHooks} from 'node:module'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
@@ -17,6 +17,7 @@ export function instrument(root,observer,extended=false){
    src=src.replace(anchor,()=>mode==='replace'?change:mode==='before'?change+'\n'+anchor:anchor+'\n'+change)
   }
   if(url.endsWith('campaign15.mjs')){
+   if(observer.enrich)inject('  const step=skill.play(s,move)','  bd.before(s)','before')
    if(extended)inject('s.heroes.turn>120||action>=1024','s.heroes.turn>600||action>=5120','replace')
    inject('const r=duel(entry,boss,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode,probe?.trial?', 'bd.open(seed,rescue,rotate,stage,boss,attempt,team,rng)','before')
    inject('const h=s.heroes,plan=m.intent(s)','  bd.start(s,plan.phase)')
@@ -28,6 +29,10 @@ export function instrument(root,observer,extended=false){
    inject(' const c=skill.count',' bd.end(s,p,stats,trace)','before')
    inject('   p.book=victory(p.book,stage,team,changes)','   bd.digest(p.book)')
   }else{
+   if(observer.enrich){
+    inject('    if(move)match(h,f,move[0],true)','    bd.finalActor(ult?.id??byKey.get(move[0])?.heroId,!!ult)','before')
+    inject('    if(f.trace&&ordinary&&f.real.includes(a))pair(h,f.deck,[a,k],f.trace)','    if(ordinary&&f.real.includes(a))bd.pair(id)')
+   }
    inject('  passive(s,f,turn)','  bd.finalStart(s,f,turn)')
    inject('   if(!h.boss)return result(\'win\')','   bd.finalMove(s,f,id)','before')
    inject('if(i>=0){r.after.life[i]=1;','bd.saved(i);','after')
@@ -48,7 +53,9 @@ import {confirmedFrame,modelBoss} from './adapter.mjs'
 function snapshot(h){
  return {team:h.team.map(({id,hp,max,shield})=>({id,hp,max,shield})),boss:h.boss,maxBoss:h.maxBoss,ward:h.ward}
 }
-export function recorder(onFrame){
+import {receipt} from './events.mjs'
+export function recorder(onFrame,enrich=false){
+ let before={},actorInfo={},pairs=[]
  let config,previousPhase,previous,steps,turn,phase,seq,power,used,rescues,broken,forecast,final,saveSlot,interrupted,firstPhase
  let hash,actions=0
  const digest=value=>hash.update(JSON.stringify(value,(_,v)=>v instanceof Set?[...v]:v)+'\n')
@@ -68,6 +75,13 @@ export function recorder(onFrame){
   actions++
  }
  return {
+  enrich,
+  before(s){
+   before={seal:!!s.seal,locks:s.locks?.length,findings:s.opening?.findings,
+    copy:s.scan?.left===1&&!s.scan.broken&&!s.replaceCopy&&Object.keys(s.scan.copies).length>0}
+  },
+  finalActor(actor,ult){actorInfo={actor,action:ult?'ultimate':'card'}},
+  pair(id){pairs.push(id)},
   reset(){hash=createHash('sha256');actions=0},
   summary(){return {hash:hash.digest('hex'),actions}},
   digest,
@@ -92,6 +106,10 @@ export function recorder(onFrame){
    const action=move[0]==='end'?'end':move[0].startsWith('!')?'ultimate':'card'
    const extra={actor,action,recipes:count.used.slice(used),direct:actor!=null&&used===count.used.length,
     forces:result.strike?.forces,blocked:result.blocked,loss:result.loss,...forecast}
+   if(enrich){
+    Object.assign(extra,receipt(config.model,before,s,result,move[0],stats.power&&!power))
+    if(config.model===13&&stats.power&&!power)Object.assign(extra,{mechanic:'lock',effect:'denied'})
+   }
    if(stats.power&&!power){power=stats.power;extra.power=power}
    if(count.rescues>rescues){
     const t=s.heroes.team.filter((x,i)=>x.hp===1&&previous.team[i].hp>0&&result.strike?.forces[i]>0)
@@ -115,7 +133,8 @@ export function recorder(onFrame){
   saved(i){saveSlot=i},
   finalMove(s,f,id){
    digest([s,f,id])
-   push(s,{ally:id,interrupted:f.interrupts>interrupted})
+   push(s,{ally:id,interrupted:f.interrupts>interrupted,...(enrich?{...actorInfo,recipes:pairs}:{})})
+   pairs=[];actorInfo={}
    interrupted=f.interrupts
    if(!s.heroes.boss)final='win'
   },

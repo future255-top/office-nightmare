@@ -25,3 +25,4 @@
 - [x] **BD23** Pamäť posledného stretnutia
 - [x] **BD24** Rizikové bojové situácie
 - [x] **BD25** Osem štýlov a tri intenzity reakcie
+- [x] **BD26** Potvrdené mechaniky a odmenové dvojice
