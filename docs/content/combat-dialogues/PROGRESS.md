@@ -18,3 +18,4 @@
 - **BD16** Párový test kampaní D5 a extrémov B10 · 27 testov prešlo.
 - **BD17** Bezpečné doručenie a obnova · 34 testov prešlo.
 - **BD18** Odovzdanie živých dialógov · 34 testov prešlo.
+- **BD19** Mapa správania D5 · 35 úspešných testov.

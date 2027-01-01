@@ -1,0 +1,262 @@
+[
+  {
+    "boss": "hydra",
+    "model": 1,
+    "rank": 1,
+    "phase": "I",
+    "base": [
+      "Chyba vzorca",
+      "Trojité hodnotenie",
+      "Ochrana dát"
+    ],
+    "alternatives": {
+      "1a": "Kruhový odkaz"
+    },
+    "choice": "Najviac HP, všetci, vlastný štít. Od druhého cyklu na A ponuka 1a (55 %).",
+    "response": "Zbor opakuje výpočet. Úplný blok 1a ho stojí 5 HP. Súčet strát 18 preruší ochranu. Kombá iba cez účinky."
+  },
+  {
+    "boss": "keeper",
+    "model": 2,
+    "rank": 2,
+    "phase": "≤68",
+    "base": [
+      "Tlak termínu",
+      "Nadčas",
+      "Časová pečiatka"
+    ],
+    "alternatives": {
+      "2a": "Predčasná uzávierka"
+    },
+    "choice": "Najviac HP. Nadčas obíde predošlého príjemcu, pri prázdnej energii zasiahne všetkých. Pečiatka zvýrazní posledného aktéra. II B s dvomi živými ponúkne 2a (80 %).",
+    "response": "Nalieha na rýchlosť. Tri bežné karty znížia 2a z 12 na 6 aj bez komba. Tlak série možno kryť štítom."
+  },
+  {
+    "boss": "inbox",
+    "model": 3,
+    "rank": 2,
+    "phase": "≤72",
+    "base": [
+      "Duplicitné správy",
+      "Odpovedať všetkým",
+      "Hlásenie o incidente"
+    ],
+    "alternatives": {
+      "3a": "Nesprávny adresát"
+    },
+    "choice": "Značka zo správ alebo najviac HP, stred je plošný. C s dvomi živými ponúka 3a (55 %).",
+    "response": "Adresát 3a má najviac HP so štítom, môže sa zmeniť v ťahu. Bežný útok zohľadňuje spam. Recept sám nemení voľbu."
+  },
+  {
+    "boss": "dashboard",
+    "model": 4,
+    "rank": 2,
+    "phase": "≤60",
+    "base": [
+      "Filter ohrozených",
+      "Miera rizika",
+      "Obnova dát",
+      "Prerušený vzťah"
+    ],
+    "alternatives": {
+      "4a": "Skreslená mierka"
+    },
+    "choice": "Najviac HP, plošne, obnova iba v I, namiesto nej v II vzťah. A pri živom kryštáli 4a (65 %, pri jednom 90 %).",
+    "response": "Zrkadlí stav kryštálu. Zásah do označeného znižuje 4a na 8, rozbitie na 0. Prepojenie v II nesie príznak blokovania prvého komba."
+  },
+  {
+    "boss": "query",
+    "model": 5,
+    "rank": 3,
+    "phase": "≤78",
+    "base": [
+      "INNER JOIN",
+      "DELETE",
+      "ROLLBACK"
+    ],
+    "alternatives": {
+      "5a": "DISTINCT"
+    },
+    "choice": "JOIN delí silu medzi dvoch s najviac HP. Ďalšie dva mieria na jedného. A s dvomi živými 5a (55 %).",
+    "response": "DELETE preruší blok 8. ROLLBACK skúma rozdelenie škody medzi akcie. DISTINCT odráta 2 za každého rôzneho aktéra, bez požiadavky na recept."
+  },
+  {
+    "boss": "sas",
+    "model": 6,
+    "rank": 3,
+    "phase": "≤80",
+    "base": [
+      "Opakovaný výpočet",
+      "Chýbajúca hodnota",
+      "Spojenie tabuliek",
+      "Obnovené záznamy",
+      "Celkový súčet"
+    ],
+    "alternatives": {
+      "6a": "Dedičstvo starej verzie"
+    },
+    "choice": "Päť krokov, druhý a štvrtý plošné. Najviac HP alebo označený cieľ, živé záznamy pridávajú zásahy. Piaty v II 6a (80 %).",
+    "response": "Vracia staré dáta. Zničené záznamy oslabia 6a a vracajú po 4. Kryť označeného, kombo pomáha cez odstránenie záznamu."
+  },
+  {
+    "boss": "meeting",
+    "model": 7,
+    "rank": 3,
+    "phase": "≤76",
+    "base": [
+      "Tichý súhlas",
+      "Povinná účasť",
+      "Zamietnutá námietka"
+    ],
+    "alternatives": {
+      "7a": "Skákanie do reči",
+      "7b": "Jednomyseľne schválené"
+    },
+    "choice": "Hlasovanie upraví poradie ďalších dvoch. Najviac HP alebo všetci pri účasti. Dvaja živí umožnia 7a namiesto účasti (65 %), v II aj 7b namiesto námietky (75 %).",
+    "response": "Manipuluje poradím. Úplný blok námietky zastavuje rast. Po označenom nech zahrá kolega pri 7a. Dvojica chráni oboch pri 7b."
+  },
+  {
+    "boss": "firewall",
+    "model": 8,
+    "rank": 3,
+    "phase": "< polovica",
+    "base": [
+      "one",
+      "area"
+    ],
+    "alternatives": {
+      "8a": "Karanténa",
+      "8b": "Otvorený port",
+      "8c": "Núdzové vypnutie"
+    },
+    "choice": "Protokol ochrany, útoku alebo opravy. II C bez útoku ponúka 8c naisto. Inak 8a a pri ochrane s dvoma živými dvakrát vážená 8b (53 %).",
+    "response": "Kontroluje priechod. Štít 5 znižuje 8a. Zrušenie jeho štítu odoberie druhý cieľ 8b. Strata 12 vrátane horenia tlmí 8c. Bez testu receptu."
+  },
+  {
+    "boss": "auditor",
+    "model": 9,
+    "rank": 3,
+    "phase": "≤84",
+    "base": [
+      "Záznam o pochybení",
+      "Nedostatok dôkazov",
+      "Záverečná správa"
+    ],
+    "alternatives": {
+      "9a": "Krížová kontrola",
+      "9b": "Chýbajúci podpis"
+    },
+    "choice": "Najviac HP alebo plošná kontrola. B s dvoma živými ponúkne 9a, A v II 9b (obe 65 %).",
+    "response": "Pamätá dve posledné schopnosti. Opakovanie pridáva nález, obranu môže skrátiť kontrola. Pri 9a pomôžu obaja označení, pri 9b posledný podpis. Hex ruší príplatok."
+  },
+  {
+    "boss": "kpi",
+    "model": 11,
+    "rank": 3,
+    "phase": "< polovica",
+    "base": [
+      "one",
+      "area"
+    ],
+    "alternatives": {
+      "11a": "Naháňanie plánu",
+      "11b": "Úsporné opatrenia",
+      "11c": "Plošné hodnotenie",
+      "11d": "Červená hranica"
+    },
+    "choice": "V dvojťahovom okne strata 11a (45/85 %), prežitie 11b (48 %), nezranení 11c (85 %), značka na konci II 11d naisto. Bez obmeny počas opravy.",
+    "response": "Sleduje čísla. Krytie bráni plneniu cieľa, 11d slabne od 75 % HP cieľa. Aurora ruší získaný štít. Kombo mení merané hodnoty."
+  },
+  {
+    "boss": "archivist",
+    "model": 10,
+    "rank": 3,
+    "phase": "< polovica",
+    "base": [
+      "one",
+      "area"
+    ],
+    "alternatives": {
+      "10a": "Krehký zväzok",
+      "10b": "Výpožičná lehota",
+      "10c": "Uzavretý fond"
+    },
+    "choice": "Mimo oddychu s pečaťou II C 10c naisto. Inak 10b a dvakrát vážená 10a s pečaťou (55 %).",
+    "response": "Chráni zväzky. Rozbitie oslabí 10a/c, blok pri 10b môže dobrať kartu. Neporušená pečať dáva 12 štítu na ťah. Kombo sa hodnotí podľa účinkov."
+  },
+  {
+    "boss": "replica",
+    "model": 12,
+    "rank": 3,
+    "phase": "< polovica",
+    "base": [
+      "one",
+      "area"
+    ],
+    "alternatives": {
+      "12a": "Spätný úder",
+      "12b": "Dutý pancier",
+      "12c": "Zle skopírovaná pomoc",
+      "12d": "Rozladený duet"
+    },
+    "choice": "Na konci neprerušenej analýzy podľa prvej uloženej vzorky útoku, štítu alebo liečenia 12a/b/c (85 %). Dvaja sledovaní v II C 12d naisto.",
+    "response": "Napodobňuje. Zničenie 12b vracia 5. Dvojica otočí liečenie pri 12c. Prerušenie analýzy dvojicou alebo trojicou má prednosť. Nox môže zrušiť kopírovanie."
+  },
+  {
+    "boss": "admin",
+    "model": 13,
+    "rank": 3,
+    "phase": "< polovica",
+    "base": [
+      "one",
+      "area"
+    ],
+    "alternatives": {
+      "13a": "Odmietnutý prístup",
+      "13b": "Odhlásenie",
+      "13c": "Zmena oprávnení",
+      "13d": "Nútený reštart"
+    },
+    "choice": "Pri zámku 13a, dvoch živých 13b, v II so zámkom bez štítu 13c (62 %). V II C so zámkom alebo tromi kľúčmi 13d naisto.",
+    "response": "Lipne na právach. Otvorenie zámku oslabí a alebo zruší štít c. Pri b pomôže hra oboch označených, pri d aj kľúče. Nexus vracia kartu."
+  },
+  {
+    "boss": "hallucination",
+    "model": 14,
+    "rank": 4,
+    "phase": "≤88",
+    "base": [
+      "Falošný odraz",
+      "Naučený vzorec",
+      "Cena ilúzie"
+    ],
+    "alternatives": {
+      "14a": "Prasknuté zrkadlo",
+      "14b": "Dvojitá expozícia",
+      "14c": "Neexistujúca chyba"
+    },
+    "choice": "Najviac HP, všetci, najviac HP. B po uzavretej úlohe ponúka 14a, pri dvoch živých b a pri dvoch kópiách c (76 %).",
+    "response": "Zneisťuje. Pozorovať hodiny. Správna odpoveď oslabí útok, pri c pridá energiu. Obmena čistí naučené karty, reakcia sa viaže na výsledok úlohy."
+  },
+  {
+    "boss": "architect",
+    "model": 15,
+    "rank": 4,
+    "phase": "≤144 a ≤96",
+    "base": [
+      "Ľudská chyba",
+      "Prepočet rizika",
+      "Ochranný protokol",
+      "Chyba modelu",
+      "Posledný protokol"
+    ],
+    "alternatives": {
+      "15a": "Jediná správna cesta",
+      "15b": "Izolácia premennej",
+      "15c": "Dokonalý výpočet",
+      "15d": "Neprípustná odchýlka"
+    },
+    "choice": "Posledný aktér, potom uložený aktér alebo plocha pri 0 energie. Vlastný protokol. Dvere majú prednosť. Pri dvoch živých mimo A chyba ponúka 15a (80 %), prepočet b alebo b/a mimo A (58 %). II obrana c (80 %), opakovanie predpovede d naisto.",
+    "response": "Neprizná omyl. Dvojica znižuje b, vyčerpanie štítu c vracia 7. Opakovaný omyl oslabí d. Dvere rieši jednotlivec alebo tím. V III iba trojťahový protokol, prerušia ho dve rôzne dvojice alebo prvá tajná trojica."
+  }
+]

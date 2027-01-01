@@ -18,3 +18,4 @@
 - **BD16** 336 kampaní, 5 817 párov bojov a 253 395 pozorovaných krokov na stranu. Bez rozdielu v zaznamenanom stave. Diagnostický beh so 193 ťahmi zvlášť. Pozri D5.md a STATISTICS.md.
 - **BD17** dialogueBridge oddeľuje výber od prehratia. Overené prerušenie dvojice, uloženie kurzora, chyba obsahu, stíšenie, vynechanie, zmena tímu, poškodený záznam a staršia verzia.
 - **BD18** HANDOFF_2.md obsahuje rozhranie, výsledky a limity. Diagnostika obnovila 144 snímok nad 384 rámcami. Overené aj ID 45 dvojíc a desiatich tajných trojíc priamo oproti D5.
+- **BD19** Mapa 15 bossov a 35 obmien s pravidlami cieľov, reakcií a oprávnených odchýlok modelu. Záloha backup/content-combat-dialogues-bd18-471edb6f.
