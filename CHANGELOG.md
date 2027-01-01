@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.1 · Základný smer boja
+
+Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilniť kombinácie medzi hrdinami a vytvárať pravidelné príležitosti na silné ťahy. Rastúci tlak je schválený na skúšku v B9. Bez zmeny hry.
+
 ## 2027-01-01 · B8 · Výsledky celej kampane
 
 - Porovnanie B8.1 a meranie B8.2 sú uzavreté v simulátore. Bez opakovania vyhral obranca 214 zo 700 ciest, s tromi vybranými fragmentmi 357. Ďalším krokom je spoločná diskusia B8.5.

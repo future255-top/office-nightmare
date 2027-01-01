@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.1 · Základný smer boja
+
+Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilniť kombinácie medzi hrdinami a vytvárať pravidelné príležitosti na silné ťahy.
+
+V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
+
+B8.5 ostáva otvorená. Prispôsobovanie bossov medzi pokusmi zatiaľ nebolo schválené. Bez úprav herných pravidiel a nasadenia.
+
+[Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b85-combat-fcebf748) · Plán 21/52. Kontrola rozsahu dokumentácie a zachovania pôvodných záznamov.
+
 ## 2027-01-01 · B8 · Výsledky celej kampane
 
 [Východisko 0f411afd](https://github.com/future255-top/office-nightmare/commit/0f411afdf5b58eee562ad2f9f58d91cfcd6e945d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b8-review-0f411afd) · [Audit](docs/AUDIT_21.md#b8--výsledky-celej-kampane)

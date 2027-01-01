@@ -4,6 +4,14 @@
 
 **Stav k 1. januáru 2027.** Výpočty B8 sú uzavreté. Výber variantov pre B9 a samotné ladenie čakajú na spoločnú diskusiu B8.5. V hre v21 ostali dva súboje. Všetky čísla nižšie patria simulátoru.
 
+## B8.5.1 · Základný smer boja
+
+Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilniť kombinácie medzi hrdinami a vytvárať pravidelné príležitosti na silné ťahy.
+
+V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
+
+B8.5 ostáva otvorená. Prispôsobovanie bossov medzi pokusmi zatiaľ nebolo schválené. Bez úprav herných pravidiel a nasadenia.
+
 ## Kde sa hra láme
 
 [100 rozdaní na siedmich trasách](KAMPAN.md) dáva 700 ciest. Každý ďalší riadok obsahuje len cesty, ktoré postúpili. Prvý pokus na danej zastávke hrá priemerná taktika, aj keď hráč už predchádzajúceho bossa musel opakovať. Po prehre môže zmeniť taktiku, neskôr aj tím či odmenu. Žiadne účinky fragmentov. Pri Keeperovi sú povolené tri pokusy, od Inboxu šesť.

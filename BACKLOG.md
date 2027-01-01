@@ -278,6 +278,12 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 ### B8.5
 
+**Bod 1.** Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilniť kombinácie medzi hrdinami a vytvárať pravidelné príležitosti na silné ťahy.
+
+V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
+
+B8.5 ostáva otvorená. Prispôsobovanie bossov medzi pokusmi zatiaľ nebolo schválené. Bez úprav herných pravidiel a nasadenia.
+
 [Výsledky pre spoločnú diskusiu](docs/simulations/b8-campaign/DISKUSIA.md) · [Varianty ulti a odomykania](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií)
 
 [Taktiky a zranenia](docs/simulations/b8-campaign/TAKTIKY.md) pokrývajú osobitné ciele Dashboardu a SAS, vedomé dvojice pri Query, hlasovanie a stratu štítov pri Auditorovi. [Odmeny a kuchynky](docs/simulations/b8-campaign/ODMENY.md) rozlišujú vyradených hrdinov, úplnú výmenu trojice a minuté karty I. Bez zmeny pravidiel sa pri výmene celého tímu nedá oddeliť chýbajúca odmena od dôsledku striedania.
