@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.2j · Ciele útokov a reakcie na avíza
+
+Na 70 vstupoch proti Dashboardu vyhral priemerný hráč pri útoku na bossa 7-krát a pri uprednostnení kryštálov 70-krát v oboch poradiach. [Podrobnosti](docs/AUDIT_21.md#b82j--ciele-útokov-a-reakcie-na-avíza)
+
+Prešlo 124/124 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B6 · Prevzatie fragmentov a výziev
 
 Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou. [Podrobnosti](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev)

@@ -2065,6 +2065,16 @@ V porovnaní od spoločného predka `0bfa7186` je presne 70 nových súborov, v�
 
 Prešlo 1390/1390 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2j · Ciele útokov a reakcie na avíza
+
+Na 70 vstupoch proti Dashboardu vyhral priemerný hráč pri útoku na bossa 7-krát a pri uprednostnení kryštálov 70-krát v oboch poradiach.
+
+[Päť taktických porovnaní](simulations/b8-campaign/TAKTIKY.md) · [Výsledky](simulations/b8-campaign/tactics.json)
+
+Podagent pripravil 3 686 porovnávaných a 110 prípravných bojov. V hlavnej kópii som ich zopakoval so zhodným výstupom. Výhry proti SAS záviseli od štýlu aj cieľa. Pri Query klesli výhry z 56 na 49 pri uprednostnení dvojíc. V 46 pároch proti Auditorovi zranenie zhoršilo priebeh, obe možnosti skončili prehrou. Zmeny cieľov sú iba voľby modelovaných hráčov.
+
+Prešlo 124/124 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

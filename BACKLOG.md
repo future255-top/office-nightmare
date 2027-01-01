@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Preveriť spoločnú obnovu B5, B6 a B7 na 700 kontrolných trasách, potom taktiky a obsadenie slotov.
+**Ďalej B8.1 · Párované meranie stratégií.** Dokončiť kontrolu spoločného záznamu B5 až B7. Vyhodnotiť prípady bez výbavy, kapacity a prevzaté odmeny.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -254,6 +254,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.2i · Kuchynky a porovnanie odmien](docs/AUDIT_21.md#b82i--kuchynky-a-porovnanie-odmien) · V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier.
 
 [B6 · Prevzatie fragmentov a výziev](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev) · Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou.
+
+[B8.2j · Ciele útokov a reakcie na avíza](docs/AUDIT_21.md#b82j--ciele-útokov-a-reakcie-na-avíza) · Na 70 vstupoch proti Dashboardu vyhral priemerný hráč pri útoku na bossa 7-krát a pri uprednostnení kryštálov 70-krát v oboch poradiach.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

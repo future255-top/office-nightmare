@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2j · Ciele útokov a reakcie na avíza
+
+[Východisko 7c35fd86](https://github.com/future255-top/office-nightmare/commit/7c35fd86363e0e215ecf8e1defb1118fbdb3ebf4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-journal-7c35fd86) · [Audit](docs/AUDIT_21.md#b82j--ciele-útokov-a-reakcie-na-avíza)
+
+- Na 70 vstupoch proti Dashboardu vyhral priemerný hráč pri útoku na bossa 7-krát a pri uprednostnení kryštálov 70-krát v oboch poradiach.
+- Prešlo 124/124 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 19/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B6 · Prevzatie fragmentov a výziev
 
 [Východisko ec952d6b](https://github.com/future255-top/office-nightmare/commit/ec952d6b32a41f26d25e410e14583a09a824435c) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b6-accept-ec952d6b) · [Audit](docs/AUDIT_21.md#b6--prevzatie-fragmentov-a-výziev)

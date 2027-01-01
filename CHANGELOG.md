@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.2j · Ciele útokov a reakcie na avíza
+
+- Na 70 vstupoch proti Dashboardu vyhral priemerný hráč pri útoku na bossa 7-krát a pri uprednostnení kryštálov 70-krát v oboch poradiach.
+- [Kontrola](docs/AUDIT_21.md#b82j--ciele-útokov-a-reakcie-na-avíza) · Prešlo 124/124 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B6 · Prevzatie fragmentov a výziev
 
 - Druhý agent odovzdal v simulátore 10 fragmentov, 30 výziev a 176 kombinácií výbavy vrátane prázdnej. Hlavná vetva prešla spoločnou kontrolou.
