@@ -5,3 +5,4 @@
 - [x] **BD3** Hrdinovia
 - [x] **BD4** Rozhovory dvojíc
 - [x] **BD5** Príbehové výmeny
+- [x] **BD6** Architekt

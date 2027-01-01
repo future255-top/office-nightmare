@@ -5,3 +5,4 @@
 - **BD3** Výkon, prijatá pomoc a varovanie rozlišujú aktéra, cieľ a pozorovateľa.
 - **BD4** Dve výmeny pre každú zo 45 kombinácií podľa KOMBA.md vrátane smeru prípravy a dokončenia.
 - **BD5** Štyri väzby D4, každá so šiestimi situáciami a dvomi rôznymi výmenami. Účinok nastáva až po potvrdení.
+- **BD6** Pokoj, frustrácia a popieranie v troch fázach. Podpora má vlastnú vetu pre každého zo siedmich možných náhradníkov ľubovoľnej trojice.
