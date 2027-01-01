@@ -182,3 +182,68 @@ test('MP9 · share allowlist',()=>{
  assert.throws(()=>shareData({...r,title:'private'}))
  assert.throws(()=>shareData({...r,achievements:['ACH-01','ACH-01']}))
 })
+import {createProfile,commit,exportProfile,importProfile,recover} from './profile.mjs'
+let seq=0
+const event=(type,props={})=>({key:'e'+ ++seq,type,mode:'campaign',...props})
+const slot={slot:1,run:'run1'}
+const startCampaign=(slot=1,difficulty='Home Office')=>event('start',{slot,run:'run'+slot,difficulty})
+const send=(p,e)=>commit(p,e).profile
+function campaignBattle(p,i){
+ const boss=bosses[i-1].id
+ const team=['chronos','aegis',({9:'hex',10:'aurora',12:'nox',13:'nexus'})[i]||'ember']
+ const setup={team,boss,deck:defaultDeck(team),difficulty:p.runs[0].difficulty}
+ return event('battle',{...slot,attempt:'a'+ ++seq,setup,result:result(setup)})
+}
+function finished(){
+ let p=send(createProfile(),startCampaign())
+ for(let i=1;i<=15;i++)p=send(p,campaignBattle(p,i))
+ return send(p,event('ending',{...slot,repeats:6}))
+}
+test('MP10 · three slots, rewind, duplicate and conflict',()=>{
+ let p=createProfile()
+ for(let i=1;i<=3;i++)p=send(p,startCampaign(i))
+ assert.throws(()=>send(p,startCampaign(4)))
+ const e=campaignBattle(p,1)
+ p=send(p,e)
+ assert.ok(commit(p,{...e,key:'other'}).duplicate)
+ assert.throws(()=>send(p,{...e,result:{...e.result,outcome:'loss'}}))
+ assert.throws(()=>send(p,campaignBattle(p,3)))
+ for(let i=2;i<=5;i++)p=send(p,campaignBattle(p,i))
+ p=send(p,event('kitchen',{...slot,visit:1}))
+ p=send(p,event('kitchen',{...slot,visit:1}))
+ assert.equal(p.metrics.visits,1)
+ p=send(p,event('difficulty',{...slot,at:3,difficulty:'Nadčasy'}))
+ p=send(p,campaignBattle(p,4))
+ assert.equal(p.metrics.hardWin,undefined)
+ assert.equal(p.metrics.wins,6)
+ assert.equal(p.runs[0].stage,5)
+ p=send(p,event('cosmetic',{mode:'menu',id:'RWD-05',on:true}))
+ assert.ok(p.rewards.includes('RWD-05'))
+ const str=exportProfile(p)
+ assert.deepEqual(importProfile(str),p)
+ assert.deepEqual(recover(str.replace('hydra','bogus'),str),{profile:p,source:'backup'})
+ assert.throws(()=>recover('bad','bad'))
+ assert.throws(()=>importProfile('{"version":1,"events":[{"__proto__":{}}]}'))
+ const old={version:1,events:[{...startCampaign(),slot:0}]}
+ assert.equal(importProfile(JSON.stringify(old)).slots[0],'run1')
+})
+test('MP10 · archive, documents after credits, scenes and results',()=>{
+ let p=finished()
+ assert.ok(p.credits&&archive(p)&&!p.documents.length)
+ for(const d of [...documents].reverse()){
+   const e=event('document',{mode:'menu',source:'archive',doc:d.id})
+   const z=commit(p,e)
+   assert.equal(z.scenes.includes('ORIGIN'),d.id==='DOC-01')
+   p=z.profile
+   assert.deepEqual(commit(p,e).scenes,[])
+ }
+ const s={...setup,boss:'hydra'}
+ p=send(p,event('battle',{mode:'special',attempt:'special1',setup:s,challenge:'CH-31',result:result(s)}))
+ assert.equal(p.challenges[0].success,true)
+ p=send(p,event('rush',{mode:'rush',log:rushLog(3)}))
+ assert.equal(p.rush[0].wins,3)
+ const date='2028-02-29',version='v2.0',d=openDaily(p,date,version)
+ for(let i=0;i<2;i++)p=send(p,event('battle',{mode:'daily',date,version,attempt:'daily'+i,result:result(d)}))
+ assert.equal(p.metrics.days,1)
+ assert.deepEqual(importProfile(exportProfile(p)),p)
+})
