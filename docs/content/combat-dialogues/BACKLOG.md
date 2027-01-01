@@ -24,3 +24,4 @@
 - [x] **BD22** Návrhy osobností
 - [x] **BD23** Pamäť posledného stretnutia
 - [x] **BD24** Rizikové bojové situácie
+- [x] **BD25** Osem štýlov a tri intenzity reakcie

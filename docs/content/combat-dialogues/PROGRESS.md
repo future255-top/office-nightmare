@@ -24,3 +24,4 @@
 - **BD22** Návrhy osobností · 2 úspešných testov.
 - **BD23** Pamäť posledného stretnutia · 3 úspešných testov.
 - **BD24** Rizikové bojové situácie · 2 úspešných testov.
+- **BD25** Osem štýlov a tri intenzity reakcie · 2 úspešných testov.

@@ -24,3 +24,4 @@
 - **BD22** [Vstup](https://github.com/future255-top/office-nightmare/commit/5d9281b408cfe448df13d9961283657c9026e363) · Samostatné profily 15 bossov, preferencie, tvrdohlavosť, omyl a okamih zmeny taktiky. Návrhy nemenia povinné mechaniky ani aktívne pravidlá.
 - **BD23** [Vstup](https://github.com/future255-top/office-nightmare/commit/0ff6c810a56c8b85f6f3c548303d4ed65f91d139) · 48 odviet v troch režimoch, 144 zhodných prehratí, 52 druhých omylov zo 158 opakovaní.
 - **BD24** [Vstup](https://github.com/future255-top/office-nightmare/commit/0bd9291a89f47ef9e1553be4294b372fa7b78ec0) · Kontrola 50 130 posledných avíz bez rozdielu síl. Filter obranných slučiek po doplnení obnovy zachytil aj Elixir 50003 pri limite a pri 193 ťahoch.
+- **BD25** [Vstup](https://github.com/future255-top/office-nightmare/commit/212f0512bd08384755592bac50ca34545e764804) · Porovnanie D5 a troch úprav na 1 680 vstupoch, spolu 6 720 izolovaných súbojov.

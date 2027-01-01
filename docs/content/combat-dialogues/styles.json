@@ -1,0 +1,1154 @@
+{
+ "attack": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 123,
+    "limits": 0,
+    "turns": 1779,
+    "changedRolls": 0,
+    "ult": 210,
+    "pairs": 145,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 133,
+    "limits": 0,
+    "turns": 1824,
+    "changedRolls": 53,
+    "ult": 209,
+    "pairs": 152,
+    "sequencesChanged": 46,
+    "gained": 10,
+    "lost": 0
+   },
+   "react": {
+    "n": 210,
+    "wins": 133,
+    "limits": 0,
+    "turns": 1822,
+    "changedRolls": 56,
+    "ult": 209,
+    "pairs": 146,
+    "sequencesChanged": 47,
+    "gained": 10,
+    "lost": 0
+   },
+   "strong": {
+    "n": 210,
+    "wins": 134,
+    "limits": 0,
+    "turns": 1811,
+    "changedRolls": 68,
+    "ult": 209,
+    "pairs": 150,
+    "sequencesChanged": 54,
+    "gained": 11,
+    "lost": 0
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "inbox": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "sas": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "meeting": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "firewall": [
+    10,
+    12,
+    12,
+    12
+   ],
+   "auditor": [
+    4,
+    6,
+    6,
+    7
+   ],
+   "kpi": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "admin": [
+    7,
+    9,
+    9,
+    9
+   ],
+   "hallucination": [
+    5,
+    8,
+    8,
+    8
+   ],
+   "architect": [
+    5,
+    5,
+    5,
+    5
+   ]
+  }
+ },
+ "defend": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 197,
+    "limits": 0,
+    "turns": 2561,
+    "changedRolls": 0,
+    "ult": 210,
+    "pairs": 538,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 197,
+    "limits": 0,
+    "turns": 2559,
+    "changedRolls": 56,
+    "ult": 210,
+    "pairs": 548,
+    "sequencesChanged": 39,
+    "gained": 1,
+    "lost": 1
+   },
+   "react": {
+    "n": 210,
+    "wins": 197,
+    "limits": 0,
+    "turns": 2577,
+    "changedRolls": 63,
+    "ult": 210,
+    "pairs": 544,
+    "sequencesChanged": 34,
+    "gained": 1,
+    "lost": 1
+   },
+   "strong": {
+    "n": 210,
+    "wins": 196,
+    "limits": 0,
+    "turns": 2631,
+    "changedRolls": 119,
+    "ult": 210,
+    "pairs": 549,
+    "sequencesChanged": 61,
+    "gained": 1,
+    "lost": 2
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "inbox": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "sas": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "meeting": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "firewall": [
+    12,
+    12,
+    13,
+    13
+   ],
+   "auditor": [
+    13,
+    13,
+    13,
+    12
+   ],
+   "kpi": [
+    14,
+    13,
+    13,
+    14
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "admin": [
+    13,
+    13,
+    13,
+    12
+   ],
+   "hallucination": [
+    12,
+    13,
+    12,
+    12
+   ],
+   "architect": [
+    12,
+    12,
+    12,
+    12
+   ]
+  }
+ },
+ "heal": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 169,
+    "limits": 0,
+    "turns": 2285,
+    "changedRolls": 0,
+    "ult": 210,
+    "pairs": 460,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 179,
+    "limits": 0,
+    "turns": 2310,
+    "changedRolls": 60,
+    "ult": 210,
+    "pairs": 434,
+    "sequencesChanged": 44,
+    "gained": 13,
+    "lost": 3
+   },
+   "react": {
+    "n": 210,
+    "wins": 179,
+    "limits": 0,
+    "turns": 2321,
+    "changedRolls": 61,
+    "ult": 210,
+    "pairs": 437,
+    "sequencesChanged": 43,
+    "gained": 13,
+    "lost": 3
+   },
+   "strong": {
+    "n": 210,
+    "wins": 179,
+    "limits": 0,
+    "turns": 2326,
+    "changedRolls": 86,
+    "ult": 210,
+    "pairs": 438,
+    "sequencesChanged": 54,
+    "gained": 14,
+    "lost": 4
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    8,
+    14,
+    14,
+    14
+   ],
+   "inbox": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "sas": [
+    11,
+    11,
+    11,
+    11
+   ],
+   "meeting": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "firewall": [
+    11,
+    12,
+    13,
+    13
+   ],
+   "auditor": [
+    11,
+    12,
+    12,
+    11
+   ],
+   "kpi": [
+    12,
+    13,
+    13,
+    13
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "admin": [
+    9,
+    7,
+    7,
+    8
+   ],
+   "hallucination": [
+    9,
+    12,
+    11,
+    11
+   ],
+   "architect": [
+    10,
+    10,
+    10,
+    10
+   ]
+  }
+ },
+ "combos": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 200,
+    "limits": 0,
+    "turns": 1670,
+    "changedRolls": 0,
+    "ult": 210,
+    "pairs": 1410,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 203,
+    "limits": 0,
+    "turns": 1656,
+    "changedRolls": 41,
+    "ult": 210,
+    "pairs": 1403,
+    "sequencesChanged": 37,
+    "gained": 3,
+    "lost": 0
+   },
+   "react": {
+    "n": 210,
+    "wins": 200,
+    "limits": 0,
+    "turns": 1652,
+    "changedRolls": 30,
+    "ult": 210,
+    "pairs": 1396,
+    "sequencesChanged": 21,
+    "gained": 0,
+    "lost": 0
+   },
+   "strong": {
+    "n": 210,
+    "wins": 200,
+    "limits": 0,
+    "turns": 1648,
+    "changedRolls": 68,
+    "ult": 210,
+    "pairs": 1397,
+    "sequencesChanged": 41,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "inbox": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "sas": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "meeting": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "firewall": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "auditor": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "kpi": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "admin": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "hallucination": [
+    9,
+    12,
+    9,
+    9
+   ],
+   "architect": [
+    12,
+    12,
+    12,
+    12
+   ]
+  }
+ },
+ "save": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 182,
+    "limits": 0,
+    "turns": 1929,
+    "changedRolls": 0,
+    "ult": 199,
+    "pairs": 206,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 187,
+    "limits": 0,
+    "turns": 1924,
+    "changedRolls": 44,
+    "ult": 203,
+    "pairs": 202,
+    "sequencesChanged": 37,
+    "gained": 6,
+    "lost": 1
+   },
+   "react": {
+    "n": 210,
+    "wins": 186,
+    "limits": 0,
+    "turns": 1931,
+    "changedRolls": 50,
+    "ult": 203,
+    "pairs": 202,
+    "sequencesChanged": 38,
+    "gained": 5,
+    "lost": 1
+   },
+   "strong": {
+    "n": 210,
+    "wins": 186,
+    "limits": 0,
+    "turns": 1931,
+    "changedRolls": 64,
+    "ult": 204,
+    "pairs": 201,
+    "sequencesChanged": 48,
+    "gained": 5,
+    "lost": 1
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "inbox": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "sas": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "meeting": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "firewall": [
+    11,
+    13,
+    12,
+    12
+   ],
+   "auditor": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "kpi": [
+    13,
+    14,
+    14,
+    14
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "admin": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "hallucination": [
+    9,
+    11,
+    11,
+    11
+   ],
+   "architect": [
+    8,
+    8,
+    8,
+    8
+   ]
+  }
+ },
+ "ult": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 177,
+    "limits": 0,
+    "turns": 2003,
+    "changedRolls": 0,
+    "ult": 210,
+    "pairs": 234,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 190,
+    "limits": 0,
+    "turns": 1991,
+    "changedRolls": 54,
+    "ult": 210,
+    "pairs": 227,
+    "sequencesChanged": 45,
+    "gained": 15,
+    "lost": 2
+   },
+   "react": {
+    "n": 210,
+    "wins": 189,
+    "limits": 0,
+    "turns": 1988,
+    "changedRolls": 57,
+    "ult": 210,
+    "pairs": 220,
+    "sequencesChanged": 45,
+    "gained": 14,
+    "lost": 2
+   },
+   "strong": {
+    "n": 210,
+    "wins": 188,
+    "limits": 0,
+    "turns": 1989,
+    "changedRolls": 75,
+    "ult": 210,
+    "pairs": 229,
+    "sequencesChanged": 53,
+    "gained": 14,
+    "lost": 3
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    8,
+    14,
+    14,
+    14
+   ],
+   "inbox": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "sas": [
+    11,
+    11,
+    11,
+    11
+   ],
+   "meeting": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "firewall": [
+    11,
+    14,
+    14,
+    14
+   ],
+   "auditor": [
+    13,
+    12,
+    12,
+    11
+   ],
+   "kpi": [
+    11,
+    13,
+    13,
+    13
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "admin": [
+    12,
+    13,
+    13,
+    13
+   ],
+   "hallucination": [
+    9,
+    11,
+    10,
+    10
+   ],
+   "architect": [
+    11,
+    11,
+    11,
+    11
+   ]
+  }
+ },
+ "explore": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 142,
+    "limits": 0,
+    "turns": 2302,
+    "changedRolls": 0,
+    "ult": 210,
+    "pairs": 565,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 143,
+    "limits": 0,
+    "turns": 2348,
+    "changedRolls": 42,
+    "ult": 210,
+    "pairs": 560,
+    "sequencesChanged": 36,
+    "gained": 4,
+    "lost": 3
+   },
+   "react": {
+    "n": 210,
+    "wins": 142,
+    "limits": 0,
+    "turns": 2327,
+    "changedRolls": 52,
+    "ult": 210,
+    "pairs": 565,
+    "sequencesChanged": 38,
+    "gained": 4,
+    "lost": 4
+   },
+   "strong": {
+    "n": 210,
+    "wins": 141,
+    "limits": 0,
+    "turns": 2338,
+    "changedRolls": 86,
+    "ult": 210,
+    "pairs": 566,
+    "sequencesChanged": 60,
+    "gained": 4,
+    "lost": 5
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "inbox": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "sas": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "meeting": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "firewall": [
+    12,
+    13,
+    12,
+    12
+   ],
+   "auditor": [
+    6,
+    4,
+    4,
+    4
+   ],
+   "kpi": [
+    4,
+    6,
+    6,
+    4
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "admin": [
+    4,
+    4,
+    4,
+    5
+   ],
+   "hallucination": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "architect": [
+    6,
+    6,
+    6,
+    6
+   ]
+  }
+ },
+ "beginner": {
+  "all": {
+   "D5": {
+    "n": 210,
+    "wins": 163,
+    "limits": 0,
+    "turns": 2256,
+    "changedRolls": 0,
+    "ult": 69,
+    "pairs": 506,
+    "sequencesChanged": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   "voice": {
+    "n": 210,
+    "wins": 165,
+    "limits": 0,
+    "turns": 2232,
+    "changedRolls": 43,
+    "ult": 69,
+    "pairs": 504,
+    "sequencesChanged": 35,
+    "gained": 3,
+    "lost": 1
+   },
+   "react": {
+    "n": 210,
+    "wins": 162,
+    "limits": 0,
+    "turns": 2227,
+    "changedRolls": 43,
+    "ult": 68,
+    "pairs": 505,
+    "sequencesChanged": 31,
+    "gained": 0,
+    "lost": 1
+   },
+   "strong": {
+    "n": 210,
+    "wins": 163,
+    "limits": 0,
+    "turns": 2227,
+    "changedRolls": 65,
+    "ult": 69,
+    "pairs": 509,
+    "sequencesChanged": 45,
+    "gained": 1,
+    "lost": 1
+   }
+  },
+  "winsByBoss": {
+   "hydra": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "keeper": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "inbox": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "dashboard": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "query": [
+    11,
+    11,
+    11,
+    11
+   ],
+   "sas": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "meeting": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "firewall": [
+    12,
+    13,
+    12,
+    12
+   ],
+   "auditor": [
+    6,
+    8,
+    6,
+    7
+   ],
+   "kpi": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "archivist": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "replica": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "admin": [
+    7,
+    6,
+    6,
+    6
+   ],
+   "hallucination": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "architect": [
+    5,
+    5,
+    5,
+    5
+   ]
+  }
+ }
+}
