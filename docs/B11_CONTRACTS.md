@@ -33,3 +33,13 @@ Pri C2 majú prvé dva súboje strop rastu tlaku 0. Nadčasy ho v tejto časti n
 - Hydra od štvrtého ťahu môže pri prvom útoku cyklu stratiť 5 HP za úplné vykrytie obmeny 1a. Pravdepodobnosť obmeny je 55 % počas Pracovného dňa.
 - Keeper pri vhodnom cieli občas zmení avízo, po zmene musí ďalší ťah vynechať presmerovanie. Druhá fáza môže pri druhom útoku cyklu s aspoň dvoma žijúcimi hrdinami ponúknuť obmenu 2a. Základná šanca po zmiernení je 28 %. Po troch kartách klesne sila z 12 na 6 ešte pred úľavou a prepočtom. Požičaný čas sa počíta, ulti nie. Aj pri minutí energie ostane jeden cieľ.
 - `node --test v2/campaign/test-tactics.mjs` porovnáva 512 vstupov oboch obmien a prvého cielenia s modelmi simulátora na Pracovnom dni. Overuje tiež následky útokov a priechod po Keepera so všetkými zmluvami. Nejde o porovnanie úspešnosti celej kampane.
+
+## B11.2b · Obnova životov a pomoc D
+
+Po výhre ostáva pôvodná obnova polovice chýbajúcich HP. Po Keeperovi sa pridajú 4 HP aj náhradníkom. Home Office pridá po oboch bojoch ďalšie 2 HP účastníkom. Bonusy vynechajú práve vyradených, rešpektujú strop zranenia a počítajú sa z výsledku boja iba raz.
+
+Pomoc D vychádza z pôvodnej potvrdenej zostavy. Pri nepárnom počte prehier sa spočíta využiteľné liečenie, najviac 4 HP za hrdinu. Od 8 bodov dostanú hrdinovia podľa zmluvy najviac 6, 4 alebo 2 HP. Inak po druhej a piatej prehre má prednosť vybavená obranná karta v prvej ruke, v ostatných prípadoch 1 energia v prvom ťahu. Ak nie je štít vybavený, použije sa prvá karta v poradí B2. Počítadlo sa pri prechode na ďalšieho bossa vynuluje.
+
+Prvý balíček si kvôli porovnaniu zachová rozdané karty v21. Pri opakovaní po prehre dostane nový deterministický vstup podľa čísla pokusu. Remíza a ochranná kópia obnovujú presný začiatok toho istého pokusu. Nasadený klient zostáva bez zmeny.
+
+`node --test v2/campaign/test-recovery.mjs` pokrýva 384 porovnaní výberu pomoci a 128 porovnaní obnovy s modelmi, päť prehier na každého bossa a zmluvu, remízu, poškodené kópie a obe výhry na rozdaní 47. Pri Home Office zostávalo v pôvodnej trojici po Hydre len 6 využiteľných bodov liečenia. Na prvý opakovaný pokus patrila energia. Osobitne sa testuje aj hranica 8.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.2b · Obnova a pomoc po prehre
+
+[Pomoc D a regenerácia](docs/B11_CONTRACTS.md) · 22 testov enginu, kontrola v14/v21 a 300 regresií simulátora prešli. Obe výhry na rozdaní 47 cez všetky zmluvy. Záloha `backup/v2-before-b112b-b88b0870`.
+
 ## 2027-01-01 · B11.2a · Správanie Hydry a Keepera
 
 [Obmeny a ohlásenie útokov](docs/B11_CONTRACTS.md) · 6 testov vrátane 512 porovnaní na každú obmenu, 8 testov zmlúv a pôvodná kampaň s ukladaním prešli. Ďalej regenerácia a pomoc. Záloha `backup/v2-before-b112a-ff5d6e79`.

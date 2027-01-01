@@ -1,11 +1,12 @@
-import {openingTactics} from './opening-tactics.mjs'
+import {recoverParty,support,prepare} from './opening-recovery.mjs'
+import {openingTactics,fightSeed} from './opening-tactics.mjs'
 import {contract,encounterScale} from './contracts.mjs'
 import {cue} from './cues.mjs'
 import {parties,over} from '../../docs/simulations/k15-rules.mjs'
 // One ruleset for practice, real turns and the next fight. No animation touches a save.
 import {game,light} from '../../docs/simulations/k212c-spells.mjs'
 import {keeperSeed} from '../../docs/simulations/k16-match.mjs'
-import {roster,victory,lock,limit,available} from '../../docs/simulations/k29-injury.mjs'
+import {roster,lock,limit,available} from '../../docs/simulations/k29-injury.mjs'
 import * as prize from '../../docs/simulations/k27-rewards.mjs'
 import {byKey} from '../../docs/simulations/k25-collection.mjs'
 import {heroes} from '../../docs/simulations/k26-ulti.mjs'
@@ -28,7 +29,7 @@ export function rules(prize='',team=0,trialII=false,difficulty,run){
 }
 export function dealt(seed=9485,rescue=null,difficulty,edition){
  const run={...(difficulty===undefined?{}:{difficulty}),seed,rescue,prize:'',reward:null}
- if(edition==='D5')Object.assign(run,{edition,attempt:0})
+ if(edition==='D5')return openAttempt({...run,edition,attempt:0},roster())
  return {...run,s:context(run).begin(seed)}
 }
 export function context(run){
@@ -42,13 +43,32 @@ export function advance(run){
  if(!r?.prize||run.prize)throw Error('Chýba odmena')
  return keeperStart({...run,team:r.team,prize:r.prize,reward:null},nextTeam(r).pool)
 }
+function openAttempt(run,pool){
+ const b=Number(!!run.prize),party=parties[run.team||0].map(i=>pool[i])
+ const {life,aid}=support(run.attempt,party,run.difficulty)
+ const next={...run,aid,reward:null,max:party.map(limit)}
+ const {a}=context(next)
+ const seed=run.attempt?fightSeed(run.seed,b+1,run.attempt):b?keeperSeed(run.seed):run.seed
+ const s={...a.begin(b,seed,life),loan:0}
+ prepare(s,a,aid)
+ return {...next,s,entry:structuredClone(s)}
+}
 function keeperStart(run,pool){
+ if(run.edition==='D5')return openAttempt({...run,attempt:0},pool)
  const party=parties[run.team||0].map(i=>pool[i])
  const next={...run,max:party.map(limit)}
  const s={...context(next).a.begin(1,keeperSeed(run.seed),party.map(h=>h.hp)),loan:0}
  return {...next,s,entry:structuredClone(s)}
 }
 export function retryRun(run,pool){
+ if(run.edition==='D5'&&outcome(run.s)==='loss'){
+  if(run.s.b&&!Array.isArray(pool))throw Error('Chýba zostava')
+  return openAttempt({...run,attempt:run.attempt+1},run.s.b?pool:roster())
+ }
+ return replayEntry(run,pool)
+}
+export function replayEntry(run,pool){
+ if(run.edition==='D5')return {...run,s:structuredClone(run.entry),reward:null}
  if(!run.s.b)return dealt(run.seed,run.rescue,run.difficulty,run.edition)
  const e=run.entry
  if(e?.b===1&&e.turn===1&&Number.isInteger(e.boss)&&e.boss>0&&
@@ -61,7 +81,7 @@ export function retryRun(run,pool){
  return keeperStart({...run,reward:null},pool)
 }
 function recovered(r){
- return victory(1,roster(),initial,r.before,r.unlocked?[34]:[])
+ return recoverParty(1,roster(),initial,r.before,r.unlocked?[34]:[],r.recovery)
 }
 export function lineups(r){
  const pool=recovered(r)
@@ -94,6 +114,7 @@ export function finish(run){
  if(run.s.b||outcome(run.s)!=='win'||run.reward?.prize)return run
  if(!run.reward){
   const r=prize.open({seed:run.seed,won:true,hp:run.s.life})
+  if(run.edition==='D5')r.recovery=run.difficulty
   if(run.rescue==='Elixir')r.unlocked=true
   run.reward=directReward(r)
  }else if(run.reward.choosing||run.reward.unlocked&&!run.reward.options?.preRescue){

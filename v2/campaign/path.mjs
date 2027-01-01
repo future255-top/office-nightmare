@@ -1,6 +1,7 @@
-import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,retryRun} from '../live/combat.mjs'
+import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry} from '../live/combat.mjs'
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
-import {victory,roster} from '../../docs/simulations/k29-injury.mjs'
+import {recoverParty} from '../live/opening-recovery.mjs'
+import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
@@ -42,6 +43,13 @@ function valid(p){
  if(!p.route.length)return index(p.phase)<2&&!p.rescued.length&&!p.run
  const s=p.run?.s
  if(!s||!p.run.seed||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
+ if(p.edition){
+  const {entry,aid,attempt}=p.run
+  if(!entry||entry.turn!==1||entry.b!==s.b||!entry.tactics||!health(entry.life)||!entry.life.every(Boolean))return false
+  if(!Array.isArray(entry.hand)||entry.hand.length!==5||!Array.isArray(entry.pile)||entry.pile.length!==4)return false
+  if(attempt?!['hp','card','energy'].includes(aid):aid!=='none')return false
+  if(keeper&&!Array.isArray(p.pool))return false
+ }
  if(!!s.b!==keeper||!Number.isInteger(s.boss)||s.boss<0||!health(s.life)||![s.hand,s.pile,s.discard,s.sh,s.fire].every(Array.isArray))return false
  const won=outcome(s)==='win'
  const rescues=Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
@@ -56,6 +64,7 @@ function valid(p){
  if(won!==afterVictory)return false
  if(won&&!keeper){
   const reward=p.run.reward
+  if(reward?.recovery!==(p.edition?p.difficulty:undefined))return false
   if(!health(reward?.before)||reward.prize||!reward.before.every((hp,i)=>hp===s.life[i]))return false
  }
  return true
@@ -66,7 +75,7 @@ function keeperTurn(p){
  const {run}=p,scale=encounterScale(run.difficulty),s=restoreAnnouncement(run.s,scale)
  if(!s)return null
  const entry=run.entry==null?run.entry:restoreAnnouncement(run.entry,scale)
- if(run.entry!=null&&!entry&&!Array.isArray(p.pool))return null
+ if(run.entry!=null&&!entry&&(p.edition||!Array.isArray(p.pool)))return null
  return s===run.s&&entry===run.entry?p:{...p,run:{...run,s,entry}}
 }
 export const ready=p=>valid(p)&&!drawn(p)&&keeperTurn(p)===p
@@ -87,10 +96,12 @@ export function next(p){
 export function saveTurn(p,run){
  const stage=run.s.b?2:1
  if(run.edition!==p.edition||run.difficulty!==p.difficulty||p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
+ if(p.edition&&run.attempt!==p.run.attempt&&
+    (outcome(p.run.s)!=='loss'||run.attempt!==p.run.attempt+1))return p
  const result=outcome(run.s)
  // The board keeps its final animation. Persist a playable start instead,
  // even if the player closes the app before the retry button appears.
- if(result==='draw')return {...p,run:retryRun(run,p.pool),retry:'draw'}
+ if(result==='draw')return {...p,run:replayEntry(run,p.pool),retry:'draw'}
  if(p.retry){p={...p};delete p.retry}
  if(result!=='win')return {...p,run}
  const resolved=stage===1?finish({...run}):run
@@ -126,7 +137,7 @@ const backup=checkpoint+':backup'
 function readSlot(storage,key,decode=restore){
  try{return decode(JSON.parse(storage.getItem(key)))}catch{return null}
 }
-export const sameRun=(a,b)=>a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
+export const sameRun=(a,b)=>a.edition===b.edition&&a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
 export function readSave(storage){
  const current=readSlot(storage,checkpoint)
  if(current)return current
@@ -135,7 +146,8 @@ export function readSave(storage){
  // position can already include the claim. Never reopen the older offer.
  if(copy&&safe){
   if((safe.campaignNo??0)>(copy.campaignNo??0))return safe
-  if(sameRun(copy,safe)&&index(safe.phase)>index(copy.phase))return safe
+  if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
+    (safe.phase===copy.phase&&safe.run?.attempt>copy.run?.attempt)))return safe
  }
  return copy||safe||readSlot(storage,'office-nightmares:14:campaign',migrate)
 }
@@ -146,10 +158,10 @@ function writeSlot(storage,key,value){
 function protect(storage,p,value){
  if(battle(p)){
   const old=readSlot(storage,safeCheckpoint)
-  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize)return
+  if(old&&old.phase===p.phase&&sameRun(old,p)&&old.run.team===p.run.team&&old.run.prize===p.run.prize&&old.run.attempt===p.run.attempt)return
   // Reconstruct from the locked entry even on a first load halfway through
   // a legacy fight. A card played on turn one is already a paid action.
-  const start={...p,run:retryRun(p.run,p.pool)}
+  const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
  }else if(!['01','03b','prize1','04a','04b','prize2','done'].includes(p.phase)||p.elapsed>0)return
@@ -211,6 +223,6 @@ export function commitReward(p,t,decision){
   return go({...p,claims,run,pool:locked.pool},'04a')
  }
  const pool=p.pool??[...roster(),...(p.route[0]==='Elixir'?[{max:34,hp:34,wound:false}]:[])]
- const result=victory(2,pool,parties[t],run.s.life,p.route[1]==='Elixir'?[34]:[])
+ const result=recoverParty(2,pool,parties[t],run.s.life,p.route[1]==='Elixir'?[34]:[],p.edition?p.difficulty:undefined)
  return go({...p,claims,pool:result.pool},'done')
 }
