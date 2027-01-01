@@ -58,3 +58,4 @@
 - [x] MP47 · Kontrola náhrady IndexedDB a pripravená skúška so zatvorením aktívnej transakcie, Chromium chýba
 - [x] MP48 · Štyri formy uloženia, 880 zápisov a oddelené pracovné vlákno pre studenú zálohu
 - [x] MP49 · Desaťtisíc riadených porúch, obnova C2, ochrana záchrany a 100 súbehov zápisov
+- [x] MP50 · Prvé rozdanie Inboxu pri 210 voľbách, štyroch zostavách so zranením a po obnove
