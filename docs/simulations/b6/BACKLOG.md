@@ -36,4 +36,5 @@
 - [x] **B6.QA2 · Kombinácie fragmentov** Overených 176 zostáv s odmenami, z toho 130 pred finále a 46 ďalších iba pri návrate. B6 odmieta nebezpečné súčty štítov.
 - [x] **B6.QA3 · Odolnosť ukladania** Izolovaný denník B6 kontroluje identitu, poradie a obnovenie z posledného platného záznamu. Odmieta aj duplicitné hlásenie aktivácie.
 - [x] **B6.QA4 · Dávkové skúšky** 10 020 deterministických syntetických postupností, každá prehratá dvakrát. Bez rozdielu, duplicity, straty alebo porušenia vlastníctva.
-- [ ] **B6.QA5 · Príprava merania**
+- [x] **B6.QA5 · Príprava merania** [Meranie](MERANIE.md) rozlišuje použitie, nevyužitú príležitosť, priamy efekt a rozdiel voči kontrole pre desať fragmentov.
+- [ ] **B6.QA6 · Integrácia a odovzdanie**

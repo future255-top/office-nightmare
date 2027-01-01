@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.QA5 · Príprava merania
+
+[Vstup 10fff096](https://github.com/future255-top/office-nightmare/commit/10fff0969e46f28bc1b27c208fc145d4d6bb3223) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa5-10fff096)
+
+Rozhranie measureBattle číta všetky potvrdené kroky vrátane akcií. pairImpact kontroluje identitu páru a zmenu práve jedného fragmentu. Overené aj záporné rozdiely, presun oproti novému štítu a zamietnutie duplicitného hlásenia. Bez spustenia spoločného B8, voľby kapacity alebo úpravy hodnôt. [Metodika](MERANIE.md).
+
+Prešlo 12/12 cielených skúšok, 425/425 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA6 · Integrácia a odovzdanie.
+
 ## 1. 1. 2027 · B6.QA4 · Dávkové skúšky
 
 [Vstup 3adaef28](https://github.com/future255-top/office-nightmare/commit/3adaef28c7d9833e091e04d73dee7db6c2509580) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa4-3adaef28)
