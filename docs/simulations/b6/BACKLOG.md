@@ -32,4 +32,5 @@
 - [x] **B6.2h · Grand Auditor** [Skúšky](auditor-challenges.test.mjs) potvrdili prechod pamäte cez správu, tri dôkazy aj zachovanie súčtu ochrany pri jednom až troch preživších. V B7 zmerať využitie pri rôznych zostavách.
 - [x] **B6.2i · Hallucination Engine** Overených 27/30 výziev. Hráč rozozná jednu aj dve kópie, zmení naučený útok a zaplatí príplatok pred ďalšou kartou.
 - [x] **B6.2j · Corporate Nightmare** Overených 30/30 výziev. Podpis, prerušenie protokolu a obrana dverí sa dajú spojiť v jednom víťazstve.
-- [ ] **B6.QA1 · Audit všetkých 30 výziev**
+- [x] **B6.QA1 · Audit všetkých 30 výziev** [Tabuľka výziev](VYZVY.md) obsahuje 30 overených podmienok, pracovné odmeny aj riziká.
+- [ ] **B6.QA2 · Kombinácie fragmentov**

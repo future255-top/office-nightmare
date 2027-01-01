@@ -1,3 +1,4 @@
+import {dashboardClear as clear, crystal} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as dashboard from '../b4/dashboard.mjs'
@@ -10,40 +11,7 @@ const ids = ['dashboard-filter', 'dashboard-risk', 'dashboard-offline']
 const [filter, risk, offline] = ids
 const hand = ['a', 'u', 'd', 'g', 'v']
 
-// B3 prices the cast, B4 handles the crystal target. No overflow to the boss.
-function crystal(b, target, amount = 8) {
-  const {opening, heroes} = b
-  b.opening = dashboard.applyHit({...opening, life: life(b), boss: heroes.boss, ward: heroes.ward},
-    {target, amount}).after
-  heroes.ward = b.opening.ward
-}
-function clear(setup) {
-  const run = battle(setup, dashboard, {hand})
-  const {cast, impact} = run
-  function attack(target) {
-    if (target) {
-      cast('a')
-      crystal(run.current, target)
-    } else cast('a', hit(8))
-    cast('u', hit(10))
-    if (run.current.heroes.boss) cast('d', hit(run.current.heroes.team[0].shield ? 7 : 4))
-  }
-  attack('filter')
-  impact({}, {hand: ['w', 'p', 'v', 'g', 'a']})
-  cast('w')
-  run.current.opening.weak = true
-  cast('p', hit(3))
-  cast('!0')
-  impact({perBlock: 4}, {hand})
-  attack('dax')
-  impact({}, {hand})
-  for (let turn = 4; turn <= 7; turn++) {
-    attack()
-    impact({}, {hand: turn === 7 ? ['a', 'u', 'r', 'w', 'p'] : hand})
-  }
-  attack()
-  return run.steps
-}
+
 
 const burn = {boss: 1, fire: [4]}
 function probe(rounds, options) {

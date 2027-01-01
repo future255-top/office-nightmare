@@ -1,5 +1,9 @@
 # B6 · História zmien
 
+## 1. 1. 2027 · B6.QA1 · Audit všetkých 30 výziev
+
+- [Tabuľka výziev](VYZVY.md) obsahuje 30 overených podmienok, pracovné odmeny aj riziká.
+
 ## 1. 1. 2027 · B6.2j · Corporate Nightmare
 
 - Overených 30/30 výziev. Podpis, prerušenie protokolu a obrana dverí sa dajú spojiť v jednom víťazstve.

@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.QA1 · Audit všetkých 30 výziev
+
+[Vstup dc00c59e](https://github.com/future255-top/office-nightmare/commit/dc00c59ee72f16d5b0be4475b96b4dd4af42c4e1) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa1-dc00c59e)
+
+Spoločný audit používa rovnaké pevné rozdania ako testy bossov. Pre každé ID prešla prvá výhra, výhra bez splnenia, predposledný krok, opakované potvrdenie, návrat, JSON, oddelené prevzatie a odmietnutie neoprávnenej žiadosti. Všetkých desať trojíc bolo dosiahnuteľných. Hraničné sondy vrátane syntetického ukončenia nie sú meraním obtiažnosti. [Prehľad](VYZVY.md).
+
+Prešlo 11/11 cielených skúšok, 396/396 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA2 · Kombinácie fragmentov.
+
 ## 1. 1. 2027 · B6.2j · Corporate Nightmare
 
 [Vstup f301a4d1](https://github.com/future255-top/office-nightmare/commit/f301a4d13a2a85a3dd2df90de74e72c1251cda68) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2j-f301a4d1)

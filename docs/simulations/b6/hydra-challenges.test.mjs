@@ -1,3 +1,4 @@
+import {hydraClear} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as hydra from '../b4/hydra.mjs'
@@ -38,37 +39,7 @@ const story = prepare(ledger, 'first')
 
 // A full first clear using primary effects of tier I cards and fixed B7 deals.
 // No bonus energy, upgrade, rescue, fragment or starting charge.
-function firstClear(setup = story, model = hydra) {
-  const hand = ['a', 'u', 'd', 'h', 'p']
-  let b = beginLoadoutBattle(setup, party, {hand})
-  b.opening = start(b)
-  const steps = []
-  const cast = (key, ...parts) => { b = resolveLoadoutCard(setup, b, key, parts) }
-  const impact = (next, effects = {}) => {
-    b = resolveLoadoutTurn(setup, b, model, b.opening, effects, {hand: next})
-    steps.push(b)
-    b = restoreLoadoutBattle(setup, json(b))
-  }
-  cast('a', hit(8))
-  cast('u', hit(10))
-  cast('d', hit(4))
-  impact(['w', 'g', 'p', 'a', 'r'])
-  cast('w')
-  b.opening.weak = true
-  cast('g', ...party.map(id => shield(id, 5)))
-  cast('p', hit(3))
-  impact(['a', 'u', 'v', 'd', 'h'], {perBlock: 4})
-  cast('a', hit(8))
-  cast('u', hit(10))
-  cast('v', shield('aegis', 8))
-  impact(hand)
-  cast('a', hit(8))
-  cast('u', hit(10))
-  cast('d', hit(4))
-  impact(['a', 'd', 'w', 'p', 'v'])
-  cast('a', hit(8))
-  return [...steps, b]
-}
+const firstClear = (setup = story, model) => hydraClear(setup, model)
 
 // Independent boundary fixtures feed B3 pre-impact HP, shields and fire.
 // The actual B4 response and all B6 triggers still run once per turn.

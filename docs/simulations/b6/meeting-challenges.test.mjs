@@ -1,3 +1,4 @@
+import {meetingClear as clear} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as meeting from '../b4/meeting.mjs'
@@ -8,9 +9,7 @@ import {battle, hit, shield, json, prepare, earned, settle, checkCampaign, playR
 const story = prepare('meeting')
 const ids = ['meeting-vote', 'meeting-present', 'meeting-objection']
 const [vote, attendance, debate] = ids
-const clear = setup => playRounds(setup, meeting, [
-  'Avad', 'wga', 'Aga', 'Avd', 'Avap', 'wga', 'aud', 'wga', 'Avad', 'aud', 'apd'
-].map(keys => [...keys]))
+
 
 const all = [0, 1, 2]
 const yes = {spoke: [0, 1], shields: [14]}

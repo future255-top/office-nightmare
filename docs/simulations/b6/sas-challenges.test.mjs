@@ -1,3 +1,4 @@
+import {sasClear as clear, remove} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as sas from '../b4/sas.mjs'
@@ -11,56 +12,7 @@ const ids = ['sas-once', 'sas-filled', 'sas-total']
 const [once, filled, total] = ids
 const hand = ['a', 'u', 'd', 'g', 'v']
 
-function remove(run, target, amount) {
-  const b = run.current
-  b.opening = sas.applyHit({...b.opening, boss: b.heroes.boss, life: life(b)}, {target, amount}).after
-}
 
-function clear(setup) {
-  const run = battle(setup, sas, {hand})
-  const {cast} = run
-  const next = (cards = hand, effects = {}) => run.impact(effects, {hand: cards})
-  const valid = target => cast('v', shield(target, 8))
-  const weaken = () => { cast('w'); run.current.opening.weak = true }
-  const cover = () => cast('g', ...party.map(id => shield(id, 5)))
-  function attack(target) {
-    cast('a', hit(8))
-    cast('u', hit(10))
-    if (target) valid(target)
-    else cast('d', hit(run.current.heroes.team[0].shield ? 7 : 4))
-  }
-  attack()
-  next()
-  attack('aegis')
-  next()
-  assert.equal(sas.cost(run.current.opening, {owner: 0, cost: 1}), 1)
-  attack('aegis')
-  next(['g', 'w', 'p', 'a', 'd'])
-  weaken()
-  cover()
-  cast('p', hit(3))
-  next(hand, {perBlock: 4})
-  // B3 charges the card. Only the restored record takes its primary hit.
-  cast('a')
-  remove(run, 'batch1', 8)
-  cast('u', hit(10))
-  cast('d', hit(7))
-  next(['g', 'w', 'v', 'a', 'd'])
-  weaken()
-  cover()
-  valid('chronos')
-  next(['v', 'p', 'a', 'g', 'd'])
-  valid('chronos')
-  cast('p', hit(3))
-  cast('!0')
-  next(hand, {perBlock: 4})
-  attack('chronos')
-  next()
-  attack()
-  next()
-  cast('a', hit(8))
-  return run.steps
-}
 
 const guard = [40, 40, 40]
 const safe = {shields: guard}

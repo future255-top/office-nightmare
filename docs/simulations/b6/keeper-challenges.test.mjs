@@ -1,3 +1,4 @@
+import {keeperClear} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as keeper from '../b4/keeper.mjs'
@@ -38,43 +39,7 @@ const opening = {maxBoss: 136, boss: 136}
 
 // Controlled tier I deals, no bonus energy or fragments. End overtime
 // with one energy. Aegis plays last on turn 3 and takes the signature.
-function firstClear(setup = story, model = keeper) {
-  const attack = ['a', 'u', 'd', 'h', 'p']
-  const paired = ['a', 'u', 'w', 'r', 'v']
-  let b = beginLoadoutBattle(setup, party, {...opening, hand: attack})
-  b.opening = start(b)
-  const steps = []
-  const cast = (key, ...parts) => { b = resolveLoadoutCard(setup, b, key, parts) }
-  const impact = (hand, effects = {}) => {
-    b = resolveLoadoutTurn(setup, b, model, b.opening, effects, {hand})
-    steps.push(b)
-    b = restoreLoadoutBattle(setup, json(b))
-  }
-  function pair() {
-    cast('a', hit(8))
-    cast('u', hit(10))
-  }
-  function trio() {
-    pair()
-    cast('d', hit(b.heroes.team[0].shield ? 7 : 4))
-  }
-  trio()
-  impact(paired)
-  pair()
-  impact(['v', 'p', 'd', 'w', 'a'])
-  cast('v', shield('aegis', 8))
-  cast('p', hit(3))
-  b = resolveLoadoutUltimate(setup, b, 'aegis')
-  impact(attack, {lastActor: 0, perBlock: 4})
-  trio()
-  impact(paired)
-  pair()
-  impact(attack)
-  trio()
-  impact(['a', 'r', 'u', 'w', 'p'], {lastActor: 0})
-  cast('a', hit(8))
-  return [...steps, b]
-}
+const firstClear = (setup = story, model) => keeperClear(setup, model)
 
 // Boundary fixtures supply resources immediately before B3/B4 impact.
 // The boss resolves exactly once. All steps pass through a JSON restore.

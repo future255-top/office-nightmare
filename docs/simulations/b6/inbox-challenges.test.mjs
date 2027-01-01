@@ -1,3 +1,4 @@
+import {inboxClear as clear, deal} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as inbox from '../b4/inbox.mjs'
@@ -9,50 +10,7 @@ import {battle, party, hit, shield, json, prepare, earned, settle, checkCampaign
 const story = prepare('inbox')
 const ids = ['inbox-clean', 'inbox-attachments', 'inbox-incident']
 const [clean, attachments, incident] = ids
-const deal = keys => keys.map(id => ({id, owner: party.indexOf(cards.find(c => c.key === id).heroId)}))
-const attack = ['a', 'u', 'd', 'h', 'p']
-const clear = setup => {
-  const run = battle(setup, inbox, {hand: attack})
-  const {cast} = run
-  let opening = attack, discard = []
-  function impact(next, drop = [], effects = {}) {
-    run.current.opening.openingHand = deal(opening)
-    run.impact({...effects, discard}, {hand: next.filter(key => !drop.includes(key))})
-    opening = next
-    discard = drop
-  }
-  function trio() {
-    cast('a', hit(8))
-    cast('u', hit(10))
-    cast('d', hit(run.current.heroes.team[0].shield ? 7 : 4))
-  }
-  const cover = () => cast('g', ...party.map(id => shield(id, 5)))
-  const weaken = () => { cast('w'); run.current.opening.weak = true }
-  trio()
-  impact(['r', 'w', 'g', 'p', 'a'], ['r'])
-  weaken()
-  cover()
-  cast('p', hit(3))
-  impact(['v', 'd', 'g', 'w', 'a'], ['d'], {perBlock: 4})
-  weaken()
-  cover()
-  cast('v', shield('aegis', 8))
-  impact(attack)
-  trio()
-  impact(['w', 'p', 'a', 'u', 'v'])
-  weaken()
-  cast('p', hit(3))
-  cast('!0')
-  impact(['a', 'u', 'd', 'g', 'v'], [], {perBlock: 4})
-  cast('a', hit(8))
-  cast('u', hit(10))
-  cast('v', shield('aegis', 8))
-  impact(attack)
-  trio()
-  impact(attack)
-  trio()
-  return run.steps
-}
+
 
 const guard = [30, 30, 30]
 const safe = {shields: guard}

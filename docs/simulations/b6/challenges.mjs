@@ -160,3 +160,7 @@ export function claimedOptions(setup, selected) {
   return [...owners].filter(([id, boss]) => boss !== 'hydra' && boss !== 'keeper' &&
     selected.includes(boss) && claimed.includes(id)).map(([id]) => id)
 }
+
+// Read-only public catalog. Each underlying goal and array is frozen.
+export const challengeCatalog = Object.freeze(Object.fromEntries(
+  [...rules].map(([boss, rule]) => [boss, rule.goals])))

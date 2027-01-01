@@ -1,3 +1,4 @@
+import {queryClear as clear} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as query from '../b4/query.mjs'
@@ -11,52 +12,7 @@ const [join, deletion, commit] = ids
 const story = prepare('query')
 const hand = ['a', 'u', 'd', 'g', 'v']
 
-function clear(setup) {
-  const run = battle(setup, query, {hand})
-  const {cast} = run
-  let losses = []
-  function play(key, ...parts) {
-    const before = run.current.heroes.boss
-    cast(key, ...parts)
-    losses.push(before - run.current.heroes.boss)
-  }
-  function impact(next = hand) {
-    const step = run.impact({actionLoss: losses}, {hand: next})
-    // All three DELETE casts must preserve the following five cards.
-    if (step.heroes.turn % 3 === 0) assert.deepEqual(query.opening(step.opening, next), {kept: next, removed: null})
-    losses = []
-  }
-  function pair() {
-    play('a', hit(8))
-    play('u', hit(10))
-  }
-  function trio() {
-    pair()
-    play('d', hit(run.current.heroes.team[0].shield ? 7 : 4))
-  }
-  trio()
-  impact()
-  play('v', shield('aegis', 8))
-  pair()
-  impact()
-  trio()
-  impact()
-  play('g', ...party.map(id => shield(id, 5)))
-  play('!0')
-  impact()
-  pair()
-  play('v', shield('ember', 8))
-  impact()
-  trio()
-  impact()
-  trio()
-  impact()
-  play('v', shield('ember', 8))
-  pair()
-  impact(['a', 'u', 'd', 'g', 'v'])
-  play('a', hit(8))
-  return run.steps
-}
+
 
 const burn = {boss: 1, fire: [4]}
 const safe = {guard: [30, 30, 30]}

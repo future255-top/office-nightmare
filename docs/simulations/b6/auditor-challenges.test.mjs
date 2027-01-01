@@ -1,3 +1,4 @@
+import {auditorClear as clear} from './challenge-cases.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import * as auditor from '../b4/auditor.mjs'
@@ -8,9 +9,7 @@ import {battle, hit, json, prepare, earned, settle, checkCampaign, playRounds} f
 const story = prepare('auditor')
 const ids = ['auditor-change', 'auditor-proof', 'auditor-clean']
 const [change, proof, clean] = ids
-const clear = setup => playRounds(setup, auditor, [
-  'Avad', 'wga', 'Avdp', 'Avad', 'wga', 'Avdp', 'aud', 'wga', 'Avwd', 'aud', 'apd', 'aud'
-].map(keys => [...keys]))
+
 
 // Isolate strip, knockout and shield thresholds with synthetic primary effects.
 // B3 still pays for each card or ultimate. B4 owns the two-key history.
