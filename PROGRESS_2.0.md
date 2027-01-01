@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.13 · Administrátor
+
+Administrátor C s odložiteľnými kľúčmi a dvoma fázami. [Meranie](docs/simulations/b8-campaign/admin.json) zo 139 rovnakých vstupov dalo 98 výhier bez použitia, 119 pri prvej príležitosti, 117 pri voľnom načasovaní a 117 pri čakaní na druhú fázu. Prešlo 38 testov. Hallucination má 88 výhier hráča pri správnom rozpoznaní a 51 pri ignorovaní odrazov. Ďalej prediskutovať čitateľnosť odrazov a silu plošného útoku. Bez nasadenia. Záloha `backup/v2-before-b8513-8c4514fc`.
+
 ## 2027-01-01 · B8.5.12a · Osobnosti hrdinov
 
 Schválené osobnosti desiatich hrdinov a občasné vzájomné podpichovanie v rámci existujúceho limitu replík. Zapísané do Q6.3. Administrátor zostáva v diskusii. Bez zmeny simulátora a klienta. Záloha `backup/v2-before-b8512a-cb2abce4`.

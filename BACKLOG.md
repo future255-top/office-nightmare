@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.13 · 2027-01-01.** Administrátor C s odložiteľnými kľúčmi a dvoma fázami. [Meranie](docs/simulations/b8-campaign/admin.json) zo 139 rovnakých vstupov dalo 98 výhier bez použitia, 119 pri prvej príležitosti, 117 pri voľnom načasovaní a 117 pri čakaní na druhú fázu. Prešlo 38 testov. Hallucination má 88 výhier hráča pri správnom rozpoznaní a 51 pri ignorovaní odrazov. Ďalej prediskutovať čitateľnosť odrazov a silu plošného útoku. Bez nasadenia.
+
 **B8.5.12 · 2027-01-01.** Replikátor C, 170 HP. [Simulácia](docs/simulations/b8-campaign/replica.json) dala 101 výhier hráča zo 140, medián 9 ťahov. Boss prehovoril trikrát v 60 bojoch a štyrikrát v 80. V 70 bojoch hrdinovia reagovali dvakrát, v 63 raz a v siedmich zostali ticho. Prešlo 28 testov. Nasleduje diskusia o Administrátorovi. Klient bez zmeny.
 
 **B8.5.11 · 2027-01-01.** KPI Devourer C, 166 HP. [Párové porovnanie](docs/simulations/b8-campaign/kpi.json) dalo 129/140 výhier pri ignorovaní KPI a 134/140 pri ich sabotovaní. Medián 8 ťahov v oboch skupinách, bez prekročenia limitu. Prešlo 19 testov. Pri ladení preveriť náročnosť a skoršie spustenie opravy, ktorá sa vyhodnotila iba 9-krát v 280 bojoch. Nasleduje diskusia o Replikátorovi. Klient bez zmeny.

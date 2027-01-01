@@ -10,19 +10,20 @@ export const draft={Firewall:158,Archivist:162,KPI:166,Replicator:170,Admin:174}
 export function prototype(id,protocolSeed=null,keepPile=false){
  const firewall=id==='Firewall'&&protocolSeed!==null
  const metrics=id==='KPI'&&protocolSeed!==null
+ const admin=id==='Admin'&&protocolSeed!==null
  const replica=id==='Replicator'&&protocolSeed!==null
  const archive=id==='Archivist'&&protocolSeed!==null
  const max=draft[id]
  const raw={
   intent(o,e){
    const living=o.life.flatMap((x,i)=>x?[i]:[])
-   const phase=firewall?o.phase:archive||metrics||replica?(o.before<max/2?2:1):(o.before<=max/2?2:1),spread=o.turn%3===2
+   const phase=firewall?o.phase:archive||metrics||replica||admin?(o.before<max/2?2:1):(o.before<=max/2?2:1),spread=o.turn%3===2
    const aim=living.includes(e.redirect)?e.redirect:highest(living,o.openingLife)
    const target=spread?living:[aim]
    const penalty=id==='KPI'&&!metrics&&e.plays<3?4:0
    const copy=id==='Replicator'&&!replica?Math.min(5,Math.floor(e.direct/2)):0
    const boost=firewall?(o.protocol==='attack'?(phase===2?5:3):0):(phase===2?2:0)
-   const force=(spread?7:15)+boost+penalty+copy-(o.weak?e.weakPower:0)
+   const force=(spread?7:15)+boost+penalty+copy+(admin&&e.watch?4:0)-(o.weak?e.weakPower:0)
    const notice=firewall?{protocol:o.protocol,remaining:o.protocol==='repair'?Math.max(0,12-o.before+o.boss):null}:{}
    return {...notice,name:id,target,spread,phase,force,forces:o.life.map((_,i)=>target.includes(i)?force+(replica&&i===aim?e.extra:0):0)}
   },
@@ -38,7 +39,7 @@ export function prototype(id,protocolSeed=null,keepPile=false){
   }
  }
  const effects=s=>({perBlock:s.perBlock,weakPower:s.weakPower??3,guard:s.guard,redirect:s.redirect,
-  plays:s.played.length,direct:s.previousDirect,extra:s.replicaExtra??0})
+  plays:s.played.length,direct:s.previousDirect, watch:s.locks?.includes('watch'),extra:s.replicaExtra??0})
  function intent(s){
   if(s.outcome!=='active')return null
   return raw.intent({...s.opening,boss:s.heroes.boss,life:s.heroes.team.map(t=>t.hp)},effects(s))
@@ -54,7 +55,7 @@ export function prototype(id,protocolSeed=null,keepPile=false){
    h.ward=protocol==='shield'?(phase===2?11:8):0
    Object.assign(s.opening,{protocol,phase,ward:h.ward})
   }else if(s.outcome==='active'&&id==='Firewall')h.ward=h.turn%2?7:0
-  if(id==='Admin'&&h.turn%2===0)h.energy=Math.max(0,h.energy-1)
+  if(id==='Admin'&&!admin&&h.turn%2===0)h.energy=Math.max(0,h.energy-1)
   return {...s,previousDirect:0,previousHero:null,played:[],blocked}
  }
  function battle(entry){
@@ -69,7 +70,7 @@ export function prototype(id,protocolSeed=null,keepPile=false){
   if(k==='end'){
    const {heroes,opening,result}=resolveBossTurn(s.heroes,raw,s.opening,effects(s),{energy:5-s.loan,regen:s.regen})
    const n=deal(heroes,s.rng,(archive||metrics||keepPile)?s.heroes.pile:heroes.pile,s.discard.concat(s.heroes.hand),!!opening,
-    id==='Admin'&&heroes.turn%2===1?4:id==='Archivist'&&s.archiveBonus?6:5)
+    id==='Admin'&&!admin&&heroes.turn%2===1?4:id==='Archivist'&&s.archiveBonus?6:5)
    const banned=id==='Archivist'?s.played.filter(x=>!x.startsWith('!')).slice(-2):[]
    return {state:fresh({...n,opening,deck:s.deck,outcome:result.outcome},banned,s.opening),result}
   }

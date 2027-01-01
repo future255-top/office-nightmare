@@ -10,6 +10,14 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.13 · 2027-01-01.** Administrátor C s odložiteľnými kľúčmi a dvoma fázami. [Meranie](admin.json) zo 139 rovnakých vstupov dalo 98 výhier bez použitia, 119 pri prvej príležitosti, 117 pri voľnom načasovaní a 117 pri čakaní na druhú fázu. Prešlo 38 testov. Hallucination má 88 výhier hráča pri správnom rozpoznaní a 51 pri ignorovaní odrazov. Ďalej prediskutovať čitateľnosť odrazov a silu plošného útoku. Bez nasadenia.
+
+[Administrátor](admin.mjs) má 174 HP. Každé dva ťahy vyberá jedno obmedzenie, pri novom výbere pod 87 HP dve rôzne. Úsporný režim uberá jednu energiu až do zahrania dvojice, obmedzený prístup uberá kartu až do zapojenia dvoch hrdinov v ťahu. Tieto dve obmedzenia sa vylučujú a po prelomení vrátia stratený zdroj. Firewall má 12 štítu. Do získania 10 bodov štítu tímom sa pri blokovaní obnovy poloví skutočný prírastok HP nadol. Dohľad pridá 4 k zásahu až do straty 15 HP bossa. Tajná trojica raz za boj zruší aktívne obmedzenia. Každé prelomenie dá jeden kľúč. Pracovný limit tri, bez prenosu medzi bojmi. Tri kľúče možno počas vlastného ťahu vymeniť za 20 poškodení cez štít, 8 štítu každému živému alebo dve energie a dve karty do limitu sedem.
+
+[Postup](admin-study.mjs) využíva desať semien, sedem záchran a dve priority tímu. Jedna zo 140 ciest skončila pri Replikátorovi. Po kuchynke nasledujú štyri samostatné prvé pokusy priemerného bota. Všetky sa skončili pred limitom. Medián bez využitia 10 ťahov, ostatné 9. Pri voľbe bot čaká na ohrozenie, dorazenie, nízku energiu alebo plošný útok. V 20 bojoch sa nezmestil ďalší kľúč oproti štyrom pri okamžitej voľbe. V B9 preveriť zachovanie prebytku pri súčasnom prelomení dvoch obmedzení. Meranie používa základné refundácie 45 dvojíc a rozpoznanie 10 trojíc, bez plnej sady ďalších účinkov.
+
+Po variante s voľným načasovaním a prípadných opakovaniach nasleduje pôvodný model Hallucination na 14. mieste. Jediný rozdiel medzi pokusmi je označenie všetkých falošných odrazov alebo žiadneho. Správna voľba otočila 42 prehier na výhry a päť výhier na prehry. Pri správnej voľbe pripadol posledný zásah pri 24 prehrách na Naučený vzorec, 19 na Falošný odraz a 8 na Cenu ilúzie. Posledný zásah sám nevysvetľuje príčinu prehry. Test nezahŕňa čitateľnosť na zariadení. Spustenie cez `B4_MODELS=docs/simulations/b4/v21 node docs/simulations/b8-campaign/admin-study.mjs`.
+
 <a id="osobnosti"></a>
 
 **B8.5.12a · 2027-01-01.** Hlášky vyberá identita hrdinu bez ohľadu na pozíciu. Zachovať jeho hlas v súbojoch, pri ULTI, v príbehu, pri záchrane aj v kuchynke.
