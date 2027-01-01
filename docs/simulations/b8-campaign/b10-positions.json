@@ -1,0 +1,89 @@
+{
+ "13": {
+  "n": 336,
+  "wins": {
+   "aegis": [
+    328,
+    325,
+    329
+   ],
+   "ember": [
+    235,
+    237,
+    238
+   ]
+  },
+  "flips": {
+   "aegis": 19,
+   "ember": 124
+  }
+ },
+ "14": {
+  "n": 321,
+  "wins": {
+   "aegis": [
+    300,
+    305,
+    307
+   ],
+   "ember": [
+    150,
+    149,
+    155
+   ]
+  },
+  "flips": {
+   "aegis": 31,
+   "ember": 116
+  }
+ },
+ "15": {
+  "n": 282,
+  "wins": {
+   "aegis": [
+    199,
+    188,
+    186
+   ],
+   "ember": [
+    122,
+    103,
+    107
+   ]
+  },
+  "flips": {
+   "aegis": 92,
+   "ember": 106
+  }
+ },
+ "keeper": {
+  "40000": {
+   "original": 69,
+   "swaps": 1339,
+   "lostToWin": 208,
+   "winToLost": 249,
+   "rescued": 15
+  },
+  "50000": {
+   "original": 49,
+   "swaps": 1210,
+   "lostToWin": 358,
+   "winToLost": 128,
+   "rescued": 35
+  },
+  "60000": {
+   "original": 25,
+   "swaps": 1083,
+   "lostToWin": 732,
+   "winToLost": 149,
+   "rescued": 59
+  },
+  "70000": {
+   "original": 69,
+   "swaps": 1358,
+   "lostToWin": 178,
+   "winToLost": 200,
+   "rescued": 15
+  }
+ }
+}

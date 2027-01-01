@@ -366,7 +366,12 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Párovaná kontrola](docs/simulations/b8-campaign/B10_PAIRED.md) · 504 nových kampaní a 12 cielených behov, 213 testov prešlo. Bez zásahu do hry a hodnôt D5. Záloha `backup/v2-before-b101a-c06b1d21`.
 
 - [x] **B10.1a** Preveriť dlhé obranné súboje Elixir (50003), rozdiely zostáv pri posledných troch bossoch a výkyv Keepera oproti Inboxu. Bez automatického ukončenia súboja hráča.
-- [ ] **B10.1b** Rozlíšiť vplyv Aegis a pozície, preveriť ruky Keepera v slabej dávke a dobrovoľné opakovanie v hráčskom teste.
+[Kontrola zostáv a Keepera](docs/simulations/b8-campaign/B10_POSITIONS.md) · 12 354 alternatívnych bojov, zhoda všetkých 336 kontrol. Bez zmeny klienta. Záloha `backup/v2-before-b101b-a4e38006`.
+
+- [x] **B10.1b** Zmerať Aegis a Ember na všetkých pozíciách a citlivosť úvodnej ruky Keepera.
+- [ ] **B10.1c** Dobrovoľné opakovanie preveriť s hráčmi. Porovnať iné podpory a prípadnú výmenu ruky bez znalosti budúcich kariet.
+- [ ] **B10.2** Porovnať tri obťažnosti.
+- [ ] **B10.3** Overiť kombinácie a špecializácie.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

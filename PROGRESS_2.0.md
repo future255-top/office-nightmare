@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B10.1b · Zostavy a úvodná ruka
+
+[Kontrola zostáv a Keepera](docs/simulations/b8-campaign/B10_POSITIONS.md) · 12 354 alternatívnych bojov, zhoda všetkých 336 kontrol. Bez zmeny klienta. Záloha `backup/v2-before-b101b-a4e38006`.
+
 ## 2027-01-01 · B10.1a · Oddelenie rotácie a výberu odmien
 
 [Párovaná kontrola](docs/simulations/b8-campaign/B10_PAIRED.md) · 504 nových kampaní a 12 cielených behov, 213 testov prešlo. Bez zásahu do hry a hodnôt D5. Záloha `backup/v2-before-b101a-c06b1d21`.
