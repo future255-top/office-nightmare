@@ -67,16 +67,21 @@ function opening(state, effects, move, living, phase) {
 }
 
 export function intent(state, effects = {}) {
+  return contractIntent(state, effects, inbox.maxHp)
+}
+
+export function contractIntent(state, effects, maximum) {
+  if (!points(maximum) || !maximum) throw new RangeError('Invalid Inbox maximum')
   const {turn, boss, before, life, openingLife = life, weak = false} = state
   const {redirect = null, weakPower = 3} = effects
-  if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || boss > inbox.maxHp) {
+  if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || boss > maximum) {
     throw new RangeError('Invalid Inbox Overlord turn or HP')
   }
   checkParty(life)
   checkParty(openingLife)
   const living = slots.filter(i => life[i] > 0)
   if (!boss || !living.length) return null
-  if (!points(before) || before < boss || before > inbox.maxHp) throw new RangeError('Invalid opening boss HP')
+  if (!points(before) || before < boss || before > maximum) throw new RangeError('Invalid opening boss HP')
   if (weak && weakPower !== 3 && weakPower !== 4) throw new RangeError('Invalid weakening')
 
   const phase = before <= inbox.phaseAt ? 2 : 1

@@ -6,6 +6,11 @@ function mix(n){
  return (n^(n>>>16))>>>0
 }
 export const fightSeed=(seed,stage,attempt=0)=>mix(seed*65537+stage*251+attempt*89)||1
+export function noviceTarget(seed,turn,life,max,original,damage,redirect,prior){
+ if(prior?.redirected||mix(seed+turn)/2**32/redirect>=(prior?.blocked ? .46 : .31))return
+ return [0,1,2].filter(i=>i!==original&&life[i]>Math.max(max[i]/2,damage))
+  .sort((a,b)=>life[b]-life[a])[0]
+}
 function sample(seed,t){
  let v=Math.imul(seed^Math.imul(t,0x9e3779b1),0x45d9f3b)
  v=Math.imul(v^(v>>>16),0x45d9f3b)
@@ -30,9 +35,7 @@ export function openingTactics(seed,contract,attempt=0){
    return
   }
   // Rank 2 reacts at most every other turn. Never seek a finishing blow.
-  if(prior?.redirected||mix(key+s.turn)/2**32/redirect>=(prior?.blocked ? .46 : .31))return
-  const damage=scale(s.base-1)
-  const to=living.find(i=>i!==s.target[0]&&s.life[i]>Math.max(max[i]/2,damage))
+  const to=noviceTarget(key,s.turn,s.life,max,s.target[0],scale(s.base-1),redirect,prior)
   if(to!==undefined){s.target=[to];turn.redirected=true}
  }
  function intent(s,plan,weak){

@@ -1,3 +1,5 @@
+import {validInbox,previewInbox,inboxEntry} from './inbox-opening.mjs'
+export {inboxTeams,previewInbox,inboxEntry} from './inbox-opening.mjs'
 import {validOpening,openingEquipment,openingOffers,rescueHealth} from './opening-rewards.mjs'
 import {validTurn} from '../live/opening-combos.mjs'
 import {validDiscoveries} from '../live/combinations.mjs'
@@ -8,7 +10,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -56,7 +58,7 @@ function valid(p){
  if(p.run&&p.edition&&(!Number.isSafeInteger(p.run.attempt)||p.run.attempt<0||!p.run.s?.tactics))return false
  if(p.campaignNo!=null&&(!Number.isSafeInteger(p.campaignNo)||p.campaignNo<1))return false
  const keeper=index(p.phase)>=index('04a')
- if(p.claims.length!==Number(keeper)+Number(p.phase==='done')||!p.claims.every(validClaim))return false
+ if(p.claims.length!==Number(keeper)+Number(index(p.phase)>=index('done'))||!p.claims.every(validClaim))return false
  if(p.claims.length===2&&p.claims[0].kind===p.claims[1].kind&&p.claims[0].key===p.claims[1].key)return false
  if(!p.route.length)return index(p.phase)<2&&!p.rescued.length&&!p.run
  const s=p.run?.s
@@ -81,6 +83,7 @@ function valid(p){
  const rescues=Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
  if(p.rescued.length!==rescues||!p.rescued.every((n,i)=>n===p.route[i]))return false
  if(p.mastery&&(!p.route.every((n,i)=>n===sequence(p.route[0])[i])||!validOpening(p)))return false
+ if(!validInbox(p))return false
  if(keeper){
   const c=p.claims[0]
   if(p.run.prize!==(c.kind==='II'?'+'+c.key:'*'+c.replace)||!parties[p.run.team??0])return false
@@ -206,7 +209,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -217,6 +220,7 @@ export function writeSave(storage,p,onDegraded){
   const old=readSave(storage)
   if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
+    old.phase==='inboxOpening'&&JSON.stringify(old.inbox)!==JSON.stringify(p.inbox)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -315,4 +319,16 @@ export function commitReward(p,t,decision){
  const recruits=p.mastery?[rescueHealth(p.route[1])]:p.route[1]==='Elixir'?[34]:[]
  const result=recoverParty(2,pool,parties[t],run.s.life,recruits,p.edition?p.difficulty:undefined)
  return go({...p,claims,pool:result.pool},'done')
+}
+
+// Commit the team and equipment before making the first hand available.
+export function confirmInbox(storage,p,team,inactive={},onDegraded){
+ const old=readSave(storage)
+ if(!old||old.phase!=='done'||!sameRun(old,p)||JSON.stringify(old)!==JSON.stringify(p))return null
+ const selection=previewInbox(old,team,inactive)
+ if(!selection)return null
+ const inbox={team:selection.team,inactive:selection.inactive}
+ const next=go({...old,inbox},'inboxOpening')
+ if(!inboxEntry(next))return null
+ return writeSave(storage,next,onDegraded)?next:null
 }
