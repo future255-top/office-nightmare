@@ -131,3 +131,32 @@ test('MP18 · outbox, competing consumers, reordered delivery and crash',async()
  await assert.rejects(submit(copy,cmd('conflict',latest.revision),state=>({state,events:[{...read,inBattle:false}]}),delivery))
  assert.deepEqual(await copy.read(),latest)
 })
+import {probe} from './idb-probe.mjs'
+test('MP23 · IndexedDB adapter with simulated serialized transactions only',async()=>{
+ let value
+ const db={
+   createObjectStore(){},close(){},
+   transaction(){
+     let aborted=false,staged
+     const tx={abort(){aborted=true},objectStore(){return {
+       get(){
+         const r={}
+         queueMicrotask(()=>{
+           r.result=structuredClone(value)
+           r.onsuccess()
+           if(aborted)tx.onabort()
+           else{if(staged)value=structuredClone(staged);tx.oncomplete()}
+         })
+         return r
+       },
+       put(v){staged=v}
+     }}}
+     return tx
+   }
+ }
+ const factory={
+   open(){const req={result:db};queueMicrotask(()=>req.onsuccess());return req},
+   deleteDatabase(){const req={};queueMicrotask(()=>req.onsuccess());return req}
+ }
+ assert.deepEqual(await probe(factory),{commits:1,stale:1,reopened:true})
+})
