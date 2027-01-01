@@ -61,8 +61,8 @@ function validate(s, maximum = sas.maxHp) {
 }
 
 // Quote the price before any effect of the card, including a cleanse.
-export function cost(s, {owner, cost, ultimate = false}) {
-  if (!validate(s) || !slots.includes(owner) || !s.life[owner] || !points(cost) ||
+export function cost(s, {owner, cost, ultimate = false}, maximum = sas.maxHp) {
+  if (!validate(s, maximum) || !slots.includes(owner) || !s.life[owner] || !points(cost) ||
       typeof ultimate !== 'boolean') throw new RangeError('Invalid cast')
   const price = cost + (!ultimate && s.overflow === owner ? sas.surcharge : 0)
   if (!points(price)) throw new RangeError('Invalid price')
@@ -77,8 +77,8 @@ export function cleanse(s, owner, effect) {
 }
 
 // Immediate player hit. A minion never shares damage or its HP pool with the boss.
-export function applyHit(s, {target, amount, bypass = false}) {
-  if (!validate(s) || !points(amount) || !amount || typeof bypass !== 'boolean') {
+export function applyHit(s, {target, amount, bypass = false}, maximum = sas.maxHp) {
+  if (!validate(s, maximum) || !points(amount) || !amount || typeof bypass !== 'boolean') {
     throw new RangeError('Invalid hit')
   }
   const i = minionIds.indexOf(target)
@@ -125,7 +125,11 @@ export function contractIntent(s, effects, maximum) {
 }
 
 export function resolve(s, effects = {}) {
-  const result = resolveTurn(s, effects, intent(s, effects))
+  return resolveSas(s, effects, intent(s, effects))
+}
+
+export function resolveSas(s, effects, plan, maximum = sas.maxHp) {
+  const result = resolveTurn(s, effects, plan)
   const {after, strike} = result
   Object.assign(after, empty())
   result.warning = null
@@ -147,7 +151,7 @@ export function resolve(s, effects = {}) {
     const marked = survives(s.merged)
     after.minions = [sas.minionHp, marked ? sas.minionHp : 0]
     after.fatal = marked ? s.merged : highest(living, after.life)
-    const next = intent(after)
+    const next = contractIntent(after, {}, maximum)
     result.warning = {name: next.name, target: after.fatal, force: next.force}
   }
   return result

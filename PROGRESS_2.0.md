@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.10b · Celý súboj a obmena 6a
+
+[SAS Necromancer](docs/B11_SAS.md) · Prešlo 66 testov vrátane starších záznamov SAS. Pri 140 porovnaniach na Pracovnom dni sa priebeh podľa sledovaných údajov zhodoval s D5. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1110b-95c52cb6`.
+
 ## 2027-01-02 · B11.10a · Vstup po piatej odmene
 
 [SAS Necromancer](docs/B11_SAS.md) · Na troch zmluvách prešlo 126 dostupných zostáv zo vzorovej trasy, 35 porovnaní s modelom a 10 testov vstupu vrátane regresií Query Architecta. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1110a-e3e8f720`.

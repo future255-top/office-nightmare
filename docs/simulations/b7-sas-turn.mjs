@@ -1,19 +1,8 @@
-import {canAim} from './b7-model-cards.mjs'
-import {modelMoves} from './b7-model-moves.mjs'
 import {comparisons,decisions} from './b7-model-turn.mjs'
-import {sasCost,sasIntent,stepSasFight} from './b7-sas.mjs'
+import {sasMoves,sasCost,sasIntent,stepSasFight} from './b7-sas.mjs'
 import {replaySasAttempts} from './b7-sas-retry.mjs'
 
-// B3 legal base actions first, then the real surcharge and live attack targets.
-export function sasMoves(s){
- if(s.outcome!=='active')return []
- const {playerTargets}=sasIntent(s)
- return modelMoves(s).flatMap(move=>{
-  const [key]=move
-  if(sasCost(s,key)>s.heroes.energy)return []
-  return canAim(s,key)?playerTargets.map(target=>[key,target]):[move]
- })
-}
+export {sasMoves}
 function details(ready,after,r,first){
  const o=after.opening
  return {hits:first.hits,minions:ready.opening?.minions.slice()??[0,0],
