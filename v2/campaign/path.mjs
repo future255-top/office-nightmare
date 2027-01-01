@@ -1,5 +1,5 @@
-import {beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard} from './dashboard-path.mjs'
-export {currentDashboard,dashboardRetryOptions,dashboardVictory} from './dashboard-path.mjs'
+import {atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
+export {currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
 import {validKitchen,extendsKitchen,proposeKitchen,visited} from './first-kitchen.mjs'
 export {kitchenTeams,kitchenState,previewKitchen} from './first-kitchen.mjs'
@@ -7,7 +7,7 @@ import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from '.
 export {currentInbox,retryOptions,inboxVictory} from './inbox-path.mjs'
 import {previewInbox,inboxEntry} from './inbox-opening.mjs'
 export {inboxTeams,previewInbox,inboxEntry} from './inbox-opening.mjs'
-import {validOpening,openingEquipment,openingOffers,rescueHealth} from './opening-rewards.mjs'
+import {validOpening,openingEquipment,openingOffers,rescueHealth,poolIds} from './opening-rewards.mjs'
 import {validTurn} from '../live/opening-combos.mjs'
 import {validDiscoveries} from '../live/combinations.mjs'
 import {context,dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry,retryRun,validHelp} from '../live/combat.mjs'
@@ -17,7 +17,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -226,7 +226,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -279,6 +279,9 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
+ if(atDashboard(p))
+  return dashboardInventory(p,poolIds(p)[i]).filter(c=>c.active)
+   .map(({key,tier})=>({key,rank:tier==='II'?2:1}))
  if(p.mastery)return openingEquipment(p,i)
  let deck=prize.slotsFor(i).map(key=>({key,rank:1}))
  for(let c of p.claims){
@@ -392,4 +395,8 @@ export function confirmDashboard(storage,p,onDegraded){
 
 export function commitDashboard(storage,p,move,onDegraded){
  return commitDecision(storage,p,move,proposeDashboard,onDegraded)
+}
+
+export function commitDashboardReward(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,proposeDashboardReward,onDegraded)
 }

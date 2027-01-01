@@ -1,0 +1,40 @@
+// Fixed moves for the platform smoke test. These are replayed from the
+// confirmed kitchen exit on seed 47 without importing the simulator policy.
+export const dashboardLines=[
+ [
+  ["a","filter"],["v",0],["g"],["d","dax"],["end"],
+  ["p","dax"],["!1","boss"],["u","boss"],["end"],
+  ["a","boss"],["d","boss"],["v",0],["g"],["end"],
+  ["u","boss"],["a","boss"],["p","boss"],["w"],["end"],
+  ["g"],["d","boss"],["p","boss"],["v",0],["end"],
+  ["u","boss"],["a","boss"],["g"],["end"],
+  ["d","boss"],["v",0],["p","boss"],["w"],["end"],
+  ["u","boss"],["a","boss"],["g"],["end"],
+  ["v",1],["d","boss"],["p","boss"]
+ ],
+ [
+  ["v",0],["a","filter"],["g"],["d","dax"],["end"],
+  ["p","dax"],["!1","boss"],["u","boss"],["end"],
+  ["a","boss"],["v",0],["d","boss"],["g"],["end"],
+  ["u","boss"],["a","boss"],["p","boss"],["w"],["end"],
+  ["g"],["d","boss"],["p","boss"],["v",0],["end"],
+  ["u","boss"],["a","boss"],["g"],["end"],
+  ["v",0],["d","boss"],["p","boss"],["w"],["end"],
+  ["u","boss"],["a","boss"],["g"],["end"],
+  ["v",0],["d","boss"],["p","boss"],["w"],["r"],["end"],
+  ["u","boss"],["a","boss"]
+ ],
+ [
+  ["v",0],["a","filter"],["g"],["d","dax"],["end"],
+  ["p","dax"],["!1","boss"],["u","boss"],["end"],
+  ["a","boss"],["v",0],["d","boss"],["g"],["end"],
+  ["u","boss"],["a","boss"],["p","boss"],["w"],["end"],
+  ["g"],["d","boss"],["p","boss"],["v",0],["end"],
+  ["u","boss"],["a","boss"],["g"],["end"],
+  ["v",0],["d","boss"],["p","boss"],["w"],["end"],
+  ["u","boss"],["a","boss"],["g"],["end"],
+  ["v",0],["d","boss"],["p","boss"],["w"],["r"],["end"],
+  ["g"],["u","boss"],["end"],
+  ["a","boss"]
+ ]
+]

@@ -13,6 +13,7 @@ const hooks=registerHooks({resolve(id,ctx,next){
 }})
 const p=await import(new URL('v2/campaign/path.mjs',root))
 const {thirdWin}=await import(new URL('v2/campaign/inbox-fixtures.mjs',root))
+const {dashboardLines}=await import(new URL('v2/campaign/dashboard-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
  const room=p.commitKitchen(db,won,['enter'])
@@ -20,6 +21,14 @@ for(let i=0;i<3;i++){
  const locked=p.confirmDashboard(db,room)
  assert.equal(locked.phase,'dashboardOpening')
  assert.equal(p.dashboardEntry(p.readSave(db)).battle.heroes.boss,[135,150,155][i])
+ let s=locked
+ for(const move of dashboardLines[i])s=p.commitDashboard(db,s,move)
+ assert.equal(s.phase,'free4')
+ const choice=p.dashboardRewards(s)[0]
+ const done=p.commitDashboardReward(db,s,choice)
+ assert.equal(done.phase,'dashboardDone')
+ assert.deepEqual(p.dashboardVictory(p.readSave(db)).choice,choice)
+ assert.deepEqual(p.dashboardRewards(done),[])
 }
 hooks.deregister()
-console.log('Campaign reached Dashboard on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled Dashboard rewards on 3 contracts with platform substitutes',...intercepted)

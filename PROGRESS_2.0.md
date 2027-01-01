@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B11.8e · Odmena po výhre nad Dashboard Colossom
+
+[Štvrtá výhra a výber karty](docs/B11_DASHBOARD.md) · 30 potvrdení odmeny v samostatných kópiách, sedem trás s rôznymi víťazmi a štvrtá karta Elixir. Prešlo 150 testov, tri pôvodné kontroly, oba katalógy aj načítanie odmeny s náhradami závislostí klienta na troch zmluvách. Bez zmeny vizuálu a nasadenia. Záloha `backup/v2-before-b118e-779af672`.
+
 ## 2027-01-01 · B11.8d · Opakovanie a štvrtá záchrana
 
 [Postup po súboji](docs/B11_DASHBOARD.md) · 21 priechodov s načítaním po každom rozhodnutí. Overené opakovanie s iným tímom, pomoc pri plnom zdraví, remíza a obnova pri chybe zápisu. Prešlo 20 testov postupu pri Dashboard Colossovi a Inbox Overlordovi. Záloha `backup/v2-before-b118d-c990a006`.

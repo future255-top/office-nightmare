@@ -439,7 +439,11 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Postup po súboji](docs/B11_DASHBOARD.md) · 21 priechodov s načítaním po každom rozhodnutí. Overené opakovanie s iným tímom, pomoc pri plnom zdraví, remíza a obnova pri chybe zápisu. Prešlo 20 testov postupu pri Dashboard Colossovi a Inbox Overlordovi. Záloha `backup/v2-before-b118d-c990a006`.
 
 - [x] **B11.8d** Obnova, opakovanie s pomocou D a štvrtá záchrana.
-- [ ] **B11.8e** Výber odmeny víťaznej trojice a ochrana pred duplicitou.
+[Štvrtá výhra a výber karty](docs/B11_DASHBOARD.md) · 30 potvrdení odmeny v samostatných kópiách, sedem trás s rôznymi víťazmi a štvrtá karta Elixir. Prešlo 150 testov, tri pôvodné kontroly, oba katalógy aj načítanie odmeny s náhradami závislostí klienta na troch zmluvách. Bez zmeny vizuálu a nasadenia. Záloha `backup/v2-before-b118e-779af672`.
+
+- [x] **B11.8e** Výber odmeny víťaznej trojice a ochrana pred duplicitou.
+- [ ] **B11.8f** Zosúladiť návrat do poslednej kuchynky so správou uložených kampaní. Po upozornení a potvrdení zachovať objavy aj najnižšiu použitú obťažnosť.
+- [ ] **B11.9a** Pripraviť vstup ku Query Architectovi po potvrdení odmeny, s výberom dostupného tímu a výbavy podľa stavu po štvrtej výhre.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

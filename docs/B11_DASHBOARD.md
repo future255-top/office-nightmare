@@ -49,3 +49,14 @@ Každú kartu, ulti aj koniec ťahu potvrdí `commitDashboard(storage, p, move)`
 - Výhra uloží naraz stav `free4`, obnovu životov vrátane zranení a štvrtú záchranu podľa trasy. `dashboardVictory(p)` rozlišuje víťaznú trojicu, padlých, novo zachráneného hrdinu a odomknuté karty.
 
 [Kontroly postupu](../v2/campaign/test-dashboard-path.mjs) prechádzajú všetkých sedem prvých záchran na troch zmluvách s načítaním po každom rozhodnutí. Ďalšie prípady overujú zmenu tímu po prehre, remízu odrazom, pokazený zápis, oneskorené potvrdenie aj obnovu z najnovšej čitateľnej kópie pri chýbajúcom hlavnom zázname.
+
+## B11.8e · Odmena víťaznej trojice
+
+1. Po štvrtej záchrane vráti `dashboardRewards(p)` iba oprávnené karty troch účastníkov vyhratého pokusu. Zo stupňa I môžu prejsť na II. Novo zachránený hrdina nemá za tento boj výhru ani odmenu.
+2. Po druhej osobnej výhre pribudne hrdinovi štvrtá karta. Je možné ju hneď vylepšiť, zostáva však v rezerve. `dashboardInventory(p, heroId)` vráti vlastnené karty a označenie, ktoré tri sú vybavené. Počas boja sa výbava číta z aktuálneho pokusu podľa ID hrdinu, aj keď hráč pri opakovaní zmenil poradie alebo kartu v rezerve.
+3. `commitDashboardReward(storage, p, {key, tier:'II'})` potvrdí jednu voľbu a stav `dashboardDone`. Po treťom bossovi bola kuchynka, preto je v pozícii po štyroch výhrach tretia platená voľba. Pri obnove sa zopakujú potvrdené rozhodnutia, evidenciu kariet poskytne `dashboardVictory(p).book`.
+4. Pri neúspešnom hlavnom zápise zostane výber otvorený. Druhé potvrdenie, oneskorená požiadavka a zmena už uloženej voľby sa odmietnu. Výber nemôže pridať ďalší stupeň ani špecializáciu.
+
+[Skúšky odmien](../v2/campaign/test-dashboard-rewards.mjs) zahŕňajú všetkých desať oprávnených možností pôvodného tímu na každej zmluve, sedem rôznych zachránených hrdinov v rovnakom slote, dve osobné výhry Elixir a poškodené záznamy. Ďalšia skúška zmení v kuchynke zmluvu z Pracovného dňa na Home Office a potom na Nadčasy. Po prehre a zmene výbavy porovná zobrazenie inventára so skutočným balíčkom po načítaní a overí zachovanie najnižšej dosiahnutej obťažnosti. [Kontrola závislostí](../v2/campaign/check-platform.mjs) prehrá tri pevné postupnosti v Node až po opätovné načítanie odmeny.
+
+Vývojové jadro sa tu končí pred prípravou proti Query Architectovi. Návrat do poslednej kuchynky s potvrdením je samostatná úloha. Tento blok nemení vizuál, verejné rozhranie hry ani nasadenú verziu.
