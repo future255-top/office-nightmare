@@ -446,7 +446,11 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 - [x] **B11.8f** Návrat do prvej kuchynky v jadre kampane po upozornení a potvrdení, zachovanie objavov a najnižšej obťažnosti.
 - [ ] **B11.8g** Prepojiť návrat so správou troch kampaní po rozšírení podpory MP52, vrátane nárokov, času, frontu udalostí a skúšky v prehliadači.
-- [ ] **B11.9a** Pripraviť vstup ku Query Architectovi po potvrdení odmeny, s výberom dostupného tímu a výbavy podľa stavu po štvrtej výhre.
+[Prvý ťah piateho bossa](docs/B11_QUERY.md) · 105 vstupov, 35 porovnaní rozdaní s modelom a 512 predpovedí obmeny a cieľov. Prešlo 20 testov aj kontrola závislostí na troch zmluvách. Záloha `backup/v2-before-b119a-4b0aa6ce`.
+
+- [x] **B11.9a** Výber tímu, výbavy a prvé rozdanie proti Query Architectovi po potvrdení odmeny.
+- [ ] **B11.9b** Útoky Query Architecta, obmena DISTINCT a úplné prehratie boja s kombináciami.
+- [ ] **B11.9c** Uloženie piateho boja, opakovanie, piata záchrana, odmena a návrat do kuchynky.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

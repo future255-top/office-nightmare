@@ -1,3 +1,5 @@
+import {atQuery,beforeQuery,validQuery,extendsQuery,proposeQuery,queryReturn,queryInventory} from './query-opening.mjs'
+export {queryTeams,previewQuery,queryEntry,queryInventory} from './query-opening.mjs'
 import {kitchenReturn,atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardClaim,currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
@@ -17,7 +19,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -54,8 +56,8 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const base=beforeDashboard(p)
-  return validThroughKitchen(base)&&validDashboardPath(p,base)
+  const fourth=beforeQuery(p),base=beforeDashboard(fourth)
+  return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(p,fourth)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -228,10 +230,14 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
+}
+function extendsFourth(old,p){
+ const a=beforeDashboard(old),b=beforeDashboard(p)
+ return extendsInbox(a,b)&&extendsKitchen(a,b)&&extendsDashboard(old,p)
 }
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
@@ -240,8 +246,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsInbox(beforeDashboard(old),beforeDashboard(p))||!extendsKitchen(beforeDashboard(old),beforeDashboard(p))||
-    !extendsDashboard(old,p)||
+    !extendsQuery(old,p)||!extendsFourth(beforeQuery(old),beforeQuery(p))||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -284,9 +289,11 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atDashboard(p))
-  return dashboardInventory(p,poolIds(p)[i]).filter(c=>c.active)
+ if(atDashboard(p)||atQuery(p)){
+  const read=atQuery(p)?queryInventory:dashboardInventory
+  return read(p,poolIds(p)[i]).filter(c=>c.active)
    .map(({key,tier})=>({key,rank:tier==='II'?2:1}))
+ }
  if(p.mastery)return openingEquipment(p,i)
  let deck=prize.slotsFor(i).map(key=>({key,rank:1}))
  for(let c of p.claims){
@@ -408,11 +415,12 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
+const returnPlan=p=>atQuery(p)?queryReturn(p):kitchenReturn(p)
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old))return null
- const {preview}=kitchenReturn(old)
+ if(!old||!atDashboard(old)&&!atQuery(old))return null
+ const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
 }
@@ -423,7 +431,11 @@ export function confirmKitchenReturn(storage,preview,confirm,onDegraded){
  if(confirm!==true)return null
  const old=readSave(storage)
  if(JSON.stringify(old)!==plan.snapshot)return null
- const proposed=kitchenReturn(old)
+ const proposed=returnPlan(old)
  if(!proposed||JSON.stringify(proposed.preview)!==JSON.stringify(preview)||!ready(proposed.next))return null
  return persist(storage,proposed.next,onDegraded)?proposed.next:null
+}
+
+export function confirmQuery(storage,p,team,changes={},onDegraded){
+ return commitDecision(storage,p,{team,changes},proposeQuery,onDegraded)
 }

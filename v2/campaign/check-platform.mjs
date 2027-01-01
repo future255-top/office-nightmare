@@ -29,6 +29,10 @@ for(let i=0;i<3;i++){
  assert.equal(done.phase,'dashboardDone')
  assert.deepEqual(p.dashboardVictory(p.readSave(db)).choice,choice)
  assert.deepEqual(p.dashboardRewards(done),[])
+ const query=p.confirmQuery(db,done,p.queryTeams(done)[0])
+ assert.equal(query.phase,'queryOpening')
+ assert.equal(p.queryEntry(p.readSave(db)).battle.heroes.boss,[140,156,161][i])
+ assert.equal(p.previewKitchenReturn(db).from,'queryOpening')
 }
 hooks.deregister()
-console.log('Campaign settled Dashboard rewards on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign reached Query Architect on 3 contracts with platform substitutes',...intercepted)

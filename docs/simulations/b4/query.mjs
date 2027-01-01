@@ -17,12 +17,13 @@ export const query = Object.freeze({
   }))
 })
 
-function validate({turn, life, openingLife = life, sh, boss, before, pendingDelete = false}) {
+function validate({turn, life, openingLife = life, sh, boss, before, pendingDelete = false}, maximum) {
+  if (!Number.isSafeInteger(maximum) || maximum <= 0) throw new RangeError('Invalid maximum')
   checkParty(life)
   checkParty(openingLife)
   if (sh !== undefined) checkParty(sh)
   if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || !points(before) ||
-      before < boss || before > query.maxHp) throw new RangeError('Invalid turn or boss HP')
+      before < boss || before > maximum) throw new RangeError('Invalid turn or boss HP')
   const move = query.cycle[(turn - 1) % query.cycle.length]
   if (typeof pendingDelete !== 'boolean' || (pendingDelete && !move.healCap)) {
     throw new RangeError('DELETE can only affect the deal immediately before ROLLBACK')
@@ -33,7 +34,10 @@ function validate({turn, life, openingLife = life, sh, boss, before, pendingDele
 // Project the original deal exactly once, before any casts or extra draws.
 // The caller sets the removed card aside until cleanup, then discards it.
 export function opening(state, hand) {
-  validate(state)
+  return contractOpening(state, hand, query.maxHp)
+}
+export function contractOpening(state, hand, maximum) {
+  validate(state, maximum)
   if (!state.boss || !state.life.some(Boolean)) throw new RangeError('Combat has ended')
   if (!Array.isArray(hand) || hand.length > 5 || new Set(hand).size !== hand.length ||
       ![...hand].every(id => typeof id === 'string' && id.trim())) {
@@ -60,7 +64,10 @@ function interruptedByActions(losses, damage) {
 }
 
 export function intent(state, effects = {}) {
-  const move = validate(state)
+  return contractIntent(state, effects, query.maxHp)
+}
+export function contractIntent(state, effects, maximum) {
+  const move = validate(state, maximum)
   const {before, boss, life, openingLife = life, weak = false, sh = [0, 0, 0]} = state
   const {redirect = null, weakPower = 3, actionLoss = []} = effects
   const living = slots.filter(i => life[i] > 0)
