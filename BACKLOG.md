@@ -421,7 +421,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Rozhodnutia hráča](docs/B11_INBOX.md) · 21 prechodov do tretej záchrany, overená výhra po zmene tímu, remíza odrazom, voliteľná pomoc D a odmietnutý zápis. Prešlo 98 testov kampane a Inboxu aj tri staršie kontroly. Záloha `backup/v2-before-b116c-341e8025`.
 
 - [x] **B11.6c** Uloženie a obnova celého súboja, opakovanie a tretia záchrana.
-- [ ] **B11.2c** Preniesť dobrovoľnú pomoc D aj do nových pokusov Hydry a Keepera vrátane druhého energetického bonusu. Zachovať staršiu automatickú voľbu v pôvodných záznamoch.
+[Voliteľná pomoc](docs/B11_CONTRACTS.md) · Hydra a Keeper, 72 možností naprieč zmluvami, energia v oboch prvých ťahoch. Prešlo 110 testov, tri staršie kontroly a overenie oboch katalógov. Záloha `backup/v2-before-b112c-0fafc7c2`.
+
+- [x] **B11.2c** Dobrovoľná pomoc D pre nové pokusy Hydry a Keepera. Staršie záznamy zachovajú pôvodný postup.
 [Prvá návšteva](docs/B11_KITCHEN.md) · úplné liečenie šiestich postáv, výbava, zmena zmluvy a najnižšia obťažnosť pre úspechy. Prešlo 420 náhľadov zostáv, 103 testov a tri pôvodné kontroly. Bez UI a nasadenia. Záloha `backup/v2-before-b117-9359823e`.
 
 - [x] **B11.7** Prvá kuchynka v jadre kampane, zostavy a zmena obťažnosti.

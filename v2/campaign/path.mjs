@@ -7,7 +7,7 @@ export {inboxTeams,previewInbox,inboxEntry} from './inbox-opening.mjs'
 import {validOpening,openingEquipment,openingOffers,rescueHealth} from './opening-rewards.mjs'
 import {validTurn} from '../live/opening-combos.mjs'
 import {validDiscoveries} from '../live/combinations.mjs'
-import {context,dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry} from '../live/combat.mjs'
+import {context,dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry,retryRun,validHelp} from '../live/combat.mjs'
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
 import {recoverParty} from '../live/opening-recovery.mjs'
 import {roster} from '../../docs/simulations/k29-injury.mjs'
@@ -75,7 +75,8 @@ function valid(p){
   }else if(s.combos||entry?.combos)return false
   if(!entry||entry.turn!==1||entry.b!==s.b||!entry.tactics||!health(entry.life)||!entry.life.every(Boolean))return false
   if(!Array.isArray(entry.hand)||entry.hand.length!==5||!Array.isArray(entry.pile)||entry.pile.length!==4)return false
-  if(attempt?!['hp','card','energy'].includes(aid):aid!=='none')return false
+  if(attempt?!['hp','card','energy'].includes(aid)&&!(aid==='none'&&p.run.help==='none'):aid!=='none')return false
+  if(!validHelp(p.run,battle(p)?p.pool??[]:null))return false
   if(keeper&&!Array.isArray(p.pool))return false
   if(locked(p.run)&&(!keeper||(p.run.exchange!==null&&!slotIndex(p.run.exchange))))return false
   const deck=[...entry.hand,...entry.pile]
@@ -133,6 +134,7 @@ export function saveTurn(p,run){
  if(run.mastery!==p.mastery||run.edition!==p.edition||run.difficulty!==p.difficulty||p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
  if(p.edition&&run.attempt!==p.run.attempt&&
     (outcome(p.run.s)!=='loss'||run.attempt!==p.run.attempt+1))return p
+ if(p.edition&&run.attempt===p.run.attempt&&JSON.stringify(run.help)!==JSON.stringify(p.run.help))return p
  if(p.edition&&stage===2){
   // An old callback must not restore the hand from before the decision.
   if(p.run.exchange===null&&!locked(run)&&!sameEntry(run))run={...run,exchange:null}
@@ -225,6 +227,7 @@ export function writeSave(storage,p,onDegraded){
   const old=readSave(storage)
   if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
+    battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
     !extendsInbox(old,p)||!extendsKitchen(old,p)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
@@ -353,4 +356,19 @@ function commitDecision(storage,p,move,propose,onDegraded){
  let next
  try{next=propose(old,move)}catch{return null}
  return next&&writeSave(storage,next,onDegraded)?next:null
+}
+
+
+// No future hand is dealt until the player makes one explicit decision.
+// Older retryRun callers without this choice retain their original policy.
+export function retryChoices(p){
+ if(!p?.mastery||!battle(p)||outcome(p.run.s)!=='loss'||!ready(p))return null
+ const {a}=context(p.run)
+ return ['none','hp','energy',...a.deck.map(key=>['card',a.active(key)])]
+}
+export function confirmRetry(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,(old,help)=>{
+  if(!retryChoices(old)?.some(c=>JSON.stringify(c)===JSON.stringify(help)))return null
+  return saveTurn(old,retryRun(old.run,old.pool,help))
+ },onDegraded)
 }

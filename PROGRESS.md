@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.2c · Voľba pomoci po prehre
+
+[Voliteľná pomoc](docs/B11_CONTRACTS.md) · Hydra a Keeper, 72 možností naprieč zmluvami, energia v oboch prvých ťahoch. Prešlo 110 testov, tri staršie kontroly a overenie oboch katalógov. Záloha `backup/v2-before-b112c-0fafc7c2`.
+
 ## 2027-01-01 · B11.7 · Prvá kuchynka
 
 [Prvá návšteva](docs/B11_KITCHEN.md) · úplné liečenie šiestich postáv, výbava, zmena zmluvy a najnižšia obťažnosť pre úspechy. Prešlo 420 náhľadov zostáv, 103 testov a tri pôvodné kontroly. Bez UI a nasadenia. Záloha `backup/v2-before-b117-9359823e`.

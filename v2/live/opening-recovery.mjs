@@ -37,11 +37,11 @@ export function support(attempt,party,difficulty){
  if(attempt%2&&useful>=8)return chosenSupport(party,difficulty,'hp',[])
  return {life,aid:attempt===2||attempt===5?'card':'energy'}
 }
-export function prepare(s,a,aid){
+export function prepare(s,a,aid,card){
  if(aid==='energy')s.e++
  if(aid!=='card')return
  // B2 order among equipped slots. A reward replacing a shield is not a shield.
- const key=['v','g','a','r','u','d','w','h','p','l','t','x'].find(k=>a.deck.includes(k)&&
+ const key=card!==undefined?a.deck.find(k=>a.active(k)===card):['v','g','a','r','u','d','w','h','p','l','t','x'].find(k=>a.deck.includes(k)&&
   (!['v','g'].includes(k)||a.active(k)===k))??a.deck[0]
  if(s.hand.includes(key))return
  const i=s.pile.indexOf(key)

@@ -1,6 +1,6 @@
 import {newTurn} from './combinations.mjs'
 import {completeCard,settleOpening} from './opening-combos.mjs'
-import {recoverParty,support,prepare} from './opening-recovery.mjs'
+import {recoverParty,support,chosenSupport,prepare} from './opening-recovery.mjs'
 import {openingTactics,fightSeed} from './opening-tactics.mjs'
 import {contract,encounterScale} from './contracts.mjs'
 import {cue} from './cues.mjs'
@@ -40,6 +40,7 @@ export function context(run){
  const benched=run.mastery&&run.prize?.startsWith('+')&&!parties[run.team||0].includes(prize.owner(run.prize.slice(1)))
  const ctx=rules(benched?'':run.prize,run.team||0,!!run.trialII,run.difficulty,run)
  if(run.trialII){const up=ctx.a.up;ctx.a.up=k=>up(k)||!byKey.get(ctx.a.active(k)).starter}
+ if(run.help==='energy')ctx.secondEnergy=true
  if(run.max)run.max.forEach((v,i)=>ctx.a.life[i]=v)
  return ctx
 }
@@ -48,15 +49,19 @@ export function advance(run){
  if(!r?.prize||run.prize)throw Error('Chýba odmena')
  return keeperStart({...run,team:r.team,prize:r.prize,reward:null},nextTeam(r).pool)
 }
-function openAttempt(run,pool){
+function openAttempt(run,pool,help){
  const b=Number(!!run.prize),party=parties[run.team||0].map(i=>pool[i])
- const {life,aid}=support(run.attempt,party,run.difficulty)
- const next={...run,aid,reward:null,max:party.map(limit)}
+ const next={...run,reward:null,max:party.map(limit)}
+ delete next.help
  const {a}=context(next)
+ const {life,aid,card}=help===undefined?support(run.attempt,party,run.difficulty):
+  chosenSupport(party,run.difficulty,help,a.deck.map(a.active))
+ next.aid=aid
+ if(help!==undefined)next.help=structuredClone(help)
  const seed=run.attempt?fightSeed(run.seed,b+1,run.attempt):b?keeperSeed(run.seed):run.seed
  const s={...a.begin(b,seed,life),loan:0}
  if(run.v3)s.combos=newTurn()
- prepare(s,a,aid)
+ prepare(s,a,aid,card)
  return {...next,s,entry:structuredClone(s)}
 }
 function keeperStart(run,pool){
@@ -66,10 +71,23 @@ function keeperStart(run,pool){
  const s={...context(next).a.begin(1,keeperSeed(run.seed),party.map(h=>h.hp)),loan:0}
  return {...next,s,entry:structuredClone(s)}
 }
-export function retryRun(run,pool){
+export function validHelp(run,pool){
+ if(run.help===undefined)return true
+ if(!run.mastery||!run.attempt)return false
+ try{
+  const {help,aid,entry}=run
+  if(aid!==(Array.isArray(help)?'card':help)||entry.e!==(aid==='energy'?5:4))return false
+  if(!['none','energy','hp'].includes(help)&&!(Array.isArray(help)&&help.length===2&&
+    help[0]==='card'&&entry.hand.includes(help[1])))return false
+  if(!pool)return true
+  const expected=openAttempt(run,run.s.b?pool:roster(),help)
+  return JSON.stringify(expected.entry)===JSON.stringify(entry)
+ }catch{return false}
+}
+export function retryRun(run,pool,help){
  if(run.edition==='D5'&&outcome(run.s)==='loss'){
   if(run.s.b&&!Array.isArray(pool))throw Error('Chýba zostava')
-  return openAttempt({...run,attempt:run.attempt+1},run.s.b?pool:roster())
+  return openAttempt({...run,attempt:run.attempt+1},run.s.b?pool:roster(),help)
  }
  return replayEntry(run,pool)
 }
@@ -171,7 +189,10 @@ export function action(ctx,s,k,aim=0){
  const rank=!ending&&!ult&&a.up(k)?2:1, power=id==='!1'?a.allies(s):0
  const bonus=id==='B'&&s.watchTurn===s.turn&&s.atLoan===s.loan?Math.min(5,s.direct||0):0
  const intent=a.intent(s)
- if(ending)ctx.advance(x,[])
+ if(ending){
+  ctx.advance(x,[])
+  if(ctx.secondEnergy&&s.turn===1&&x.turn===2&&!over(x))x.e++
+ }
  else ctx.cast(x,k,aim)
  let combinations
  if(s.combos){

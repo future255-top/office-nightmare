@@ -53,3 +53,13 @@ V súlade s [B10.4](simulations/b8-campaign/B10_OPTIONS.md) je výmena v skúšo
 - `node --test v2/campaign/test-opening.mjs` overuje 3 zmluvy × 108 kombinácií výberu odmeny, trasy a zostavy × 6 volieb na rozdaní 47. Ide o 1 944 technických prípadov, bez merania úspešnosti hráčov. Ďalšie skúšky overujú poškodenie kópie, odmietnutý zápis, oneskorené potvrdenie, opakovanie, remízu a dokončenie druhého boja po výmene s načítaním po každom kroku.
 
 Prepojenie s ovládaním, používateľský test na telefóne a nasadenie ostávajú otvorené. Do schválenia vizuálnej práce nemeníme panel kariet.
+
+## B11.2c · Dobrovoľná pomoc D pre Hydru a Keepera
+
+Podľa [schválenej voľby B9.1](simulations/b8-campaign/DISKUSIA.md) sa v novej ceste D5 po prehre volá `retryChoices(p)` a po zvolení `confirmRetry(storage, p, choice)`. V ponuke sú `'none'`, `'hp'`, `'energy'` a `['card', key]` pre každú vybavenú kartu. Voľba je platná na jediný pokus. Prvý pokus ju neponúkne. Remíza obnoví tú istú voľbu bez ďalšieho bonusu. Hra odhalí nové rozdanie až po zápise. Rovnaké možnosti má [Inbox](B11_INBOX.md) pri výbere trojice na nový pokus.
+
+- Liečenie používa najviac 6, 4 alebo 2 HP podľa obťažnosti. Zranenie stále obmedzuje maximum. Na Hydre so zdravou zostavou preto liečenie nepomôže.
+- Energia pridá bod v prvom aj v druhom ťahu. Bežné ceny a prípadný dlh zostávajú v platnosti. Zvolená karta obsadí jedno z piatich miest úvodnej ruky.
+- Staršie uloženia a pôvodný volajúci bez explicitnej voľby si ponechávajú automatický postup B11.2b. Vydané rozhranie ostáva bez zmien.
+
+[Skúšky](../v2/campaign/test-choice-aid.mjs) preverili 72 volieb pomoci naprieč dvoma bossmi a tromi zmluvami vrátane obnovenia, opätovnej prehry a odmietnutia pomoci. Kontrolujú aj chybný zápis, oneskorené potvrdenie a nevybavenú kartu.
