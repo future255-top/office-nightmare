@@ -16,3 +16,4 @@
 - KS15 · Vstup a bod obnovy `af068e22b119430111c5a46619db154eebef4e7a`. Overené väzby na existujúce vstupy, počty postáv a register všetkých 15 miest súbojov.
 - KS16 · Vstup a bod obnovy `04f85793ec4f39c83ab49697419112946b5e1014`. Všetkých 12 600 rozdelení podpory cez 120 tímov, kontrola náhradnej scény bez vyradených.
 - KS17 · Vstup a bod obnovy `12493efe4a140a17bf8f97bf08f153645ca3e404`. Overené schválené citáty, desať dôsledkov, zákaz priameho potvrdenia náhľadu a 1 024 kombinácií epilógov.
+- KS18 · Vstup a bod obnovy `0ff02ea166e2337b2597de94278e15c8f913fdc8`. Overené štyri ID a názvy proti katalógom profilu 2541c130. Pôvod a Posledný odchádza iba po titulkoch.

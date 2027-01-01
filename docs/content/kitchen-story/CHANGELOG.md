@@ -16,3 +16,4 @@
 - KS15 · Štyri prechody C2 a register prostredí V8 · bridges.mjs, LOCATIONS.md
 - KS16 · Architekt, druhé dvere a podpora D · architect.mjs
 - KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov · ending.mjs
+- KS18 · Odmeny Osobného spisu a dodatočné odomknutie · bonuses.mjs

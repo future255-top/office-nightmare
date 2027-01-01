@@ -16,3 +16,4 @@
 - KS15 · Štyri prechody C2 a register prostredí V8. Nasleduje KS16.
 - KS16 · Architekt, druhé dvere a podpora D. Nasleduje KS17.
 - KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov. Nasleduje KS18.
+- KS18 · Odmeny Osobného spisu a dodatočné odomknutie. Nasleduje KS19.
