@@ -22,3 +22,4 @@
 - KS21 · Mapa učenia a miesta s vysokou záťažou · learning-map.mjs, LEARNING.md
 - KS22 · Kontextový úvod s Hydrou · hydra-guide.mjs
 - KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou · keeper-guide.mjs
+- KS24 · Inbox, odovzdanie slova KS20 a učenie v C2 · inbox-guide.mjs

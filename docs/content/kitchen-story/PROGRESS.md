@@ -22,3 +22,4 @@
 - KS21 · Mapa učenia a miesta s vysokou záťažou. Nasleduje KS22.
 - KS22 · Kontextový úvod s Hydrou. Nasleduje KS23.
 - KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou. Nasleduje KS24.
+- KS24 · Inbox, odovzdanie slova KS20 a učenie v C2. Nasleduje KS25.
