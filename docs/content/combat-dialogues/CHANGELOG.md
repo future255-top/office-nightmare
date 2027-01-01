@@ -13,3 +13,4 @@
 - **BD11** Adaptér confirmedFrame rozlišuje číslo modelu od poradia D4. Vyžaduje potvrdenú dávku aj potvrdený krok, členstvo v boji a skutočný výsledok.
 - **BD12** Porovnávame early s odstupom dva, spaced s odstupom tri a reserve s miestom pre budúce fázy. Cielené skúšky trvajú 3 až 193 ťahov.
 - **BD13** Oddelené použité ID, potvrdené príbehové víťazstvá a jediná spomienka na blok v bezprostrednom opakovaní posledných dvoch bossov. Bez vstupu do AI.
+- **BD14** Nové podmienky pre záchranu, osamotenie, tesný výsledok, stratu kolegu, zvrat, prerazenie štítu, tajné trojice, odvetu a príbehové zásahy. Každý nový variant má pozitívnu aj negatívnu skúšku.

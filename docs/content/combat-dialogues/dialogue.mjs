@@ -1,3 +1,5 @@
+import {secrets} from './adapter.mjs'
+import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
 import {bossLines} from './bosses.mjs'
 import {heroLines} from './heroes.mjs'
@@ -11,7 +13,7 @@ function freeze(x){
  if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}
  return x
 }
-export const catalog=freeze([...bossLines,...heroLines,...pairLines,...storyLines,...architectLines])
+export const catalog=freeze([...bossLines,...heroLines,...pairLines,...storyLines,...architectLines,...contextLines])
 const byId=new Map(catalog.map(x=>[x.id,x]))
 const byEvent=new Map()
 for(const x of catalog){
@@ -72,6 +74,18 @@ function eligible(x,e,ctx){
   const p=pairLines.find(p=>p.first===e.first&&p.last===e.last&&p.combo===e.combo)
   if(!p||x.kind==='pair'&&p.combo!==x.combo)return false
  }
+ if(x.kind==='context'){
+  if(!ctx.timing)return false
+  const who=x.lines[0].speaker
+  if(e.type==='recall')return ctx.recall&&turn===1&&attempt>1
+  if(e.type==='down')return party.includes(e.target)&&!alive.includes(e.target)&&ctx.fallen.includes(e.target)
+  if(e.type==='saved')return e.target===who
+  if(['alone','narrow'].includes(e.type))return alive.length===1&&e.target===who
+  if(e.type==='break')return alive.includes(e.actor)
+  if(e.type==='triple')return e.recipe===x.recipe&&e.actor===who&&secrets[e.recipe-46].every(id=>alive.includes(id))
+  if(e.type==='denied')return e.mechanic===bossLines.find(l=>l.boss===boss&&l.mechanic).mechanic
+  if(e.type==='powerUsed')return mode==='story'&&e.actor===x.hero&&alive.includes(x.hero)&&e.power===x.power&&!ctx.usedPower
+ }
  if(x.kind==='story'){
   if(mode!=='story'||required[boss]!==x.hero||!alive.includes(x.hero))return false
   if(['powerUsed','powerReady'].includes(e.type)&&
@@ -108,6 +122,11 @@ function select(ctx,events){
    const groups=items.filter(Boolean)
    if(groups.length)picks.push({score,groups,event:occurrence})
   }
+  if(!tutorial){
+   const context=pick('context')
+   if(context&&(context.boss?bossLeft:heroLeft)&&
+     (!['denied','secondMiss','interrupted'].includes(e.type)||index(key+'context',5)<2))offer(rank+1,context)
+  }
   if(bossLeft&&heroLeft&&!tutorial){
    const story=pick('story')
    if(story&&(['powerUsed','flaw','phase','defeated'].includes(e.type)||index(key+'story',3)===0))
@@ -136,6 +155,7 @@ export function startDialogue(options,history=[]){
  check(Array.isArray(history)&&history.length<=memoryMax&&unique(history)&&history.every(x=>byId.has(x)))
  const config={boss,party:[...party],seed,attempt,mode,tutorial,battleId}
  if(options.timing!==undefined){check(strategies.includes(options.timing));config.timing=options.timing}
+ if(options.recall===true)config.recall=true
  const initial=[...history]
  let s={phase:1,turn:0,seq:0,last:-2,bossCount:0,heroCount:0,alive:[...party],spoken:[],used:[],
   memory:[...history],usedPower:false,ended:false}
@@ -154,7 +174,7 @@ export function startDialogue(options,history=[]){
   const changed=phase>s.phase
   const active=outcome==='active'
   const allowed=active?events.filter(e=>e.type!=='defeated'):outcome==='win'?[{type:'defeated'},...events.filter(e=>e.type==='narrow')]:[]
-  const ctx={...config,...s,turn,phase,alive,changed}
+  const ctx={...config,...s,turn,phase,alive,changed,fallen:s.alive.filter(id=>!alive.includes(id))}
   const window=blocked?null:config.timing?windowFor(ctx,allowed):turn-s.last>=2?allowed:null
   const choice=window?select(ctx,window):null
   const next={...s,turn,phase,seq,alive:[...alive],ended:!active}

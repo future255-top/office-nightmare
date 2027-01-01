@@ -13,3 +13,4 @@
 - **BD11** Potvrdené udalosti D5 · 20 testov prešlo.
 - **BD12** Tri stratégie časovania · 22 testov prešlo.
 - **BD13** Pamäť pokusu a kampane · 24 testov prešlo.
+- **BD14** 204 kontextových replík · 25 testov prešlo.

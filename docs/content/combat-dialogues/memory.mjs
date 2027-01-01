@@ -20,7 +20,7 @@ export function liveDialogue(options,prior){
  const memory=structuredClone(initial)
  const previous=initial.last
  const recall=previous?.boss===boss&&previous.attempt+1===attempt&&previous.battleId!==battleId
- const engine=startDialogue({...options,timing:options.timing??'reserve'},initial.texts)
+ const engine=startDialogue({...options,recall:!!(recall&&previous.blocked),timing:options.timing??'reserve'},initial.texts)
  let seq=0,blocked=false
  function advance(input){
   const frame=structuredClone(input)

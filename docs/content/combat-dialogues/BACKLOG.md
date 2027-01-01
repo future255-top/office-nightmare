@@ -13,3 +13,4 @@
 - [x] **BD11** Potvrdené udalosti D5
 - [x] **BD12** Tri stratégie časovania
 - [x] **BD13** Pamäť pokusu a kampane
+- [x] **BD14** 204 kontextových replík

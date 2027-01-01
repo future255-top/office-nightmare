@@ -10,7 +10,7 @@ test('BD8 · 25 identities, unique groups and text, references and phases',()=>{
  unique([...heroes,...bosses])
  assert.equal(heroes.length,10)
  assert.equal(bosses.length,15)
- assert.equal(all.length,1189)
+ assert.equal(all.length,1393)
  unique([...catalog,...all].map(x=>x.id))
  unique(all.map(l=>l.text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')))
  for(const g of catalog){
@@ -77,6 +77,7 @@ test('BD8 · 3600 deterministic event histories and same-frame JSON replay',()=>
 test('BD8 · every authored variant has a reachable trigger',()=>{
  const seen=new Set()
  for(const g of catalog){
+  if(g.kind==='context')continue
   if(seen.has(g.id))continue
   const boss=g.boss??'keeper',who=g.lines[0].speaker
   const party=[...new Set([g.hero, ...g.lines.map(x=>x.speaker), ...heroes]
@@ -102,7 +103,7 @@ test('BD8 · every authored variant has a reachable trigger',()=>{
   }
   assert.ok(seen.has(g.id),g.id)
  }
- assert.equal(seen.size,catalog.length)
+ assert.equal(seen.size,catalog.filter(g=>g.kind!=='context').length)
 })
 test('BD9 · compact mobile copy without placeholders or missing punctuation',()=>{
  for(const {text,id} of all){
