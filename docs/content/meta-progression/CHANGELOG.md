@@ -18,3 +18,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP14 · Tri kampane, úplný snapshot a porovnanie s v21
 - [x] MP15 · Atómový zápis a ochrana potvrdených akcií
 - [x] MP16 · Náhľad straty a potvrdená obnova bezpečného bodu
+- [x] MP17 · Štyri rozsahy záloh, validácia a čítanie v21

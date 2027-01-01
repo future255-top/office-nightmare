@@ -18,3 +18,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP14 · Tri kampane, úplný snapshot a porovnanie s v21
 - [x] MP15 · Atómový zápis a ochrana potvrdených akcií
 - [x] MP16 · Náhľad straty a potvrdená obnova bezpečného bodu
+- [x] MP17 · Štyri rozsahy záloh, validácia a čítanie v21

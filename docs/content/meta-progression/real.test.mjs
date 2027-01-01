@@ -47,3 +47,21 @@ test('MP15 · v21 confirmed card, only one debit after lost acknowledgement',asy
  assert.ok((await submit(db,c,play,codecs)).duplicate)
  assert.equal(calls,1)
 })
+import {inspectV21} from './legacy.mjs'
+test('MP17 · original v21 primary, mirror, safe and unknown version',()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}
+ const p=opening()
+ assert.ok(Path.writeSave(storage,p))
+ const original=JSON.stringify(p)
+ for(const key of [Path.checkpoint,Path.checkpoint+':backup',Path.safeCheckpoint]){
+   const before=[...map]
+   const x=inspectV21(Path,storage)
+   assert.equal(x.source.run.s.rng,p.run.s.rng)
+   assert.equal(x.phase,'hydra')
+   assert.deepEqual([...map],before)
+   map.set(key,'broken')
+ }
+ assert.throws(()=>inspectV21(Path,storage))
+ map.set(Path.checkpoint,original.replace('"v":21','"v":22'))
+ assert.throws(()=>inspectV21(Path,storage))
+})

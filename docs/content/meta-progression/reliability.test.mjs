@@ -85,3 +85,24 @@ test('MP16 · explicit rollback, stale plan, shared profile and claims',async()=
  assert.deepEqual(after.profile,before.profile)
  await assert.rejects(submit(db,{...cmd('again',3,'reward'),claim:'dashboard'},tick,codecs),/CLAIMED/)
 })
+import {pack,unpack,importInto,digest,limitBytes} from './transfer.mjs'
+test('MP17 · four scopes, size, bad schema, bad HP, original protected',async()=>{
+ const root=install(install(base(),2,initial('two')),3,initial('three'))
+ for(const scope of ['slot','campaigns','profile','full']){
+   const got=unpack(empty(),pack(root,scope,2))
+   assert.equal(got.slots.filter(Boolean).length,scope==='slot'?1:scope==='profile'?0:3)
+   if(['full','profile'].includes(scope))assert.deepEqual(got.profile,root.profile)
+ }
+ const db=memory(root)
+ const text=pack(root)
+ for(const alter of [d=>d.version++,d=>d.rows[0].value.current.health.ember.hp=200,
+   d=>d.rows[0].value.current.route[0]='x',d=>d.rows[2].slot=1,d=>d.rows[0].value.current.owned['chrono-rez'].tier='IV']){
+   const {data}=JSON.parse(text)
+   alter(data)
+   await assert.rejects(importInto(db,0,JSON.stringify({data,check:digest(JSON.stringify(data))})))
+ }
+ for(const bad of ['{',text.replace('chronos','bogus'),' '.repeat(limitBytes+1),'{"constructor":true}'])
+   await assert.rejects(importInto(db,0,bad))
+ assert.deepEqual(await db.read(),root)
+ assert.equal((await importInto(db,0,text)).revision,1)
+})

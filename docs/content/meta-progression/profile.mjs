@@ -110,6 +110,20 @@ function resultEntry(p,e){
 function mutate(p,e){
  const v=p.metrics
  switch(e.type){
+ case 'attach':{
+   check([1,2,3].includes(e.slot)&&validID(e.run)&&count(e.stage)&&e.stage<=15&&
+     difficulties.includes(e.lowest)&&difficulties.indexOf(e.lowest)<=difficulties.indexOf(e.difficulty))
+   const old=p.runs.find(x=>x.id===e.run)
+   check(!old||p.slots[e.slot-1]===e.run)
+   if(!old)p.runs.push({id:e.run,stage:e.stage,difficulty:e.difficulty,lowest:difficulties.indexOf(e.lowest)})
+   else{
+     old.stage=Math.max(old.stage,e.stage)
+     old.difficulty=e.difficulty
+     if(difficulties.indexOf(e.lowest)<old.lowest)old.lowest=difficulties.indexOf(e.lowest)
+   }
+   p.slots[e.slot-1]=e.run
+   break
+ }
  case 'start':
    check([1,2,3].includes(e.slot)&&validID(e.run)&&!p.runs.some(x=>x.id===e.run)&&difficulties.includes(e.difficulty))
    p.slots[e.slot-1]=e.run
@@ -168,7 +182,7 @@ function mutate(p,e){
  default:throw Error('Neznáma udalosť')
  }
 }
-const campaign=['start','ending','difficulty','kitchen']
+const campaign=['attach','start','ending','difficulty','kitchen']
 function identity(e){
  check(typeof e.key==='string'&&/^[A-Za-z0-9_/-]{1,160}$/.test(e.key)&&[...modes,'menu'].includes(e.mode))
  if(campaign.includes(e.type))check(e.mode==='campaign')

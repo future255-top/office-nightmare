@@ -18,3 +18,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP14 · Tri kampane, úplný snapshot a porovnanie s v21
 - [x] MP15 · Atómový zápis a ochrana potvrdených akcií
 - [x] MP16 · Náhľad straty a potvrdená obnova bezpečného bodu
+- [x] MP17 · Štyri rozsahy záloh, validácia a čítanie v21
