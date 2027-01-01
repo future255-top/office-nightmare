@@ -105,3 +105,23 @@ test('Desať odlišných rozhodnutí, opráv a záverov',()=>{
  }
  for(const a of arcs)assert.equal(a.chapters[3],a.ending)
 })
+import {notebook} from './clues4.mjs'
+import {chapters} from './campaign.mjs'
+import {testimony} from './architect.mjs'
+import {lastError,monday} from './ending.mjs'
+test('Architektova minulosť až pri vlastnom stole, archív až po titulkoch',()=>{
+ const s={stage:15,seen:[]}
+ for(const chapter of chapters.slice(0,14)){
+  assert.equal(notebook(s).length,chapter.stage-1)
+  s.seen.push(chapter.win.id)
+  assert.doesNotMatch(JSON.stringify(notebook(s)),/vlastný stôl|ráno prizná|nočnej služby/)
+ }
+ const profile={credits:true,scenes:['ORIGIN'],documents:Array.from({length:15},(_,i)=>'DOC-'+String(i+1).padStart(2,'0'))}
+ s.seen.push(testimony.id)
+ assert.equal(notebook(s).length,15)
+ s.seen.push(lastError.id,monday.id)
+ assert.equal(notebook(s,profile).at(-1).id,'Morning')
+ assert.equal(notebook({...s,credits:true},profile).at(-1).id,'Origin')
+ s.seen.shift()
+ assert.deepEqual(notebook(s,profile),[])
+})

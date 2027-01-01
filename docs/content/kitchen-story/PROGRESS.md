@@ -40,3 +40,4 @@
 - KS39 · Prítomnosť a znalosť udalostí na siedmich trasách. Nasleduje KS40.
 - KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov. Nasleduje KS41.
 - KS41 · Odlišné osobné rozhodnutia a väzby na epilógy. Nasleduje KS42.
+- KS42 · Postupné odhaľovanie Architektovej minulosti. Nasleduje KS43.

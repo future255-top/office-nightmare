@@ -21,3 +21,6 @@ V presence4.mjs rozhodujú skutočné zdravotné príznaky. Bez potvrdenia spolo
 Matica relations4.mjs má 45 vzťahov. Z pôvodných rozhovorov sa dalo doložiť 35 dvojíc vrátane trojrozhovorov. Nových desať výmen viaže postavy na spoločné pracovné návyky. Vstupujú do rovnakého limitu dvoch rozhovorov. Pôvodný výber zostáva reprodukovateľný.
 
 V arcs4.mjs má každá postava vlastný konflikt, opravu aj následok odmietnutia voľby. Oracle sa namiesto ďalšieho ospravedlnenia spýta na obed, Volt pomenuje zbytočný hovor, Nexus si vyberie stoličku pri soli. Tým sa jej posledný rozhovor spojí s epilógom. Záznam prínosu k rozhodnutiu je autorská interpretácia vrátane motívov z náhľadu. Nespúšťa ďalšie povinné repliky.
+## Architekt
+
+Texty v clues4.mjs sú voliteľný zápisník, bez ďalšej scény. Zápisy 1–3 ukazujú omyl pri dverách z dvoch uhlov. V 4–7 prevládne ochrana za cenu slobody. V 8–11 sú už viditeľné rozpory v dátumoch, počtoch a origináloch. V 12–14 sa ukáže monopol na kontrolu a vopred napísaný rozsudok. Až v 15. kapitole pri stole zaznie osobná spomienka na návrat z práce. Po siedmom rovnakom výsledku opakuje obvinenie. Záver má jedinú potvrdenú cestu. Pondelková oprava výkazu sa zaobíde bez dôkazu o skutočnosti sna. Samostatný bonus až po titulkoch vysvetľuje pôvodný podpis. Ani plný profil nepridá spomienky do rozbehnutého úvodu.

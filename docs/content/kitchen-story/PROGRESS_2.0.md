@@ -40,3 +40,4 @@
 - KS39 · Vstup a bod obnovy `6fb6a8bd144461cd1821e85a603d85c84ac7bdce`. 105 vstupov do kapitol, 28 kuchyniek a 2 100 zmien zdravotných príznakov. Znalosť stránky a zásahu vyžaduje potvrdenie.
 - KS40 · Vstup a bod obnovy `9199eb0314b0934d7b393166c0a8133c34232b26`. Overená dostupnosť každého nového rozhovoru, obnova, zachovaný limit dvoch aj pôvodné výbery.
 - KS41 · Vstup a bod obnovy `674ffd2bd14f825c9e993109bf724c7b95a530fd`. Desať oblúkov, štyridsať kapitol a 1 024 zostáv epilógov.
+- KS42 · Vstup a bod obnovy `a414cbd6e09e8654df3152c973a118ef3f1cd550`. Pätnásť postupných záznamov, hranica výpovede, konca a bonusu, žiadny preskok pri chýbajúcom dôkaze.
