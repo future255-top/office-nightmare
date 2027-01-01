@@ -15,3 +15,4 @@
 - **BD13** Oddelené použité ID, potvrdené príbehové víťazstvá a jediná spomienka na blok v bezprostrednom opakovaní posledných dvoch bossov. Bez vstupu do AI.
 - **BD14** Nové podmienky pre záchranu, osamotenie, tesný výsledok, stratu kolegu, zvrat, prerazenie štítu, tajné trojice, odvetu a príbehové zásahy. Každý nový variant má pozitívnu aj negatívnu skúšku.
 - **BD15** Vzťahové poznámky sú návrhy réžie bez zmeny príbehu. Miera humoru riadi výber. Ohrozenie, záchrana, strata kolegu a výučba majú prednosť pred vtipom.
+- **BD16** 336 kampaní, 5 817 párov bojov a 253 395 pozorovaných krokov na stranu. Bez rozdielu v zaznamenanom stave. Diagnostický beh so 193 ťahmi zvlášť. Pozri D5.md a STATISTICS.md.

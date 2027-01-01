@@ -15,3 +15,4 @@
 - **BD13** Pamäť pokusu a kampane · 24 testov prešlo.
 - **BD14** 204 kontextových replík · 25 testov prešlo.
 - **BD15** Vzťahy všetkých 45 dvojíc · 26 testov prešlo.
+- **BD16** Párový test kampaní D5 a extrémov B10 · 27 testov prešlo.

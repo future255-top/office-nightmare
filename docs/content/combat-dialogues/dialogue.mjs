@@ -137,7 +137,7 @@ function select(ctx,events){
    const pair=pick('pair')
    const relation=relationships.find(x=>x.combo===pair?.combo)
    if(pair&&(!ctx.timing?index(key+'pair',5)===0:
-     allowPair(ctx,events,pair)&&index(key+'pair',10)<relation.humour))offer(rank+1,pair)
+     allowPair(ctx,events,pair)&&index(key+'pair',10)<relation.humour))offer(ctx.timing==='reserve'?90:rank+1,pair)
   }
   let b,h
   if(bossLeft){
@@ -148,6 +148,11 @@ function select(ctx,events){
    else b=special&&(!base||index(key+'special',3)!==0)?special:base
   }
   if(heroLeft)h=pick('hero')
+  // The hero who actually landed this hit may answer the boss's reaction.
+  if(ctx.timing==='reserve'&&b&&!h&&heroLeft&&!heroCount&&turn>=3&&['heavy','firstHit'].includes(e.type)){
+   const hit=events.find(t=>t.type==='hit'&&t.actor===e.actor&&t.amount===e.amount)
+   if(hit&&!used.includes('hit'))h=choose(byEvent.get('hit').filter(x=>eligible(x,hit,ctx)),memory,key+'reply')
+  }
   if(b||h)offer(rank,b,h)
  }
  return picks.sort((a,b)=>b.score-a.score)[0]
@@ -189,7 +194,7 @@ export function startDialogue(options,history=[]){
   let output=[]
   if(choice){
    next.last=turn
-   next.used=[...s.used,choice.event]
+   next.used=[...new Set([...s.used,choice.event,...choice.groups.filter(g=>g.event==='hit').map(g=>g.event)])]
    next.memory=[...s.memory]
    output=choice.groups.flatMap(x=>{
     next.memory=next.memory.filter(id=>slot(byId.get(id))!==slot(x))

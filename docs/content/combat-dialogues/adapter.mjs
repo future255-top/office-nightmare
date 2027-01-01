@@ -41,7 +41,7 @@ export function confirmedFrame(config,packet){
  }
  if(outcome!=='active'){add(outcome);return common}
  if(turn===1&&seq===1)add(attempt>1?'retry':'open')
- if(phase>1)add('phase') // selector requires an actual transition
+ if(phase>(packet.previousPhase??1))add('phase')
  if(boss==='hydra'&&turn===4)add('cycle')
  for(const s of steps){
   const {before:a,after:b,actor,forces,blocked}=s
@@ -50,7 +50,7 @@ export function confirmedFrame(config,packet){
   for(const id of lost)add('down',{target:id})
   if(lost.length&&living.length===1&&now.length===1)add('alone',{target:living[0]})
   if(s.saved&&was.includes(s.saved)&&living.includes(s.saved)&&now.includes(s.saved))add('saved',{target:s.saved})
-  if(a.ward>0&&b.ward===0&&byHero&&s.action==='card')add('break',{actor})
+  if(a.ward>0&&b.ward===0&&byHero&&['card','ultimate'].includes(s.action))add('break',{actor})
   if(byHero){
    if(s.action==='ultimate')add('ultimate',{actor})
    if(damage>0){
@@ -85,7 +85,7 @@ export function confirmedFrame(config,packet){
    if(phase===2&&s.secondMiss)add('secondMiss')
   }
   if(a.boss>.2*a.maxBoss&&b.boss<=.2*b.maxBoss)add('critical')
-  if(health(a)<a.boss/a.maxBoss&&duration>b.boss/b.maxBoss&&duration<=.35&&damage>0)add('turnaround')
+  if(health(a)<a.boss/a.maxBoss&&health(b)>b.boss/b.maxBoss&&duration>end.boss/end.maxBoss&&duration<=.35&&damage>0)add('turnaround')
   for(const [i,t] of b.team.entries())if(living.includes(t.id)&&a.team[i].hp>t.max*.2&&t.hp<=t.max*.2){
    add('criticalHero',{target:t.id})
    add('danger',{target:t.id})
