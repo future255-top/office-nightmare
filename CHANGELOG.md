@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.2a · Správanie Hydry a Keepera
+
+[Obmeny a ohlásenie útokov](docs/B11_CONTRACTS.md) · 6 testov vrátane 512 porovnaní na každú obmenu, 8 testov zmlúv a pôvodná kampaň s ukladaním prešli. Ďalej regenerácia a pomoc. Záloha `backup/v2-before-b112a-ff5d6e79`.
+
 ## 2027-01-01 · B11.1 · Zmluvy v engine
 
 [HP a sila útokov](docs/B11_CONTRACTS.md) · Hydra a Keeper v existujúcom engine, osem nových testov a pôvodné kontroly kampane aj ukladania prešli. Bez UI a nasadenia. Záloha `backup/v2-before-b111-4ddb12b0`.

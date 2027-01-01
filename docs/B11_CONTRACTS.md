@@ -23,3 +23,13 @@ node v2/campaign/test-saves.mjs
 ```
 
 Toto je prenos dvoch parametrov do existujúceho enginu. Modely útokov a pomoci po prehre, nové kombinácie, rozšírený výber hrdinov, 13 ďalších bossov a prepojenie so skutočnou kuchynkou zostávajú v ďalších blokoch. Čas a úspešnosť z B10.2 nie sú predikciou tohto čiastkového klienta.
+
+## B11.2a · Obmeny útokov a cielenie
+
+Vývojová cesta sa zapína cez `fresh(undefined, 'Pracovný deň', 'D5')` s ľubovoľnou z troch zmlúv. Bez tretieho argumentu zostávajú v21 a B11.1 reprodukovateľné. Volanie zatiaľ nepatrí do verejného menu.
+
+Pri C2 majú prvé dva súboje strop rastu tlaku 0. Nadčasy ho v tejto časti nemenia. Keeperovi sa pred prepočtom sily zmluvy odráta 1 bod zo zásahu. Fáza sa uzamyká pri avíze. Rozhodnutie závisí od čísla kampanového rozdania, súboja, pokusu a ťahu. Nepoužíva generátor balíčka. Žiadny z prvých dvoch bossov sa neučí.
+
+- Hydra od štvrtého ťahu môže pri prvom útoku cyklu stratiť 5 HP za úplné vykrytie obmeny 1a. Pravdepodobnosť obmeny je 55 % počas Pracovného dňa.
+- Keeper pri vhodnom cieli občas zmení avízo, po zmene musí ďalší ťah vynechať presmerovanie. Druhá fáza môže pri druhom útoku cyklu s aspoň dvoma žijúcimi hrdinami ponúknuť obmenu 2a. Základná šanca po zmiernení je 28 %. Po troch kartách klesne sila z 12 na 6 ešte pred úľavou a prepočtom. Požičaný čas sa počíta, ulti nie. Aj pri minutí energie ostane jeden cieľ.
+- `node --test v2/campaign/test-tactics.mjs` porovnáva 512 vstupov oboch obmien a prvého cielenia s modelmi simulátora na Pracovnom dni. Overuje tiež následky útokov a priechod po Keepera so všetkými zmluvami. Nejde o porovnanie úspešnosti celej kampane.

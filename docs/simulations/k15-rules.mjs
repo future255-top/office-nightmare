@@ -62,6 +62,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    s.attended=0
    s.signer=indices(s).sort((i,j)=>s.life[j]-s.life[i])[0]
   }
+  scale?.tactics?.announce(s,life)
   s.startLife=sum(s.life)
   if(s.crystal&&alive(s,0))s.sh[a]+=boost
   s.remembered=s.crystal&&alive(s,0);s.crystal=false
@@ -142,6 +143,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
     special==='signature'&&s.signer===i?delta:0
    forces[i]=Math.max(0,n+adjustment)
   }
+  if(scale?.tactics)return scale.tactics.intent(s,{target:targets,force:n,forces,fortify,special},s.weak?(up('w')?4:3):0)
   if(scale)return {target:targets,force:scale.strike(n),forces:forces.map(scale.strike),fortify,special}
   return {target:targets,force:n,forces,fortify,special}
  }
@@ -169,6 +171,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
    if(s.echo)echo=4*blocks
    if(s.reflect)reflected=Math.min(8,Math.floor(absorbed/2))
    hit(s,echo+reflected)
+   scale?.tactics?.settle(s,blocks)
   }
   return {tick,echo,reflected,target,force,fortify,forces,special}
  }

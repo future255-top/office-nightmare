@@ -1,4 +1,5 @@
-import {encounterScale} from './contracts.mjs'
+import {openingTactics} from './opening-tactics.mjs'
+import {contract,encounterScale} from './contracts.mjs'
 import {cue} from './cues.mjs'
 import {parties,over} from '../../docs/simulations/k15-rules.mjs'
 // One ruleset for practice, real turns and the next fight. No animation touches a save.
@@ -20,15 +21,18 @@ export const names=heroes.map(x=>x.name)
 const initial=[0,1,2]
 const settings={echoCap:5,serumShift:1,bashBonus:3,aimCover:true,
  emberReaction(a,s,i,j){if(a.intent(s).target.length<2)return false;s.sh[j]+=4;return true}}
-export function rules(prize='',team=0,trialII=false,difficulty){
- return game(team,team||prize?'normal':'hydra',prize,trialII,light,{...settings,scale:encounterScale(difficulty)})
+export function rules(prize='',team=0,trialII=false,difficulty,run){
+ const scale=encounterScale(difficulty)
+ if(run?.edition==='D5')scale.tactics=openingTactics(run.seed,contract(difficulty),run.attempt)
+ return game(team,team||prize?'normal':'hydra',prize,trialII,light,{...settings,scale})
 }
-export function dealt(seed=9485,rescue=null,difficulty){
- const ctx=rules('',0,false,difficulty)
- return {...(difficulty===undefined?{}:{difficulty}),seed,rescue,prize:'',s:ctx.begin(seed),reward:null}
+export function dealt(seed=9485,rescue=null,difficulty,edition){
+ const run={...(difficulty===undefined?{}:{difficulty}),seed,rescue,prize:'',reward:null}
+ if(edition==='D5')Object.assign(run,{edition,attempt:0})
+ return {...run,s:context(run).begin(seed)}
 }
 export function context(run){
- const ctx=rules(run.prize,run.team||0,!!run.trialII,run.difficulty)
+ const ctx=rules(run.prize,run.team||0,!!run.trialII,run.difficulty,run)
  if(run.trialII){const up=ctx.a.up;ctx.a.up=k=>up(k)||!byKey.get(ctx.a.active(k)).starter}
  if(run.max)run.max.forEach((v,i)=>ctx.a.life[i]=v)
  return ctx
@@ -45,7 +49,7 @@ function keeperStart(run,pool){
  return {...next,s,entry:structuredClone(s)}
 }
 export function retryRun(run,pool){
- if(!run.s.b)return dealt(run.seed,run.rescue,run.difficulty)
+ if(!run.s.b)return dealt(run.seed,run.rescue,run.difficulty,run.edition)
  const e=run.entry
  if(e?.b===1&&e.turn===1&&Number.isInteger(e.boss)&&e.boss>0&&
   [e.life,e.hand,e.pile,e.discard,e.sh,e.fire].every(Array.isArray)&&

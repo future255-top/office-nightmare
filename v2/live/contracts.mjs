@@ -1,9 +1,9 @@
 // Canonical names match C2. Only explicit campaigns opt in. Percentages
 // are integers so each target is rounded once, before shield absorption.
 const table=Object.freeze([
- Object.freeze({name:'Home Office',hp:90,force:85}),
- Object.freeze({name:'Pracovný deň',hp:100,force:100}),
- Object.freeze({name:'Nadčasy',hp:103,force:105})
+ Object.freeze({name:'Home Office',hp:90,force:85,rate:.8,redirect:.8}),
+ Object.freeze({name:'Pracovný deň',hp:100,force:100,rate:1,redirect:1}),
+ Object.freeze({name:'Nadčasy',hp:103,force:105,rate:1.15,redirect:1})
 ])
 export const contracts=Object.freeze(table.map(x=>x.name))
 export const known=name=>contracts.includes(name)

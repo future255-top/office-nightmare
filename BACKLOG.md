@@ -385,7 +385,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [HP a sila útokov](docs/B11_CONTRACTS.md) · Hydra a Keeper v existujúcom engine, osem nových testov a pôvodné kontroly kampane aj ukladania prešli. Bez UI a nasadenia. Záloha `backup/v2-before-b111-4ddb12b0`.
 
 - [x] **B11.1** Preniesť do enginu zmluvy a výpočet HP a sily útokov pre Hydru a Keepera. Bez zmeny vizuálu.
-- [ ] **B11.2** Porovnať prechod Hydra → Keeper s D5, preniesť pomoc po prehre, regeneráciu, tempo a obmeny útokov.
+[Obmeny a ohlásenie útokov](docs/B11_CONTRACTS.md) · 6 testov vrátane 512 porovnaní na každú obmenu, 8 testov zmlúv a pôvodná kampaň s ukladaním prešli. Ďalej regenerácia a pomoc. Záloha `backup/v2-before-b112a-ff5d6e79`.
+
+- [x] **B11.2a** Obmeny, slabšie útoky Keepera a presmerovanie v engine.
+- [ ] **B11.2b** Porovnať prechod Hydra → Keeper s D5, regeneráciu a pomoc pri opakovaní.
 - [ ] **B11.3** Pred sprístupnením výmeny karty otestovať dobrovoľnú voľbu v súkromnom teste. Pokračovať prepojením s treťou bitkou a prvou kuchynkou.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
