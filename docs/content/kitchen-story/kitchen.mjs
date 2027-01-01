@@ -55,7 +55,22 @@ function intake(s,c,v) {
     requireThat(!old||old.tier.length<=tier.length&&(old.tier!=='III'||old.branch===branch))
     s.owned[id]=tier==='III'?{tier,branch}:{tier}
   }
+  if(c.gear){
+    for(const h of s.present){
+      requireThat(validTeam(c.gear[h],cards[h].filter(id=>s.owned[id])),'Invalid B11 gear')
+      s.equipped[h]=[...c.gear[h]]
+    }
+  }
   if(v.win<9) return
+  // B11.5 already settled the reserve. Mirror it once without a second selection.
+  if(c.settledReserve){
+    const {hero,id}=c.settledReserve
+    requireThat(s.present.includes(hero)&&!c.team.includes(hero)&&cards[hero].slice(0,3).includes(id)&&
+      s.owned[id]?.tier==='II'&&c.updates?.[id]?.tier==='II'&&!s.bonuses.some(b=>b.win===v.win),'B11 reserve')
+    s.bonuses.push({win:v.win,hero,id})
+    emit(s,'reserve',v.win,{hero,id,tier:'II'})
+    return
+  }
   // D2: eligible outside the victorious trio, irrespective of later line-up edits.
   const pool=cast.filter(h=>!c.team.includes(h)).flatMap(h=>
     cards[h].slice(0,3).filter(id=>s.owned[id].tier==='I').map(id=>({hero:h,id})))

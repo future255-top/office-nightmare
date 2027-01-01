@@ -41,3 +41,4 @@
 - [x] KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov
 - [x] KS41 · Odlišné osobné rozhodnutia a väzby na epilógy
 - [x] KS42 · Postupné odhaľovanie Architektovej minulosti
+- [x] KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37

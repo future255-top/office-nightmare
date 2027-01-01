@@ -41,3 +41,4 @@
 - KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov · relations4.mjs, kitchen.mjs, continuation.test.mjs
 - KS41 · Odlišné osobné rozhodnutia a väzby na epilógy · arcs4.mjs, stories.mjs, continuation.test.mjs, STORY_AUDIT_4.md, story.test.mjs
 - KS42 · Postupné odhaľovanie Architektovej minulosti · clues4.mjs, continuation.test.mjs, STORY_AUDIT_4.md
+- KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37 · FIRST_KITCHEN_4.md, kitchen.mjs, kitchen4.mjs, verify-kitchen4.mjs
