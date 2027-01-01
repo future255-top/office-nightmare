@@ -65,3 +65,98 @@ test('MP17 · original v21 primary, mirror, safe and unknown version',()=>{
  map.set(Path.checkpoint,original.replace('"v":21','"v":22'))
  assert.throws(()=>inspectV21(Path,storage))
 })
+import * as K from './.inputs/ks/kitchen.mjs'
+import {campaign} from './.inputs/engine/docs/simulations/b8-campaign/campaign15.mjs'
+import {ks9,kitchenStep} from './ks9.mjs'
+import {delivery,drain} from './delivery.mjs'
+import {preview,restorePoint} from './recovery.mjs'
+import {heroes} from './catalog.mjs'
+import {bossAt,unlockCards} from './campaign.mjs'
+import {defaultDeck} from './archive.mjs'
+import {fullHP} from './battle.mjs'
+import {documents} from './documents.mjs'
+import {unpack,pack} from './transfer.mjs'
+
+const route=heroes.slice(3).map(h=>h.id)
+function b10(){
+ return campaign(40001,'elixir',false,'none',.75,{mode:'C2',trial:'D',light:true,fast:true,live:true,
+   rewards:true,d2:true,d3:true,relief:1,master:'mixed',d4:{policy:'steady',powers:true,shield:12,sweep:false}})
+}
+test('MP19 · real B10 → KS9, 4 visits, all attachments and resume',async()=>{
+ const trace=b10()
+ assert.ok(trace.won&&trace.rows.every(r=>!r.limit))
+ const db=memory(install(empty(),1,fresh('ks','Pracovný deň',route)))
+ const wins=Object.fromEntries(heroes.map(h=>[h.id,0]))
+ const sequence=[]
+ let serial=0
+ const command=async()=>({run:'ks',slot:1,id:'ks'+ ++serial,time:serial,confirmed:true,expected:(await db.read()).revision})
+ const state=async()=>K.restore((await db.read()).slots[0].current.kitchen)
+ const act=async(type,attrs={})=>{
+   const c=await command(),action={type,...attrs}
+   const x=await kitchenStep(db,c,action,K)
+   if(type==='difficulty'||type==='document')assert.ok((await kitchenStep(db,c,action,K)).duplicate)
+   await drain(db,1,'ks')
+   return x.output
+ }
+ for(const r of trace.rows.filter(r=>r.win)){
+   const {stage,team}=r
+   const c=await command()
+   for(const id of team)wins[id]++
+   // B10 gives outcomes, teams, turns and final HP only. The additional profile
+   // inputs here are fixtures, never infer achievement eligibility from this log.
+   await submit(db,{...c,kind:'result'},s=>{
+     s.chapter=stage
+     s.team=team
+     s.rescued=route.slice(0,stage)
+     for(const id of s.rescued)unlockCards(s.owned,s.equipped,id)
+     r.life.forEach((hp,i)=>Object.assign(s.health[team[i]],{hp,down:hp===0}))
+     const setup={boss:bossAt(stage),team,deck:defaultDeck(team),difficulty:s.difficulty}
+     const result={outcome:'win',hp:r.life,start:fullHP(team),turns:r.turns,energy:Array(r.turns).fill(5),
+       plays:[],ults:[],combos:[],finish:'other',breaks:[],healing:0,penalties:0}
+     return {state:s,events:[{type:'battle',slot:1,run:'ks',attempt:c.id,mode:'campaign',key:c.id,setup,result}]}
+   },ks9(K))
+   await drain(db,1,'ks')
+   if(stage>=8&&stage<=10)sequence.push(bossAt(stage))
+   if(stage>12||stage%3)continue
+   const visit=stage/3
+   await act('enter',{team,win:stage,rescued:route.slice(0,stage),wins:{...wins},salt:7})
+   if(stage===9)sequence.push('kitchen')
+   await act('skip')
+   await act('talk',{id:K.view(await state()).talks[0].id})
+   await act('dismiss')
+   await act('chapter',{id:K.nextChapter(await state(),'chronos').id})
+   await act('next')
+   const midway=await state()
+   assert.ok(midway.active)
+   const recovered=unpack(empty(),pack(await db.read()),ks9(K))
+   assert.deepEqual(K.restore(recovered.slots[0].current.kitchen),midway)
+   await act('pause')
+   await act('chapter',{id:midway.active})
+   assert.deepEqual((await state()).cursor,midway.cursor)
+   while((await state()).active)await act('next')
+   for(const d of documents.filter(x=>x.kitchen?.visit===visit)){
+     const {object}=d.kitchen
+     await act('inspect',{object})
+     await act('document',{object})
+     assert.deepEqual(await act('document',{object}),[])
+   }
+   const value='Home Office'
+   await act('difficulty',{value})
+   assert.deepEqual(await act('difficulty',{value}),[])
+   await act('difficulty',{value:'Pracovný deň'})
+   if(stage>=9)await act('team',{team:trace.rows.find(x=>x.stage===stage+1).team})
+   await act('leave')
+ }
+ assert.deepEqual(sequence,['Firewall','auditor','kitchen','KPI'])
+ const root=await db.read()
+ assert.equal(root.profile.documents.length,12)
+ assert.equal(root.profile.log.filter(e=>e.type==='difficulty').length,8)
+ assert.equal(root.profile.runs[0].lowest,0)
+ assert.deepEqual((await state()).notes,['chronos'])
+ assert.equal((await state()).bonuses.length,2)
+ const plan=preview(root,1,'kitchen',ks9(K))
+ await restorePoint(db,plan,{confirm:true,id:'reopen',time:999},ks9(K))
+ assert.equal((await state()).phase,'room')
+ assert.equal((await state()).bonuses.length,2)
+ assert.deepEqual((await db.read()).profile,root.profile)
+})

@@ -20,3 +20,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP16 · Náhľad straty a potvrdená obnova bezpečného bodu
 - [x] MP17 · Štyri rozsahy záloh, validácia a čítanie v21
 - [x] MP18 · Poradie a jednorazové spracovanie udalostí
+- [x] MP19 · Integrácia KS9 so štyrmi návštevami a trasou B10
