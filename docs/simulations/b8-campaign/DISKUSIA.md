@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1f.6 · D4
+
+[Štyri povinné hrdinky, príbeh a porovnanie s D3](D4.md). KPI je desiaty, Archivár jedenásty. D4 +3 dokončilo 335/336 porovnateľných štartov. Na jednom štarte sa tím zastavil pri Auditorovi. Prešlo 209 testov. Klient bez zmeny. Záloha `backup/v2-before-d4-71e858cf`.
+
 ## 2027-01-01 · B9.1f.5 · D3
 
 [D3 proti D2 a samostatný pilot záveru](D3.md). Všetky tri skupiny dokončili 336/336 ciest. Prešlo 179 testov. Klient bez zmeny. Záloha `backup/v2-before-d3-20de37cd`.
