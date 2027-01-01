@@ -20,3 +20,15 @@ test('MP1 · catalog and conditions',()=>{
  assert.equal(Object.keys(evaluate({},[],'menu').progress).length,50)
  assert.ok(!evaluate({'boss.hydra':1},[],'free').awards.length)
 })
+import {unlocked,rewards,toggle,equipment} from './rewards.mjs'
+test('MP2 · exact thresholds and restore',()=>{
+ const ids=achievements.map(a=>a.id)
+ assert.deepEqual(rewards.map(r=>r.threshold),[5,10,15,20,25,30,40,50,60])
+ for(let i=0;i<=60;i++){
+   const got=ids.slice(0,i)
+   assert.deepEqual(unlocked([...got,...got,'fake']),rewards.filter(r=>r.threshold<=i).map(r=>r.id))
+ }
+ assert.throws(()=>toggle([],[],'RWD-05',true))
+ assert.deepEqual(toggle(ids,['RWD-05'],'RWD-05',false),[])
+ assert.equal(equipment(ids,unlocked(ids)).length,6)
+})
