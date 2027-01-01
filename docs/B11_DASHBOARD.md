@@ -59,4 +59,4 @@ Každú kartu, ulti aj koniec ťahu potvrdí `commitDashboard(storage, p, move)`
 
 [Skúšky odmien](../v2/campaign/test-dashboard-rewards.mjs) zahŕňajú všetkých desať oprávnených možností pôvodného tímu na každej zmluve, sedem rôznych zachránených hrdinov v rovnakom slote, dve osobné výhry Elixir a poškodené záznamy. Ďalšia skúška zmení v kuchynke zmluvu z Pracovného dňa na Home Office a potom na Nadčasy. Po prehre a zmene výbavy porovná zobrazenie inventára so skutočným balíčkom po načítaní a overí zachovanie najnižšej dosiahnutej obťažnosti. [Kontrola závislostí](../v2/campaign/check-platform.mjs) prehrá tri pevné postupnosti v Node až po opätovné načítanie odmeny.
 
-Vývojové jadro sa tu končí pred prípravou proti Query Architectovi. Návrat do poslednej kuchynky s potvrdením je samostatná úloha. Tento blok nemení vizuál, verejné rozhranie hry ani nasadenú verziu.
+Vývojové jadro sa tu končí pred prípravou proti Query Architectovi. [Návrat do poslednej kuchynky](B11_KITCHEN.md) bol doplnený v B11.8f. Tento blok nemení vizuál, verejné rozhranie hry ani nasadenú verziu.

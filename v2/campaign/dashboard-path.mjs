@@ -1,5 +1,5 @@
 import {attemptLog,readEvents,extendsLog} from './attempt-log.mjs'
-import {readRoom} from './first-kitchen.mjs'
+import {readRoom,previousReward} from './first-kitchen.mjs'
 import {dashboardAttempt} from './dashboard-opening.mjs'
 import {poolIds,routeIds,rescueHealth} from './opening-rewards.mjs'
 import {prepareCards,recordVictory,rewardChoices,confirmUpgrade,inventory} from './progression.mjs'
@@ -76,8 +76,13 @@ function victory(base,frame){
 }
 function resolveVictory(p,base,frame){
  const win=victory(base,frame)
- if(!paid(p))return win
+ const restore=restorableReward(p,win.book)
+ if(!paid(p)){
+  if(restore)throw Error('Chýba obnovená odmena')
+  return win
+ }
  const claim=p.claims[2]
+ if(restore&&restore.key!==claim?.key)throw Error('Zmenená obnovená odmena')
  if(p.claims.length!==3||claim?.kind!=='II'||Object.keys(claim).length!==2)
   throw Error('Neplatná odmena za štvrtý súboj')
  const choice={key:claim.key,tier:claim.kind}
@@ -100,7 +105,8 @@ export function validDashboardPath(p,base){
  return same(resolveVictory(p,base,frame).pool,p.pool)
 }
 export function extendsDashboard(old,next){
- if(paid(next)&&old.phase!=='free4'&&!paid(old))return false
+ if(paid(next)&&old.phase!=='free4'&&!paid(old)&&
+    (!inFight(old)||!previousReward(old)||previousReward(old)!==next.claims[2]?.key))return false
  if(paid(old)&&(!paid(next)||!same(old.claims,next.claims)))return false
  if(!old.dashboardLog&&!next.dashboardLog)return true
  if(!inFight(old)&&!settled(old))return false
@@ -116,8 +122,10 @@ export function proposeDashboard(p,move){
  const discoveries=[...new Set([...p.discoveries,...frame.found])]
  const next={...p,phase:'dashboard',dashboardLog:{v:1,events},discoveries}
  if(frame.battle.outcome!=='win')return next
- const {pool}=victory(base,frame)
- return {...next,phase:'free4',pool,rescued:p.route.slice(0,4)}
+ const {pool,book}=victory(base,frame)
+ const won={...next,phase:'free4',pool,rescued:p.route.slice(0,4)}
+ const restore=restorableReward(p,book)
+ return restore?applyReward(won,restore):won
 }
 
 // Use permanent IDs, including heroes outside the old four-slot opening.
@@ -143,6 +151,38 @@ export function dashboardRewards(p){
 export function proposeDashboardReward(p,choice){
  if(!choice||Object.keys(choice).length!==2||choice.tier!=='II'||
     !dashboardRewards(p).some(o=>o.key===choice.key&&o.tier===choice.tier))return null
+ return applyReward(p,choice)
+}
+function restorableReward(p,book){
+ const key=previousReward(p)
+ return key&&rewardChoices(book).find(o=>o.key===key)
+}
+function applyReward(p,choice){
  const claim={kind:choice.tier,key:choice.key}
  return {...p,phase:'dashboardDone',claims:[...p.claims,claim]}
+}
+
+// A changed winning team may no longer own the original card. In that case
+// the local slot can be reassigned, but the external claim is already spent.
+export function dashboardClaim(p){
+ if(!atDashboard(p))return null
+ return {stage:4,previous:previousReward(p),confirmed:paid(p)?p.claims[2].key:null}
+}
+export function kitchenReturn(p){
+ if(!atDashboard(p))return null
+ const base=beforeDashboard(p),room=readRoom(base)
+ const frame=currentDashboard(p)
+ const win=dashboardVictory(p)
+ const reward=paid(p)?p.claims[2].key:null
+ const kitchen={...base.kitchen,events:[...base.kitchen.events,['return',reward]]}
+ const next={...base,phase:'room',elapsed:0,branch:null,kitchen}
+ const preview={visit:1,from:p.phase,to:'room',lost:{
+  progress:p.dashboardLog?.events.length??0,turn:frame.battle.heroes.turn,
+  attempt:frame.attempt,won:!!win,rescued:p.rescued.slice(3),upgrade:reward,
+  unlocked:win?.unlocked??[],team:frame.choice.team,inactive:frame.choice.inactive,
+  health:frame.battle.heroes.team.map(t=>({id:t.id,hp:t.hp}))},
+  restored:{team:room.team,inactive:room.inactive,health:room.roster.map((id,i)=>({id,hp:base.pool[i].hp})),
+   difficulty:base.difficulty,lowest:base.lowest,discoveries:base.discoveries.slice()},
+  warning:'Vrátiš sa do poslednej kuchynky. Postup od odchodu sa stratí. Objavy zostanú a odmenu za toho istého bossa nezískaš dvakrát.'}
+ return {preview,next}
 }

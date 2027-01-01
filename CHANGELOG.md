@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.8f · Návrat do poslednej kuchynky
+
+[Návrat v jadre kampane](docs/B11_KITCHEN.md) · 29 kontrol postupu, záloh a odmien prešlo. Obnovenie vyžaduje aktuálny náhľad a výslovné potvrdenie. Objavy a najnižšia zmluva zostanú, jedna výhra nemôže pridať druhé vylepšenie. Záloha `backup/v2-before-b118f-7d00b32e`.
+
 ## 2027-01-01 · B11.8e · Odmena po výhre nad Dashboard Colossom
 
 [Štvrtá výhra a výber karty](docs/B11_DASHBOARD.md) · 30 potvrdení odmeny v samostatných kópiách, sedem trás s rôznymi víťazmi a štvrtá karta Elixir. Prešlo 150 testov, tri pôvodné kontroly, oba katalógy aj načítanie odmeny s náhradami závislostí klienta na troch zmluvách. Bez zmeny vizuálu a nasadenia. Záloha `backup/v2-before-b118e-779af672`.

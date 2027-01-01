@@ -442,7 +442,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Štvrtá výhra a výber karty](docs/B11_DASHBOARD.md) · 30 potvrdení odmeny v samostatných kópiách, sedem trás s rôznymi víťazmi a štvrtá karta Elixir. Prešlo 150 testov, tri pôvodné kontroly, oba katalógy aj načítanie odmeny s náhradami závislostí klienta na troch zmluvách. Bez zmeny vizuálu a nasadenia. Záloha `backup/v2-before-b118e-779af672`.
 
 - [x] **B11.8e** Výber odmeny víťaznej trojice a ochrana pred duplicitou.
-- [ ] **B11.8f** Zosúladiť návrat do poslednej kuchynky so správou uložených kampaní. Po upozornení a potvrdení zachovať objavy aj najnižšiu použitú obťažnosť.
+[Návrat v jadre kampane](docs/B11_KITCHEN.md) · 29 kontrol postupu, záloh a odmien prešlo. Obnovenie vyžaduje aktuálny náhľad a výslovné potvrdenie. Objavy a najnižšia zmluva zostanú, jedna výhra nemôže pridať druhé vylepšenie. Záloha `backup/v2-before-b118f-7d00b32e`.
+
+- [x] **B11.8f** Návrat do prvej kuchynky v jadre kampane po upozornení a potvrdení, zachovanie objavov a najnižšej obťažnosti.
+- [ ] **B11.8g** Prepojiť návrat so správou troch kampaní po rozšírení podpory MP52, vrátane nárokov, času, frontu udalostí a skúšky v prehliadači.
 - [ ] **B11.9a** Pripraviť vstup ku Query Architectovi po potvrdení odmeny, s výberom dostupného tímu a výbavy podľa stavu po štvrtej výhre.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.

@@ -1,3 +1,4 @@
+import {cards} from '../../docs/simulations/b2-cards.mjs'
 import {changeDifficulty} from '../live/contracts.mjs'
 import {prepareCards} from './progression.mjs'
 import {inboxVictory} from './inbox-path.mjs'
@@ -6,6 +7,9 @@ import {partyOptions} from '../../docs/simulations/b3-parties.mjs'
 import {recruit} from '../../docs/simulations/k29-injury.mjs'
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+// Returns are part of the kitchen history, independent of the discarded fight.
+export const returnCount=p=>p.kitchen?.events.filter(e=>e[0]==='return').length??0
+export const previousReward=p=>p.kitchen?.events.findLast(e=>e[0]==='return'&&e[1]!==null)?.[1]??null
 export const visited=p=>['room','dashboardOpening'].includes(p.phase)
 export function kitchenTeams(p){
  if(p.phase!=='room'||p.kitchen?.visit!==1)return []
@@ -36,6 +40,12 @@ export function readRoom(p){
    const next=gear(book,available,loadout.inactive,value,changes,p.discoveries)
    if(same(loadout.team,value)&&same(loadout.inactive,next.inactive))throw Error('Nezmenená zostava')
    loadout=next
+  }else if(kind==='return'&&event.length===2){
+   if(value===null)continue
+   const c=cards.find(c=>c.key===value)
+   if(!c||!poolIds(p).includes(c.heroId)||book.owned[c.id]?.tier==='II'||
+      (!book.owned[c.id]&&book.wins[c.heroId]!==1))
+    throw Error('Chybná história odmeny')
   }else throw Error('Neplatná voľba v kuchynke')
  }
  return {...contract,...loadout,book,roster:poolIds(p),unlocked:win.unlocked}
@@ -67,11 +77,11 @@ export function extendsKitchen(old,next){
  if(!next.kitchen)return false
  const a=old.kitchen.events,b=next.kitchen.events
  return same(a,b.slice(0,a.length))&&(a.length===b.length||
-  old.phase==='room'&&next.phase==='room'&&b.length===a.length+1)
+  old.phase==='room'&&next.phase==='room'&&b.length===a.length+1&&b.at(-1)[0]!=='return')
 }
 
 export function proposeKitchen(p,move){
- if(!Array.isArray(move))return null
+ if(!Array.isArray(move)||move[0]==='return')return null
  if(p.phase==='free3'&&same(move,['enter'])){
   return {...p,phase:'room',pool:p.pool.map(h=>recruit(h.max)),kitchen:{visit:1,events:[]}}
  }

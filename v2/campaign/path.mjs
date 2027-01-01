@@ -1,7 +1,7 @@
-import {atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
-export {currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
+import {kitchenReturn,atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
+export {dashboardClaim,currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
-import {validKitchen,extendsKitchen,proposeKitchen,visited} from './first-kitchen.mjs'
+import {returnCount,validKitchen,extendsKitchen,proposeKitchen,visited} from './first-kitchen.mjs'
 export {kitchenTeams,kitchenState,previewKitchen} from './first-kitchen.mjs'
 import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from './inbox-path.mjs'
 export {currentInbox,retryOptions,inboxVictory} from './inbox-path.mjs'
@@ -205,6 +205,8 @@ export function readSave(storage){
  // position can already include the claim. Never reopen the older offer.
  if(copy&&safe){
   if((safe.campaignNo??0)>(copy.campaignNo??0))return safe
+  if(sameRun(copy,safe)&&returnCount(copy)!==returnCount(safe))
+   return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
     (safe.phase===copy.phase&&((safe.dashboardLog?.events.length??0)>(copy.dashboardLog?.events.length??0)||
       (safe.kitchen?.events.length??0)>(copy.kitchen?.events.length??0)||
@@ -235,7 +237,7 @@ export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
  if(p.mastery||p.edition&&['04a','keeper'].includes(p.phase)){
   const old=readSave(storage)
-  if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
+  if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
     !extendsInbox(beforeDashboard(old),beforeDashboard(p))||!extendsKitchen(beforeDashboard(old),beforeDashboard(p))||
@@ -244,6 +246,9 @@ export function writeSave(storage,p,onDegraded){
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
  }
+ return persist(storage,p,onDegraded)
+}
+function persist(storage,p,onDegraded){
  let value
  // One atomic localStorage write commits the entire transition. A failed
  // primary must not advance any recovery copy or consume a pending reward.
@@ -399,4 +404,26 @@ export function commitDashboard(storage,p,move,onDegraded){
 
 export function commitDashboardReward(storage,p,choice,onDegraded){
  return commitDecision(storage,p,choice,proposeDashboardReward,onDegraded)
+}
+
+// The approval is local to this slot and this exact saved revision. A
+// plain writeSave must never bypass the normal monotone progress checks.
+const previews=new WeakMap()
+export function previewKitchenReturn(storage){
+ const old=readSave(storage)
+ if(!old||!atDashboard(old))return null
+ const {preview}=kitchenReturn(old)
+ previews.set(preview,{storage,snapshot:JSON.stringify(old)})
+ return preview
+}
+export function confirmKitchenReturn(storage,preview,confirm,onDegraded){
+ const plan=previews.get(preview)
+ if(!plan||plan.storage!==storage)return null
+ previews.delete(preview)
+ if(confirm!==true)return null
+ const old=readSave(storage)
+ if(JSON.stringify(old)!==plan.snapshot)return null
+ const proposed=kitchenReturn(old)
+ if(!proposed||JSON.stringify(proposed.preview)!==JSON.stringify(preview)||!ready(proposed.next))return null
+ return persist(storage,proposed.next,onDegraded)?proposed.next:null
 }
