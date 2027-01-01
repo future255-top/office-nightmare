@@ -3,7 +3,7 @@ export const sections=['Základy hry','Priebeh súboja','Energia','Karty a targe
 const groups=[
 `
 goal 1 -|Cieľ boja|Zníž zdravie bossa na nulu a udrž niekoho na nohách.|Ak padnú obe strany naraz, skontroluj výsledok. Remíza neposunie kampaň.|prvý vstup do boja
-hand 1 -|Ruka|Na ruke vidíš karty svojich hrdinov.|Každá patrí konkrétnej postave. Názov, cena a opis ti povedia, čo môžeš spraviť teraz.|prvé rozdanie
+hand 1 -|Ruka|Karty patria hrdinom. Ich cenu platíš zo spoločnej energie.|Každá patrí konkrétnej postave. Názov, cena a opis ti povedia, čo môžeš spraviť teraz.|prvé rozdanie
 detail 1 hand|Detail karty|Pred rozhodnutím si môžeš prečítať celý účinok.|Otvorenie detailu nič nespotrebuje. Rozlíš okamžitý účinok a vetu začínajúcu slovom „ak“.|otvorenie detailu
 book 1 -|Kancelárska príručka|Objasnené pravidlá si môžeš prečítať aj neskôr.|V príručke sa objavujú aj témy, ktoré preskočíš. Poznatky o protivníkoch pribúdajú podľa toho, čo si zažil.|prvý prístup k príručke
 silence 1 book|Tichý režim|Automatické vysvetlenia môžeš vypnúť.|Vlastné poznámky o objavoch zostanú. Vypnutie pomoci nezmení priebeh súboja.|nastavenie pomoci
@@ -25,7 +25,7 @@ refund 2 pair|Bonusová energia|Po uzavretí dvojice sa môže vrátiť energia.
 `,`
 target 1 hand|Výber cieľa|Pri cielenej karte potvrď, komu má pomôcť alebo ublížiť.|Rozlišuj bossa, jednotlivého spojenca a celý tím. Vedľajší účinok môže mať vlastný cieľ.|otvorený výber cieľa
 ally 1 target|Spojenecký cieľ|Pomoc jednému hrdinovi sa nerozdelí automaticky.|Skontroluj meno cieľa aj jeho chýbajúce zdravie. Karta pre celý tím má odlišné označenie.|výber spojenca
-fire 1 attack|Horenie|Horenie pokračuje aj po priamom údere.|Na bossovi sleduj zostávajúce dávky. Odpálená dávka už nečaká na neskorší účinok.|prvá dávka
+fire 1 hand|Horenie|Na konci ťahu zhorí jedna dávka aj cez štít bossa.|Na bossovi sleduj zostávajúce dávky. Odpálená dávka už nečaká na neskorší účinok.|prvá dávka
 reflect 1 block|Odraz|Odraz vychádza z toho, čo obrana skutočne zachytila.|Štít bez útoku nevytvorí odrazené poškodenie. Strop odrazu nájdeš pri jeho zdroji.|prvé vyhodnotenie odrazu
 draw 1 hand|Dobranie|Dobraním dostaneš kartu zo zásoby.|Pri plnej ruke alebo zákaze dobratia sa ďalšia karta nemusí zmestiť. Over výsledok na ruke.|dodatočné dobratie
 discard 3 hand|Odhadzovanie|Odhodená karta už nie je v aktuálnej ruke.|Odlišuj ruku, zásobu a odhodené karty. Odhodenie počas boja ti nezmaže kartu z výbavy.|zobrazenie odhodených kariet

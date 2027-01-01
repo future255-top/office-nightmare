@@ -49,6 +49,7 @@ export function liveContext({path,combat,rewards,inbox},storage,p,previous,meta)
  }else if(step.startsWith('prize')){
   add('rescued');add('rewardOffered');add('rankOffered')
   if(path.teams(p).length>1)add('partyChange')
+  if(step==='prize1')observedLive.push('rescue')
   if(rewards.openingProgress(p).rewards.at(-1)?.unlocked.length)add('extraOwned')
  }else if(step==='done'||step==='inboxOpening'){
   const health=inbox.inboxHealth(p)

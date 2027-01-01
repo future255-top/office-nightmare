@@ -34,3 +34,4 @@
 - KS33 · Vstup a bod obnovy `3f0478228fb9bc1a3ef75f339431460729ad240b`. 44/44 testov, 315 vstupov, 630 projekcií kariet a samostatná kontrola MP24 a BD18. Nula povinných slov navyše. Bez nasadenia.
 - KS34 · Vstup a bod obnovy `57e4efeaa5df45b56d5ceb430837ef59775d8742`. Záloha 57e4efea, 14 kontrol výučby vrátane výmeny a dávkovania.
 - KS35 · Vstup a bod obnovy `7d88063ea6a2b245f6f86f4ad2300f8c60260637`. 21 priechodov B11.6a, odmietnutie nezapísaného kroku a samostatný objav dvojice.
+- KS36 · Vstup a bod obnovy `0e8202c5a0272c4f3a07f8adb5542276b14911b6`. Na 21 trasách sa zhoduje poradie s path.steps, scény bez prekrytia, prvá ruka a prvá odmena bez nútenej akcie.

@@ -1,3 +1,4 @@
+import {firstOptions} from './first-half-hour.mjs'
 import {topics,allowed} from './learning-map.mjs'
 import {signals,suggestions} from './hydra-guide.mjs'
 import {keeperSignals} from './keeper-guide.mjs'
@@ -50,6 +51,7 @@ export function reread(s,c,id){
 function observations(c){
  const signal=signals(c.facts??[])
  if(c.campaign&&c.mode==='campaign')for(const id of c.observedLive??[]){
+  if(c.step==='prize1'&&id==='rescue')signal.mastered.push(id)
   if(['done','inboxOpening'].includes(c.step)&&['wound','heal','party','deck','passive'].includes(id)||
      c.step==='04a'&&id==='heal')signal.observed.push(id)
  }
@@ -97,7 +99,7 @@ export function tick(s,c){
  if(next.active&&(sig.mastered.includes(next.active.id)||!allowed(next.active.id,c)||
     next.active.id==='mulligan'&&!sig.observed.includes('mulligan')))next.active=null
  if(next.used||s.mode==='off')return next
- const best=suggestions(c,next,sig).find(a=>s.mode==='first'||!!sig.mistakes[a.id])
+ const best=firstOptions(c,suggestions(c,next,sig)).find(a=>s.mode==='first'||!!sig.mistakes[a.id])
  if(!best)return next
  const key=best.reminder?'repeated':'taught'
  next[key]=unique([...next[key],best.id])

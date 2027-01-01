@@ -34,3 +34,4 @@
 - KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby · TEST_REPORT_3.md, learning-time.mjs, HANDOFF_3.md, INTEGRATION_3.md, tutor.mjs, README.md, check-sources.mjs, learning.test.mjs, CURRENT_STATE.md, boss-guide.mjs
 - KS34 · Pravidlá úvodu podľa B11.6a · learning-map.mjs, boss-guide.mjs, discovery-book.mjs, LEARNING.md, INTEGRATION_3.md, STORY_AUDIT_4.md
 - KS35 · Adaptér potvrdených krokov kampane · live-tutor.mjs, reference4.mjs, verify-live4.mjs, tutor.mjs
+- KS36 · Prvých tridsať minút podľa skutočného priebehu · first-half-hour.mjs, learning-map.mjs, tutor.mjs, live-tutor.mjs, verify-live4.mjs

@@ -34,3 +34,4 @@
 - KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby. Pripravené na prevzatie.
 - KS34 · Pravidlá úvodu podľa B11.6a. Nasleduje KS35.
 - KS35 · Adaptér potvrdených krokov kampane. Nasleduje KS36.
+- KS36 · Prvých tridsať minút podľa skutočného priebehu. Nasleduje KS37.

@@ -1,3 +1,4 @@
+import {beats} from './first-half-hour.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {api,path as p,combat as b,contracts,rescuable,hydraSteps,memory} from './reference4.mjs'
@@ -24,6 +25,8 @@ test('B11.6a · skutočné potvrdené kroky na 21 trasách',()=>{
    if(receipt?.combinations?.some(x=>x.energy)&&s.phase==='keeper')assert.ok(state.unlocked.includes('refund'))
    if(c.storyBusy)assert.equal(state.active,null)
    if(state.active){
+    if(c.step==='hydra'&&c.turn===1)assert.equal(state.active.id,'hand')
+    if(c.step==='prize1')assert.equal(state.active.id,'reward')
     assert.ok(!hints.has(c.window));hints.add(c.window)
     state=dismiss(state)
    }
@@ -55,7 +58,7 @@ test('B11.6a · skutočné potvrdené kroky na 21 trasách',()=>{
   commit(p.confirmInbox(db,s,p.inboxTeams(s)[0]))
   assert.equal(prev.announcement,'Duplicitné správy')
   assert.equal(prev.team.length,3)
-  assert.ok(seen.has('free1')&&seen.has('free2'))
+  assert.deepEqual([...seen],[...new Set(beats.map(x=>x.step))])
   for(const id of ['hand','charge','reward','fourth','mulligan','phase','party','equip','passive','pair'])assert.ok(state.unlocked.includes(id),id)
  }
 })
