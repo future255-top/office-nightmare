@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1f.1 · Odmeny D a dve špecializácie
+
+Schválené odmeny D a dve vetvy III. [80 návrhov pre 40 kariet](SPECIALIZACIE.md). Samostatný model odmien pridelil všetkých 10 vylepšení na každej z 336 uložených ciest C3. Prvá voľba III bola vždy možná pred ôsmym bossom. Prešlo päť testov. Účinky vetiev v súbojoch a klient zostávajú otvorené.
+
 ## 2027-01-01 · B9.1e · C3 a odmeny
 
 [C3 – živí bossovia proti C2](C3_ZIVI_BOSSOVIA.md). C3 dokončilo 336/336 ciest, C2 324/336. Pri 75 s na ťah medián 282,5 oproti 304,75 min. Pri rotácii 5 využitých odmien oproti 10 pri stálej priorite. Prešlo 145 testov. Klient bez zmeny.

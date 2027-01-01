@@ -1,0 +1,206 @@
+{
+  "steady": {
+    "masterFirst": {
+      "n": 168,
+      "previous": [
+        8,
+        10,
+        10
+      ],
+      "firstIII": {
+        "8": 168
+      },
+      "unlocked": [
+        3,
+        4,
+        5
+      ],
+      "fieldedAfterUnlock": [
+        3,
+        4,
+        5
+      ],
+      "mastered": [
+        5,
+        5,
+        5
+      ],
+      "withLaterAppearance": [
+        4,
+        5,
+        5
+      ],
+      "allTenHeroes": 0,
+      "upgrades": 1680
+    },
+    "spreadFirst": {
+      "n": 168,
+      "previous": [
+        8,
+        10,
+        10
+      ],
+      "firstIII": {
+        "8": 168
+      },
+      "unlocked": [
+        3,
+        4,
+        5
+      ],
+      "fieldedAfterUnlock": [
+        3,
+        4,
+        5
+      ],
+      "mastered": [
+        0,
+        0,
+        0
+      ],
+      "withLaterAppearance": [
+        0,
+        0,
+        0
+      ],
+      "allTenHeroes": 0,
+      "upgrades": 1680
+    }
+  },
+  "rotate": {
+    "masterFirst": {
+      "n": 168,
+      "previous": [
+        4,
+        5,
+        8
+      ],
+      "firstIII": {
+        "8": 168
+      },
+      "unlocked": [
+        7,
+        10,
+        10
+      ],
+      "fieldedAfterUnlock": [
+        3,
+        9,
+        10
+      ],
+      "mastered": [
+        3,
+        4,
+        5
+      ],
+      "withLaterAppearance": [
+        1,
+        2,
+        5
+      ],
+      "allTenHeroes": 146,
+      "upgrades": 1680
+    },
+    "spreadFirst": {
+      "n": 168,
+      "previous": [
+        4,
+        5,
+        8
+      ],
+      "firstIII": {
+        "8": 168
+      },
+      "unlocked": [
+        7,
+        10,
+        10
+      ],
+      "fieldedAfterUnlock": [
+        3,
+        9,
+        10
+      ],
+      "mastered": [
+        0,
+        0,
+        0
+      ],
+      "withLaterAppearance": [
+        0,
+        0,
+        0
+      ],
+      "allTenHeroes": 146,
+      "upgrades": 1680
+    }
+  },
+  "all": {
+    "masterFirst": {
+      "n": 336,
+      "previous": [
+        4,
+        8,
+        10
+      ],
+      "firstIII": {
+        "8": 336
+      },
+      "unlocked": [
+        3,
+        6,
+        10
+      ],
+      "fieldedAfterUnlock": [
+        3,
+        4,
+        10
+      ],
+      "mastered": [
+        3,
+        5,
+        5
+      ],
+      "withLaterAppearance": [
+        1,
+        4,
+        5
+      ],
+      "allTenHeroes": 146,
+      "upgrades": 3360
+    },
+    "spreadFirst": {
+      "n": 336,
+      "previous": [
+        4,
+        8,
+        10
+      ],
+      "firstIII": {
+        "8": 336
+      },
+      "unlocked": [
+        3,
+        6,
+        10
+      ],
+      "fieldedAfterUnlock": [
+        3,
+        4,
+        10
+      ],
+      "mastered": [
+        0,
+        0,
+        0
+      ],
+      "withLaterAppearance": [
+        0,
+        0,
+        0
+      ],
+      "allTenHeroes": 146,
+      "upgrades": 3360
+    }
+  }
+}
