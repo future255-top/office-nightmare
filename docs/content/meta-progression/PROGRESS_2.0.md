@@ -48,3 +48,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP42 · Ochrana potvrdení, neaktívnej úrovne a obnoveného HP vyradených hrdinov po Keeperovi
 - [x] MP43 · Striedanie troch kampaní s oddeleným RNG, pomocou a bezpečným odstránením skúšobného slotu
 - [x] MP44 · BD29 a KS33 v jednej transakcii s nezávislými revíziami, príručkou a skutočnými objavmi
+- [x] MP45 · Šesť kontrol pre každý zo 60 úspechov vrátane importu a odomknutia Posledný odchádza

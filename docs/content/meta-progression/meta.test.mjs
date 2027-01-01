@@ -380,7 +380,7 @@ test('MP11 · fixed daily vector and cross-mode isolation',()=>{
  assert.throws(()=>send(f,event('document',{...slot,source:'kitchen',mode:'free',doc:'DOC-01',object:'board',visit:1})))
  assert.throws(()=>send(f,event('battle',{mode:'free',attempt:'x',setup,result:{...result(setup),hp:new Array(3)}})))
 })
-test('MP21 · 60 × 5 including the actual first event and recovery',async t=>{
+test('MP21 + MP45 · 60 × 6, synthetic profile events, recovery and independent import',async t=>{
  const fixture=completeFixture(),first=new Map(),benefits=[],scenes=[]
  let profile=createProfile()
  for(const e of fixture.log){
@@ -409,6 +409,13 @@ test('MP21 · 60 × 5 including the actual first event and recovery',async t=>{
  assert.equal(profile.documents.length,15)
  for(const a of achievements)await t.test(a.id+' '+a.name,()=>{
    const {before,e,out,restored,retried}=first.get(a.id)
+   const recovered=structuredClone(out.profile)
+   assert.deepEqual(recovered,restored,'restore')
+   const external=unpack(empty(),pack({...empty(),profile:recovered},'profile'))
+   assert.deepEqual(external.profile,recovered,'fresh device import')
+   const repeated=commit(external.profile,e)
+   assert.ok(repeated.duplicate&&!repeated.rewards.length&&!repeated.scenes.length&&!repeated.awards.length)
+   assert.equal(external.profile.achievements.filter(id=>id===a.id).length,1)
    const {metric,target}=a.condition
    assert.ok(out.awards.includes(a.id)&&a.modes.includes(e.mode),'positive')
    assert.ok(!before.achievements.includes(a.id)&&!evaluate({},[],e.mode).awards.includes(a.id),'negative')
@@ -518,4 +525,21 @@ if(process.env.ON_MP3==='1')test('MP35 · KS20 bonus gates with a real profile r
  assert.equal(next.runs.at(-1).stage,0)
  assert.equal(S.current(S.startStory('additional','volt')).stage,1)
  assert.deepEqual(importProfile(exportProfile(next)),next)
+})
+if(process.env.ON_MP4==='1')test('MP45 · KS33 sixtieth achievement after credits and import',async()=>{
+ const {replay}=await import('./.inputs/mp4/docs/content/kitchen-story/bonuses.mjs')
+ const all=completeFixture(),final=all.log.at(-1)
+ let p=createProfile()
+ for(const e of all.log.slice(0,-1))p=commit(p,e).profile
+ assert.ok(p.credits&&p.achievements.length===59)
+ assert.throws(()=>replay(p,'RWD-60'))
+ const a=commit(importProfile(exportProfile(p)),final)
+ assert.deepEqual(a.scenes,['RWD-60'])
+ assert.deepEqual(a.rewards,['RWD-60'])
+ const copy=unpack(empty(),pack({...empty(),profile:a.profile})).profile
+ assert.equal(copy.achievements.length,60)
+ assert.equal(replay(copy,'RWD-60').title,'Posledný odchádza')
+ const retry=commit(copy,final)
+ assert.ok(retry.duplicate&&!retry.scenes.length&&!retry.awards.length&&!retry.rewards.length)
+ assert.deepEqual(retry.profile,copy)
 })
