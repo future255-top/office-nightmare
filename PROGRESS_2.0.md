@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.3 · Kombinácie hrdinov
+
+Schválené V3 bez prenosu energie a hybridný variant C. [Návrh všetkých 45 dvojíc](docs/simulations/b8-campaign/KOMBA.md) má tri recepty na každú základnú kartu. Dva automatické testy overili pokrytie, ceny a poradie. Nové účinky čakajú na posúdenie a bojové simulácie. Bez nasadenia. Záloha `backup/v2-before-b853-d6ad1673`.
+
 ## 2027-01-01 · B8.5.2 · Energia a kombinácie
 
 [Sedem variantov energie](docs/simulations/b8-campaign/ENERGIA.md) na 963 spoločných vstupoch, 6 741 súbojov a 98 samostatných skúšok dvojíc. Opakovaný výpočet sa zhoduje. Odporúčanie V3 čaká na rozhodnutie. Preveriť dostupnosť komb pre ďalšie zostavy, náročnosť Dashboardu a vplyv šiestich kariet oddelene. B8.5 ostáva otvorená, bez zmeny klienta. Záloha `backup/v2-before-b852-8201b865`.
