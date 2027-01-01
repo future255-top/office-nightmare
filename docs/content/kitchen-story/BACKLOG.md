@@ -11,3 +11,4 @@
 - [x] KS10 · Príbehová biblia a hranice poznania
 - [x] KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich
 - [x] KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3
+- [x] KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí
