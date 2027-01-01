@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B9.1a · Tlak počas boja
+
+[Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny. Prešlo 135 testov a dodatočný test C2/C3. Záloha `backup/v2-before-b91-86f48267`.
+
 ## 2027-01-01 · B8.5.16 · Celá kampaň
 
 Schválených 240 HP pre Architekta. [Kampaň s 15 bossmi](docs/simulations/b8-campaign/KAMPAN_15.md) má 778 dokončení z 840 ciest, 62 zastavení na Inboxe. Pri 60 s na ťah je odhad mediánu 4 h 1 min (777 ciest bez limitu). B9 otvorené – preveriť +4 HP pri opakovaní Inboxu, čitateľnosť kryštálov, tempo po Auditorovi a dlhé závery. Klient bez zmeny. Prešlo 132 testov. Záloha `backup/v2-before-b8516-8397f437`.

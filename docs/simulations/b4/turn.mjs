@@ -13,7 +13,15 @@ export function highest(candidates, openingLife) {
   return candidates.reduce((best, i) => openingLife[i] > openingLife[best] ? i : best)
 }
 
+// Scoped to a synchronous offline trial. No change to stored combat state.
+let trialPlan
+export function withTrialPlan(modifier, run) {
+  const prior = trialPlan
+  trialPlan = modifier
+  try { return run() } finally { trialPlan = prior }
+}
 export function resolveTurn(state, effects, plan) {
+  if (trialPlan) plan = trialPlan(plan)
   const {turn, life, sh = [0, 0, 0], weak = false} = state
   let {boss, ward = 0} = state
   const {tick: dose = 0, perBlock = 0, reflectCap = 0, guard} = effects

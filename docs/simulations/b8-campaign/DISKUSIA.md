@@ -1,6 +1,10 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
-**Aktuálne výsledky sú v [kampani s 15 bossmi](KAMPAN_15.md).** Nasledujúce úvodné porovnanie patrí staršej trase s desiatimi bossmi.
+## 2027-01-01 · B9.1a · Tlak počas boja
+
+[Porovnanie kriviek náročnosti](B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
+
+**Výsledky pred ladením sú v [kampani s 15 bossmi](KAMPAN_15.md).** Nasledujúce úvodné porovnanie patrí staršej trase s desiatimi bossmi.
 
 **Najprv by som s hráčmi preveril zacielenie na Dashboarde a tempo deviateho boja.** Na Dashboarde dokázala samotná zmena cieľa obrátiť 63 zo 70 výsledkov. Hallucination zastavila 162 z 230 nedokončených kontrolných ciest aj po opakovaniach. Sú to odlišné problémy. Pri prvom treba zistiť, či hráč pochopí avízo kryštálov. Pri druhom, či ešte chce skúšať iný postup.
 

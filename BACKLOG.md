@@ -328,6 +328,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 ### B9
 
+**B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
+
 **[Vyváženie](docs/BALANS_2.0.md#overovanie)**
 
 - [ ] **B9.1** Po spoločnom výbere v [B8.5](#b85) porovnať dohodnuté varianty na rovnakých rozdaniach. Nájsť dominantné zostavy, nepoužívané karty, prázdne voľby, náhle skoky a uviaznuté kampane. Ladiť po jednej zmene a premerať aj ďalšie kapitoly. [Po vyradení](docs/AUDIT_21.md#keeper-po-vyradení-hrdinu) preveriť vplyv skorej záchrany Elixir a výmeny Záložnej kópie za Zastupovanie aj na nezávislých rozdaniach s ďalšími posilami. Po [B7.1d](docs/AUDIT_21.md#b71d--výmeny-proti-keeperovi) overiť rozdiel medzi nahradením Absolútnej hodnoty a Požičaného času Časovou ozvenou aj so stratégiou plánujúcou celý ťah. Po [B7.1e](docs/AUDIT_21.md#b71e--elixir-proti-keeperovi) oddeliť vplyv zmeny zostavy, ceny návratu a stratégie. Pri dvoch pádoch uspela pôvodná trojica aspoň s jednou odmenou v 13/82 prípadoch, zostavy s Elixir v 81/82. Pri troch preživších preskúmať stratu po výmene Aegis. Zopakovať na nezávislých rozdaniach aj s vopred zvolenou odmenou.

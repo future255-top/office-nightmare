@@ -1,3 +1,5 @@
+import {withTrialPlan} from '../b4/turn.mjs'
+import {increase,bonus,readClue} from './balance.mjs'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {initial,order,paths} from './length.mjs'
@@ -92,9 +94,15 @@ function start(p,stage,team,slots,seed,accuracy){
   id==='Admin'?administrator(seed,'hold',true):id===9?illusion(seed,{accuracy}):models[id]
  return [m,m.start?m.start(s):s]
 }
-export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,focus=false){
+export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,focus=false,mode=null){
  let [m,s]=start(p,stage,team,slots,seed,accuracy)
  const id=paths[15][stage-1],final=stage===15
+ if(mode){
+  const raw=m
+  const adjust=s=>plan=>increase(plan,bonus(mode,stage,s.heroes.turn))
+  m={...raw,intent:s=>adjust(s)(raw.intent(s)),
+     step:(s,move)=>withTrialPlan(adjust(s),()=>raw.step(s,move))}
+ }
  const rank=stage===1?1:stage<=4?2:stage<14?3:4
  const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m)
  const stats={startHP:s.heroes.team.reduce((t,x)=>t+x.hp,0),turns:0,redirect:0,blocked:false,fragment:0,phase3:0,used:0,memory:stage>=14&&!!greeting(id,previous)}
@@ -164,6 +172,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
 }
 export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=null){
  const p={route:routeFor(rescue),hp:initialHealth(),slots,last:[],owned:Object.fromEntries(slots.map(c=>[c.id,c])),usage:{}}
+ const mode=probe?.mode
  const rows=[]
  for(let stage=1;stage<=15;stage++){
   if(stage>1&&(stage-1)%3===0)p.hp=initialHealth(p.route.slice(0,stage-1))
@@ -181,14 +190,21 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
     if(r.win)break
     continue
    }
-   const r=duel(p,stage,team,gear.slots,rng,style,loadout,accuracy,previous,probe?.focus)
+   let entry=p
+   if(mode&&stage===3&&attempt>0){
+    const hp=structuredClone(p.hp),{maxHp}=combatVitals(hp)
+    for(const id of team)hp[id].hp=Math.min(maxHp[id],hp[id].hp+4)
+    entry={...p,hp}
+   }
+   const focus=mode?stage===4&&readClue(mix(seed+8743),attempt):probe?.focus
+   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode)
    rows.push({...r,stage,attempt,offer:gear.add?key(gear.add):null})
    previous={boss:paths[15][stage-1],blocked:r.blocked}
    if(!r.win)continue
    if(stage===15)break
    const report={life:r.life}
    if(stage<=7)report.rescued=p.route[stage-1]
-   p.hp=recoverVictory(p.hp,{boss:Math.min(stage,10),participants:team},report).health
+   p.hp=recoverVictory(entry.hp,{boss:Math.min(stage,10),participants:team},report).health
    p.slots=gear.slots;p.owned=gear.owned;p.last=team
    for(const hero of team)p.usage[hero]=(p.usage[hero]??0)+1
    break
