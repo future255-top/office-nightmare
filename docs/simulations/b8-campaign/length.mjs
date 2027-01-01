@@ -70,7 +70,7 @@ export function initial(p,id,team,slots){
  return m.init({board,deck,battle:{team,boss:id},max:team.map(x=>maxHp[x])})
 }
 const pairs=recipes.filter(r=>r.id<=45).map(r=>r.keys)
-export function play(s,id,style,m=bosses[id]){
+export function play(s,id,style,m=bosses[id],observe=null){
  const used=new Set(),seen=new Set()
  let actions=0,turns=0,refunds=0,paid=0
  while(s.outcome==='active'){
@@ -79,7 +79,9 @@ export function play(s,id,style,m=bosses[id]){
   const move=decision(m,s,style),k=move[0]
   if(process.env.LENGTH_TRACE==='1'&&turns>=118&&k==='end')console.error(id,style,turns,s.heroes.boss,s.heroes.ward,s.heroes.team.map(t=>t.id+'='+t.hp+'+'+t.shield).join(','),[...seen].join(','))
   turns=s.heroes.turn
+  const previous=s
   s=m.step(s,move).state
+  observe?.(previous,move,s)
   if(k==='end'){
    if(s.outcome==='active'&&typeof id==='number'&&id!==3)s.heroes.energy++
    paid=0;seen.clear()
@@ -94,7 +96,7 @@ export function play(s,id,style,m=bosses[id]){
  return {id,turns,actions,win:s.outcome==='win',life:s.heroes.team.map(t=>t.hp),used:[...used],refunds}
 }
 const policies=['average','defender','expert','average','expert','defender']
-function advance(p,id,stage,rotate){
+export function advance(p,id,stage,rotate){
  const kitchen=(stage-1)%3===0
  if(kitchen)p.hp=initialHealth(p.route.slice(0,Math.min(7,stage-1)))
  for(const [attempt,policy] of policies.entries()){

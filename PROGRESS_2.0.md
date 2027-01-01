@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.10 · Archivár
+
+Archivár C s dvoma fázami a odmenou za tri pečate. [Výsledky](docs/simulations/b8-campaign/archivist.json) pri zachovaní balíčka sú 125/140 výhier hráča pri starom zamykaní, 136/140 pri pečatiach bez odmeny a 135/140 s odmenou. Medián s odmenou 8 ťahov. Prešlo 13 testov. Klient bez zmeny. Ďalší na diskusiu je KPI Devourer. Pred ladením B9 zopakovať merania piatich prototypov vrátane Firewallu a dĺžky kampane. Pri zmene ťahu sa pôvodne strácali nedobraté karty. Oprava je zapnutá iba v novej štúdii Archivára. Overiť nízku náročnosť desiateho boja. Záloha `backup/v2-before-b8510-1567979a`.
+
 ## 2027-01-01 · B8.5.9 · Firewall Guardian
 
 Schválený Firewall Guardian C má v simulátore tri avizované protokoly a dve fázy. [Porovnanie prvých pokusov](docs/simulations/b8-campaign/firewall.json) dalo 94 výhier zo 140 oproti 88, medián ostal 8 ťahov. Osem testov prešlo. Ďalšia diskusia sa týka Archivára. Bez zmeny klienta. Záloha `backup/v2-before-b859-539cf0db`.

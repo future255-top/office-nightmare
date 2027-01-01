@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.10 · 2027-01-01.** Archivár C s dvoma fázami a odmenou za tri pečate. [Výsledky](docs/simulations/b8-campaign/archivist.json) pri zachovaní balíčka sú 125/140 výhier hráča pri starom zamykaní, 136/140 pri pečatiach bez odmeny a 135/140 s odmenou. Medián s odmenou 8 ťahov. Prešlo 13 testov. Klient bez zmeny. Ďalší na diskusiu je KPI Devourer. Pred ladením B9 zopakovať merania piatich prototypov vrátane Firewallu a dĺžky kampane. Pri zmene ťahu sa pôvodne strácali nedobraté karty. Oprava je zapnutá iba v novej štúdii Archivára. Overiť nízku náročnosť desiateho boja.
+
 **B8.5.9 · 2027-01-01.** Schválený Firewall Guardian C má v simulátore tri avizované protokoly a dve fázy. [Porovnanie prvých pokusov](docs/simulations/b8-campaign/firewall.json) dalo 94 výhier zo 140 oproti 88, medián ostal 8 ťahov. Osem testov prešlo. Ďalšia diskusia sa týka Archivára. Bez zmeny klienta.
 
 **B8.5.8 · 2027-01-01.** Schválený cieľ 15 bossov a 4 až 6 hodín. [Porovnanie 10, 12 a 15 bossov](docs/simulations/b8-campaign/DLZKA.md) má 420 modelových trás a 94 spoločných dokončení bez limitu. Pri minúte na ťah vychádza medián 15-bossovej kampane na 5 hodín. Ide o odhad. Preveriť dlhé súboje KPI a Architekta a zmerať tempo na telefóne. Klient bez zmeny. Prerokovať postupne Firewall, Archivára, KPI, Replikátora a Administrátora.

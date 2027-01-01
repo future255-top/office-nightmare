@@ -10,6 +10,12 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.10 · 2027-01-01.** Archivár C s dvoma fázami a odmenou za tri pečate. [Výsledky](archivist.json) pri zachovaní balíčka sú 125/140 výhier hráča pri starom zamykaní, 136/140 pri pečatiach bez odmeny a 135/140 s odmenou. Medián s odmenou 8 ťahov. Prešlo 13 testov. Klient bez zmeny. Ďalší na diskusiu je KPI Devourer. Pred ladením B9 zopakovať merania piatich prototypov vrátane Firewallu a dĺžky kampane. Pri zmene ťahu sa pôvodne strácali nedobraté karty. Oprava je zapnutá iba v novej štúdii Archivára. Overiť nízku náročnosť desiateho boja.
+
+Pri 162 HP sa v párnych ťahoch a pod 81 HP v každom ťahu zapečatí najviac jedna karta. Podmienka je jedna z troch možností. Ubrať 8/10 HP, získať 5/7 štítu alebo zahrať karty dvoch hrdinov. Simulátor hľadá riešenie z najviac troch viditeľných kariet bez ULTI a doberania. Pečať po ťahu zaniká. Po treťom rozbití nasleduje raz ťah bez pečate so šiestimi kartami, ak sú dostupné. V 138 pokusoch nastal voľný ťah, v 136 sa rozdalo šesť kariet. Rozbitých 610 zo 731 pečatí. Pevná priorita 70/70, striedanie 65/70. Najdlhší pokus trval 13 ťahov.
+
+Desať semien, sedem záchran a dve priority tímu. Bot priemernej úrovne používa päť energií a refundácie základných dvojíc. Vstupy po deviatom boji ostávajú zo štúdie dĺžky. Stĺpec historical reprodukuje pôvodných 52/140 s chybou, old používa rovnakú opravu ako oba varianty C. Spustenie cez `B4_MODELS=docs/simulations/b4/v21 node docs/simulations/b8-campaign/archive-study.mjs`.
+
 **B8.5.9 · 2027-01-01.** Schválený Firewall Guardian C má v simulátore tri avizované protokoly a dve fázy. [Porovnanie prvých pokusov](firewall.json) dalo 94 výhier zo 140 oproti 88, medián ostal 8 ťahov. Osem testov prešlo. Ďalšia diskusia sa týka Archivára. Bez zmeny klienta.
 
 Pri 158 HP sa do začiatku každého ťahu náhodne vyberie ochrana (8 štítu), útok (+3) alebo obnova (až 8 HP). Pri plnom zdraví sa obnova neponúka. Ak boss od začiatku ťahu stratí aspoň 12 HP vrátane horenia pred úderom, obnova sa zruší. Protiútok po zásahu sa do prahu neráta. Pri začiatku ťahu pod 79 HP nastúpi trvalá druhá fáza (11 štítu, útok +5, zákaz opakovania). Štít sa nesčítava. V tejto skúške boss aj počas obnovy vykonáva základný útok.
