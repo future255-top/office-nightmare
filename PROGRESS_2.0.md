@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.5.12a · Osobnosti hrdinov
+
+Schválené osobnosti desiatich hrdinov a občasné vzájomné podpichovanie v rámci existujúceho limitu replík. Zapísané do Q6.3. Administrátor zostáva v diskusii. Bez zmeny simulátora a klienta. Záloha `backup/v2-before-b8512a-cb2abce4`.
+
 ## 2027-01-01 · B8.5.12 · Replikátor a situačné hlášky
 
 Replikátor C, 170 HP. [Simulácia](docs/simulations/b8-campaign/replica.json) dala 101 výhier hráča zo 140, medián 9 ťahov. Boss prehovoril trikrát v 60 bojoch a štyrikrát v 80. V 70 bojoch hrdinovia reagovali dvakrát, v 63 raz a v siedmich zostali ticho. Prešlo 28 testov. Nasleduje diskusia o Administrátorovi. Klient bez zmeny. Záloha `backup/v2-before-b8512-42a68b58`.

@@ -10,6 +10,25 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+<a id="osobnosti"></a>
+
+**B8.5.12a · 2027-01-01.** Hlášky vyberá identita hrdinu bez ohľadu na pozíciu. Zachovať jeho hlas v súbojoch, pri ULTI, v príbehu, pri záchrane aj v kuchynke.
+
+| Hrdina | Spôsob vyjadrovania |
+|---|---|
+| Chronos | Analytické uvažovanie, suchý humor |
+| Aegis | Pokoj, sebaistota a ochrana tímu |
+| Ember | Výbušnosť, drzosť a sarkazmus |
+| Elixir | Starostlivosť a jemná irónia |
+| Oracle | Tajomné náznaky a predvídanie |
+| Hex | Uštipačné, bystré poznámky |
+| Volt | Energia a spontánnosť |
+| Nexus | Diplomacia a spolupráca |
+| Nox | Stručný, temný cynizmus |
+| Aurora | Optimizmus a povzbudenie |
+
+Podpichovanie je príležitostné. Viaže sa na konkrétnu situáciu a obaja musia byť živí a prítomní. Prvá poznámka a odpoveď vyčerpajú dve repliky hrdinov za boj. Ak už niektorý prehovoril, výmenu preskočiť. Bossovi zostávajú 3–4 hlášky za bežný boj. Medzi výmenami aspoň jeden celý ťah ticha. Presná frekvencia je otvorená na testovanie.
+
 **B8.5.12 · 2027-01-01.** Replikátor C, 170 HP. [Simulácia](replica.json) dala 101 výhier hráča zo 140, medián 9 ťahov. Boss prehovoril trikrát v 60 bojoch a štyrikrát v 80. V 70 bojoch hrdinovia reagovali dvakrát, v 63 raz a v siedmich zostali ticho. Prešlo 28 testov. Nasleduje diskusia o Administrátorovi. Klient bez zmeny.
 
 Spoločné pravidlo pre 15 bossov je 3–4 krátke hlášky za bežný súboj, najviac dve odpovede rôznych živých hrdinov, aspoň jeden celý ťah ticha medzi výmenami. Pri krátkych bojoch hovoriť menej. Bez opakovania situácie v jednom boji. Pri opakovaní s odovzdanou históriou vynechať poslednú formuláciu tej istej situácie. Výber textu má vlastný generátor. [Replikátor](banter.mjs) má 17 situácií po tri varianty. Ďalšie banky a zobrazenie bublín sú otvorené v Q6.3.
