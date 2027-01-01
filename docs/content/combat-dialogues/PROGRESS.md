@@ -23,3 +23,4 @@
 - **BD21** Štyri úrovne a skryté údaje · 2 úspešných testov.
 - **BD22** Návrhy osobností · 2 úspešných testov.
 - **BD23** Pamäť posledného stretnutia · 3 úspešných testov.
+- **BD24** Rizikové bojové situácie · 2 úspešných testov.

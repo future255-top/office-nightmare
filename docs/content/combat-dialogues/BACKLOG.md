@@ -23,3 +23,4 @@
 - [x] **BD21** Štyri úrovne a skryté údaje
 - [x] **BD22** Návrhy osobností
 - [x] **BD23** Pamäť posledného stretnutia
+- [x] **BD24** Rizikové bojové situácie

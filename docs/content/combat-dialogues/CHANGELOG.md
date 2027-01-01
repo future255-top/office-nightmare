@@ -23,3 +23,4 @@
 - **BD21** Samostatné meranie na štyroch kampaniach. 625 volieb akcie, 625 volieb cieľa a 22 823 prepočtov osobnosti bez zakázaného prístupu.
 - **BD22** Samostatné profily 15 bossov, preferencie, tvrdohlavosť, omyl a okamih zmeny taktiky. Návrhy nemenia povinné mechaniky ani aktívne pravidlá.
 - **BD23** 48 odviet v troch režimoch, 144 zhodných prehratí, 52 druhých omylov zo 158 opakovaní.
+- **BD24** Kontrola 50 130 posledných avíz bez rozdielu síl. Filter obranných slučiek po doplnení obnovy zachytil aj Elixir 50003 pri limite a pri 193 ťahoch.
