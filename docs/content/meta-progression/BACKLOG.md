@@ -33,3 +33,4 @@
 - [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok
 - [x] MP23 · Desaťtisíc prechodov a meranie histórie
 - [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie
+- [x] MP25 · Izolovaná zostava s kontrolou 198 vstupov Git a skúškou načítania modulov
