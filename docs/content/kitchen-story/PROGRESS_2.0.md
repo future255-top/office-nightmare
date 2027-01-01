@@ -17,3 +17,4 @@
 - KS16 · Vstup a bod obnovy `04f85793ec4f39c83ab49697419112946b5e1014`. Všetkých 12 600 rozdelení podpory cez 120 tímov, kontrola náhradnej scény bez vyradených.
 - KS17 · Vstup a bod obnovy `12493efe4a140a17bf8f97bf08f153645ca3e404`. Overené schválené citáty, desať dôsledkov, zákaz priameho potvrdenia náhľadu a 1 024 kombinácií epilógov.
 - KS18 · Vstup a bod obnovy `0ff02ea166e2337b2597de94278e15c8f913fdc8`. Overené štyri ID a názvy proti katalógom profilu 2541c130. Pôvod a Posledný odchádza iba po titulkoch.
+- KS19 · Vstup a bod obnovy `735a2c85a73a74f8d1d87e68e477600b476bb648`. 1 370 textových položiek v rozpočte, 8 498 slov. Bezstratové delenie replík do 96 znakov a kontrola opakovaní.

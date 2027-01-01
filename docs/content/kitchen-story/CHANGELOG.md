@@ -17,3 +17,4 @@
 - KS16 · Architekt, druhé dvere a podpora D · architect.mjs
 - KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov · ending.mjs
 - KS18 · Odmeny Osobného spisu a dodatočné odomknutie · bonuses.mjs
+- KS19 · Redakcia, prístupné dôkazy a rozsah čítania · pace.mjs, PACE.md, campaign.mjs, continuity.mjs, bonuses.mjs

@@ -17,3 +17,4 @@
 - [x] KS16 · Architekt, druhé dvere a podpora D
 - [x] KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov
 - [x] KS18 · Odmeny Osobného spisu a dodatočné odomknutie
+- [x] KS19 · Redakcia, prístupné dôkazy a rozsah čítania

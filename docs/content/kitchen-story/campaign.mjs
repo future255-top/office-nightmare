@@ -22,7 +22,7 @@ export function scene(id,when,direction,script,others=[]){
     const i=row.indexOf(' ')
     if(i<1)throw Error(id)
     return {speaker:row.slice(0,i),text:row.slice(i+1)}
-  }):script
+  }):script.map(line=>({...line}))
   return {id,when,direction,participants:[...new Set([...others,...lines.map(x=>x.speaker)])],lines}
 }
 
@@ -121,13 +121,22 @@ illusion,
 ['corporate Počítal som s každým z vás.|chronos Kde je váš stĺpec?|corporate Ja ten výkaz kontrolujem.|aegis Aj kontrolór si môže sadnúť na nesprávnu stoličku.',
 'record Ktorého?|corporate To meno tu predsa musí byť.']
 ]
+const evidence={
+  1:['POČET OHROZENÝCH OSÔB · 3 → 4'],
+  2:['PRIECHOD VOĽNÝ · 3/3','Dvere sa zatvárajú. Za sklom je ešte Ember.'],
+  3:['Kamera 2. Reťaz ťahá Aegis späť do zasadačky.','Ember sa vráti k navijaku. Zničí ho práve vtedy, keď Chronos zatvára dvere.'],
+  4:['IZOLÁCIA · počet zranení 0. Dátum prepustenia neurčený.'],
+  7:['Deväť ľudí nemalo prístup. Desiaty podal námietku.','Námietka vyradená ako ľudská chyba. Hlasovanie za zásah · 10 ku 0.'],
+  14:['Na oboch zápisniciach už stojí „Chyba používateľa.“','Čas zápisu je o minútu skorší než náš príchod.']
+}
 export const chapters=order.map(({id,stage,key,name},i)=>{
   const [arrival,role,change,quote,result,onward]=beats[i]
   const [before,after]=i<7?firstAct[i]:later[i-7]
   const make=(part,direction,script)=>scene('B'+String(stage).padStart(2,'0')+'-'+part,
     {stage,boss:id,event:part,rescued:Math.min(part==='win'?stage:stage-1,7)},direction,script)
   const win=make('win',result,after)
-  win.lines.splice(stage===15?0:win.lines.length,0,{speaker:'record',text:logText})
+  if(evidence[stage])win.lines.unshift(...evidence[stage].map(text=>({speaker:'record',text})))
+  if(stage!==14)win.lines.splice(stage===15?0:win.lines.length,0,{speaker:'record',text:logText})
   win.participants=[...new Set([...win.participants,'record'])]
   return {stage,id,name,key,role,onward,entry:make('entry',arrival,before),
     phase:make('phase',change,id+' '+quote),win}

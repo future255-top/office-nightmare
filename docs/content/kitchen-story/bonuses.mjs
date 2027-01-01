@@ -4,8 +4,8 @@ const bonus=(id,title,direction,script,others=[])=>({
   ...scene(id,{event:'profile',id},direction,script,others),title
 })
 export const extras=[
- bonus('RWD-15','Na druhej strane','Na rube výkazu sú tri vety ceruzkou.',
-   'record Dnes som sa trikrát pomýlil. Dvakrát som na to prišiel sám. Tretí raz si ku mne niekto prisadol. Ten tretí raz som sa naučil najviac.'),
+ bonus('RWD-15','Na druhej strane','Na rube výkazu je poznámka ceruzkou.',
+   'record Dnes som sa trikrát pomýlil. Dvakrát som na to prišiel sám.|record Tretí raz si ku mne niekto prisadol. Ten tretí raz som sa naučil najviac.'),
  bonus('RWD-30','Obed pre desať ľudí','Obyčajný deň mimo deja kampane. Nexus nesie desiatu stoličku. Aegis jej ide oproti a chytí ju za druhý koniec.',
    'aegis Kam ju dáme?|nexus Tam sedíš ty.|aegis Ale veď odtiaľ nedočiahnem na druhý koniec stola.|nexus A načo by si tam dočahovala?|elixir Kto chcel polievku?|volt Ja! A môžem si sadnúť sem?|hex Podľa zasadacieho poriadku…|ember Prosím ťa, dnes nie.|hex …si už päť minút sedím na kabáte.|nox Posuňte sa trochu.|chronos Takto sa ten stôl vôbec nedá obísť.|oracle Skús si sadnúť.',cast),
  bonus('ORIGIN','Pôvod Architekta','Prázdny stôl. Pod pečiatkou výkazu nočnej služby sa dá rozoznať rukopis. Ten istý stôl, pred rokmi. Vystupuje človek, ktorý tu pracoval.',
