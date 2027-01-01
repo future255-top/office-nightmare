@@ -38,3 +38,4 @@
 - [x] MP27 · Adaptéry KS/1 a bd-live-2 s kontrolou pozície a opravou dostupnosti III po siedmej výhre
 - [x] MP28 · B11.1 cez 21 trás a zmlúv, 1822 párových akcií, 933 volieb odmien a 450 výmen
 - [x] MP29 · D5 a KS20 cez 336 ukončených kampaní s kontrolou 5040 výhier a 672 rezerv
+- [x] MP30 · Firewall až Archivár s opakovaním, obnovou čítania a potvrdeným návratom do C2
