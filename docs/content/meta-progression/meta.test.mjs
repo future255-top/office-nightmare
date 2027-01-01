@@ -49,3 +49,14 @@ test('MP3 · documents and credits',()=>{
  assert.equal(reader(ids,false).scene,null)
  assert.equal(reader(ids,true).scene.id,'ORIGIN')
 })
+import {secrets,enterView} from './secrets.mjs'
+test('MP4 · thirty sequences, one effect per visit',()=>{
+ assert.ok(unique(secrets.map(e=>e.name))&&secrets.length===30)
+ assert.deepEqual(Object.values(Object.groupBy(secrets,e=>e.area)).map(a=>a.length),[5,5,5,5,5,5])
+ for(const e of secrets){
+   const play=enterView(e.area)
+   assert.equal(e.steps.map(play).at(-1)?.id,e.id)
+   assert.equal(e.steps.map(play).at(-1),null)
+   assert.equal(e.steps.map(enterView('kitchen')).at(-1),null)
+ }
+})
