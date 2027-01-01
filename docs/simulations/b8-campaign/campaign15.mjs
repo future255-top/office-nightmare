@@ -1,3 +1,4 @@
+import {initialBook,victory,options as offers,upgrade} from './mastery.mjs'
 import {personality,prepareAid,aidFor} from './personality.mjs'
 import {withTrialPlan} from '../b4/turn.mjs'
 import {increase,bonus,readClue} from './balance.mjs'
@@ -40,7 +41,7 @@ function mix(n){
 function prepare(p,team,stage,attempt){
  const book={mode:'choice',campaignNo:1,points:0,credits:[],wins:[{boss:stage-1,offers:true,participants:p.last}],slots:p.slots}
  const options=[]
- if(stage>1&&(stage-1)%3)for(const slot of p.slots){
+ if(!p.book&&stage>1&&(stage-1)%3)for(const slot of p.slots){
   const id=owner(slot)
   if(!team.includes(id)||!p.last.includes(id))continue
   const extra=cards.find(c=>c.heroId===id&&c.kind==='additional')
@@ -66,7 +67,7 @@ function prepare(p,team,stage,attempt){
    const deck=selected.filter(x=>owner(x)!==id).concat(hand)
    const keys=new Set(deck.filter(x=>team.includes(owner(x))).map(key))
    const score=allRecipes.filter(r=>r.keys.every(k=>keys.has(k))).reduce((n,r)=>n+(r.keys.length===3?3:1),0)
-   return [{deck,score:score+hand.filter(x=>x.tier==='II').length+(byId.get(c.id).kind==='base'?0.5:0)}]
+   return [{deck,score:score+8*hand.filter(x=>x.branch).length+hand.filter(x=>x.tier==='II').length+(byId.get(c.id).kind==='base'?0.5:0)}]
   })
   selected=opts.sort((a,b)=>b.score-a.score)[attempt>=3?1:0]?.deck??selected
  }
@@ -104,7 +105,11 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  const original=m
  if(mode){
   const raw=m
-  const adjust=s=>plan=>increase(actor?actor.change(s,plan):plan,bonus(mode,stage,s.heroes.turn))
+  const adjust=s=>plan=>{
+   const out=increase(actor?actor.change(s,plan):plan,bonus(mode,stage,s.heroes.turn))
+   return stage===2&&trial?.relief&&out?.forces?
+    {...out,forces:out.forces.map(x=>Math.max(0,x-trial.relief))}:out
+  }
   m={...raw,intent:s=>adjust(s)(raw.intent(s)),
      step:(s,move)=>{
       const result=withTrialPlan(adjust(s),()=>raw.step(s,move))
@@ -113,7 +118,8 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
      },special:(s,style)=>actor?.current?.id==='3a'?[]:raw.special(s,style)}
  }
  const rank=stage===1?1:stage<=4?2:stage<14?3:4
- const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m)
+ const trace=p.book?{play:[],fire:[]}:null
+ const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m,trace)
  const stats={startHP:s.heroes.team.reduce((t,x)=>t+x.hp,0),turns:0,redirect:0,blocked:false,fragment:0,phase3:0,used:0,memory:stage>=14&&!!greeting(id,previous)}
  if(stage>=3&&loadout==='keeper'){s.heroes.energy++;stats.fragment++}
  let prior={},turn=0,repeat=null,earlier=null,test,guard,plays,door=false
@@ -177,7 +183,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
    }
    if(final&&door&&s.heroes.boss<=48&&s.outcome==='active'){
     const options=choices(team)
-    const r=finish(s,240,options[mix(seed+303)%options.length])
+    const r=finish(s,240,options[mix(seed+303)%options.length],trace)
     stats.phase3=r.turn;stats.used=r.used;stats.turns+=r.turn;s.outcome=r.outcome
     break
    }
@@ -188,11 +194,12 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  }
  const c=skill.count
  if(trial)Object.assign(stats,{aid:trial.aid,card,history:actor?.history,resolved:actor?.resolved})
- return {...stats,team,win:s.outcome==='win',limit:s.outcome==='limit',life:s.heroes.team.map(t=>t.hp),pairs:c.pairs,
+ return {...stats,...trace,team,win:s.outcome==='win',limit:s.outcome==='limit',life:s.heroes.team.map(t=>t.hp),pairs:c.pairs,
   extra:c.used.filter(n=>n>55).length,secret:c.triples,ult:c.ult}
 }
 export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=null){
  const p={route:routeFor(rescue),hp:initialHealth(),slots,last:[],owned:Object.fromEntries(slots.map(c=>[c.id,c])),usage:{}}
+ if(probe?.master)p.book=initialBook()
  const mode=probe?.mode
  const rows=[]
  for(let stage=1;stage<=15;stage++){
@@ -200,6 +207,10 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
   let previous=null
   for(const [attempt,style] of roles.entries()){
    const team=stage<=2?starters:order(p,rotate&&stage>=8,attempt)
+   if(probe?.focusCard&&stage>=(probe.focusStage??5)){
+    const who=owner(probe.focusCard)
+    if(p.hp[who]&&!p.hp[who].down&&!team.includes(who))team[2]=who
+   }
    assert(team.length===3&&team.every(id=>!p.hp[id].down))
    const gear=prepare(p,team,stage,attempt)
    const rng=mix(seed*65537+stage*251+attempt*89)||1
@@ -220,13 +231,36 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
     entry={...p,hp}
    }
    const focus=mode?stage===4&&readClue(mix(seed+8743),attempt):probe?.focus
-   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode,probe?.trial?{personal:true,aid,light:probe.light,fast:probe.fast,live:probe.live}:null)
-   if(probe?.rewards&&stage>1&&(stage-1)%3)r.reward=gear.add?
+   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode,probe?.trial?{personal:true,aid,relief:probe.relief,light:probe.light,fast:probe.fast,live:probe.live}:null)
+   if(!p.book&&probe?.rewards&&stage>1&&(stage-1)%3)r.reward=gear.add?
     {hero:owner(gear.add),tier:gear.add.tier,equipped:gear.slots.some(c=>c.id===gear.add.id)}:
     {miss:team.some(t=>p.last.includes(t))?'noCard':'noOverlap'}
    rows.push({...r,stage,attempt,offer:gear.add?key(gear.add):null})
    previous={boss:paths[15][stage-1],blocked:r.blocked}
    if(!r.win)continue
+   if(p.book){
+    const row=rows.at(-1),policy=probe.master
+    const salt=mix(seed*97+FIRST_RESCUES.indexOf(rescue)*11+Number(rotate)+stage*191)
+    const changes=[]
+    if(policy==='mixed'&&[9,12].includes(stage)){
+     const list=Object.keys(p.book.owned).filter(id=>p.book.owned[id].branch)
+     if(list.length){
+      const id=list[salt%list.length],branch=p.book.owned[id].branch==='A'?'B':'A'
+      changes.push({id,branch});row.change=key({id})+':'+branch
+     }
+    }
+    p.book=victory(p.book,stage,team,changes)
+    if(p.book.pending){
+     const branch=policy==='mixed'?(salt%2?'A':'B'):policy
+     const pool=offers(p.book).filter(x=>!x.branch||x.branch===branch)
+     const high=pool.filter(x=>x.branch),list=high.length?high:pool
+     const choice=pool.find(x=>x.id===probe.focusCard?.id)??list[mix(salt)%list.length]
+     p.book=upgrade(p.book,choice)
+     row.earned=key(choice)+':'+(choice.branch??'II')
+    }
+    gear.owned=Object.fromEntries(Object.entries(p.book.owned).map(([id,x])=>[id,{id,...x,tier:x.branch?'II':x.tier}]))
+    gear.slots=gear.slots.map(x=>gear.owned[x.id])
+   }
    if(stage===15)break
    const report={life:r.life}
    if(stage<=7)report.rescued=p.route[stage-1]

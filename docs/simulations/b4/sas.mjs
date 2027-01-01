@@ -100,7 +100,7 @@ export function intent(s, effects = {}) {
   if (!move) return null
   const {life, openingLife = life, weak = false, minions} = s
   const {redirect = null, weakPower = 3} = effects
-  if (weak && weakPower !== 3 && weakPower !== 4) throw new RangeError('Invalid weakening')
+  if (weak && ![2, 3, 4, 5, 6].includes(weakPower)) throw new RangeError('Invalid weakening')
   const living = slots.filter(i => life[i] > 0)
   const first = highest(living, openingLife)
   const phase = s.before <= sas.phaseAt ? 2 : 1

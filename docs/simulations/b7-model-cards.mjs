@@ -1,4 +1,5 @@
 // Card effects shared by the model encounters beyond v21.
+import {specialize} from './b7-mastery.mjs'
 import {byId} from './b2-cards.mjs'
 import {cardRecord} from './b2-card-audit.mjs'
 import {resolveCard,cardCost} from './b3-abilities.mjs'
@@ -70,7 +71,7 @@ function playReserve(s,card,index,intent,combat){
   parts=[{type:'hit',amount:value,pierce:true}]
  }else if(key==='Nox-1'){
   // The first hit can remove the ward before B3 checks the second.
-  parts=[{type:'hit',amount:value},{type:'hit',amount:value,pierce:true}]
+  parts=[{type:'hit',amount:value,pierce:!!card.pierce},{type:'hit',amount:value,pierce:true}]
  }else if(key==='Nox-2'){
   const {target}=intent(s)
   const single=target.length===1&&target[0]===index
@@ -95,6 +96,7 @@ function playReserve(s,card,index,intent,combat){
  }else if(key==='Nox-3'){
   parts=[{type:'hit',amount:h.energy===cardCost(h,key,combat)?2*value:value}]
  }else throw Error('Chýba pravidlo rezervnej karty '+key)
+ if(card.extras)parts.push(...card.extras)
  const heroes=resolveCard(h,key,parts,combat)
  // Dve cesty returns a second card before payment. Offer the hand
  // after this return so Hallucination counts the entire draw.
@@ -108,13 +110,18 @@ export function castModelCard(s,move,model,effects,intent,combat){
  const slot=s.deck.find(c=>c.key===key)
  if(!slot||!s.heroes.hand.includes(key))throw Error('Karta nie je v ruke')
  const card=cardRecord(slot.id,slot.tier)
+ const cast=(state,tuned)=>applyCard(state,move,model,effects,intent,combat,tuned)
+ return slot.branch?specialize(s,card,slot.branch,aim,intent,combat,cast):cast(s,card)
+}
+function applyCard(s,move,model,effects,intent,combat,card){
+ const [key,aim]=move
  const actor=s.heroes.team.findIndex(t=>t.id===card.heroId)
  if(card.effect==='redraw'){
   if(move.length!==2||typeof aim!=='string')throw Error('Vyber kartu na vrátenie')
   return playReserve(s,card,aim,intent,combat)
  }
  const targeted=card.target==='ally'||card.effect==='scry'
- if(move.length!==(targeted?2:1)||targeted&&(!Number.isInteger(aim)||aim<0||aim>2))
+ if(move.length!==(targeted?2:1)||targeted&&(!Number.isInteger(aim)||aim<0||aim>(card.effect==='scry'?card.value-1:2)))
   throw Error('Neplatný cieľ alebo výber')
  if(card.effect!=='weaken'&&!['aegis','chronos','ember','elixir'].includes(card.heroId))
   return playReserve(s,card,aim,intent,combat)

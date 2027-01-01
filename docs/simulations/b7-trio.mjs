@@ -113,6 +113,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
    break
   default:throw Error('Chýba pravidlo karty '+key)
  }
+ if(card.extras)parts.push(...card.extras)
  next.heroes=resolveCard(heroes,key,parts,combat)
  state[observeParts]?.(structuredClone(parts))
  // B3's lastAttack can survive a support card. Echo looks back exactly

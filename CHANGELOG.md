@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B9.1f.3 · Odmeny D v celej kampani
+
+[Porovnanie s C3](docs/simulations/b8-campaign/ODMENY_D.md) zahŕňa 6 × 336 štartov a 160 cielených ciest. Všetkých 80 vetiev overených v simulátore. Miešaná skupina dokončila 336 ciest, medián 265,75 minúty. Ďalej preveriť Keepera spolu s Inboxom a zriedkavé efekty. Klient bez zmeny. Záloha `backup/v2-before-b91f3-90f51b4d`.
+
 ## 2027-01-01 · B9.1f.2 · Zmena špecializácie
 
 V samostatnom modeli odmien možno meniť vetvy iba v kuchynke. Prešlo 7 testov a kontrola pôvodných 336 ciest bez zmeny výsledkov. Klient bez zmeny. Záloha `backup/v2-before-b91f2-8813f3a6`.

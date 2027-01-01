@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1f.3 · Odmeny D v celej kampani
+
+[Porovnanie s C3](ODMENY_D.md) zahŕňa 6 × 336 štartov a 160 cielených ciest. Všetkých 80 vetiev overených v simulátore. Miešaná skupina dokončila 336 ciest, medián 265,75 minúty. Ďalej preveriť Keepera spolu s Inboxom a zriedkavé efekty. Klient bez zmeny. Záloha `backup/v2-before-b91f3-90f51b4d`.
+
 ## 2027-01-01 · B9.1f.2 · Zmena špecializácie
 
 Prvú vetvu si hráč vyberie pri vylepšení na III. Zmeniť ju môže bezplatne iba v kuchynke pri ľubovoľnom počte majstrovských kariet vrátane rezervy. Liečenie ani iná odmena sa neminie. Po prehre ani v príprave pred bossom sa vetva meniť nedá. Pomoc D ostáva samostatná. Pri súčasnom tempe sú zmeny možné po 9. a 12. výhre. Výber po 13. a 14. výhre platí do konca kampane.

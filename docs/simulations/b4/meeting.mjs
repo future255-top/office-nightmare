@@ -80,7 +80,7 @@ function forecast(s, effects, active) {
   const {move, living, index} = active
   const {before, openingLife = s.life, weak = false, spoke, discussionBonus} = s
   const {redirect = null, weakPower = 3} = effects
-  if (weak && weakPower !== 3 && weakPower !== 4) throw new RangeError('Invalid weakening')
+  if (weak && ![2, 3, 4, 5, 6].includes(weakPower)) throw new RangeError('Invalid weakening')
   const phase = before <= meeting.phaseAt ? 2 : 1
   const spread = move === attendance
   const target = spread ? living : [living.includes(redirect) ? redirect : highest(living, openingLife)]

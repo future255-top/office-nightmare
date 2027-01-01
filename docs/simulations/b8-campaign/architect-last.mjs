@@ -1,3 +1,4 @@
+import {settle,pair,record} from '../b7-mastery.mjs'
 import {allRecipes as recipes} from './synergy.mjs'
 import {cards as base} from '../b2-cards.mjs'
 import {resolveBossTurn,ultimate,canUseUltimate,cardCost} from '../b3-abilities.mjs'
@@ -80,6 +81,7 @@ export function match(h,f,k,ordinary){
    if(f.paid<2){
     if(!f.paid&&f.passive==='volt')h.energy++
     if(!f.paid&&f.passive==='nexus')pad(h,3)
+    if(f.trace&&ordinary&&f.real.includes(a))pair(h,f.deck,[a,k],f.trace)
     h.energy++;f.paid++
    }
   }
@@ -132,10 +134,10 @@ function protocol(f){
   return r
  }}
 }
-export function finish(input,max,choice=[]){
+export function finish(input,max,choice=[],trace=null){
  let s=structuredClone(input)
  s.heroes.boss+=max-192;s.heroes.maxBoss=max
- const f={cards:choice.slice(0,2),passive:choice[2],left:3,pairs:new Set(),interrupts:0,strikes:0}
+ const f={trace,deck:s.deck,cards:choice.slice(0,2),passive:choice[2],left:3,pairs:new Set(),interrupts:0,strikes:0}
  let turn=0
  const result=outcome=>({turn,outcome,used:choice.slice(0,2).length-f.cards.length,interrupts:f.interrupts,strikes:f.strikes})
  for(turn=1;turn<=30;turn++){
@@ -163,6 +165,7 @@ export function finish(input,max,choice=[]){
      if(f.discount>0){h.round.discount=k;f.discount--}
      s[observeParts]=parts=>{f.parts=parts}
      s=castModelCard(s,move,{intent:()=>({target:f.left===1?[0,1,2]:[]})},()=>({}),()=>({target:f.left===1?[0,1,2]:[]}),combat)
+     record(trace,s,k)
      delete s[observeParts]
      s.previousHero=byKey.get(k).heroId
     }
@@ -176,6 +179,7 @@ export function finish(input,max,choice=[]){
   const h=s.heroes
   const o={turn:h.turn,boss:h.boss,before:h.boss,life:h.team.map(t=>t.hp),weak:s.opening.weak}
   const r=resolveBossTurn(h,protocol(f),o,{perBlock:s.perBlock,weakPower:s.weakPower??3,guard:s.guard},{energy:5-s.loan,regen:s.regen})
+  if(trace){settle(h,r.heroes,r.result,trace);if(!r.heroes.boss)return result('win')}
   if(r.result.outcome!=='active')return result(r.result.outcome)
   s={...deal(r.heroes,s.rng,h.pile,s.discard.concat(h.hand),true),deck:s.deck,opening:r.opening,previousDirect:0,previousHero:null}
   if(f.broken||f.pause||f.left===1){f.pause=f.broken;f.left=3;f.pairs.clear()}

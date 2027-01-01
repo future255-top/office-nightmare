@@ -66,7 +66,7 @@ export function intent(s, effects = {}) {
       before < boss || before > auditor.maxHp) throw new RangeError('Invalid Auditor turn or HP')
   const living = slots.filter(i => life[i] > 0)
   if (!boss || !living.length) return null
-  if (weak && weakPower !== 3 && weakPower !== 4) throw new RangeError('Invalid weakening')
+  if (weak && ![2, 3, 4, 5, 6].includes(weakPower)) throw new RangeError('Invalid weakening')
 
   const move = moveFor(turn)
   const log = audit(s, actions, living, move)

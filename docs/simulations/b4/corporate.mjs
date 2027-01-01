@@ -62,7 +62,7 @@ function forecast(s, effects, active) {
   const {move, living, late} = active
   const {openingLife = s.life, before, boss, weak = false, kpi, e} = s
   const {lastActor = null, redirect = null, weakPower = 3, tick = 0, cover} = effects
-  if (!points(tick) || (weak && weakPower !== 3 && weakPower !== 4)) throw new RangeError('Invalid effect')
+  if (!points(tick) || (weak && ![2, 3, 4, 5, 6].includes(weakPower))) throw new RangeError('Invalid effect')
   if (move !== finale && cover !== undefined) throw new RangeError('No door choice on this turn')
 
   let power = 0, spread = false, record = null, choice = null

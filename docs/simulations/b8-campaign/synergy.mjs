@@ -1,3 +1,5 @@
+import {dashboard} from '../b4/dashboard.mjs'
+import {settle,pair,record} from '../b7-mastery.mjs'
 import {readFileSync} from 'node:fs'
 import {cards} from '../b2-cards.mjs'
 import {begin} from '../b3-abilities.mjs'
@@ -60,7 +62,7 @@ function sync(s){
  return s
 }
 // mode 0: no recipes, A: refunds, B: effects, C: both, P: both without secrets.
-export function engine(b,mode,energy=5,rescueTurns=2,model=null){
+export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
  const m=model??models[b],lookup=model?allEndings:endings
  let previous=null
  const count={pairs:0,triples:0,refunds:0,cards:0,ult:0,turns:0,used:[],rescues:0}
@@ -110,6 +112,7 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null){
     if(id===53)a.team.forEach((t,j)=>shield(t,Math.min(3,rest[j])))
    }
   }
+  if(trace)settle(h,a,r,trace)
   if(n.actionLoss&&n.opening)n.opening.before=a.boss
   seen.clear();previous=null;paid=0;late=[];peek=[]
   return {...step,state:sync(n)}
@@ -158,6 +161,7 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null){
   const priorAim=on(61)?m.intent({...s,redirect:undefined}).target:[]
   const step=m.step(input,move),n=step.state,a=n.heroes
   a.ward+=Math.min(skip,Math.max(0,h.ward-strip))
+  if(skip&&n.opening?.crystals)a.ward=Math.min(a.ward,dashboard.wardPerCrystal*Object.values(n.opening.crystals).filter(Boolean).length)
   const gained=a.team.flatMap((t,j)=>t.hp>h.team[j].hp?[j]:[])
   const drew=a.hand.filter(x=>!h.hand.includes(x))
   if(drew.length)peek=[]
@@ -173,6 +177,10 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null){
   if(mode==='A'||mode==='C'||mode==='P'){
    const refund=paid-beforePaid
    a.energy+=refund;count.refunds+=refund
+  }
+  if(trace){
+   record(trace,n,k)
+   for(const r of matches)if(active.includes(r.id)&&r.keys.length===2)pair(a,s.deck,r.keys,trace)
   }
   for(const id of active){
    switch(id){

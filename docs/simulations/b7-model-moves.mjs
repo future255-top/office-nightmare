@@ -12,7 +12,7 @@ export function movesFor(s,key){
  if(card.effect==='redraw')return h.hand.filter(k=>k!==key).map(k=>[key,k])
  if(key==='Hex-3'&&h.turn>h.curseUntil)return []
  if(card.effect==='scry'){
-  const n=cardRecord(card.id,s.deck.find(c=>c.key===key).tier).value
+  const n=s.deck.find(c=>c.key===key).branch==='A'?5:cardRecord(card.id,s.deck.find(c=>c.key===key).tier).value
   return h.pile.slice(0,n).map((_,i)=>[key,i])
  }
  if(card.target==='ally')return h.team.flatMap((t,i)=>t.hp?[[key,i]]:[])

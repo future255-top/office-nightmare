@@ -65,7 +65,7 @@ export function intent(state, effects = {}) {
   const {redirect = null, weakPower = 3, actionLoss = []} = effects
   const living = slots.filter(i => life[i] > 0)
   if (!boss || !living.length) return null
-  if (weak && weakPower !== 3 && weakPower !== 4) throw new RangeError('Invalid weakening')
+  if (weak && ![2, 3, 4, 5, 6].includes(weakPower)) throw new RangeError('Invalid weakening')
 
   const phase = before <= query.phaseAt ? 2 : 1
   const power = move.power[phase - 1] - (weak ? weakPower : 0)
