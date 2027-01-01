@@ -1,3 +1,4 @@
+import {makeArena} from '../k14-arena.mjs'
 import {dashboard} from '../b4/dashboard.mjs'
 import {settle,pair,record} from '../b7-mastery.mjs'
 import {readFileSync} from 'node:fs'
@@ -62,7 +63,7 @@ function sync(s){
  return s
 }
 // mode 0: no recipes, A: refunds, B: effects, C: both, P: both without secrets.
-export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
+export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null,revised=false){
  const m=model??models[b],lookup=model?allEndings:endings
  let previous=null
  const count={pairs:0,triples:0,refunds:0,cards:0,ult:0,turns:0,used:[],rescues:0}
@@ -106,7 +107,14 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
    for(const {id,i,x} of late){
     if(id===8||id===45)shield(a.team[i],Math.min(3,rest[i]))
     if(id===66&&a.team[i]?.hp)shield(a.team[i],Math.max(0,Math.min(3,r.after.life[i]+x-a.team[i].max)))
-    if(id===68)draw(a)
+    if(id===68){
+     if(revised&&!a.pile.length&&n.discard.length&&a.hand.length<(a.round.handLimit??7)){
+      const d={hand:[],pile:[],discard:n.discard.slice(),rng:n.rng}
+      makeArena().draw(d,1)
+      a.pile=d.hand.concat(d.pile);n.discard=d.discard;n.rng=d.rng
+     }
+     draw(a)
+    }
     if(id===47)hit(a,x,true)
     if(id===50){n.opening.weak=true;n.weakPower=3}
     if(id===53)a.team.forEach((t,j)=>shield(t,Math.min(3,rest[j])))
@@ -155,6 +163,7 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
   if(on(57)&&last==='Nox-0')skip=Math.max(skip,Math.min(5,s.previousDirect??0))
   if(on(71)&&h.curseUntil>=h.turn)skip=Math.max(skip,3)
   if(on(73)&&h.team.filter(t=>t.hp&&t.id!=='nexus'&&t.shield).length===2)strip=3
+  if(revised&&on(83)&&seen.get('d').bash)skip=Math.max(skip,3)
   if(on(78)&&h.curseUntil>=h.turn)skip=h.ward
   skip=Math.min(skip,Math.max(0,h.ward-strip))
   const input=skip||strip?{...s,heroes:{...h,ward:Math.max(0,h.ward-strip-skip)}}:s
@@ -237,7 +246,9 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
     case 58:if(dawn&&last==='Aurora-1')shield(hero('aurora'),3);break
     case 59:if(target('Volt-2')==='aegis')defer(id);break
     case 60:if(target('l')==='aegis'&&seen.get('l').gained.includes(seen.get('l').i))defer(id);break
-    case 61:if(target('Nexus-0')==='aegis'&&priorAim.length===1)heal(a.team[priorAim[0]],3);break
+    case 61:
+     if((revised?a.team[i]?.id==='aegis'&&s.redirect===i:target('Nexus-0')==='aegis')&&priorAim.length===1)heal(a.team[priorAim[0]],3)
+     break
     case 62:if(h.fire.length===1)hit(a,3,true);break
     case 63:if(h.fire.length)shield(a.team[seen.get('C').i],3);break
     case 64:if(cursed&&a.fire.length>h.fire.length)a.fire[h.fire.length]+=2;break
@@ -260,8 +271,13 @@ export function engine(b,mode,energy=5,rescueTurns=2,model=null,trace=null){
      if(id===82&&seen.get('Aurora-0').i===i&&seen.get('Aurora-0').shielded)shield(a.team[j],3)
      break
     }
-    case 83:if(seen.get('d').bash)hit(a,3);break
-    case 84:if(!rawEnergy&&s.opening.weak)for(const j of single)shield(a.team[j],2);break
+    case 83:if(!revised&&seen.get('d').bash)hit(a,3);break
+    case 84:
+     if(!rawEnergy&&s.opening.weak){
+      if(revised)n.weakPower=(s.weakPower??3)+2
+      else for(const j of single)shield(a.team[j],2)
+     }
+     break
     case 85:if(!rawEnergy&&seen.get('Oracle-1').oracle)draw(a);break
     default:throw Error('Unknown effect')
    }

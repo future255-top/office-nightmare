@@ -41,7 +41,7 @@ Pri Dodatku vyžaduj v aktívnej trojici kariet Hex aj Zápis do knihy. Jej klia
 
 ## Kontrola pred ladením
 
-Testy overujú názvy, vlastníkov, unikátne dvojice, ceny a možnosť zostaviť aktívny balík. Tieto nové efekty ešte nie sú napojené na bojový simulátor. Osobitne preveriť kombinovanie vlastného vrátenia Volt s bonusmi dvojíc, poradie pri Zhasnutí a dostupnosť dvojíc po zmene zostavy.
+Testy overujú názvy, vlastníkov, unikátne dvojice, ceny a možnosť zostaviť aktívny balík. Aktuálne merania a cielené skúšky 30 účinkov v simulátore sú v [B10.3](B10_COVERAGE.md). Štyri opravy zatiaľ používa iba skúšobný režim. Osobitne preveriť kombinovanie vlastného vrátenia Volt s bonusmi dvojíc, poradie pri Zhasnutí a dostupnosť dvojíc po zmene zostavy.
 
 ## Druhá šanca
 

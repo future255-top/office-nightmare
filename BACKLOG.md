@@ -373,7 +373,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Päť meraní](docs/simulations/b8-campaign/B10_DIFFICULTY.md) · 840 kampaní, zhoda Pracovného dňa s B10. Nadčasy 2 na zváženie. Záloha `backup/v2-before-b102-25313da8`.
 
 - [x] **B10.2** Porovnať tri obťažnosti.
-- [ ] **B10.3** Overiť kombinácie a špecializácie.
+[Kontrola účinkov](docs/simulations/b8-campaign/B10_COVERAGE.md) · 286 testov prešlo, 336 meraných kampaní, 168 párov pri štyroch voliteľných opravách. Predvolené D5 a klient bez zmien. Záloha `backup/v2-before-b103-fc1c7cc9`.
+
+- [x] **B10.3** Cielené skúšky 85 kombinácií a 80 špecializácií, pokrytie počas kampane.
+- [ ] **B10.3a** Pred zapnutím opráv skontrolovať kombinácie s vyššími stupňami oslabenia, plošným útokom, posledným protokolom a obmedzením ruky.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

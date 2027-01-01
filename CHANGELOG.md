@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B10.3 · Kombinácie a špecializácie
+
+[Kontrola účinkov](docs/simulations/b8-campaign/B10_COVERAGE.md) · 286 testov prešlo, 336 meraných kampaní, 168 párov pri štyroch voliteľných opravách. Predvolené D5 a klient bez zmien. Záloha `backup/v2-before-b103-fc1c7cc9`.
+
 ## 2027-01-01 · B10.2 · Obťažnosť
 
 [Päť meraní](docs/simulations/b8-campaign/B10_DIFFICULTY.md) · 840 kampaní, zhoda Pracovného dňa s B10. Nadčasy 2 na zváženie. Záloha `backup/v2-before-b102-25313da8`.

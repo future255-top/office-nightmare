@@ -1,0 +1,17 @@
+{
+ "baseline": {
+  "finished": 167,
+  "limits": 1,
+  "attempts": 2906,
+  "archFirst": 101,
+  "minutes": 261.5
+ },
+ "candidate": {
+  "finished": 167,
+  "limits": 1,
+  "attempts": 2908,
+  "archFirst": 99,
+  "minutes": 261.5
+ },
+ "different": 40
+}
