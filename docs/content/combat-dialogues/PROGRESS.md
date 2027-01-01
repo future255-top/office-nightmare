@@ -36,3 +36,4 @@
 - **BD34** Úsporná pamäť počutých viet · 5 úspešných testov.
 - **BD35** Reakcie desiatich hrdinov na vlastnú ulti · 28 úspešných testov.
 - **BD36** Mapa 85 receptov V3 a ich potvrdených výsledkov · 10 úspešných testov.
+- **BD37** Rozbor piatich zastavení na Inboxe · 3 úspešných testov.

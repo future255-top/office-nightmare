@@ -1,0 +1,2977 @@
+{
+ "team": "chronos/elixir/oracle",
+ "all": 168,
+ "totals": {
+  "D5": {
+   "routes": 0,
+   "wins": 0,
+   "matchedWins": 2
+  },
+  "swap": {
+   "routes": 4,
+   "wins": 6,
+   "matchedWins": 4
+  },
+  "defend": {
+   "routes": 4,
+   "wins": 10,
+   "matchedWins": 0
+  },
+  "expert": {
+   "routes": 5,
+   "wins": 11,
+   "matchedWins": 4
+  },
+  "flood": {
+   "routes": 5,
+   "wins": 10,
+   "matchedWins": 2
+  },
+  "spam": {
+   "routes": 0,
+   "wins": 0,
+   "matchedWins": 2
+  },
+  "energy": {
+   "routes": 3,
+   "wins": 6,
+   "matchedWins": 0
+  },
+  "hp": {
+   "routes": 3,
+   "wins": 4,
+   "matchedWins": 0
+  }
+ },
+ "routes": [
+  {
+   "route": "50003/elixir/steady",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 2420650066,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       23
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "B",
+      "Oracle-2",
+      "Oracle-0",
+      "t"
+     ],
+     "openingLoss": [
+      11,
+      33,
+      20
+     ],
+     "replies": [
+      33,
+      19,
+      4
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       34
+      ],
+      "swap": [
+       "loss",
+       8,
+       34
+      ],
+      "defend": [
+       "win",
+       19,
+       22
+      ],
+      "expert": [
+       "win",
+       9,
+       16
+      ],
+      "flood": [
+       "loss",
+       8,
+       30
+      ],
+      "spam": [
+       "loss",
+       8,
+       34
+      ],
+      "energy": [
+       "loss",
+       8,
+       34
+      ],
+      "hp": [
+       "loss",
+       8,
+       34
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 2634364506,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       23
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "x",
+      "t",
+      "a",
+      "B",
+      "Oracle-0"
+     ],
+     "openingLoss": [
+      13,
+      0,
+      17
+     ],
+     "replies": [
+      0,
+      19,
+      19,
+      24,
+      8
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       16,
+       37
+      ],
+      "swap": [
+       "win",
+       17,
+       2
+      ],
+      "defend": [
+       "loss",
+       16,
+       37
+      ],
+      "expert": [
+       "win",
+       9,
+       16
+      ],
+      "flood": [
+       "win",
+       16,
+       5
+      ],
+      "spam": [
+       "loss",
+       16,
+       37
+      ],
+      "energy": [
+       "win",
+       15,
+       9
+      ],
+      "hp": [
+       "win",
+       17,
+       23
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 3183914305,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       23
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "a",
+      "B",
+      "r",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      11,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      21,
+      16
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       10,
+       16
+      ],
+      "swap": [
+       "loss",
+       8,
+       29
+      ],
+      "defend": [
+       "win",
+       13,
+       15
+      ],
+      "expert": [
+       "loss",
+       10,
+       16
+      ],
+      "flood": [
+       "win",
+       10,
+       5
+      ],
+      "spam": [
+       "loss",
+       10,
+       16
+      ],
+      "energy": [
+       "win",
+       10,
+       21
+      ],
+      "hp": [
+       "loss",
+       9,
+       20
+      ]
+     }
+    },
+    {
+     "attempt": 4,
+     "seed": 2143976807,
+     "style": "average",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       23
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "r",
+      "x",
+      "l",
+      "Oracle-1",
+      "t"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      17
+     ],
+     "replies": [
+      33,
+      19,
+      19
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       56
+      ],
+      "swap": [
+       "loss",
+       8,
+       26
+      ],
+      "defend": [
+       "win",
+       17,
+       6
+      ],
+      "expert": [
+       "win",
+       10,
+       18
+      ],
+      "flood": [
+       "loss",
+       9,
+       49
+      ],
+      "spam": [
+       "loss",
+       9,
+       36
+      ],
+      "energy": [
+       "loss",
+       9,
+       28
+      ],
+      "hp": [
+       "loss",
+       9,
+       43
+      ]
+     }
+    },
+    {
+     "attempt": 5,
+     "seed": 3993117848,
+     "style": "expert",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       23
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "r",
+      "l",
+      "Oracle-2",
+      "t",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      4,
+      21,
+      15
+     ],
+     "replies": [
+      21,
+      21,
+      18
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       9,
+       27
+      ],
+      "swap": [
+       "loss",
+       9,
+       20
+      ],
+      "defend": [
+       "win",
+       22,
+       6
+      ],
+      "expert": [
+       "loss",
+       9,
+       27
+      ],
+      "flood": [
+       "win",
+       10,
+       5
+      ],
+      "spam": [
+       "loss",
+       9,
+       27
+      ],
+      "energy": [
+       "win",
+       9,
+       20
+      ],
+      "hp": [
+       "loss",
+       9,
+       27
+      ]
+     }
+    },
+    {
+     "attempt": 6,
+     "seed": 369004851,
+     "style": "attacker",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       23
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-1",
+      "t",
+      "a",
+      "u",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      17
+     ],
+     "replies": [
+      33,
+      20
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       5,
+       59
+      ],
+      "swap": [
+       "loss",
+       7,
+       45
+      ],
+      "defend": [
+       "loss",
+       21,
+       26
+      ],
+      "expert": [
+       "loss",
+       8,
+       17
+      ],
+      "flood": [
+       "loss",
+       6,
+       35
+      ],
+      "spam": [
+       "loss",
+       6,
+       43
+      ],
+      "energy": [
+       "loss",
+       5,
+       63
+      ],
+      "hp": [
+       "loss",
+       5,
+       59
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "50003/oracle/steady",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": false,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 2420650066,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "B",
+      "Oracle-2",
+      "Oracle-0",
+      "t"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      20
+     ],
+     "replies": [
+      33,
+      19,
+      5
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       44
+      ],
+      "swap": [
+       "loss",
+       8,
+       44
+      ],
+      "defend": [
+       "loss",
+       25,
+       19
+      ],
+      "expert": [
+       "loss",
+       11,
+       38
+      ],
+      "flood": [
+       "loss",
+       8,
+       69
+      ],
+      "spam": [
+       "loss",
+       8,
+       47
+      ],
+      "energy": [
+       "loss",
+       8,
+       44
+      ],
+      "hp": [
+       "loss",
+       8,
+       44
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 2634364506,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "x",
+      "t",
+      "a",
+      "B",
+      "Oracle-0"
+     ],
+     "openingLoss": [
+      13,
+      0,
+      17
+     ],
+     "replies": [
+      0,
+      7,
+      7,
+      21,
+      10,
+      10
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       19,
+       30
+      ],
+      "swap": [
+       "win",
+       21,
+       15
+      ],
+      "defend": [
+       "loss",
+       19,
+       30
+      ],
+      "expert": [
+       "win",
+       9,
+       2
+      ],
+      "flood": [
+       "win",
+       23,
+       7
+      ],
+      "spam": [
+       "loss",
+       19,
+       30
+      ],
+      "energy": [
+       "loss",
+       16,
+       41
+      ],
+      "hp": [
+       "loss",
+       19,
+       30
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 3183914305,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "a",
+      "B",
+      "r",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      15,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      7,
+      18
+     ],
+     "results": {
+      "D5": [
+       "win",
+       10,
+       12
+      ],
+      "swap": [
+       "win",
+       10,
+       9
+      ],
+      "defend": [
+       "loss",
+       24,
+       10
+      ],
+      "expert": [
+       "win",
+       10,
+       12
+      ],
+      "flood": [
+       "win",
+       10,
+       17
+      ],
+      "spam": [
+       "win",
+       10,
+       12
+      ],
+      "energy": [
+       "loss",
+       10,
+       8
+      ],
+      "hp": [
+       "loss",
+       13,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "50001/elixir/rotate",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 3505039242,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-0",
+      "a",
+      "x",
+      "t",
+      "r"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      17
+     ],
+     "replies": [
+      33,
+      19,
+      13
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       9,
+       65
+      ],
+      "swap": [
+       "loss",
+       8,
+       60
+      ],
+      "defend": [
+       "win",
+       21,
+       4
+      ],
+      "expert": [
+       "loss",
+       9,
+       58
+      ],
+      "flood": [
+       "loss",
+       9,
+       68
+      ],
+      "spam": [
+       "loss",
+       10,
+       65
+      ],
+      "energy": [
+       "loss",
+       9,
+       65
+      ],
+      "hp": [
+       "loss",
+       9,
+       65
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 1371583221,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-2",
+      "t",
+      "a",
+      "r",
+      "l"
+     ],
+     "openingLoss": [
+      11,
+      3,
+      6
+     ],
+     "replies": [
+      3,
+      7,
+      12,
+      7,
+      6,
+      4
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       18,
+       15
+      ],
+      "swap": [
+       "loss",
+       14,
+       34
+      ],
+      "defend": [
+       "loss",
+       18,
+       15
+      ],
+      "expert": [
+       "loss",
+       13,
+       7
+      ],
+      "flood": [
+       "win",
+       22,
+       8
+      ],
+      "spam": [
+       "loss",
+       18,
+       15
+      ],
+      "energy": [
+       "loss",
+       21,
+       33
+      ],
+      "hp": [
+       "loss",
+       19,
+       33
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 3407446994,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-2",
+      "Oracle-1",
+      "t",
+      "l",
+      "r"
+     ],
+     "openingLoss": [
+      8,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      7,
+      22,
+      1
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       11,
+       23
+      ],
+      "swap": [
+       "loss",
+       11,
+       23
+      ],
+      "defend": [
+       "loss",
+       17,
+       20
+      ],
+      "expert": [
+       "loss",
+       11,
+       23
+      ],
+      "flood": [
+       "loss",
+       11,
+       8
+      ],
+      "spam": [
+       "loss",
+       11,
+       23
+      ],
+      "energy": [
+       "loss",
+       11,
+       29
+      ],
+      "hp": [
+       "loss",
+       12,
+       35
+      ]
+     }
+    },
+    {
+     "attempt": 4,
+     "seed": 4200065438,
+     "style": "average",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "r",
+      "t",
+      "Oracle-0",
+      "u",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      11,
+      33,
+      17
+     ],
+     "replies": [
+      33,
+      19,
+      5
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       37
+      ],
+      "swap": [
+       "loss",
+       7,
+       62
+      ],
+      "defend": [
+       "win",
+       22,
+       8
+      ],
+      "expert": [
+       "win",
+       10,
+       14
+      ],
+      "flood": [
+       "loss",
+       8,
+       37
+      ],
+      "spam": [
+       "loss",
+       8,
+       37
+      ],
+      "energy": [
+       "loss",
+       8,
+       38
+      ],
+      "hp": [
+       "loss",
+       8,
+       46
+      ]
+     }
+    },
+    {
+     "attempt": 5,
+     "seed": 3661649925,
+     "style": "expert",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "r",
+      "Oracle-2",
+      "x",
+      "Oracle-0",
+      "u"
+     ],
+     "openingLoss": [
+      9,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      21,
+      13
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       9,
+       25
+      ],
+      "swap": [
+       "loss",
+       9,
+       25
+      ],
+      "defend": [
+       "loss",
+       18,
+       19
+      ],
+      "expert": [
+       "loss",
+       9,
+       25
+      ],
+      "flood": [
+       "loss",
+       9,
+       28
+      ],
+      "spam": [
+       "loss",
+       9,
+       25
+      ],
+      "energy": [
+       "win",
+       10,
+       12
+      ],
+      "hp": [
+       "loss",
+       9,
+       17
+      ]
+     }
+    },
+    {
+     "attempt": 6,
+     "seed": 975665796,
+     "style": "attacker",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "u",
+      "Oracle-0",
+      "a",
+      "r",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      14
+     ],
+     "replies": [
+      33,
+      18
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       6,
+       68
+      ],
+      "swap": [
+       "loss",
+       6,
+       58
+      ],
+      "defend": [
+       "loss",
+       24,
+       39
+      ],
+      "expert": [
+       "loss",
+       10,
+       26
+      ],
+      "flood": [
+       "loss",
+       5,
+       78
+      ],
+      "spam": [
+       "loss",
+       6,
+       68
+      ],
+      "energy": [
+       "loss",
+       8,
+       47
+      ],
+      "hp": [
+       "loss",
+       6,
+       68
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "50002/elixir/rotate",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4069573955,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "t",
+      "B",
+      "r",
+      "Oracle-0",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      17
+     ],
+     "replies": [
+      33,
+      31
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       7,
+       61
+      ],
+      "swap": [
+       "loss",
+       8,
+       55
+      ],
+      "defend": [
+       "win",
+       21,
+       6
+      ],
+      "expert": [
+       "win",
+       9,
+       18
+      ],
+      "flood": [
+       "loss",
+       7,
+       61
+      ],
+      "spam": [
+       "loss",
+       8,
+       62
+      ],
+      "energy": [
+       "loss",
+       7,
+       61
+      ],
+      "hp": [
+       "loss",
+       7,
+       61
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 3531383025,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "Oracle-2",
+      "Oracle-0",
+      "r",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      11,
+      9,
+      11
+     ],
+     "replies": [
+      9,
+      19,
+      21,
+      10,
+      24,
+      6,
+      8
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       21,
+       25
+      ],
+      "swap": [
+       "loss",
+       21,
+       14
+      ],
+      "defend": [
+       "loss",
+       21,
+       25
+      ],
+      "expert": [
+       "win",
+       9,
+       19
+      ],
+      "flood": [
+       "loss",
+       24,
+       20
+      ],
+      "spam": [
+       "loss",
+       21,
+       25
+      ],
+      "energy": [
+       "loss",
+       15,
+       30
+      ],
+      "hp": [
+       "win",
+       17,
+       3
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 546624032,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-2",
+      "x",
+      "Oracle-0",
+      "t",
+      "B"
+     ],
+     "openingLoss": [
+      15,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      10,
+      2
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       13
+      ],
+      "swap": [
+       "win",
+       12,
+       3
+      ],
+      "defend": [
+       "loss",
+       25,
+       5
+      ],
+      "expert": [
+       "loss",
+       8,
+       13
+      ],
+      "flood": [
+       "loss",
+       8,
+       27
+      ],
+      "spam": [
+       "loss",
+       8,
+       13
+      ],
+      "energy": [
+       "loss",
+       9,
+       10
+      ],
+      "hp": [
+       "loss",
+       15,
+       12
+      ]
+     }
+    },
+    {
+     "attempt": 4,
+     "seed": 2985085779,
+     "style": "average",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "x",
+      "u",
+      "a",
+      "Oracle-2",
+      "r"
+     ],
+     "openingLoss": [
+      15,
+      31,
+      17
+     ],
+     "replies": [
+      31,
+      30
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       7,
+       44
+      ],
+      "swap": [
+       "loss",
+       7,
+       44
+      ],
+      "defend": [
+       "win",
+       18,
+       6
+      ],
+      "expert": [
+       "loss",
+       12,
+       13
+      ],
+      "flood": [
+       "loss",
+       9,
+       23
+      ],
+      "spam": [
+       "loss",
+       8,
+       31
+      ],
+      "energy": [
+       "loss",
+       8,
+       32
+      ],
+      "hp": [
+       "loss",
+       8,
+       44
+      ]
+     }
+    },
+    {
+     "attempt": 5,
+     "seed": 176628839,
+     "style": "expert",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-2",
+      "t",
+      "x",
+      "Oracle-0",
+      "u"
+     ],
+     "openingLoss": [
+      15,
+      21,
+      15
+     ],
+     "replies": [
+      21,
+      10,
+      14
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       9,
+       31
+      ],
+      "swap": [
+       "win",
+       13,
+       4
+      ],
+      "defend": [
+       "loss",
+       18,
+       32
+      ],
+      "expert": [
+       "loss",
+       9,
+       31
+      ],
+      "flood": [
+       "win",
+       13,
+       3
+      ],
+      "spam": [
+       "loss",
+       9,
+       31
+      ],
+      "energy": [
+       "loss",
+       11,
+       8
+      ],
+      "hp": [
+       "loss",
+       9,
+       32
+      ]
+     }
+    },
+    {
+     "attempt": 6,
+     "seed": 2067371914,
+     "style": "attacker",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "x",
+      "Oracle-0",
+      "Oracle-2",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      4
+     ],
+     "replies": [
+      33,
+      22,
+      10
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       34
+      ],
+      "swap": [
+       "loss",
+       6,
+       75
+      ],
+      "defend": [
+       "win",
+       22,
+       3
+      ],
+      "expert": [
+       "loss",
+       12,
+       22
+      ],
+      "flood": [
+       "loss",
+       8,
+       34
+      ],
+      "spam": [
+       "loss",
+       8,
+       34
+      ],
+      "energy": [
+       "loss",
+       8,
+       41
+      ],
+      "hp": [
+       "loss",
+       8,
+       34
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "50002/oracle/rotate",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4069573955,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "t",
+      "B",
+      "r",
+      "Oracle-0",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      15,
+      30,
+      17
+     ],
+     "replies": [
+      30,
+      32
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       7,
+       63
+      ],
+      "swap": [
+       "loss",
+       7,
+       52
+      ],
+      "defend": [
+       "loss",
+       18,
+       12
+      ],
+      "expert": [
+       "loss",
+       9,
+       44
+      ],
+      "flood": [
+       "loss",
+       9,
+       54
+      ],
+      "spam": [
+       "loss",
+       10,
+       43
+      ],
+      "energy": [
+       "loss",
+       7,
+       63
+      ],
+      "hp": [
+       "loss",
+       7,
+       63
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 3531383025,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "Oracle-2",
+      "Oracle-0",
+      "r",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      11,
+      11,
+      11
+     ],
+     "replies": [
+      11,
+      16,
+      21,
+      19,
+      8
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       15,
+       30
+      ],
+      "swap": [
+       "win",
+       22,
+       6
+      ],
+      "defend": [
+       "loss",
+       15,
+       30
+      ],
+      "expert": [
+       "win",
+       9,
+       10
+      ],
+      "flood": [
+       "win",
+       18,
+       2
+      ],
+      "spam": [
+       "loss",
+       15,
+       30
+      ],
+      "energy": [
+       "loss",
+       17,
+       32
+      ],
+      "hp": [
+       "win",
+       16,
+       1
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 546624032,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-2",
+      "x",
+      "Oracle-0",
+      "t",
+      "B"
+     ],
+     "openingLoss": [
+      13,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      10,
+      14
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       9,
+       10
+      ],
+      "swap": [
+       "loss",
+       13,
+       9
+      ],
+      "defend": [
+       "loss",
+       23,
+       13
+      ],
+      "expert": [
+       "loss",
+       9,
+       10
+      ],
+      "flood": [
+       "win",
+       9,
+       18
+      ],
+      "spam": [
+       "loss",
+       9,
+       10
+      ],
+      "energy": [
+       "win",
+       9,
+       10
+      ],
+      "hp": [
+       "loss",
+       8,
+       23
+      ]
+     }
+    },
+    {
+     "attempt": 4,
+     "seed": 2985085779,
+     "style": "average",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "x",
+      "u",
+      "a",
+      "Oracle-2",
+      "r"
+     ],
+     "openingLoss": [
+      15,
+      19,
+      17
+     ],
+     "replies": [
+      19,
+      22,
+      10
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       32
+      ],
+      "swap": [
+       "loss",
+       7,
+       40
+      ],
+      "defend": [
+       "loss",
+       20,
+       15
+      ],
+      "expert": [
+       "win",
+       10,
+       4
+      ],
+      "flood": [
+       "loss",
+       8,
+       32
+      ],
+      "spam": [
+       "loss",
+       8,
+       32
+      ],
+      "energy": [
+       "loss",
+       8,
+       29
+      ],
+      "hp": [
+       "loss",
+       8,
+       32
+      ]
+     }
+    },
+    {
+     "attempt": 5,
+     "seed": 176628839,
+     "style": "expert",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-2",
+      "t",
+      "x",
+      "Oracle-0",
+      "u"
+     ],
+     "openingLoss": [
+      15,
+      16,
+      15
+     ],
+     "replies": [
+      16,
+      7,
+      24,
+      7
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       11,
+       8
+      ],
+      "swap": [
+       "loss",
+       16,
+       5
+      ],
+      "defend": [
+       "loss",
+       17,
+       2
+      ],
+      "expert": [
+       "loss",
+       11,
+       8
+      ],
+      "flood": [
+       "win",
+       16,
+       6
+      ],
+      "spam": [
+       "loss",
+       11,
+       8
+      ],
+      "energy": [
+       "win",
+       10,
+       15
+      ],
+      "hp": [
+       "win",
+       10,
+       15
+      ]
+     }
+    },
+    {
+     "attempt": 6,
+     "seed": 2067371914,
+     "style": "attacker",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       22
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "x",
+      "Oracle-0",
+      "Oracle-2",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      13,
+      33,
+      6
+     ],
+     "replies": [
+      33,
+      22,
+      9
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       41
+      ],
+      "swap": [
+       "loss",
+       6,
+       66
+      ],
+      "defend": [
+       "win",
+       23,
+       3
+      ],
+      "expert": [
+       "loss",
+       10,
+       25
+      ],
+      "flood": [
+       "loss",
+       9,
+       27
+      ],
+      "spam": [
+       "loss",
+       9,
+       27
+      ],
+      "energy": [
+       "loss",
+       8,
+       41
+      ],
+      "hp": [
+       "loss",
+       8,
+       41
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "50003/elixir/rotate",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 2420650066,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "B",
+      "Oracle-2",
+      "Oracle-0",
+      "t"
+     ],
+     "openingLoss": [
+      11,
+      33,
+      20
+     ],
+     "replies": [
+      33,
+      19,
+      6
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       53
+      ],
+      "swap": [
+       "loss",
+       8,
+       53
+      ],
+      "defend": [
+       "loss",
+       19,
+       34
+      ],
+      "expert": [
+       "win",
+       9,
+       14
+      ],
+      "flood": [
+       "loss",
+       8,
+       60
+      ],
+      "spam": [
+       "loss",
+       8,
+       37
+      ],
+      "energy": [
+       "loss",
+       8,
+       53
+      ],
+      "hp": [
+       "loss",
+       8,
+       53
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 2634364506,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "x",
+      "t",
+      "a",
+      "B",
+      "Oracle-0"
+     ],
+     "openingLoss": [
+      13,
+      0,
+      17
+     ],
+     "replies": [
+      0,
+      19,
+      19,
+      24,
+      8
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       16,
+       41
+      ],
+      "swap": [
+       "win",
+       21,
+       18
+      ],
+      "defend": [
+       "loss",
+       16,
+       41
+      ],
+      "expert": [
+       "win",
+       9,
+       16
+      ],
+      "flood": [
+       "loss",
+       16,
+       20
+      ],
+      "spam": [
+       "loss",
+       16,
+       41
+      ],
+      "energy": [
+       "loss",
+       21,
+       28
+      ],
+      "hp": [
+       "loss",
+       16,
+       41
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 3183914305,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "a",
+      "B",
+      "r",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      11,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      21,
+      16
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       10,
+       8
+      ],
+      "swap": [
+       "loss",
+       8,
+       27
+      ],
+      "defend": [
+       "loss",
+       22,
+       29
+      ],
+      "expert": [
+       "loss",
+       10,
+       8
+      ],
+      "flood": [
+       "win",
+       10,
+       5
+      ],
+      "spam": [
+       "loss",
+       10,
+       8
+      ],
+      "energy": [
+       "loss",
+       11,
+       7
+      ],
+      "hp": [
+       "loss",
+       10,
+       14
+      ]
+     }
+    },
+    {
+     "attempt": 4,
+     "seed": 2143976807,
+     "style": "average",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "u",
+      "x",
+      "l",
+      "Oracle-1",
+      "t"
+     ],
+     "openingLoss": [
+      15,
+      27,
+      17
+     ],
+     "replies": [
+      27,
+      31,
+      11
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       32
+      ],
+      "swap": [
+       "loss",
+       9,
+       57
+      ],
+      "defend": [
+       "loss",
+       17,
+       41
+      ],
+      "expert": [
+       "loss",
+       9,
+       25
+      ],
+      "flood": [
+       "loss",
+       9,
+       31
+      ],
+      "spam": [
+       "loss",
+       9,
+       34
+      ],
+      "energy": [
+       "loss",
+       8,
+       32
+      ],
+      "hp": [
+       "loss",
+       7,
+       38
+      ]
+     }
+    },
+    {
+     "attempt": 5,
+     "seed": 3993117848,
+     "style": "expert",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "u",
+      "l",
+      "Oracle-2",
+      "t",
+      "Oracle-1"
+     ],
+     "openingLoss": [
+      8,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      24,
+      9
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       24
+      ],
+      "swap": [
+       "win",
+       10,
+       3
+      ],
+      "defend": [
+       "loss",
+       27,
+       14
+      ],
+      "expert": [
+       "loss",
+       8,
+       24
+      ],
+      "flood": [
+       "win",
+       9,
+       25
+      ],
+      "spam": [
+       "loss",
+       8,
+       24
+      ],
+      "energy": [
+       "loss",
+       8,
+       24
+      ],
+      "hp": [
+       "loss",
+       8,
+       12
+      ]
+     }
+    },
+    {
+     "attempt": 6,
+     "seed": 369004851,
+     "style": "attacker",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "Oracle-1",
+      "t",
+      "r",
+      "B",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      17
+     ],
+     "replies": [
+      33,
+      13
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       6,
+       59
+      ],
+      "swap": [
+       "loss",
+       5,
+       73
+      ],
+      "defend": [
+       "loss",
+       22,
+       52
+      ],
+      "expert": [
+       "win",
+       13,
+       9
+      ],
+      "flood": [
+       "loss",
+       6,
+       59
+      ],
+      "spam": [
+       "loss",
+       7,
+       49
+      ],
+      "energy": [
+       "loss",
+       5,
+       71
+      ],
+      "hp": [
+       "loss",
+       6,
+       59
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "50003/oracle/rotate",
+   "lockedOut": [
+    "aegis",
+    "ember"
+   ],
+   "stalled": false,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 2420650066,
+     "style": "average",
+     "aid": "none",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "B",
+      "Oracle-2",
+      "Oracle-0",
+      "t"
+     ],
+     "openingLoss": [
+      15,
+      33,
+      20
+     ],
+     "replies": [
+      33,
+      19,
+      5
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       8,
+       49
+      ],
+      "swap": [
+       "loss",
+       8,
+       49
+      ],
+      "defend": [
+       "loss",
+       25,
+       19
+      ],
+      "expert": [
+       "loss",
+       11,
+       46
+      ],
+      "flood": [
+       "loss",
+       9,
+       65
+      ],
+      "spam": [
+       "loss",
+       8,
+       53
+      ],
+      "energy": [
+       "loss",
+       8,
+       49
+      ],
+      "hp": [
+       "loss",
+       8,
+       49
+      ]
+     }
+    },
+    {
+     "attempt": 2,
+     "seed": 2634364506,
+     "style": "defender",
+     "aid": "energy",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "x",
+      "t",
+      "a",
+      "B",
+      "Oracle-0"
+     ],
+     "openingLoss": [
+      13,
+      0,
+      17
+     ],
+     "replies": [
+      0,
+      7,
+      7,
+      21,
+      10,
+      10
+     ],
+     "results": {
+      "D5": [
+       "loss",
+       19,
+       38
+      ],
+      "swap": [
+       "win",
+       22,
+       1
+      ],
+      "defend": [
+       "loss",
+       19,
+       38
+      ],
+      "expert": [
+       "win",
+       9,
+       10
+      ],
+      "flood": [
+       "loss",
+       30,
+       15
+      ],
+      "spam": [
+       "loss",
+       19,
+       38
+      ],
+      "energy": [
+       "loss",
+       18,
+       25
+      ],
+      "hp": [
+       "loss",
+       19,
+       38
+      ]
+     }
+    },
+    {
+     "attempt": 3,
+     "seed": 3183914305,
+     "style": "expert",
+     "aid": "card",
+     "life": [
+      [
+       "chronos",
+       21
+      ],
+      [
+       "elixir",
+       34
+      ],
+      [
+       "oracle",
+       30
+      ]
+     ],
+     "hand": [
+      "l",
+      "a",
+      "B",
+      "r",
+      "Oracle-2"
+     ],
+     "openingLoss": [
+      15,
+      21,
+      17
+     ],
+     "replies": [
+      21,
+      7,
+      18
+     ],
+     "results": {
+      "D5": [
+       "win",
+       10,
+       18
+      ],
+      "swap": [
+       "win",
+       10,
+       17
+      ],
+      "defend": [
+       "loss",
+       24,
+       11
+      ],
+      "expert": [
+       "win",
+       10,
+       18
+      ],
+      "flood": [
+       "loss",
+       12,
+       3
+      ],
+      "spam": [
+       "win",
+       10,
+       18
+      ],
+      "energy": [
+       "loss",
+       10,
+       16
+      ],
+      "hp": [
+       "loss",
+       13,
+       15
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
