@@ -34,3 +34,4 @@
 - [x] **BD32** Párované súboje Hydry a Keepera
 - [x] **BD33** Časovanie podľa významu potvrdenej udalosti
 - [x] **BD34** Úsporná pamäť počutých viet
+- [x] **BD35** Reakcie desiatich hrdinov na vlastnú ulti

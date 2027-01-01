@@ -4,6 +4,7 @@ import {secrets} from './adapter.mjs'
 import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
 import {bossLines} from './bosses.mjs'
+import {ultVoices} from './ult-voices.mjs'
 import {heroLines} from './heroes.mjs'
 import {storyLines} from './story.mjs'
 import {pairLines} from './pairs.mjs'
@@ -16,9 +17,10 @@ function freeze(x){
  return x
 }
 export const catalog=freeze([...bossLines,...heroLines,...pairLines,...storyLines,...architectLines,...contextLines])
-const byId=new Map(catalog.map(x=>[x.id,x]))
+export const deliveryCatalog=freeze([...catalog,...ultVoices])
+const byId=new Map(deliveryCatalog.map(x=>[x.id,x]))
 const byEvent=new Map()
-for(const x of catalog){
+for(const x of deliveryCatalog){
  if(!byEvent.has(x.event))byEvent.set(x.event,[])
  byEvent.get(x.event).push(x)
 }
@@ -54,6 +56,7 @@ const buddy={protect:'protected',heal:'healed'}
 const reserved=new Set(['forecast','repeatForecast','secondMiss','support','charge','interrupted','protocolHit'])
 function eligible(x,e,ctx){
  const {boss,party,phase,alive,mode,attempt,turn}=ctx
+ if(x.personal&&(!ctx.personal||ctx.tutorial||ctx.memory.includes(x.id)))return false
  if(x.boss&&x.boss!==boss||x.phase&&x.phase!==phase)return false
  if(x.lines.some(l=>l.speaker!==boss&&!alive.includes(l.speaker)))return false
  if(e.type==='open'&&(attempt!==1||turn!==1))return false
@@ -172,6 +175,7 @@ export function startDialogue(options,history=[]){
  check(Array.isArray(history)&&history.length<=memoryMax&&unique(history)&&history.every(x=>byId.has(x)))
  const config={boss,party:[...party],seed,attempt,mode,tutorial,battleId}
  if(options.timing!==undefined){check(strategies.includes(options.timing)||schedules.includes(options.timing));config.timing=options.timing}
+ if(options.personal===true)config.personal=true
  if(options.recall===true)config.recall=true
  const initial=[...history]
  let s={phase:1,turn:0,seq:0,last:-2,bossCount:0,heroCount:0,alive:[...party],spoken:[],used:[],

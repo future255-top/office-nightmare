@@ -34,3 +34,4 @@
 - **BD32** Zhodných 518 párov klientských pokusov na troch obťažnostiach. 15 460 akcií na stranu.
 - **BD33** Tri politiky nad tými istými klientskými akciami. Nový režim splnil oba ciele v 232 z 258 bežných pokusov.
 - **BD34** 216 úvodov kampane rovnakého poslucháča. Pamäť chráni opakované pokusy bez prenosu stavu boja.
+- **BD35** Doplnených 10 voliteľných viet. Overené tri pozície každého aktéra aj vylúčenie padlých.

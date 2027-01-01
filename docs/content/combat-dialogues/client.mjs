@@ -8,7 +8,7 @@ const outcome=s=>s.life.some(Boolean)?s.boss?'active':'win':s.boss?'loss':'draw'
 const stage=s=>s.b?'keeper':'hydra'
 const phase=s=>s.b&&s.late?2:1
 const getParty=a=>a.slots.map(i=>ids[i])
-export function clientConfig(p,ctx,{profile,draws=0,timing='reserve',tutorial=false,seed=1}={}){
+export function clientConfig(p,ctx,{profile,draws=0,timing='reserve',tutorial=false,personal=false,seed=1}={}){
  const run=p.run
  if(!profile||!Number.isSafeInteger(draws)||draws<0||!p.campaignNo||p.edition!=='D5'||
     p.phase!==stage(run.s)||!run.entry||run.s.b&&run.attempt===0&&run.exchange===undefined)
@@ -17,7 +17,7 @@ export function clientConfig(p,ctx,{profile,draws=0,timing='reserve',tutorial=fa
  const party=getParty(ctx.a)
  const battleId=JSON.stringify([campaignId,p.phase,run.attempt,draws,party])
  return {campaignId,battleId,party,boss:p.phase,seed,timing,tutorial,liveEvents:true,
-   attempt:run.attempt+draws+1,mode:'story',profile,draws}
+   attempt:run.attempt+draws+1,mode:'story',personal,profile,draws}
 }
 function snapshot(s,party,max,maxBoss){
  return {team:party.map((id,i)=>({id,hp:s.life[i],max:max[i],shield:s.sh[i]})),boss:s.boss,maxBoss,ward:s.ward}
