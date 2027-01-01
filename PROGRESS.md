@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-02 · B11.10a · Vstup po piatej odmene
+
+[SAS Necromancer](docs/B11_SAS.md) · Na troch zmluvách prešlo 126 dostupných zostáv zo vzorovej trasy, 35 porovnaní s modelom a 10 testov vstupu vrátane regresií Query Architecta. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1110a-e3e8f720`.
+
 ## 2027-01-02 · 8A · Filmová akcia B+
 
 [Pravidlá B+](docs/8A_AKCIA_B_PLUS.md) a [register R2](docs/8A_REGISTER_SCEN.md) povoľujú prvý zásah vo filme. Hrdinovia sa po výmene postavia vedľa seba, kamera prejde na vyčkávajúceho bossa a hra zobrazí hráčovu zostavu. Spresnená réžia 03a a 04a bez zmeny dialógov. Kontrola dokumentácie pokrýva 15 nástupov, 10 akčných výmen, 5 navrhovaných prechodov, 4 povinné hrdinky a zhodu so zadaním R6. Záloha `backup/v2-before-8a-bplus-f5af9c60`. Bez výroby videí, zásahu do hry alebo nasadenia.

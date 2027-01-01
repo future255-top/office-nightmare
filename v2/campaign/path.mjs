@@ -1,3 +1,5 @@
+import {atSas,beforeSas,proposeSas,sasEntry,previewSas} from './sas-opening.mjs'
+export {sasTeams,previewSas,sasEntry} from './sas-opening.mjs'
 import {atQuery,beforeQuery,proposeQuery} from './query-opening.mjs'
 import {validQuery,extendsQuery,queryReturn,queryInventory,proposeQueryMove,proposeQueryReward} from './query-path.mjs'
 export {queryInventory,currentQuery,queryVictory,queryClaim,queryRewards,queryRetryOptions} from './query-path.mjs'
@@ -21,7 +23,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -58,8 +60,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const fourth=beforeQuery(p),base=beforeDashboard(fourth)
-  return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(p,fourth)
+  const fifth=beforeSas(p),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
+   (atSas(p)?!!sasEntry(p):p.sasChoice===undefined&&p.sasLog===undefined)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -233,7 +236,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -242,6 +245,10 @@ function extendsFourth(old,p){
  const a=beforeDashboard(old),b=beforeDashboard(p)
  return extendsInbox(a,b)&&extendsKitchen(a,b)&&extendsDashboard(old,p)
 }
+function extendsFifth(old,p){
+ const a=beforeSas(old),b=beforeSas(p)
+ return extendsQuery(a,b)&&extendsFourth(beforeQuery(a),beforeQuery(b))
+}
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
  if(p.mastery||p.edition&&['04a','keeper'].includes(p.phase)){
@@ -249,7 +256,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsQuery(old,p)||!extendsFourth(beforeQuery(old),beforeQuery(p))||
+    !extendsFifth(old,p)||atSas(p)&&(atSas(old)?JSON.stringify(old.sasChoice)!==JSON.stringify(p.sasChoice):old.phase!=='queryDone')||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -292,6 +299,13 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
+ if(atSas(p)){
+  const entry=sasEntry(p)
+  if(!entry)return []
+  const id=poolIds(p)[i]
+  if(!p.sasChoice.team.includes(id))return equipment(beforeSas(p),i)
+  return entry.battle.deck.filter(c=>c.owner===id).map(c=>({key:c.key,rank:c.tier==='II'?2:1}))
+ }
  if(atDashboard(p)||atQuery(p)){
   const read=atQuery(p)?queryInventory:dashboardInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
@@ -418,11 +432,19 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
-const returnPlan=p=>atQuery(p)?queryReturn(p):kitchenReturn(p)
+function returnPlan(p){
+ if(!atSas(p))return atQuery(p)?queryReturn(p):kitchenReturn(p)
+ const base=beforeSas(p),plan=queryReturn(base)
+ const gear=sasEntry(p).battle.heroes
+ plan.preview.lost.inactive=previewSas(base,p.sasChoice.team,p.sasChoice.changes).inactive
+ plan.preview.from=p.phase
+ Object.assign(plan.preview.lost,{team:p.sasChoice.team,turn:1,attempt:0,health:gear.team.map(({id,hp})=>({id,hp}))})
+ return plan
+}
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old)&&!atQuery(old))return null
+ if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old))return null
  const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
@@ -448,4 +470,8 @@ export function commitQuery(storage,p,move,onDegraded){
 }
 export function commitQueryReward(storage,p,choice,onDegraded){
  return commitDecision(storage,p,choice,proposeQueryReward,onDegraded)
+}
+
+export function confirmSas(storage,p,team,changes={},onDegraded){
+ return commitDecision(storage,p,{team,changes},proposeSas,onDegraded)
 }

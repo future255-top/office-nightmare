@@ -36,13 +36,13 @@ export function start(life) {
   return {turn: 1, life: [...life], boss: sas.maxHp, before: sas.maxHp, ward: 0, ...empty()}
 }
 
-function validate(s) {
+function validate(s, maximum = sas.maxHp) {
   const {turn, life, openingLife = life, before, boss, sh, ward = 0, minions} = s
   checkParty(life)
   checkParty(openingLife)
   if (sh !== undefined) checkParty(sh)
   if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || !points(before) ||
-      before < boss || before > sas.maxHp || !points(ward)) throw new RangeError('Invalid SAS state')
+      before < boss || before > maximum || !points(ward)) throw new RangeError('Invalid SAS state')
   const move = moveFor(turn)
   if (!Array.isArray(minions) || minions.length !== 2 ||
       !minionIds.every((_, i) => points(minions[i]) && minions[i] <= sas.minionHp) ||
@@ -96,7 +96,11 @@ export function applyHit(s, {target, amount, bypass = false}) {
 }
 
 export function intent(s, effects = {}) {
-  const move = validate(s)
+  return contractIntent(s, effects, sas.maxHp)
+}
+
+export function contractIntent(s, effects, maximum) {
+  const move = validate(s, maximum)
   if (!move) return null
   const {life, openingLife = life, weak = false, minions} = s
   const {redirect = null, weakPower = 3} = effects
