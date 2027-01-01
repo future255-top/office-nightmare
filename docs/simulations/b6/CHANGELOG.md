@@ -1,5 +1,9 @@
 # B6 · História zmien
 
+## 1. 1. 2027 · B6.QA4 · Dávkové skúšky
+
+- 10 020 deterministických syntetických postupností, každá prehratá dvakrát. Bez rozdielu, duplicity, straty alebo porušenia vlastníctva.
+
 ## 1. 1. 2027 · B6.QA3 · Odolnosť ukladania
 
 - Izolovaný denník B6 kontroluje identitu, poradie a obnovenie z posledného platného záznamu. Odmieta aj duplicitné hlásenie aktivácie.

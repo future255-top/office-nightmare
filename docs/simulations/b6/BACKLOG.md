@@ -35,4 +35,5 @@
 - [x] **B6.QA1 · Audit všetkých 30 výziev** [Tabuľka výziev](VYZVY.md) obsahuje 30 overených podmienok, pracovné odmeny aj riziká.
 - [x] **B6.QA2 · Kombinácie fragmentov** Overených 176 zostáv s odmenami, z toho 130 pred finále a 46 ďalších iba pri návrate. B6 odmieta nebezpečné súčty štítov.
 - [x] **B6.QA3 · Odolnosť ukladania** Izolovaný denník B6 kontroluje identitu, poradie a obnovenie z posledného platného záznamu. Odmieta aj duplicitné hlásenie aktivácie.
-- [ ] **B6.QA4 · Dávkové skúšky**
+- [x] **B6.QA4 · Dávkové skúšky** 10 020 deterministických syntetických postupností, každá prehratá dvakrát. Bez rozdielu, duplicity, straty alebo porušenia vlastníctva.
+- [ ] **B6.QA5 · Príprava merania**

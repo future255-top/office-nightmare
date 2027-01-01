@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.QA4 · Dávkové skúšky
+
+[Vstup 3adaef28](https://github.com/future255-top/office-nightmare/commit/3adaef28c7d9833e091e04d73dee7db6c2509580) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa4-3adaef28)
+
+Z priečinka B6 spusti `node batch.mjs 10000 1` a `node batch.mjs 20 10001 1000`. Spolu 205 010 rozhodnutí pred kontrolným prehratím. Z toho 57 249 príbehových výhier, 22 595 návratov, 19 096 obnov, 41 849 príprav zostavy, 19 323 opakovaní, 5 913 nových hier, 19 342 žiadostí o odmenu (10 522 vydaných), 19 643 nevíťazných výsledkov. Trojité splnenie 66 877-krát. Nezávislá evidencia množín kontroluje každý prechod. Pri chybe výpis obsahuje seed a najkratší zlyhávajúci začiatok. Dávka používa 20 opakovane využitých referenčných priebehov bez výbavy, prípravu slotov skúša samostatne. Počet nových náhodných súbojov je nula. Nevyvodzovať úspešnosť v kampani.
+
+Prešlo 3/3 cielených skúšok, 413/413 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA5 · Príprava merania.
+
 ## 1. 1. 2027 · B6.QA3 · Odolnosť ukladania
 
 [Vstup cfd960fa](https://github.com/future255-top/office-nightmare/commit/cfd960fa9ba6733b55486e77c23fcfcca556f55d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa3-cfd960fa)
