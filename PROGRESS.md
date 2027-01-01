@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.5.14 · Hallucination Engine
+
+Hallucination Engine C používa výhradne kartové ilúzie. Na bojisku sa falošné verzie hrdinov neobjavia. [Meranie](docs/simulations/b8-campaign/illusion.json) pri 139 vstupoch a šanciach odhalenia 0, 50, 75 a 100 % dalo 51, 88, 107 a 131 výhier hráča. Prešlo 42 testov. Pred ladením overiť čitateľnosť na telefóne. Nasleduje diskusia o Architektovi. Klient bez zmeny. Záloha `backup/v2-before-b8514-72f67c65`.
+
 ## 2027-01-01 · B8.5.13 · Administrátor
 
 Administrátor C s odložiteľnými kľúčmi a dvoma fázami. [Meranie](docs/simulations/b8-campaign/admin.json) zo 139 rovnakých vstupov dalo 98 výhier bez použitia, 119 pri prvej príležitosti, 117 pri voľnom načasovaní a 117 pri čakaní na druhú fázu. Prešlo 38 testov. Hallucination má 88 výhier hráča pri správnom rozpoznaní a 51 pri ignorovaní odrazov. Ďalej prediskutovať čitateľnosť odrazov a silu plošného útoku. Bez nasadenia. Záloha `backup/v2-before-b8513-8c4514fc`.
