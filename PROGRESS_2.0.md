@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2l · Účinky výbavy a odmien
+
+[Východisko 06a72bf2](https://github.com/future255-top/office-nightmare/commit/06a72bf2e033d1748f7825d6f0fa50f5bcd2d6ef) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-slots-06a72bf2) · [Audit](docs/AUDIT_21.md#b82l--účinky-výbavy-a-odmien)
+
+- Na 507 príbehových vstupoch a 38 návratoch prešlo 27 315 bojov s nulou až tromi fragmentmi. K nim pribudlo 3 480 pokusov s alternatívou výzvy a cielené skúšky zriedkavých odmien.
+- Prešlo 1406/1406 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 19/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2k · Spoločná obnova a získavanie výziev
 
 [Východisko 6f57fdcc](https://github.com/future255-top/office-nightmare/commit/6f57fdccbf7680739b89e09056d786a23cc86b2a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-challenges-6f57fdcc) · [Audit](docs/AUDIT_21.md#b82k--spoločná-obnova-a-získavanie-výziev)

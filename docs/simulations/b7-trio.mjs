@@ -5,6 +5,9 @@ import {cards} from './b2-cards.mjs'
 import {cardRecord} from './b2-card-audit.mjs'
 import {cardCost,resolveCard,ultimate,resolveBossTurn} from './b3-abilities.mjs'
 
+// Optional isolated observer for a confirmed B7 cast. A symbol keeps
+// the observation outside the serialised campaign and B3 state.
+export const observeParts=Symbol('B7 parts')
 export const party=Object.freeze(['aegis','chronos','ember'])
 const arena=makeArena()
 // Elixir may replace one fighter, but did not fight Hydra and so brings
@@ -111,6 +114,7 @@ export function playTrioCard(state,card,aim,actor,model,effects,combat){
   default:throw Error('Chýba pravidlo karty '+key)
  }
  next.heroes=resolveCard(heroes,key,parts,combat)
+ state[observeParts]?.(structuredClone(parts))
  // B3's lastAttack can survive a support card. Echo looks back exactly
  // one play and ignores absorption, burning and passive damage.
  if(state.swap?.key==='B'||state.previousDirect!==undefined)

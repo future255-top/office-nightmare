@@ -2087,6 +2087,16 @@ Prirodzene sa neobjavili Bez nadčasov a Mimo poradia. Zhodné kľúče sa objav
 
 Prešlo 129/129 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2l · Účinky výbavy a odmien
+
+Na 507 príbehových vstupoch a 38 návratoch prešlo 27 315 bojov s nulou až tromi fragmentmi. K nim pribudlo 3 480 pokusov s alternatívou výzvy a cielené skúšky zriedkavých odmien.
+
+[Rozdelenie výsledkov](simulations/b8-campaign/FRAGMENTY.md) · [Dávky a súbeh](simulations/b8-campaign/slots.json)
+
+Porovnanie pokrýva 10 fragmentov a spolu s cielenými overeniami 30 druhov odmien. Priemerná taktika s jedným vybaveným fragmentom získala 91 a stratila 161 výhier oproti tým istým vstupom bez výbavy. Rôzne taktiky môžu využiť výbavu inak. Zmena výhry je oddelená od samotného spustenia bonusu. Podagent nezávisle odhalil chybu v počítaní Dvoch ciest. Regresia prešla po oprave, zopakované dávky sú zhodné. Prvé dva boje sú bez vybavenia, výber sa sprístupní po Keeperovi.
+
+Prešlo 1406/1406 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -2,7 +2,7 @@
 import {byId} from './b2-cards.mjs'
 import {cardRecord} from './b2-card-audit.mjs'
 import {resolveCard,cardCost} from './b3-abilities.mjs'
-import {playTrioCard} from './b7-trio.mjs'
+import {playTrioCard,observeParts} from './b7-trio.mjs'
 
 const offensive=new Set(['chronos','ember','hex','volt','nox'])
 export function canAim(s,key){
@@ -95,7 +95,11 @@ function playReserve(s,card,index,intent,combat){
  }else if(key==='Nox-3'){
   parts=[{type:'hit',amount:h.energy===cardCost(h,key,combat)?2*value:value}]
  }else throw Error('Chýba pravidlo rezervnej karty '+key)
- return {...s,discard:s.discard.concat(key),heroes:resolveCard(h,key,parts,combat),
+ const heroes=resolveCard(h,key,parts,combat)
+ // Dve cesty returns a second card before payment. Offer the hand
+ // after this return so Hallucination counts the entire draw.
+ s[observeParts]?.(structuredClone(parts),h)
+ return {...s,discard:s.discard.concat(key),heroes,
   previousDirect:parts[0]?.type==='hit'?parts[0].amount:0}
 }
 

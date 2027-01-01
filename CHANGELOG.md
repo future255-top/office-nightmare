@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 · B8.2l · Účinky výbavy a odmien
+
+- Na 507 príbehových vstupoch a 38 návratoch prešlo 27 315 bojov s nulou až tromi fragmentmi. K nim pribudlo 3 480 pokusov s alternatívou výzvy a cielené skúšky zriedkavých odmien.
+- [Kontrola](docs/AUDIT_21.md#b82l--účinky-výbavy-a-odmien) · Prešlo 1406/1406 testov simulátora, 198/198 testov hry a tri kontroly kampane. Bez nasadenia.
+
 ## 2027-01-01 · B8.2k · Spoločná obnova a získavanie výziev
 
 - Na 700 kontrolných trasách vzniklo pri 10 401 pokusoch 6 411 prvých výhier a 8 911 splnení. Bez vybavenia fragmentov sa pri bežnom postupe splnilo 28 druhov výziev z 30.

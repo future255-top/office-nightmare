@@ -909,6 +909,15 @@ function actionStep(battle, heroes, key, parts) {
   return step
 }
 
+// B8 · B7 has already paid for this confirmed action in B3, including
+// special targeting and price. Apply its fragment effects exactly once.
+export function afterModelAction(setup, battle, heroes, key, parts) {
+  checkLoadoutBattle(setup, battle)
+  if (heroes.turn !== battle.heroes.turn || heroes === battle.heroes ||
+      (key !== undefined && !Array.isArray(parts))) throw new RangeError('Invalid confirmed action')
+  return actionStep(battle, heroes, key, parts)
+}
+
 export function resolveLoadoutCard(setup, battle, key, parts) {
   checkLoadoutBattle(setup, battle)
   if (!Array.isArray(parts)) throw new RangeError('Expected ordered card effects')
@@ -980,19 +989,21 @@ function finishLoadoutCarry(step, request, previous) {
 }
 
 // B6.1r · Recheck the live hand after any exchange or cast.
-export function resolveLoadoutMeetingTurn(setup, battle, model, opening, request, effects = {}, next = {}) {
+export function resolveLoadoutMeetingTurn(setup, battle, model, opening, request, effects = {}, next = {}, dealSurvivors) {
   checkLoadoutBattle(setup, battle)
   const status = loadoutMeetingStatus(setup, battle, request)
   if (status !== 'confirmed') return {reason: status, step: null}
   checkOpeningDeal(next)
   const step = advanceLoadoutTurn(battle, model, opening, effects, next)
+  // A deterministic B7 deal depends on who survived this very impact.
+  dealSurvivors?.(step)
   const reason = finishLoadoutCarry(step, request, battle.heroes)
   return {reason, step: applyTurnStart(step)}
 }
 
 // B6.1u · An optional Meeting key shares the attempt, turn and confirmation
 // with the correction. Reject either invalid choice before resolving combat.
-export function resolveLoadoutCorrectionTurn(setup, battle, model, opening, request, effects = {}, next = {}) {
+export function resolveLoadoutCorrectionTurn(setup, battle, model, opening, request, effects = {}, next = {}, dealSurvivors) {
   checkLoadoutBattle(setup, battle)
   const fragment = battle.state.fragments.find(f => f.id === 'corporate')
   const reason = correctionStatus(setup.ledger, {heroes: battle.heroes, fragment}, request, setup.battleId, battle.state.corporateRule)
@@ -1008,6 +1019,7 @@ export function resolveLoadoutCorrectionTurn(setup, battle, model, opening, requ
   const step = advanceLoadoutTurn(corrected, model, opening, effects, next)
   step.state.fragments.find(f => f.id === 'corporate').triggeredAt = event.turn
   step.activations.unshift(event)
+  dealSurvivors?.(step)
   const carry = wantsCarry ? finishLoadoutCarry(step, request, battle.heroes) : null
   return {reason: 'corrected', shields, carry, step: applyTurnStart(step)}
 }
