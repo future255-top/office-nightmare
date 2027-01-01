@@ -14,6 +14,7 @@ const hooks=registerHooks({resolve(id,ctx,next){
 const p=await import(new URL('v2/campaign/path.mjs',root))
 const {thirdWin}=await import(new URL('v2/campaign/inbox-fixtures.mjs',root))
 const {dashboardLines}=await import(new URL('v2/campaign/dashboard-lines.mjs',root))
+const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
  const room=p.commitKitchen(db,won,['enter'])
@@ -24,15 +25,26 @@ for(let i=0;i<3;i++){
  let s=locked
  for(const move of dashboardLines[i])s=p.commitDashboard(db,s,move)
  assert.equal(s.phase,'free4')
- const choice=p.dashboardRewards(s)[0]
+ const choice=p.dashboardRewards(s).find(x=>x.key==='h')
  const done=p.commitDashboardReward(db,s,choice)
  assert.equal(done.phase,'dashboardDone')
  assert.deepEqual(p.dashboardVictory(p.readSave(db)).choice,choice)
  assert.deepEqual(p.dashboardRewards(done),[])
- const query=p.confirmQuery(db,done,p.queryTeams(done)[0])
+ const {team,line}=queryLines[i]
+ const query=p.confirmQuery(db,done,team)
  assert.equal(query.phase,'queryOpening')
  assert.equal(p.queryEntry(p.readSave(db)).battle.heroes.boss,[140,156,161][i])
  assert.equal(p.previewKitchenReturn(db).from,'queryOpening')
+ let active=query
+ for(const move of line){
+  active=p.commitQuery(db,active,move)
+  assert.ok(active,JSON.stringify(move))
+ }
+ assert.equal(active.phase,'free5')
+ const paid=p.commitQueryReward(db,active,p.queryRewards(active)[0])
+ assert.equal(paid.phase,'queryDone')
+ assert.deepEqual(p.readSave(db),paid)
+ assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign reached Query Architect on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled Query Architect and returned to kitchen on 3 contracts with platform substitutes',...intercepted)

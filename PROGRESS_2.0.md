@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B11.9c · Piata záchrana a odmena
+
+[Query Architect](docs/B11_QUERY.md) · Ukladanie, opakovanie, remíza odrazom, piata záchrana a jedna voľba karty. Po návrate do kuchynky opätovne prejdené dva súboje bez dvojitej odmeny. Prešlo 183 testov kampane a Inboxu, tri pôvodné kontroly, oba katalógy a kontrola závislostí na troch zmluvách. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b119c-aaeaf197`.
+
 ## 2027-01-01 · B11.9b · Útoky Query Architecta a úplný priebeh boja
 
 [Porovnanie s D5](docs/B11_QUERY.md) · 140 zhodných súbojov, opravená prestávka po presmerovaní cez plošný útok. Pri jednom východisku 35, 22 a 13 výhier z 35 na troch zmluvách. Prešlo 21 testov piateho bossa a 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b119b-b24e9e9f`.

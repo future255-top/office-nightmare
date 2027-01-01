@@ -37,3 +37,13 @@ Obidva útoky označia na začiatku dvoch hrdinov s najvyšším aktuálnym zdra
 | Nadčasy | 13 | 12,54 |
 
 Druhé meranie použilo jedno východisko kampane (47), prvú záchranu Elixir a priemernú automatickú stratégiu. Zahŕňa rozdiely v zdraví po štvrtom boji. Neurčuje úspešnosť ľudí ani samostatný vplyv HP bossa. Hodnoty zmlúv zostávajú zachované.
+
+## B11.9c · Uloženie a piata záchrana
+
+- `commitQuery(storage, p, move)` ukladá potvrdené akcie. `currentQuery(p)` obnoví aj odloženú kartu po DELETE, záznam poškodenia počas ROLLBACK, aktérov DISTINCT a následné cielenie. Neúspešný hlavný zápis nepohne záložnými kópiami.
+- Po prehre `queryRetryOptions(p)` poskytne povolené zostavy. Pri zadaní tímu a voliteľnej zmeny výbavy vráti aj zoznam pomoci. `['retry', team, changes, help]` potvrdí jeden nový pokus. Voľby sú bez pomoci, HP pri chýbajúcom zdraví, jedna vybavená karta v päťkartovej ruke alebo jedna energia navyše počas prvých dvoch ťahov. Zdravie sa odvodzuje zo štvrtej výhry. Pomoc sa nehromadí.
+- Remíza vráti rovnaké rozdanie a zachová objavy. Potvrdená výhra otvorí `free5`, obnoví životy, zaznamená zranenia a zachráni piateho hrdinu podľa trasy. V evidencii je osem hrdinov. Nový člen nemá spätne zásluhu za výhru.
+- `queryVictory(p)` poskytne výsledok a vybavenie skutočnej víťaznej trojice. `queryRewards(p)` ponúkne oprávnené karty na II. Po úspešnom `commitQueryReward(storage, p, choice)` sa pozícia presunie do `queryDone` so štyrmi vylepšeniami za päť výhier. Tretia výhra viedla do kuchynky.
+- [Návrat do kuchynky](B11_KITCHEN.md) ukáže obidve dotknuté kapitoly, záchrany a vylepšenia. `queryClaim(p)` odlišuje skoršiu a aktuálnu voľbu. Pri nezmenenej oprávnenosti sa obnovia obidve odmeny bez ďalšieho výberu. Záznam predošlého boja zostáva oddelený od nového.
+
+[Kontroly postupu](../v2/campaign/test-query-path.mjs) overujú aj remízu odrazom, výhru s inou zostavou po prehre, výpadok zrkadlovej kópie, odmietnutie zápisu pri rozhodujúcej karte a návrat po dvoch odmenách. [Kontrola závislostí](../v2/campaign/check-platform.mjs) prechádza od Hydry až po piatu odmenu a späť do kuchynky na troch zmluvách. Bez vizuálnych zmien, reálneho mobilného testu alebo nasadenia.

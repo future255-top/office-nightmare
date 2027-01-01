@@ -22,3 +22,7 @@ Po [tretej záchrane](B11_INBOX.md) je v [jadre kampane](../v2/campaign/path.mjs
 - `dashboardClaim(p)` odlišuje skoršiu a aktuálnu voľbu. Pre úložisko je nárok jeden na kampaň a štvrtú výhru, nezávisle od kľúča karty. Referencia [MP52](https://github.com/future255-top/office-nightmare/blob/732db929518bd40efd15467368b7af3fc13357f6/docs/content/meta-progression/SAVE_FORMATS.md) má oddelené profilové nároky a aktívny čas. Tu je implementované jadro jednej kampane. Pripojenie k trom slotom, frontu udalostí, času a IndexedDB ešte čaká na spoločnú integráciu.
 
 [Skúšky návratu](../v2/campaign/test-kitchen-return.mjs) zahŕňajú tri zmluvy, prehru, prebiehajúci boj, opakovanie, výhru pred aj po odmene, zmenu zostavy, neaktuálne potvrdenie a výpadky zápisu. Vizuál a dialóg potvrdenia nie sú súčasťou tohto kroku.
+
+## Rozšírenie po piatom súboji
+
+Od B11.9c možno potvrdený návrat použiť aj pri [Query Architectovi](B11_QUERY.md). Náhľad obsahuje všetky dotknuté záchrany, odomknutia a voľby oboch bossov. Výber po štvrtej aj piatej výhre sa eviduje podľa poradia bossa. Staršie záznamy iba so štvrtou voľbou zostávajú čitateľné. Vlastníctvo vylepšení v aktuálnej vetve príbehu sa znovu odvodí až po príslušnej výhre.

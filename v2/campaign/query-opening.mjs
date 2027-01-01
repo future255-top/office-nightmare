@@ -1,17 +1,24 @@
-import {dashboardVictory,kitchenReturn} from './dashboard-path.mjs'
+import {dashboardVictory} from './dashboard-path.mjs'
 import {poolIds,routeIds} from './opening-rewards.mjs'
-import {prepareCards,inventory} from './progression.mjs'
+import {prepareCards} from './progression.mjs'
 import {partyOptions} from '../../docs/simulations/b3-parties.mjs'
 import {query} from '../../docs/simulations/b4/query.mjs'
 import {encounterDeal} from './encounter-deal.mjs'
 import {queryFirst} from '../live/query-rules.mjs'
 
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
-export const atQuery=p=>p?.phase==='queryOpening'
+export const atQuery=p=>['queryOpening','query','free5','queryDone'].includes(p?.phase)
 export function beforeQuery(p){
  if(!atQuery(p))return p
- const {queryChoice,...base}=p
- return {...base,phase:'dashboardDone'}
+ const {queryChoice,queryLog,...base}=p
+ base.phase='dashboardDone'
+ if(['free5','queryDone'].includes(p.phase)){
+  base.rescued=p.rescued.slice(0,4)
+  if(p.phase==='queryDone')base.claims=p.claims.slice(0,3)
+  // Rebuild the previous pool from the locked fourth battle, never by
+  // guessing which heroes survived or storing another mutable snapshot.
+  base.pool=dashboardVictory(base).pool
+ }
+ return base
 }
 
 export function queryHealth(p,win){
@@ -26,36 +33,21 @@ export function queryTeams(p){
  const win=dashboardVictory(p)
  return win?teams(p,win):[]
 }
-function loadout(p,team,changes){
+export function queryLoadout(p,team,changes,inactive){
  const win=dashboardVictory(p)
  if(!win||win.book.pending||!Array.isArray(team)||team.length!==3||
     !teams(p,win).some(ids=>ids.every(id=>team.includes(id))))return null
- const cards=prepareCards(win.book,team,win.inactive,changes,p.discoveries)
+ const cards=prepareCards(win.book,team,inactive??win.inactive,changes,p.discoveries)
  return {...cards,team:team.slice(),life:team.map(id=>p.pool[poolIds(p).indexOf(id)].hp)}
 }
 export function previewQuery(p,team,changes={}){
  if(p?.phase!=='dashboardDone')return null
- try{return loadout(p,team,changes)}catch{return null}
+ try{return queryLoadout(p,team,changes)}catch{return null}
 }
 export function proposeQuery(p,{team,changes}){
  const gear=previewQuery(p,team,changes)
  if(!gear)return null
  return {...p,phase:'queryOpening',queryChoice:{team:gear.team,changes:structuredClone(changes)}}
-}
-export function validQuery(p,base){
- if(!atQuery(p))return p.queryChoice===undefined
- const c=p.queryChoice
- return !!c&&Object.keys(c).length===2&&c.changes!==undefined&&!!loadout(base,c.team,c.changes)
-}
-export function extendsQuery(old,p){
- if(!atQuery(old))return !atQuery(p)||old.phase==='dashboardDone'
- return atQuery(p)&&same(old.queryChoice,p.queryChoice)
-}
-export function queryInventory(p,hero){
- if(!atQuery(p)||!poolIds(p).includes(hero))return []
- const base=beforeQuery(p),win=dashboardVictory(base)
- const gear=previewQuery(base,p.queryChoice.team,p.queryChoice.changes)
- return gear?inventory(win.book,hero,gear.inactive):[]
 }
 export function queryAttempt(base,gear,attempt=0,choice='none'){
  const {state,seed,aid}=encounterDeal(base,gear,{stage:5,maximum:query.maxHp,attempt,choice})
@@ -66,21 +58,13 @@ export function queryAttempt(base,gear,attempt=0,choice='none'){
  return {...queryFirst(state,base.difficulty,seed),seed,aid}
 }
 export function queryEntry(p){
- if(!atQuery(p))return null
+ if(p?.phase!=='queryOpening'||p.queryLog!==undefined)return null
  try{
   const base=beforeQuery(p)
-  if(!validQuery(p,base))return null
-  const gear=loadout(base,p.queryChoice.team,p.queryChoice.changes)
+  if(Object.keys(p.queryChoice).length!==2||p.queryChoice.changes===undefined)return null
+  const gear=queryLoadout(base,p.queryChoice.team,p.queryChoice.changes)
+  if(!gear)return null
   const {battle,announcement}=queryAttempt(base,gear)
   return {battle,announcement}
  }catch{return null}
-}
-export function queryReturn(p){
- const base=beforeQuery(p),plan=kitchenReturn(base)
- const {team,changes}=p.queryChoice
- const gear=loadout(base,team,changes)
- plan.preview.from=p.phase
- Object.assign(plan.preview.lost,{team,inactive:gear.inactive,turn:1,attempt:0,
-  health:team.map((id,i)=>({id,hp:gear.life[i]}))})
- return plan
 }

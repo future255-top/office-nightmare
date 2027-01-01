@@ -452,7 +452,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Porovnanie s D5](docs/B11_QUERY.md) · 140 zhodných súbojov, opravená prestávka po presmerovaní cez plošný útok. Pri jednom východisku 35, 22 a 13 výhier z 35 na troch zmluvách. Prešlo 21 testov piateho bossa a 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b119b-b24e9e9f`.
 
 - [x] **B11.9b** Útoky Query Architecta, obmena DISTINCT a úplné prehratie boja s kombináciami.
-- [ ] **B11.9c** Uloženie piateho boja, opakovanie, piata záchrana, odmena a návrat do kuchynky.
+[Query Architect](docs/B11_QUERY.md) · Ukladanie, opakovanie, remíza odrazom, piata záchrana a jedna voľba karty. Po návrate do kuchynky opätovne prejdené dva súboje bez dvojitej odmeny. Prešlo 183 testov kampane a Inboxu, tri pôvodné kontroly, oba katalógy a kontrola závislostí na troch zmluvách. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b119c-aaeaf197`.
+
+- [x] **B11.9c** Uloženie piateho boja, opakovanie, piata záchrana, odmena a návrat do kuchynky.
+- [ ] **B11.10a** Vstup do boja so SAS Necromancerom po piatej výhre, oprávnenosť členov tímu, výbava a prvé oznámenie na troch zmluvách.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

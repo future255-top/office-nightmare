@@ -9,7 +9,10 @@ import {recruit} from '../../docs/simulations/k29-injury.mjs'
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 // Returns are part of the kitchen history, independent of the discarded fight.
 export const returnCount=p=>p.kitchen?.events.filter(e=>e[0]==='return').length??0
-export const previousReward=p=>p.kitchen?.events.findLast(e=>e[0]==='return'&&e[1]!==null)?.[1]??null
+export function previousReward(p,stage=4){
+ const slot=stage-3
+ return p.kitchen?.events.findLast(e=>e[0]==='return'&&e[slot]!=null)?.[slot]??null
+}
 export const visited=p=>['room','dashboardOpening'].includes(p.phase)
 export function kitchenTeams(p){
  if(p.phase!=='room'||p.kitchen?.visit!==1)return []
@@ -40,7 +43,12 @@ export function readRoom(p){
    const next=gear(book,available,loadout.inactive,value,changes,p.discoveries)
    if(same(loadout.team,value)&&same(loadout.inactive,next.inactive))throw Error('Nezmenená zostava')
    loadout=next
-  }else if(kind==='return'&&event.length===2){
+  }else if(kind==='return'&&[2,3].includes(event.length)){
+   if(event.length===3){
+    const fifth=cards.find(c=>c.key===changes)
+    if(!value||!fifth||value===changes||![...poolIds(p),routeIds(p)[3]].includes(fifth.heroId)||
+       book.owned[fifth.id]?.tier==='II')throw Error('Chybná história piatej odmeny')
+   }
    if(value===null)continue
    const c=cards.find(c=>c.key===value)
    if(!c||!poolIds(p).includes(c.heroId)||book.owned[c.id]?.tier==='II'||

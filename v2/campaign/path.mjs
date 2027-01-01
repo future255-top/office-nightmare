@@ -1,5 +1,7 @@
-import {atQuery,beforeQuery,validQuery,extendsQuery,proposeQuery,queryReturn,queryInventory} from './query-opening.mjs'
-export {queryTeams,previewQuery,queryEntry,queryInventory} from './query-opening.mjs'
+import {atQuery,beforeQuery,proposeQuery} from './query-opening.mjs'
+import {validQuery,extendsQuery,queryReturn,queryInventory,proposeQueryMove,proposeQueryReward} from './query-path.mjs'
+export {queryInventory,currentQuery,queryVictory,queryClaim,queryRewards,queryRetryOptions} from './query-path.mjs'
+export {queryTeams,previewQuery,queryEntry} from './query-opening.mjs'
 import {kitchenReturn,atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardClaim,currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
@@ -19,7 +21,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -210,7 +212,8 @@ export function readSave(storage){
   if(sameRun(copy,safe)&&returnCount(copy)!==returnCount(safe))
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&((safe.dashboardLog?.events.length??0)>(copy.dashboardLog?.events.length??0)||
+    (safe.phase===copy.phase&&((safe.queryLog?.events.length??0)>(copy.queryLog?.events.length??0)||
+      (safe.dashboardLog?.events.length??0)>(copy.dashboardLog?.events.length??0)||
       (safe.kitchen?.events.length??0)>(copy.kitchen?.events.length??0)||
       (safe.inboxLog?.events.length??0)>(copy.inboxLog?.events.length??0)||safe.run?.attempt>copy.run?.attempt||
       (safe.run?.attempt===copy.run?.attempt&&locked(safe.run)&&!locked(copy.run))))))return safe
@@ -230,7 +233,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -438,4 +441,11 @@ export function confirmKitchenReturn(storage,preview,confirm,onDegraded){
 
 export function confirmQuery(storage,p,team,changes={},onDegraded){
  return commitDecision(storage,p,{team,changes},proposeQuery,onDegraded)
+}
+
+export function commitQuery(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeQueryMove,onDegraded)
+}
+export function commitQueryReward(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,proposeQueryReward,onDegraded)
 }
