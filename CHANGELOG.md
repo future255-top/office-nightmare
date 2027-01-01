@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.8b · Cielenie a odpovede Dashboard Colossa
+
+[Ciele a kryštály](docs/B11_DASHBOARD.md) · 40 kariet, 10 ulti a obidve fázy v riadených stavoch na troch zmluvách. Prešlo 17 testov Dashboardu, 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b118b-ad073e28`.
+
 ## 2027-01-01 · B11.8a · Dashboard Colossus po kuchynke
 
 [Štvrtý boss](docs/B11_DASHBOARD.md) · 420 otvorení, 140 porovnaní rozdaní s modelom a 512 kontrol cieľa či obmeny. Prešlo 115 testov kampane a Inboxu, tri pôvodné kontroly, 300 regresií, oba katalógy aj kontrola závislostí s náhradami klienta. Ďalej B11.8b. Bez UI, mobilného testu a nasadenia. Záloha `backup/v2-before-b118a-3d793a48`.

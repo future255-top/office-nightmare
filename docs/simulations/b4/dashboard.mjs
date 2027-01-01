@@ -41,8 +41,13 @@ function validate({turn, life, openingLife = life, sh, before, boss, crystals, w
 
 // One already-priced hit, before the boss response. Re-evaluate the preview
 // after every hit. No automatic transfer of excess damage to a second target.
-export function applyHit(state, {target, amount, bypass = false}) {
-  validate(state)
+export function applyHit(state, hit) {
+  return contractHit(state, hit, dashboard.maxHp)
+}
+
+export function contractHit(state, {target, amount, bypass = false}, maximum) {
+  if (!points(maximum) || !maximum) throw new RangeError('Invalid Dashboard maximum')
+  validate(state, maximum)
   if (!state.boss || !state.life.some(Boolean)) throw new RangeError('Combat has ended')
   if (!points(amount) || !amount || typeof bypass !== 'boolean') throw new RangeError('Invalid hit')
   const crystals = {...state.crystals}
@@ -106,7 +111,11 @@ export function contractIntent(state, effects, maximum) {
 }
 
 export function resolve(state, effects = {}) {
-  const result = resolveTurn(state, effects, intent(state, effects))
+  return resolveDashboard(state, effects, intent(state, effects))
+}
+
+export function resolveDashboard(state, effects, plan) {
+  const result = resolveTurn(state, effects, plan)
   const {after, strike, outcome} = result
   after.crystals = after.boss ? {...state.crystals} : shattered()
   result.wardAtImpact = after.ward

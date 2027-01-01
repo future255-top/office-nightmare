@@ -430,7 +430,12 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Štvrtý boss](docs/B11_DASHBOARD.md) · 420 otvorení, 140 porovnaní rozdaní s modelom a 512 kontrol cieľa či obmeny. Prešlo 115 testov kampane a Inboxu, tri pôvodné kontroly, 300 regresií, oba katalógy aj kontrola závislostí s náhradami klienta. Ďalej B11.8b. Bez UI, mobilného testu a nasadenia. Záloha `backup/v2-before-b118a-3d793a48`.
 
 - [x] **B11.8a** Prvá ruka, kryštály a avízo Dashboard Colossa po odchode z kuchynky.
-- [ ] **B11.8b** Cielenie kariet, poškodenie kryštálov a odpovede štvrtého bossa.
+[Ciele a kryštály](docs/B11_DASHBOARD.md) · 40 kariet, 10 ulti a obidve fázy v riadených stavoch na troch zmluvách. Prešlo 17 testov Dashboardu, 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b118b-ad073e28`.
+
+- [x] **B11.8b** Cielenie kariet, poškodenie kryštálov a odpovede štvrtého bossa.
+- [ ] **B11.8c** Celý súboj od rozdania po výsledok, V3, dlh a porovnanie s D5.
+- [ ] **B11.8d** Obnova, opakovanie s pomocou D a štvrtá záchrana.
+- [ ] **B11.8e** Výber odmeny víťaznej trojice a ochrana pred duplicitou.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 
