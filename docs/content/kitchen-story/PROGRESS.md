@@ -14,3 +14,4 @@
 - KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí. Nasleduje KS14.
 - KS14 · Šesťdesiat podmienených reakcií mimo bojiska. Nasleduje KS15.
 - KS15 · Štyri prechody C2 a register prostredí V8. Nasleduje KS16.
+- KS16 · Architekt, druhé dvere a podpora D. Nasleduje KS17.

@@ -14,3 +14,4 @@
 - KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí · witnesses.mjs
 - KS14 · Šesťdesiat podmienených reakcií mimo bojiska · continuity.mjs
 - KS15 · Štyri prechody C2 a register prostredí V8 · bridges.mjs, LOCATIONS.md
+- KS16 · Architekt, druhé dvere a podpora D · architect.mjs

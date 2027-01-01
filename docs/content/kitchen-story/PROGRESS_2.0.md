@@ -14,3 +14,4 @@
 - KS13 · Vstup a bod obnovy `af3f71ed3a9756644f59d05dd4f8916e2a247919`. 24 scén vrátane štyroch upozornení predchádzajúcich výberu, kontrola ID schopností oproti bojovým dialógom.
 - KS14 · Vstup a bod obnovy `155432241d81e83ba63c22c74b1453922487c0f5`. 60 jedinečných ID, overenie voľby, aktívnej trojice, prítomnosti, zámku budúcich reakcií a chybnej trasy.
 - KS15 · Vstup a bod obnovy `af068e22b119430111c5a46619db154eebef4e7a`. Overené väzby na existujúce vstupy, počty postáv a register všetkých 15 miest súbojov.
+- KS16 · Vstup a bod obnovy `04f85793ec4f39c83ab49697419112946b5e1014`. Všetkých 12 600 rozdelení podpory cez 120 tímov, kontrola náhradnej scény bez vyradených.
