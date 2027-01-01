@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B10.1a · Oddelenie rotácie a výberu odmien
+
+[Párovaná kontrola](docs/simulations/b8-campaign/B10_PAIRED.md) · 504 nových kampaní a 12 cielených behov, 213 testov prešlo. Bez zásahu do hry a hodnôt D5. Záloha `backup/v2-before-b101a-c06b1d21`.
+
 ## 2027-01-01 · B10.1 · Nové rozdania D5
 
 [Kontrola B10](docs/simulations/b8-campaign/B10.md) · 335/336 bez zásahu limitu, medián 265,25 min pri 75 s na ťah. Opakovaná séria zhodná. Hráčske meranie a potvrdenie pred Q1.0 zostávajú otvorené. Záloha `backup/v2-before-b10-73500bd4`. Klient bez zmeny.
