@@ -10,7 +10,7 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
-B8.5 ostáva otvorená. Prispôsobovanie bossov medzi pokusmi zatiaľ nebolo schválené. Bez úprav herných pravidiel a nasadenia.
+**B8.5.1a · 2027-01-01.** Schválené [štyri úrovne správania](INTELIGENCIA.md). Boss verí vlastnému výpočtu. Pamäť posledných dvoch bossov ovplyvňuje iba hlášku v rovnakej kampani. Žiadne učenie ani posilnenie za prehru. V simulátore sa líšilo 486/888 dvojíc pokusov. Pamäť nezmenila výsledok v žiadnom z 52 opakovaní. B8.5 ostáva otvorená, bez nasadenia. Pred nasadením preveriť miernejšie zmeny cieľov na Meetingu, Auditorovi a vo finále.
 
 ## Kde sa hra láme
 
