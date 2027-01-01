@@ -60,7 +60,7 @@ Ukážka formátu je skrátená. Nejde o záznam skutočnej výhry. V produkcii 
 
 ## Kuchynka C2
 
-Overené podľa vetvy content-kitchen-story, room.mjs, objects.mjs a kitchen.mjs. Zober dávku z potvrdenia C2. Použi kitchenEvents(slot, visit, batch) z [kitchen-adapter.mjs](kitchen-adapter.mjs). Zachovaj pôvodné campaign a events. Pri recover sa odvodí návšteva, pri document sa overí príloha. Samotné inspect, otvorenie menu a obnovenie pozície nepridávajú nález. Zmenu difficulty odovzdaj z potvrdeného príkazu osobitne, C2 pre ňu nevysiela vlastnú položku. Do kľúča zmeny zahrň trvalé ID rozhodnutia aj pri návrate k starej revízii.
+Overené podľa vetvy content-kitchen-story, room.mjs, objects.mjs a kitchen.mjs. Zober dávku z potvrdenia C2. Použi kitchenEvents(slot, visit, batch) z [kitchen-adapter.mjs](kitchen-adapter.mjs). Zachovaj pôvodné campaign a events. Pri recover sa odvodí návšteva, pri document sa overí príloha. Samotné inspect, otvorenie menu a obnovenie pozície nepridávajú nález. Od KS9 používaj výhradne packetEvents(slot, batch, decision) z contracts.mjs, ktorý obalí kitchenEvents a spracuje aj jedinú vlastnú udalosť difficulty. Neodvodzuj ju z príkazu.
 
 | Návšteva | Po boji | object → doc |
 |---|---|---|

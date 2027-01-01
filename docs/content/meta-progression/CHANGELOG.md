@@ -14,3 +14,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP10 · Profil troch kampaní, migrácia a obnova
 - [x] MP11 · Regresie, adaptér C2 a porovnanie s dátami GitHubu
 - [x] MP12 · Integračná dokumentácia, katalógy a odovzdanie
+- [x] MP13 · Audit rozhraní ON/1 a jediný zdroj zmeny obťažnosti
