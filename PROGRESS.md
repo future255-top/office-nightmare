@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.2i · Kuchynky a porovnanie odmien
+
+V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier. [Podrobnosti](docs/AUDIT_21.md#b82i--kuchynky-a-porovnanie-odmien)
+
+Prešlo 119/119 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B8.2h · Dve vzorky celej kampane
 
 Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov. [Podrobnosti](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane)

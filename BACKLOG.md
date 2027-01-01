@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Skontrolovať odmeny a kuchynky. Po nezávislom audite B6 preveriť spoločnú obnovu, výzvy a účinky fragmentov.
+**Ďalej B8.1 · Párované meranie stratégií.** Po overení prevziať B6. Skontrolovať spoločný záznam, výzvy, fragmenty a rozhodovanie o špeciálnych cieľoch.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -250,6 +250,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.2g · Čas od odomknutia k použitiu](docs/AUDIT_21.md#b82g--čas-od-odomknutia-k-použitiu) · V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi.
 
 [B8.2h · Dve vzorky celej kampane](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane) · Bez prehry dokončil obranca 214 zo 700 ciest, priemerná taktika 3. S povolenými opakovaniami a zmenami prešlo 470 kontrolných ciest bez fragmentov.
+
+[B8.2i · Kuchynky a porovnanie odmien](docs/AUDIT_21.md#b82i--kuchynky-a-porovnanie-odmien) · V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2i · Kuchynky a porovnanie odmien
+
+[Východisko a45e7b31](https://github.com/future255-top/office-nightmare/commit/a45e7b3166645d7e65af3b0b5d9a0aaff0100732) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-rewards-a45e7b31) · [Audit](docs/AUDIT_21.md#b82i--kuchynky-a-porovnanie-odmien)
+
+- V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier.
+- Prešlo 119/119 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2h · Dve vzorky celej kampane
 
 [Východisko 7699c84b](https://github.com/future255-top/office-nightmare/commit/7699c84b5bd5f1a46d7b5a4ba15054e05d1f7f4d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-campaign-results-7699c84b) · [Audit](docs/AUDIT_21.md#b82h--dve-vzorky-celej-kampane)

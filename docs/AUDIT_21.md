@@ -2045,6 +2045,16 @@ Porovnanie od Inboxu zahŕňa 36 687 pokusov. Z 31 496 použití ulti vyšlo 31 
 
 Prešlo 115/115 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2i · Kuchynky a porovnanie odmien
+
+V 323 porovnaniach hlavného tímu v kuchynke vylepšenie II oproti oddychu získalo 16 a stratilo 77 výhier. V tímoch s posilou bolo v 332 pároch 55 získaných a 11 stratených výhier.
+
+[Metóda a príklady](simulations/b8-campaign/ODMENY.md) · [Výsledky po kartách](simulations/b8-campaign/rewards.json)
+
+Na 507 dosiahnutých zastávkach v dvoch vzorkách zahral podagent 4 696 súbojov, ďalších 454 je kontrola na 47. Výstup som zopakoval so zhodným výsledkom. Po siedmej výhre chýbali v 2 450 zo 7 284 zostáv účastníci výhry a v 147 ďalších sa minuli oprávnené karty I. Bez prepisovania režimu `choice` sa nedá zvoliť III. Páry ukazujú účinok voľby na najbližší súboj.
+
+Prešlo 119/119 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
