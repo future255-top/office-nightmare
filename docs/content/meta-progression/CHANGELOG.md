@@ -2,3 +2,4 @@
 
 - [x] MP1 · Osobný spis a katalóg B1, B2, D4
 - [x] MP2 · Deväť kozmetických a príbehových odmien
+- [x] MP3 · Spis 04 a sprístupnenie Pôvodu Architekta

@@ -32,3 +32,20 @@ test('MP2 · exact thresholds and restore',()=>{
  assert.deepEqual(toggle(ids,['RWD-05'],'RWD-05',false),[])
  assert.equal(equipment(ids,unlocked(ids)).length,6)
 })
+import {documents,findDocument,reader} from './documents.mjs'
+test('MP3 · documents and credits',()=>{
+ const ids=documents.map(d=>d.id)
+ assert.ok(unique(ids)&&ids.length===15&&unique(documents.map(d=>d.name)))
+ for(const [i,d] of documents.entries()){
+   const n=d.body.split(/\s+/).length
+   assert.ok(n>=80&&n<=220)
+   const e={source:'result',doc:d.id,mode:'campaign',chapter:i+1}
+   assert.equal(findDocument(e,i,false),null)
+   assert.equal(findDocument(e,i+1,false),i===14?null:d.id)
+   assert.equal(findDocument({...e,source:'archive'},15,true),d.id)
+   if(d.kitchen)assert.equal(findDocument({...e,...d.kitchen,source:'kitchen'},d.kitchen.visit*3,false),d.id)
+ }
+ assert.equal(reader(ids.slice(1),true).pages.length,0)
+ assert.equal(reader(ids,false).scene,null)
+ assert.equal(reader(ids,true).scene.id,'ORIGIN')
+})
