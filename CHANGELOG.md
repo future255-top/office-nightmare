@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.1b · Menej presmerovaní
+
+[Meeting, Auditor a Architekt](docs/simulations/b8-campaign/INTELIGENCIA.md) v simulátore presmerujú menej útokov. Na rovnakých vstupoch 289 → 253 presmerovaní, prehry hráča 93 → 91 v 300 súbojoch. Vo finále ostali štyri prehry. Bez nasadenia. B8.5 pokračuje diskusiou o ruke, balíku a energii. Záloha `backup/v2-before-b851b-c516fd7e`.
+
 ## 2027-01-01 · B8.5.1a · Pamäť bez učenia
 
 Schválené [štyri úrovne správania](docs/simulations/b8-campaign/INTELIGENCIA.md). Boss verí vlastnému výpočtu. Pamäť posledných dvoch bossov ovplyvňuje iba hlášku v rovnakej kampani. Žiadne učenie ani posilnenie za prehru. V simulátore sa líšilo 486/888 dvojíc pokusov. Pamäť nezmenila výsledok v žiadnom z 52 opakovaní. B8.5 ostáva otvorená, bez nasadenia. Záloha `backup/v2-before-b85-ai-525642bb`.

@@ -122,14 +122,21 @@
     "7-beginner": {
       "n": 56,
       "loss": 0,
-      "newLoss": 4,
-      "worse": 4,
+      "newLoss": 3,
+      "worse": 3,
       "better": 0,
-      "changed": 41,
-      "variant": 40,
-      "follows": 10,
+      "changed": 35,
+      "variant": 39,
+      "follows": 8,
       "memory": 0,
-      "repeatBlock": 0
+      "repeatBlock": 0,
+      "adjustment": {
+        "before": 79,
+        "after": 69,
+        "lossBefore": 4,
+        "worse": 0,
+        "better": 1
+      }
     },
     "7-average": {
       "n": 56,
@@ -137,11 +144,18 @@
       "newLoss": 0,
       "worse": 0,
       "better": 0,
-      "changed": 33,
-      "variant": 41,
-      "follows": 8,
+      "changed": 29,
+      "variant": 37,
+      "follows": 7,
       "memory": 0,
-      "repeatBlock": 0
+      "repeatBlock": 0,
+      "adjustment": {
+        "before": 59,
+        "after": 52,
+        "lossBefore": 0,
+        "worse": 0,
+        "better": 0
+      }
     },
     "8-beginner": {
       "n": 56,
@@ -149,23 +163,37 @@
       "newLoss": 48,
       "worse": 0,
       "better": 1,
-      "changed": 23,
-      "variant": 24,
+      "changed": 20,
+      "variant": 23,
       "follows": 1,
       "memory": 0,
-      "repeatBlock": 0
+      "repeatBlock": 0,
+      "adjustment": {
+        "before": 29,
+        "after": 25,
+        "lossBefore": 48,
+        "worse": 0,
+        "better": 0
+      }
     },
     "8-average": {
       "n": 56,
       "loss": 34,
-      "newLoss": 37,
-      "worse": 6,
+      "newLoss": 36,
+      "worse": 5,
       "better": 3,
-      "changed": 23,
-      "variant": 24,
+      "changed": 20,
+      "variant": 23,
       "follows": 1,
       "memory": 0,
-      "repeatBlock": 0
+      "repeatBlock": 0,
+      "adjustment": {
+        "before": 29,
+        "after": 25,
+        "lossBefore": 37,
+        "worse": 0,
+        "better": 1
+      }
     },
     "9-beginner": {
       "n": 42,
@@ -197,11 +225,18 @@
       "newLoss": 0,
       "worse": 0,
       "better": 0,
-      "changed": 8,
-      "variant": 13,
-      "follows": 4,
+      "changed": 7,
+      "variant": 12,
+      "follows": 3,
       "memory": 0,
-      "repeatBlock": 0
+      "repeatBlock": 0,
+      "adjustment": {
+        "before": 41,
+        "after": 34,
+        "lossBefore": 0,
+        "worse": 0,
+        "better": 0
+      }
     },
     "10-average": {
       "n": 38,
@@ -210,10 +245,17 @@
       "worse": 4,
       "better": 0,
       "changed": 19,
-      "variant": 24,
-      "follows": 9,
+      "variant": 23,
+      "follows": 8,
       "memory": 4,
-      "repeatBlock": 4
+      "repeatBlock": 4,
+      "adjustment": {
+        "before": 52,
+        "after": 48,
+        "lossBefore": 4,
+        "worse": 0,
+        "better": 0
+      }
     }
   }
 }

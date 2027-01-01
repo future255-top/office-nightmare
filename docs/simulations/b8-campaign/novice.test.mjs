@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {aim,greeting,level,measure} from './novice.mjs'
+import {aim,greeting,level,measure,reduced} from './novice.mjs'
 import {readFileSync} from 'node:fs'
 const team=[48,33,24].map(hp=>({hp,max:48}))
 const p={target:[0],forces:[20,0,0]}
@@ -30,4 +30,14 @@ test('only final two recognise their own previous attempt',()=>{
 test('reproduce paired battles, reference checks and identical memory replays',()=>{
  const data=JSON.parse(readFileSync(new URL('novice.json',import.meta.url)))
  assert.deepEqual(measure(data.seeds),data)
+})
+test('only Meeting, Auditor and Corporate reduce new redirects, not follow-ups',()=>{
+ assert.deepEqual(Array.from({length:10},(_,i)=>i+1).filter(reduced),[7,8,10])
+ for(const [blocked,limit,old] of [[false,0.26,0.31],[true,0.39,0.46]]){
+  assert.equal(aim(3,team,p,{blocked},limit-0.001,true),1)
+  assert.equal(aim(3,team,p,{blocked},limit,true),null)
+  assert.equal(aim(3,team,p,{blocked},limit),1)
+  assert.equal(aim(3,team,p,{blocked},old),null)
+  assert.equal(aim(3,team,p,{blocked,follow:1},0.99,true),1)
+ }
 })

@@ -21,16 +21,17 @@ function roll(key){
  return ((n^(n>>>16))>>>0)/2**32
 }
 // Public information only. No scoring, lookahead or search.
-export function aim(rank,team,plan,prior,r){
+export const reduced=b=>[7,8,10].includes(b)
+export function aim(rank,team,plan,prior,r,mild=false){
  const {target,forces,spread}=plan
  if(rank<2||spread||target?.length!==1||!forces||!forces[target[0]])return null
  const eligible=i=>i!==target[0]&&team[i].hp>Math.max(team[i].max/2,forces[target[0]])
  if(rank>=3&&prior.follow!=null)return eligible(prior.follow)?prior.follow:null
- if(prior.cool||r>=(prior.blocked?0.46:0.31))return null
+ if(prior.cool||r>=(mild?(prior.blocked?0.39:0.26):(prior.blocked?0.46:0.31)))return null
  return team.map((_,i)=>i).filter(eligible).sort((a,b)=>team[b].hp-team[a].hp)[0]??null
 }
 const keeper={intent:keeperIntent,step:stepKeeper}
-export function duel(b,initial,style,key,previous=null){
+export function duel(b,initial,style,key,previous=null,mild=reduced(b)){
  const m=b===2?keeper:models[b],player=players.find(p=>p.id===style)
  let s=initial,turn=0,steps=0,prior={},pending=[],changes=0,follows=0
  const hits=[],blocks=[],line=greeting(b,previous)
@@ -39,7 +40,7 @@ export function duel(b,initial,style,key,previous=null){
   const h=s.heroes,p=m.intent(s)
   if(turn!==h.turn&&!p.pending){
    turn=h.turn
-   const i=key===null?null:aim(level(b),h.team,p,prior,roll(key+'/'+turn))
+   const i=key===null?null:aim(level(b),h.team,p,prior,roll(key+'/'+turn),mild)
    const follow=prior.follow!=null
    prior={cool:changes>0&&prior.follow!=null}
    if(i!==null&&s.redirect==null){
@@ -80,6 +81,15 @@ export function measure(seeds){
    assert.deepEqual(base.hp,reference.life)
    const a=duel(b,s,style,key+'/1').combat
    const c=duel(b,s,style,key+'/2').combat
+   if(reduced(b)){
+    const old=duel(b,s,style,key+'/1',null,false).combat
+    const diff=row.adjustment??={before:0,after:0,lossBefore:0,worse:0,better:0}
+    diff.before+=old.changes
+    diff.after+=a.changes
+    diff.lossBefore+=+(old.outcome==='loss')
+    diff.worse+=+(old.outcome==='win'&&a.outcome==='loss')
+    diff.better+=+(old.outcome==='loss'&&a.outcome==='win')
+   }
    row.n++
    row.loss+=+(base.outcome==='loss')
    row.newLoss+=+(a.outcome==='loss')

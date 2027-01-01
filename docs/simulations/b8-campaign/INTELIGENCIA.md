@@ -9,7 +9,7 @@
 
 Mení sa iba voľba cieľa cez existujúce presmerovanie pri avíze. Hráč sa rozhoduje podľa nového avíza. Poradie schopností ostáva pôvodné. Samostatná náhoda pre pokus nesúvisí s pamäťou. Prototyp nemá úložisko ani rozhranie v hre.
 
-## Výsledok z 56 kontrolných ciest
+## B8.5.1a · Pôvodný výsledok z 56 kontrolných ciest
 
 Osem semien × sedem prvých záchran. Pôvodná kampaň so záložnými stratégiami určuje dosiahnuteľné vstupy. Z každého vstupu idú samostatné súboje bez prenosu zmien do ďalšej kapitoly. Keeper iba priemerný štýl, ďalej aj začiatočník. Rovnaké vstupy sa môžu prekrývať. Výsledky neodhadujú úspešnosť ľudí.
 
@@ -24,9 +24,21 @@ Po 52 prehrách na posledných dvoch bossoch sme porovnali druhý pokus s pamä�
 
 Pred prípadným nasadením skúsiť menej presmerovaní na Meetingu (začiatočník 0 → 4 prehry z 56), Auditorovi (priemerný 34 → 37 z 56) a vo finále (priemerný 0 → 4 z 38). Hallucination má pre začiatočníka stále 36 prehier zo 42. Tlak v B9 skúšať oddelene.
 
+## B8.5.1b · Miernejšie presmerovanie
+
+Pri troch bossoch je nová šanca pri vhodnom cieli 26 % namiesto 31 %, po úplnom bloku 39 % namiesto 46 %. Pokračovanie plánu a pamäť ostali rovnaké. Porovnanie s B8.5.1a používa rovnaké vstupy, štýly a náhodné čísla po kolách. [Aktuálne výsledky](novice.json) uvádzajú v adjustment počet zmien pri avíze vrátane pokračovaní v prvom pokuse, pôvodné prehry a zmeny výsledkov.
+
+| Boss | Súboje | Presmerovania pred → po | Prehry hráča pred → po |
+|---|---:|---:|---:|
+| Meeting | 112 | 138 → 121 | 4 → 3 |
+| Auditor | 112 | 58 → 50 | 85 → 84 |
+| Corporate (Architekt) | 76 | 93 → 82 | 4 → 4 |
+
+V 300 porovnaniach ubudlo 36 z 289 presmerovaní. Dve prehry sa zmenili na výhry, opačne žiadna. Vo finále ostali rovnaké štyri prehry priemerného štýlu. Počet dvojíc s rozdielnymi zásahmi pri opakovaní klesol zo 166 na 157 z 300. Ostatné riadky merania sa zhodujú. V celej vzorke 888 dvojíc je teraz 322 prehier a 477 odlišných priebehov medzi pokusmi. Pamäť opäť neovplyvnila žiadny z 52 kontrolných pokusov. Bez zmeny klienta.
+
 ## Reprodukcia z koreňa repozitára
 
-Použitý Node 24. Kontroly pôvodného priebehu porovnávajú výsledok, počet krokov a konečné HP. [Údaje po bossoch](novice.json) obsahujú aj počty zmien oproti základu (changed), rozdielov medzi pokusmi (variant), nadväzujúcich presmerovaní (follows), skúšok pamäte (memory) a opakovaných blokov (repeatBlock).
+Použitý Node 24. Kontroly pôvodného priebehu porovnávajú výsledok, počet krokov a konečné HP. [Údaje po bossoch](novice-first.json) obsahujú aj počty zmien oproti základu (changed), rozdielov medzi pokusmi (variant), nadväzujúcich presmerovaní (follows), skúšok pamäte (memory) a opakovaných blokov (repeatBlock).
 
 ```sh
 export B4_MODELS=docs/simulations/b4/v21
