@@ -18,3 +18,4 @@
 - [x] KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov
 - [x] KS18 · Odmeny Osobného spisu a dodatočné odomknutie
 - [x] KS19 · Redakcia, prístupné dôkazy a rozsah čítania
+- [x] KS20 · Riadenie príbehu, regresie a odovzdanie kampane

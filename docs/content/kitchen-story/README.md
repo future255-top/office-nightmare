@@ -30,3 +30,7 @@ node --test kitchen.test.mjs
 ## Ďalšia práca
 
 Pracovať po menších overiteľných zmenách. Pred úpravou overiť vetvu, SHA a zálohu. Čítať potrebné časti dokumentácie a zmenené súbory. Neopakovať rozbor nezmeneného kódu. Približne každú minútu stručne oznámiť postup a prekážky. Pri otázke „Stav?“ odpovedať a pokračovať. Počas vývoja cielene testovať, pred odovzdaním vykonať celú regresiu a zhrnúť výsledky. Po bloku aktualizovať miestne záznamy, zapísať commit bez force a overiť rozsah aj obsah na GitHube. Úspora času nesmie oslabiť ochranu dát, kvalitu textov ani testy.
+
+## Rozšírenie KS10–KS20
+
+Druhý balík pokrýva kampaň od potvrdenia prvého cieľa až po titulky a bonusy. Začni v [HANDOFF_2.md](HANDOFF_2.md). K dispozícii sú [príbehová biblia](STORY_BIBLE.md), [presné zapojenie](INTEGRATION_2.md), [rozsah textov](PACE.md) a [spoločné testy](TEST_REPORT_2.md).

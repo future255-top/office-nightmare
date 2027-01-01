@@ -143,4 +143,4 @@ export const chapters=order.map(({id,stage,key,name},i)=>{
 })
 export const reunion=scene('ALL-07',{stage:7,event:'rescued',rescued:7},
   'Aegis pozrie na dlaň. Elixir ju chytí za ruku. Sedem svetiel zhasne. Všetci sú spolu, východ je stále zavretý.',
-  firstAct[6][2],['oracle','hex','aurora','volt','nexus','nox'])
+  firstAct[6][2],['chronos','oracle','hex','aurora','volt','nexus','nox'])
