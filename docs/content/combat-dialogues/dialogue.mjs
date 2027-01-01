@@ -1,3 +1,4 @@
+import {allowPair,relationships} from './relationships.mjs'
 import {secrets} from './adapter.mjs'
 import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
@@ -132,7 +133,12 @@ function select(ctx,events){
    if(story&&(['powerUsed','flaw','phase','defeated'].includes(e.type)||index(key+'story',3)===0))
     offer(rank+2,story)
   }
-  if(heroLeft===2&&e.type==='combo'&&index(key+'pair',5)===0)offer(rank+1,pick('pair'))
+  if(heroLeft===2&&e.type==='combo'){
+   const pair=pick('pair')
+   const relation=relationships.find(x=>x.combo===pair?.combo)
+   if(pair&&(!ctx.timing?index(key+'pair',5)===0:
+     allowPair(ctx,events,pair)&&index(key+'pair',10)<relation.humour))offer(rank+1,pair)
+  }
   let b,h
   if(bossLeft){
    const named=pick('architect',x=>!!x.ally)
