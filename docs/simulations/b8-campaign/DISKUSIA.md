@@ -10,6 +10,8 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.6 · 2027-01-01.** Schválený variant D s výberom troch aktívnych kariet pred každým bossom. [30 odmenových kombinácií](ODMENOVE_KOMBA.md) je návrh. Druhá šanca v simulátore platí dva ťahy. Prešlo 68 testov vrátane kontroly cien a výberu kariet. Implementácia vlastníctva, výberu a nových efektov zostáva otvorená. Klient bez zmeny.
+
 **B8.5.5 · 2027-01-01.** Schválených [45 dvojíc a 10 trojíc](KOMBA_TEST.md) má experimentálne účinky v samostatnom simulátore. Auditor a Architekt, 10 400 modelových bojov, 63 testov. Klient bez zmeny. B8.5 pokračuje odmenovými kartami. Otvorené sú náhradné kombinácie, ochrana pred stratou zdroja kliatby a dĺžka Druhej šance.
 
 **B8.5.4 · 2027-01-01.** Schválená dobrovoľná kniha, indície pre dvojice, trvalé objavy a spätná väzba až po zahraní. [Desať tajných trojkombinácií](TAJNE.md) sa pred objavom nezobrazuje. Návrhy schválené a preskúšané v B8.5.5. Štyri testy štruktúry a cien prešli. Bez nasadenia.

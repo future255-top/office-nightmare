@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.5.6 · Odmenové kombinácie
+
+Schválený variant D s výberom troch aktívnych kariet pred každým bossom. [30 odmenových kombinácií](docs/simulations/b8-campaign/ODMENOVE_KOMBA.md) je návrh. Druhá šanca v simulátore platí dva ťahy. Prešlo 68 testov vrátane kontroly cien a výberu kariet. Implementácia vlastníctva, výberu a nových efektov zostáva otvorená. Klient bez zmeny. Záloha `backup/v2-before-b856-c4f732ff`.
+
 ## 2027-01-01 · B8.5.5 · Kombinácie v boji
 
 Schválených [45 dvojíc a 10 trojíc](docs/simulations/b8-campaign/KOMBA_TEST.md) má experimentálne účinky v samostatnom simulátore. Auditor a Architekt, 10 400 modelových bojov, 63 testov. Klient bez zmeny. B8.5 pokračuje odmenovými kartami. Otvorené sú náhradné kombinácie, ochrana pred stratou zdroja kliatby a dĺžka Druhej šance. Záloha `backup/v2-before-b855-751c5693`.

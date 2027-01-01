@@ -3,7 +3,7 @@ import {decision} from './play.mjs'
 import {models} from './models.mjs'
 import assert from 'node:assert/strict'
 function play(b,s,keys,mode){
- const e=engine(b,mode),m=models[b]
+ const e=engine(b,mode,5,process.argv.includes("--two-turn-rescue")?2:1),m=models[b]
  let turn=0,queue=[],started=false,steps=0
  while(s.outcome==='active'){
   assert(++steps<1024)
@@ -30,7 +30,7 @@ function play(b,s,keys,mode){
  return {win:Number(s.outcome==='win'),activated:e.count.triples,rescues:e.count.rescues,started}
 }
 const data=[]
-for(const {id,keys} of recipes.slice(45)){
+for(const {id,keys} of recipes.slice(45).filter(r=>!process.argv.includes("--two-turn-rescue")||r.id===51)){
  const team=keys.map(k=>base.find(c=>c.key===k).heroId).sort()
  const r={id:id-45,n:0,started:0,activated:0,rescues:0,better:0,worse:0}
  for(const b of [8,10])for(let seed=101;seed<=120;seed++){

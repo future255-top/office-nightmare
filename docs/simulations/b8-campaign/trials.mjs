@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 const heroes=[...new Set(base.map(c=>c.heroId))].sort()
 export const teams=heroes.flatMap((a,i)=>heroes.slice(i+1).flatMap((b,j)=>heroes.slice(i+j+2).map(c=>[a,b,c])))
 export function battle(b,initial,policy,mode){
- const trial=engine(b,mode),m=models[b]
+ const trial=engine(b,mode,5,1),m=models[b]
  let s=initial,steps=0
  while(s.outcome==='active'){
   assert(++steps<1024&&s.heroes.turn<=120)

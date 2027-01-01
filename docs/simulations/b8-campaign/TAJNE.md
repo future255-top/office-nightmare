@@ -1,6 +1,6 @@
 # B8.5.4 · Desať tajných trojkombinácií
 
-Schválená je existencia desiatich tajných kombinácií. Nasledujúce poradie, názvy, obmedzenia a účinky sú návrh pre simulátor. Záznam je pre vývoj, v klientovi sa pred objavom nezobrazuje ani prázdna položka.
+Schválených desať tajných kombinácií pre simulátor. Meranie B8.5.5 používalo pôvodnú jednokolovú ochranu. Záznam je pre vývoj, v klientovi sa pred objavom nezobrazuje ani prázdna položka.
 
 ## Pravidlá návrhu
 
@@ -18,7 +18,7 @@ Schválená je existencia desiatich tajných kombinácií. Nasledujúce poradie,
 | 3 | Audit budúcnosti | Oracle → Chronos → Aegis | Veštba → Požičaný čas → Úder štítom | 3 | Pozri si najviac tri vrchné karty balíka a urči ich poradie. Prvú hneď dober. Dlh za Požičaný čas ostáva. |
 | 4 | Živý hromozvod | Elixir → Aegis → Volt | Prenos zostatku → Validácia dát → Hromozvod | 3 | Cieľ Hromozvodu po najbližšom útoku v tomto kole získa späť toľko HP, koľko poškodenia sám zablokoval, najviac 7 HP. |
 | 5 | Chyba v matrici | Ember → Oracle → Hex | Chybná formula → Zlé znamenie → Putá | 4 | Po útoku bossa v tomto kole prenes oslabenie z Chybnej formuly aj na nasledujúci útok. Pri novom oslabení platí iba silnejšie. |
-| 6 | Druhá šanca | Elixir → Aurora → Nexus | Delená dávka → Svetelné krídla → Pulz | 5 | Prvý hrdina, ktorého by tento ťah zrazil zásah bossa na nulu, ostane na 1 HP. Pri plošnom zásahu zachráň iba jedného. |
+| 6 | Druhá šanca | Elixir → Aurora → Nexus | Delená dávka → Svetelné krídla → Pulz | 5 | Od B8.5.6 platí ochrana v ťahu aktivácie a v nasledujúcom ťahu. Prvý smrteľný zásah bossa ponechá hrdinovi 1 HP a ochrana zanikne pre celý tím. Pri plošnom zásahu rozhoduje poradie v tíme. |
 | 7 | Čierny blesk | Hex → Volt → Nox | Pečať → Reťazový blesk → Obsidián | 4 | Obsidián odstráni bossovi až 6 bodov štítu. Za každé 2 nevyužité body tohto limitu spôsobí 1 priame poškodenie cez štít. |
 | 8 | Úkryt pred úsvitom | Nox → Aurora → Nexus | Úkryt → Slnečný kotúč → Sieť | 4 | Po útoku bossa v tomto kole si každý hrdina ponechá do ďalšieho ťahu najviac 3 body vlastného zostávajúceho štítu. |
 | 9 | Súhvezdie dýk | Oracle → Nox → Nexus | Súhvezdie → Dve dýky → Spojenie | 5 | Každá dýka, ktorá v tejto kombinácii ubrala bossovi HP, pridá najviac zranenému spojencovi 3 štítu. Spolu najviac 6. |

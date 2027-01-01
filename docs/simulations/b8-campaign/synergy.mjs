@@ -56,21 +56,22 @@ function sync(s){
  return s
 }
 // mode 0: no recipes, A: refunds, B: effects, C: both, P: both without secrets.
-export function engine(b,mode,energy=5){
+export function engine(b,mode,energy=5,rescueTurns=2){
  const m=models[b],count={pairs:0,triples:0,refunds:0,cards:0,ult:0,turns:0,used:[],rescues:0}
- let seen=new Map(),paid=0,secret=false,late=[],peek=[]
+ let rescueUntil=0,seen=new Map(),paid=0,secret=false,late=[],peek=[]
  function end(s){
   const h=s.heroes
   let step=m.step(s,['end'])
   // Replay with exactly the missing life for the first lethal hit.
   // Opening aim stays locked and the model computes casualties before dealing.
-  if(late.some(e=>e.id===51)&&step.result.strike){
+  if(h.turn<=rescueUntil&&step.result.strike){
    const i=h.team.findIndex((t,j)=>t.hp&&!step.result.after.life[j])
    if(i>=0){
     const copy=structuredClone(s)
     copy.heroes.team[i].hp=step.result.strike.forces[i]-step.result.blocked[i]+1
     step=m.step(copy,['end'])
     count.rescues++
+    rescueUntil=0
    }
   }
   const {state:n,result:r}=step,a=n.heroes
@@ -162,7 +163,8 @@ export function engine(b,mode,energy=5){
     case 7:hit(a,2);break
     case 8:defer(id,a.team.indexOf(hero('chronos')));break
     case 9:if(seen.get('u').broken)hit(a,3);break
-    case 10:case 21:case 22:case 46:case 50:case 51:case 53:defer(id);break
+    case 10:case 21:case 22:case 46:case 50:case 53:defer(id);break
+    case 51:rescueUntil=h.turn+rescueTurns-1;break
     case 11:if(seen.get('l').i===i)defer(id,i);break
     case 12:if(hero('aegis').shield)shield(living(a).sort((x,y)=>x.hp-y.hp)[0],2);break
     case 13:if(single.length>1)allShield(1);break
