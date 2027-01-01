@@ -2025,6 +2025,16 @@ Prvé dva boje používajú doterajšie stratégie. Od Inboxu začiatočník vol
 
 Prešlo 109/109 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2g · Čas od odomknutia k použitiu
+
+V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi.
+
+[Mapa pre všetkých desať bossov](simulations/b8-campaign/ODOMYKANIE.md) · [Sedem trás](simulations/b8-campaign/unlocks.json)
+
+V samostatnej kópii pripravil podagent kontrolu 70 zastávok, 97 pokusov a 4 456 rozhodnutí. Zopakoval som výpočet v hlavnej vetve. Pri 27 zo 49 záchran sa zahrala karta zachráneného hrdinu a pri 10 aj jeho ulti. Výber obrany dverí prichádza až vo finále. Na rozdaní 47 neboli potrebné výzvy ani účinky fragmentov. Ich dostupnosť je v mape oddelená od skutočného použitia.
+
+Prešlo 112/112 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)

@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Vyhodnotiť dve vzorky na všetkých siedmich trasách, oddelene od prvých pokusov a návratov. Po odovzdaní B6 preveriť identitu kampane, obnovu a odmeny.
+**Ďalej B8.1 · Párované meranie stratégií.** Vyhodnotiť 700 kombinácií rozdaní a záchran. Potom porovnať odmeny a po odovzdaní B6 zapojiť fragmenty aj výzvy.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -246,6 +246,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.2f · Opakovanie Keepera a zranenia](docs/AUDIT_21.md#b82f--opakovanie-keepera-a-zranenia) · Zo 233 prehier pomohla zmena taktiky na obrancu 147-krát, Elixir namiesto Ember 149-krát a Zastupovanie namiesto Záložnej kópie 188-krát. Rovnaké kroky zopakovali prehru vo všetkých prípadoch.
 
 [B8.1h · Sedem trás bez voliteľného zbierania](docs/AUDIT_21.md#b81h--sedem-trás-bez-voliteľného-zbierania) · Na rozdaní 47 prešlo sedem kontrolných histórií cez desať bossov s povolenými opakovaniami. Pri Elixir sa všetkých 56 vetiev od Inboxu po finále zhodlo s prehratím potvrdených krokov cez B7.
+
+[B8.2g · Čas od odomknutia k použitiu](docs/AUDIT_21.md#b82g--čas-od-odomknutia-k-použitiu) · V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

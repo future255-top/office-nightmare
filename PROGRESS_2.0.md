@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2g · Čas od odomknutia k použitiu
+
+[Východisko 6f8d1767](https://github.com/future255-top/office-nightmare/commit/6f8d17678c5e243c12091aba2eca1e834b005e0a) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-unlocks-6f8d1767) · [Audit](docs/AUDIT_21.md#b82g--čas-od-odomknutia-k-použitiu)
+
+- V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi.
+- Prešlo 112/112 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 17/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.1h · Sedem trás bez voliteľného zbierania
 
 [Východisko 12fa0c32](https://github.com/future255-top/office-nightmare/commit/12fa0c325eefd4200c452f40d9e43647bfa67c69) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b81-campaign-12fa0c32) · [Audit](docs/AUDIT_21.md#b81h--sedem-trás-bez-voliteľného-zbierania)

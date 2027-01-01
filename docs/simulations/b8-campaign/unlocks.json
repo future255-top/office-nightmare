@@ -1,0 +1,4343 @@
+{
+ "format": "B8.2g/1",
+ "seed": 47,
+ "style": "average",
+ "control": true,
+ "optionalPlan": [
+  {
+   "boss": 1,
+   "ownedBefore": 0,
+   "available": 0,
+   "nonempty": [0,0,0],
+   "nextUse": 3
+  },
+  {
+   "boss": 2,
+   "ownedBefore": 1,
+   "available": 0,
+   "nonempty": [0,0,0],
+   "nextUse": 3
+  },
+  {
+   "boss": 3,
+   "ownedBefore": 2,
+   "available": 2,
+   "nonempty": [2,3,3],
+   "nextUse": 4
+  },
+  {
+   "boss": 4,
+   "ownedBefore": 3,
+   "available": 3,
+   "nonempty": [3,6,7],
+   "nextUse": 5
+  },
+  {
+   "boss": 5,
+   "ownedBefore": 4,
+   "available": 4,
+   "nonempty": [4,10,14],
+   "nextUse": 6
+  },
+  {
+   "boss": 6,
+   "ownedBefore": 5,
+   "available": 5,
+   "nonempty": [5,15,25],
+   "nextUse": 7
+  },
+  {
+   "boss": 7,
+   "ownedBefore": 6,
+   "available": 6,
+   "nonempty": [6,21,41],
+   "nextUse": 8
+  },
+  {
+   "boss": 8,
+   "ownedBefore": 7,
+   "available": 7,
+   "nonempty": [7,28,63],
+   "nextUse": 9
+  },
+  {
+   "boss": 9,
+   "ownedBefore": 8,
+   "available": 8,
+   "nonempty": [8,36,92],
+   "nextUse": 10
+  },
+  {
+   "boss": 10,
+   "ownedBefore": 9,
+   "available": 9,
+   "nonempty": [9,45,129],
+   "nextUse": null
+  }
+ ],
+ "paths": [
+  {
+   "first": "elixir",
+   "route": ["elixir","oracle","hex","aurora","volt","nexus","nox"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [3,1,2,6]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "elixir": {
+     "rescue": 1,
+     "selectable": 2,
+     "rewardOffer": 7,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,3],
+     "passive": [3,1,1,3],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [6,1,4,13]
+    },
+    "oracle": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": null,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,5,15],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": null
+    },
+    "hex": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "aurora": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": 7,
+     "fielded": [6,1],
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4],
+     "passive": [6,1,3,0],
+     "ultiOffered": [6,1,2,7],
+     "ultiUsed": null
+    },
+    "volt": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nexus": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nox": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": null,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1],
+     "passive": [8,3,1,1],
+     "ultiOffered": [8,3,2,7],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,3]
+    },
+    "scry": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,10,38]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,6,22]
+    },
+    "heal": {
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4]
+    },
+    "pierce": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,2]
+    },
+    "double": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "w/II": {
+     "boss": 9,
+     "visible": [9,1,2,6],
+     "offered": [9,1,2,6],
+     "used": [9,1,4,18]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 4,
+     "legal": 4,
+     "unavailable": [],
+     "offers": {
+      "II": 27,
+      "NEW": 24,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "oracle",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","oracle"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 68,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,2,6],
+     "used": [3,1,2,6],
+     "passive": ["elixir","oracle","aegis"],
+     "lineups": [
+      ["aegis","elixir","oracle"]
+     ],
+     "downs": ["elixir","oracle"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "hex",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 6,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 17
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "volt",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "nexus",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nox"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 121,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nox"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nox"]
+     ],
+     "downs": ["nox"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 84,
+      "NEW": 84,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 122,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,8],
+     "used": [9,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 21,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 99
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 40,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  },
+  {
+   "first": "oracle",
+   "route": ["oracle","elixir","hex","aurora","volt","nexus","nox"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [3,1,2,6]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "oracle": {
+     "rescue": 1,
+     "selectable": 3,
+     "rewardOffer": null,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,5,15],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": null
+    },
+    "elixir": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": 7,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,3],
+     "passive": [3,1,1,3],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [6,1,4,13]
+    },
+    "hex": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "aurora": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": 7,
+     "fielded": [6,1],
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4],
+     "passive": [6,1,3,0],
+     "ultiOffered": [6,1,2,7],
+     "ultiUsed": null
+    },
+    "volt": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nexus": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nox": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": null,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1],
+     "passive": [8,3,1,1],
+     "ultiOffered": [8,3,2,7],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,3]
+    },
+    "scry": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,10,38]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,6,22]
+    },
+    "heal": {
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4]
+    },
+    "pierce": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,2]
+    },
+    "double": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "w/II": {
+     "boss": 9,
+     "visible": [9,1,2,6],
+     "offered": [9,1,2,6],
+     "used": [9,1,4,18]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "oracle",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": ["oracle"],
+     "offers": {
+      "II": 9,
+      "NEW": 8,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","oracle"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 68,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,2,6],
+     "used": [3,1,2,6],
+     "passive": ["elixir","oracle","aegis"],
+     "lineups": [
+      ["aegis","elixir","oracle"]
+     ],
+     "downs": ["elixir","oracle"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "hex",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 6,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 17
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "volt",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "nexus",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nox"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 121,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nox"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nox"]
+     ],
+     "downs": ["nox"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 84,
+      "NEW": 84,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 122,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,8],
+     "used": [9,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 21,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 99
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 40,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  },
+  {
+   "first": "hex",
+   "route": ["hex","elixir","oracle","aurora","volt","nexus","nox"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [4,2,2,7]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "hex": {
+     "rescue": 1,
+     "selectable": 3,
+     "rewardOffer": null,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,1,2],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [3,1,2,6]
+    },
+    "elixir": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": 7,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,2,5],
+     "passive": [3,1,2,5],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [6,1,4,13]
+    },
+    "oracle": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "aurora": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": 7,
+     "fielded": [6,1],
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4],
+     "passive": [6,1,3,0],
+     "ultiOffered": [6,1,2,7],
+     "ultiUsed": null
+    },
+    "volt": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nexus": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nox": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": null,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1],
+     "passive": [8,3,1,1],
+     "ultiOffered": [8,3,2,7],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "conditionalPierce": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [6,1,14,52]
+    },
+    "curse": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,2]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,6,21]
+    },
+    "heal": {
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4]
+    },
+    "pierce": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,2]
+    },
+    "double": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "w/II": {
+     "boss": 9,
+     "visible": [9,1,2,6],
+     "offered": [9,1,2,6],
+     "used": [9,1,4,18]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "hex",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": ["hex"],
+     "offers": {
+      "II": 9,
+      "NEW": 8,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","hex"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 39,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,2,6],
+     "used": [3,1,2,6],
+     "passive": ["hex","elixir","aegis"],
+     "lineups": [
+      ["aegis","elixir","hex"]
+     ],
+     "downs": ["elixir","hex"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "oracle",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 6,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 17
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "volt",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "nexus",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nox"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 121,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nox"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nox"]
+     ],
+     "downs": ["nox"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 84,
+      "NEW": 84,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 122,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,8],
+     "used": [9,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 21,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 99
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 40,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  },
+  {
+   "first": "aurora",
+   "route": ["aurora","elixir","oracle","hex","volt","nexus","nox"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [3,1,2,6]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "aurora": {
+     "rescue": 1,
+     "selectable": 3,
+     "rewardOffer": 4,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,3,0],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": null
+    },
+    "elixir": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": 7,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,2,5],
+     "passive": [3,1,1,3],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [6,1,4,13]
+    },
+    "oracle": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "hex": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "volt": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nexus": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nox": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": null,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1],
+     "passive": [8,3,1,1],
+     "ultiOffered": [8,3,2,7],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,10,39]
+    },
+    "heal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,8,31]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,13]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,15]
+    },
+    "pierce": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,2]
+    },
+    "double": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,13]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "w/II": {
+     "boss": 9,
+     "visible": [9,1,2,6],
+     "offered": [9,1,2,6],
+     "used": [9,1,4,18]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": ["aurora"],
+     "offers": {
+      "II": 9,
+      "NEW": 8,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 53,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,2,6],
+     "used": [3,1,2,6],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": ["elixir"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "oracle",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 30,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 11
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "hex",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "volt",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "nexus",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nox"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 121,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nox"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nox"]
+     ],
+     "downs": ["nox"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 84,
+      "NEW": 84,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 122,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,8],
+     "used": [9,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 21,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 99
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 40,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  },
+  {
+   "first": "volt",
+   "route": ["volt","elixir","oracle","hex","aurora","nexus","nox"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [4,2,2,7]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "volt": {
+     "rescue": 1,
+     "selectable": 3,
+     "rewardOffer": null,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,1,2],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [3,1,2,6]
+    },
+    "elixir": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": 4,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,2,5],
+     "passive": [3,1,2,5],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [6,1,4,13]
+    },
+    "oracle": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "hex": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "aurora": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": 7,
+     "fielded": [6,1],
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4],
+     "passive": [6,1,3,0],
+     "ultiOffered": [6,1,2,7],
+     "ultiUsed": null
+    },
+    "nexus": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nox": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": null,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1],
+     "passive": [8,3,1,1],
+     "ultiOffered": [8,3,2,7],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "chain": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,4,14]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,8,29]
+    },
+    "heal": {
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4]
+    },
+    "pierce": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,2]
+    },
+    "double": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "w/II": {
+     "boss": 9,
+     "visible": [9,1,2,6],
+     "offered": [9,1,2,6],
+     "used": [9,1,4,18]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "volt",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": ["volt"],
+     "offers": {
+      "II": 9,
+      "NEW": 8,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","volt"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 38,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,2,6],
+     "used": [3,1,2,6],
+     "passive": ["volt","elixir"],
+     "lineups": [
+      ["aegis","elixir","volt"]
+     ],
+     "downs": ["volt"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "oracle",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 30,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 11
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "hex",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "nexus",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nox"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 121,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nox"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nox"]
+     ],
+     "downs": ["nox"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 84,
+      "NEW": 84,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 122,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,8],
+     "used": [9,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 21,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 99
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 40,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  },
+  {
+   "first": "nexus",
+   "route": ["nexus","elixir","oracle","hex","aurora","volt","nox"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [4,2,2,7]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "nexus": {
+     "rescue": 1,
+     "selectable": 3,
+     "rewardOffer": 4,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,1,3],
+     "ultiOffered": [3,1,3,9],
+     "ultiUsed": null
+    },
+    "elixir": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": 4,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,2,5],
+     "passive": [3,1,1,3],
+     "ultiOffered": [3,1,3,9],
+     "ultiUsed": [3,1,3,9]
+    },
+    "oracle": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "hex": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "aurora": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": 7,
+     "fielded": [6,1],
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4],
+     "passive": [6,1,3,0],
+     "ultiOffered": [6,1,2,7],
+     "ultiUsed": null
+    },
+    "volt": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nox": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": null,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1],
+     "passive": [8,3,1,1],
+     "ultiOffered": [8,3,2,7],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,7,25]
+    },
+    "shieldHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,3]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,6]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,8,30]
+    },
+    "heal": {
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4]
+    },
+    "pierce": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,2]
+    },
+    "double": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,1]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,6]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "w/II": {
+     "boss": 9,
+     "visible": [9,1,2,6],
+     "offered": [9,1,2,6],
+     "used": [9,1,4,18]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nexus",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": ["nexus"],
+     "offers": {
+      "II": 9,
+      "NEW": 8,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","nexus"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,3,9],
+     "used": [3,1,3,9],
+     "passive": ["nexus","elixir","aegis"],
+     "lineups": [
+      ["aegis","elixir","nexus"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "oracle",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 80,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 1
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "hex",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "volt",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nox"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 121,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nox"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nox"]
+     ],
+     "downs": ["nox"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 84,
+      "NEW": 84,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 122,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,8],
+     "used": [9,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 21,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 99
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 40,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  },
+  {
+   "first": "nox",
+   "route": ["nox","elixir","oracle","hex","aurora","volt","nexus"],
+   "heroes": {
+    "chronos": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1],
+     "passive": [1,1,7,29],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [1,1,2,7]
+    },
+    "aegis": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12],
+     "passive": [1,1,7,30],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [4,2,2,7]
+    },
+    "ember": {
+     "rescue": 0,
+     "selectable": 1,
+     "rewardOffer": 2,
+     "fielded": [1,1],
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2],
+     "passive": [2,1,1,6],
+     "ultiOffered": [1,1,2,7],
+     "ultiUsed": [7,1,2,8]
+    },
+    "nox": {
+     "rescue": 1,
+     "selectable": 3,
+     "rewardOffer": null,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1],
+     "passive": [3,1,1,1],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [3,1,2,6]
+    },
+    "elixir": {
+     "rescue": 2,
+     "selectable": 3,
+     "rewardOffer": 7,
+     "fielded": [3,1],
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,2,5],
+     "passive": [3,1,2,5],
+     "ultiOffered": [3,1,2,6],
+     "ultiUsed": [6,1,4,13]
+    },
+    "oracle": {
+     "rescue": 3,
+     "selectable": 4,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "hex": {
+     "rescue": 4,
+     "selectable": 5,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "aurora": {
+     "rescue": 5,
+     "selectable": 6,
+     "rewardOffer": 7,
+     "fielded": [6,1],
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4],
+     "passive": [6,1,3,0],
+     "ultiOffered": [6,1,2,7],
+     "ultiUsed": null
+    },
+    "volt": {
+     "rescue": 6,
+     "selectable": 7,
+     "rewardOffer": null,
+     "fielded": null,
+     "visible": null,
+     "offered": null,
+     "used": null,
+     "passive": null,
+     "ultiOffered": null,
+     "ultiUsed": null
+    },
+    "nexus": {
+     "rescue": 7,
+     "selectable": 8,
+     "rewardOffer": 9,
+     "fielded": [8,3],
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,3],
+     "passive": [8,3,2,5],
+     "ultiOffered": [8,3,2,6],
+     "ultiUsed": null
+    }
+   },
+   "features": {
+    "weaken": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,3]
+    },
+    "detonate": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,1]
+    },
+    "counter": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,1,2]
+    },
+    "shieldAll": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,12]
+    },
+    "loan": {
+     "visible": [1,1,1,1],
+     "offered": [1,1,1,1],
+     "used": [1,1,3,11]
+    },
+    "shield": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,7,26]
+    },
+    "attack": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,2,5]
+    },
+    "burn": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [2,1,1,5]
+    },
+    "bash": {
+     "visible": [1,1,2,5],
+     "offered": [1,1,2,5],
+     "used": [1,1,4,16]
+    },
+    "detonateFire": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,2,7]
+    },
+    "redirect": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "additional": {
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "double": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,1]
+    },
+    "splitHeal": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,4,14]
+    },
+    "pierce": {
+     "visible": [3,1,1,1],
+     "offered": [3,1,1,1],
+     "used": [3,1,1,2]
+    },
+    "rankII": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "serum": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,2,5]
+    },
+    "overflow": {
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,8,30]
+    },
+    "heal": {
+     "visible": [6,1,1,1],
+     "offered": [6,1,1,1],
+     "used": [6,1,1,4]
+    },
+    "shieldHeal": {
+     "visible": [8,3,1,1],
+     "offered": [8,3,1,1],
+     "used": [8,3,1,3]
+    }
+   },
+   "powers": {
+    "A/I": {
+     "boss": 2,
+     "visible": [2,1,2,7],
+     "offered": [2,1,2,7],
+     "used": [2,1,4,15]
+    },
+    "d/II": {
+     "boss": 3,
+     "visible": [3,1,2,5],
+     "offered": [3,1,2,5],
+     "used": [3,1,4,12]
+    },
+    "a/II": {
+     "boss": 5,
+     "visible": [5,1,1,1],
+     "offered": [5,1,1,1],
+     "used": [5,1,1,1]
+    },
+    "v/II": {
+     "boss": 6,
+     "visible": [6,1,2,6],
+     "offered": [6,1,2,6],
+     "used": [6,1,6,22]
+    },
+    "p/II": {
+     "boss": 8,
+     "visible": [8,1,1,1],
+     "offered": [8,1,1,1],
+     "used": [8,1,1,2]
+    },
+    "A/II": {
+     "boss": 9,
+     "visible": [9,1,2,5],
+     "offered": [9,1,2,5],
+     "used": [9,1,6,21]
+    }
+   },
+   "fights": [
+    {
+     "boss": 1,
+     "unlocked": 3,
+     "theoretical": 1,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 31,
+     "seen": [1,1,3,9],
+     "met": null,
+     "ulti": [1,1,2,7],
+     "used": [1,1,2,7],
+     "passive": ["chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nox",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 2,
+     "unlocked": 4,
+     "theoretical": 4,
+     "healthy": 1,
+     "legal": 1,
+     "unavailable": ["nox"],
+     "offers": {
+      "II": 9,
+      "NEW": 8,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","ember"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 43,
+     "seen": [2,1,2,7],
+     "met": [2,1,8,34],
+     "ulti": [2,1,2,7],
+     "used": [2,1,3,10],
+     "passive": ["ember","chronos","aegis"],
+     "lineups": [
+      ["aegis","chronos","ember"]
+     ],
+     "downs": ["chronos","ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "elixir",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 3,
+     "unlocked": 5,
+     "theoretical": 10,
+     "healthy": 10,
+     "legal": 1,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 3,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 0,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","nox"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 49,
+     "seen": [3,1,2,5],
+     "met": null,
+     "ulti": [3,1,2,6],
+     "used": [3,1,2,6],
+     "passive": ["nox","elixir"],
+     "lineups": [
+      ["aegis","elixir","nox"]
+     ],
+     "downs": ["elixir","nox"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "oracle",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 4,
+     "unlocked": 6,
+     "theoretical": 20,
+     "healthy": 20,
+     "legal": 20,
+     "unavailable": [],
+     "offers": {
+      "II": 6,
+      "NEW": 0,
+      "heal": 20,
+      "empty": 0,
+      "onlyHeal": 17
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 2,
+     "retries": 1,
+     "revisions": 0,
+     "actions": 91,
+     "seen": [4,1,1,1],
+     "met": [4,2,1,1],
+     "ulti": [4,1,2,7],
+     "used": [4,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "hex",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 5,
+     "unlocked": 7,
+     "theoretical": 35,
+     "healthy": 35,
+     "legal": 35,
+     "unavailable": [],
+     "offers": {
+      "II": 120,
+      "NEW": 90,
+      "heal": 0,
+      "empty": 4,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 36,
+     "seen": [5,1,3,10],
+     "met": [5,1,3,13],
+     "ulti": [5,1,2,7],
+     "used": [5,1,3,10],
+     "passive": ["ember","aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember","chronos"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "aurora",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 6,
+     "unlocked": 8,
+     "theoretical": 56,
+     "healthy": 56,
+     "legal": 20,
+     "unavailable": ["chronos","ember"],
+     "offers": {
+      "II": 20,
+      "NEW": 0,
+      "heal": 0,
+      "empty": 10,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","elixir","aurora"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 64,
+     "seen": [6,1,5,16],
+     "met": null,
+     "ulti": [6,1,2,7],
+     "used": [6,1,4,13],
+     "passive": ["elixir","aurora","aegis"],
+     "lineups": [
+      ["aegis","elixir","aurora"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "kitchen",
+      "rescue": "volt",
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 7,
+     "unlocked": 9,
+     "theoretical": 84,
+     "healthy": 84,
+     "legal": 84,
+     "unavailable": [],
+     "offers": {
+      "II": 196,
+      "NEW": 0,
+      "heal": 84,
+      "empty": 0,
+      "onlyHeal": 20
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 42,
+     "seen": [7,1,1,1],
+     "met": [7,1,1,5],
+     "ulti": [7,1,2,8],
+     "used": [7,1,2,8],
+     "passive": ["aegis","ember","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": [],
+     "after": {
+      "kind": "ordinary",
+      "rescue": "nexus",
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 8,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 216,
+      "NEW": 216,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","ember","nexus"],
+     "attempts": 3,
+     "retries": 1,
+     "revisions": 1,
+     "actions": 127,
+     "seen": [8,1,2,7],
+     "met": [8,1,5,22],
+     "ulti": [8,1,2,7],
+     "used": [8,1,3,10],
+     "passive": ["ember","aegis","chronos","nexus"],
+     "lineups": [
+      ["aegis","ember","chronos"],
+      ["aegis","ember","nexus"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "ordinary",
+      "rescue": null,
+      "kitchen": null
+     }
+    },
+    {
+     "boss": 9,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 84,
+     "unavailable": ["ember"],
+     "offers": {
+      "II": 112,
+      "NEW": 56,
+      "heal": 0,
+      "empty": 35,
+      "onlyHeal": 0
+     },
+     "team": ["aegis","chronos","elixir"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 56,
+     "seen": [9,1,1,1],
+     "met": [9,1,1,1],
+     "ulti": [9,1,2,7],
+     "used": [9,1,2,7],
+     "passive": ["elixir","aegis","chronos"],
+     "lineups": [
+      ["aegis","chronos","elixir"]
+     ],
+     "downs": ["chronos","elixir"],
+     "after": {
+      "kind": "kitchen",
+      "rescue": null,
+      "kitchen": "heal"
+     }
+    },
+    {
+     "boss": 10,
+     "unlocked": 10,
+     "theoretical": 120,
+     "healthy": 120,
+     "legal": 120,
+     "unavailable": [],
+     "offers": {
+      "II": 0,
+      "NEW": 0,
+      "heal": 120,
+      "empty": 0,
+      "onlyHeal": 120
+     },
+     "team": ["aegis","ember","chronos"],
+     "attempts": 1,
+     "retries": 0,
+     "revisions": 0,
+     "actions": 47,
+     "seen": [10,1,6,23],
+     "met": [10,1,6,23],
+     "ulti": [10,1,2,7],
+     "used": [10,1,2,7],
+     "passive": ["aegis","chronos"],
+     "lineups": [
+      ["aegis","ember","chronos"]
+     ],
+     "downs": ["ember"],
+     "after": {
+      "kind": "finale",
+      "rescue": null,
+      "kitchen": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.2g · Čas od odomknutia k použitiu
+
+V siedmich priechodoch rozdaním 47 mala posledná posila k dispozícii tri kapitoly. Zasiahla vždy iba do tretieho pokusu proti Auditorovi. [Podrobnosti](docs/AUDIT_21.md#b82g--čas-od-odomknutia-k-použitiu)
+
+Prešlo 112/112 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B8.1h · Sedem trás bez voliteľného zbierania
 
 Na rozdaní 47 prešlo sedem kontrolných histórií cez desať bossov s povolenými opakovaniami. Pri Elixir sa všetkých 56 vetiev od Inboxu po finále zhodlo s prehratím potvrdených krokov cez B7. [Podrobnosti](docs/AUDIT_21.md#b81h--sedem-trás-bez-voliteľného-zbierania)
