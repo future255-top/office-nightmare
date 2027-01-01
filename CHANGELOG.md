@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.2 · Energia a kombinácie
+
+[Sedem variantov energie](docs/simulations/b8-campaign/ENERGIA.md) na 963 spoločných vstupoch, 6 741 súbojov a 98 samostatných skúšok dvojíc. Opakovaný výpočet sa zhoduje. Odporúčanie V3 čaká na rozhodnutie. Preveriť dostupnosť komb pre ďalšie zostavy, náročnosť Dashboardu a vplyv šiestich kariet oddelene. B8.5 ostáva otvorená, bez zmeny klienta. Záloha `backup/v2-before-b852-8201b865`.
+
 ## 2027-01-01 · B8.5.1b · Menej presmerovaní
 
 [Meeting, Auditor a Architekt](docs/simulations/b8-campaign/INTELIGENCIA.md) v simulátore presmerujú menej útokov. Na rovnakých vstupoch 289 → 253 presmerovaní, prehry hráča 93 → 91 v 300 súbojoch. Vo finále ostali štyri prehry. Bez nasadenia. B8.5 pokračuje diskusiou o ruke, balíku a energii. Záloha `backup/v2-before-b851b-c516fd7e`.

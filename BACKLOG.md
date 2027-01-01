@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.2 · 2027-01-01.** [Sedem variantov energie](docs/simulations/b8-campaign/ENERGIA.md) na 963 spoločných vstupoch, 6 741 súbojov a 98 samostatných skúšok dvojíc. Opakovaný výpočet sa zhoduje. Odporúčanie V3 čaká na rozhodnutie. Preveriť dostupnosť komb pre ďalšie zostavy, náročnosť Dashboardu a vplyv šiestich kariet oddelene. B8.5 ostáva otvorená, bez zmeny klienta.
+
 **B8.5.1b · 2027-01-01.** [Meeting, Auditor a Architekt](docs/simulations/b8-campaign/INTELIGENCIA.md) v simulátore presmerujú menej útokov. Na rovnakých vstupoch 289 → 253 presmerovaní, prehry hráča 93 → 91 v 300 súbojoch. Vo finále ostali štyri prehry. Bez nasadenia. B8.5 pokračuje diskusiou o ruke, balíku a energii.
 
 **B8.5.1a · 2027-01-01.** Schválené [štyri úrovne správania](docs/simulations/b8-campaign/INTELIGENCIA.md). Boss verí vlastnému výpočtu. Pamäť posledných dvoch bossov ovplyvňuje iba hlášku v rovnakej kampani. Žiadne učenie ani posilnenie za prehru. V simulátore sa líšilo 486/888 dvojíc pokusov. Pamäť nezmenila výsledok v žiadnom z 52 opakovaní. B8.5 ostáva otvorená, bez nasadenia.

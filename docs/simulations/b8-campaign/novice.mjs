@@ -3,7 +3,8 @@ import {pathToFileURL} from 'node:url'
 import {campaign,throughKeeper} from './paths.mjs'
 import {models} from './models.mjs'
 import {decision,simulate} from './play.mjs'
-import {players} from '../b8/run.mjs'
+import {hydraIntent,stepHydra} from '../b7-hydra.mjs'
+import {players,decide} from '../b8/run.mjs'
 import {keeperLine} from '../b8-paired/fight.mjs'
 import {startKeeperFight,keeperIntent,stepKeeper} from '../b7-keeper.mjs'
 import {FIRST_RESCUES} from '../b1-routes.mjs'
@@ -30,9 +31,10 @@ export function aim(rank,team,plan,prior,r,mild=false){
  if(prior.cool||r>=(mild?(prior.blocked?0.39:0.26):(prior.blocked?0.46:0.31)))return null
  return team.map((_,i)=>i).filter(eligible).sort((a,b)=>team[b].hp-team[a].hp)[0]??null
 }
+const hydra={intent:hydraIntent,step:stepHydra}
 const keeper={intent:keeperIntent,step:stepKeeper}
-export function duel(b,initial,style,key,previous=null,mild=reduced(b)){
- const m=b===2?keeper:models[b],player=players.find(p=>p.id===style)
+export function duel(b,initial,style,key,previous=null,mild=reduced(b),trial=null){
+ const m=b===1?hydra:b===2?keeper:models[b],player=players.find(p=>p.id===style)
  let s=initial,turn=0,steps=0,prior={},pending=[],changes=0,follows=0
  const hits=[],blocks=[],line=greeting(b,previous)
  while(s.outcome==='active'){
@@ -55,7 +57,7 @@ export function duel(b,initial,style,key,previous=null,mild=reduced(b)){
    }
   }
   if(b===2&&!pending.length)pending=keeperLine(s,player).slice()
-  const move=b===2?pending.shift():decision(m,s,style)
+  const move=b===1?decide(s,player):b===2?pending.shift():decision(m,s,style)
   const {state,result}=m.step(s,move)
   if(result?.strike){
    const a=result.strike
@@ -63,7 +65,7 @@ export function duel(b,initial,style,key,previous=null,mild=reduced(b)){
    prior.blocked=result.fullBlocks>0
    if(prior.blocked)for(const i of a.target)if(result.blocked[i]>0&&!result.loss[i])blocks.push(a.name+'/'+h.team[i].id)
   }
-  s=state
+  s=trial?trial(s,move,state,m):state
  }
  return {line,combat:{hits,blocks,changes,follows,outcome:s.outcome,steps,hp:s.heroes.team.map(t=>t.hp)}}
 }
