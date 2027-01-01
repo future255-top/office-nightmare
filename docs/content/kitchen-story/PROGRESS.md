@@ -30,3 +30,4 @@
 - KS29 · Denník pätnástich bossov podľa pozorovaní. Nasleduje KS30.
 - KS30 · Situačné rady viazané na potvrdené udalosti prehry. Nasleduje KS31.
 - KS31 · Dvojica tipov s históriou a samostatným návrhom opráv. Nasleduje KS32.
+- KS32 · Riadenie frekvencie a obnova výučby. Nasleduje KS33.
