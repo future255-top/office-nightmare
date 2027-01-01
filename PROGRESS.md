@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.9b · Útoky Query Architecta a úplný priebeh boja
+
+[Porovnanie s D5](docs/B11_QUERY.md) · 140 zhodných súbojov, opravená prestávka po presmerovaní cez plošný útok. Pri jednom východisku 35, 22 a 13 výhier z 35 na troch zmluvách. Prešlo 21 testov piateho bossa a 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b119b-b24e9e9f`.
+
 ## 2027-01-01 · B11.9a · Vstup ku Query Architectovi
 
 [Prvý ťah piateho bossa](docs/B11_QUERY.md) · 105 vstupov, 35 porovnaní rozdaní s modelom a 512 predpovedí obmeny a cieľov. Prešlo 20 testov aj kontrola závislostí na troch zmluvách. Záloha `backup/v2-before-b119a-4b0aa6ce`.

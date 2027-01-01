@@ -449,7 +449,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Prvý ťah piateho bossa](docs/B11_QUERY.md) · 105 vstupov, 35 porovnaní rozdaní s modelom a 512 predpovedí obmeny a cieľov. Prešlo 20 testov aj kontrola závislostí na troch zmluvách. Záloha `backup/v2-before-b119a-4b0aa6ce`.
 
 - [x] **B11.9a** Výber tímu, výbavy a prvé rozdanie proti Query Architectovi po potvrdení odmeny.
-- [ ] **B11.9b** Útoky Query Architecta, obmena DISTINCT a úplné prehratie boja s kombináciami.
+[Porovnanie s D5](docs/B11_QUERY.md) · 140 zhodných súbojov, opravená prestávka po presmerovaní cez plošný útok. Pri jednom východisku 35, 22 a 13 výhier z 35 na troch zmluvách. Prešlo 21 testov piateho bossa a 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b119b-b24e9e9f`.
+
+- [x] **B11.9b** Útoky Query Architecta, obmena DISTINCT a úplné prehratie boja s kombináciami.
 - [ ] **B11.9c** Uloženie piateho boja, opakovanie, piata záchrana, odmena a návrat do kuchynky.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.

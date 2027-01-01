@@ -8,7 +8,6 @@ import {simulateDashboard} from './dashboard-fixtures.mjs'
 import {rescuable} from './catalog.mjs'
 import {queryHealth} from './query-opening.mjs'
 import {queryFirst} from '../live/query-rules.mjs'
-import {poolIds} from './opening-rewards.mjs'
 import {fightSeed} from '../live/opening-tactics.mjs'
 import {initial} from '../../docs/simulations/b8-campaign/length.mjs'
 import {personality} from '../../docs/simulations/b8-campaign/personality.mjs'
@@ -70,13 +69,16 @@ test('actual fourth rescue in first combat slot for each route',()=>{
 })
 test('512 D5 forecasts for first turn, ordinary split and DISTINCT',()=>{
  const {db,done}=fourthWin(1),{battle}=p.queryEntry(p.confirmQuery(db,done,starters))
+ // Each independent seed starts before the first announcement. Once set, it stays locked.
+ const {tactics,...raw}=battle
  const variants=new Set()
  for(let seed=1;seed<=512;seed++){
   const ref=structuredClone(battle)
   const actor=personality(5,seed,true,true)
   actor.begin(ref,queryIntent(ref))
   const expected=actor.change(ref,queryIntent(ref))
-  const {announcement}=queryFirst(battle,done.difficulty,seed)
+  const {announcement,battle:announced}=queryFirst(raw,done.difficulty,seed)
+  assert.deepEqual(queryFirst(announced,done.difficulty,seed+1).announcement,announcement)
   for(const key of ['target','forces','name','force','phase','spread'])assert.deepEqual(announcement[key],expected[key])
   variants.add(announcement.name)
  }

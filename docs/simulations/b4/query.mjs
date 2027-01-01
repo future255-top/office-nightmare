@@ -100,7 +100,10 @@ export function contractIntent(state, effects, maximum) {
 }
 
 export function resolve(state, effects = {}) {
-  const result = resolveTurn(state, effects, intent(state, effects))
+  return resolveQuery(state, effects, intent(state, effects))
+}
+export function resolveQuery(state, effects, plan) {
+  const result = resolveTurn(state, effects, plan)
   const {after, strike} = result
   after.pendingDelete = false
   result.healed = 0
