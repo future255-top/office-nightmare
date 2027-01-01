@@ -8,3 +8,4 @@
 - KS7 · Samostatný modul návštev, volieb a obnovy. Nasleduje KS8.
 - KS8 · Regresie trás, uloženia, odmien a obsahu. Nasleduje KS9.
 - KS9 · Redakcia, kontrola kompatibility a odovzdanie C2. Pripravené na nezávislé prevzatie.
+- KS10 · Príbehová biblia a hranice poznania. Nasleduje KS11.

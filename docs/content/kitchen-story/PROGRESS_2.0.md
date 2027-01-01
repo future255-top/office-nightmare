@@ -8,3 +8,4 @@
 - KS7 · Vstup a bod obnovy `d165dc3823c685b280500450fd059ec41956f498`. Prechod 3 → 6 → 9 → 12 s návratmi a obnovou. Dve vylepšenia mimo víťaznej trojice, bez zmeny enginu.
 - KS8 · Vstup a bod obnovy `4023d277325bb9196a7f31cfa141fa55e69991b5`. 14/14 testov. 5 040 poradí a 20 160 návštev, 823 rôznych textov vrátane otázok. Odstránené opakovanie otázky Elixir.
 - KS9 · Vstup a bod obnovy `f0eba299aac3d7ff021a2171d33d53dfc655aecf`. 18/18 testov, 823 rôznych textových položiek, overených 48 udalostí cez adaptér troch slotov. Klient ani nasadenie sa nemenili.
+- KS10 · Vstup a bod obnovy `7ed615c3bae36b681bff4e3379a7546c7fa5e978`. 15 správcov v poradí D4, overená záloha a prvotná zhoda 18 súborov KS9.

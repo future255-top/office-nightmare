@@ -8,3 +8,4 @@
 - [x] KS7 · Samostatný modul návštev, volieb a obnovy
 - [x] KS8 · Regresie trás, uloženia, odmien a obsahu
 - [x] KS9 · Redakcia, kontrola kompatibility a odovzdanie C2
+- [x] KS10 · Príbehová biblia a hranice poznania
