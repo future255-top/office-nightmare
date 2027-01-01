@@ -1,3 +1,4 @@
+import {encounterScale} from './contracts.mjs'
 import {cue} from './cues.mjs'
 import {parties,over} from '../../docs/simulations/k15-rules.mjs'
 // One ruleset for practice, real turns and the next fight. No animation touches a save.
@@ -19,15 +20,15 @@ export const names=heroes.map(x=>x.name)
 const initial=[0,1,2]
 const settings={echoCap:5,serumShift:1,bashBonus:3,aimCover:true,
  emberReaction(a,s,i,j){if(a.intent(s).target.length<2)return false;s.sh[j]+=4;return true}}
-export function rules(prize='',team=0,trialII=false){
- return game(team,team||prize?'normal':'hydra',prize,trialII,light,settings)
+export function rules(prize='',team=0,trialII=false,difficulty){
+ return game(team,team||prize?'normal':'hydra',prize,trialII,light,{...settings,scale:encounterScale(difficulty)})
 }
-export function dealt(seed=9485,rescue=null){
- const ctx=rules()
- return {seed,rescue,prize:'',s:ctx.begin(seed),reward:null}
+export function dealt(seed=9485,rescue=null,difficulty){
+ const ctx=rules('',0,false,difficulty)
+ return {...(difficulty===undefined?{}:{difficulty}),seed,rescue,prize:'',s:ctx.begin(seed),reward:null}
 }
 export function context(run){
- const ctx=rules(run.prize,run.team||0,!!run.trialII)
+ const ctx=rules(run.prize,run.team||0,!!run.trialII,run.difficulty)
  if(run.trialII){const up=ctx.a.up;ctx.a.up=k=>up(k)||!byKey.get(ctx.a.active(k)).starter}
  if(run.max)run.max.forEach((v,i)=>ctx.a.life[i]=v)
  return ctx
@@ -44,7 +45,7 @@ function keeperStart(run,pool){
  return {...next,s,entry:structuredClone(s)}
 }
 export function retryRun(run,pool){
- if(!run.s.b)return dealt(run.seed,run.rescue)
+ if(!run.s.b)return dealt(run.seed,run.rescue,run.difficulty)
  const e=run.entry
  if(e?.b===1&&e.turn===1&&Number.isInteger(e.boss)&&e.boss>0&&
   [e.life,e.hand,e.pile,e.discard,e.sh,e.fire].every(Array.isArray)&&

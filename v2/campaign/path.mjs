@@ -2,20 +2,22 @@ import {dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,retryRu
 import {parties,tradable} from '../../docs/simulations/k15-rules.mjs'
 import {victory,roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
+import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
-export function fresh(previous){
+export function fresh(previous,difficulty){
+ if(difficulty!==undefined)contract(difficulty)
  // Older v21 saves have no campaign number. Increment only on New Game,
  // independently of the seed, which is chosen later in the prologue.
  const campaignNo=(previous?.campaignNo??0)+1
- return {v:21,campaignNo,phase:'01',route:[],rescued:[],seen:[],claims:[],run:null,elapsed:0}
+ return {...(difficulty===undefined?{}:{difficulty,lowest:difficulty}),v:21,campaignNo,phase:'01',route:[],rescued:[],seen:[],claims:[],run:null,elapsed:0}
 }
 export const sequence=name=>rescuable.includes(name)?[name,...rescuable.filter(n=>n!==name)]:[]
 export function choose(p,name,seed=1+Math.floor(Math.random()*1e8)){
  if(p.phase!=='02'||p.route.length||!rescuable.includes(name))return p
- return {...p,route:sequence(name),run:dealt(seed,name),elapsed:0,branch:'outro'}
+ return {...p,route:sequence(name),run:dealt(seed,name,p.difficulty),elapsed:0,branch:'outro'}
 }
 const battle=p=>p.phase==='hydra'||p.phase==='keeper'
 const health=hp=>Array.isArray(hp)&&hp.length===3&&hp.every(n=>Number.isInteger(n)&&n>=0)
@@ -27,6 +29,9 @@ function validClaim(c){
 }
 function valid(p){
  if(!p||p.v!==21||index(p.phase)<0||![p.route,p.rescued,p.claims,p.seen].every(Array.isArray))return false
+ if(p.difficulty!==undefined&&(!known(p.difficulty)||p.lowest!==p.difficulty))return false
+ if(p.difficulty===undefined&&p.lowest!==undefined)return false
+ if(p.run&&p.run.difficulty!==p.difficulty)return false
  if(p.campaignNo!=null&&(!Number.isSafeInteger(p.campaignNo)||p.campaignNo<1))return false
  const keeper=index(p.phase)>=index('04a')
  if(p.claims.length!==Number(keeper)+Number(p.phase==='done')||!p.claims.every(validClaim))return false
@@ -55,9 +60,9 @@ function valid(p){
 const drawn=p=>battle(p)&&outcome(p.run.s)==='draw'
 function keeperTurn(p){
  if(p.phase!=='keeper'&&p.phase!=='04a')return p
- const {run}=p,s=restoreAnnouncement(run.s)
+ const {run}=p,scale=encounterScale(run.difficulty),s=restoreAnnouncement(run.s,scale)
  if(!s)return null
- const entry=run.entry==null?run.entry:restoreAnnouncement(run.entry)
+ const entry=run.entry==null?run.entry:restoreAnnouncement(run.entry,scale)
  if(run.entry!=null&&!entry&&!Array.isArray(p.pool))return null
  return s===run.s&&entry===run.entry?p:{...p,run:{...run,s,entry}}
 }
@@ -78,7 +83,7 @@ export function next(p){
 }
 export function saveTurn(p,run){
  const stage=run.s.b?2:1
- if(p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
+ if(run.difficulty!==p.difficulty||p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
  const result=outcome(run.s)
  // The board keeps its final animation. Persist a playable start instead,
  // even if the player closes the app before the retry button appears.
@@ -118,7 +123,7 @@ const backup=checkpoint+':backup'
 function readSlot(storage,key,decode=restore){
  try{return decode(JSON.parse(storage.getItem(key)))}catch{return null}
 }
-export const sameRun=(a,b)=>a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
+export const sameRun=(a,b)=>a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
 export function readSave(storage){
  const current=readSlot(storage,checkpoint)
  if(current)return current

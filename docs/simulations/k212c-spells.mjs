@@ -21,9 +21,9 @@ function ignite(s,n){
  s.burn=s.fire.length
 }
 // The optional K2.12d probes leave all K2.12c defaults unchanged.
-export function game(team,state,prize,ii,choices={},{echoCap=6,emberReaction,aimCover=false,serumShift=0,emberHeat=4,bashBonus=4}={}){
+export function game(team,state,prize,ii,choices={},{echoCap=6,emberReaction,aimCover=false,serumShift=0,emberHeat=4,bashBonus=4,scale}={}){
  assert([4,5,6].includes(echoCap)&&[0,1].includes(serumShift)&&[3,4].includes(emberHeat)&&[3,4].includes(bashBonus))
- const ctx=setup(team,state,prize,ii)
+ const ctx=setup(team,state,prize,ii,scale)
  const a=ctx.a,cast=a.cast,cost=a.cost,targeted=a.targeted
  for(const [key,name] of Object.entries(choices))assert(options[key].includes(name)||selection[key]===name||light[key]===name||alternative[key]===name)
  const variant=k=>choices[a.active(k)]

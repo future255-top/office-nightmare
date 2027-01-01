@@ -382,7 +382,11 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Výsledky](docs/simulations/b8-campaign/B10_OPTIONS.md) · 5 712 bojov s rovnakou úrovňou a 672 skúšok výmeny bez prezradenia karty. Žiadna zmena sily hrdinov. Záloha `backup/v2-before-b104-2c06b7bc`.
 
 - [x] **B10.4** Porovnať alternatívy Aegisa na rovnakom stupni a výmenu pri Keeperovi bez znalosti ďalšej karty.
-- [ ] **B11.1** Preniesť do enginu zmluvy a výpočet HP a sily útokov pre Hydru a Keepera. Bez zmeny vizuálu.
+[HP a sila útokov](docs/B11_CONTRACTS.md) · Hydra a Keeper v existujúcom engine, osem nových testov a pôvodné kontroly kampane aj ukladania prešli. Bez UI a nasadenia. Záloha `backup/v2-before-b111-4ddb12b0`.
+
+- [x] **B11.1** Preniesť do enginu zmluvy a výpočet HP a sily útokov pre Hydru a Keepera. Bez zmeny vizuálu.
+- [ ] **B11.2** Porovnať prechod Hydra → Keeper s D5, preniesť pomoc po prehre, regeneráciu, tempo a obmeny útokov.
+- [ ] **B11.3** Pred sprístupnením výmeny karty otestovať dobrovoľnú voľbu v súkromnom teste. Pokračovať prepojením s treťou bitkou a prvou kuchynkou.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

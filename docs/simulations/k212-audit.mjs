@@ -13,13 +13,13 @@ export const byKey=new Map(cards.map(c=>[c.key,c]))
 const powerKeys={A:'guardPower',B:'matrixPower',C:'sparkPower',E:'regenPower'}
 const rewards=['A','B','C','E']
 export const activeHealth=(team,state)=>parties[team].map(i=>({normal:[40,31,27,34],low:[22,16,14,17],hydra:[48,32,28,34]})[state][i])
-export function setup(team,state,prize='',rewardII=false){
+export function setup(team,state,prize='',rewardII=false,scale){
  const rewardPowers={}
  for(const k of rewards){
   const c=byKey.get(k)
   rewardPowers[powerKeys[k]]=rewardII?c.upgraded:c.value
  }
- const ctx=arena('audit',1,{boss:Number(state!=='hydra'),team,hp:activeHealth(team,state),prize,rewardPowers})
+ const ctx=arena('audit',1,{boss:Number(state!=='hydra'),team,hp:activeHealth(team,state),prize,rewardPowers,scale})
  for(const k of ctx.a.deck)assert.equal(ctx.a.cost(k),byKey.get(ctx.a.active(k)).cost)
  return ctx
 }

@@ -18,7 +18,7 @@ export const living=s=>s.life.filter(Boolean).length
 export function arena(name,penalty=1,config=null){
  const [boss,level,prize,hp]=config?[config.boss,config.prize==='+r'?2:1,config.prize,config.hp]:cases[name]
  const a=training({team:config?.team??0,handSize:5,keeper:profile(),prize,matrixPower:matrix.value,
-  ...config?.rewardPowers,rememberRedirect:true})
+  ...config?.rewardPowers,rememberRedirect:true,scale:config?.scale})
  // When Maticový súčin replaces slot r, the slot must no longer issue a loan.
  const hasLoan=a.deck.includes('r')&&a.active('r')==='r'
  if(name.startsWith('Stress')){a.life[1]=24;a.life[2]=21}

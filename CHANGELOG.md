@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.1 · Zmluvy v engine
+
+[HP a sila útokov](docs/B11_CONTRACTS.md) · Hydra a Keeper v existujúcom engine, osem nových testov a pôvodné kontroly kampane aj ukladania prešli. Bez UI a nasadenia. Záloha `backup/v2-before-b111-4ddb12b0`.
+
 ## 2027-01-01 · B10.4 · Výmena a alternatívy Aegisa
 
 [Výsledky](docs/simulations/b8-campaign/B10_OPTIONS.md) · 5 712 bojov s rovnakou úrovňou a 672 skúšok výmeny bez prezradenia karty. Žiadna zmena sily hrdinov. Záloha `backup/v2-before-b104-2c06b7bc`.

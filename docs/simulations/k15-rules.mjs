@@ -12,7 +12,7 @@ export function keeperAnnouncement(startHP,move,{hp,pressure,sweep}){
  const late=startHP<=Math.floor(hp/2)
  return {late,base:[pressure,9,sweep][move]+(late?keeperBoost:0)}
 }
-export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1,keeper=null,matrixPower=9,guardPower=11,rememberRedirect=false,sparkPower=2,regenPower=4}={}){
+export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=1,handSize=5,area=0,drawCost=1,keeper=null,matrixPower=9,guardPower=11,rememberRedirect=false,sparkPower=2,regenPower=4,scale}={}){
  // Optional K1.6.1 Keeper profile. Omitted in the earlier studies.
  const {hp=112,pressure=15,sweep=9+area,move='normal',delta=0}=keeper||{}
  assert([hp,pressure,sweep,delta].every(Number.isInteger)&&hp>0&&pressure>0&&sweep>0&&delta>=0)
@@ -73,6 +73,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
   assert(entry.length===3&&entry.every((v,i)=>Number.isInteger(v)&&v>0&&v<=life[i]))
   const s=base.begin(b,seed)
   if(b)s.boss=hp
+  if(scale)s.boss=scale.health(s.boss)
   s.life=entry.slice()
   Object.assign(s,{charge:0,fired:0,crystal:false,recover:[0,0,0],fire:[]})
   announce(s);return s
@@ -141,6 +142,7 @@ export function training({team=0,prize='',cap=6,passive=true,limit="team",boost=
     special==='signature'&&s.signer===i?delta:0
    forces[i]=Math.max(0,n+adjustment)
   }
+  if(scale)return {target:targets,force:scale.strike(n),forces:forces.map(scale.strike),fortify,special}
   return {target:targets,force:n,forces,fortify,special}
  }
  function resolve(s){
