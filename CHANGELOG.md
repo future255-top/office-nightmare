@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B11.4a · Poradie kombinácií
+
+[Katalóg a vyhodnotenie](docs/B11_COMBOS.md) · 85 postupov porovnaných s modelom, 4 testy a kontrola zostavenia prešli. Nasledujú účinky v prvých dvoch súbojoch. Záloha `backup/v2-before-b114a-3df1b5b3`.
+
 ## 2027-01-01 · B11.3a · Výmena naslepo pred Keeperom
 
 [Výmena jednej karty](docs/B11_CONTRACTS.md) · 1 944 technických prípadov. Prešlo 30 testov B11 aj staršie skúšky kampane a obnovy. Nasledujú kombinácie B11.4. Bez zmeny UI alebo vydania. Záloha `backup/v2-before-b113-39d4c59c`.
