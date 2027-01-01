@@ -10,3 +10,4 @@
 - KS9 · Vstup a bod obnovy `f0eba299aac3d7ff021a2171d33d53dfc655aecf`. 18/18 testov, 823 rôznych textových položiek, overených 48 udalostí cez adaptér troch slotov. Klient ani nasadenie sa nemenili.
 - KS10 · Vstup a bod obnovy `7ed615c3bae36b681bff4e3379a7546c7fa5e978`. 15 správcov v poradí D4, overená záloha a prvotná zhoda 18 súborov KS9.
 - KS11 · Vstup a bod obnovy `cc1d693420ca9999c8f3f7ba2ef5ccdc671cba50`. 45 vstupov, prechodov a následkov, jedno spoločné stretnutie. Kontrola identifikátorov, podmienok a hovoriacich.
+- KS12 · Vstup a bod obnovy `42ddd3c0eaba24ff896ec90ed1c9fd6d8fbacf6b`. 49 potvrdení, zhoda všetkých trás B1, 21 základných kariet B2 a sedem profilov B3 z referenčného SHA.

@@ -10,3 +10,4 @@
 - KS9 · Redakcia, kontrola kompatibility a odovzdanie C2 · INTEGRATION.md, stories.mjs, README.md, objects.mjs, kitchen.mjs, TEST_REPORT.md, ambient.mjs, kitchen.test.mjs, talks.mjs, HANDOFF.md, KITCHEN_DESIGN.md
 - KS10 · Príbehová biblia a hranice poznania · STORY_BIBLE.md
 - KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich · campaign.mjs, approved.mjs
+- KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3 · rescues.mjs
