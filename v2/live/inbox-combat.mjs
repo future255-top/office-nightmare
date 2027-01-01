@@ -38,7 +38,7 @@ export function replayInbox(battle,difficulty,seed,moves,aid='none'){
   const {count}=effects,at=count.used.length,paid=count.refunds
   const step=effects.play(battle,move)
   if(step.result&&aid==='energy'&&battle.heroes.turn===1&&step.state.outcome==='active')
-   step.state.heroes.energy++
+   step.state.opening.e=++step.state.heroes.energy
   last={move,announcement,result:step.result,earned:count.used.slice(at),refund:count.refunds-paid}
   battle=m.advance(battle,step).state
   announcement=m.intent(battle)

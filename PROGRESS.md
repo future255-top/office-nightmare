@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.6c · Obnova, opakovanie a tretia záchrana
+
+[Rozhodnutia hráča](docs/B11_INBOX.md) · 21 prechodov do tretej záchrany, overená výhra po zmene tímu, remíza odrazom, voliteľná pomoc D a odmietnutý zápis. Prešlo 98 testov kampane a Inboxu aj tri staršie kontroly. Záloha `backup/v2-before-b116c-341e8025`.
+
 ## 2027-01-01 · B11.6b2 · Kombinácie a celý tretí súboj
 
 [Prehratie Inboxu](docs/B11_INBOX.md) · výhra a prehra na každej zmluve, 85 riadených kombinácií. Prešlo 88 testov kampane a Inboxu, tri pôvodné kontroly, generovanie katalógov a 300 regresií. Ďalej uloženie rozhodnutí a opakovanie. Záloha `backup/v2-before-b116b2-22dcc8db`.

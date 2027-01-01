@@ -1,4 +1,6 @@
-import {validInbox,previewInbox,inboxEntry} from './inbox-opening.mjs'
+import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from './inbox-path.mjs'
+export {currentInbox,retryOptions,inboxVictory} from './inbox-path.mjs'
+import {previewInbox,inboxEntry} from './inbox-opening.mjs'
 export {inboxTeams,previewInbox,inboxEntry} from './inbox-opening.mjs'
 import {validOpening,openingEquipment,openingOffers,rescueHealth} from './opening-rewards.mjs'
 import {validTurn} from '../live/opening-combos.mjs'
@@ -10,7 +12,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -60,7 +62,7 @@ function valid(p){
  const keeper=index(p.phase)>=index('04a')
  if(p.claims.length!==Number(keeper)+Number(index(p.phase)>=index('done'))||!p.claims.every(validClaim))return false
  if(p.claims.length===2&&p.claims[0].kind===p.claims[1].kind&&p.claims[0].key===p.claims[1].key)return false
- if(!p.route.length)return index(p.phase)<2&&!p.rescued.length&&!p.run
+ if(!p.route.length)return validInboxPath(p)&&index(p.phase)<2&&!p.rescued.length&&!p.run
  const s=p.run?.s
  if(!s||!p.run.seed||p.route[0]!==p.run.rescue||new Set(p.route).size!==7||p.route.length!==7||!p.route.every(n=>rescuable.includes(n)))return false
  if(p.edition){
@@ -80,17 +82,17 @@ function valid(p){
  }
  if(!!s.b!==keeper||!Number.isInteger(s.boss)||s.boss<0||!health(s.life)||![s.hand,s.pile,s.discard,s.sh,s.fire].every(Array.isArray))return false
  const won=outcome(s)==='win'
- const rescues=Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
+ const rescues=Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))+Number(afterInbox(p))
  if(p.rescued.length!==rescues||!p.rescued.every((n,i)=>n===p.route[i]))return false
- if(p.mastery&&(!p.route.every((n,i)=>n===sequence(p.route[0])[i])||!validOpening(p)))return false
- if(!validInbox(p))return false
+ if(p.mastery&&(!p.route.every((n,i)=>n===sequence(p.route[0])[i])||!validOpening(beforeInbox(p))))return false
+ if(!validInboxPath(p))return false
  if(keeper){
   const c=p.claims[0]
   if(p.run.prize!==(c.kind==='II'?'+'+c.key:'*'+c.replace)||!parties[p.run.team??0])return false
  }
  // A won fight and a claim move to their next phase in the same save.
  // Reject half-written transitions before offering a reward a second time.
- const afterVictory=rescues===(keeper?2:1)
+ const afterVictory=rescues>=(keeper?2:1)
  if(won!==afterVictory)return false
  if(won&&!keeper){
   const reward=p.run.reward
@@ -191,7 +193,7 @@ export function readSave(storage){
  if(copy&&safe){
   if((safe.campaignNo??0)>(copy.campaignNo??0))return safe
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&(safe.run?.attempt>copy.run?.attempt||
+    (safe.phase===copy.phase&&((safe.inboxLog?.events.length??0)>(copy.inboxLog?.events.length??0)||safe.run?.attempt>copy.run?.attempt||
       (safe.run?.attempt===copy.run?.attempt&&locked(safe.run)&&!locked(copy.run))))))return safe
  }
  return copy||safe||readSlot(storage,'office-nightmares:14:campaign',migrate)
@@ -209,7 +211,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -220,7 +222,7 @@ export function writeSave(storage,p,onDegraded){
   const old=readSave(storage)
   if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
-    old.phase==='inboxOpening'&&JSON.stringify(old.inbox)!==JSON.stringify(p.inbox)||
+    !extendsInbox(old,p)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -331,4 +333,15 @@ export function confirmInbox(storage,p,team,inactive={},onDegraded){
  const next=go({...old,inbox},'inboxOpening')
  if(!inboxEntry(next))return null
  return writeSave(storage,next,onDegraded)?next:null
+}
+
+
+// Cards, ultimates, optional opening discards, end turn and retries all
+// pass through the same persistence boundary. A draw is settled internally.
+export function commitInbox(storage,p,move,onDegraded){
+ const old=readSave(storage)
+ if(!old||JSON.stringify(old)!==JSON.stringify(p))return null
+ let next
+ try{next=proposeInbox(old,move)}catch{return null}
+ return next&&writeSave(storage,next,onDegraded)?next:null
 }

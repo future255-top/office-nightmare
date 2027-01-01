@@ -418,7 +418,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Prehratie Inboxu](docs/B11_INBOX.md) · výhra a prehra na každej zmluve, 85 riadených kombinácií. Prešlo 88 testov kampane a Inboxu, tri pôvodné kontroly, generovanie katalógov a 300 regresií. Ďalej uloženie rozhodnutí a opakovanie. Záloha `backup/v2-before-b116b2-22dcc8db`.
 
 - [x] **B11.6b2** Prehratie súboja, kombinácie V3 a účinky do ďalšieho ťahu.
-- [ ] **B11.6c** Dokončiť boj, opakovanie, obnovu a prechod po tretej výhre.
+[Rozhodnutia hráča](docs/B11_INBOX.md) · 21 prechodov do tretej záchrany, overená výhra po zmene tímu, remíza odrazom, voliteľná pomoc D a odmietnutý zápis. Prešlo 98 testov kampane a Inboxu aj tri staršie kontroly. Záloha `backup/v2-before-b116c-341e8025`.
+
+- [x] **B11.6c** Uloženie a obnova celého súboja, opakovanie a tretia záchrana.
+- [ ] **B11.2c** Preniesť dobrovoľnú pomoc D aj do nových pokusov Hydry a Keepera vrátane druhého energetického bonusu. Zachovať staršiu automatickú voľbu v pôvodných záznamoch.
 - [ ] **B11.7** Pripojiť prvú kuchynku a zmenu zmluvy po tretej výhre.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.

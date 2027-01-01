@@ -17,14 +17,24 @@ export function recoverParty(boss,pool,ids,life,unlocks,difficulty){
 
 // Evaluate the usefulness of HP against the original paid lineup, not
 // the previous loss or the last assisted entry. Never modify the pool.
+// A player chooses one benefit for one retry. A missing choice is
+// reserved for the historical automatic policy in earlier chapters.
+export function chosenSupport(party,difficulty,choice,keys){
+ const life=party.map(h=>h.hp)
+ if(choice==='hp'){
+  const {aid}=contract(difficulty)
+  return {life:party.map(h=>Math.min(limit(h),h.hp+aid)),aid:'hp'}
+ }
+ if(choice==='none'||choice==='energy')return {life,aid:choice}
+ if(Array.isArray(choice)&&choice.length===2&&choice[0]==='card'&&keys.includes(choice[1]))
+  return {life,aid:'card',card:choice[1]}
+ throw Error('Neplatná pomoc')
+}
 export function support(attempt,party,difficulty){
  const life=party.map(h=>h.hp)
  if(!attempt)return {life,aid:'none'}
  const useful=party.reduce((n,h)=>n+Math.min(4,limit(h)-h.hp),0)
- if(attempt%2&&useful>=8){
-  const {aid}=contract(difficulty)
-  return {aid:'hp',life:party.map(h=>Math.min(limit(h),h.hp+aid))}
- }
+ if(attempt%2&&useful>=8)return chosenSupport(party,difficulty,'hp',[])
  return {life,aid:attempt===2||attempt===5?'card':'energy'}
 }
 export function prepare(s,a,aid){
