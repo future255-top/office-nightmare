@@ -1,5 +1,7 @@
 # Checkpointy vetvy content-meta-progression
 
+Druhý balík začal na 2541c130. Ďalšie kroky integrácie a otvorené závislosti sú v [HANDOFF_2.md](HANDOFF_2.md).
+
 Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 
 - [x] MP1 · Osobný spis a katalóg B1, B2, D4
@@ -25,3 +27,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10
 - [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok
 - [x] MP23 · Desaťtisíc prechodov a meranie histórie
+- [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie

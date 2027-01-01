@@ -31,6 +31,7 @@ export function validateState(s,codecs={}){
  keys(s,'run chapter route rescued health team owned equipped difficulty lowest playedMs story kitchen battle dialogue claims'.split(' '))
  check(token(s.run)&&count(s.chapter)&&s.chapter>=1&&s.chapter<=15&&count(s.playedMs))
  check(unique(s.route)&&s.route.length===7&&s.route.every(h=>cast.slice(3).includes(h)))
+ check(s.route.slice(1).join()===cast.slice(3).filter(h=>h!==s.route[0]).join(),'Poradie B1')
  check(unique(s.rescued)&&s.rescued.length<=Math.min(7,s.chapter)&&s.rescued.every((id,i)=>s.route[i]===id))
  const active=cast.slice(0,3).concat(s.rescued)
  check(teamOK(s.team)&&s.team.every(h=>active.includes(h)))

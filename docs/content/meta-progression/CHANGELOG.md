@@ -1,5 +1,7 @@
 # Zmeny samostatného balíka
 
+MP13–MP24 pridali samostatnú vrstvu zápisu, obnovy, prenosu a adaptéry KS9 a BD9. MP24 sprísnil ochranu nedoručených správ a prenos výbavy.
+
 MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát C2 a upresnil prerušenie opravy Firewallu. MP12 pridáva odovzdanie a čitateľné katalógy.
 
 - [x] MP1 · Osobný spis a katalóg B1, B2, D4
@@ -25,3 +27,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10
 - [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok
 - [x] MP23 · Desaťtisíc prechodov a meranie histórie
+- [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie

@@ -109,6 +109,10 @@ test('MP19 · real B10 → KS9, 4 visits, all attachments and resume',async()=>{
      s.team=team
      s.rescued=route.slice(0,stage)
      for(const id of s.rescued)unlockCards(s.owned,s.equipped,id)
+     if(stage===3){
+       s.owned['chrono-uzavierka']={tier:'I'}
+       s.equipped.chronos=['chrono-uzavierka','chrono-rez','chrono-posun']
+     }
      r.life.forEach((hp,i)=>Object.assign(s.health[team[i]],{hp,down:hp===0}))
      const setup={boss:bossAt(stage),team,deck:defaultDeck(team),difficulty:s.difficulty}
      const result={outcome:'win',hp:r.life,start:fullHP(team),turns:r.turns,energy:Array(r.turns).fill(5),
@@ -122,6 +126,7 @@ test('MP19 · real B10 → KS9, 4 visits, all attachments and resume',async()=>{
    await act('enter',{team,win:stage,rescued:route.slice(0,stage),wins:{...wins},salt:7})
    if(stage===9)sequence.push('kitchen')
    await act('skip')
+   assert.equal((await state()).equipped.chronos[0],'chrono-uzavierka')
    await act('talk',{id:K.view(await state()).talks[0].id})
    await act('dismiss')
    await act('chapter',{id:K.nextChapter(await state(),'chronos').id})

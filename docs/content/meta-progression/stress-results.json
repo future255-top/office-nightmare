@@ -15,55 +15,55 @@
       "after": 1000
     },
     "maxBytes": 8485,
-    "elapsedMs": 53095
+    "elapsedMs": 16671
   },
   "history": [
     {
       "events": 0,
       "bytes": 4546,
       "packMs": {
-        "median": 0.071,
-        "p95": 0.483
+        "median": 0.064,
+        "p95": 0.525
       },
       "restoreMs": {
-        "median": 0.299,
-        "p95": 0.667
+        "median": 0.442,
+        "p95": 1.796
       }
     },
     {
       "events": 100,
       "bytes": 16426,
       "packMs": {
-        "median": 0.575,
-        "p95": 1.295
+        "median": 0.892,
+        "p95": 1.806
       },
       "restoreMs": {
-        "median": 3.419,
-        "p95": 8.952
+        "median": 3.999,
+        "p95": 6.292
       }
     },
     {
       "events": 500,
       "bytes": 64826,
       "packMs": {
-        "median": 10.637,
-        "p95": 24.421
+        "median": 1.797,
+        "p95": 3.538
       },
       "restoreMs": {
-        "median": 17.779,
-        "p95": 45.021
+        "median": 12.221,
+        "p95": 18.741
       }
     },
     {
       "events": 1000,
       "bytes": 125326,
       "packMs": {
-        "median": 16.91,
-        "p95": 53.232
+        "median": 4.052,
+        "p95": 6.144
       },
       "restoreMs": {
-        "median": 43,
-        "p95": 147.076
+        "median": 19.465,
+        "p95": 48.996
       }
     }
   ]

@@ -1,5 +1,7 @@
 # Meta profil 2
 
+Od MP13 je tento profil súčasťou [ON/1](SAVE_FORMATS.md). Pri samostatnom importe kampane pribudne attach bez spätnej výplaty.
+
 Jeden profil mimo troch pozícií. Klient má vlastné uloženia. Balík neotvára localStorage, IndexedDB ani žiadne klientské súbory. Hostiteľ by mal vyhradiť nový priestor office-nightmares/meta/2 a samostatný predchádzajúci bezpečný export.
 
 | Pole v pamäti | Význam |

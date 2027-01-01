@@ -1,5 +1,8 @@
 # Otvorené pre klienta
 
+- [ ] Fyzický prehliadač a telefón, kvóta IndexedDB, výpadok počas transakcie.
+- [ ] Pravidlá pre neúplné údaje v21, dlhé denníky, autoritatívny stav bojov po Keeperovi.
+
 - [ ] Napojenie C2, klientského úložiska a obnovy.
 - [ ] Vyváženie výziev, troch Uzávierok a podmienok ACH-24, 25, 46, 58.
 - [ ] Prehliadač, dotykový test, schválené assety a výkon.
@@ -29,3 +32,4 @@
 - [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10
 - [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok
 - [x] MP23 · Desaťtisíc prechodov a meranie histórie
+- [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie

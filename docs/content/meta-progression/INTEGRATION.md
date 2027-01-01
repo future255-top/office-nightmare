@@ -1,5 +1,7 @@
 # Integrácia pre hlavného agenta
 
+Pre ukladanie od MP13 použi prednostne [SAVE_FORMATS.md](SAVE_FORMATS.md) a [HANDOFF_2.md](HANDOFF_2.md). Udalosť difficulty pochádza z KS9.
+
 ## Poradie zapojenia
 
 1. Prenes najprv čisté moduly v oddelenej testovacej zostave. Zachovaj relatívne importy a kódovanie UTF-8. Spusti overenie zdrojov. Ak sa B1, B2, D4, špecializácie alebo recepty zmenili, zosúlaď katalóg pred testom.

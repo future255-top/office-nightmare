@@ -1,7 +1,7 @@
 import {check,difficulties,count,unique} from './catalog.mjs'
-import {token,versions} from './contracts.mjs'
-import {keys,object,validateState,slotOK,clone} from './campaign.mjs'
-import {commit,exportProfile,importProfile,reconcile} from './profile.mjs'
+import {versions} from './contracts.mjs'
+import {keys,validateState,slotOK,clone} from './campaign.mjs'
+import {commit,exportProfile,reconcile} from './profile.mjs'
 import {receipt} from './autosave.mjs'
 export const limitBytes=8*1024*1024
 export function digest(s){
@@ -56,6 +56,7 @@ function validateSlot(row,codecs){
  for(const r of row.receipts)keys(r,['id','kind','claim'])
  const claims=row.receipts.filter(r=>r.claim).map(r=>r.claim)
  check(unique(claims)&&JSON.stringify(claims)===JSON.stringify(s.claims))
+ for(const x of [row.opening,row.previous,row.kitchen])if(x)check(x.claims.every(id=>claims.includes(id)))
  check(row.offset===row.delivered.length)
  if(row.pending.length||row.offset)check(codecs.queue?.(row)===true,'QUEUE')
 }
@@ -87,7 +88,10 @@ export function unpack(current,text,codecs={}){
    parse(d.profile)
    next.profile=reconcile(current.profile,d.profile)
  }else check(d.profile===null)
- if(d.scope==='full')next.archive=d.archive
+ if(d.scope==='full'){
+   if(current.archive!==null)check(JSON.stringify(current.archive)===JSON.stringify(d.archive),'ARCHIVE_CONFLICT')
+   next.archive=d.archive
+ }
  else check(d.archive===null)
  for(const item of d.rows){
    keys(item,['slot','value','stage'])
@@ -101,9 +105,19 @@ export function unpack(current,text,codecs={}){
    if(old){
      check(old.current.run===s.run&&old.receipts.every((r,i)=>JSON.stringify(r)===JSON.stringify(value.receipts[i])),'DIVERGED')
      check(old.offset<=value.offset&&old.delivered.every((r,i)=>JSON.stringify(r)===JSON.stringify(value.delivered[i])))
+     for(const msg of old.pending){
+       if(msg.seq<=value.offset){
+         const proof=value.delivered[msg.seq-1]
+         const event=clone(msg.event)
+         const id=event.type==='battle'?'battle/'+event.attempt:'event/'+event.key
+         if(event.type==='battle')delete event.key
+         check(proof.id===id&&proof.hash===digest(JSON.stringify(event)),'LOST_EVENT')
+       }else check(JSON.stringify(msg)===JSON.stringify(value.pending[msg.seq-value.offset-1]),'LOST_EVENT')
+     }
      if(old.receipts.length===value.receipts.length)check(JSON.stringify(old.current)===JSON.stringify(s),'CONFLICT')
    }
    next.slots[slot-1]=value
+   if(d.scope==='full')check(next.profile.runs.find(r=>r.id===s.run)?.stage===stage,'STAGE')
    if(d.scope!=='full'){
      check(!value.pending.length,'DRAIN_FIRST')
      const run=next.profile.runs.find(r=>r.id===s.run)

@@ -1,5 +1,7 @@
 # Meta progres · Stav odovzdania
 
+MP13–MP24 dopĺňa ukladanie ON/1. Spoločný beh 126/126 a 10 000 prechodov v pamäti. [Výsledky](TEST_REPORT_2.md) · [Prevzatie](HANDOFF_2.md). Údaje MP1–MP12 nižšie sú historické.
+
 Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17 a ďalšie kontroly uvádza [správa](TEST_REPORT.md). Ďalšie kroky sú v [odovzdaní](HANDOFF.md).
 
 - [x] MP1 · Osobný spis a katalóg B1, B2, D4
@@ -25,3 +27,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10
 - [x] MP22 · Obnova a opakovanie Archívu, všetkých výziev a Uzávierok
 - [x] MP23 · Desaťtisíc prechodov a meranie histórie
+- [x] MP24 · Dokumentácia ON 1, reprodukcia, výbava KS9 a odovzdanie
