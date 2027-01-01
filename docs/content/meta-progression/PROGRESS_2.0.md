@@ -1,4 +1,6 @@
-# Meta progres · PROGRESS_2.0
+# Checkpointy vetvy content-meta-progression
+
+Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 
 - [x] MP1 · Osobný spis a katalóg B1, B2, D4
 - [x] MP2 · Deväť kozmetických a príbehových odmien
@@ -11,3 +13,4 @@
 - [x] MP9 · Canvas a offline kontrola oboch formátov PNG
 - [x] MP10 · Profil troch kampaní, migrácia a obnova
 - [x] MP11 · Regresie, adaptér C2 a porovnanie s dátami GitHubu
+- [x] MP12 · Integračná dokumentácia, katalógy a odovzdanie
