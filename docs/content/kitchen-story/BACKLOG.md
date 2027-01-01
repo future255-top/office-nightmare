@@ -28,3 +28,4 @@
 - [x] KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet
 - [x] KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku
 - [x] KS29 · Denník pätnástich bossov podľa pozorovaní
+- [x] KS30 · Situačné rady viazané na potvrdené udalosti prehry

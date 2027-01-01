@@ -28,3 +28,4 @@
 - KS27 · Vstup a bod obnovy `3c9cd14484ce9dceb6c11a9e494e234216fef42a`. B1, B2, B3 a vetvy III z referencie ff5d6e79. Overené počty, zhodné ceny, podmienky, príklady a odmietnutie neúplného katalógu.
 - KS28 · Vstup a bod obnovy `3cec08da572bb8270c2eb310e269dd537c1f4b3e`. Všetkých 85 názvov, ID a poradia kariet sa zhoduje s MP24. Neúplné postupnosti odmietnuté, pred objavom prázdny zoznam.
 - KS29 · Vstup a bod obnovy `52d4cb77b0b4a41dcb077569c4ca03b3ac062d05`. Prešlo 15 vstupov, skrytie budúcich fáz, rozlíšenie výsledku a príbehu aj opakovaný zásah.
+- KS30 · Vstup a bod obnovy `9ded89d70db28aecf1f3e5ad123155f46ba142cf`. 75 rôznych rád, päť na bossa. Neznámy dôvod, iný pokus, predpoveď a výhra nevrátili radu.
