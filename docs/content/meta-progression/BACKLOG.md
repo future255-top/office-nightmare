@@ -26,3 +26,4 @@
 - [x] MP18 · Poradie a jednorazové spracovanie udalostí
 - [x] MP19 · Integrácia KS9 so štyrmi návštevami a trasou B10
 - [x] MP20 · História BD9, potlačenie opakovania a nezávislé RNG
+- [x] MP21 · Päť kontrol každého úspechu a 168 simulácií B10

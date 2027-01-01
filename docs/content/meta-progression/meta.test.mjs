@@ -291,7 +291,7 @@ test('MP11 · all 7,680 loadouts and 85 recipe witnesses',()=>{
    assert.ok(unique(r.cards.map(id=>card(id).heroId)))
  }
 })
-test('MP11 · end-to-end synthetic profile reaches 60 once without a repeat finale',()=>{
+function completeFixture(){
  let p=finished()
  const push=e=>{const next=commit(p,e);p=next.profile;return next}
  for(let i=1;i<=4;i++)push(event('kitchen',{...slot,visit:i}))
@@ -346,7 +346,9 @@ test('MP11 · end-to-end synthetic profile reaches 60 once without a repeat fina
  assert.equal(p.achievements.length,60)
  assert.equal(p.rewards.length,9)
  assert.deepEqual(importProfile(exportProfile(p)),p)
-})
+ return p
+}
+test('MP11 · end-to-end synthetic profile reaches 60 once without a repeat finale',completeFixture)
 test('MP11 · invalid summaries and forbidden imports',()=>{
  const p=finished(),e=campaignBattle(p,1)
  for(const patch of [{turns:-1},{hp:[0,0,0]},{ults:['nox']},{combos:[{id:1,turn:1}]},
@@ -376,4 +378,41 @@ test('MP11 · fixed daily vector and cross-mode isolation',()=>{
  assert.throws(()=>send(f,event('battle',{mode:'free',attempt:'x',setup,result:{...result(setup),energy:new Array(5)}})))
  assert.throws(()=>send(f,event('document',{...slot,source:'kitchen',mode:'free',doc:'DOC-01',object:'board',visit:1})))
  assert.throws(()=>send(f,event('battle',{mode:'free',attempt:'x',setup,result:{...result(setup),hp:new Array(3)}})))
+})
+test('MP21 · 60 × 5 including the actual first event and recovery',async t=>{
+ const fixture=completeFixture(),first=new Map(),benefits=[],scenes=[]
+ let profile=createProfile()
+ for(const e of fixture.log){
+   const out=commit(profile,e)
+   if(out.awards.length){
+     const restored=importProfile(exportProfile(out.profile))
+     const retried=commit(restored,e)
+     assert.ok(retried.duplicate)
+     assert.deepEqual(retried.profile,restored)
+     for(const id of out.awards){
+       assert.ok(!first.has(id))
+       first.set(id,{before:profile,e,out,restored,retried})
+     }
+   }
+   for(const id of out.rewards){
+     const n=rewards.find(r=>r.id===id).threshold
+     assert.ok(profile.achievements.length<n&&out.profile.achievements.length>=n)
+   }
+   benefits.push(...out.rewards)
+   scenes.push(...out.scenes)
+   profile=out.profile
+ }
+ assert.equal(first.size,60)
+ assert.deepEqual(benefits,rewards.map(x=>x.id))
+ assert.deepEqual(scenes.sort(),['ORIGIN','RWD-30','RWD-60'])
+ assert.equal(profile.documents.length,15)
+ for(const a of achievements)await t.test(a.id+' '+a.name,()=>{
+   const {before,e,out,restored,retried}=first.get(a.id)
+   const {metric,target}=a.condition
+   assert.ok(out.awards.includes(a.id)&&a.modes.includes(e.mode),'positive')
+   assert.ok(!before.achievements.includes(a.id)&&!evaluate({},[],e.mode).awards.includes(a.id),'negative')
+   for(const n of [target-1,target,target+1])assert.equal(evaluate({[metric]:n},[],e.mode).awards.includes(a.id),n>=target,'boundary')
+   assert.ok(retried.duplicate&&!retried.awards.length&&!retried.rewards.length&&!retried.scenes.length,'duplicate')
+   assert.ok(restored.achievements.includes(a.id)&&restored.metrics[metric]>=target,'restore')
+ })
 })
