@@ -16,3 +16,4 @@
 - **BD14** 204 kontextových replík · 25 testov prešlo.
 - **BD15** Vzťahy všetkých 45 dvojíc · 26 testov prešlo.
 - **BD16** Párový test kampaní D5 a extrémov B10 · 27 testov prešlo.
+- **BD17** Bezpečné doručenie a obnova · 34 testov prešlo.
