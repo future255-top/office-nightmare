@@ -328,6 +328,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 ### B9
 
+- [ ] **B9.1b** C2 je základ ďalšieho merania. Schválená voliteľná pomoc D na jediný opakovaný pokus. Vybrať +4 HP každému aktívnemu hrdinovi, +1 energiu v každom z prvých dvoch ťahov, jednu zvolenú kartu v úvodnej ruke alebo pomoc odmietnuť. Pred testom oddeliť od pôvodného automatického bonusu Inboxu, aby sa pomoc nesčítala. Implementácia a meranie D ostávajú otvorené.
+- [ ] **B9.1c** Prediskutovať [pestrejšie akcie](docs/simulations/b8-campaign/DISKUSIA.md) neskorších bossov. Po výbere porovnať opakovanie, úspešnosť a dĺžku pri rovnakých vstupoch.
+
 **B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
 
 **[Vyváženie](docs/BALANS_2.0.md#overovanie)**

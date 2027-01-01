@@ -1,5 +1,11 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B9.1 · Pomoc po prehre a kontrola akcií
+
+C2 je základ ďalšieho merania. Schválená voliteľná pomoc D na jediný opakovaný pokus. Vybrať +4 HP každému aktívnemu hrdinovi, +1 energiu v každom z prvých dvoch ťahov, jednu zvolenú kartu v úvodnej ruke alebo pomoc odmietnuť. Pred testom oddeliť od pôvodného automatického bonusu Inboxu, aby sa pomoc nesčítala. Implementácia a meranie D ostávajú otvorené.
+
+Kontrola cyklov v B4 a prototypov B8.5. Bez zmeny klienta a simulátora.
+
 ## 2027-01-01 · B9.1a · Tlak počas boja
 
 [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny. Prešlo 135 testov a dodatočný test C2/C3. Záloha `backup/v2-before-b91-86f48267`.

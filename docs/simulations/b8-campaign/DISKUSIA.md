@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1 · Pomoc po prehre a kontrola akcií
+
+C2 je základ ďalšieho merania. Schválená voliteľná pomoc D na jediný opakovaný pokus. Vybrať +4 HP každému aktívnemu hrdinovi, +1 energiu v každom z prvých dvoch ťahov, jednu zvolenú kartu v úvodnej ruke alebo pomoc odmietnuť. Pred testom oddeliť od pôvodného automatického bonusu Inboxu, aby sa pomoc nesčítala. Implementácia a meranie D ostávajú otvorené.
+
+Deväť modelov B4 má trojakčný cyklus, SAS päťakčný. Hydra má v trojici obranu, Meeting vie vymeniť poradie a Architekt pridáva osobitné udalosti a záverečný protokol. Firewall, Archivár, KPI, Replikátor a Administrátor používajú popri vlastných mechanikách spoločný rytmus jeden cieľ, skupina, jeden cieľ. Odlišný cieľ alebo vyššie poškodenie nepočítame ako novú akciu.
+
+Otvorený návrh pre boje 1–3, 4–6, 7–10, 11–14 a 15 je postupne 3, 4–5, 5, 6 a 7 akcií naprieč fázami. Zachovať čitateľné avízo aj pravidelné silné ťahy. Meniť najmä medzikroky bez učenia sa z chýb. Návrh nebol simulovaný.
+
 ## 2027-01-01 · B9.1a · Tlak počas boja
 
 [Porovnanie kriviek náročnosti](B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
