@@ -19,7 +19,7 @@ for(const x of catalog){
  byEvent.get(x.event).push(x)
 }
 const priority={
- narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
+ recall:101,narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
  defeated:120,powerUsed:115,phase:110,interrupted:108,secondMiss:107,support:105,
  retry:100,open:100,critical:94,denied:91,mechanic:89,protocolHit:88,repeatForecast:86,
  flaw:85,powerReady:84,ultimate:80,heavy:79,combo:77,blocked:72,firstHit:70,
