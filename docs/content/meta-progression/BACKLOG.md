@@ -49,3 +49,4 @@
 - [x] MP38 · Audit B11.6a, BD29 a KS33 s kontrolou 263 pripnutých súborov a všetkých 85 receptov
 - [x] MP39 · Voliteľné rozšírenie ON/1 pre Path.startCampaign, D5, V3, výbavu a potvrdenie Inboxu
 - [x] MP40 · Zhodný boj po obnove pri 176 akciách vrátane tajnej trojice 46 a odloženého účinku
+- [x] MP41 · Tridsať prehier, tri formy pomoci D, šesť volieb výmeny a skutočná remíza 0/0
