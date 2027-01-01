@@ -32,3 +32,4 @@
 - KS31 · Dvojica tipov s históriou a samostatným návrhom opráv · more-tips.mjs, loading-guide.mjs, LOADING_AUDIT.md
 - KS32 · Riadenie frekvencie a obnova výučby · tutor.mjs
 - KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby · TEST_REPORT_3.md, learning-time.mjs, HANDOFF_3.md, INTEGRATION_3.md, tutor.mjs, README.md, check-sources.mjs, learning.test.mjs, CURRENT_STATE.md, boss-guide.mjs
+- KS34 · Pravidlá úvodu podľa B11.6a · learning-map.mjs, boss-guide.mjs, discovery-book.mjs, LEARNING.md, INTEGRATION_3.md, STORY_AUDIT_4.md

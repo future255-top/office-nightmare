@@ -3,7 +3,7 @@ import {order} from './campaign.mjs'
 // Story comes only from the completed exit. Mechanics require their own public event.
 const pages = [
 ['Tri hlavy kontrolujú jeden hárok.','scope','Avízo odlišuje zásah jednej postavy od hodnotenia celej skupiny.','Hárok prestal chrliť chyby.','Hydra si ten istý výsledok potvrdila trikrát. Opravil ho až človek.'],
-['Na stole už čaká podpísaný termín.','overtime','Pri Nadčase sa po minutí poslednej energie zmení okruh cieľov.','Ručička sa prestala ponáhľať.','Zadanie prišlo až po termíne. Niekto aj tak zapísal omeškanie.'],
+['Na stole už čaká podpísaný termín.','overtime','Pri bežnom Nadčase môže minutie energie rozšíriť zásah na tím. Pri obmene rozhoduje aktuálne avízo.','Ručička sa prestala ponáhľať.','Zadanie prišlo až po termíne. Niekto aj tak zapísal omeškanie.'],
 ['Schránka hlási plnú kapacitu.','duplicates','Duplicitné správy vstupujú do vyhodnotenia Odpovedať všetkým. Počet skontroluj po odhodení.','Front správ sa vyprázdnil.','Každá ďalšia pripomienka k zahlteniu zabrala v schránke miesto.'],
 ['Kolosa obklopujú dátové kryštály.','crystal','Kryštál je samostatný cieľ. Zásah kryštálu a strata zdravia Kolosa majú oddelené záznamy.','Graf sa konečne prestal prekresľovať.','Na skle vidno poškodenú kanceláriu aj tam, kde bol graf zelený.'],
 ['Podlaha sa delí podľa príkazov.','join','Pri spojení sleduj obe mená. Účinok sa môže prejaviť aj na druhom členovi väzby.','Príkaz uvoľnil priechod.','Aj presne vykonaný príkaz môže vynechať človeka, s ktorým zadanie nerátalo.'],

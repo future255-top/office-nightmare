@@ -27,7 +27,7 @@ export function recipesFrom({cards,base,reward,secret}){
       rows.push({id,kind,name:f[kind==='secret'?1:2],cards:seq.map(c=>c.id),
         heroes:seq.map(c=>c.heroId),order:seq.map(c=>c.name),theme:themes[id-1],
         condition:'V uvedenom poradí počas jedného ťahu. Medzi kartami môžu byť iné.',
-        rule:f[5],limit:kind==='secret'?'Osobitný účinok najviac raz za boj. Bez ďalšej energie.':
+        rule:f[5],limit:kind==='secret'?'Len prvá tajná trojica v boji. Bez ďalšej energie.':
           'Vrátenie raz za dvojicu a najviac dvakrát za ťah. Osobitný účinok má vlastnú podmienku.'})
     }
   }

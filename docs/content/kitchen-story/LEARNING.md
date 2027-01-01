@@ -6,7 +6,7 @@ Východisko d1bd6173, overená záloha backup/content-kitchen-story-before-ks21-
 
 - Prvé rozdanie spája cenu, ruku a avízo. Ukáž len to, čo ešte hráč nepreukázal. Keď už zaplatil bez problémov, vytvor priestor pre ochranu. Podrobný slovník nechaj na vyžiadanie.
 - Pri prvej výhre sa stretáva záchrana, obnova aj odmena. Každú tému viaž na jej samostatné rozhodnutie. Nevysvetľuj obsah budúceho vybavenia počas radosti zo záchrany.
-- Pred Keeperom je výmena dobrovoľná a v B11.1 nedostupná. Dvojice oddeľ od prechodu fázy. Nevyužitú tému neopakuj na každom ťahu.
+- Pred Keeperom je výmena dobrovoľná a v D5 dostupná iba pri prvom pokuse. Dvojice oddeľ od prechodu fázy. Nevyužitú tému neopakuj na každom ťahu.
 - Inbox prepája pasívky, balíček a ciele. Ukáž následok až po jeho prejavení. V C2 má prednosť vstupná scéna, potom voľný rozhovor a správa zostavy.
 - Po siedmej výhre oddeľ špecializáciu od príbehového stretnutia desiatich. Pred povinnými kapitolami zostáva povinné oznámenie KS20 aj pri vypnutej výučbe.
 - Pri Architektovi oddeľ druhé dvere, odovzdanie podpory a nabíjanie protokolu. Žiadny postup na jeho prerušenie v návode pred objavením.

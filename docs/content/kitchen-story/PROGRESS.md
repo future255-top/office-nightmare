@@ -32,3 +32,4 @@
 - KS31 · Dvojica tipov s históriou a samostatným návrhom opráv. Nasleduje KS32.
 - KS32 · Riadenie frekvencie a obnova výučby. Nasleduje KS33.
 - KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby. Pripravené na prevzatie.
+- KS34 · Pravidlá úvodu podľa B11.6a. Nasleduje KS35.
