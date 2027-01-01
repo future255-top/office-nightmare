@@ -55,7 +55,7 @@ function validateSlot(row,codecs){
  if(row.kitchen)check(row.kitchen.kitchen&&!row.kitchen.battle)
  check(count(row.updated)&&count(row.offset)&&Array.isArray(row.pending)&&Array.isArray(row.delivered))
  check(Array.isArray(row.receipts)&&unique(row.receipts.map(x=>receipt(x).id)))
- for(const r of row.receipts)keys(r,['id','kind','claim'])
+ for(const r of row.receipts)keys(r,r.intent===undefined?['id','kind','claim']:['id','kind','claim','intent'])
  const claims=row.receipts.filter(r=>r.claim).map(r=>r.claim)
  check(unique(claims)&&JSON.stringify(claims)===JSON.stringify(s.claims))
  for(const x of [row.opening,row.previous,row.kitchen])if(x)check(x.claims.every(id=>claims.includes(id)))

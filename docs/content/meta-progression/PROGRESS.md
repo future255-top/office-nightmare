@@ -45,3 +45,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP39 · Voliteľné rozšírenie ON/1 pre Path.startCampaign, D5, V3, výbavu a potvrdenie Inboxu
 - [x] MP40 · Zhodný boj po obnove pri 176 akciách vrátane tajnej trojice 46 a odloženého účinku
 - [x] MP41 · Tridsať prehier, tri formy pomoci D, šesť volieb výmeny a skutočná remíza 0/0
+- [x] MP42 · Ochrana potvrdení, neaktívnej úrovne a obnoveného HP vyradených hrdinov po Keeperovi

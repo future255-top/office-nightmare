@@ -104,7 +104,7 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
  function step(db,cmd,a,observe){
    const kind=a.type==='play'?(a.op==='end'?'turn':a.op.startsWith('!')?'ulti':'card'):
      ({advance:'scene',reward:'reward',retry:'retry',exchange:'equipment',inbox:'confirm'})[a.type]
-   return submit(db,{...cmd,kind,...kind==='reward'?{claim:'stage'+a.stage}:{}},s=>{
+   return submit(db,{...cmd,kind,intent:JSON.stringify(a),...kind==='reward'?{claim:'stage'+a.stage}:{}},s=>{
      const p=pathOf(s),{next,frame}=transition(p,a)
      bind(s,next,s.path4.start,s.path4.log.concat([clone(a)]))
      const events=[]

@@ -8,11 +8,13 @@ export const draft=(current,selection)=>({current:clone(current),selection:clone
 export function receipt(cmd){
  const {id,kind,claim=null}=cmd
  check(token(id)&&kinds.includes(kind)&&((kind==='reward')?token(claim):claim===null))
- return {id,kind,claim}
+ if(cmd.intent===undefined)return {id,kind,claim}
+ check(typeof cmd.intent==='string'&&cmd.intent.length<=1024)
+ return {id,kind,claim,intent:cmd.intent}
 }
 export function duplicate(slot,cmd){
  const r=receipt(cmd),old=slot.receipts.find(x=>x.id===r.id)
- if(old)check(old.kind===r.kind&&old.claim===r.claim,'CONFLICT')
+ if(old)check(old.kind===r.kind&&old.claim===r.claim&&old.intent===r.intent,'CONFLICT')
  return !!old
 }
 export function checkpoint(slot,cmd,state,codecs){

@@ -41,7 +41,7 @@ export function validateState(s,codecs={}){
  for(const {id,hp} of heroes){
    const h=s.health[id]
    keys(h,['hp','down','injured'])
-   check(count(h.hp)&&h.hp<=hp&&h.down===(h.hp===0)&&typeof h.injured==='boolean')
+   check(count(h.hp)&&h.hp<=hp&&(h.down===(h.hp===0)||(s.path4&&h.down===true&&h.hp>0))&&typeof h.injured==='boolean')
  }
  check(difficulties.includes(s.lowest)&&difficulties.indexOf(s.lowest)<=difficulties.indexOf(s.difficulty))
  check(object(s.owned))
