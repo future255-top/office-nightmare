@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1f.2 · Zmena špecializácie
+
+Prvú vetvu si hráč vyberie pri vylepšení na III. Zmeniť ju môže bezplatne iba v kuchynke pri ľubovoľnom počte majstrovských kariet vrátane rezervy. Liečenie ani iná odmena sa neminie. Po prehre ani v príprave pred bossom sa vetva meniť nedá. Pomoc D ostáva samostatná. Pri súčasnom tempe sú zmeny možné po 9. a 12. výhre. Výber po 13. a 14. výhre platí do konca kampane.
+
 ## 2027-01-01 · B9.1f.1 · Odmeny D a dve špecializácie
 
 Schválené odmeny D a dve vetvy III. [80 návrhov pre 40 kariet](SPECIALIZACIE.md). Samostatný model odmien pridelil všetkých 10 vylepšení na každej z 336 uložených ciest C3. Prvá voľba III bola vždy možná pred ôsmym bossom. Prešlo päť testov. Účinky vetiev v súbojoch a klient zostávajú otvorené.

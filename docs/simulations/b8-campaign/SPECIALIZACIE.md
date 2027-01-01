@@ -112,7 +112,7 @@ Pravidlá návrhu pre test. Dvojica znamená úspešnú dvojkombináciu, ktorej 
 
 Vo všetkých prípadoch bola pred ôsmym bossom možná aspoň jedna voľba III. Pri prednosti II bolo možné všetkých desať vylepšení minúť na II. Odomknutie štvrtej karty sa vyhodnotí pred výberom bežnej odmeny. Štvrtá karta získaná až po finále nevstupuje do výsledkov. Opakované pokusy nepridávajú víťazstvá.
 
-Otvorená voľba na diskusiu. Pri rotácii nemusí majiteľ po získaní špecializácie nastúpiť. Zvážiť bezplatnú zmenu vetvy výlučne v príprave pred bossom, bez zmeny úrovne a bez ďalšej odmeny. Momentálny model má pevnú voľbu v rámci kampane. Ďalšie meranie musí zapojiť účinky vetiev do súbojov, vrátane kontroly kombinovaných energetických bonusov.
+Prvú vetvu si hráč vyberie pri vylepšení na III. Zmeniť ju môže bezplatne iba v kuchynke pri ľubovoľnom počte majstrovských kariet vrátane rezervy. Liečenie ani iná odmena sa neminie. Po prehre ani v príprave pred bossom sa vetva meniť nedá. Pomoc D ostáva samostatná. Pri súčasnom tempe sú zmeny možné po 9. a 12. výhre. Výber po 13. a 14. výhre platí do konca kampane.
 
 ## Zopakovanie
 

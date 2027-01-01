@@ -54,3 +54,37 @@ test('one trio can take all ten upgrades without grinding',()=>{
  assert.equal(count,10)
  assert.equal(Object.keys(b.owned).length,33)
 })
+function through(stage){
+ let b=initialBook()
+ for(let n=1;n<=stage;n++){
+  b=victory(b,n,team)
+  if(b.pending)b=upgrade(b,options(b).find(o=>o.branch==='A')??options(b)[0])
+ }
+ return b
+}
+test('kitchen changes multiple owned III cards including reserves without affecting rewards',()=>{
+ const b=through(8)
+ const changes=Object.keys(b.owned).filter(k=>b.owned[k].tier==='III').map(id=>({id,branch:'B'}))
+ assert.equal(changes.length,2)
+ const others=['elixir','oracle','volt']
+ const next=victory(b,9,others,changes)
+ const plain=victory(b,9,others)
+ for(const {id} of changes){
+  assert.equal(selected(next,id),pathsFor(id).B)
+  assert.equal(selected(b,id),pathsFor(id).A)
+  plain.owned[id].branch='B'
+ }
+ assert.deepEqual(next,plain)
+ assert.throws(()=>victory(next,9,others,changes))
+ assert.throws(()=>victory(next,10,others,changes))
+ assert.equal(victory(through(11),12,team,changes).owned[id].branch,'B')
+})
+test('no change at ordinary rewards, before mastery or after the finale',()=>{
+ for(const n of [3,6,8,10,11,13,14,15])
+  assert.throws(()=>victory(through(n-1),n,team,[{id,branch:'B'}]))
+ const b=through(8)
+ const valid={id,branch:'B'}
+ for(const invalid of [valid,{id,branch:'C'},{id:'missing',branch:'A'},{id:'chrono-prepocet',branch:'A'}])
+  assert.throws(()=>victory(b,9,team,[valid,invalid]))
+ assert.equal(b.owned[id].branch,'A')
+})

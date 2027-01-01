@@ -28,10 +28,21 @@ export function options(book){
  return list
 }
 // Call only for the first victory at a stage. A retry or repeated stage cannot mint another reward.
-export function victory(book,stage,team){
+// Commit the final kitchen selection with its victory. There is no separate
+// respec operation that can be invoked during preparation or after a defeat.
+export function victory(book,stage,team,changes=[]){
  if(book.pending||stage!==book.stage+1||stage>15||!Array.isArray(team)||team.length!==3||
     new Set(team).size!==3||!team.every(x=>ids.has(x)))throw Error('Invalid victory')
  const next=structuredClone(book)
+ if(!Array.isArray(changes)||(changes.length&&![3,6,9,12].includes(stage)))
+  throw Error('Kitchen changes only')
+ const seen=new Set()
+ for(const {id,branch} of changes){
+  if(!branches.has(id)||book.owned[id]?.tier!=='III'||seen.has(id)||!['A','B'].includes(branch))
+   throw Error('Invalid kitchen selection')
+  seen.add(id)
+  next.owned[id].branch=branch
+ }
  next.stage=stage
  for(const hero of team){
   if(++next.wins[hero]===2){

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B9.1f.2 · Zmena špecializácie
+
+V samostatnom modeli odmien možno meniť vetvy iba v kuchynke. Prešlo 7 testov a kontrola pôvodných 336 ciest bez zmeny výsledkov. Klient bez zmeny. Záloha `backup/v2-before-b91f2-8813f3a6`.
+
 ## 2027-01-01 · B9.1f.1 · Odmeny D a dve špecializácie
 
 Schválené odmeny D a dve vetvy III. [80 návrhov pre 40 kariet](docs/simulations/b8-campaign/SPECIALIZACIE.md). Samostatný model odmien pridelil všetkých 10 vylepšení na každej z 336 uložených ciest C3. Prvá voľba III bola vždy možná pred ôsmym bossom. Prešlo päť testov. Účinky vetiev v súbojoch a klient zostávajú otvorené. Záloha `backup/v2-before-b91f-8f01bb73`.
