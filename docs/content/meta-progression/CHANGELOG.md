@@ -31,3 +31,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP25 · Izolovaná zostava s kontrolou 198 vstupov Git a skúškou načítania modulov
 - [x] MP26 · Strojová mapa ID vrátane výmeny modelov 10 a 11 a odmenových kombinácií 56–85
 - [x] MP27 · Adaptéry KS/1 a bd-live-2 s kontrolou pozície a opravou dostupnosti III po siedmej výhre
+- [x] MP28 · B11.1 cez 21 trás a zmlúv, 1822 párových akcií, 933 volieb odmien a 450 výmen
