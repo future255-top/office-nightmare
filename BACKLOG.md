@@ -415,7 +415,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Útoky Inboxu](docs/B11_INBOX.md) · 210 cyklov, 30 kariet a 10 ulti na každej zmluve. Prešlo 83 testov kampane a Inboxu, tri pôvodné kontroly a 300 regresií simulátora. Nasledujú účinky V3. Záloha `backup/v2-before-b116b1-d8b87ad0`.
 
 - [x] **B11.6b1** Prvý cyklus, reakcie na karty, spam, avízo a skutočná odpoveď vo všetkých zmluvách.
-- [ ] **B11.6b2** Pripojiť V3, oneskorené účinky a celý priebeh Inboxu.
+[Prehratie Inboxu](docs/B11_INBOX.md) · výhra a prehra na každej zmluve, 85 riadených kombinácií. Prešlo 88 testov kampane a Inboxu, tri pôvodné kontroly, generovanie katalógov a 300 regresií. Ďalej uloženie rozhodnutí a opakovanie. Záloha `backup/v2-before-b116b2-22dcc8db`.
+
+- [x] **B11.6b2** Prehratie súboja, kombinácie V3 a účinky do ďalšieho ťahu.
 - [ ] **B11.6c** Dokončiť boj, opakovanie, obnovu a prechod po tretej výhre.
 - [ ] **B11.7** Pripojiť prvú kuchynku a zmenu zmluvy po tretej výhre.
 

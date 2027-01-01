@@ -41,3 +41,11 @@ export function through(i,first='Elixir',sub=false){
  assert.ok(p.ready(st))
  return st
 }
+
+// Confirmed lines for the first deal with this party, without a fragment.
+export const starters=['aegis','chronos','ember']
+export const winLines=[
+ 'a v0 u end g !1 end a u v0 end d h p end u a w end h d p end u a',
+ 'u v0 a end g !1 end u v0 a end d h p end v1 u a end a d h end v0 d p w end v2 g p w end h p w end',
+ 'u v0 a end g !1 end u v0 a end d h p end v1 u a end a d h end u v0 a end u a'
+].map(line=>line.split(' ').map(k=>k[0]==='v'?['v',Number(k[1])]:[k]))

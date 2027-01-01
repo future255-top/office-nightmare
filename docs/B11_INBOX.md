@@ -40,3 +40,9 @@ Po poslednom bode B11.6a preberajú súboj [pravidlá Inboxu](../v2/live/inbox-r
 - Hráč pred odpoveďou vidí prepočítané avízo. Náhodná voľba alternatívy aj prípadné presmerovanie sa vykonajú iba raz pri otvorení ťahu.
 
 [Testy prvého cyklu](../v2/campaign/test-inbox-rules.mjs) overujú 210 priebehov bez hrania kariet po otvorenie štvrtého ťahu. Z ich jednotlivých pozícií sa vetvia samostatné skúšky kariet a odpovedí. Na každej zmluve pokrývajú 30 základných kariet a 10 ulti s pripraveným nabitím. Sú to technické skúšky pravidiel, bez hodnotenia úspešnosti hráčov.
+
+## B11.6b2 · Celý súboj a kombinácie V3
+
+[Prehratie akcií](../v2/live/inbox-combat.mjs) používa [spoločné účinky kombinácií](simulations/b8-campaign/combo-effects.mjs). Historický simulátor naďalej načítava svoje tabuľky pri štarte. Klient berie iba vygenerovaný katalóg a rozhodnutia hráča. V3 vracia najviac dve energie za ťah. Prvá tajná trojica v súboji má vlastný účinok bez ďalšej energie. Výsledok obsahuje iba dokončené objavy. Zásoba sa odhaľuje iba v rozsahu schopnosti.
+
+[Testy súboja](../v2/campaign/test-inbox-combat.mjs) na rozdaní 47 prehrali tri víťazné postupy od prvého súboja a tri prehry pri vynechávaní ťahov. Každý prefix víťazného záznamu prešiel prevodom cez JSON a porovnaním s priebežným výpočtom. Ďalších 85 riadených situácií skontrolovalo napojenie všetkých postupov do ďalšej ruky vrátane odložených účinkov. Používajú aj dočasne doplnenú energiu a zostavy z neskorších bojov. Kontrola zhody spoločného kódu nevypovedá o tom, koľko týchto kombinácií možno odohrať pri treťom bossovi.
