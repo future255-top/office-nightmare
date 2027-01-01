@@ -9,7 +9,15 @@ Schválený smer V3 dáva 4 energie na začiatku, 5 od Dashboardu a žiadny pren
 3. Posledný stĺpec navrhuje osobitnú odmenu navyše. Podmienka v stĺpci obmedzuje iba túto odmenu. Na prvé porovnanie skúsiť samotnú energiu a osobitne uvedené odmeny. Cena je súčet základných cien pred vrátením energie, bez zliav, prirážok a efektu Požičaného času.
 4. Jedna karta môže uzavrieť prvú dvojicu a otvoriť druhú. Pri dvoch možných dokončeniach naraz rozhoduje poradie zahrania prípravných kariet do zvyšného limitu. Tretie samostatné vrátenie za reťaz nevzniká. Príklad Hex → Ember → Chronos tvorí Prekliaty plameň a Časovanú explóziu. Pri štarte so 4 energiami ostane po kartách za 1, 2 a 2 jedna energia.
 5. Útoky viazané na rovnaký cieľ musia zasiahnuť toho istého protivníka. Pre podmienku úplného bloku musí na chráneného hrdinu skutočne prísť kladný zásah a nestratí pri ňom HP. Liečenie má strop maxima HP a nevzkriesi padlých. Pri rovnakej strate HP rozhoduje pozícia v tíme. Prenos štítu v dvoch návrhoch je samostatný efekt. Energia sa nikdy neprenáša.
-6. V prehľade hrdinov sa po prvom úspechu odkryje názov a postup. V boji po zahraní prvej karty zvýrazni dostupné pokračovania a ukáž cenu, návrat energie aj podmienku. Ponechaj samostatné animácie. Výmena základnej karty môže zneprístupniť tri recepty, preto pred výmenou ukáž dotknuté dvojice. Náhradné spúšťače pre odmenové karty sú otvorené.
+6. Počas výberu nezvýrazňuj pokračovanie komba. Hráč si poradie volí sám. Ponechaj samostatné animácie. Výmena základnej karty môže zneprístupniť tri recepty, preto pred výmenou ukáž dotknuté dvojice. Náhradné spúšťače pre odmenové karty sú otvorené.
+
+## Objavovanie kombinácií
+
+**Rozhodnutie B8.5.3a.** Hra nesmie prezradiť nadväzujúcu kartu žiarou, ikonou, zmenou poradia, zvukom ani automatickou výzvou. Zachovaj bežné označenie výberu, ceny, hrateľnosti a cieľa.
+
+**Návrh na posúdenie.** Po potvrdení poslednej karty ukáž pri bojovom výsledku názov komba, zahrané karty a skutočne získanú odmenu. Prvý objav sa zapíše do Knihy kombinácií bez prerušenia boja. Efekt čakajúci na blok potvrď až po zásahu. Počas rozhodovania môže hráč dobrovoľne otvoriť históriu vlastných ťahov a knihu pre svoju trojicu. Kniha má stále poradie, nereaguje na aktuálnu ruku ani energiu. Pri neobjavenej dvojici možno na vyžiadanie ukázať tematickú indíciu, po objavení presný postup. Pri prvom vysvetlení systému ukáž jedno už vykonané kombo v príbehu.
+
+Pri skúške s hráčmi sleduj, či po prvom objave dokážu kombo vedome zopakovať a či ho vedia vynechať, keď je obrana výhodnejšia.
 
 ## Recepty
 

@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.5.3a · Výber kariet
+
+[Objavovanie kombinácií](docs/simulations/b8-campaign/KOMBA.md#objavovanie-kombinácií) bez automatického označenia ďalšej karty. Spätná väzba po zahraní a dobrovoľné nahliadnutie do knihy sú návrhy. Bez zmeny klienta. Záloha `backup/v2-before-b853a-ab658074`.
+
 ## 2027-01-01 · B8.5.3 · Kombinácie hrdinov
 
 Schválené V3 bez prenosu energie a hybridný variant C. [Návrh všetkých 45 dvojíc](docs/simulations/b8-campaign/KOMBA.md) má tri recepty na každú základnú kartu. Dva automatické testy overili pokrytie, ceny a poradie. Nové účinky čakajú na posúdenie a bojové simulácie. Bez nasadenia. Záloha `backup/v2-before-b853-d6ad1673`.

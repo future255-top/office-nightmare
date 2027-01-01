@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.3a · 2027-01-01.** [Objavovanie kombinácií](docs/simulations/b8-campaign/KOMBA.md#objavovanie-kombinácií) bez automatického označenia ďalšej karty. Spätná väzba po zahraní a dobrovoľné nahliadnutie do knihy sú návrhy. Bez zmeny klienta.
+
 **B8.5.3 · 2027-01-01.** Schválené V3 bez prenosu energie a hybridný variant C. [Návrh všetkých 45 dvojíc](docs/simulations/b8-campaign/KOMBA.md) má tri recepty na každú základnú kartu. Dva automatické testy overili pokrytie, ceny a poradie. Nové účinky čakajú na posúdenie a bojové simulácie. Bez nasadenia. Preveriť prekryv bonusov, odmenové karty a objavovanie kombinácií.
 
 **B8.5.2 · 2027-01-01.** [Sedem variantov energie](docs/simulations/b8-campaign/ENERGIA.md) na 963 spoločných vstupoch, 6 741 súbojov a 98 samostatných skúšok dvojíc. Opakovaný výpočet sa zhoduje. V3 následne schválené v B8.5.3. Preveriť dostupnosť komb pre ďalšie zostavy, náročnosť Dashboardu a vplyv šiestich kariet oddelene. B8.5 ostáva otvorená, bez zmeny klienta.
