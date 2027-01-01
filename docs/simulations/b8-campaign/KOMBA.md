@@ -15,9 +15,11 @@ Schválený smer V3 dáva 4 energie na začiatku, 5 od Dashboardu a žiadny pren
 
 **Rozhodnutie B8.5.3a.** Hra nesmie prezradiť nadväzujúcu kartu žiarou, ikonou, zmenou poradia, zvukom ani automatickou výzvou. Zachovaj bežné označenie výberu, ceny, hrateľnosti a cieľa.
 
-**Návrh na posúdenie.** Po potvrdení poslednej karty ukáž pri bojovom výsledku názov komba, zahrané karty a skutočne získanú odmenu. Prvý objav sa zapíše do Knihy kombinácií bez prerušenia boja. Efekt čakajúci na blok potvrď až po zásahu. Počas rozhodovania môže hráč dobrovoľne otvoriť históriu vlastných ťahov a knihu pre svoju trojicu. Kniha má stále poradie, nereaguje na aktuálnu ruku ani energiu. Pri neobjavenej dvojici možno na vyžiadanie ukázať tematickú indíciu, po objavení presný postup. Pri prvom vysvetlení systému ukáž jedno už vykonané kombo v príbehu.
+**Schválené v B8.5.4.** Po potvrdení poslednej karty ukáž pri bojovom výsledku názov komba, zahrané karty a skutočne získanú odmenu. Prvý objav sa zapíše do Knihy kombinácií bez prerušenia boja. Efekt čakajúci na blok potvrď až po zásahu. Počas rozhodovania môže hráč dobrovoľne otvoriť históriu vlastných ťahov a knihu pre svoju trojicu. Kniha má stále poradie, nereaguje na aktuálnu ruku ani energiu. Pri neobjavenej dvojici možno na vyžiadanie ukázať tematickú indíciu, po objavení presný postup. Pri prvom vysvetlení systému ukáž jedno už vykonané kombo v príbehu.
 
 Pri skúške s hráčmi sleduj, či po prvom objave dokážu kombo vedome zopakovať a či ho vedia vynechať, keď je obrana výhodnejšia.
+
+[Tajné trojkombinácie](TAJNE.md) ostávajú do objavenia úplne skryté vrátane indícií.
 
 ## Recepty
 

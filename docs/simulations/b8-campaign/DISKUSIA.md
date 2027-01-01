@@ -10,7 +10,9 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
-**B8.5.3a · 2027-01-01.** [Objavovanie kombinácií](KOMBA.md#objavovanie-kombinácií) bez automatického označenia ďalšej karty. Spätná väzba po zahraní a dobrovoľné nahliadnutie do knihy sú návrhy. Bez zmeny klienta.
+**B8.5.4 · 2027-01-01.** Schválená dobrovoľná kniha, indície pre dvojice, trvalé objavy a spätná väzba až po zahraní. [Desať tajných trojkombinácií](TAJNE.md) sa pred objavom nezobrazuje. Konkrétne návrhy a efekty čakajú na posúdenie a simulácie. Štyri testy štruktúry a cien prešli. Bez nasadenia.
+
+**B8.5.3a · 2027-01-01.** [Objavovanie kombinácií](KOMBA.md#objavovanie-kombinácií) bez automatického označenia ďalšej karty. Spätná väzba po zahraní a dobrovoľné nahliadnutie do knihy schválené v B8.5.4. Bez zmeny klienta.
 
 **B8.5.3 · 2027-01-01.** Schválené V3 bez prenosu energie a hybridný variant C. [Návrh všetkých 45 dvojíc](KOMBA.md) má tri recepty na každú základnú kartu. Dva automatické testy overili pokrytie, ceny a poradie. Nové účinky čakajú na posúdenie a bojové simulácie. Bez nasadenia. Preveriť prekryv bonusov, odmenové karty a objavovanie kombinácií.
 

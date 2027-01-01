@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.4 · Tajné kombinácie
+
+Schválená dobrovoľná kniha, indície pre dvojice, trvalé objavy a spätná väzba až po zahraní. [Desať tajných trojkombinácií](docs/simulations/b8-campaign/TAJNE.md) sa pred objavom nezobrazuje. Konkrétne návrhy a efekty čakajú na posúdenie a simulácie. Štyri testy štruktúry a cien prešli. Bez nasadenia. Záloha `backup/v2-before-b854-1a6bc81e`.
+
 ## 2027-01-01 · B8.5.3a · Výber kariet
 
 [Objavovanie kombinácií](docs/simulations/b8-campaign/KOMBA.md#objavovanie-kombinácií) bez automatického označenia ďalšej karty. Spätná väzba po zahraní a dobrovoľné nahliadnutie do knihy sú návrhy. Bez zmeny klienta. Záloha `backup/v2-before-b853a-ab658074`.
