@@ -5,3 +5,4 @@
 - KS4 · Dobrovoľné rozhovory pri všetkých návštevách · talks.mjs
 - KS5 · Rozhovory dvojíc a trojíc na pozadí · ambient.mjs
 - KS6 · Šesťdesiat interakcií a väzby na Osobný spis · objects.mjs
+- KS7 · Samostatný modul návštev, volieb a obnovy · kitchen.mjs

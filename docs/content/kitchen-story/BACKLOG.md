@@ -5,3 +5,4 @@
 - [x] KS4 · Dobrovoľné rozhovory pri všetkých návštevách
 - [x] KS5 · Rozhovory dvojíc a trojíc na pozadí
 - [x] KS6 · Šesťdesiat interakcií a väzby na Osobný spis
+- [x] KS7 · Samostatný modul návštev, volieb a obnovy
