@@ -1,3 +1,4 @@
+import {corporateChallenges} from './corporate-challenges.mjs'
 import {capture} from './late-evidence.mjs'
 import {hallucinationChallenges, reorderDraw} from './hallucination-challenges.mjs'
 // B6.1 · Offline rules. The ledger lasts a campaign, the trigger a single fight.
@@ -472,13 +473,13 @@ export function resolveMeetingTurn(ledger, battle, model, opening, request, effe
 // B6.1k · Oprava odhadu. Spend one correction at turn end. Moving existing
 // protection does not play a card, change the last actor or trigger a passive.
 const correctionLimit = 4
-function correctionStatus(ledger, {heroes, fragment}, request, battleId = fragment?.battleId) {
+function correctionStatus(ledger, {heroes, fragment}, request, battleId = fragment?.battleId, rule) {
   if (!request || typeof request !== 'object' || Array.isArray(request) ||
     !['campaignId', 'battleId', 'from', 'to', 'turn', 'amount', 'confirmed'].every(k => Object.hasOwn(request, k)) ||
     !['campaignId', 'battleId', 'from', 'to'].every(k =>
       typeof request[k] === 'string' && request[k] && request[k].trim() === request[k]) ||
     !Number.isSafeInteger(request.turn) || request.turn < 1 ||
-    !Number.isSafeInteger(request.amount) || request.amount < 1 || request.amount > correctionLimit ||
+    !Number.isSafeInteger(request.amount) || request.amount < 1 || request.amount > correctionLimit + Number(!!rule) ||
     typeof request.confirmed !== 'boolean') throw new RangeError('Invalid shield correction')
   if (request.campaignId !== ledger.campaignId) return 'foreign-campaign'
   if (fragment?.id !== 'corporate') return 'not-equipped'
@@ -492,6 +493,8 @@ function correctionStatus(ledger, {heroes, fragment}, request, battleId = fragme
   if (!source || !target || source === target) return 'invalid-target'
   if (!heroes.team.every(h => Number.isSafeInteger(h.shield) && h.shield >= 0) ||
       !Number.isSafeInteger(target.shield + amount)) throw new RangeError('Invalid shield total')
+  if (amount > correctionLimit && !(rule === 'reserve' ? source.shield >= 8 :
+      rule === 'bare' ? target.shield === 0 : target.hp * 2 <= target.max)) return 'condition-unmet'
   if (source.shield < amount) return 'insufficient-shield'
   return request.confirmed ? 'confirmed' : 'preview'
 }
@@ -675,7 +678,7 @@ function resolveImpact(heroes, fragments, model, opening, effects = {}, next, st
       weak: opening.weak ?? false, weakPower: effects.weakPower ?? 3, redirect: effects.redirect ?? null
     }
   }
-  if (state && model.hallucination && step.result.strike && (effects.actions || effects.puzzle)) {
+  if (state && (model.hallucination || model.corporate) && step.result.strike && (effects.actions || effects.puzzle)) {
     step.evidence = capture(heroes, opening, effects)
   }
   return {...step, activations}
@@ -695,7 +698,7 @@ function checkedSetup(setup) {
   if (options.length) identity.options = options
   for (const [field, goals] of [['dashboardRule', dashboardChallenges], ['queryRule', queryChallenges],
     ['sasRule', sasChallenges], ['meetingRule', meetingChallenges], ['auditorRule', auditorChallenges],
-    ['hallucinationRule', hallucinationChallenges]]) {
+    ['corporateRule', corporateChallenges], ['hallucinationRule', hallucinationChallenges]]) {
     if (setup[field] === undefined) continue
     const goal = goals.find(g => g.rule === setup[field])
     if (!goal || !options.includes(goal.id)) throw new RangeError('Unavailable fragment rule')
@@ -792,7 +795,7 @@ function checkLoadoutBattle(setup, battle) {
   if (!state || state.campaignId !== campaignId || state.battleId !== battleId || state.keeperTurn !== keeperTurn ||
       state.bossId !== bossId || state.capacity !== capacity ||
       state.dashboardRule !== dashboardRule || state.queryRule !== queryRule || state.sasRule !== sasRule ||
-      state.hallucinationRule !== setup.hallucinationRule || state.meetingRule !== meetingRule || state.auditorRule !== auditorRule ||
+      state.corporateRule !== setup.corporateRule || state.hallucinationRule !== setup.hallucinationRule || state.meetingRule !== meetingRule || state.auditorRule !== auditorRule ||
       !Number.isSafeInteger(state.turn) || state.turn < 1 ||
       state.turn !== heroes?.turn || (opening != null && opening.turn !== state.turn) ||
       ![heroes.energy, heroes.boss, heroes.ward, heroes.charge].every(n => Number.isSafeInteger(n) && n >= 0) ||
@@ -983,7 +986,7 @@ export function resolveLoadoutMeetingTurn(setup, battle, model, opening, request
 export function resolveLoadoutCorrectionTurn(setup, battle, model, opening, request, effects = {}, next = {}) {
   checkLoadoutBattle(setup, battle)
   const fragment = battle.state.fragments.find(f => f.id === 'corporate')
-  const reason = correctionStatus(setup.ledger, {heroes: battle.heroes, fragment}, request, setup.battleId)
+  const reason = correctionStatus(setup.ledger, {heroes: battle.heroes, fragment}, request, setup.battleId, battle.state.corporateRule)
   if (reason !== 'confirmed' && reason !== 'preview') return {reason, step: null}
   const wantsCarry = Object.hasOwn(request, 'key')
   if (wantsCarry) {

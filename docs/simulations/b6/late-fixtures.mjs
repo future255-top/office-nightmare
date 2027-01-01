@@ -74,3 +74,7 @@ export function lateFight(setup, rounds, options = {}) {
   }
   return run.steps
 }
+
+export const finalRounds = () => ['avwd','avd','aud',{keys:'vdwa',target:1},
+  {keys:'vad',target:1},'aud',['!0','w','p'],{keys:'advw',target:2},
+  {keys:'vda',target:2},'aud',{keys:'avwd',target:0},{keys:'avd',target:0}]

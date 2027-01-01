@@ -1,5 +1,9 @@
 # B6 · História zmien
 
+## 1. 1. 2027 · B6.2j · Corporate Nightmare
+
+- Overených 30/30 výziev. Podpis, prerušenie protokolu a obrana dverí sa dajú spojiť v jednom víťazstve.
+
 ## 1. 1. 2027 · B6.2i · Hallucination Engine
 
 - Overených 27/30 výziev. Hráč rozozná jednu aj dve kópie, zmení naučený útok a zaplatí príplatok pred ďalšou kartou.

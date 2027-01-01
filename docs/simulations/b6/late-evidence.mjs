@@ -10,6 +10,7 @@ export function capture(heroes, opening, effects) {
     openingLife: opening.openingLife ?? opening.life, hp: heroes.boss,
     sh: heroes.team.map(h => h.shield), energy: heroes.energy, weak: opening.weak ?? false,
     played: heroes.round.played, actions: effects.actions ?? [], redirect: effects.redirect ?? null,
+    cover: effects.cover ?? null, lastActor: effects.lastActor ?? null,
     weakPower: effects.weakPower ?? 3, puzzle: effects.puzzle ?? null
   })
 }

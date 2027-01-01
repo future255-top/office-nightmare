@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.2j · Corporate Nightmare
+
+[Vstup f301a4d1](https://github.com/future255-top/office-nightmare/commit/f301a4d13a2a85a3dd2df90de74e72c1251cda68) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2j-f301a4d1)
+
+Pri pevnom rozdaní bez fragmentov trval boj 12 ťahov, zvyšné HP sú 25, 19 a 9. Skúšky odlišujú zapamätaného aktéra od presmerovaného cieľa, hranicu 17/18 vrátane horenia, smrteľný tik, odraz cez hranicu fázy a obe voľby pri dverách. Po desiatom fragmente ostáva len režim návratov. Pri návrate možno raz presunúť 1 až 4 body štítu. Voliteľné pracovné pravidlo po prevzatí odmeny povoľuje 5 pri zdroji s 8 bodmi, cieli bez štítu alebo cieli s najviac polovicou HP. Súčet štítov ostáva rovnaký. Spoločný prechod kampane je mimo B6.
+
+Prešlo 6/6 cielených skúšok, 385/385 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA1 · Audit všetkých 30 výziev.
+
 ## 1. 1. 2027 · B6.2i · Hallucination Engine
 
 [Vstup 8d0faa3f](https://github.com/future255-top/office-nightmare/commit/8d0faa3fce510219755581b86d094739b16b3699) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-2i-8d0faa3f)

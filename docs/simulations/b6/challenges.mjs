@@ -1,3 +1,4 @@
+import {corporateChallenges,evaluateCorporate} from './corporate-challenges.mjs'
 // B6.2 · Pure campaign transitions. B7 supplies the ordered, committed B6
 // steps. Persist ledger and challenges together before accepting a new event.
 import {awardFragment, fragmentSlot} from './fragments.mjs'
@@ -23,7 +24,8 @@ const rules = new Map([
   ['sas', {goals: sasChallenges, evaluate: evaluateSas}],
   ['meeting', {goals: meetingChallenges, evaluate: evaluateMeeting}],
   ['auditor', {goals: auditorChallenges, evaluate: evaluateAuditor}],
-  ['hallucination', {goals: hallucinationChallenges, evaluate: evaluateHallucination}]
+  ['hallucination', {goals: hallucinationChallenges, evaluate: evaluateHallucination}],
+  ['corporate', {goals: corporateChallenges, evaluate: evaluateCorporate}]
 ])
 const owners = new Map([...rules].flatMap(([boss, rule]) => rule.goals.map(g => [g.id, boss])))
 const validId = id => typeof id === 'string' && id.length > 0 && id.trim() === id
