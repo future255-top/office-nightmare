@@ -41,3 +41,4 @@
 - [x] MP30 · Firewall až Archivár s opakovaním, obnovou čítania a potvrdeným návratom do C2
 - [x] MP31 · Porovnanie celej obnovy pri 28 výpadkoch, 171 bodoch KS a uprostred reakcie BD18
 - [x] MP32 · Pamäťové poruchy a izolovaná skúška IndexedDB, skutočný Chromium nedostupný
+- [x] MP33 · Bezstratová kompresia histórie a skúška 40 kampaní, 400 návštev a 1080 udalostí
