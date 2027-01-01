@@ -35,3 +35,33 @@ test('Pri ohni, dvojici a cene ulti treba potvrdenie a aktuálny kontext',()=>{
   assert.ok(!assess(null,d,{...r,seq:0}).context.focus)
  }
 })
+import {presence,canSpeak,localReactions} from './presence4.mjs'
+import {cast} from './room.mjs'
+import {roster} from './rescues.mjs'
+import {required} from './campaign.mjs'
+const healthy=()=>Object.fromEntries(cast.map(id=>[id,{down:false,wound:false}]))
+test('Sedem trás, 15 kapitol, zajatie, zranenie a vyradenie každého člena',()=>{
+ for(const first of cast.slice(3))for(let stage=1;stage<=15;stage++){
+  const team=['chronos','aegis',required[stage]??'ember']
+  const health=healthy(),input={first,stage,team,health}
+  const before=presence(input),after=presence({...input,point:'stop'})
+  assert.deepEqual(before.filter(a=>a.free).map(a=>a.id).sort(),roster(first,stage-1).sort())
+  assert.equal(after.filter(a=>a.joined).length,Number(stage<8))
+  assert.equal(before.filter(a=>a.captive).length,Math.max(0,8-stage))
+  for(const id of cast){
+   assert.equal(canSpeak(before,id,'fight'),team.includes(id))
+   const wounded=presence({...input,health:{...health,[id]:{down:false,wound:true}}})
+   assert.equal(wounded.find(a=>a.id===id).wounded,roster(first,stage-1).includes(id))
+   assert.ok(!canSpeak(presence({...input,health:{...health,[id]:{down:true,wound:true}}}),id,'fight'))
+  }
+  if([3,6,9,12].includes(stage))assert.equal(presence({...input,point:'room'}).filter(x=>x.inKitchen).length,Math.min(3+stage,10))
+ }
+})
+test('Rezerva nepozná použitie moci ani súkromný dokument bez dôkazu',()=>{
+ const story={phase:'stop',first:'oracle',stage:10,team:['aegis','ember','aurora'],
+  rescued:roster('oracle',10).slice(3),powersUsed:[9],documents:['DOC-01']}
+ const names=data=>localReactions(story,healthy(),data).map(x=>x.id)
+ assert.ok(!names().includes('R-chronos-power')&&!names().includes('R-chronos-doc'))
+ assert.ok(names({witnesses:{9:['chronos']}}).includes('R-chronos-power'))
+ assert.ok(names({shownPages:[{hero:'chronos',id:'DOC-01'}]}).includes('R-chronos-doc'))
+})
