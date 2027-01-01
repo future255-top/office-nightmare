@@ -38,3 +38,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP32 · Pamäťové poruchy a izolovaná skúška IndexedDB, skutočný Chromium nedostupný
 - [x] MP33 · Bezstratová kompresia histórie a skúška 40 kampaní, 400 návštev a 1080 udalostí
 - [x] MP34 · Prenos troch kampaní s ochranou checkpointov, frontu a starších importov
+- [x] MP35 · Jeden koniec bez dokumentov, neskorší 60. úspech, galéria KS20 a nová kampaň

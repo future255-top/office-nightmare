@@ -470,3 +470,52 @@ test('MP22 · daily and each rush across every round trip',async()=>{
    assert.equal(root.profile.rush.at(-1).wins,size)
  }
 })
+// MP35 uses only the explicitly pinned third sandbox. MP1–24 still run standalone.
+if(process.env.ON_MP3==='1')test('MP35 · KS20 bonus gates with a real profile reducer and synthetic evidence',async()=>{
+ const {available,replay:play}=await import('./.inputs/mp3/docs/content/kitchen-story/bonuses.mjs')
+ const {S}=await import('./fixture3.mjs')
+ const {series:campaigns,replay:drive}=await import('./routes3.mjs')
+ const run=campaigns().next().value
+ const a=drive(run),b=drive(run,{preview:true})
+ assert.deepEqual(a.profile,b.profile)
+ assert.equal(a.story.credits,true)
+ assert.equal(b.story.decision,null)
+ assert.deepEqual(a.profile.documents,[])
+ assert.equal(a.profile.log.filter(x=>x.type==='ending').length,1)
+ const raw=S.saveStory(b.story),before=exportProfile(b.profile)
+ const gallery=S.gallery(raw)
+ assert.equal(gallery.filter(x=>x.id==='END-6').length,1)
+ assert.deepEqual(S.gallery(raw),gallery)
+ assert.equal(exportProfile(b.profile),before)
+ assert.deepEqual(S.endingEvents(S.restoreStory(raw),1),[])
+ assert.equal(commit(b.profile,b.ending).duplicate,true)
+ const p=finished()
+ assert.ok(p.credits)
+ assert.throws(()=>play(p,'ORIGIN'))
+ let late=p
+ for(const d of documents){
+   assert.throws(()=>play(late,'ORIGIN'))
+   late=send(late,event('document',{mode:'menu',source:'archive',doc:d.id}))
+ }
+ assert.equal(play(late,'ORIGIN').id,'ORIGIN')
+ assert.throws(()=>play(late,'RWD-60'))
+ const evidence=completeFixture().log
+ let profile=createProfile()
+ for(const e of evidence.slice(0,-1))profile=send(profile,e)
+ assert.ok(profile.credits&&profile.achievements.length===59)
+ assert.throws(()=>play(profile,'RWD-60'))
+ const last=commit(profile,evidence.at(-1))
+ assert.deepEqual(last.scenes,['RWD-60'])
+ const full=last.profile
+ assert.equal(full.achievements.length,60)
+ const saved=exportProfile(full)
+ assert.deepEqual(available(full).map(x=>x.id).sort(),['ORIGIN','RWD-15','RWD-30','RWD-60'])
+ for(const clip of available(full))assert.deepEqual(play(full,clip.id),play(full,clip.id))
+ assert.equal(exportProfile(full),saved)
+ const next=send(full,event('start',{slot:1,run:'additional',difficulty:'Home Office'}))
+ assert.deepEqual(next.rewards,full.rewards)
+ assert.deepEqual(next.documents,full.documents)
+ assert.equal(next.runs.at(-1).stage,0)
+ assert.equal(S.current(S.startStory('additional','volt')).stage,1)
+ assert.deepEqual(importProfile(exportProfile(next)),next)
+})
