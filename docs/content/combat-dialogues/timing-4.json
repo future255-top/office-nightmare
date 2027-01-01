@@ -1,0 +1,140 @@
+{
+ "bd18": {
+  "all": {
+   "n": 518,
+   "boss": 1438,
+   "hero": 820,
+   "pair": 0,
+   "both": 286,
+   "secondHalf": 508,
+   "gap": 1057,
+   "maxGap": 18,
+   "tail": 754
+  },
+  "normal": {
+   "n": 258,
+   "boss": 820,
+   "hero": 419,
+   "pair": 0,
+   "both": 214,
+   "secondHalf": 258,
+   "gap": 417,
+   "maxGap": 4,
+   "tail": 242
+  },
+  "short": {
+   "n": 204,
+   "boss": 394,
+   "hero": 289,
+   "pair": 0,
+   "both": 16,
+   "secondHalf": 204,
+   "gap": 206,
+   "maxGap": 2,
+   "tail": 120
+  },
+  "long": {
+   "n": 56,
+   "boss": 224,
+   "hero": 112,
+   "pair": 0,
+   "both": 56,
+   "secondHalf": 46,
+   "gap": 434,
+   "maxGap": 18,
+   "tail": 392
+  }
+ },
+ "adaptive": {
+  "all": {
+   "n": 518,
+   "boss": 1303,
+   "hero": 873,
+   "pair": 0,
+   "both": 240,
+   "secondHalf": 516,
+   "gap": 1085,
+   "maxGap": 18,
+   "tail": 413
+  },
+  "normal": {
+   "n": 258,
+   "boss": 698,
+   "hero": 468,
+   "pair": 0,
+   "both": 164,
+   "secondHalf": 257,
+   "gap": 505,
+   "maxGap": 6,
+   "tail": 204
+  },
+  "short": {
+   "n": 204,
+   "boss": 382,
+   "hero": 293,
+   "pair": 0,
+   "both": 20,
+   "secondHalf": 203,
+   "gap": 215,
+   "maxGap": 3,
+   "tail": 129
+  },
+  "long": {
+   "n": 56,
+   "boss": 223,
+   "hero": 112,
+   "pair": 0,
+   "both": 56,
+   "secondHalf": 56,
+   "gap": 365,
+   "maxGap": 18,
+   "tail": 80
+  }
+ },
+ "salient": {
+  "all": {
+   "n": 518,
+   "boss": 1696,
+   "hero": 599,
+   "pair": 15,
+   "both": 379,
+   "secondHalf": 518,
+   "gap": 1074,
+   "maxGap": 20,
+   "tail": 434
+  },
+  "normal": {
+   "n": 258,
+   "boss": 892,
+   "hero": 346,
+   "pair": 4,
+   "both": 232,
+   "secondHalf": 258,
+   "gap": 468,
+   "maxGap": 5,
+   "tail": 234
+  },
+  "short": {
+   "n": 204,
+   "boss": 580,
+   "hero": 141,
+   "pair": 8,
+   "both": 91,
+   "secondHalf": 204,
+   "gap": 208,
+   "maxGap": 2,
+   "tail": 118
+  },
+  "long": {
+   "n": 56,
+   "boss": 224,
+   "hero": 112,
+   "pair": 3,
+   "both": 56,
+   "secondHalf": 56,
+   "gap": 398,
+   "maxGap": 20,
+   "tail": 82
+  }
+ }
+}

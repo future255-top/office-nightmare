@@ -32,3 +32,4 @@
 - **BD30** Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
 - **BD31** Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.
 - **BD32** Zhodných 518 párov klientských pokusov na troch obťažnostiach. 15 460 akcií na stranu.
+- **BD33** Tri politiky nad tými istými klientskými akciami. Nový režim splnil oba ciele v 232 z 258 bežných pokusov.

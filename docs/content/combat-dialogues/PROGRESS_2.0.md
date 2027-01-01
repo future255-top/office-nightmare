@@ -32,3 +32,4 @@
 - **BD30** [Vstup](https://github.com/future255-top/office-nightmare/commit/3e47353d673adac900126a2bd5fc2f657616993c) · Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
 - **BD31** [Vstup](https://github.com/future255-top/office-nightmare/commit/64b6396aa0ac91f31d4c256703f50d5f6c4facba) · Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.
 - **BD32** [Vstup](https://github.com/future255-top/office-nightmare/commit/37163a8fc4e069b7179d653de4a8e7b6fb89c958) · Zhodných 518 párov klientských pokusov na troch obťažnostiach. 15 460 akcií na stranu.
+- **BD33** [Vstup](https://github.com/future255-top/office-nightmare/commit/9cf3dbbf0e19dab5d0feffce7edb8a26a241258d) · Tri politiky nad tými istými klientskými akciami. Nový režim splnil oba ciele v 232 z 258 bežných pokusov.

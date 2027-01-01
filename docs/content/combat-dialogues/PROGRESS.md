@@ -32,3 +32,4 @@
 - **BD30** Mapa potvrdených stavov klienta D5 · 13 úspešných testov.
 - **BD31** Adaptér potvrdených krokov klienta · 14 úspešných testov.
 - **BD32** Párované súboje Hydry a Keepera · 4 úspešných testov.
+- **BD33** Časovanie podľa významu potvrdenej udalosti · 10 úspešných testov.

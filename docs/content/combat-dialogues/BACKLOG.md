@@ -32,3 +32,4 @@
 - [x] **BD30** Mapa potvrdených stavov klienta D5
 - [x] **BD31** Adaptér potvrdených krokov klienta
 - [x] **BD32** Párované súboje Hydry a Keepera
+- [x] **BD33** Časovanie podľa významu potvrdenej udalosti

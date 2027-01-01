@@ -9,7 +9,7 @@ import {storyLines} from './story.mjs'
 import {pairLines} from './pairs.mjs'
 import {architectLines} from './architect.mjs'
 
-import {strategies,windowFor,experiments,reservedTiming,banterBoost} from './timing.mjs'
+import {strategies,windowFor,schedules,reservedTiming,banterBoost} from './timing.mjs'
 const VERSION='bd-sk-2'
 function freeze(x){
  if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}
@@ -171,7 +171,7 @@ export function startDialogue(options,history=[]){
  check(['story','free'].includes(mode)&&typeof tutorial==='boolean')
  check(Array.isArray(history)&&history.length<=memoryMax&&unique(history)&&history.every(x=>byId.has(x)))
  const config={boss,party:[...party],seed,attempt,mode,tutorial,battleId}
- if(options.timing!==undefined){check(strategies.includes(options.timing)||experiments.includes(options.timing));config.timing=options.timing}
+ if(options.timing!==undefined){check(strategies.includes(options.timing)||schedules.includes(options.timing));config.timing=options.timing}
  if(options.recall===true)config.recall=true
  const initial=[...history]
  let s={phase:1,turn:0,seq:0,last:-2,bossCount:0,heroCount:0,alive:[...party],spoken:[],used:[],
