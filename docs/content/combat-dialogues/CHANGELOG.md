@@ -26,3 +26,4 @@
 - **BD24** Kontrola 50 130 posledných avíz bez rozdielu síl. Filter obranných slučiek po doplnení obnovy zachytil aj Elixir 50003 pri limite a pri 193 ťahoch.
 - **BD25** Porovnanie D5 a troch úprav na 1 680 vstupoch, spolu 6 720 izolovaných súbojov.
 - **BD26** Voliteľný adaptér overuje všetkých 30 receptov a zachováva pôvodné ID replík. Kontrola BD18 zopakovala 384 rámcov a 144 obnovení.
+- **BD27** Porovnanie BD18, rozšírenej rezervy a troch časovaní na 5 817 pároch. Adaptívny režim mal 61 rozhovorov v 4 414 bežných pokusoch.

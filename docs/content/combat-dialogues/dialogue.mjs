@@ -9,7 +9,7 @@ import {storyLines} from './story.mjs'
 import {pairLines} from './pairs.mjs'
 import {architectLines} from './architect.mjs'
 
-import {strategies,windowFor} from './timing.mjs'
+import {strategies,windowFor,experiments,reservedTiming,banterBoost} from './timing.mjs'
 const VERSION='bd-sk-2'
 function freeze(x){
  if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}
@@ -143,7 +143,7 @@ function select(ctx,events){
    const pair=pick('pair')
    const relation=relationships.find(x=>x.combo===pair?.combo)
    if(pair&&(!ctx.timing?index(key+'pair',5)===0:
-     allowPair(ctx,events,pair)&&index(key+'pair',10)<relation.humour))offer(ctx.timing==='reserve'?90:rank+1,pair)
+     allowPair(ctx,events,pair)&&index(key+'pair',10)<relation.humour+banterBoost(ctx.timing)))offer(reservedTiming(ctx.timing)?90:rank+1,pair)
   }
   let b,h
   if(bossLeft){
@@ -155,7 +155,7 @@ function select(ctx,events){
   }
   if(heroLeft)h=pick('hero')
   // The hero who actually landed this hit may answer the boss's reaction.
-  if(ctx.timing==='reserve'&&b&&!h&&heroLeft&&!heroCount&&turn>=3&&['heavy','firstHit'].includes(e.type)){
+  if(reservedTiming(ctx.timing)&&b&&!h&&heroLeft&&!heroCount&&turn>=3&&['heavy','firstHit'].includes(e.type)){
    const hit=events.find(t=>t.type==='hit'&&t.actor===e.actor&&t.amount===e.amount)
    if(hit&&!used.includes('hit'))h=choose(byEvent.get('hit').filter(x=>eligible(x,hit,ctx)),memory,key+'reply')
   }
@@ -171,7 +171,7 @@ export function startDialogue(options,history=[]){
  check(['story','free'].includes(mode)&&typeof tutorial==='boolean')
  check(Array.isArray(history)&&history.length<=memoryMax&&unique(history)&&history.every(x=>byId.has(x)))
  const config={boss,party:[...party],seed,attempt,mode,tutorial,battleId}
- if(options.timing!==undefined){check(strategies.includes(options.timing));config.timing=options.timing}
+ if(options.timing!==undefined){check(strategies.includes(options.timing)||experiments.includes(options.timing));config.timing=options.timing}
  if(options.recall===true)config.recall=true
  const initial=[...history]
  let s={phase:1,turn:0,seq:0,last:-2,bossCount:0,heroCount:0,alive:[...party],spoken:[],used:[],
@@ -191,7 +191,7 @@ export function startDialogue(options,history=[]){
   const changed=phase>s.phase
   const active=outcome==='active'
   const allowed=active?events.filter(e=>e.type!=='defeated'):outcome==='win'?[{type:'defeated'},...events.filter(e=>e.type==='narrow')]:[]
-  const ctx={...config,...s,turn,phase,alive,changed,fallen:s.alive.filter(id=>!alive.includes(id))}
+  const ctx={...config,...s,turn,phase,alive,changed,ratio:f.ratio,fallen:s.alive.filter(id=>!alive.includes(id))}
   const window=blocked?null:config.timing?windowFor(ctx,allowed):turn-s.last>=2?allowed:null
   const choice=window?select(ctx,window):null
   const next={...s,turn,phase,seq,alive:[...alive],ended:!active}

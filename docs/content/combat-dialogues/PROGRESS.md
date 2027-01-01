@@ -26,3 +26,4 @@
 - **BD24** Rizikové bojové situácie · 2 úspešných testov.
 - **BD25** Osem štýlov a tri intenzity reakcie · 2 úspešných testov.
 - **BD26** Potvrdené mechaniky a odmenové dvojice · 22 úspešných testov.
+- **BD27** Rozostupy hlasov a ticho v dlhom súboji · 16 úspešných testov.
