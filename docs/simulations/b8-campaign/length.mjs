@@ -29,7 +29,7 @@ for(const id of names){
 }
 const opening=cards.filter(c=>c.kind==='base').map(c=>({id:c.id,tier:'I'}))
 const rank=['aegis','ember','chronos','elixir','aurora','volt','nox','oracle','hex','nexus']
-function order(p,rotate,attempt){
+export function order(p,rotate,attempt){
  const available=rank.filter(id=>p.hp[id]&&!p.hp[id].down)
  const candidates=available.length>=3?available:available.concat(rank.filter(id=>p.hp[id]?.down))
  if(rotate&&attempt===0){
@@ -42,7 +42,7 @@ function order(p,rotate,attempt){
  }
  return candidates.slice(0,3)
 }
-function reward(p,team){
+export function reward(p,team){
  const book={mode:'choice',campaignNo:1,points:0,credits:[],wins:[{boss:p.rows.findLast(r=>r.win).stage,
   offers:true,participants:p.last}],slots:p.slots}
  const options=[]
@@ -70,8 +70,8 @@ export function initial(p,id,team,slots){
  return m.init({board,deck,battle:{team,boss:id},max:team.map(x=>maxHp[x])})
 }
 const pairs=recipes.filter(r=>r.id<=45).map(r=>r.keys)
-function play(s,id,style){
- const m=bosses[id],used=new Set(),seen=new Set()
+export function play(s,id,style,m=bosses[id]){
+ const used=new Set(),seen=new Set()
  let actions=0,turns=0,refunds=0,paid=0
  while(s.outcome==='active'){
   if(actions>=1024||s.heroes.turn>120)return {id,turns,actions,win:false,stalled:true,life:s.heroes.team.map(t=>t.hp),used:[...used],refunds}
@@ -117,7 +117,7 @@ function advance(p,id,stage,rotate){
  }
  return false
 }
-function prefix(seed,rescue){
+export function prefix(seed,rescue){
  const {log,fights}=throughKeeper(seed,rescue,'average',{control:true})
  const rows=fights.map((r,i)=>({stage:i?2:1,id:i?2:1,team:i?r.record.entry.team:['aegis','chronos','ember'],
   win:r.outcome==='win',life:r.life,turns:r.turns,actions:r.record.moves.length,used:r.record.moves.map(m=>m[0])}))

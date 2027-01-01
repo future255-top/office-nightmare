@@ -10,6 +10,14 @@ Schválený variant C spája taktické plánovanie s dynamickým tempom. Zosilni
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.9 · 2027-01-01.** Schválený Firewall Guardian C má v simulátore tri avizované protokoly a dve fázy. [Porovnanie prvých pokusov](firewall.json) dalo 94 výhier zo 140 oproti 88, medián ostal 8 ťahov. Osem testov prešlo. Ďalšia diskusia sa týka Archivára. Bez zmeny klienta.
+
+Pri 158 HP sa do začiatku každého ťahu náhodne vyberie ochrana (8 štítu), útok (+3) alebo obnova (až 8 HP). Pri plnom zdraví sa obnova neponúka. Ak boss od začiatku ťahu stratí aspoň 12 HP vrátane horenia pred úderom, obnova sa zruší. Protiútok po zásahu sa do prahu neráta. Pri začiatku ťahu pod 79 HP nastúpi trvalá druhá fáza (11 štítu, útok +5, zákaz opakovania). Štít sa nesčítava. V tejto skúške boss aj počas obnovy vykonáva základný útok.
+
+Desať semien a sedem záchran, vždy dva spôsoby výberu zostavy. Pri striedaní vyhralo 63/70 tímov oproti 60/70, pri pevnej priorite 31/70 oproti 28/70. Výsledky sú závislé od pravidiel botov. Najdlhší pokus trval 46 ťahov. Ochrana sa objavila pri 434 ukončeniach ťahu, útok pri 390 a obnova pri 343. Obnova sa prerušila 295-krát. Oznámenie treba pri hre s človekom preveriť. Predchádzajúca štúdia dĺžky ostáva pri pôvodnom modeli. Spustenie z koreňa cez `B4_MODELS=docs/simulations/b4/v21 node docs/simulations/b8-campaign/firewall.mjs`.
+
+Archivár je zatiaľ pracovný model. Zamknutie dvoch kariet sa prejaví iba pri ich opätovnom dobratí v ďalšom ťahu. Preveriť možnosť ovplyvniť výber aj poistku pre poslednú hrateľnú kartu.
+
 **B8.5.8 · 2027-01-01.** Schválený cieľ 15 bossov a 4 až 6 hodín. [Porovnanie 10, 12 a 15 bossov](DLZKA.md) má 420 modelových trás a 94 spoločných dokončení bez limitu. Pri minúte na ťah vychádza medián 15-bossovej kampane na 5 hodín. Ide o odhad. Preveriť dlhé súboje KPI a Architekta a zmerať tempo na telefóne. Klient bez zmeny. Prerokovať postupne Firewall, Archivára, KPI, Replikátora a Administrátora.
 
 **B8.5.7 · Koľko času ostáva na skúšanie zostáv**

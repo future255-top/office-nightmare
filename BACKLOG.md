@@ -282,6 +282,8 @@ Pre prípadné overenie v [B9](#b9) zachovať [návrhy z Hydry](docs/BALANS_2.0.
 
 V B9 porovnať pôvodné správanie a postupne rastúci tlak bossa na rovnakých rozdaniach. Sledovať dĺžku bojov, prežitie, rozdiely medzi štýlmi a potrebu opakovania. Konkrétny spúšťač a sila tlaku zostávajú otvorené. Test ešte neprebehol.
 
+**B8.5.9 · 2027-01-01.** Schválený Firewall Guardian C má v simulátore tri avizované protokoly a dve fázy. [Porovnanie prvých pokusov](docs/simulations/b8-campaign/firewall.json) dalo 94 výhier zo 140 oproti 88, medián ostal 8 ťahov. Osem testov prešlo. Ďalšia diskusia sa týka Archivára. Bez zmeny klienta.
+
 **B8.5.8 · 2027-01-01.** Schválený cieľ 15 bossov a 4 až 6 hodín. [Porovnanie 10, 12 a 15 bossov](docs/simulations/b8-campaign/DLZKA.md) má 420 modelových trás a 94 spoločných dokončení bez limitu. Pri minúte na ťah vychádza medián 15-bossovej kampane na 5 hodín. Ide o odhad. Preveriť dlhé súboje KPI a Architekta a zmerať tempo na telefóne. Klient bez zmeny. Prerokovať postupne Firewall, Archivára, KPI, Replikátora a Administrátora.
 
 **B8.5.7 · 2027-01-01.** [Dĺžka kampane](docs/simulations/b8-campaign/DISKUSIA.md) bola predmetom rozhodnutia B8.5.8. Overený počet príležitostí na skúšanie zostáv a odmien pri 10, 12 a 15 bossoch. Bez zmeny kampane. Zvolená je hlavná kampaň s 15 bossmi.

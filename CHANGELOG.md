@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · B8.5.9 · Firewall Guardian
+
+Schválený Firewall Guardian C má v simulátore tri avizované protokoly a dve fázy. [Porovnanie prvých pokusov](docs/simulations/b8-campaign/firewall.json) dalo 94 výhier zo 140 oproti 88, medián ostal 8 ťahov. Osem testov prešlo. Ďalšia diskusia sa týka Archivára. Bez zmeny klienta. Záloha `backup/v2-before-b859-539cf0db`.
+
 ## 2027-01-01 · B8.5.8 · Pätnásť bossov
 
 Schválený cieľ 15 bossov a 4 až 6 hodín. [Porovnanie 10, 12 a 15 bossov](docs/simulations/b8-campaign/DLZKA.md) má 420 modelových trás a 94 spoločných dokončení bez limitu. Pri minúte na ťah vychádza medián 15-bossovej kampane na 5 hodín. Ide o odhad. Preveriť dlhé súboje KPI a Architekta a zmerať tempo na telefóne. Klient bez zmeny. Záloha `backup/v2-before-b858-10e80608`.
