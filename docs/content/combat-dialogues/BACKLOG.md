@@ -7,3 +7,4 @@
 - [x] **BD5** Príbehové výmeny
 - [x] **BD6** Architekt
 - [x] **BD7** Výber dialógov
+- [x] **BD8** Automatické overenie

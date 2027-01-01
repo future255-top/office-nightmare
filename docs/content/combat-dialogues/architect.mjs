@@ -3,7 +3,7 @@ export const architectLines=[]
 function phaseLines(phase,events,source){
  rows(source,events.length,3).forEach((group,i)=>group.forEach((text,j)=>{
   const event=events[i]
-  architectLines.push(line('a.'+phase+'.'+event+'.'+(j+1),'architect','architect',event,phase,['architect'],[text]))
+  architectLines.push(line('a.'+phase+'.'+event+'.'+(j+1),'architect','architect',event,phase,['architect'],[text],['mechanic','denied'].includes(event)?{mechanic:'prediction'}:{}))
  }))
 }
 phaseLines(1,['open','forecast','mechanic','denied','retry'],`
