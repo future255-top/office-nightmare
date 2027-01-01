@@ -20,3 +20,4 @@
 - [x] KS19 · Redakcia, prístupné dôkazy a rozsah čítania
 - [x] KS20 · Riadenie príbehu, regresie a odovzdanie kampane
 - [x] KS21 · Mapa učenia a miesta s vysokou záťažou
+- [x] KS22 · Kontextový úvod s Hydrou
