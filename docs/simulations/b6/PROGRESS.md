@@ -8,6 +8,12 @@
 - Zachovať kvalitu aj pri úspore času a tokenov. Pred zásahom overiť zálohu vstupného SHA na GitHube. Aktualizovať štyri miestne dokumenty. Pred zápisom overiť SHA a rozsah zmien, vytvoriť jeden commit a posunúť iba `b6-fragments` s očakávaným SHA a `force: false`. Na GitHube skontrolovať výsledok.
 - Výsledky komunikovať stručne. Oddeliť overené správanie od pracovných návrhov a pripojiť odkaz na commit, testy, otvorené otázky a ďalší krok.
 
+## 1. 1. 2027 · B6.QA3 · Odolnosť ukladania
+
+Izolovaný denník B6 kontroluje identitu, poradie a obnovenie z posledného platného záznamu. Odmieta aj duplicitné hlásenie aktivácie.
+
+Prešlo 7/7 cielených skúšok, 410/410 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA4 · Dávkové skúšky.
+
 ## 1. 1. 2027 · B6.QA2 · Kombinácie fragmentov
 
 Overených 176 zostáv s odmenami, z toho 130 pred finále a 46 ďalších iba pri návrate. B6 odmieta nebezpečné súčty štítov.

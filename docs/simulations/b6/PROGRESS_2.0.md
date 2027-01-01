@@ -1,5 +1,13 @@
 # B6 · Rozhranie simulátora a overenie
 
+## 1. 1. 2027 · B6.QA3 · Odolnosť ukladania
+
+[Vstup cfd960fa](https://github.com/future255-top/office-nightmare/commit/cfd960fa9ba6733b55486e77c23fcfcca556f55d) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa3-cfd960fa)
+
+openJournal vytvorí prázdny stav so samostatným ID. commitJournal vyžaduje presnú revíziu pri začatí, zrušení, potvrdení a prevzatí. restoreJournal preverí celý známy začiatok histórie a prehrá udalosti bez vydávania odmien. Pri poškodení vráti pôvodný stav. Prešiel aj návrat s finálnym fragmentom po desiatich víťazstvách a oddelená nová hra. Denník je skúšobný model, vyžaduje dôveryhodné kroky a uloženú aktuálnu revíziu. Bez nej sa stará, vnútorne platná kópia nedá odhaliť. Spoločný zápis zostáva hlavnému agentovi.
+
+Prešlo 7/7 cielených skúšok, 410/410 testov B6, 305/305 testov B1 až B4 s profilmi v21 a tri kontroly kampane. Ďalej B6.QA4 · Dávkové skúšky.
+
 ## 1. 1. 2027 · B6.QA2 · Kombinácie fragmentov
 
 [Vstup ab9e78db](https://github.com/future255-top/office-nightmare/commit/ab9e78db440f44afed9638186848ea9c66b8c2c4) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/b6-before-b6-qa2-ab9e78db)

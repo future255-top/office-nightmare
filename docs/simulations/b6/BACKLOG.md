@@ -34,4 +34,5 @@
 - [x] **B6.2j · Corporate Nightmare** Overených 30/30 výziev. Podpis, prerušenie protokolu a obrana dverí sa dajú spojiť v jednom víťazstve.
 - [x] **B6.QA1 · Audit všetkých 30 výziev** [Tabuľka výziev](VYZVY.md) obsahuje 30 overených podmienok, pracovné odmeny aj riziká.
 - [x] **B6.QA2 · Kombinácie fragmentov** Overených 176 zostáv s odmenami, z toho 130 pred finále a 46 ďalších iba pri návrate. B6 odmieta nebezpečné súčty štítov.
-- [ ] **B6.QA3 · Odolnosť ukladania**
+- [x] **B6.QA3 · Odolnosť ukladania** Izolovaný denník B6 kontroluje identitu, poradie a obnovenie z posledného platného záznamu. Odmieta aj duplicitné hlásenie aktivácie.
+- [ ] **B6.QA4 · Dávkové skúšky**

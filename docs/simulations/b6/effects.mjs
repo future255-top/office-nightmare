@@ -686,7 +686,7 @@ function resolveImpact(heroes, fragments, model, opening, effects = {}, next, st
 
 // B6.1m–u · The confirmed loadout and a unique attempt ID live outside the
 // battle save. restoreLoadout restricts Corporate to owned challenge returns.
-function checkedSetup(setup) {
+export function checkedSetup(setup) {
   const {campaignId, capacity, selected} = restoreLoadout(setup, setup?.loadout)
   const {battleId, encounter} = setup
   if (typeof battleId !== 'string' || !battleId || battleId !== battleId.trim() ||
@@ -819,7 +819,7 @@ function checkLoadoutBattle(setup, battle) {
     }
   }
   // Reports may be omitted on restore, but cannot contradict the saved triggers.
-  if (!Array.isArray(activations) || activations.some(event =>
+  if (!Array.isArray(activations) || new Set(activations.map(e => e?.id)).size !== activations.length || activations.some(event =>
     !Number.isSafeInteger(event?.turn) ||
     !state.fragments.some(f => f.id === event.id && f.triggeredAt === event.turn))) {
     throw new RangeError('Conflicting loadout activation')
