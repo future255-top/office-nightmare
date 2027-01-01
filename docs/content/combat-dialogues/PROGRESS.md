@@ -20,3 +20,4 @@
 - **BD18** Odovzdanie živých dialógov · 34 testov prešlo.
 - **BD19** Mapa správania D5 · 35 úspešných testov.
 - **BD20** Predvídateľnosť útokov · 2 úspešných testov.
+- **BD21** Štyri úrovne a skryté údaje · 2 úspešných testov.

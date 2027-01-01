@@ -1,0 +1,8 @@
+# BD21 · Prístup k údajom
+
+`B4_MODELS="$ROOT/docs/simulations/b4/v21" node visibility.mjs "$ROOT"` spustí samostatnú kontrolu v Node 24 nad kópiou `ff5d6e79`. Štyri kampane vrátili [zoznam polí podľa modelov](visibility.json) pre 625 výberov akcie, 625 volaní výberu cieľa a 22 823 prepočtov osobnosti vrátane kandidátov hráča. Kandidáti nevstupujú do frekvencií útokov ani dialógov.
+
+- V kampani sa overí skutočne odovzdaná úroveň každého bossa. Na zhodnom vstupe úroveň 1 nepoužije presmerovanie. Úroveň 2 reaguje na blok, ignoruje pokračovanie. Úrovne 3 a 4 majú rovnaký krátky dosah a prestávku. Rozdiel štvrtej úrovne je v úvodnom texte.
+- Proxy sleduje čítania v `personality.begin`, `personality.change` a `aim`. Zakazuje ruku, balík, odhodené karty, budúci ťah, RNG, seed v stave hráča a názov jeho stratégie. Úmyselné negatívne sondy musia vyvolať výnimku. Nezistili sme takéto čítanie. Hod aktuálneho výberu a seed vlastnej osobnosti sú povolené. Zdieľaný seed nevylučuje koreláciu s rozdaním.
+- Sledujeme hranicu rozhodovania, nie všetky dáta potrebné na výpočet boja. Základný zámer vzniká pred proxy. Inbox používa odkryté údaje zo začiatku ťahu, Hallucination overuje vyriešenú úlohu, Replikátor zahral už známu vzorku. Efekty kariet, príprava pomoci a automat hráča pracujú s inými vstupmi. Pomoc D vyberá vybavenú kartu pred výmenou do ruky. Voľby posledného protokolu vykonáva osobitná slučka. Z testu nemožno odvodiť dôkaz pre neprejdené vetvy alebo klienta.
+- Kontrola zdroja ukazuje jednorazovú voľbu pri avíze, prepočet sily po viditeľných zmenách a nové lokálne premenné pri novom boji. Nenašli sme optimalizáciu celej cesty bossom ani trvalý profil.
