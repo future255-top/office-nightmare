@@ -38,3 +38,41 @@ export function position({i=1,team=starters,seed,beam=false,turn=1,boss,filter=8
  const m=dashboardRules(difficulty,seed)
  return {s:m.announce(base),m,seed,difficulty,base}
 }
+
+import {engine} from '../../docs/simulations/b8-campaign/synergy.mjs'
+import {decision} from '../../docs/simulations/b8-campaign/play.mjs'
+import {fightSeed} from '../live/opening-tactics.mjs'
+import {thirdWin} from './inbox-fixtures.mjs'
+import * as p from './path.mjs'
+export function arrive(i,first){
+ const {db,won}=thirdWin(i,first)
+ const room=p.commitKitchen(db,won,['enter'])
+ const locked=p.confirmDashboard(db,room)
+ return {db,room,locked,...p.dashboardEntry(locked),seed:fightSeed(47,4),difficulty:locked.difficulty}
+}
+
+// The public simulation policy orders moves only. No action exposes a
+// future hand and the campaign must validate the entire resulting line.
+export function simulateDashboard({battle,seed,difficulty,aid='none'},focus=true,style='average'){
+ const m={...dashboardRules(difficulty,seed),special:()=>[]}
+ const e=engine(4,'C',5,2,m,null,true)
+ let s=battle
+ const line=[],history=[],resolved=[]
+ let redirects=0
+ while(s.outcome==='active'&&line.length<1024&&s.heroes.turn<=120){
+  const p=m.intent(s)
+  if(history.length<s.heroes.turn){
+   history.push(p.name)
+   redirects+=Number(s.tactics.redirected)
+  }
+  const legal=m.moves(s)
+  const move=decision(m,s,style,focus&&p.playerTargets.length>1?legal.filter(x=>x[1]!=='boss'):legal)
+  line.push(move)
+  const step=e.play(s,move)
+  if(step.result?.strike)resolved.push(step.result.strike.name)
+  if(step.result&&aid==='energy'&&s.heroes.turn===1&&step.state.outcome==='active')
+   step.state.opening.e=++step.state.heroes.energy
+  s=m.advance(s,step).state
+ }
+ return {s,line,history,resolved,redirects,count:e.count}
+}

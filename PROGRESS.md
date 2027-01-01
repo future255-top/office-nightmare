@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.8c · Celý súboj a porovnanie s D5
+
+[Dashboard Colossus](docs/B11_DASHBOARD.md) · 160 priebehov sa zhodlo so simulátorom. Automat vyhral 29/80 s voľným výberom cieľa a 72/80 s prednosťou kryštálov. Prešlo 21 súvisiacich testov Dashboardu a Inboxu. Záloha `backup/v2-before-b118c-3908e587`.
+
 ## 2027-01-01 · B11.8b · Cielenie a odpovede Dashboard Colossa
 
 [Ciele a kryštály](docs/B11_DASHBOARD.md) · 40 kariet, 10 ulti a obidve fázy v riadených stavoch na troch zmluvách. Prešlo 17 testov Dashboardu, 300 regresií simulátora aj kontrola závislostí. Záloha `backup/v2-before-b118b-ad073e28`.
