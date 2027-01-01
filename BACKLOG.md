@@ -361,6 +361,10 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 **[Kontrola modelu](docs/BALANS_2.0.md#overovanie)**
 
+[Kontrola B10](docs/simulations/b8-campaign/B10.md) · 335/336 bez zásahu limitu, medián 265,25 min pri 75 s na ťah. Opakovaná séria zhodná. Hráčske meranie a potvrdenie pred Q1.0 zostávajú otvorené. Záloha `backup/v2-before-b10-73500bd4`. Klient bez zmeny.
+
+- [ ] **B10.1a** Preveriť dlhé obranné súboje Elixir (50003), rozdiely zostáv pri posledných troch bossoch a výkyv Keepera oproti Inboxu. Bez automatického ukončenia súboja hráča.
+
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 
 ## Kvalita prvých dvoch kapitol
