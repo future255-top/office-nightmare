@@ -116,3 +116,35 @@ test('MP6 · all challenge predicates with synthetic observations',()=>{
  assert.ok(!judge(all,'CH-27',setup,result(setup)).success)
  assert.ok(!judge(all,'CH-30',setup,result(setup)).success)
 })
+import {series,startRush,settleRush,replayRush,resumeRush} from './rush.mjs'
+function rushLog(size,fail=false){
+ let log=startRush(all,'runA',size,setup)
+ for(let i=0;i<size;i++){
+   const {next:s}=replayRush(all,log)
+   const r={...result(s),start:s.start,hp:[...s.start]}
+   if(!i)r.hp=[0,25,20]
+   if(fail)r.outcome='draw'
+   const row={key:s.key,boss:s.boss,result:r}
+   log=settleRush(all,log,row)
+   assert.throws(()=>settleRush(all,log,row))
+   if(fail)break
+   const restored=resumeRush(all,JSON.parse(JSON.stringify(log)))
+   if(!i)assert.deepEqual(restored.next.start,[0,35,24])
+   if(i===2&&size>3)assert.equal(restored.next.start[0],8)
+ }
+ return log
+}
+test('MP7 · 3/5/15, defeat and interrupted battle',()=>{
+ for(const size of [3,5,15]){
+   const log=rushLog(size)
+   assert.equal(replayRush(all,log).status,'won')
+   assert.equal(replayRush(all,rushLog(size,true)).status,'lost')
+   log.rounds[1].result.start[0]=1
+   assert.throws(()=>replayRush(all,log))
+ }
+ const log=startRush(all,'runA',3,setup)
+ const snap={key:'runA-1',revision:2,state:{seed:16}}
+ assert.deepEqual(resumeRush(all,log,snap,x=>x).battle,snap)
+ assert.throws(()=>resumeRush(all,log,{...snap,key:'runA-2'},x=>x))
+ assert.throws(()=>startRush(all,'runA',4,setup))
+})

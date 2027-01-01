@@ -6,3 +6,4 @@
 - [x] MP4 · Tridsať interakcií v šiestich prostrediach
 - [x] MP5 · Archív po titulkoch a kontrola voľného súboja
 - [x] MP6 · Štyridsať výziev a kontrola výsledkov
+- [x] MP7 · Uzávierky s obnovou z denníka
