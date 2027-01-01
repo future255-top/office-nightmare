@@ -1,3 +1,4 @@
+import {validOpening,openingEquipment,openingOffers,rescueHealth} from './opening-rewards.mjs'
 import {validTurn} from '../live/opening-combos.mjs'
 import {validDiscoveries} from '../live/combinations.mjs'
 import {context,dealt,finish,advance,prize,byKey,lineups,nextTeam,heroes,outcome,replayEntry} from '../live/combat.mjs'
@@ -22,12 +23,14 @@ export function fresh(previous,difficulty,edition){
 export function startCampaign(previous,difficulty){
  const discoveries=previous?.discoveries??[]
  if(!validDiscoveries(discoveries))throw Error('Neplatné objavy')
- return {...fresh(previous,difficulty,'D5'),discoveries:discoveries.slice()}
+ return {...fresh(previous,difficulty,'D5'),mastery:true,discoveries:discoveries.slice()}
 }
 export const sequence=name=>rescuable.includes(name)?[name,...rescuable.filter(n=>n!==name)]:[]
 export function choose(p,name,seed=1+Math.floor(Math.random()*1e8)){
  if(p.phase!=='02'||p.route.length||!rescuable.includes(name))return p
- return {...p,route:sequence(name),run:dealt(seed,name,p.difficulty,p.edition,!!p.discoveries),elapsed:0,branch:'outro'}
+ const run=dealt(seed,name,p.difficulty,p.edition,!!p.discoveries)
+ if(p.mastery)run.mastery=true
+ return {...p,route:sequence(name),run,elapsed:0,branch:'outro'}
 }
 const battle=p=>p.phase==='hydra'||p.phase==='keeper'
 const health=hp=>Array.isArray(hp)&&hp.length===3&&hp.every(n=>Number.isInteger(n)&&n>=0)
@@ -46,6 +49,8 @@ function valid(p){
  if(p.difficulty===undefined&&p.lowest!==undefined)return false
  if(p.edition!==undefined&&(p.edition!=='D5'||!known(p.difficulty)))return false
  if(p.discoveries!==undefined&&(p.edition!=='D5'||!validDiscoveries(p.discoveries)))return false
+ if(p.mastery!==undefined&&(p.mastery!==true||!p.discoveries))return false
+ if(p.run&&p.run.mastery!==p.mastery)return false
  if(p.run&&!!p.run.v3!==!!p.discoveries)return false
  if(p.run&&(p.run.difficulty!==p.difficulty||p.run.edition!==p.edition))return false
  if(p.run&&p.edition&&(!Number.isSafeInteger(p.run.attempt)||p.run.attempt<0||!p.run.s?.tactics))return false
@@ -75,6 +80,7 @@ function valid(p){
  const won=outcome(s)==='win'
  const rescues=Number(index(p.phase)>=index('03b'))+Number(index(p.phase)>=index('04b'))
  if(p.rescued.length!==rescues||!p.rescued.every((n,i)=>n===p.route[i]))return false
+ if(p.mastery&&(!p.route.every((n,i)=>n===sequence(p.route[0])[i])||!validOpening(p)))return false
  if(keeper){
   const c=p.claims[0]
   if(p.run.prize!==(c.kind==='II'?'+'+c.key:'*'+c.replace)||!parties[p.run.team??0])return false
@@ -85,6 +91,7 @@ function valid(p){
  if(won!==afterVictory)return false
  if(won&&!keeper){
   const reward=p.run.reward
+  if(p.mastery&&!!reward?.unlocked!==(p.route[0]==='Elixir'))return false
   if(reward?.recovery!==(p.edition?p.difficulty:undefined))return false
   if(!health(reward?.before)||reward.prize||!reward.before.every((hp,i)=>hp===s.life[i]))return false
  }
@@ -116,7 +123,7 @@ export function next(p){
 }
 export function saveTurn(p,run){
  const stage=run.s.b?2:1
- if(run.edition!==p.edition||run.difficulty!==p.difficulty||p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
+ if(run.mastery!==p.mastery||run.edition!==p.edition||run.difficulty!==p.difficulty||p.phase!==(stage===1?'hydra':'keeper')||!p.route[stage-1]||p.route[0]!==run.rescue||p.run.seed!==run.seed)return p
  if(p.edition&&run.attempt!==p.run.attempt&&
     (outcome(p.run.s)!=='loss'||run.attempt!==p.run.attempt+1))return p
  if(p.edition&&stage===2){
@@ -171,7 +178,7 @@ const backup=checkpoint+':backup'
 function readSlot(storage,key,decode=restore){
  try{return decode(JSON.parse(storage.getItem(key)))}catch{return null}
 }
-export const sameRun=(a,b)=>!!a.discoveries===!!b.discoveries&&a.edition===b.edition&&a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
+export const sameRun=(a,b)=>a.mastery===b.mastery&&!!a.discoveries===!!b.discoveries&&a.edition===b.edition&&a.difficulty===b.difficulty&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
 export function readSave(storage){
  const current=readSlot(storage,checkpoint)
  if(current)return current
@@ -206,11 +213,13 @@ function protect(storage,p,value){
 }
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
- if(p.edition&&['04a','keeper'].includes(p.phase)){
+ if(p.mastery||p.edition&&['04a','keeper'].includes(p.phase)){
   const old=readSave(storage)
   if(old&&sameRun(old,p)&&(index(old.phase)>index(p.phase)||
-    old.run?.attempt>p.run.attempt&&old.phase===p.phase||
-    locked(old.run)&&old.run.exchange!==p.run.exchange))return false
+    old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
+    p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
+    p.mastery&&old.claims.length&&old.run.team!==p.run.team||
+    locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
  }
  let value
  // One atomic localStorage write commits the entire transition. A failed
@@ -247,6 +256,7 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
+ if(p.mastery)return openingEquipment(p,i)
  let deck=prize.slotsFor(i).map(key=>({key,rank:1}))
  for(let c of p.claims){
   if(c.kind==='II')deck=deck.map(s=>s.key===c.key?{...s,rank:2}:s)
@@ -258,26 +268,40 @@ export const teams=p=>p.phase==='prize1'?lineups(p.run.reward):[p.run.team||0]
 export function eligible(p,t){
  if(!teams(p).includes(t))return []
  const active=p.phase==='prize1'?[0,1,2]:parties[p.run.team||0]
- return parties[t].filter(i=>active.includes(i))
+ return p.mastery?active.slice():parties[t].filter(i=>active.includes(i))
 }
 export function offers(p,t,i){
  if(!eligible(p,t).includes(i))return []
+ if(p.mastery)return openingOffers(p,i)
  const eq=equipment(p,i)
  const list=eq.filter(c=>c.rank===1).map(c=>({kind:'II',key:c.key}))
  let exchange=info(heroes[i].name).deck.find(c=>!c.starter)
  if(!eq.some(c=>c.key===exchange.key)&&eq.some(c=>tradable(c.key)))list.push({kind:'NEW',key:exchange.key})
  return list
 }
-export function changeable(p,key){return equipment(p,prize.owner(key)).filter(s=>tradable(s.key))}
+export function changeable(p,key){return p.mastery?[]:equipment(p,prize.owner(key)).filter(s=>tradable(s.key))}
 export function commitReward(p,t,decision){
  const first=p.phase==='prize1'
  if((!first&&p.phase!=='prize2')||p.claims.length!==(first?0:1)||!decision||!teams(p).includes(t))return p
  const {kind,key,replace}=decision
+ if(!byKey.has(key)||p.mastery&&(replace!=null||decision.branch!=null||kind!=='II'))return p
  const i=prize.owner(key)
  if(!offers(p,t,i).some(d=>d.key===key&&d.kind===kind))return p
  if(kind==='NEW'&&!changeable(p,key).some(c=>c.key===replace)||kind==='II'&&replace)return p
  let run=p.run,claims=[...p.claims,{kind,key,replace}]
  if(first){
+  if(p.mastery){
+   // Winner and next lineup are independent. An upgrade on a reserve
+   // remains owned but cannot improve another hero's active slot.
+   const choice={...run.reward,team:t,selected:key,prize:'+'+key}
+   const {pool}=nextTeam(choice)
+   run=advance({...run,reward:choice})
+   if(pool.length===3){
+    const max=rescueHealth(p.route[0])
+    pool.push({max,hp:max,wound:false})
+   }
+   return go({...p,claims,run,pool},'04a')
+  }
   const r={...p.run.reward,selected:null,filter:i,team:t,page:0,options:undefined,out:null,replacing:false}
   let choice=prize.act(r,'select',key)
   if(kind==='NEW')choice=prize.act(prize.act(choice,'replace'),'remove',replace)
@@ -288,6 +312,7 @@ export function commitReward(p,t,decision){
   return go({...p,claims,run,pool:locked.pool},'04a')
  }
  const pool=p.pool??[...roster(),...(p.route[0]==='Elixir'?[{max:34,hp:34,wound:false}]:[])]
- const result=recoverParty(2,pool,parties[t],run.s.life,p.route[1]==='Elixir'?[34]:[],p.edition?p.difficulty:undefined)
+ const recruits=p.mastery?[rescueHealth(p.route[1])]:p.route[1]==='Elixir'?[34]:[]
+ const result=recoverParty(2,pool,parties[t],run.s.life,recruits,p.edition?p.difficulty:undefined)
  return go({...p,claims,pool:result.pool},'done')
 }

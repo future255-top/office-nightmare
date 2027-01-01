@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B11.5b · Odmeny za Hydru a Keepera
+
+[Prvé výhry a výbava](docs/B11_REWARDS.md) · 270 prechodov, 57 testov klienta a 300 regresií simulátora prešlo. Oba katalógy aj staršia kampaň prešli kontrolou. Záloha `backup/v2-before-b115b-5ef60806`.
+
 ## 2027-01-01 · B11.5a · Odmeny D5 a špecializácie
 
 [Odmeny a výbava](docs/B11_REWARDS.md) · 11 testov pravidiel vrátane 80 volieb a 15 záznamov výhier. Kontrola generovania prešla. Záloha `backup/v2-before-b115a-a6715e5f`.

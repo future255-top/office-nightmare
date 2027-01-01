@@ -10,3 +10,11 @@
 - Záznam výhier a potvrdených volieb umožňuje spätne zostaviť úrovne a vlastníctvo. Funkcia prípravy validuje karty. Dostupnosť obrazovky má určiť stav kampane.
 
 `node --test v2/campaign/test-progression.mjs docs/simulations/b8-campaign/mastery.test.mjs` overuje výber oboch vetiev pre 40 kariet, priebeh cez 15 zapísaných výhier vrátane rezervných odmien a zmeny výbavy. Ide o model postupu. Vykonanie všetkých 80 účinkov v súbojoch klienta, všetci hrdinovia a neskoršie kapitoly zostávajú samostatnou úlohou.
+
+## B11.5b · Prvé dve výhry v kampani
+
+`startCampaign(previous, difficulty)` používa nový postup. Funkcia `fresh` a skoršie pozície ostávajú na predchádzajúcich pravidlách. [Odmeny úvodu](../v2/campaign/opening-rewards.mjs) sa odvodzujú z víťaznej zostavy a potvrdených záznamov.
+
+Po Hydre patrí vylepšenie jednej z deviatich základných kariet pôvodnej trojice. Ak hráč vezme proti Keeperovi Elixir, odmena pre nahradeného hrdinu sa zachová v rezerve. Záchrana sama osebe nepridá výhru. Po Keeperovi získajú štvrtú kartu iba hrdinovia s oboma výhrami. Hráč si môže zvoliť aj vylepšenie čerstvo odomknutej karty účastníka. Do boja sa nezaradí bez výberu výbavy.
+
+Kým súboj s Keeperom podporuje pôvodnú zostavu a Elixir, po druhej odmene už evidencia obsahuje všetkých päť dostupných postáv so správnymi životmi podľa oboch záchran. Staršie testy so skorou výmenou odmeny pokračujú na porovnávacom režime. Pre novú trasu test `node --test v2/campaign/test-opening-rewards.mjs` pokrýva 270 prechodov po prvej výhre a obe výhry na rozdaní 47 pri troch zmluvách. Kontroluje aj obnovu, rezervu, neoprávnenú odmenu a opätovný zápis starej voľby.

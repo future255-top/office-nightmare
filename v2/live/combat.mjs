@@ -37,7 +37,8 @@ export function dealt(seed=9485,rescue=null,difficulty,edition,v3=false){
  return {...run,s:context(run).begin(seed)}
 }
 export function context(run){
- const ctx=rules(run.prize,run.team||0,!!run.trialII,run.difficulty,run)
+ const benched=run.mastery&&run.prize?.startsWith('+')&&!parties[run.team||0].includes(prize.owner(run.prize.slice(1)))
+ const ctx=rules(benched?'':run.prize,run.team||0,!!run.trialII,run.difficulty,run)
  if(run.trialII){const up=ctx.a.up;ctx.a.up=k=>up(k)||!byKey.get(ctx.a.active(k)).starter}
  if(run.max)run.max.forEach((v,i)=>ctx.a.life[i]=v)
  return ctx

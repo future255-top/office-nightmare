@@ -405,7 +405,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 [Odmeny a výbava](docs/B11_REWARDS.md) · 11 testov pravidiel vrátane 80 volieb a 15 záznamov výhier. Kontrola generovania prešla. Záloha `backup/v2-before-b115a-a6715e5f`.
 
 - [x] **B11.5a** Spoločné pravidlá odmien, výber 80 vetiev a výbava.
-- [ ] **B11.5b** Prepojiť prvé dve odmeny s novou kampaňou, uložením a prípravou trojice pre Inbox.
+[Prvé výhry a výbava](docs/B11_REWARDS.md) · 270 prechodov, 57 testov klienta a 300 regresií simulátora prešlo. Oba katalógy aj staršia kampaň prešli kontrolou. Záloha `backup/v2-before-b115b-5ef60806`.
+
+- [x] **B11.5b** Obe odmeny, uloženie úrovní, druhá záchrana a evidencia všetkých piatich dostupných hrdinov.
 - [ ] **B11.5c** Overiť bojové účinky vyšších stupňov v klientovi podľa dostupnosti hrdinov a návštev kuchynky.
 - [ ] **B11.6** Prepojiť druhú odmenu, zostavu a tretí súboj s Inbox Overlordom.
 - [ ] **B11.7** Pripojiť prvú kuchynku a zmenu zmluvy po tretej výhre.
