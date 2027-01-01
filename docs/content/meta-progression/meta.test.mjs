@@ -174,3 +174,11 @@ test('MP8 · 1,096 UTC dates including 2028-02-29',()=>{
  assert.throws(()=>daily('2028-02-29',''))
  assert.throws(()=>openDaily({...all,credits:false},'2028-02-29','v2'))
 })
+import {shareData} from './share.mjs'
+test('MP9 · share allowlist',()=>{
+ const r={...setup,mode:'free',title:'Bez titulu',turns:10,losses:1,outcome:'win',achievements:['ACH-01','ACH-15'],player:'private'}
+ const x=shareData(r)
+ assert.ok(x.rare.includes('zlatá')&&!JSON.stringify(x).includes('private'))
+ assert.throws(()=>shareData({...r,title:'private'}))
+ assert.throws(()=>shareData({...r,achievements:['ACH-01','ACH-01']}))
+})

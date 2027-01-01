@@ -8,3 +8,4 @@
 - [x] MP6 · Štyridsať výziev a kontrola výsledkov
 - [x] MP7 · Uzávierky s obnovou z denníka
 - [x] MP8 · Denná rotácia UTC a test 1 096 dní
+- [x] MP9 · Canvas a offline kontrola oboch formátov PNG
