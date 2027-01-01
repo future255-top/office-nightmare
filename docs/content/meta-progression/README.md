@@ -1,6 +1,9 @@
 # Office Nightmares 2.0 · Meta progres
 
-Aktuálne odovzdanie MP13–MP24 nájdeš v [HANDOFF_2.md](HANDOFF_2.md). Pred spustením real.test.mjs priprav tri presné referencie podľa [TEST_REPORT_2.md](TEST_REPORT_2.md). [Formáty](SAVE_FORMATS.md) · [Migrácia v21](MIGRATION_21.md) · [Ukážka bez rozhrania](example-save.mjs)
+**MP38–MP52** · [Odovzdanie B11.6a, BD29 a KS33](HANDOFF_4.md) · [Integrácia](INTEGRATION_4.md) · [Testy](TEST_REPORT_4.md) · [Audit](AUDIT_4.md) · [Výkon](PERFORMANCE_4.md). Spustenie cez `bash run4.sh`. Skutočný IndexedDB ostáva na overenie.
+
+
+Staršie odovzdanie MP13–MP24 nájdeš v [HANDOFF_2.md](HANDOFF_2.md). Pred spustením real.test.mjs priprav tri presné referencie podľa [TEST_REPORT_2.md](TEST_REPORT_2.md). [Formáty](SAVE_FORMATS.md) · [Migrácia v21](MIGRATION_21.md) · [Ukážka bez rozhrania](example-save.mjs)
 
 Samostatné dátové a pravidlové moduly pre budúcu integráciu. Vetva content-meta-progression vychádza z 88bcfe0fae04208f1e2872b8d876f2eaf83e0cd9. Rozsah je docs/content/meta-progression/. Žiadna zmena klienta ani simulátora. Pravidlá čerpajú zo [schválených rozhodnutí](../../ROZHODNUTIA_2.0.md), B1, B2, B8 a poradia D4 s návrhmi D5.
 
