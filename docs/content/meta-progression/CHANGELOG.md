@@ -50,3 +50,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP44 · BD29 a KS33 v jednej transakcii s nezávislými revíziami, príručkou a skutočnými objavmi
 - [x] MP45 · Šesť kontrol pre každý zo 60 úspechov vrátane importu a odomknutia Posledný odchádza
 - [x] MP46 · Prenos B11.6a, odmietnutie poškodených dát a kontrola starších v21, D5, ON/1 a profilu v1
+- [x] MP47 · Kontrola náhrady IndexedDB a pripravená skúška so zatvorením aktívnej transakcie, Chromium chýba

@@ -1,5 +1,6 @@
 """Isolated test origin via Playwright interception. No listener or external requests."""
 from pathlib import Path
+from os import environ
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 base = Path(__file__).resolve().parent
@@ -17,10 +18,14 @@ def serve(route):
         route.abort()
 
 with sync_playwright() as pw:
-    if not Path(pw.chromium.executable_path).is_file():
+    executable=environ.get('ON_CHROMIUM',pw.chromium.executable_path)
+    try:
+        browser=pw.chromium.launch(**({'executable_path':executable} if Path(executable).is_file() else {}))
+    except Exception as exc:
+        if 'Executable doesn' not in str(exc):
+            raise
         print('SKIP missing Playwright Chromium')
-        raise SystemExit(77)
-    browser=pw.chromium.launch(executable_path=pw.chromium.executable_path)
+        raise SystemExit(77) from None
     ctx=browser.new_context(service_workers='block')
     ctx.route('**/*',serve)
     def open_session():
@@ -37,8 +42,24 @@ with sync_playwright() as pw:
     assert a.evaluate("""async()=>{const {importInto}=await import('/transfer.mjs')
       try{await importInto(store,1,'{}')}catch(e){return (await store.read()).revision===1}}""")
     # Close with an active readwrite transaction. Both atomic outcomes are legal.
-    b.evaluate("""async()=>{const next={...await store.read(),revision:2,marker:'x'.repeat(500000)}
-      window.pending=store.cas(1,next)}""")
+    active=b.evaluate("""async()=>{
+      const next={...await store.read(),revision:2,marker:'x'.repeat(500000)}
+      const original=IDBObjectStore.prototype.put
+      const started=new Promise(resolve=>{
+        IDBObjectStore.prototype.put=function(...args){
+          const put=original.apply(this,args)
+          // Keep the actual transaction active until the isolated page closes.
+          const hold=()=>{this.get('hold').onsuccess=hold}
+          hold()
+          put.onsuccess=()=>resolve(true)
+          return put
+        }
+      })
+      window.pending=store.cas(1,next)
+      return Promise.race([started,window.pending.then(()=>false),
+        new Promise(ok=>setTimeout(()=>ok(false),5000))])
+    }""")
+    assert active
     b.close()
     r=a.evaluate("""async()=>{const x=await store.read()
       if(x.revision===1&&!x.marker||x.revision===2&&x.marker.length===500000)return x.revision}""")
