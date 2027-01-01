@@ -39,7 +39,7 @@ export function prepareAid(s,aid,deck){
  }
  return chosen
 }
-export function personality(stage,seed,light=false){
+export function personality(stage,seed,light=false,live=false){
  let a=null,last=null,mirror=null
  const history=[],resolved=[]
  function begin(s,p,repeat){
@@ -138,7 +138,7 @@ export function personality(stage,seed,light=false){
   n.usedKeys=s.usedKeys||k==='keys'
   if(a.id==='13c'&&n.locks?.length<a.locks&&n.opening)n.heroes.ward=n.opening.ward=0
  }
- function change(s,p){
+ function price(s,p){
   if(!a?.id||!p)return p
   const h=s.heroes,o=s.opening,L=living(h),seq=s.sequence??[]
   const actors=seq.map(k=>role(h,k)),[i,j]=a.targets
@@ -195,6 +195,10 @@ export function personality(stage,seed,light=false){
   const forces=h.team.map((_,x)=>to.includes(x)?Math.max(0,(typeof v==='function'?v(x):v)-weak):0)
   return {...p,...extra,name:a.id,forces,target:to,force:Math.max(...forces),spread:to.length>1,fortify:!to.length,rebound}
  }
+ function change(s,p){
+  const q=price(s,p)
+  return live&&q?livePressure(stage,s,q,a?.id):q
+ }
  function settle(s,r){
   const n=r.state,h=n.heroes,z=r.result.strike
   if(s.opening.check)mirror=s.opening.check
@@ -228,4 +232,22 @@ export function personality(stage,seed,light=false){
   }
  }
  return {begin,track,change,settle,history,resolved,get current(){return a}}
+}
+
+// C3-live. Price both preview and resolution, before C2 pressure and shields.
+export function livePressure(stage,s,p,id){
+ let add=0
+ if(stage===3&&!id&&!p.spread)add=-1
+ if(stage===7){
+  if(p.name==='Tichý súhlas'&&p.needed>0)add=5
+  if(id==='7a'&&p.force>6)add=5
+  if(id==='7b'&&p.forces.every(x=>x===0||x>3))add=3
+  if(p.name==='Zamietnutá námietka'&&p.bonus>0)add=3
+ }
+ if(stage===11&&p.phase===2)add=1
+ if(stage===12&&s.scan.left===1&&!s.scan.broken)add=3
+ if(stage===13&&s.locks.length)add=Math.min(2,s.locks.length)
+ if(!add)return p
+ const adjust=x=>x>0?Math.max(0,x+add):0
+ return {...p,force:adjust(p.force),forces:p.forces.map(adjust)}
 }

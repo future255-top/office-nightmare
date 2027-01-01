@@ -16,20 +16,20 @@ export function puzzle(s,seed){
   kind:'card',id:c.face,error:c.clock===c.reflection?null:types[Math.floor(roll(seed,turn,10+i)*types.length)]
  }))}
 }
-function score(n,points){
+function score(n,points,burst){
  n.points+=points
  if(n.points<3)return
  n.points-=3
  n.bursts++
  n.heroes.energy++
- n.heroes.boss=Math.max(0,n.heroes.boss-15)
+ n.heroes.boss=Math.max(0,n.heroes.boss-burst)
  if(!n.heroes.boss){n.outcome='win';n.opening=null;return}
  // Suppress the next resistance turn, including one already in progress.
  const t=n.heroes.turn
  n.skip=t+(2-t%3+3)%3
  n.opening={...n.opening,boss:n.heroes.boss,learned:[]}
 }
-export function illusion(seed,{accuracy=1}={}){
+export function illusion(seed,{accuracy=1,burst=15}={}){
  function start(s){
   return {...structuredClone(s),secret:false,points:0,bursts:0,skip:0,played:[]}
  }
@@ -49,13 +49,13 @@ export function illusion(seed,{accuracy=1}={}){
    n.heroes=structuredClone(s.heroes)
    const {copies,missed}=n.opening.check
    if(copies===2&&!missed)n.opening.weak=true
-   score(n,copies-missed)
+   score(n,copies-missed,burst)
   }else if(!k.startsWith('!')&&n.outcome==='active'){
    n.played=s.played.concat(k)
    if(!s.secret&&s.opening.before<=88&&triples.some(({keys:[a,b,c]})=>
     c===k&&s.played.includes(a)&&s.played.indexOf(a)<s.played.indexOf(b))){
     n.secret=true
-    score(n,1)
+    score(n,1,burst)
    }
   }
   return r

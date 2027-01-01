@@ -72,7 +72,7 @@ function prepare(p,team,stage,attempt){
  }
  return {slots:selected,owned,add:chosen?.add}
 }
-function start(p,stage,team,slots,seed,accuracy){
+function start(p,stage,team,slots,seed,accuracy,live=false){
  const id=paths[15][stage-1]
  if(id===1)return [simple(hydraIntent,stepHydra),startHydra(seed)]
  if(id===2){
@@ -92,13 +92,13 @@ function start(p,stage,team,slots,seed,accuracy){
   return [fw,fw.startProtocols(s)]
  }
  const m=id==='Archivist'?archivist(seed):id==='KPI'?devourer(seed,true):id==='Replicator'?replicator(seed,true):
-  id==='Admin'?administrator(seed,'hold',true):id===9?illusion(seed,{accuracy}):models[id]
+  id==='Admin'?administrator(seed,'hold',true):id===9?illusion(seed,{accuracy,burst:live?12:15}):models[id]
  return [m,m.start?m.start(s):s]
 }
 export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,focus=false,mode=null,trial=null){
- let [m,s]=start(p,stage,team,slots,seed,accuracy)
+ let [m,s]=start(p,stage,team,slots,seed,accuracy,trial?.live)
  const id=paths[15][stage-1],final=stage===15
- const actor=trial?.personal?personality(stage,seed,trial.light):null
+ const actor=trial?.personal?personality(stage,seed,trial.light,trial.live):null
  const card=trial?prepareAid(s,trial.aid,slots.filter(x=>team.includes(owner(x))).map(x=>byId.get(x.id))):null
  let announced=0
  const original=m
@@ -116,7 +116,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
  const skill=engine(id,'C',typeof id==='number'&&stage>=4?5:4,2,m)
  const stats={startHP:s.heroes.team.reduce((t,x)=>t+x.hp,0),turns:0,redirect:0,blocked:false,fragment:0,phase3:0,used:0,memory:stage>=14&&!!greeting(id,previous)}
  if(stage>=3&&loadout==='keeper'){s.heroes.energy++;stats.fragment++}
- let prior={},turn=0,repeat=null,test,guard,plays,door=false
+ let prior={},turn=0,repeat=null,earlier=null,test,guard,plays,door=false
  for(let action=0;s.outcome==='active';action++){
   if(s.heroes.turn>120||action>=1024){s.outcome='limit';break}
   if(actor&&announced!==s.heroes.turn){
@@ -144,11 +144,15 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
   const crystal=focus&&stage===4&&legal.some(x=>x[1]==='filter'||x[1]==='dax')
   const move=decision(m,s,style,crystal?legal.filter(x=>x[1]!=='boss'):legal),k=move[0]
   if(k==='mirror'){stats.found=(stats.found??0)+move[1].length;stats.total=(stats.total??0)+m.puzzle(s).copies}
-  if(k==='cover')door=true
+  if(k==='cover'){
+   door=true
+   if(trial?.live)repeat=earlier
+  }
   if(k==='end'&&final&&test!=null){
    if([guard,!h.energy,plays>=3][test]){h.ward+=6;repeat=null}
    else{
     if(actor)actor.current.miss=true
+    if(trial?.live&&!door)earlier=test
     const again=repeat!==null
     h.boss=Math.max(0,h.boss-(again?12:8))
     if(again){h.ward=0;h.round.bonusEnergy++}
@@ -216,7 +220,10 @@ export function campaign(seed,rescue,rotate,loadout='keeper',accuracy=.75,probe=
     entry={...p,hp}
    }
    const focus=mode?stage===4&&readClue(mix(seed+8743),attempt):probe?.focus
-   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode,probe?.trial?{personal:true,aid,light:probe.light,fast:probe.fast}:null)
+   const r=duel(entry,stage,team,gear.slots,rng,style,loadout,accuracy,previous,focus,mode,probe?.trial?{personal:true,aid,light:probe.light,fast:probe.fast,live:probe.live}:null)
+   if(probe?.rewards&&stage>1&&(stage-1)%3)r.reward=gear.add?
+    {hero:owner(gear.add),tier:gear.add.tier,equipped:gear.slots.some(c=>c.id===gear.add.id)}:
+    {miss:team.some(t=>p.last.includes(t))?'noCard':'noOverlap'}
    rows.push({...r,stage,attempt,offer:gear.add?key(gear.add):null})
    previous={boss:paths[15][stage-1],blocked:r.blocked}
    if(!r.win)continue

@@ -331,7 +331,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B9.1b** Pomoc D v simulátore, vrátane kontrolných volieb a odmietnutia. Automatická obnova Inboxu je v D vypnutá.
 - [x] **B9.1c** Schválené [akcie a osobnosti](docs/simulations/b8-campaign/UTOKY_PRIBEH.md) v offline modeli. Scény a hlášky v klientovi ostávajú otvorené.
 - [x] **B9.1d** [Porovnanie s C2](docs/simulations/b8-campaign/B9_OSOBNOSTI.md) na dvoch vzorkách. 2 184 simulácií, 38 837 súbojov, 142 testov prešlo. D dokončilo 166 zo 168 ciest v každej vzorke, medián dve opakovania, pri 75 s na ťah približne 4 h 25 min. Zostáva doladiť boje 7 a 12–14 a príležitosť na Neprípustnú odchýlku. Klient bez zmeny.
-- [ ] **B9.1e** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
+- [x] **B9.1e** [C3 – živí bossovia proti C2](docs/simulations/b8-campaign/C3_ZIVI_BOSSOVIA.md). C3 dokončilo 336/336 ciest, C2 324/336. Pri 75 s na ťah medián 282,5 oproti 304,75 min. Pri rotácii 5 využitých odmien oproti 10 pri stálej priorite. Prešlo 145 testov. Klient bez zmeny.
+- [ ] **B9.1f** Rozhodnúť o nároku na odmenu pri zmene trojice, potom porovnať využitie, stupeň kariet a dosah na kampaň.
+- [ ] **B9.1g** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
 
 **B9.1a · 2027-01-01.** [Porovnanie kriviek náročnosti](docs/simulations/b8-campaign/B9_VARIANTY.md) na 168 spoločných štartoch pre každú zo šiestich verzií. C2 dokončilo 164 tímov, medián 5 opakovaní a 305 min pri 75 s na ťah. Architekt 240 HP. B9.1 pokračuje kontrolou Inboxu, Meetingu a záveru. Klient bez zmeny.
 

@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · B9.1e · C3 a odmeny
+
+[C3 – živí bossovia proti C2](C3_ZIVI_BOSSOVIA.md). C3 dokončilo 336/336 ciest, C2 324/336. Pri 75 s na ťah medián 282,5 oproti 304,75 min. Pri rotácii 5 využitých odmien oproti 10 pri stálej priorite. Prešlo 145 testov. Klient bez zmeny.
+
 ## 2027-01-01 · B9.1d · Osobnosti a pomoc D
 
 [Porovnanie s C2](B9_OSOBNOSTI.md) na dvoch vzorkách. 2 184 simulácií, 38 837 súbojov, 142 testov prešlo. D dokončilo 166 zo 168 ciest v každej vzorke, medián dve opakovania, pri 75 s na ťah približne 4 h 25 min. Zostáva doladiť boje 7 a 12–14 a príležitosť na Neprípustnú odchýlku. Klient bez zmeny.
