@@ -26,3 +26,4 @@
 - KS25 · Vstup a bod obnovy `557f88405d99ca6d8bab53771b86cf0a56fa112a`. Kontrola dvoch vetiev pre 40 kariet, štyroch schopností a neprístupnej podpory.
 - KS26 · Vstup a bod obnovy `c4e582740e24dd5df255f34d48d56e45a2d2a414`. 20 kapitol, 110 rôznych hesiel, kontrola odkazov a vyhľadávanie bez diakritiky len v odomknutom obsahu.
 - KS27 · Vstup a bod obnovy `3c9cd14484ce9dceb6c11a9e494e234216fef42a`. B1, B2, B3 a vetvy III z referencie ff5d6e79. Overené počty, zhodné ceny, podmienky, príklady a odmietnutie neúplného katalógu.
+- KS28 · Vstup a bod obnovy `3cec08da572bb8270c2eb310e269dd537c1f4b3e`. Všetkých 85 názvov, ID a poradia kariet sa zhoduje s MP24. Neúplné postupnosti odmietnuté, pred objavom prázdny zoznam.

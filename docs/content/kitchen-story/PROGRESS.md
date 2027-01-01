@@ -26,3 +26,4 @@
 - KS25 · Pokročilé pravidlá a overené podmienky D2 až D5. Nasleduje KS26.
 - KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami. Nasleduje KS27.
 - KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet. Nasleduje KS28.
+- KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku. Nasleduje KS29.
