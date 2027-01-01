@@ -422,7 +422,11 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 
 - [x] **B11.6c** Uloženie a obnova celého súboja, opakovanie a tretia záchrana.
 - [ ] **B11.2c** Preniesť dobrovoľnú pomoc D aj do nových pokusov Hydry a Keepera vrátane druhého energetického bonusu. Zachovať staršiu automatickú voľbu v pôvodných záznamoch.
-- [ ] **B11.7** Pripojiť prvú kuchynku a zmenu zmluvy po tretej výhre.
+[Prvá návšteva](docs/B11_KITCHEN.md) · úplné liečenie šiestich postáv, výbava, zmena zmluvy a najnižšia obťažnosť pre úspechy. Prešlo 420 náhľadov zostáv, 103 testov a tri pôvodné kontroly. Bez UI a nasadenia. Záloha `backup/v2-before-b117-9359823e`.
+
+- [x] **B11.7** Prvá kuchynka v jadre kampane, zostavy a zmena obťažnosti.
+- [ ] **B11.8a** Pripojiť prvú ruku, kryštály a avízo Dashboard Colossa po odchode z kuchynky.
+- [ ] **B11.8b** Cielenie kariet, poškodenie kryštálov a odpovede štvrtého bossa.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

@@ -49,3 +49,10 @@ export const winLines=[
  'u v0 a end g !1 end u v0 a end d h p end v1 u a end a d h end v0 d p w end v2 g p w end h p w end',
  'u v0 a end g !1 end u v0 a end d h p end v1 u a end a d h end u v0 a end u a'
 ].map(line=>line.split(' ').map(k=>k[0]==='v'?['v',Number(k[1])]:[k]))
+export function thirdWin(i,first='Elixir'){
+ const done=through(i,first),db=memory(done)
+ let won=p.confirmInbox(db,done,starters)
+ for(const move of winLines[i])won=p.commitInbox(db,won,move)
+ assert.equal(won.phase,'free3')
+ return {db,won}
+}

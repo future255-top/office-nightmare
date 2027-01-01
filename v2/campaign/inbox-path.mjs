@@ -2,13 +2,14 @@ import {validInbox,inboxAttempt,inboxTeams,previewInbox} from './inbox-opening.m
 import {openingProgress,validOpening,poolIds,routeIds,rescueHealth} from './opening-rewards.mjs'
 import {recordVictory} from './progression.mjs'
 import {replayInbox} from '../live/inbox-combat.mjs'
+import {recruit} from '../../docs/simulations/k29-injury.mjs'
 import {recoverParty} from '../live/opening-recovery.mjs'
 
 // The saved Keeper result stays untouched. After rescue, retain its pool
 // only to reconstruct the actual entry, including previously fallen heroes.
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const inFight=p=>['inboxOpening','inbox'].includes(p.phase)
-export const afterInbox=p=>p.phase==='free3'
+export const afterInbox=p=>['free3','room'].includes(p.phase)
 export function beforeInbox(p){
  if(!afterInbox(p))return p
  return {...p,phase:'inboxOpening',pool:p.keeperPool,rescued:p.rescued.slice(0,2),difficulty:p.run.difficulty}
@@ -86,7 +87,9 @@ export function validInboxPath(p){
   const frame=currentInbox(p)
   if(!frame||!frame.found.every(id=>p.discoveries.includes(id)))return false
   if(!afterInbox(p))return ['active','loss'].includes(frame.battle.outcome)
-  return frame.battle.outcome==='win'&&same(victory(p,frame).pool,p.pool)
+  if(frame.battle.outcome!=='win')return false
+  const {pool}=victory(p,frame)
+  return same(p.phase==='free3'?pool:pool.map(h=>recruit(h.max)),p.pool)
  }catch{return false}
 }
 

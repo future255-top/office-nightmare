@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B11.7 · Prvá kuchynka
+
+[Prvá návšteva](docs/B11_KITCHEN.md) · úplné liečenie šiestich postáv, výbava, zmena zmluvy a najnižšia obťažnosť pre úspechy. Prešlo 420 náhľadov zostáv, 103 testov a tri pôvodné kontroly. Bez UI a nasadenia. Záloha `backup/v2-before-b117-9359823e`.
+
 ## 2027-01-01 · B11.6c · Obnova, opakovanie a tretia záchrana
 
 [Rozhodnutia hráča](docs/B11_INBOX.md) · 21 prechodov do tretej záchrany, overená výhra po zmene tímu, remíza odrazom, voliteľná pomoc D a odmietnutý zápis. Prešlo 98 testov kampane a Inboxu aj tri staršie kontroly. Záloha `backup/v2-before-b116c-341e8025`.
