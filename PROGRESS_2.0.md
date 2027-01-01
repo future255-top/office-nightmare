@@ -1,5 +1,13 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-01 · B8.2m · Prenos účinkov do ďalších súbojov
+
+[Východisko 5d57b34a](https://github.com/future255-top/office-nightmare/commit/5d57b34a0b9f6f393b65e94ca5096db361414cae) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-whole-path-5d57b34a) · [Audit](docs/AUDIT_21.md#b82m--prenos-účinkov-do-ďalších-súbojov)
+
+- Na 8 400 priechodoch so 69 662 bojmi dokončil obranca bez prehry 214 zo 700 ciest bez výbavy a 357 s tromi vybranými fragmentmi. Priemerná taktika dokončila 3 a 10.
+- Prešlo 138/138 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+- Plán ostáva 19/52. Ďalej [B8.1](BACKLOG.md#b8). Iba simulátor a dokumentácia, bez nasadenia alebo testu na telefóne.
+
 ## 2027-01-01 · B8.2l · Účinky výbavy a odmien
 
 [Východisko 06a72bf2](https://github.com/future255-top/office-nightmare/commit/06a72bf2e033d1748f7825d6f0fa50f5bcd2d6ef) · [Záloha](https://github.com/future255-top/office-nightmare/tree/backup/v2-before-b82-slots-06a72bf2) · [Audit](docs/AUDIT_21.md#b82l--účinky-výbavy-a-odmien)

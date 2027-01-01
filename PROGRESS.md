@@ -1,5 +1,11 @@
 # Office Nightmares · Postup
 
+## 2027-01-01 · B8.2m · Prenos účinkov do ďalších súbojov
+
+Na 8 400 priechodoch so 69 662 bojmi dokončil obranca bez prehry 214 zo 700 ciest bez výbavy a 357 s tromi vybranými fragmentmi. Priemerná taktika dokončila 3 a 10. [Podrobnosti](docs/AUDIT_21.md#b82m--prenos-účinkov-do-ďalších-súbojov)
+
+Prešlo 138/138 testov simulátora, 198/198 testov hry a tri kontroly kampane. Ďalej [B8.1](BACKLOG.md#b8).
+
 ## 2027-01-01 · B8.2l · Účinky výbavy a odmien
 
 Na 507 príbehových vstupoch a 38 návratoch prešlo 27 315 bojov s nulou až tromi fragmentmi. K nim pribudlo 3 480 pokusov s alternatívou výzvy a cielené skúšky zriedkavých odmien. [Podrobnosti](docs/AUDIT_21.md#b82l--účinky-výbavy-a-odmien)

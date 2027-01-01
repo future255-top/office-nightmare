@@ -22,7 +22,7 @@ function order(teams,priority){
  const value=t=>t.reduce((n,id)=>n+2**(12-priority.indexOf(id)),0)
  return teams.toSorted((a,b)=>value(b)-value(a))
 }
-function choose(stop,team,kitchen,index){
+export function choose(stop,team,kitchen,index){
  const choices=kitchen?stop.choices(team):stop.rewards(team)
  if(!choices.length)return null
  if(kitchen)return choices.find(x=>x.kind==='heal')

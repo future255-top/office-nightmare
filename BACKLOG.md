@@ -229,7 +229,7 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 
 ### B8
 
-**Ďalej B8.1 · Párované meranie stratégií.** Zmerať prenášanie účinkov do ďalších bojov kampane. Pripraviť spoločný prehľad a zastaviť vývoj pred B9.
+**Ďalej B8.1 · Párované meranie stratégií.** Zosúladiť prehľad oboch úloh B8 a zastaviť vývoj na spoločnú diskusiu B8.5.
 
 [B8.1d · Rovnaké rozdanie pred Keeperom](docs/AUDIT_21.md#b81d--rovnaké-rozdanie-pred-keeperom) · Z jedného víťazstva nad Hydrou vzniknú iba povolené zostavy a odmeny. Každá výmena má na porovnanie vylepšenie pôvodnej karty na rovnakom mieste.
 
@@ -260,6 +260,8 @@ Po dokončení [B6](#b6) overiť a prevziať tento blok podľa [rozdelenia prác
 [B8.2k · Spoločná obnova a získavanie výziev](docs/AUDIT_21.md#b82k--spoločná-obnova-a-získavanie-výziev) · Na 700 kontrolných trasách vzniklo pri 10 401 pokusoch 6 411 prvých výhier a 8 911 splnení. Bez vybavenia fragmentov sa pri bežnom postupe splnilo 28 druhov výziev z 30.
 
 [B8.2l · Účinky výbavy a odmien](docs/AUDIT_21.md#b82l--účinky-výbavy-a-odmien) · Na 507 príbehových vstupoch a 38 návratoch prešlo 27 315 bojov s nulou až tromi fragmentmi. K nim pribudlo 3 480 pokusov s alternatívou výzvy a cielené skúšky zriedkavých odmien.
+
+[B8.2m · Prenos účinkov do ďalších súbojov](docs/AUDIT_21.md#b82m--prenos-účinkov-do-ďalších-súbojov) · Na 8 400 priechodoch so 69 662 bojmi dokončil obranca bez prehry 214 zo 700 ciest bez výbavy a 357 s tromi vybranými fragmentmi. Priemerná taktika dokončila 3 a 10.
 
 **[Porovnanie stratégií](docs/BALANS_2.0.md#overovanie)**
 

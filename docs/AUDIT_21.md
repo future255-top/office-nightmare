@@ -2097,6 +2097,16 @@ Porovnanie pokrýva 10 fragmentov a spolu s cielenými overeniami 30 druhov odmi
 
 Prešlo 1406/1406 testov simulátora, 198/198 testov hry a tri kontroly kampane.
 
+## B8.2m · Prenos účinkov do ďalších súbojov
+
+Na 8 400 priechodoch so 69 662 bojmi dokončil obranca bez prehry 214 zo 700 ciest bez výbavy a 357 s tromi vybranými fragmentmi. Priemerná taktika dokončila 3 a 10.
+
+[Štyri priority výbavy a tri spôsoby hrania](simulations/b8-campaign/PRENOS.md) · [Dve vzorky](simulations/b8-campaign/routes.json)
+
+Model vyhodnotil poškodenie a obnovu v skutočnom poradí, vrátane striedania, kuchyniek a prehier. V samostatnej kontrole 1 400 ciest bez výbavy sa všetkých 8 471 pokusov zhodlo s B7 podľa výsledku, ťahov a HP trojice. Význam výbavy závisí od zvolenej taktiky aj od toho, ktorá trojica sa dostane k ďalšiemu bossovi.
+
+Prešlo 138/138 testov simulátora, 198/198 testov hry a tri kontroly kampane.
+
 ## Prevzatie B8 pre Hydru
 
 [Odovzdanie](simulations/b8/ODOVZDANIE.md) · [Šesť stratégií a 15 dvojíc](simulations/b8/PROGRESS_2.0.md) · [Kontrola cez v21](simulations/b8-audit.mjs) · [Otvorené otázky](../BACKLOG.md#b8)
