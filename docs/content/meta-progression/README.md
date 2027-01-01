@@ -28,3 +28,6 @@ python3 -m http.server 8080 --bind 127.0.0.1
 Otvoriť [lokálny náhľad](http://127.0.0.1:8080/). ES moduly potrebujú HTTP. Herná logika aj generátor fungujú offline. V samostatnom termináli možno spustiť node canvas-check.mjs s voliteľným @napi-rs/canvas alebo python3 test_png.py s Playwright, Pillow a premennou CHROMIUM ukazujúcou na funkčný prehliadač. Test zdrojov potrebuje celý repozitár. Časť C2 sa spustí, keď bude dostupný súrodenecký priečinok kitchen-story.
 
 Stav a históriu zaznamenávajú [PROGRESS.md](PROGRESS.md), [CHANGELOG.md](CHANGELOG.md) a [BACKLOG.md](BACKLOG.md).
+## MP25–MP37 · Integračná zostava
+
+Začni dokumentom [HANDOFF_3.md](HANDOFF_3.md). Obsahuje pripnuté referencie, spustenie a poradie prevzatia. [Výsledky](TEST_REPORT_3.md) rozlišujú živú logiku prvých dvoch súbojov, 336 behov D5 a pripravené testovacie vstupy. [Audit](AUDIT_3.md) uvádza otvorené rozhrania a reprodukcie.

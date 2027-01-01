@@ -40,3 +40,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP34 · Prenos troch kampaní s ochranou checkpointov, frontu a starších importov
 - [x] MP35 · Jeden koniec bez dokumentov, neskorší 60. úspech, galéria KS20 a nová kampaň
 - [x] MP36 · Audit P0 až P3, potvrdené výhry bez fiktívnych metrík a chronológia posledného protokolu
+- [x] MP37 · Odovzdanie izolovanej zostavy, 246 úspešných testov a reprodukčný postup pre D5 a IndexedDB
