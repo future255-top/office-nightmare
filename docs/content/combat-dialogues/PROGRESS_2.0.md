@@ -1,3 +1,4 @@
 # Bojové dialógy · Vstupné revízie
 
 - **BD1** [Vstup a záloha](https://github.com/future255-top/office-nightmare/commit/88bcfe0fae04208f1e2872b8d876f2eaf83e0cd9) · Profily podľa D4, D5 a schválených hlasov. Poradie KPI pred Archivárom. 25 profilov a 25 rôznych identít.
+- **BD2** [Vstup a záloha](https://github.com/future255-top/office-nightmare/commit/194025ff318e32c8445d0ef49e3a9e969722ce84) · Po 13 situácií s tromi variantmi. Špecifické mechaniky majú vlastný identifikátor. 585 unikátnych viet a skupín ID.
