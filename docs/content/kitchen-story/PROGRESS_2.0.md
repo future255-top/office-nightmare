@@ -21,3 +21,4 @@
 - KS20 · Vstup a bod obnovy `f9b5865480cd16834aab73d997f536e22ab65ac9`. 30/30 testov. 12 600 kontrol zostáv na trasách, 12 600 rozdelení podpory a 1 024 kombinácií epilógov. Kontrola mapovania dialógov a profilu v troch slotoch.
 - KS21 · Vstup a bod obnovy `d1bd6173e4ab1f7e041e995f28569fa95b6de3b4`. 110 jedinečných tém, 20 kapitol, kontrola predpokladov bez cyklov. Záloha backup/content-kitchen-story-before-ks21-d1bd6173.
 - KS22 · Vstup a bod obnovy `3101dc4fae6f9553f81fc2d02a54f47c41842c00`. Cielené skúšky zvládnutia, odhaleného cieľa, preskočenia, nedostatku energie, nabitia a ulti.
+- KS23 · Vstup a bod obnovy `e2872b6c40c1b9090cb1973f7a522c28f4df50ab`. Overených sedem hraníc vrátane predvolene vypnutej výmeny, rozhodnutia bez odporúčania karty a potvrdeného prechodu.

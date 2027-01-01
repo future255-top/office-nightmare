@@ -21,3 +21,4 @@
 - [x] KS20 · Riadenie príbehu, regresie a odovzdanie kampane
 - [x] KS21 · Mapa učenia a miesta s vysokou záťažou
 - [x] KS22 · Kontextový úvod s Hydrou
+- [x] KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou
