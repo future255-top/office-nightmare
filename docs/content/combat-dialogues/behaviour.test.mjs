@@ -13,3 +13,10 @@ test('BD19 · explicit campaign order and 35 alternative actions',()=>{
   assert.ok(Object.keys(x.alternatives).every(k=>Number.parseInt(k)===x.model))
  }
 })
+test('BD29 · every mapped action was actually settled, with no undocumented extra ID',()=>{
+ const results=JSON.parse(readFileSync(new URL('patterns.json',import.meta.url)))
+ for(const {boss,base,alternatives} of map){
+  const observed=Object.keys(results[boss].attacks)
+  assert.deepEqual(observed.sort(),[...base,...Object.keys(alternatives)].sort(),boss)
+ }
+})

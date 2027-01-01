@@ -4,6 +4,10 @@ Samostatný slovenský obsah pre mobilné bubliny. Východisko [88bcfe0f](https:
 
 Poradie určuje [D4](../../simulations/b8-campaign/D4.md), účinky [D5](../../simulations/b8-campaign/D5.md) a hranice príbehu [rozhodnutia](../../ROZHODNUTIA_2.0.md). Hlasy vychádzajú z [diskusie](../../simulations/b8-campaign/DISKUSIA.md#osobnosti) a [útokov](../../simulations/b8-campaign/UTOKY_PRIBEH.md). Profily v PERSONALITIES.md sú réžia prejavu. Nepridávajú postavám schopnosti.
 
+## Tretia etapa
+
+[Odovzdanie BD19–BD29](HANDOFF_3.md) · [Mapa D5](MAPA.md) · [Párované súboje](POROVNANIE.md) · [Časovanie](TICHO.md) · [Reprodukcia](REPRODUKCIA.md). Voliteľný vstup cez `liveEvents` vyžaduje aj `events.mjs` a `rewards.mjs`. Experimenty so správaním bossov bežia iba v samostatných procesoch.
+
 ## Druhá etapa
 
 Aktuálny vstup pre klienta je [safe.mjs](safe.mjs). Začni dokumentom [HANDOFF_2.md](HANDOFF_2.md). Pozri aj [výsledky po postavách](STATISTICS.md), [párový test D5](D5.md) a [vzťahy 45 dvojíc](relationships.mjs).

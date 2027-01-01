@@ -3,9 +3,18 @@ import assert from 'node:assert/strict'
 import {instrument,recorder} from './observe.mjs'
 import {dialogueBridge} from './safe.mjs'
 import {liveDialogue} from './memory.mjs'
+import {confirmedLiveFrame} from './events.mjs'
+import {rewards} from './rewards.mjs'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+const extendedEvents=process.argv[3]==='adaptive'
 let bridge,live,prior,restored=0,frames=0,spoken=0,attempts=0
 const json=x=>JSON.parse(JSON.stringify(x))
 const observer=recorder((config,frame,packet)=>{
+ if(extendedEvents){
+  config={...config,timing:'adaptive',liveEvents:true}
+  frame=confirmedLiveFrame(config,packet)
+ }
  if(frame.seq===1){
   attempts++
   bridge=dialogueBridge(config,prior)
@@ -30,8 +39,15 @@ const observer=recorder((config,frame,packet)=>{
  assert.equal(bridge.next(view),null)
  assert.deepEqual(bridge.memory(),live.memory())
  if(frame.outcome!=='active')prior=bridge.memory()
-})
+},extendedEvents)
 const {campaign}=await instrument(process.argv[2],observer,true)()
+if(extendedEvents){
+ const base=pathToFileURL(resolve(process.argv[2],'docs/simulations')+'/').href
+ const {cards}=await import(base+'b2-cards.mjs')
+ const {rewardPairs}=await import(base+'b8-campaign/synergy.mjs')
+ const owner=k=>cards.find(c=>c.key===k).heroId
+ assert.deepEqual(rewards.map(r=>[r.recipe,r.first,r.last]),rewardPairs.map(r=>[r.id,...r.keys.map(owner)]))
+}
 observer.reset()
 const x=campaign(50003,'elixir',false,'keeper',.75,{mode:'C2',trial:'D',light:true,fast:true,live:true,
  rewards:true,d2:true,d3:true,relief:1,master:'mixed',d4:{policy:'steady',powers:true,shield:12,sweep:false}})
