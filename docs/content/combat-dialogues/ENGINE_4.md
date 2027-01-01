@@ -34,3 +34,11 @@ Výstup `facts` zahŕňa aj čiastočné blokovanie, zmenu cieľa, pasívne lie�
 |Nadčasy|184|5 942|60|70/72|
 
 Zhodných 518 párov, 15 460 krokov na stranu. V zapnutej vetve 11 257 náhľadov bez doručenia, 276 dokončených postupov vrátane 125 odložených a 125 samostatných vyhodnotení. Štyri zostavy v každom režime. 86 odviet. Kontrolný hráč skúša okamžitý účinok legálnych ťahov, každú siedmu trasu začína zámerne pasívne kvôli odvetám. Dva behy na Nadčasoch dosiahli päť pokusov u Keepera. Strop určuje meranie. Vzorka neodhaduje úspešnosť ľudí. Neobsahuje prirodzenú remízu.
+
+## BD40 · Prerušenia a hraničné stavy
+
+V režime `salient` s osobnými reakciami sme prehrali 15 978 potvrdených balíkov z 518 klientskych pokusov (3 až 33 ťahov, 86 odviet). V 5 206 prípadoch vzniklo viac udalostí naraz, najviac sedem. Po každej z 2 335 replík a po každom kroku najkratšieho aj najdlhšieho boja sme obnovili stav z JSON. Všetkých 2 473 obnovení zachovalo výsledok vrátane 324 uprostred výmeny. Zmena živých aktérov ruší odpoveď. `resume-client.mjs` navyše vyžaduje rovnaký identifikátor potvrdeného zápisu a aktuálny pohľad na boj. Ak hostiteľ nemá hodnoverný identifikátor, po návrate neprehrávať starý dialóg.
+
+Osobitný nastavený vstup Hydra 47, HP 1/0/0, štít 2/0/0, odraz a boss s jedným HP vyvolal skutočnou funkciou `action` čiastočný blok, vyradenie aj remízu. Otestované zlyhanie zápisu, obnovenie prehrateľného vstupu, nový identifikátor odvety a ignorovanie predošlého kroku. Príprava HP je testovacia skratka mimo bežných ciest.
+
+Elixir 50003, štvrtý pokus proti Architektovi. Pri nezmenenom limite D5 sa meranie skončí na 120. ťahu. Samostatná diagnostika so zvýšenou poistkou dosiahla 193 ťahov. `salient` prehovoril v ťahoch 1, 3, 96 a 180. Najdlhšie ticho trvalo 92 celých ťahov. Pri celej diagnostickej ceste prešlo 145 obnov. Zvýšenie poistky ani počtu replík neodporúčame preniesť bez rozhodnutia o slučke.

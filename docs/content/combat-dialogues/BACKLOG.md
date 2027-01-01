@@ -39,3 +39,4 @@
 - [x] **BD37** Rozbor piatich zastavení na Inboxe
 - [x] **BD38** Férovosť 15 bossov a alternatívy pri skorom vyradení
 - [x] **BD39** Kontrola inteligencie a pamäti bossov
+- [x] **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky

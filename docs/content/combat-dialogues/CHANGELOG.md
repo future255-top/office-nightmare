@@ -39,3 +39,4 @@
 - **BD37** Kontrola a sedem izolovaných alternatív na 36 pôvodných pokusoch. Bez zmeny balansu.
 - **BD38** 11 630 opakovaných stôp, 97 730 porovnaní avíza a 17 úvodov so svedkom prežitia celého tímu.
 - **BD39** Štyri modelové úrovne, 20 736 klientskych dvojíc rozhodnutí a 48 trojíc opakovaných bojov bez vplyvu pozdravu na boj.
+- **BD40** 2 473 obnovení v klientskych stopách vrátane 324 počas výmeny. Samostatná remíza odrazom a diagnostika Elixir 50003.

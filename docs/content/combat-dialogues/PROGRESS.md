@@ -39,3 +39,4 @@
 - **BD37** Rozbor piatich zastavení na Inboxe · 3 úspešných testov.
 - **BD38** Férovosť 15 bossov a alternatívy pri skorom vyradení · 4 úspešných testov.
 - **BD39** Kontrola inteligencie a pamäti bossov · 6 úspešných testov.
+- **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky · 13 úspešných testov.

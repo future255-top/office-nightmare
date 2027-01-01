@@ -7,20 +7,26 @@ import {confirmedLiveFrame} from './events.mjs'
 import {rewards} from './rewards.mjs'
 import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
-const extendedEvents=process.argv[3]==='adaptive'
+const schedule=process.argv[3]
+const extendedEvents=['adaptive','salient'].includes(schedule)
+const inspected=[]
 let bridge,live,prior,restored=0,frames=0,spoken=0,attempts=0
 const json=x=>JSON.parse(JSON.stringify(x))
 const observer=recorder((config,frame,packet)=>{
  if(extendedEvents){
-  config={...config,timing:'adaptive',liveEvents:true}
+  config={...config,timing:schedule,liveEvents:true}
   frame=confirmedLiveFrame(config,packet)
  }
  if(frame.seq===1){
   attempts++
+  inspected.push({boss:config.boss,turn:0,windows:[]})
   bridge=dialogueBridge(config,prior)
   live=liveDialogue(config,prior)
  }
  const expected=live.advance(frame)
+ const probe=inspected.at(-1)
+ probe.turn=Math.max(probe.turn,frame.turn)
+ if(expected.length)probe.windows.push(frame.turn)
  assert.equal(bridge.accept(packet),expected.length)
  assert.equal(bridge.accept(packet),0)
  const view={...frame,party:config.party}
@@ -54,4 +60,9 @@ const x=campaign(50003,'elixir',false,'keeper',.75,{mode:'C2',trial:'D',light:tr
 observer.digest(x)
 assert.equal(attempts,x.rows.length)
 assert.ok(x.rows.some(r=>r.turns===193))
-console.log(JSON.stringify({attempts,frames,spoken,restored,...observer.summary()}))
+const longest=inspected.sort((a,b)=>b.turn-a.turn)[0]
+if(schedule==='salient'){
+ assert.equal(longest.turn,193)
+ assert.ok(longest.windows.length<=6)
+}
+console.log(JSON.stringify({attempts,frames,spoken,restored,...observer.summary(),...(schedule==='salient'?{longest}:{})}))
