@@ -1,0 +1,18 @@
+# BD30 · Čo dokazuje klient po kroku
+
+Zdroj [d8b87ad0](https://github.com/future255-top/office-nightmare/tree/d8b87ad0c7073d55166387aa1cd4c12b87b10a69/v2). Izolované načítanie bez úprav. 61 kontrol v deviatich súboroch kampane prešlo. `action` aj `context` sú exporty `v2/live/combat.mjs`. V porovnaní s BD29 je dostupný podrobný klientský prechod pre dva súboje. Model D5 naďalej poskytuje zvyšok kampane.
+
+| Zdroj | Dôkaz | Použitie a hranica |
+|---|---|---|
+| `path.startCampaign/choose/next` | `campaignNo,route,edition,difficulty,run.seed,run.attempt,phase` | D5, V3 a mastery. Pokus je číslovaný od nuly. Identitu profilu, poradové číslo potvrdenia a číslo prehratia po remíze musí dodať hostiteľ. Samotný seed nestačí. |
+| `context(run).a` | `slots,life,active(key),owner(key),intent(s)` | Sloty mapujú 0 Aegis, 1 Chronos, 2 Ember, 3 Elixir. `life` sú maximá. Cieľ a sila sú avízo. `forecast` nemá právo odoslať udalosť. |
+| `action(ctx,s,key,aim)` | `null` alebo `before,after,id,owner,hero,aim,intent,hits,resolved,combinations?` | `before` odkazuje na vstup. `owner` je miestny index, `hero` trvalý. `id` je aktívna karta, pri ulti výkričník a trvalý index. Návrat objektu ani jeho pole `events` nedokazujú uloženie. `events` sú pokyny prehrávania. |
+| `before/after` | `turn,b,t,boss,before,ward,life,sh,e,charge,hand,pile,discard,rng,fire,gains,late,tactics,combos` | `b=0/1` vyberá Hydru/Keepera. Strop HP z `run.entry.boss`. `late` platí od nového avíza pri hranici 68. `f.turn` môže byť čas efektu. Používať `f.before.turn`. |
+| `opening-tactics` | `variant,redirected,blocked`, aktuálny `target` a `forces` | Obmena 1a/2a, jednorazová zmena cieľa. `redirected` označí rozhodnutie pri avíze. Cieľ po zahraní obrany sa porovnáva v rámci rovnakého ťahu. Samotný rozdiel dvoch kôl nič nedokazuje. |
+| `action(...,'end')` a `cues.response` | `strike.target/forces/tick/fortify/echo/reflected,stop,loss,lethal,gains` | Sila po modifikátoroch. `stop` je pohltenie, `loss` je čistá zmena na kópii po zásahu vrátane odložených účinkov. Počiatočný zásah ohraničiť HP. `gains` je až obnova pri ďalšom rozdaní. Pri smrti ohňom chýba útok. Pri opevnení nemusí prežiť príznak prerušenia do ďalšieho kola. |
+| `opening-combos` | `combinations[].id,energy,pending,damage,blocked,healing,shields` | Dvojica môže vrátiť energiu bez ďalšieho výsledku. 10, 11, 46, 60 sa vyhodnotia až po údere. Pri `end` sa dvojica druhý raz nespúšťa. Kniha `discoveries` sa číta až po zápise. |
+| `opening-recovery` | `run.aid,attempt,entry,max` | Po prehre sa pomoc počíta z pôvodnej zostavy. Zmena životov pri opakovaní alebo odmene nepatrí liečiteľovi. `openingHand/confirmOpening` pri prvom Keeperovi potvrdí index alebo `null`. |
+| `saveTurn/writeSave/readSave` | `outcome(f.after)`, nové `03b/04b`, porážka v boji, `retry:'draw'` | Výhru vyhodnotiť pred filmom. Remíza obnoví `entry` bez zvýšenia `attempt`. Dôkazom je pôvodné 0/0 a úspešný prechod s príznakom. Neúspešný primárny zápis je ticho. |
+| `inbox-opening` | po `confirmInbox` je uložená zostava a výbava, `inboxEntry` odvodí `battle,announcement` | `run.s` stále patrí Keeperovi. V tejto revízii chýba potvrdený bojový krok Inboxu. Jeho modelové útoky sa neposielajú do klientského mostíka. |
+
+BD18 očakáva normovaný tím a potvrdenú dávku. Do dialógovej snímky nikdy neposielať zásobu, ruku ani RNG. Identifikátor udalosti prideľuje hostiteľ po úspešnom zápise. V klientovi samostatný verejný denník potvrdených krokov zatiaľ chýba.
