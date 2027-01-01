@@ -339,6 +339,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B9.1f.5** [D3 proti D2 a skúška záveru](docs/simulations/b8-campaign/D3.md).
 - [x] **B9.1f.6** [D4 a D3, povinní hrdinovia, štyri stratégie a tri finále](docs/simulations/b8-campaign/D4.md).
 - [x] **B9.1f.7** [D5 a D4 v simulátore](docs/simulations/b8-campaign/D5.md). Vyskúšané štíty 12 a 16, dočasná II, rada pri Auditorovi, KPI, kópie a meranie zámkov.
+- [x] [Dve rady pri načítaní](docs/loading/README.md). Pripravených 100 + 100 textov, výber podľa postupu, modul ručného prechodu.
+- [ ] Zapojiť dve rady do klienta a Kancelárskej príručky. Uložiť históriu na zariadení, overiť offline spustenie, rozloženie a tlačidlo Pokračovať na A36.
 - [ ] **B9.1f.8** Návrh prvého hráčskeho testu od Firewallu cez Auditora a kuchynku po KPI. Príbeh, avíza a ručné ovládanie v klientovi. Preveriť aj náročný štart 6 pri Architektovi.
 - [ ] **B9.1g** Oddeliť frekvenciu akcií po jednotlivých bossoch, preveriť vplyv zásahov do štítov a poradie predpovedí, potom overiť tempo s hráčmi.
 

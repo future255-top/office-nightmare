@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 · Podklady na diskusiu o hrateľnosti
 
+## 2027-01-01 · Dve rady pri načítaní
+
+[100 herných a 100 pracovných tipov](../../loading/README.md), oddelené histórie, ručné pokračovanie po načítaní. Prešli štyri testy modulu a kontrola 100 dvojíc v samostatnej ukážke. Klient bez zmeny. Záloha `backup/v2-before-loading-1ba9bb0f`.
+
 ## 2027-01-01 · B9.1f.7 · D5
 
 [Porovnanie D5 a D4](D5.md). Štít 12 odporúčaný na hráčsky test. Obe verzie dokončili 335/336 štartov. Prešlo 213 testov. Klient bez zmeny. Záloha `backup/v2-before-d5-f033f10c`.
