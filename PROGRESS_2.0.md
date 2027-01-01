@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.10c · Uloženie a šiesta záchrana
+
+[SAS Necromancer](docs/B11_SAS.md) · Prešlo 183 kontrol kampane a 4 nové testy postupu po šiestom boji. Overená cesta od Hydry po šiestu záchranu a späť do prvej kuchynky na troch zmluvách. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1110c-1a91e732`.
+
 ## 2027-01-02 · B11.10b · Celý súboj a obmena 6a
 
 [SAS Necromancer](docs/B11_SAS.md) · Prešlo 66 testov vrátane starších záznamov SAS. Pri 140 porovnaniach na Pracovnom dni sa priebeh podľa sledovaných údajov zhodoval s D5. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1110b-95c52cb6`.

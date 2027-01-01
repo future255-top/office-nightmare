@@ -15,6 +15,7 @@ const p=await import(new URL('v2/campaign/path.mjs',root))
 const {thirdWin}=await import(new URL('v2/campaign/inbox-fixtures.mjs',root))
 const {dashboardLines}=await import(new URL('v2/campaign/dashboard-lines.mjs',root))
 const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
+const {sasLines}=await import(new URL('v2/campaign/sas-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
  const room=p.commitKitchen(db,won,['enter'])
@@ -44,7 +45,18 @@ for(let i=0;i<3;i++){
  const paid=p.commitQueryReward(db,active,p.queryRewards(active)[0])
  assert.equal(paid.phase,'queryDone')
  assert.deepEqual(p.readSave(db),paid)
+ const sas=sasLines[i]
+ let sixth=p.confirmSas(db,paid,sas.team)
+ assert.equal(p.sasEntry(sixth).battle.heroes.boss,[144,160,165][i])
+ for(const move of sas.line){
+  sixth=p.commitSas(db,sixth,move)
+  assert.ok(sixth,JSON.stringify(move))
+ }
+ assert.equal(sixth.phase,'free6')
+ assert.equal(p.sasVictory(p.readSave(db)).book.stage,6)
+ assert.equal(sixth.claims.length,4)
+ assert.deepEqual(p.previewKitchenReturn(db).lost.victories,[4,5,6])
  assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign settled Query Architect and returned to kitchen on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled SAS Necromancer and returned to kitchen on 3 contracts with platform substitutes',...intercepted)

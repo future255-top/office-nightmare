@@ -457,7 +457,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.9c** Uloženie piateho boja, opakovanie, piata záchrana, odmena a návrat do kuchynky.
 - [x] **B11.10a** Vstup do boja so SAS Necromancerom po piatej výhre, oprávnenosť členov tímu, výbava a prvé oznámenie na troch zmluvách. [Overenie](docs/B11_SAS.md)
 - [x] **B11.10b** Päť útokov, makro, prirážka, záznamy, obmena 6a, zmluvy a porovnanie celých súbojov so simulátorom. [Overenie](docs/B11_SAS.md)
-- [ ] **B11.10c** Uloženie šiesteho súboja, opakovanie s pomocou, šiesta záchrana a príprava na druhú kuchynku.
+- [x] **B11.10c** Uloženie šiesteho súboja, opakovanie s pomocou, šiesta záchrana a príprava na druhú kuchynku. [Overenie](docs/B11_SAS.md)
+- [ ] **B11.11a** Druhá kuchynka po SAS, liečenie deviatich hrdinov, zmluva, výbava a voľba ďalšej zostavy.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

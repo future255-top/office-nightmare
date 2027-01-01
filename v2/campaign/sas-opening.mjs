@@ -6,11 +6,15 @@ import {sas} from '../../docs/simulations/b4/sas.mjs'
 import {encounterDeal} from './encounter-deal.mjs'
 import {sasFirst} from '../live/sas-rules.mjs'
 
-export const atSas=p=>['sasOpening'].includes(p?.phase)
+export const atSas=p=>['sasOpening','sas','free6'].includes(p?.phase)
 export function beforeSas(p){
  if(!atSas(p))return p
  const {sasChoice,sasLog,...base}=p
  base.phase='queryDone'
+ if(p.phase==='free6'){
+  base.rescued=p.rescued.slice(0,5)
+  base.pool=queryVictory(base).pool
+ }
  return base
 }
 

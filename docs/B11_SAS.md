@@ -17,3 +17,11 @@ Prešlo 66 testov vrátane starších záznamov SAS. Pri 140 porovnaniach na Pra
 [Kontroly](../v2/campaign/test-sas-combat.mjs) zahŕňajú 40 kariet, 10 ulti, hranice štítu a zmeny fázy na troch zmluvách. Na Pracovnom dni sa pri 35 zostavách a štyroch rozdaniach porovnávali názvy avizovaných a vykonaných útokov, presmerovania, zdravie tímu, výsledok, počet ťahov, kombinácií a ulti. Obmena sa objavila v 122 zo 140 behov. Samostatne sa kontroloval celý výsledný stav po prehratí zo zoznamu rozhodnutí.
 
 Na jedinej trase 47 vyhrala priemerná automatická stratégia 54 z 56, 31 z 35 a 30 z 35 súbojov. Zdravie aj dostupné zostavy sa medzi zmluvami líšili. Z týchto čísel nemožno určiť úspešnosť ľudí ani izolovaný efekt zmeny zmluvy.
+
+## B11.10c · Uloženie a šiesta záchrana
+
+Prešlo 183 kontrol kampane a 4 nové testy postupu po šiestom boji. Overená cesta od Hydry po šiestu záchranu a späť do prvej kuchynky na troch zmluvách.
+
+[Postup](../v2/campaign/sas-path.mjs) ukladá potvrdené príkazy. currentSas obnoví stav vrátane cien, cieľov, záznamov a pomoci. Po prehre sasRetryOptions ponúkne prípustné zostavy a jednu pomoc na nasledujúci pokus. commitSas prijíma kartu s potrebným cieľom, ukončenie ťahu alebo potvrdené opakovanie. Záznam remízy používa spoločné pravidlá pokusov.
+
+Potvrdená výhra otvára free6. sasVictory zaznamená poslednú víťaznú zostavu, výbavu a obnovu HP. Šiesty zachránený je deviaty v evidencii. Počet bežných odmien zostane štyri. Náhľad návratu do prvej kuchynky zahŕňa tri výhry, záchrany a dve neskoršie odmeny. [Testy](../v2/campaign/test-sas-path.mjs) pokrývajú aj odmietnutý zápis, poškodený záznam, zastarané potvrdenie, opakovanie s novým tímom a všetky štyri možnosti pomoci.

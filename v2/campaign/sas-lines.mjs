@@ -1,0 +1,38 @@
+// Campaign 47, first rescue Elixir, first eligible fifth upgrade.
+export const sasLines=[
+ {team:["chronos","oracle","hex"],line:[
+  ["a","boss"],["Hex-2","boss"],["Oracle-0",0],["Hex-1"],["end"],
+  ["a","boss"],["!0","boss"],["Oracle-2"],["end"],
+  ["Hex-2","boss"],["Hex-0","boss"],["Oracle-0",0],["a","boss"],["end"],
+  ["u","boss"],["Hex-2","boss"],["Oracle-1","boss"],["end"],
+  ["a","batch1"],["u","boss"],["Hex-0","boss"],["Hex-1"],["end"],
+  ["Oracle-2"],["Hex-2","boss"],["a","boss"],["end"],
+  ["u","boss"],["Hex-0","boss"]
+ ]},
+ {team:["aegis","elixir","hex"],line:[
+  ["Hex-2","boss"],["v",1],["d","boss"],["l",0],["end"],
+  ["g"],["!2","boss"],["Hex-0","boss"],["end"],
+  ["Hex-2","boss"],["v",0],["d","boss"],["Hex-1"],["end"],
+  ["g"],["x","boss"],["Hex-0","boss"],["end"],
+  ["Hex-2","boss"],["d","boss"],["v",0],["l",0],["end"],
+  ["x","boss"],["Hex-0","boss"],["d","boss"],["Hex-1"],["end"],
+  ["Hex-2","boss"],["v",0],["d","boss"],["l",0],["end"],
+  ["Hex-2","boss"],["x","boss"],["Hex-0","boss"],["end"],
+  ["l",0],["Hex-0","boss"],["t",0],["d","boss"],["end"],
+  ["x","batch1"],["Hex-2","boss"],["d","boss"],["end"],
+  ["v",0],["Hex-0","boss"],["t",0],["l",0],["end"],
+  ["x","boss"]
+ ]},
+ {team:["elixir","aurora","volt"],line:[
+  ["Volt-1","boss"],["Volt-2",1],["l",0],["Aurora-0",0],["end"],
+  ["x","boss"],["!2","boss"],["Volt-0","boss"],["end"],
+  ["Volt-1","boss"],["Volt-2",0],["Aurora-1","boss"],["end"],
+  ["Aurora-2"],["x","boss"],["Volt-0","boss"],["end"],
+  ["Volt-1","boss"],["Volt-2",1],["l",1],["Aurora-1","boss"],["end"],
+  ["Volt-0","boss"],["x","boss"],["Volt-2",2],["end"],
+  ["Volt-1","boss"],["Volt-2",0],["Aurora-1","boss"],["l",0],["end"],
+  ["Aurora-2"],["Volt-1","boss"],["end"],
+  ["l",2],["Volt-0","boss"],["Volt-2",1],["Aurora-1","boss"],["Aurora-0",1],["end"],
+  ["x","boss"]
+ ]}
+]
