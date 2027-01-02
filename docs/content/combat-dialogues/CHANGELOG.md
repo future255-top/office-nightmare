@@ -65,3 +65,4 @@
 - **BD63** Skutočné KS60 a BD55 na troch trasách. 487 bodov, 31 výukových okien, 12 záchran, tri obnovenia počas 05b.K2 a nulové kolízie. B07 má voliteľné blokovanie hostiteľom.
 - **BD64** MP66 overený na starších trasách a oboch vetvách free6. channel6 odmietne cudziu revíziu, slot a pokus. Riadená remíza s modelovým obalom obnovy neprizná zásah.
 - **BD65** 362 dvojíc potvrdení B07 vrátane vstupov a resetov. Zhodné stavy, ceny aj RNG. Otestované tri voľby na kópiách, chybný zápis, návraty, zmena zmluvy a dve formy novej výhry.
+- **BD66** B07 overený v 300 prehratiach pravidiel s 13 474 snímkami. V 187 zo 194 bežných bojov zazneli tri alebo štyri vety bossa. Bez kolízie a opakovania významu. BD55 kontrola 519 a 240 pokusov.

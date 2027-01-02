@@ -65,3 +65,4 @@
 - [x] **BD63** Jeden vlastník okna s KS60
 - [x] **BD64** Obnova B07 a potvrdenia MP66
 - [x] **BD65** Siedmy súboj v dvoch nezávislých kópiách
+- [x] **BD66** Kontrolná vzorka B01–B07 a meranie rytmu
