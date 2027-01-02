@@ -2,7 +2,7 @@
 
 **Blok 8A · Nová réžia 2. 1. 2027 · Pôvodný scenár z 30. 12. 2026**
 
-[Tempo a dialógy](#tempo-a-dialógy) · [Réžia podľa ID](#réžia-všetkých-scén) · [Objavy desiatich hrdinov](#prvý-prejav-schopnosti) · [Od Hydry](#od-hydry-po-návrat-desiatich) · [Od protokolu](#od-protokolu-po-serverovňu) · [Medzifázy](#medzifázy-v-boji) · [Záver](#jeden-koniec-a-dva-samostatné-bonusy)
+[Tempo a dialógy](#tempo-a-dialógy) · [Prvky anime](#prvky-anime) · [Réžia podľa ID](#réžia-všetkých-scén) · [Objavy desiatich hrdinov](#prvý-prejav-schopnosti) · [Od Hydry](#od-hydry-po-návrat-desiatich) · [Od protokolu](#od-protokolu-po-serverovňu) · [Medzifázy](#medzifázy-v-boji) · [Záver](#jeden-koniec-a-dva-samostatné-bonusy)
 
 > **Prerábka od 1. 1. 2027.** Pre poradie pätnástich bojov, štyri kuchynky, bonusy a čísla filmov použiť [register scén](8A_REGISTER_SCEN.md). Priamy strih do súboja sa riadi [pravidlom spoločného nástupu](8A_PLAN_SCEN.md#príprava-na-boj) a [réžiou B+ pre 15 bossov](8A_AKCIA_B_PLUS.md). Po prípadných zásahoch sa hrdinovia znova postavia vedľa seba. Kamera ich opustí, ukáže vyčkávajúceho bossa a až potom prevezme obraz hra. Pôvodné repliky nižšie zachovávame ako zdroj. Pri novšom schválenom závere platia [rozhodnutia kampane](ROZHODNUTIA_2.0.md).
 
@@ -35,6 +35,14 @@ Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. 
 **Čítanie na telefóne.** Vyhraď kontrastné miesto už pri kreslení. Nezakrývaj tvár, gesto, predmet ani kľúčový efekt. Počas čítania drž text aj hovoriaceho stabilne v obraze. Dlhú repliku rozdeľ pri prirodzenej pauze a zachovaj pôvodné znenie aj polohu. Čas rátaj od zobrazenia celého úseku. Pri skúške prečítaj vetu pohodlne nahlas, potom nechaj priestor na návrat pohľadu k obrazu. Až potom môže prísť ďalší text, strih alebo dôležitý pohyb. Pri nedostatku miesta rozšír kompozíciu, pri nedostatku času predĺž film. Staršie stopáže a hudobné značky sú orientačné.
 
 **Kontrola pred exportom.** V mobilnej veľkosti prehraj scénu raz bez zvuku bežnou rýchlosťou, bez pauzy a pretáčania. Pri každej replike over, či z jej polohy ihneď spoznáš hovoriaceho, stihneš ju dočítať a pozrieť sa späť na prostredie. Potom skontroluj priestorový následok akcie. Zapíš čas problematického miesta, odstráň zbytočný strih alebo predĺž držanie a kontrolu zopakuj. V súhrne odlíš náhľad od overenia na telefóne.
+
+### Prvky anime
+
+Prvky anime sú povolené v celej príbehovej časti, najmä v boji. Použi ich podľa významu záberu. Napätie môže zvýrazniť detail očí alebo šikmý komiksový panel. Smer útoku ukážu rýchlostné čiary v pozadí, silu zásahu krátky kontrastný obraz a následnú pauzu poletujúci prach. V pokojnej scéne môže stačiť odlesk v očiach bez zmeny záberu.
+
+Zachovaj polygonálnu kresbu 2.5D, podobu postáv a čitateľnosť priestoru. Efekt môže prebehnúť na jednej pevnej ilustrácii. Vynechaj série medzipôz a rýchlych prestrihov. Po zásahu nechaj vyniknúť následok v prostredí. Výrazný efekt načasuj mimo čítania. Dialóg zostáva pri hovoriacej postave.
+
+Pri 04a môže v úzkom paneli nad zasadačkou na okamih vyniknúť odraz ručičky v Chronosových okuliaroch. Pri cvaknutí Keeperových hodiniek sa zastavia aj čiary za letiacim predmetom. Podrž rovnaký rám, aby divák rozpoznal úplné zastavenie času.
 
 ### Prológ a voľba
 

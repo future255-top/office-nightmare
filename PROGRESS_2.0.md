@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · 8A · Prvky anime
+
+[Scenár](docs/8A_SCENAR_KAMPANE.md#prvky-anime) a B+ povoľujú prvky anime najmä v boji. Príklady pre Hydru a Keepera zachovávajú tempo a pevné kompozície. Kontrola ID, odkazov a replík. Záloha `backup/v2-before-8a-anime-8201585d`. Bez úprav videí a hry. Vývoj pokračuje z B11.11a.
+
 ## 2027-01-02 · 8A · Tempo ilustrácií a dialógy
 
 [Scenár](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) dopĺňa poznámku k tempu pre 62 častí a 5 medzifáz. Pokojný obraz unesie viac odpovedí. Dialógové titulky sú zakázané, čas na dočítanie a návrat k obrazu má prednosť pred stopážou. Kontrola ID, stĺpcov, odkazov a pôvodných replík. Záloha `backup/v2-before-8a-rytmus-76de29be`. Bez úprav MP4, klienta a nasadenia. Vývoj hry pokračuje z B11.11a.

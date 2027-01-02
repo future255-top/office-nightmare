@@ -1,5 +1,7 @@
 # Office Nightmares – pravidlá projektu
 
+[Prvky anime](docs/8A_SCENAR_KAMPANE.md#prvky-anime) sú povolené vo všetkých príbehových scénach, najmä v boji. Zachovať pevné kresby, štýl 2.5D, pokojný rytmus dialógov a čas na vnímanie prostredia.
+
 **Tempo a text.** Podľa [pravidiel scenára](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
 
 ## 2027-01-02 · Filmový polygonálny komiks 2.5D

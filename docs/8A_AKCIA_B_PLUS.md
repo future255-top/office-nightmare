@@ -1,5 +1,7 @@
 # Filmová akcia B+ · Office Nightmares 2.0
 
+**[Prvky anime](8A_SCENAR_KAMPANE.md#prvky-anime) sú vítané najmä v boji.** Pri 03a môžu čiary za čeľusťami Hydry ukázať smer výpadu. Pri kontakte so štítom vynikne silueta Aegis. Potom drž celok s padajúcimi črepinami. Zachovaj pevné pózy, čitateľný priestor a čas na dialóg.
+
 **Tempo a text.** Podľa [pravidiel scenára](8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
 
 **Spôsob zobrazenia** určuje [scenár po jednotlivých ID](8A_SCENAR_KAMPANE.md#réžia-všetkých-scén). Kontakt, úhyb a návrat majú mať čitateľný výsledok. Postava drží pózu, v priestore sa mení svetlo a padajú trosky. Bez série medzipôz bojovníkov. Hernú animáciu toto pravidlo nemení.

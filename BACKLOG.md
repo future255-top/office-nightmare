@@ -2,6 +2,8 @@
 
 ## Aktuálny plán
 
+- [x] 8A · Zahrnúť do réžie [voliteľné prvky anime](docs/8A_SCENAR_KAMPANE.md#prvky-anime), najmä pri akcii.
+
 - [x] 8A · [Tempo a text pri postave](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) pre každú scénu a medzifázu.
 - [ ] Pri ďalších revíziách preveriť najmä 04a bez dialógových titulkov, pokojné pasáže 01 a oba dopady kvapiek Z01. Overiť v mobilnej veľkosti bez pauzy aj na A36.
 
