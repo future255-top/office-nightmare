@@ -489,7 +489,9 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.16b** [KPI Devourer](docs/B11_KPI.md) vrátane prehry, odmeny, návratu a obnovy.
 - [x] **B11.17a** [Voľný výber po KPI a rozdanie pre Archivára](docs/B11_ARCHIVIST.md).
 - [x] **B11.17b** [Bojové pravidlá Archivára a kontrola pečatí po štíte](docs/B11_ARCHIVIST.md).
-- [ ] **B11.17c** Napojenie Archivára na uloženie, prehru, odmenu a návrat do tretej kuchynky.
+- [x] **B11.17c** [Výsledok, uloženie, opakovanie a obnova odmien za KPI a Archivára](docs/B11_ARCHIVIST.md).
+- [ ] **B11.18a** Vstup na Replikátora s povinnou Nox vrátane jej príbehového zotavenia a dočasnej II.
+- [ ] **B11.17d** Pri ladení overiť na odlišných trasách a s hráčmi, či má vedomé rozbíjanie pečatí dostatočný význam. [Meranie](docs/B11_ARCHIVIST.md)
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

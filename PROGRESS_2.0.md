@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.17c · Archivár dokončený vo vývojovom jadre
+
+[Jedenásty súboj](docs/B11_ARCHIVIST.md) zahŕňa opakovanie s jednou pomocou, ôsmu voľbu vylepšenia aj návrat do tretej kuchynky. Kombinácie odomknú pečať hneď po splnení. Prešlo 22 záverečných testov a tri trasy od Hydry s náhradami rozhraní prehliadača. Zo 720 dodatočných súbojov modely vyhrali 717. Vyváženie si vyžiada samostatné overenie. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1117c-8541d45a`.
+
 ## 2027-01-02 · B11.17b · Pečate a útoky Archivára
 
 [Dve fázy a odmena za tretiu pečať](docs/B11_ARCHIVIST.md). Výber po štíte a oneskorených efektoch chráni splniteľnosť. Prešlo 17 testov a 240 porovnaní s D5 pri rovnakom poradí vyhodnotenia. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1117b-1bdd3b72`.

@@ -8,8 +8,11 @@ import {duel} from '../../docs/simulations/b8-campaign/campaign15.mjs'
 import {tenthWin} from './archivist-fixtures.mjs'
 import {contracts} from '../live/contracts.mjs'
 
+let campaign
+const standard=()=>campaign??=tenthWin(1)
+
 test('240 D5 comparisons with seals evaluated after settlement including delayed effects, follow-up, cooldown and replays',()=>{
- const done=tenthWin(1),win=p.kpiVictory(done),{teams,hp}=p.archivistPlan(done)
+ const done=standard(),win=p.kpiVictory(done),{teams,hp}=p.archivistPlan(done)
  let wins=0,runs=0,variants=0,areas=0,reflections=0,redirected=0
  for(const team of teams)for(const seed0 of [47,40001]){
   const gear=p.previewArchivist(done,team),base={...done,run:{...done.run,seed:seed0}}
@@ -49,7 +52,7 @@ test('240 D5 comparisons with seals evaluated after settlement including delayed
 
 import {select,limits} from '../../docs/simulations/b8-campaign/archivist.mjs'
 test('a late ward cannot invalidate the promised route through a seal',()=>{
- const done=tenthWin(1),gear=p.previewArchivist(done,['chronos','aegis','ember'])
+ const done=standard(),gear=p.previewArchivist(done,['chronos','aegis','ember'])
  const {battle:s}=archivistAttempt(done,gear)
  const m=archivistRules(contracts[1],13)
  delete s.tactics
@@ -76,4 +79,26 @@ test('phase boundary is below half the actual HP on each contract',()=>{
   assert.equal(limits({maxBoss,boss:hp},true).phase,1)
   assert.equal(limits({maxBoss,boss:hp-1},true).phase,2)
  }
+})
+
+test('Časový štít breaks a third seal immediately, even when only the combo crosses 11',()=>{
+ const done=standard(),gear=p.previewArchivist(done,['chronos','aegis','ember'])
+ const {battle:s,seed}=archivistAttempt(done,gear)
+ s.opening.before=s.heroes.boss=s.opening.boss=65
+ s.opening.turn=s.heroes.turn=5
+ s.heroes.hand=['r','d','g','v','w']
+ s.heroes.pile=s.deck.map(c=>c.key).filter(k=>!s.heroes.hand.includes(k))
+ s.seal={kind:'shield',key:'w',need:11,boss:65,sh:0}
+ s.marked='w'
+ s.broken=s.tactics.broken=2
+ const before=[['v',0],['r']]
+ assert.equal(replayArchivist(s,done.difficulty,seed,before).announcement.seal.remaining,1)
+ const after=replayArchivist(s,done.difficulty,seed,[...before,['d']])
+ assert.equal(after.battle.broken,3)
+ assert.equal(after.announcement.seal,null)
+ assert.ok(after.legal.moves.some(([key])=>key==='w'))
+ const next=replayArchivist(s,done.difficulty,seed,[...before,['d'],['w'],['end']])
+ assert.equal(next.battle.broken,3)
+ assert.equal(next.battle.rest,true)
+ assert.ok(next.battle.heroes.hand.length>=6)
 })

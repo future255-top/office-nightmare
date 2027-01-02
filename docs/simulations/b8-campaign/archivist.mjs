@@ -58,6 +58,12 @@ export function select(s,seed,previous,d3=false){
  }
  return null
 }
+// A combo or a mastery can add the last points after the card itself.
+// Rechecking an already open seal must never count it a second time.
+export function resolveSeal(s,reward=true){
+ if(!s.seal||progress(s.seal,s.heroes)<s.seal.need)return s
+ return {...s,seal:null,broken:s.broken+1,archiveBonus:reward&&s.broken===2}
+}
 export function archivist(seed,reward=true,d3=false,model=basic,defer=false){
  function start(s,broken=0,previous=null,rest=false){
   const next={...s,blocked:[],broken,rest,archiveBonus:false}
@@ -78,13 +84,8 @@ export function archivist(seed,reward=true,d3=false,model=basic,defer=false){
    return {...r,state:start(r.state,s.broken,s.marked,s.archiveBonus)}
   }
   if(s.seal&&move.includes(s.seal.key))throw Error('Zapečatená karta')
-  const r=model.step(s,move),n=r.state
-  if(s.seal&&progress(s.seal,n.heroes)>=s.seal.need){
-   n.seal=null
-   n.broken=s.broken+1
-   n.archiveBonus=reward&&n.broken===3
-  }
-  return r
+  const r=model.step(s,move)
+  return {...r,state:resolveSeal(r.state,reward)}
  }
  return {start,intent,step,moves:s=>feasible(s,s.seal?.key??null),special:()=>[]}
 }

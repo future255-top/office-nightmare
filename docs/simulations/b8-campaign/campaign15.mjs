@@ -24,7 +24,7 @@ import {stepKeeper,keeperIntent} from '../b7-keeper.mjs'
 import {modelMoves} from '../b7-model-moves.mjs'
 import {makeArena} from '../k14-arena.mjs'
 import {prototype} from './prototypes.mjs'
-import {archivist} from './archivist.mjs'
+import {archivist,resolveSeal} from './archivist.mjs'
 import {devourer} from './kpi.mjs'
 import {replicator} from './replicator.mjs'
 import {administrator} from './admin.mjs'
@@ -183,6 +183,7 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
   }
   if(k==='end')storyAction(s,stats,who,'end',m.intent(s),actor?.current?.id)
   const step=skill.play(s,move)
+  if(k!=='end'&&stage===10&&trial?.settledSeals)step.state=resolveSeal(step.state)
   if(p.d3&&stage===7&&k==='end')stats.penalty+=step.result.strike?.extraD3?.reduce((a,b)=>a+b,0)??0
   if(p.d2&&stage===10&&step.state.broken>stats.broken)stats.broken=step.state.broken
   if(p.d2&&p.free.includes(k))trace.reservePlays.push(k)

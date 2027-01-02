@@ -71,13 +71,18 @@ function read(p){
   }else if(op==='branches'&&event.length===2){
    changeBranches(book,v)
    choice=gear(book,teams,choice.inactive,choice.team,{},p.discoveries)
-  }else if(op==='return'&&event.length===2){
-   if(v===null)continue
-   if(!v?.choice||!same(v,{team:v.team,choice:earlier.rewardIdentity(v.choice)}))
-    throw Error('Chybná história KPI')
-   // Validate against the book at this point, before any later branch changes.
-   const won=recordVictory(book,10,v.team,routeIds(p),p.run.seed)
-   confirmUpgrade(won.book,v.choice)
+  }else if(op==='return'&&[2,3].includes(event.length)){
+   if(v===null&&event.length===2)continue
+   // Replay the paid sequence against a disposable book. The actual
+   // kitchen inventory stays at stage nine until each boss is won again.
+   let prior=book
+   for(let i=1;i<event.length;i++){
+    const claim=event[i]
+    if(!claim?.choice||!same(claim,{team:claim.team,choice:earlier.rewardIdentity(claim.choice)}))
+     throw Error('Chybná história odmien po tretej kuchynke')
+    const won=recordVictory(prior,9+i,claim.team,routeIds(p),p.run.seed)
+    prior=confirmUpgrade(won.book,claim.choice)
+   }
   }else throw Error('Neplatná voľba v tretej kuchynke')
  }
  return {...d,...choice,book,roster:poolIds(p),unlocked:win.unlocked,free:win.free}

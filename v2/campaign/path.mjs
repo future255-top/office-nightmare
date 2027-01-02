@@ -1,3 +1,8 @@
+import {atArchivist,beforeArchivist,proposeArchivist} from './archivist-opening.mjs'
+import {validArchivist,extendsArchivist,archivistInventory,archivistReturn,proposeArchivistMove,proposeArchivistReward} from './archivist-path.mjs'
+export {currentArchivist,archivistInventory,archivistRetryOptions,archivistRewards,archivistVictory,archivistClaim} from './archivist-path.mjs'
+export {archivistEntry} from './archivist-opening.mjs'
+import {required as storyRequired} from '../../docs/simulations/b8-campaign/d4.mjs'
 import {atKpi,beforeKpi,validKpi,extendsKpi,kpiInventory,kpiReturn,proposeKpiMove,proposeKpiReward} from './kpi-path.mjs'
 export {kpiInventory,currentKpi,kpiRetryOptions,kpiVictory,kpiRewards,kpiClaim} from './kpi-path.mjs'
 import {atAuditor,beforeAuditor,proposeAuditor} from './auditor-opening.mjs'
@@ -43,7 +48,7 @@ import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 const returnCount=p=>firstReturns(p)+(p.thirdKitchen?.events.filter(e=>e[0]==='return').length??0)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3','kpiOpening','kpi','prize10','kpiDone']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3','kpiOpening','kpi','prize10','kpiDone','archivistOpening','archivist','prize11','archivistDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -80,9 +85,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const third=beforeKpi(p),ninth=beforeThird(third),eighth=beforeAuditor(ninth),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  const tenth=beforeArchivist(p),third=beforeKpi(tenth),ninth=beforeThird(third),eighth=beforeAuditor(ninth),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(ninth)&&validThird(third)&&validKpi(p,third)
+   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(ninth)&&validThird(third)&&validKpi(tenth,third)&&validArchivist(p,tenth)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -247,7 +252,8 @@ export function readSave(storage){
   if(sameRun(copy,safe)&&returnCount(copy)!==returnCount(safe))
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&((safe.kpiLog?.events.length??0)>(copy.kpiLog?.events.length??0)||
+    (safe.phase===copy.phase&&((safe.archivistLog?.events.length??0)>(copy.archivistLog?.events.length??0)||
+      (safe.kpiLog?.events.length??0)>(copy.kpiLog?.events.length??0)||
       (safe.thirdKitchen?.events.length??0)>(copy.thirdKitchen?.events.length??0)||
       (safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
       (safe.auditorLog?.events.length??0)>(copy.auditorLog?.events.length??0)||
@@ -275,7 +281,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3','kpiOpening','kpi','prize10','kpiDone'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3','kpiOpening','kpi','prize10','kpiDone','archivistOpening','archivist','prize11','archivistDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -303,6 +309,11 @@ function extendsNinth(old,p){
  const c=beforeAuditor(a),d=beforeAuditor(b)
  return extendsFirewall(c,d)&&extendsSeventh(c,d)
 }
+function extendsTenth(old,p){
+ if(!extendsArchivist(old,p))return false
+ const a=beforeArchivist(old),b=beforeArchivist(p)
+ return extendsKpi(a,b)&&extendsNinth(beforeKpi(a),beforeKpi(b))
+}
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
  if(p.mastery||p.edition&&['04a','keeper'].includes(p.phase)){
@@ -310,7 +321,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsKpi(old,p)||!extendsNinth(beforeKpi(old),beforeKpi(p))||
+    !extendsTenth(old,p)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -353,8 +364,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atKpi(p)||atMeeting(p)||atFirewall(p)||atAuditor(p)||p.phase==='room3'){
-  const read=atKpi(p)?kpiInventory:p.phase==='room3'?roomInventory:atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
+ if(atArchivist(p)||atKpi(p)||atMeeting(p)||atFirewall(p)||atAuditor(p)||p.phase==='room3'){
+  const read=atArchivist(p)?archivistInventory:atKpi(p)?kpiInventory:p.phase==='room3'?roomInventory:atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
   .map(({key,tier,branch})=>tier==='III'?{key,rank:3,branch}:{key,rank:tier==='II'?2:1})
  }
@@ -484,11 +495,11 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
-const returnPlan=p=>atKpi(p)?kpiReturn(p):atAuditor(p)?auditorReturn(p):atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
+const returnPlan=p=>atArchivist(p)?archivistReturn(p):atKpi(p)?kpiReturn(p):atAuditor(p)?auditorReturn(p):atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old)&&!atAuditor(old)&&!atKpi(old))return null
+ if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old)&&!atAuditor(old)&&!atKpi(old)&&!atArchivist(old))return null
  const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
@@ -598,4 +609,21 @@ export function archivistPlan(p){
 }
 export function previewArchivist(p,team,changes={}){
  return p?.phase==='kpiDone'&&ready(p)?archivePreview(p,team,changes):null
+}
+
+export function confirmArchivist(storage,p,team,changes={},onDegraded){
+ return commitDecision(storage,p,{team,changes},proposeArchivist,onDegraded)
+}
+
+export function commitArchivist(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeArchivistMove,onDegraded)
+}
+export function commitArchivistReward(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,proposeArchivistReward,onDegraded)
+}
+
+// Advance notice only. Nox is optional against the Archivist.
+export function replicatorNotice(p){
+ if((p?.phase==='kpiDone'||atArchivist(p))&&ready(p))return {stage:12,required:storyRequired[12]}
+ return null
 }

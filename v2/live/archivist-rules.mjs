@@ -1,4 +1,4 @@
-import {archivist} from '../../docs/simulations/b8-campaign/archivist.mjs'
+import {archivist,resolveSeal} from '../../docs/simulations/b8-campaign/archivist.mjs'
 import {pressure} from '../../docs/simulations/b8-campaign/d2.mjs'
 import {replayEncounter} from './encounter-combat.mjs'
 import {cardCost,limits} from '../../docs/simulations/b3-abilities.mjs'
@@ -72,7 +72,8 @@ export function archivistRules(difficulty,seed){
   return next
  }
  function advance(s,out){
-  if(!out.result||out.state.outcome!=='active')return out
+  if(!out.result)return {...out,state:resolveSeal(out.state)}
+  if(out.state.outcome!=='active')return out
   const n=out.state,h=n.heroes,z=out.result.strike
   if(z&&s.tactics.variant){
    if(s.tactics.variant==='10b'&&out.result.fullBlocks&&h.hand.length<7&&h.pile.length)

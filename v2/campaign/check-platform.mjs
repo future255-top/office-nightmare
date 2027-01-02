@@ -18,6 +18,7 @@ const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
 const {sasLines}=await import(new URL('v2/campaign/sas-lines.mjs',root))
 const {meetingLines}=await import(new URL('v2/campaign/meeting-lines.mjs',root))
 const {firewallLines}=await import(new URL('v2/campaign/firewall-lines.mjs',root))
+const {archivistLines}=await import(new URL('v2/campaign/archivist-lines.mjs',root))
 const {kpiLines}=await import(new URL('v2/campaign/kpi-lines.mjs',root))
 const {auditorLines}=await import(new URL('v2/campaign/auditor-lines.mjs',root))
 for(let i=0;i<3;i++){
@@ -114,6 +115,33 @@ for(let i=0;i<3;i++){
  const tenthDone=p.commitKpiReward(last,tenth,p.kpiRewards(tenth)[0])
  assert.equal(p.kpiVictory(p.readSave(last)).book.stage,10)
  assert.equal(tenthDone.claims.length,7)
+ const archive=memory(tenthDone),ar=archivistLines[i]
+ let eleven=p.confirmArchivist(archive,tenthDone,ar.team),rests=0
+ assert.equal(eleven.phase,'archivistOpening')
+ for(const action of ar.line){
+  const before=p.currentArchivist(eleven)
+  if(before.battle.rest&&!before.battle.played.length){
+   assert.equal(before.battle.seal,null)
+   assert.equal(before.battle.broken,3)
+   assert.equal(before.battle.heroes.hand.length,i===2?7:6)
+   if(i===2){
+    assert.equal(before.last.result.strike.name,'10b')
+    assert.ok(before.last.result.fullBlocks>0)
+   }
+   rests++
+  }
+  eleven=p.commitArchivist(archive,eleven,action)
+  assert.ok(eleven,JSON.stringify(action))
+  assert.deepEqual(p.readSave(archive),eleven)
+ }
+ assert.equal(rests,1)
+ assert.equal(eleven.phase,'prize11')
+ const archivePaid=p.commitArchivistReward(archive,eleven,p.archivistRewards(eleven)[0])
+ assert.equal(archivePaid.claims.length,8)
+ assert.equal(p.archivistVictory(p.readSave(archive)).book.stage,11)
+ const rewind=p.previewKitchenReturn(archive)
+ assert.deepEqual(rewind.lost.victories,[10,11])
+ assert.equal(p.confirmKitchenReturn(archive,rewind,true).phase,'room3')
  assert.equal(p.confirmKitchenReturn(last,p.previewKitchenReturn(last),true).phase,'room3')
  assert.equal(p.confirmKitchenReturn(audit,p.previewKitchenReturn(audit),true).phase,'room2')
  const preview=p.previewKitchenReturn(eighth)
@@ -124,4 +152,4 @@ for(let i=0;i<3;i++){
  assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign settled KPI Devourer, specialized and returned to all three kitchens independently on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled the Archivist, specialized and returned to all three kitchens independently on 3 contracts with platform substitutes',...intercepted)
