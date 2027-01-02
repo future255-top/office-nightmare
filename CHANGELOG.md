@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · 8A · Tempo ilustrácií a dialógy
+
+[Scenár](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) dopĺňa poznámku k tempu pre 62 častí a 5 medzifáz. Pokojný obraz unesie viac odpovedí. Dialógové titulky sú zakázané, čas na dočítanie a návrat k obrazu má prednosť pred stopážou. Kontrola ID, stĺpcov, odkazov a pôvodných replík. Záloha `backup/v2-before-8a-rytmus-76de29be`. Bez úprav MP4, klienta a nasadenia. Vývoj hry pokračuje z B11.11a.
+
 ## 2027-01-02 · 8A · Filmový komiks 2.5D
 
 [Scenár](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) obsahuje pevné kompozície, kameru a strih pre celú kampaň, [objavy všetkých desiatich postáv](docs/8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti) a kontrolu série póz. Zladené pravidlá výroby, register aj B+. Kontrola dokumentácie pokrýva 27 riadkov kampane, 9 úsekov prológu, 7 záchran, 15 nástupov, 5 medzifáz a oba bonusy. Záloha `backup/v2-before-8a-rezia-25d-20270102`. Bez nových exportov, zmeny hry či nasadenia. Vývoj pokračuje z B11.11a.

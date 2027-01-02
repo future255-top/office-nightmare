@@ -1,5 +1,7 @@
 # Filmová akcia B+ · Office Nightmares 2.0
 
+**Tempo a text.** Podľa [pravidiel scenára](8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
+
 **Spôsob zobrazenia** určuje [scenár po jednotlivých ID](8A_SCENAR_KAMPANE.md#réžia-všetkých-scén). Kontakt, úhyb a návrat majú mať čitateľný výsledok. Postava drží pózu, v priestore sa mení svetlo a padajú trosky. Bez série medzipôz bojovníkov. Hernú animáciu toto pravidlo nemení.
 
 **2. 1. 2027 · Schválená réžia pre prerábku scén.** Rozdelenie desiatich akčných nástupov a piatich medzifáz medzi konkrétne stretnutia je pracovný plán. Výrobnú pripravenosť určuje [register scén](8A_REGISTER_SCEN.md). [Scenár](8A_SCENAR_KAMPANE.md) určuje repliky a odhalenia, [V8](BOJISKO_V8.md) podobu priestoru. Dokument nemení bojové pravidlá.
@@ -22,11 +24,11 @@ Filmový útok nemení HP, energiu, štít, stavové efekty, ruku, poradie ťaho
 
 **03a · Excel Hydra.** Po vstupe do open space zbadá Chronos v skle pohyb. Spomalenie cez detail očí, tesný úhyb, náraz hlavy do bočného stola. Ember trafí krídlo ohňom, Hydra ranu odrazí a trosky udrú do štítu Aegis. Strih na ryhu za podrážkou a padajúci prach. Papiere padajú, nasleduje pôvodný dialóg. Po verdikte „Prvá chyba.“ zaznejú kroky a v celku stojí Aegis medzi Chronosom a Ember. Kamera prejde nad štítom. Všetky tri hlavy sa ustália a sledujú skupinu. Stredná hlava vydýchne nosom. Bez rozbehnutého výdychového útoku prejdeme na rovnaký pohľad v hre. Rozbitý stôl zostáva na okraji. Celá akčná výmena môže trvať približne 12 sekúnd, dialóg má vlastné tempo.
 
-**04a · Deadline Keeper.** Chronos spomalí letiaci predmet, Keeper ho zaklapnutím hodiniek zastaví úplne. Zvuk dopadu mimo trojice spojí detail a spoločný postoj. Kamera sleduje ich pohľad po ciferník. Keeper drží hodinky v pravej ruke a čaká, ľavá zostáva voľná. Tikot pokračuje do hry. Skutočnú príčinu Emberinho návratu ukáže až 05b.K2.
+**04a · Deadline Keeper.** V spoločnom obraze nechaj voľné miesto pri Chronosovi aj pri Keeperovi. Každý text zostáva pri svojej postave. Na ciferník strihni po dočítaní, nikdy cez repliku. Chronos spomalí letiaci predmet, Keeper ho zaklapnutím hodiniek zastaví úplne. Zvuk dopadu mimo trojice spojí detail a spoločný postoj. Kamera sleduje ich pohľad po ciferník. Keeper drží hodinky v pravej ruke a čaká, ľavá zostáva voľná. Tikot pokračuje do hry. Skutočnú príčinu Emberinho návratu ukáže až 05b.K2.
 
 ## Pracovné rozdelenie pre 15 bossov
 
-Akčný nástup má približne 5–12 sekúnd akcie. Pri pokojnom nástupe nesie napätie priestor, gesto alebo dialóg. Oba končia rovnakou pripravenosťou. Stĺpec fázy označuje plánované filmové prechody. Mechanická zmena fázy môže prebehnúť aj bez videa.
+Odhad 5–12 sekúnd pre samotnú akciu možno prekročiť. Priestor na dialógy a doznenie počítaj zvlášť. Pri pokojnom nástupe nesie napätie priestor, gesto alebo dialóg. Oba končia rovnakou pripravenosťou. Stĺpec fázy označuje plánované filmové prechody. Mechanická zmena fázy môže prebehnúť aj bez videa.
 
 | Boss | Film | Nástup | Motív | Fáza |
 |---|---|---|---|---|
@@ -49,10 +51,10 @@ Akčný nástup má približne 5–12 sekúnd akcie. Pri pokojnom nástupe nesie
 ## Medzi fázami a po boji
 
 - Bežný ťah neprerušuj videom. Pri skutočnej zmene fázy počkaj na uzavretie účinkov a potvrdenie, že boj pokračuje. Pri smrteľnom zásahu preskoč medzifázu. Spúšťač určuje hra, žiadny prah HP nevpisuj do filmu.
-- Na 5–10 sekúnd sa môže skryť rozhranie. Kamera ostane pri bossovi a prostredí. Nezobrazuj domnelú zostavu ani vyradeného hrdinu. Vráť sa k pripravenému bossovi a pokračuj z presne uloženého stavu.
+- Rozhranie sa môže skryť na čas potrebný na prechod. Odhad je 5–10 sekúnd. Kamera ostane pri bossovi a prostredí. Nezobrazuj domnelú zostavu ani vyradeného hrdinu. Vráť sa k pripravenému bossovi a pokračuj z presne uloženého stavu.
 - Keeperova premena trvá približne 7 sekúnd. Strih na Keepera na kolene. Na poškodených hodinkách sa ručičky rozbehnú späť a sklo sa na okamih zdvihne. Cez odlesk prestri na Keepera už pripraveného v postoji. Hodinky nevracajú čas hry. Pri Colossovi nezobrazuj konkrétny počet aktívnych kryštálov, pri SAS a Hallucination pracuj s prostredím.
 - Časť 17 je výnimka so samostatnou príbehovou akciou mimo hráčovej trojice. Zachovaj spoluprácu Nexus, Ember, Aegis a Chronosa pri dverách. Po návrate skupiny k sebe prevezme obraz pripravený Architekt. Na tom istom mieste nepúšťaj ďalšiu medziscénu.
-- Po výhre nadviaž 5–15 sekundami následkov podľa príbehu. Neopakuj rozhodujúci zásah, pád, záchranu ani odmenu. Po prehre sa už videné filmy pri novom pokuse automaticky neopakujú. Dovtedy nevidenú medzifázu možno ukázať pri prvom dosiahnutí. Preskočenie a návrat z pozadia nesmú zopakovať účinky.
+- Po výhre nechaj doznieť následky podľa príbehu. Odhad 5–15 sekúnd možno predĺžiť. Neopakuj rozhodujúci zásah, pád, záchranu ani odmenu. Po prehre sa už videné filmy pri novom pokuse automaticky neopakujú. Dovtedy nevidenú medzifázu možno ukázať pri prvom dosiahnutí. Preskočenie a návrat z pozadia nesmú zopakovať účinky.
 - Ak je prehrávanie preskočené alebo video nedostupné, hra prejde na správny stav miestnosti, zostavy a ďalšej povinnej voľby. Príbeh nesmie zablokovať ovládanie.
 
 ## Vývoj hrdinov a tempo

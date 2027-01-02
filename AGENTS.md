@@ -1,5 +1,7 @@
 # Office Nightmares – pravidlá projektu
 
+**Tempo a text.** Podľa [pravidiel scenára](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
+
 ## 2027-01-02 · Filmový polygonálny komiks 2.5D
 
 Pred výrobou či opravou každej scény prečítať [réžiu daného ID](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) aj susedné zábery. Držať jednu kompozíciu postavy na záber. Zmenu postoja riešiť významovým strihom. Bez série kresieb na rozanimovanie gesta, deformácií alebo interpolácie. Jemný pohyb môže doplniť kameru, svetlo a prostredie. Pravidlo platí aj pre akciu B+, staré zadania a budúce ID. Pri 01 a Z01–Z07 overiť [prvý prejav všetkých desiatich](docs/8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti). Výrobu a integráciu evidovať zvlášť. Herné kúzla a ovládanie sa tým nemenia.

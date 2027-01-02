@@ -1,8 +1,10 @@
 # Office Nightmares 2.0 · Register filmových scén
 
+**Tempo a text.** Podľa [pravidiel scenára](8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
+
 **Pred každým záberom** otvor [réžiu podľa ID](8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) a pozri aj susedné riadky. Na jednotlivých kresbách drž postoj. Dej prenesie kamera, priestor, zvuk a strih. Séria fáz toho istého gesta porušuje štýl aj pri rýchlom strihu. Pri 01.6–7 a Z01–Z07 over aj [vznik schopností](8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti).
 
-**8A · 2. 1. 2027 · Plán prerábky, revízia 3**
+**8A · 2. 1. 2027 · Plán prerábky, revízia 4**
 
 [Filmová akcia B+](8A_AKCIA_B_PLUS.md) povoľuje prvý zásah i protiútok pred bojom. Po dokončení výmeny sa hrdinovia znova zídu vedľa seba, kamera ich opustí a ukáže pripraveného bossa, ktorý vyčkáva. Skutočnú zostavu ukáže až hra. Pri každom nástupe si pozri príslušný riadok B+ vrátane zamýšľanej medzifázy. Stav výroby sa tým nemení.
 
@@ -44,7 +46,7 @@ Pri 03b a 04b ponechať prvý záber upraviteľný do porovnania so skutočným 
 
 ### Z01–Z07 · Samostatné predstavenia
 
-**Výroba po overení konkrétnej postavy.** Zábery možno pripraviť nezávisle od ďalších bossov. Jeden človek celý viditeľný v obrovskom väzení, jediný rozpad, prenos kódu, nečakaný účinok a osobná reakcia. Pracovné tempo okolo 15 sekúnd podľa čitateľnosti. Pri chýbajúcej podobe, rekvizite alebo mágii odložiť len dotknutý záber. Vyradenú scénu „Si prvá“ nepoužívať.
+**Výroba po overení konkrétnej postavy.** Zábery možno pripraviť nezávisle od ďalších bossov. Jeden človek celý viditeľný v obrovskom väzení, jediný rozpad, prenos kódu, nečakaný účinok a osobná reakcia. Dĺžku určuje čitateľnosť väzenia, prvého účinku a reakcie. Pri chýbajúcej podobe, rekvizite alebo mágii odložiť len dotknutý záber. Vyradenú scénu „Si prvá“ nepoužívať.
 
 | ID | Postava | ID | Postava |
 |---|---|---|---|
@@ -102,7 +104,7 @@ Pri každej zmene agent odovzdá používateľovi jeden stručný súhrn na prep
 - **Dátum, ID, názov, revízia** a prípadná nahrádzaná verzia.
 - **Stav výroby** od rozpisu cez skúšobný strih po export. Ktoré zábery pribudli, ktoré chýbajú, dĺžka, MP4, ZIP, prípadne interaktívny náhľad.
 - **Nadväznosť** na predošlý a ďalší krok. Pri boji uviesť časy posledného kontaktu, návratu skupiny, pohybu kamery, vyčkávania bossa a prestrihu. Priložiť poslednú snímku, poškodenie, smer, zvuk, prvý očakávaný herný pohľad a čo má doplniť hra.
-- **Kontroly** zoznam pevných kresieb, dôvod každého strihu, jemné pohyby s časmi, čitateľnosť objavu bez textu, predlohy, osoby, obraz bez zvuku, mix, texty, časovanie, zariadenie, stav archívu. Uviesť výsledok a neoverené body.
+- **Kontroly** čas na čítanie a návrat k ilustrácii, jednoznačná poloha všetkých replík, zoznam pevných kresieb, dôvod každého strihu, jemné pohyby s časmi, čitateľnosť objavu bez textu, predlohy, osoby, obraz bez zvuku, mix, texty, časovanie, zariadenie, stav archívu. Uviesť výsledok a neoverené body.
 - **Schválenie a nasadenie** uviesť oddelene s dôkazom alebo „nepotvrdené“. Ďalší krok, chýbajúci podklad a rozhodnutie, ak je potrebné.
 
 Súkromné výstupy a odkazy na ne posielať iba používateľovi. Do verejného projektu sa prenáša ID, revízia, overený stav a otvorené úlohy.

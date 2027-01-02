@@ -2,6 +2,9 @@
 
 ## Aktuálny plán
 
+- [x] 8A · [Tempo a text pri postave](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) pre každú scénu a medzifázu.
+- [ ] Pri ďalších revíziách preveriť najmä 04a bez dialógových titulkov, pokojné pasáže 01 a oba dopady kvapiek Z01. Overiť v mobilnej veľkosti bez pauzy aj na A36.
+
 - [x] 8A · [Réžia po ID](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) a prvý prejav desiatich schopností v scenári.
 - [ ] Pri najbližšej revízii 01, 04a a Z01 porovnať použité kresby s rozpisom. Overiť bez zvuku čitateľnosť 01.6–7 a všetkých Z aj pri prvej voľbe. Schváliť nové repliky a overiť napojenie 03b → Z → mapa → 03c na telefóne.
 

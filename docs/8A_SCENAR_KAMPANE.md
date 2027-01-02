@@ -2,7 +2,7 @@
 
 **Blok 8A · Nová réžia 2. 1. 2027 · Pôvodný scenár z 30. 12. 2026**
 
-[Réžia podľa ID](#réžia-všetkých-scén) · [Objavy desiatich hrdinov](#prvý-prejav-schopnosti) · [Od Hydry](#od-hydry-po-návrat-desiatich) · [Od protokolu](#od-protokolu-po-serverovňu) · [Medzifázy](#medzifázy-v-boji) · [Záver](#jeden-koniec-a-dva-samostatné-bonusy)
+[Tempo a dialógy](#tempo-a-dialógy) · [Réžia podľa ID](#réžia-všetkých-scén) · [Objavy desiatich hrdinov](#prvý-prejav-schopnosti) · [Od Hydry](#od-hydry-po-návrat-desiatich) · [Od protokolu](#od-protokolu-po-serverovňu) · [Medzifázy](#medzifázy-v-boji) · [Záver](#jeden-koniec-a-dva-samostatné-bonusy)
 
 > **Prerábka od 1. 1. 2027.** Pre poradie pätnástich bojov, štyri kuchynky, bonusy a čísla filmov použiť [register scén](8A_REGISTER_SCEN.md). Priamy strih do súboja sa riadi [pravidlom spoločného nástupu](8A_PLAN_SCEN.md#príprava-na-boj) a [réžiou B+ pre 15 bossov](8A_AKCIA_B_PLUS.md). Po prípadných zásahoch sa hrdinovia znova postavia vedľa seba. Kamera ich opustí, ukáže vyčkávajúceho bossa a až potom prevezme obraz hra. Pôvodné repliky nižšie zachovávame ako zdroj. Pri novšom schválenom závere platia [rozhodnutia kampane](ROZHODNUTIA_2.0.md).
 
@@ -16,26 +16,40 @@ Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. 
 
 **Pravidlo jedného obrazu.** Každý záber stojí na jednej hotovej kresbe postavy. Zásadná zmena postoja patrí za strih a musí priniesť novú informáciu. Plynulý beh nahraď zvukom krokov, preletom kamery popri zárubni a strihom na cieľ. Detail z tej istej kresby stačí, ak sa zmenil iba predmet pozornosti. Nepridávaj susedné kresby na vyplnenie pohybu, ani cez sériu rýchlych strihov. Bez cyklov chôdze, rozhýbaných kĺbov, prelievania tvárí a póz, generovaných medzisnímok, posúvania výrezu človeka po podlahe a pohybu úst podľa replík. MP4 je spôsob prehrávania. Kresba môže vydržať cez celú repliku.
 
-**Čo ožíva.** Prednosť má konkrétny dej v priestore. Vyber jeden hlavný zdroj pohybu, napríklad odraz, tieň, dážď, ručičku alebo črepiny. Kamera môže aj stáť. Pri paralaxe oddeľ predný plán, postavu a pozadie, zachovaj kontakt nôh a tieňa. Jemný nádych, žmurknutie, posun očí alebo okraj látky sú voliteľné iba tam, kde nesú význam. Bez trvalého kolísania. Blesk za rámom okna, svetlo dopadne i dovnútra. Hmla len s príčinou. Slovenský text drž pri viditeľnom hovoriacom, bez dabingu. Ruch môže začať pred strihom.
+**Čo ožíva.** Prednosť má konkrétny dej v priestore. Vyber jeden hlavný zdroj pohybu, napríklad odraz, tieň, dážď, ručičku alebo črepiny. Kamera môže aj stáť. Pri paralaxe oddeľ predný plán, postavu a pozadie, zachovaj kontakt nôh a tieňa. Jemný nádych, žmurknutie, posun očí alebo okraj látky sú voliteľné iba tam, kde nesú význam. Bez trvalého kolísania. Blesk za rámom okna, svetlo dopadne i dovnútra. Hmla len s príčinou. Slovenský text drž pri viditeľnom hovoriacom, bez dabingu a bez dialógových titulkov. Ruch môže začať pred strihom.
 
 **Pred kreslením** zapíš pre každý záber čas, ID existujúcej alebo potrebnej kresby, čo ostáva pevné, jediný prípadný drobný pohyb, pohyblivú vrstvu, kameru, zvuk a dôvod strihu. Príklad pre 04a je pevný profil Chronosa, bez gesta, odlesk v okuliaroch, pomalý posun predmetu, prerušený tikot a strih na zatvorené hodinky. Každú ďalšiu kresbu obháj zmenou významu. Ak iba pokračuje v geste, škrtni ju. Pri novom ID najprv dopíš rovnaký rozpis.
 
 **Pred odovzdaním** prezri rad kresieb bez efektov. Ak vyzerajú ako fázy jedného pohybu, vráť sa k výberu kompozícií. Potom prehraj scénu bez pohybu postáv. Dej musí fungovať vďaka prostrediu, kamere a strihu. Bez zvuku skontroluj príčinu aj následok. Pri objave zakry aj text. V súhrne uveď použité kresby, výnimky s časmi a čo ostáva nečitateľné. Vyšší počet snímok exportu nič nemení na počte póz.
 
+### Tempo a dialógy
+
+**Komiks s oživeným prostredím.** Najprv dopraj čitateľovi čas zorientovať sa v ilustrácii. Počas rozhovoru nechaj vyniknúť okolie, napríklad odrazy Bratislavy v skle, svetlo na stole či doznievajúce črepiny. Keď sa dej dá sledovať v jednom obraze, zostaň pri ňom. Detail môže odkryť svetlo alebo zaostrenie. Nevystriedaj časté strihy neustálym približovaním, posúvaním ani preostrovaním.
+
+**Pokoj.** Jeden obraz môže niesť niekoľko replík oboch postáv. Neotáčaj kameru pri každej odpovedi. Ukáž prostredie pred prvou vetou a podrž ho aj po poslednej. Ako východisko pre skúšobný strih skús 8–15 sekúnd na pokojnú kompozíciu, pri rozhovore pokojne podstatne viac. Dĺžku prispôsob tomu, koľko má divák v zábere vnímať. Ak má niečo nájsť a zároveň čítať, ukáž tieto veci po sebe.
+
+**Akcia.** Pred stretom daj čas pochopiť rozostavenie. Skrátiť sa môže samotný úder, úhyb alebo odhalenie. Medzi útokmi vráť prehľad o priestore. Vyhni sa sérii krátkych detailov. Vydrž na následku, potom sa vráť do pokojného tempa aj uprostred bojovej scény. Rýchly záber nenesie repliku ani údaj potrebný na pochopenie deja.
+
+**Dialógové titulky sú zakázané.** Replika patrí do voľnej plochy pri hlave alebo ramene viditeľnej hovoriacej postavy, bez bubliny, spodného pásu či spoločného miesta pre všetkých. V dvojzábere sa mení miesto textu podľa toho, kto hovorí. Pri troch hlavách Hydry platí to isté. Spoločný hlas patrí ku skupine hláv. Farba ani meno v spodnom rohu nestačia. Ak hovoriaceho nevidno, uprav kompozíciu alebo počkaj s vetou na jeho návrat. Pri projekcii patrí text k projekcii. Hlásenie systému ostáva na monitore. Názvy kapitol, voľby a záverečné titulky sú samostatné prvky.
+
+**Čítanie na telefóne.** Vyhraď kontrastné miesto už pri kreslení. Nezakrývaj tvár, gesto, predmet ani kľúčový efekt. Počas čítania drž text aj hovoriaceho stabilne v obraze. Dlhú repliku rozdeľ pri prirodzenej pauze a zachovaj pôvodné znenie aj polohu. Čas rátaj od zobrazenia celého úseku. Pri skúške prečítaj vetu pohodlne nahlas, potom nechaj priestor na návrat pohľadu k obrazu. Až potom môže prísť ďalší text, strih alebo dôležitý pohyb. Pri nedostatku miesta rozšír kompozíciu, pri nedostatku času predĺž film. Staršie stopáže a hudobné značky sú orientačné.
+
+**Kontrola pred exportom.** V mobilnej veľkosti prehraj scénu raz bez zvuku bežnou rýchlosťou, bez pauzy a pretáčania. Pri každej replike over, či z jej polohy ihneď spoznáš hovoriaceho, stihneš ju dočítať a pozrieť sa späť na prostredie. Potom skontroluj priestorový následok akcie. Zapíš čas problematického miesta, odstráň zbytočný strih alebo predĺž držanie a kontrolu zopakuj. V súhrne odlíš náhľad od overenia na telefóne.
+
 ### Prológ a voľba
 
-| ID | Pevný obraz | Pohyb a strih |
-|---|---|---|
-| 01.1 | Oracle a Hex pri monitore, samostatný pohľad na Ember. | Zaostri cez odraz na dvanásť zhodných ŠPZ. Klik, pauza, strih na reakciu pri stole. |
-| 01.2 | Polovice croissantu a dve dlane v jednej osi. | Omrvinky dopadnú na stôl. Strih z celého pečiva na ponúknutú polovicu. Ulož uhol pre 01.5 a 12. |
-| 01.3 | Porada v jednom celku a Chronos za sklami okuliarov. | Displej zmení 12 na 1. Nechaj dobehnúť smiech. Odlesk zavedie k inému monitoru. |
-| 01.4 | Ruka pri zásuvke, potom odpojený kábel na podlahe. | Cvaknutie prekryje strih. Monitor ďalej svieti, po stenách postupuje trhlina, papier sa zdvihne. |
-| 01.5 | Zopakuj dlane z 01.2, medzi nimi fialová hrana. Celok siedmich oddelených tiel vo väzeniach. | Stena prerastie medzerou. Zvuk stoličky spojí detail bariéry a trosky. Kryštály zmiznú z priestoru. Neskôr použi rovnakú mierku. |
-| 01.6 | Projekcia Architekta, Aegis pred ostatnými, otvorené dlane. | Na hrane útoku preskočí znak z kódu. Modré svetlo vytvorí prvý štít. Po údere ticho a pohľad na dlane. |
-| 01.7 | Chronosove okuliare, červená štruktúra, potom samostatný obraz Ember s dlaňou. | Sleduj zmenu jedného znaku a trhlinu. Pri druhej výzve vedie kameru oheň od pevnej dlane po projekciu. |
-| 01.8 | Trojica v prázdnej kancelárii. | Sedem rozlíšiteľných tepov na úlomku. Strih z posledného svetla na spoločný pohľad. Ulož rytmus pre 02. |
-| 01.9 | Prísaha v siluete oproti zmenenej kancelárii. | Perspektívu prestavajú svetelné hrany budovy. Pomalý odjazd, titul a menu. |
-| 02 | Úlomok, sedem väzení na mape, spoločný postoj pred vstupom. | Tep prejde do svetelných trás. Pri voľbe drž mapu bez časového limitu. Po výbere zvýrazni cieľ, potom tri páry očí zľava, sprava a zo stredu. Väzenie ostáva celé. |
+| ID | Pevný obraz | Pohyb a strih | Tempo a priestor na čítanie |
+|---|---|---|---|
+| 01.1 | Oracle a Hex pri monitore, samostatný pohľad na Ember. | Zaostri cez odraz na dvanásť zhodných ŠPZ. Klik, pauza, strih na reakciu pri stole. | V jednom obraze drž obe kolegyne aj monitor. Daj čas porovnať značky. |
+| 01.2 | Polovice croissantu a dve dlane v jednej osi. | Omrvinky dopadnú na stôl. Strih z celého pečiva na ponúknutú polovicu. Ulož uhol pre 01.5 a 12. | Nechaj vyniknúť zimné svetlo pri stole. Pauza pred pointou patrí do toho istého obrazu. |
+| 01.3 | Porada v jednom celku a Chronos za sklami okuliarov. | Displej zmení 12 na 1. Nechaj dobehnúť smiech. Odlesk zavedie k inému monitoru. | Poradu drž v celku cez viac replík. Odlesk príde až po smiechu. |
+| 01.4 | Ruka pri zásuvke, potom odpojený kábel na podlahe. | Cvaknutie prekryje strih. Monitor ďalej svieti, po stenách postupuje trhlina, papier sa zdvihne. | Divák musí v jednom pohľade stihnúť spojiť kábel so svietiacim monitorom. |
+| 01.5 | Zopakuj dlane z 01.2, medzi nimi fialová hrana. Celok siedmich oddelených tiel vo väzeniach. | Stena prerastie medzerou. Zvuk stoličky spojí detail bariéry a trosky. Kryštály zmiznú z priestoru. Neskôr použi rovnakú mierku. | Zrýchli len pri náraze stoličky. Potom podrž celok, aby bolo možné spočítať väzenia. |
+| 01.6 | Projekcia Architekta, Aegis pred ostatnými, otvorené dlane. | Na hrane útoku preskočí znak z kódu. Modré svetlo vytvorí prvý štít. Po údere ticho a pohľad na dlane. | Dopraj čas na modré svetlo v miestnosti. Otázku drž pri Aegis aj po odznení vlny. |
+| 01.7 | Chronosove okuliare, červená štruktúra, potom samostatný obraz Ember s dlaňou. | Sleduj zmenu jedného znaku a trhlinu. Pri druhej výzve vedie kameru oheň od pevnej dlane po projekciu. | Nechaj dočítať Chronosa pred iskrou. Obe výzvy pri Ember môžu ostať v jednom obraze. |
+| 01.8 | Trojica v prázdnej kancelárii. | Sedem rozlíšiteľných tepov na úlomku. Strih z posledného svetla na spoločný pohľad. Ulož rytmus pre 02. | Sedem tepov v jednom zábere bez siedmich strihov. |
+| 01.9 | Prísaha v siluete oproti zmenenej kancelárii. | Perspektívu prestavajú svetelné hrany budovy. Pomalý odjazd, titul a menu. | Nechaj zmenu kancelárie dobehnúť pred prísahou. Titul až po tichu. |
+| 02 | Úlomok, sedem väzení na mape, spoločný postoj pred vstupom. | Tep prejde do svetelných trás. Pri voľbe drž mapu bez časového limitu. Po výbere zvýrazni cieľ, potom tri páry očí zľava, sprava a zo stredu. Väzenie ostáva celé. | Na mape dopraj čas sledovať trasy. Repliky dokonči pri trojici, voľba čaká na hráča. |
 
 ### Prvý prejav schopnosti
 
@@ -45,17 +59,17 @@ V civilnom ráne nikto kúzliť nevie. Pri útoku v 01.6 sa kód Architekta vpí
 - **01.7 · Chronos.** Odraz obyčajnej bariéry v okuliaroch prekryje červený zápis. Pri jeho replike sa prepíše jediný znak a presne zodpovedajúce pole bariéry povolí. Prvýkrát vidí aj mení pravidlo. Spor o čas patrí do 04a.
 - **01.7 · Ember.** Pri prvej výzve odhalí odlesk na šále nečakanú iskru nad prázdnou dlaňou. Krátka pauza na prekvapenie. Pri druhej výzve sa iskra rozhorí. Záber sleduje plameň, posledná veta projekcie zaznie pred rozpadom.
 
-**Z01–Z07.** Najprv celok od podlahy po vrchol fialového kryštálu. Vidieť celú civilnú postavu za súvislou prednou stenou, lom svetla cez telo, obrys za hranou, stôl alebo dvere pre mierku. Podrž obraz, kým je jasné, že človek je vnútri. Lom svetla ukáž na hranách kryštálu, postavu nedeformuj. Jediná prasklina a rozpad pri otvorení. Strih cez úlomok na človeka vonku a prázdne miesto. Zachovaj rovnakú os. Nasleduje prenos znaku, prvý účinok a krátka reakcia. Pracovné tempo približne 3 s väzenie, 3 s uvoľnenie, 6 s objav, 3 s odpoveď. Predĺž pre čitateľnosť, pri Z01 rátaj aj s druhým úderom srdca. Bez ďalšieho rozbíjania, čísla výhry, bossa, vybratej zostavy či kariet. Ide o samostatný obraz jednej postavy. Následný rozhovor FREE, ak ho hra využije, nesmie predbehnúť objav ani opakovať vyslobodenie.
+**Z01–Z07.** Najprv celok od podlahy po vrchol fialového kryštálu. Vidieť celú civilnú postavu za súvislou prednou stenou, lom svetla cez telo, obrys za hranou, stôl alebo dvere pre mierku. Podrž obraz, kým je jasné, že človek je vnútri. Lom svetla ukáž na hranách kryštálu, postavu nedeformuj. Jediná prasklina a rozpad pri otvorení. Strih cez úlomok na človeka vonku a prázdne miesto. Zachovaj rovnakú os. Nasleduje prenos znaku, prvý účinok a krátka reakcia. Celok väzenia musí divák stihnúť preskúmať. Na objav a reakciu nechaj samostatný čas. Pri Z01 drž obe kvapky v jednom detaile a rešpektuj druhý úder srdca. Celková dĺžka je otvorená. Bez ďalšieho rozbíjania, čísla výhry, bossa, vybratej zostavy či kariet. Ide o samostatný obraz jednej postavy. Následný rozhovor FREE, ak ho hra využije, nesmie predbehnúť objav ani opakovať vyslobodenie.
 
-| ID | Pevná kresba po vyslobodení | Čo sa hýbe a čo odhalí strih | Text po objave |
-|---|---|---|---|
-| Z01 | Elixir na kolene, drobný škrabanec na dlani v uhle z 01.5. Ešte hľadá Aegis. | Po „Aegis…?“ prejde znak z črepu do dlane. Prvá zelená kvapka stiahne časť rany. Ticho na jeden tep. Druhá zahojí zvyšok v tom istom detaile. Fľaštičku odhalí až zelený odlesk. | „To som… urobila ja?“ |
-| Z02 | Oracle pod uvoľnenou lampou, dve čiary na manžete. | Znak rozsvieti fialový kryštál. Geometrický obraz ukáže rozbitú lampu na dlažbe, kým skutočná ešte visí. Strih na prázdne miesto, rana, rovnaké úlomky. Oracle stojí vedľa. | „Veď ja som to už videla.“ |
-| Z03 | Hex pri zvyšku mreže, zatvorená knižka na opasku. | Znak vytvorí ružovú niť na zápästí. Cvaknutie zámku, strih na otvorenú stranu. Drobné písmo prekryje znak mreže. Mreža povolí, jej odtlačok zostane v knihe. | „To tam pred chvíľou nebolo.“ |
-| Z04 | Aurora pri zhasnutej chodbe, odreté koleno v tieni. | Znak sa odrazí v zlatej brošni. Slnečný kruh vyšle lúč najprv na odreninu, ktorá bledne, potom odkryje smer cesty na stene. Kamera sleduje svetlo. | „Odkedy viem toto?“ |
-| Z05 | Volt pri zhasnutom rozvádzači, ruky mimo kontaktov. | Znak prejde cez bleskový prívesok. Iskra medzi prstami rozsvieti prvú lampu, druhý samovoľný výboj celý rad. Strih na odraz radu v jej očiach. Bez palice. | „Ten druhý už išiel sám.“ |
-| Z06 | Nexus medzi dvoma kusmi rozbitého skla. Za jedným je papier s menami. | Znak rozsvieti uzol a dva kruhy palice. Tyrkysová čiara spojí ochranu nad papierom s druhou nad Nexus. Na oba štíty súčasne dopadá prach. Zaostri z mien na ňu. | „Veď som chcela ochrániť len ten papier.“ |
-| Z07 | Nox pri stene, cez jej tieň vedie úzky pás svetla. | Znak stmavne na hranách dvoch úlomkov. Strih na obsidiánové dýky. Tieň sa vtiahne do škáry v ochrannej mriežke, zvuk rezu, protizáber na Nox za ňou. Bez stôp a bez dvojníčky. | „Ako som sa dostala sem?“ |
+| ID | Pevná kresba po vyslobodení | Čo sa hýbe a čo odhalí strih | Text po objave | Tempo a priestor na čítanie |
+|---|---|---|---|---|
+| Z01 | Elixir na kolene, drobný škrabanec na dlani v uhle z 01.5. Ešte hľadá Aegis. | Po „Aegis…?“ prejde znak z črepu do dlane. Prvá zelená kvapka stiahne časť rany. Ticho na jeden tep. Druhá zahojí zvyšok v tom istom detaile. Fľaštičku odhalí až zelený odlesk. | „To som… urobila ja?“ | Podrž oba dopady na tej istej dlani. Na otázku sa vráť k Elixir a nechaj doznieť zelené svetlo. |
+| Z02 | Oracle pod uvoľnenou lampou, dve čiary na manžete. | Znak rozsvieti fialový kryštál. Geometrický obraz ukáže rozbitú lampu na dlažbe, kým skutočná ešte visí. Strih na prázdne miesto, rana, rovnaké úlomky. Oracle stojí vedľa. | „Veď ja som to už videla.“ | Pred dopadom udrž skutočnú lampu v zábere s predtuchou, aby sa dali porovnať. |
+| Z03 | Hex pri zvyšku mreže, zatvorená knižka na opasku. | Znak vytvorí ružovú niť na zápästí. Cvaknutie zámku, strih na otvorenú stranu. Drobné písmo prekryje znak mreže. Mreža povolí, jej odtlačok zostane v knihe. | „To tam pred chvíľou nebolo.“ | Daj prečítať drobné písmo v detaile. Až potom reakcia pri Hex. |
+| Z04 | Aurora pri zhasnutej chodbe, odreté koleno v tieni. | Znak sa odrazí v zlatej brošni. Slnečný kruh vyšle lúč najprv na odreninu, ktorá bledne, potom odkryje smer cesty na stene. Kamera sleduje svetlo. | „Odkedy viem toto?“ | Na kolene nech doznie svetlo, až potom veď pohľad k chodbe. |
+| Z05 | Volt pri zhasnutom rozvádzači, ruky mimo kontaktov. | Znak prejde cez bleskový prívesok. Iskra medzi prstami rozsvieti prvú lampu, druhý samovoľný výboj celý rad. Strih na odraz radu v jej očiach. Bez palice. | „Ten druhý už išiel sám.“ | Po prvej lampe pauza. Druhý výboj nech rozsvieti celý rad v jednom zábere. |
+| Z06 | Nexus medzi dvoma kusmi rozbitého skla. Za jedným je papier s menami. | Znak rozsvieti uzol a dva kruhy palice. Tyrkysová čiara spojí ochranu nad papierom s druhou nad Nexus. Na oba štíty súčasne dopadá prach. Zaostri z mien na ňu. | „Veď som chcela ochrániť len ten papier.“ | Oba štíty aj dážď prachu majú byť chvíľu viditeľné naraz. |
+| Z07 | Nox pri stene, cez jej tieň vedie úzky pás svetla. | Znak stmavne na hranách dvoch úlomkov. Strih na obsidiánové dýky. Tieň sa vtiahne do škáry v ochrannej mriežke, zvuk rezu, protizáber na Nox za ňou. Bez stôp a bez dvojníčky. | „Ako som sa dostala sem?“ | Po reze nechaj čas porovnať druhú stranu mriežky s prázdnou podlahou. |
 
 Pri strihu na mágiu zachovaj civilný odev. Magickú rekvizitu ukáž prvýkrát až po prenose, bez animovanej premeny tela. Záber dokladá motív schopnosti. Presné pravidlá, pasívky a karty vysvetlí hra. Všetkých sedem filmov musí fungovať aj ako prvá záchrana.
 
@@ -63,77 +77,77 @@ Pri strihu na mágiu zachovaj civilný odev. Magickú rekvizitu ukáž prvýkrá
 
 Pri všetkých pätnástich nástupoch platí [B+](8A_AKCIA_B_PLUS.md). Po poslednom kontakte ukáž následok, spoločný pevný postoj, prechod kamery za líniu hrdinov a pokojného pripraveného bossa. Smer návratu vysvetli priestorom a ruchom. Skutočná trojica sa objaví až v hre. Po výhre nadviaž na dopad z hry. Do prvých siedmich výhier patrí práve jedna potvrdená záchrana zo Z01–Z07. Nepreruš ňou prehrávanie dôkazu ani rozhovor. Pri konfliktnom časovaní presuň vložku na hranicu úseku.
 
-| ID | Pevný obraz | Pohyb a strih |
-|---|---|---|
-| 03a | Odraz čeľustí v okuliaroch, Chronos mimo dráhy, Aegis pod štítom. | Náraz do stola spoj s prázdnym miestom po úhybe. Oheň, odraz a trosky na štíte. Ryha pri topánke prezradí tlak. Po verdikte prechod nad štítom na tri hlavy. |
-| 03b | Hydra už leží. Kľúč ostáva medzi úlomkami. | Posledný výdych rozfúkne prach. Sleduj trhlinu znaku až ku kľúču. Strih cez jeho odlesk na **celé** väzenie Z podľa výberu, až tam raz praskne. |
-| 03c | Po návrate z mapy spoločný pohľad Ember a Chronosa na monitor. | Štvrté svetlo sa zmení na číslicu. Podrž 3 → 4, nechaj zaznieť reakcie. Až potom tikot. |
-| 04a | Chronos v profile, Keeper s hodinkami v pravej ruke, ľavá ruka voľná. | Pri Chronosovi predmet stále pomaly prechádza cez hranu rámu. Cvaknutie, detail zatvorených hodiniek, úplné zastavenie predmetu aj prachu. Dopad mimo skupiny. Cez ciferník k čakajúcemu Keeperovi. |
-| 04b | Prah, potom tri postavy už za ním. Chronos pri paneli, Ember za sklom, dlaň Aegis pri štíte. | Kroky a tri tóny potvrdia poradie. Zelené 3/3, článok reťaze bez príčiny, uzáver, štít, zápästie vo fialovom záblesku. Po náraze ticho. Uhol neprezradí navijak ani v odraze. |
-| 05a | Trojica medzi monitormi, kryt za stolom. | Správy mieria do pôvodného miesta. Strih pri prelete cez objektív. Preblikávajúce monitory odhalia kryt a hlásenie o úraze. K bossovi cez posledný svietiaci rám. |
-| 05b | Zhasnuté obrazovky a jedna so záznamom. Po prehratí pevný portrét Aegis. | Nábeh prehrávača vedie na 05b.K2. Vráť sa do miestnosti až po záblesku. Ticho pred reakciou. |
-| 05b.K2 | Opačný uhol z 04b. Členok, Aegis pri madle, Ember pri navijaku. | Spáruj tretí tón, uzáver, štít a zápästie po snímkach s 04b. Pohyb nesie navijak, obnovený článok a oheň. Zvuk spiatočných krokov cez strih objasní návrat. |
-| 06 | Dve šálky, utierka, jazva a Chronosov pohľad. | Para odkryje zápästie, na otázku drž pohľad. Odsuň sa do pokojnej panorámy pri tom istom okne. |
-| 07a | Colossus nad podlahou, protizáber trojice pri štíte. | Tieň ruky, rana, praskliny a svetelná vlna prehnú štít. Zelený graf zostane rovný. Cez hranu grafu k bossovi. |
-| 07b | Prázdne miesto v dátach, Chronos oproti projekcii. | Cez padajúce úlomky zaostri na neobmedzenú izoláciu. Po slove „Nikdy.“ rozsvieť projekciu. Až tu vysvetli počítadlo. |
-| 08a | Špička topánky pred chýbajúcou dlaždicou. Správca pri dopyte. | Po každom riadku dopytu zmizne časť podlahy. Odjazd ukáže prázdno a následne správcu, bez zámeny s Architektom. |
-| 08b | Neúspešný zásah správcu do pôvodného príkazu. | Kurzor vymaže výber, text ostane. Podrž sadzbu a oprávnenie na pozastavenie, prestrihni na zdroj dávky. |
-| 09a | Rovnaký ranný stôl ako v 01.2, polovica croissantu a jazva. | Teplý odraz praskne pri nesúladnej stope na zápästí. Prechod cez sklo na Necromancera. |
-| 09b | Monitor a poškodený stôl v rovnakej osi. | V odraze zhasne zimné ráno, ostane archív simulácií. Po prečítaní výsledku priestor pre odpoveď Architekta. |
-| 10 | Chronos a Ember vedľa seba pri studenej káve. | Bez pary. Spoj odraz praskliny s jazvou, pri priznaní podrž dvojzáber a stíš okolie. Návrat k panoráme. |
-| 11a | Desať prázdnych stoličiek, ruky v slučkách, Ember pri vlákne. | Škripot a zatiahnutie vlákien zmenia rozostavenie stoličiek. Prehorená niť odpruží. Sleduj neporušenú k Puppeteerovi. |
-| 11b | Uvoľnené ruky a desať prázdnych miest. | Padajúce nite odkryjú hlasovanie. Desiaty hlas nechaj zaznieť samostatne. Po potvrdení poslednej záchrany môže nasledovať 12. |
-| 12 | Najprv malé skupiny, potom spoločný celok. Dlane Elixir a Aegis v kompozícii 01.2. | V medzere už nie je stena. Strih priamo na hotové objatie. Sedem svetiel zhasne, v tichu cvakne stále zamknutá kľučka. |
+| ID | Pevný obraz | Pohyb a strih | Tempo a priestor na čítanie |
+|---|---|---|---|
+| 03a | Odraz čeľustí v okuliaroch, Chronos mimo dráhy, Aegis pod štítom. | Náraz do stola spoj s prázdnym miestom po úhybe. Oheň, odraz a trosky na štíte. Ryha pri topánke prezradí tlak. Po verdikte prechod nad štítom na tri hlavy. | Po náraze podrž zničený stôl. Pri verdikte ostáva Hydra v celku, text vždy pri príslušnej hlave. |
+| 03b | Hydra už leží. Kľúč ostáva medzi úlomkami. | Posledný výdych rozfúkne prach. Sleduj trhlinu znaku až ku kľúču. Strih cez jeho odlesk na **celé** väzenie Z podľa výberu, až tam raz praskne. | Daj hráčovi čas nájsť kľúč medzi črepinami bez rýchleho priblíženia. |
+| 03c | Po návrate z mapy spoločný pohľad Ember a Chronosa na monitor. | Štvrté svetlo sa zmení na číslicu. Podrž 3 → 4, nechaj zaznieť reakcie. Až potom tikot. | Číslo nechaj prečítať pred reakciami. Obe postavy môžu hovoriť v jednom zábere. |
+| 04a | Chronos v profile, Keeper s hodinkami v pravej ruke, ľavá ruka voľná. | Pri Chronosovi predmet stále pomaly prechádza cez hranu rámu. Cvaknutie, detail zatvorených hodiniek, úplné zastavenie predmetu aj prachu. Dopad mimo skupiny. Cez ciferník k čakajúcemu Keeperovi. | Cez výmenu replík drž Chronosa a Keepera spolu. Až po dočítaní ukáž ciferník. Predmet musí byť jasne viditeľný v spomalení aj v úplnom pokoji. |
+| 04b | Prah, potom tri postavy už za ním. Chronos pri paneli, Ember za sklom, dlaň Aegis pri štíte. | Kroky a tri tóny potvrdia poradie. Zelené 3/3, článok reťaze bez príčiny, uzáver, štít, zápästie vo fialovom záblesku. Po náraze ticho. Uhol neprezradí navijak ani v odraze. | Zrýchli len pri uzávere. Drž údaj 3/3 aj pohľad na poranené zápästie. |
+| 05a | Trojica medzi monitormi, kryt za stolom. | Správy mieria do pôvodného miesta. Strih pri prelete cez objektív. Preblikávajúce monitory odhalia kryt a hlásenie o úraze. K bossovi cez posledný svietiaci rám. | V jednom širšom pohľade nechaj preletieť viac správ. Pred čítaním hlásenia utíš ruch. |
+| 05b | Zhasnuté obrazovky a jedna so záznamom. Po prehratí pevný portrét Aegis. | Nábeh prehrávača vedie na 05b.K2. Vráť sa do miestnosti až po záblesku. Ticho pred reakciou. | Nechaj monitor ustáliť. Po zázname vydrž na Aegis aj po jej replike. |
+| 05b.K2 | Opačný uhol z 04b. Členok, Aegis pri madle, Ember pri navijaku. | Spáruj tretí tón, uzáver, štít a zápästie po snímkach s 04b. Pohyb nesie navijak, obnovený článok a oheň. Zvuk spiatočných krokov cez strih objasní návrat. | Časy zachovaj s 04b. Ak sa dôvod návratu nedá sledovať, predĺž oba uhly na rovnakom mieste. |
+| 06 | Dve šálky, utierka, jazva a Chronosov pohľad. | Para odkryje zápästie, na otázku drž pohľad. Odsuň sa do pokojnej panorámy pri tom istom okne. | Obe postavy a šálky v jednom dlhom zábere. Jazvu odkry počas pauzy. |
+| 07a | Colossus nad podlahou, protizáber trojice pri štíte. | Tieň ruky, rana, praskliny a svetelná vlna prehnú štít. Zelený graf zostane rovný. Cez hranu grafu k bossovi. | Krátky dôraz pri dopade. Potom drž neporušený graf nad popraskanou podlahou. |
+| 07b | Prázdne miesto v dátach, Chronos oproti projekcii. | Cez padajúce úlomky zaostri na neobmedzenú izoláciu. Po slove „Nikdy.“ rozsvieť projekciu. Až tu vysvetli počítadlo. | Najprv nechaj prečítať protokol. Medzi otázkou a odpoveďou zachovaj ticho v rovnakom obraze. |
+| 08a | Špička topánky pred chýbajúcou dlaždicou. Správca pri dopyte. | Po každom riadku dopytu zmizne časť podlahy. Odjazd ukáže prázdno a následne správcu, bez zámeny s Architektom. | Postupné miznutie podlahy sleduj bez zmeny uhla. |
+| 08b | Neúspešný zásah správcu do pôvodného príkazu. | Kurzor vymaže výber, text ostane. Podrž sadzbu a oprávnenie na pozastavenie, prestrihni na zdroj dávky. | Nechaj celý príkaz prečítať pred návratom k hovoriacemu. |
+| 09a | Rovnaký ranný stôl ako v 01.2, polovica croissantu a jazva. | Teplý odraz praskne pri nesúladnej stope na zápästí. Prechod cez sklo na Necromancera. | Daj čas spoznať rannú kompozíciu, až potom naruš odraz. |
+| 09b | Monitor a poškodený stôl v rovnakej osi. | V odraze zhasne zimné ráno, ostane archív simulácií. Po prečítaní výsledku priestor pre odpoveď Architekta. | Návrat poškodenej miestnosti nech prebehne v jednom odraze. |
+| 10 | Chronos a Ember vedľa seba pri studenej káve. | Bez pary. Spoj odraz praskliny s jazvou, pri priznaní podrž dvojzáber a stíš okolie. Návrat k panoráme. | Ostaň pri dvojici aj počas ticha. Výmenu replík unesie jedna ilustrácia. |
+| 11a | Desať prázdnych stoličiek, ruky v slučkách, Ember pri vlákne. | Škripot a zatiahnutie vlákien zmenia rozostavenie stoličiek. Prehorená niť odpruží. Sleduj neporušenú k Puppeteerovi. | Zrýchli len pri prepálení. Po ňom nechaj doznieť škripot stoličiek. |
+| 11b | Uvoľnené ruky a desať prázdnych miest. | Padajúce nite odkryjú hlasovanie. Desiaty hlas nechaj zaznieť samostatne. Po potvrdení poslednej záchrany môže nasledovať 12. | Vydrž na miestach až po posledný hlas. Údaje z hlasovania nechaj na displeji. |
+| 12 | Najprv malé skupiny, potom spoločný celok. Dlane Elixir a Aegis v kompozícii 01.2. | V medzere už nie je stena. Strih priamo na hotové objatie. Sedem svetiel zhasne, v tichu cvakne stále zamknutá kľučka. | Dopraj čas spoznať všetkých. Objatie podrž aj po zhasnutí posledného svetla. |
 
 ### Od protokolu po serverovňu
 
-| ID | Pevný obraz | Pohyb a strih |
-|---|---|---|
-| 12.1a | Trojica pred bránou, hasiaci prístroj a oheň za ňou. | Zbiehajúce sa bariéry na chvíľu vyplnia obraz. Cez štrbinu ukáž skupinu už na druhej strane. Z osi brány odhaľ Guardiana. |
-| 12.1b | Protokol v poškodenej bráne. | Preostri z dátumu pečate na neskoršiu účinnosť. Rovnaký okraj listu spája záber s podateľňou. |
-| 13a | Hex medzi dvoma priehradkami, otvorená kniha pod tieňom pečiatky. | Tieň prekryje papier, náraz zdvihne oblúk strán a prach. Strih cez odtlačok ku skupine a ponad knihu na Auditora. |
-| 13b | Hex s oddelenými výpismi, Auditor pri knihe. | Obrátený list odhalí druhý výpis. Odhaľ nuly postupne a porovnaj čísla oboch správ. Papier ostane oddelený aj v 15. |
-| 15 | Oba výpisy pri okne. Hrnček v rukách Elixir, Aegis čaká. | Posuny stoličiek počuť mimo záberu. Pri priznaní ticho. Strih z hrnčeka na stole na dobrovoľne zídenú skupinu, potom k Aurore. |
-| 15.1a | Aurora pri grafoch, trojica v kryte. | Lúč odhalí nebezpečenstvo za stĺpcami, ich tieň prejde prázdnym miestom. Po doznení hrana výkazu odkryje KPI Devourera. |
-| 15.1b | Aurora a prázdna strana zoznamu. | Šikmé svetlo odkryje okraj skrytého listu. Podrž prázdne riadky aj po zhasnutí grafu. Strih na sklo vitríny. |
-| 15.2a | Kľúč zamknutý vnútri vitríny, neporušené pečate. | Zaostri cez odlesk na zámok a ďalej na Archivára. Zvuk papiera v tichu. Žiadny náznak získanej odmeny. |
-| 15.2b | Zásuvka a dva originály vedľa seba. | Svetlo prejde po totožných časoch. Prechod cez bielu plochu ku kopírke. Stav pečatí určuje hra. |
-| 15.3a | Nox pred zrkadlovou stenou, dýky skrížené pri kontakte. | Zvuk i stopa útoku sa vrátia s oneskorením. Iskry sa rozdelia na čepeliach. Cez zhasnuté sklo k Replikátorovi. Žiadne kópie ľudí. |
-| 15.3b | Dva listy pri skeneri, iba jeden čitateľný. | Pruh skenera odhalí zámok pri držiteľovi práv. Zvuk ventilátora spoj s kuchynkou. |
-| 15.4 | Nox a Aurora nad tým istým papierom, Nexus a Volt pri notebooku. | Hrom, výpadok poschodia, kontrolka zálohy. Zastav pohľad na rukách mimo klávesnice. Návrat k Nexus, ovládanie ostáva hráčovi. |
-| 15.5a | Nexus s palicou, Administrátor na rovnakej strane zamknutých dverí. | Tyrkysové uzly zachytia zbiehajúce sa spoje. Zámok zostane svietiť. Prejdi po vedení k bossovi. Film nepridelí kľúč. |
-| 15.5b | Podpísaný dôkaz pri termináli. | Kurzor odkryje oprávnenie nahlásiť vlastníka. Z beliaceho sa monitora prestri na ráno v overovacej miestnosti. |
-| 14a | Rovnaká kancelária v troch uhloch. Chronos dostane odpustenie, Ember vidí neporanenú ruku, Aegis dosiahne na dlaň. | Každú ilúziu oddeľ strihom na tú istú stoličku. Oracle zbadá stojaci odraz pohyblivej ručičky. Odjazd odhalí prázdne miesta a rastúce steny. Odlesk vedie na čakajúci stroj. |
-| 14b | Skutočná Ember oproti Chronosovi, Volt pri projekcii, dve zápisnice. | Pri odpovedi nemeň kompozíciu. Až potom zhasnú projekcie. Porovnaj staré časy pečiatok. Svetlo z otvorených dverí vedie k serverovni. |
-| 16a | Architekt pri stole a prázdne pole registra, oproti nemu príbehová trojica. | Uzávery zhasínajú po radoch. Z množstva záznamov sa vráť k prázdnemu poľu. Cez hranu stola k čakajúcemu Architektovi. |
-| 17 | Uhol z 04b. Chronos pri ovládaní, Ember za sklom. Podpora v oddelených detailoch mimo hernej zostavy. | Tentoraz strih z panelu cez okuliare až na Ember. Štít Aegis, uzly Nexus, výboj Volt a kvapka Elixir udržia priestor, oheň preruší spoj. Celok po návrate, potom Architekt. Žiadny druhý nástup. |
+| ID | Pevný obraz | Pohyb a strih | Tempo a priestor na čítanie |
+|---|---|---|---|
+| 12.1a | Trojica pred bránou, hasiaci prístroj a oheň za ňou. | Zbiehajúce sa bariéry na chvíľu vyplnia obraz. Cez štrbinu ukáž skupinu už na druhej strane. Z osi brány odhaľ Guardiana. | Prechod cez bariéru je krátky. Pred replikou sa vráť k ustálenému celku. |
+| 12.1b | Protokol v poškodenej bráne. | Preostri z dátumu pečate na neskoršiu účinnosť. Rovnaký okraj listu spája záber s podateľňou. | Oba dátumy drž naraz v jednom čitateľnom detaile. |
+| 13a | Hex medzi dvoma priehradkami, otvorená kniha pod tieňom pečiatky. | Tieň prekryje papier, náraz zdvihne oblúk strán a prach. Strih cez odtlačok ku skupine a ponad knihu na Auditora. | Dôraz na kontakt pečiatky. Nechaj sadnúť prach pred ďalšou vetou Hex. |
+| 13b | Hex s oddelenými výpismi, Auditor pri knihe. | Obrátený list odhalí druhý výpis. Odhaľ nuly postupne a porovnaj čísla oboch správ. Papier ostane oddelený aj v 15. | Dopraj čas porovnať obe nuly. Vyjadrenie Hex až pri jej postave. |
+| 15 | Oba výpisy pri okne. Hrnček v rukách Elixir, Aegis čaká. | Posuny stoličiek počuť mimo záberu. Pri priznaní ticho. Strih z hrnčeka na stole na dobrovoľne zídenú skupinu, potom k Aurore. | V jednom celku nechaj Elixir dohovoriť a Aegis počkať. Dopraj ticho pred rozhodnutím. |
+| 15.1a | Aurora pri grafoch, trojica v kryte. | Lúč odhalí nebezpečenstvo za stĺpcami, ich tieň prejde prázdnym miestom. Po doznení hrana výkazu odkryje KPI Devourera. | Najprv nechaj lúč odkryť hrozbu. Zrýchli len úhyb, potom obnov celok. |
+| 15.1b | Aurora a prázdna strana zoznamu. | Šikmé svetlo odkryje okraj skrytého listu. Podrž prázdne riadky aj po zhasnutí grafu. Strih na sklo vitríny. | Dopraj čas pochopiť, že riadky sú prázdne. Žiadny súbežný dialóg. |
+| 15.2a | Kľúč zamknutý vnútri vitríny, neporušené pečate. | Zaostri cez odlesk na zámok a ďalej na Archivára. Zvuk papiera v tichu. Žiadny náznak získanej odmeny. | Napätie nesie dlhý pohľad cez sklo. Pečate ukáž spolu. |
+| 15.2b | Zásuvka a dva originály vedľa seba. | Svetlo prejde po totožných časoch. Prechod cez bielu plochu ku kopírke. Stav pečatí určuje hra. | Časy na oboch origináloch musia zostať súčasne čitateľné. |
+| 15.3a | Nox pred zrkadlovou stenou, dýky skrížené pri kontakte. | Zvuk i stopa útoku sa vrátia s oneskorením. Iskry sa rozdelia na čepeliach. Cez zhasnuté sklo k Replikátorovi. Žiadne kópie ľudí. | V rovnakom uhle počkaj na opakovanie. Strih zdôrazní až kontakt s čepeľami. |
+| 15.3b | Dva listy pri skeneri, iba jeden čitateľný. | Pruh skenera odhalí zámok pri držiteľovi práv. Zvuk ventilátora spoj s kuchynkou. | Nechaj pruh prejsť až po zámok a chvíľu tam zotrvaj. |
+| 15.4 | Nox a Aurora nad tým istým papierom, Nexus a Volt pri notebooku. | Hrom, výpadok poschodia, kontrolka zálohy. Zastav pohľad na rukách mimo klávesnice. Návrat k Nexus, ovládanie ostáva hráčovi. | Viac rozhovorov môže ostať v spoločnom celku. Prepni pozornosť svetlom zálohy. |
+| 15.5a | Nexus s palicou, Administrátor na rovnakej strane zamknutých dverí. | Tyrkysové uzly zachytia zbiehajúce sa spoje. Zámok zostane svietiť. Prejdi po vedení k bossovi. Film nepridelí kľúč. | Uzly a zámok drž spolu. Po odrazení pokračuj pokojným tempom. |
+| 15.5b | Podpísaný dôkaz pri termináli. | Kurzor odkryje oprávnenie nahlásiť vlastníka. Z beliaceho sa monitora prestri na ráno v overovacej miestnosti. | Najprv oprávnenie na monitore, potom samostatný čas na reakciu tímu. |
+| 14a | Rovnaká kancelária v troch uhloch. Chronos dostane odpustenie, Ember vidí neporanenú ruku, Aegis dosiahne na dlaň. | Každú ilúziu oddeľ strihom na tú istú stoličku. Oracle zbadá stojaci odraz pohyblivej ručičky. Odjazd odhalí prázdne miesta a rastúce steny. Odlesk vedie na čakajúci stroj. | V každej ilúzii zotrvaj na jednej kompozícii. Obe ručičky musia byť porovnateľné. |
+| 14b | Skutočná Ember oproti Chronosovi, Volt pri projekcii, dve zápisnice. | Pri odpovedi nemeň kompozíciu. Až potom zhasnú projekcie. Porovnaj staré časy pečiatok. Svetlo z otvorených dverí vedie k serverovni. | Nepreruš odpoveď Ember. Vypnutie projekcií príde až po tichu. |
+| 16a | Architekt pri stole a prázdne pole registra, oproti nemu príbehová trojica. | Uzávery zhasínajú po radoch. Z množstva záznamov sa vráť k prázdnemu poľu. Cez hranu stola k čakajúcemu Architektovi. | V celku nechaj dobehnúť svetlá serverovne. Pohľad na prázdne pole neprerušuj replikou. |
+| 17 | Uhol z 04b. Chronos pri ovládaní, Ember za sklom. Podpora v oddelených detailoch mimo hernej zostavy. | Tentoraz strih z panelu cez okuliare až na Ember. Štít Aegis, uzly Nexus, výboj Volt a kvapka Elixir udržia priestor, oheň preruší spoj. Celok po návrate, potom Architekt. Žiadny druhý nástup. | Zrýchli iba pri prerušení spoja. Pri rozhodovaní drž Chronosov výhľad cez sklo. |
 
 ### Medzifázy v boji
 
 Spusti až pri skutočnom prechode po uzavretí dôsledkov ťahu, bez záberu na hráčovu zostavu. Pri rozhodujúcom zásahu vynechaj. Kódy B označujú existujúce stretnutia. Nové spúšťače nevznikajú.
 
-| Stretnutie | Pevný obraz | Pohyb a strih |
-|---|---|---|
-| B02 | Keeper už na kolene, hodinky v pravej ruke. | Cez prasklinu ciferníka prejdú ručičky späť, sklo sa nadvihne. Strih cez odlesk na pripravený postoj. |
-| B04 | Silueta Colossa za hranou grafu. | Svetlo preskočí medzi plochami kryštálov mimo celku. Neukáž ich počet. Vracia sa rovnaký horizont. |
-| B06 | Necromancer v rannom odraze. | Prasklina odstráni teplé svetlo iba na časti stola. Strih na studený okraj arény. Archív až po výhre. |
-| B14 | Mechanizmus cez sklo, dva rôzne časy. | Odsuň odraz, nech realita presvitá cez ilúziu. Žiadna druhá postava. Projekcie úplne vypne až Volt po boji. |
-| B15 | Jeden príbehový prechod 17 podľa riadku vyššie. | Zachovaj strih od panela cez sklo a jediný návrat do rozbehnutého boja. |
+| Stretnutie | Pevný obraz | Pohyb a strih | Tempo a priestor na čítanie |
+|---|---|---|---|
+| B02 | Keeper už na kolene, hodinky v pravej ruke. | Cez prasklinu ciferníka prejdú ručičky späť, sklo sa nadvihne. Strih cez odlesk na pripravený postoj. | Podrž opačný chod ručičiek. Nech je jasné, čo sa zmenilo. |
+| B04 | Silueta Colossa za hranou grafu. | Svetlo preskočí medzi plochami kryštálov mimo celku. Neukáž ich počet. Vracia sa rovnaký horizont. | V jednom pohľade nechaj prejsť svetlo po hranách. |
+| B06 | Necromancer v rannom odraze. | Prasklina odstráni teplé svetlo iba na časti stola. Strih na studený okraj arény. Archív až po výhre. | Nechaj vedľa seba teplú a studenú polovicu stola. |
+| B14 | Mechanizmus cez sklo, dva rôzne časy. | Odsuň odraz, nech realita presvitá cez ilúziu. Žiadna druhá postava. Projekcie úplne vypne až Volt po boji. | Dopraj čas nájsť rozdiel časov pred zánikom odrazu. |
+| B15 | Jeden príbehový prechod 17 podľa riadku vyššie. | Zachovaj strih od panela cez sklo a jediný návrat do rozbehnutého boja. | Dodrž pauzu pri pohľade cez sklo zo 17, bez ďalšej montáže. |
 
 ### Jeden koniec a dva samostatné bonusy
 
 Pre 18 a 19 platia [rozhodnutia o závere](ROZHODNUTIA_2.0.md#7-jeden-hlavný-koniec-s-ďalšími-scénami). Starší alternatívny epilóg nižšie patrí do archívu. Nevkladaj ho medzi tieto zábery.
 
-| ID | Pevný obraz | Pohyb a strih |
-|---|---|---|
-| 18.1 | Architekt pri monitore, Hex pri siedmom výsledku. | Číslo pokusu sa mení, výsledok zostáva. Pri priznaní chyby zastav rolovanie. Strih na Chronosovu odpoveď. |
-| 18.2 | Dokonalá kancelária, oddelené portréty Aurory, Nox a Nexus. | Zelené ukazovatele sa plnia, večerné svetlo sa mení, nikto neodchádza. Neprítomnosť rozhovorov zdôrazní ruch strojov. |
-| 18.3 | Ovládanie obnovy v stabilnom zábere. Po potvrdení Ember oproti Architektovi. | Náhľad dôsledkov pre desiatich oddeľ od návratu k voľbe. Drž obraz na vstup. Až po potvrdení povolenia chýb príde výmena replík a zmena svetla. |
-| 19.1 | Pondelkový civilný stôl, chyba vo vzorci, Chronos a Ember pri jednej obrazovke. | Bratislava po búrke. Pri priznaní zastav kurzor. Šuchnutie stoličky spojí samostatný a spoločný záber. Bez dôkazu, či to bol sen. |
-| 19.2 | Jedna záverečná ilustrácia ku každému odomknutému osobnému epilógu. | Čas na čítanie. Strih cez predmet príslušnej postavy. Neodohrávaj znovu jej rozhodnutie. |
-| 19.3 | Prázdna kancelária. | Monitor sa rozsvieti. Po pravidle o chybách a učení príde pozvánka na siedmu, strih do tmy na zvuk pošty. |
-| 19.4 | Po 15 dokumentoch ľudský Architekt pri pôvodnom zázname. | Detail zmeny ARCHITEKT → OSTATNÍ. V skle sa odrážajú ďalšie prepisy toho istého riadka. |
-| 19.5 | Po 60 úspechoch vyčerpaný človek a Chronos s ponúknutou bundou. | Detail chyby, potom dvojzáber. Po „Poď.“ drž ponuku v tichu. Strih pred rozhodnutím a záverečný text. |
+| ID | Pevný obraz | Pohyb a strih | Tempo a priestor na čítanie |
+|---|---|---|---|
+| 18.1 | Architekt pri monitore, Hex pri siedmom výsledku. | Číslo pokusu sa mení, výsledok zostáva. Pri priznaní chyby zastav rolovanie. Strih na Chronosovu odpoveď. | Pokusy pribúdajú na jednej obrazovke. Pri siedmom daj čas aj na nezmenený výsledok. |
+| 18.2 | Dokonalá kancelária, oddelené portréty Aurory, Nox a Nexus. | Zelené ukazovatele sa plnia, večerné svetlo sa mení, nikto neodchádza. Neprítomnosť rozhovorov zdôrazní ruch strojov. | Na dokonalú kanceláriu vyhraď dlhý celok. Repliky zoskup podľa viditeľných postáv. |
+| 18.3 | Ovládanie obnovy v stabilnom zábere. Po potvrdení Ember oproti Architektovi. | Náhľad dôsledkov pre desiatich oddeľ od návratu k voľbe. Drž obraz na vstup. Až po potvrdení povolenia chýb príde výmena replík a zmena svetla. | Hráč si sám určí čas na voľbu. Odpovede pri postavách až po potvrdení. |
+| 19.1 | Pondelkový civilný stôl, chyba vo vzorci, Chronos a Ember pri jednej obrazovke. | Bratislava po búrke. Pri priznaní zastav kurzor. Šuchnutie stoličky spojí samostatný a spoločný záber. Bez dôkazu, či to bol sen. | Podrž rannú Bratislavu aj po doznení dažďa. Pomoc pri stole ukáž v jednom dvojzábere. |
+| 19.2 | Jedna záverečná ilustrácia ku každému odomknutému osobnému epilógu. | Čas na čítanie. Strih cez predmet príslušnej postavy. Neodohrávaj znovu jej rozhodnutie. | Každá ilustrácia zostane aj po dočítaní príslušného epilógu. |
+| 19.3 | Prázdna kancelária. | Monitor sa rozsvieti. Po pravidle o chybách a učení príde pozvánka na siedmu, strih do tmy na zvuk pošty. | Pozvánku nechaj prečítať celú. Zvuk pošty uzavrie obraz až potom. |
+| 19.4 | Po 15 dokumentoch ľudský Architekt pri pôvodnom zázname. | Detail zmeny ARCHITEKT → OSTATNÍ. V skle sa odrážajú ďalšie prepisy toho istého riadka. | Daj čas porovnať mená pred ďalším prepisom. Drž rovnaké zväčšenie. |
+| 19.5 | Po 60 úspechoch vyčerpaný človek a Chronos s ponúknutou bundou. | Detail chyby, potom dvojzáber. Po „Poď.“ drž ponuku v tichu. Strih pred rozhodnutím a záverečný text. | Nechaj hráča pri ponúknutej bunde aj po zmiznutí repliky. Potom strih do tmy. |
 
 **Voliteľné rozhovory v kuchynke.** V každej zo štyroch návštev zachovaj pôdorys a svetlo konkrétneho vstupu. Pri osobnom rozhovore drž dvojzáber, vyber detail predmetu, na ktorom závisí pointa, a vráť sa na reakciu druhého človeka. Pri podpichnutí môže stačiť pauza a pohľad. Bez animácie rozprávania. Obsadenie, ponuky a návrat do voľnej panorámy určí uložená kampaň.
 
@@ -557,7 +571,7 @@ Prah ukáž v jednej osi. Tri zvuky krokov spoja tri detaily v poradí Chronos p
 
 > **EVAKUÁCIA – 3/3**
 
-Kratučký detail napínajúcej sa zlatej reťaze. Späť na Chronosa a panel. Sleduje, ako rýchlo sa blíži vlna. Má len pár sekúnd. Na displeji stále svieti zelené potvrdenie. Bez pohľadu cez sklo stlačí tlačidlo. Dvere sa zatvárajú.
+Čitateľný detail napínajúcej sa zlatej reťaze. Späť na Chronosa a panel. Sleduje, ako rýchlo sa blíži vlna. Má len pár sekúnd. Na displeji stále svieti zelené potvrdenie. Bez pohľadu cez sklo stlačí tlačidlo. Dvere sa zatvárajú.
 
 Zlatá reťaz povolí. Aegis sa otočí. Až teraz cez sklo zbadá Ember v zasadačke.
 
