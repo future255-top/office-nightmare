@@ -20,8 +20,8 @@ for(const i of [0,1,2]){
  let db=copy(await origin(i))
  const trace=async(caseId,step,result)=>{
   const root=await db.read(),p=path(root)
-  rows.push({caseId,seed:p.run.seed,difficulty:p.difficulty,slot:1,phase:p.phase,attempt:P.currentInbox(p)?.attempt??null,
-   step,committed:true,owner:'MP',result,campaign:state(root).run,revision:root.revision})
+  rows.push({caseId,seed:p.run.seed,difficulty:p.difficulty,slot:1,phase:p.phase,attempt:({inboxOpening:P.currentInbox,free3:P.currentInbox,free6:P.currentSas})[p.phase]?.(p)?.attempt??null,
+   step,committed:true,owner:'MP',result,campaign:state(root).run,revision:root.revision,eventId:root.slots[0].receipts.at(-1)?.id??null})
  }
  await trace('inbox-open',1,'reloaded')
  for(let stage=3;stage<=6;stage++){

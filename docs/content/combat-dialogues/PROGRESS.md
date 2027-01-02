@@ -66,3 +66,4 @@
 - **BD64** Obnova B07 a potvrdenia MP66 · 6 / 6 OK.
 - **BD65** Siedmy súboj v dvoch nezávislých kópiách · 7 / 7 OK.
 - **BD66** Kontrolná vzorka B01–B07 a meranie rytmu · 5 / 5 OK.
+- **BD67** Odovzdanie Meeting Puppeteer a spoločná regresia · 136 / 136 OK.

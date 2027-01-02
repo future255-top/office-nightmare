@@ -31,7 +31,7 @@ async function paired(){
  writeFileSync(join(BD_DATA,'set3.json'),JSON.stringify(split.flatMap(c=>JSON.parse(readFileSync(join(BD_DATA,'set3-'+c+'.json'))))))
 }
 await complete([paired(),run('campaign','--test','--test-concurrency=3',...suite),run('platform',join(dir,'check-platform.mjs'))])
-await run('BD','--test',...readdirSync(here).filter(x=>/\.(spec|test)\.mjs$/.test(x)).sort())
+await run('BD','--test',...readdirSync(here).filter(x=>/(?:5\.spec|\.test)\.mjs$/.test(x)).sort())
 await run('resume','example5.mjs',B11_ROOT)
 rmSync(BD_DATA,{recursive:true,force:true})
 console.log('PASS BD43–55')

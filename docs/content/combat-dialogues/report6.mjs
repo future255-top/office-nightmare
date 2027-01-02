@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {listen} from './rhythm6.mjs'
-import {recipes} from './fixtures6.mjs'
+import {p,rooms,start,simulateMeeting,isolated,recipes} from './fixtures6.mjs'
 const folder=process.env.BD_DATA
 const file=name=>resolve(folder,name),get=n=>JSON.parse(readFileSync(file(n+'.json')))
 const samples=[0,1,2].map(n=>get('sample'+n)),paths=[0,1,2].map(n=>get('path'+n))
@@ -30,13 +30,14 @@ console.log('isolated',time(samples.flatMap(x=>x.times)),'path',time(paths.flatM
 writeFileSync(file('validation6.json'),JSON.stringify(summary)+'\n')
 const trace=[...get('ks'),...get('mp'),...paths.flatMap(x=>x.trace)]
 writeFileSync(file('trace6.jsonl'),trace.map(x=>JSON.stringify(x)).join('\n')+'\n')
+const name=id=>id==='meeting'?'Predsedajúci':id[0].toUpperCase()+id.slice(1)
 const out=['# B07 · Prepisy zo skúšok','',
  'Čísla sú ťahy a pozície v bojovom žurnáli. Nula označuje otvorenie. Výber je skrátený na rozhodujúce okamihy. Výpustky nemenia poradie.','']
 function clip(title,desc,log,indices){
  out.push('## '+title,'',desc,'','|Ťah|Pozícia|Príkaz alebo útok|Hlas|Dôvod|','|---:|---:|---|---|---|')
  for(const [index,why] of indices){
   const x=log.at(index)
-  const said=x.lines.map(l=>l.speaker+' – '+l.text).join(' / ')||'Ticho'
+  const said=x.lines.map(l=>name(l.speaker)+' – '+l.text).join(' / ')||'Ticho'
   out.push('|'+[x.turn,x.step,x.attack??x.move?.[0]??'vstup',said,why].join('|')+'|')
  }
  out.push('')
@@ -57,12 +58,17 @@ clip('Nový pokus po zmene tímu','Rovnaká kampaň, prvé opakovanie s energiou
 for(const [i,k,title,indices] of [
  [2,'second','Slovo preberá Nexus',[[-1,'Prvý hlas sám nestačí.'],[0,'Nexus pridala druhý hlas.'],[1,'Aurora už hlasovala.']]],
  [2,'answer','7a po úplnom bloku',[[-1,'Opakovaná karta nepridáva rečníka.'],[0,'Správne poradie je potvrdené. Štít zadržal celý útok.'],[1,'Od predchádzajúcej vety uplynul iba jeden ťah.']]],
- [1,'pair','7b po spoločnom príspevku',[[-2,'Zmena avíza ešte nie je výsledok.'],[0,'Útok potvrdil dvojicu s požadovaným vlastníkom.'],[1,'Po komentári má prednosť odstup.']]],
- [2,'spread','7b s plošným následkom',[[-1,'Druhá karta tej istej osoby.'],[0,'Stratu života utrpeli viacerí.'],[1,'Priveľmi skoro na ďalšiu vetu.']]],
+ [1,'pair','7b po spoločnom príspevku',[[-2,'Zmena avíza ešte nie je výsledok.'],[0,'Predsedajúci uznal správne poradie kariet dvoch účastníkov.'],[1,'Po komentári má prednosť odstup.']]],
+ [2,'spread','7b s plošným následkom',[[-1,'Táto osoba už v ťahu prehovorila.'],[0,'Stratu života utrpeli viacerí.'],[1,'Priveľmi skoro na ďalšiu vetu.']]],
  [1,'silence','Úmyselné ticho pri 7b',[[0,'Útok zasiahol tím, ale odstup ešte nestačí.'],[1,'Až po novom zásahu odpovedá Chronos.']]]
 ]){
  const c=find(i,k)
  assert.ok(c,k)
- clip(title,'Izolované prehratie pravidiel, '+['Home Office','Pracovný deň','Nadčasy'][i]+', rozdanie 47, '+c.team.join(' / ')+'.',c.log,indices.map(([j,w])=>[c.at+j,w]))
+ const room=rooms()[i],a=start(room,c.team)
+ const index=p.kitchenTeams(room).findIndex(t=>t.join()===c.team.join())
+ assert.equal(c.key,[i,47,c.team.join('-')].join('/'))
+ const replay=listen(isolated(room,a,simulateMeeting(a).line),{run:c.key,seed:47+index})
+ assert.deepEqual(replay.log.map(x=>x.reason),c.log.map(x=>x.reason))
+ clip(title,'Izolované prehratie pravidiel, '+['Home Office','Pracovný deň','Nadčasy'][i]+', rozdanie 47, '+c.team.map(name).join(' / ')+'.',replay.log,indices.map(([j,w])=>[c.at+j,w]))
 }
 writeFileSync(file('TRANSCRIPTS_6.md'),out.join('\n'))
