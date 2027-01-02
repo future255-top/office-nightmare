@@ -68,3 +68,4 @@
 - KS67 · Opäť desiati a obnova čítania — ALL-07 len po siedmich odlišných záchranách v poradí hry. Väzba na profil, slot a revíziu.
 - KS68 · Jedna odmena a aktuálne popisy oboch vetiev — Samostatná kontrola 40 úrovní II a 80 špecializácií proti progression. Živý výber patrí Path.
 - KS69 · Návrat a pamäť priechodu — Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.
+- KS70 · Spoločný krok BD55, KS a MP66 — node joint6.mjs prešiel cez 182 potvrdení, 69 blokovaní reči, obnovu 05b.K2 a oba poradia konfliktu free6.

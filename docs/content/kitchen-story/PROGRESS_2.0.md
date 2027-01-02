@@ -68,3 +68,4 @@
 - KS67 · Opäť desiati a obnova čítania · kontrola prešla (node --test --test-name-pattern=KS67 verify-meeting6.mjs).
 - KS68 · Jedna odmena a aktuálne popisy oboch vetiev · kontrola prešla (node --test --test-name-pattern=KS68 verify-meeting6.mjs).
 - KS69 · Návrat a pamäť priechodu · kontrola prešla (node --test --test-name-pattern=KS69 verify-meeting6.mjs).
+- KS70 · Spoločný krok BD55, KS a MP66 · kontrola prešla (node --test verify-channels6.mjs).

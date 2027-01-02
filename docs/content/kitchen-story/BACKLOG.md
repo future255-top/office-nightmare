@@ -68,3 +68,4 @@
 - [x] KS67 · Opäť desiati a obnova čítania
 - [x] KS68 · Jedna odmena a aktuálne popisy oboch vetiev
 - [x] KS69 · Návrat a pamäť priechodu
+- [x] KS70 · Spoločný krok BD55, KS a MP66
