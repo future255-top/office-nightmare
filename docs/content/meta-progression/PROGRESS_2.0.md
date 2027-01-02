@@ -101,3 +101,7 @@ Jeden zápis B08 a spoločný preklad fáz vrátane B09. Vstup bez prezradenia r
 ## MP83 · Obnova protokolov a skutočnej remízy Firewallu
 
 Prešli 4 testy B08. Výpadky pri krokoch 4, 6, 22 a 78 preverili protokol, horenie, opravu aj druhú fázu. Na Nadčasoch sa po odraze Aegis obnovil rovnaký pokus bez pomoci. Vstupy draw7 sú príkazy z osobitnej trasy Aegis, Volt a Nox. Tempo boja posúdiť na telefóne.
+
+## MP84 · Doklad stage8 a jediná náhrada pri zmene tímu
+
+Prešli oba testy všetkých ponúk zo vzorky prize80 vrátane súbehu III-A a III-B, straty odpovede, ďalšej výhry a výmeny zostavy. Použiť iba P.firewallRewards a po automatickej obnove nezobrazovať nový výber.

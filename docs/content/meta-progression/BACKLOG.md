@@ -106,3 +106,7 @@ Dokončiť samostatnú kontrolu dlhej trasy, protokolov a odmien.
 ## MP83 · Obnova protokolov a skutočnej remízy Firewallu
 
 Vstupy draw7 sú príkazy z osobitnej trasy Aegis, Volt a Nox. Tempo boja posúdiť na telefóne.
+
+## MP84 · Doklad stage8 a jediná náhrada pri zmene tímu
+
+Použiť iba P.firewallRewards a po automatickej obnove nezobrazovať nový výber.

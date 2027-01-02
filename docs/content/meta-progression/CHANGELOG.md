@@ -101,3 +101,7 @@ Odvodenie kapitoly po siedmej záchrane a vstup do Firewallu. Jeden zápis B08 a
 ## MP83 · Obnova protokolov a skutočnej remízy Firewallu
 
 Obnova protokolov a skutočnej remízy Firewallu. Prešli 4 testy B08. Výpadky pri krokoch 4, 6, 22 a 78 preverili protokol, horenie, opravu aj druhú fázu. Na Nadčasoch sa po odraze Aegis obnovil rovnaký pokus bez pomoci.
+
+## MP84 · Doklad stage8 a jediná náhrada pri zmene tímu
+
+Doklad stage8 a jediná náhrada pri zmene tímu. Prešli oba testy všetkých ponúk zo vzorky prize80 vrátane súbehu III-A a III-B, straty odpovede, ďalšej výhry a výmeny zostavy.
