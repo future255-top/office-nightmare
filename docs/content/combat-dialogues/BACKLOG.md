@@ -49,3 +49,4 @@
 - [x] **BD47** Query, vlastníci kariet a návrat HP
 - [x] **BD48** SAS a prepočet preživších záznamov
 - [x] **BD49** Štyri hlasy a šestnásť situačných reakcií
+- [x] **BD50** Identita hlasov v troch pozíciách
