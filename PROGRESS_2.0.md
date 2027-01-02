@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.14a · Povinná Hex a dočasné vylepšenie
+
+[Grand Auditor](docs/B11_AUDITOR.md) · Prešlo 5 kontrol vrátane 756 príprav v siedmich poradiach záchran. Na troch uložených trasách po Firewalle bolo podľa vyradených hrdinov dostupných 36, 21 a 28 trojíc. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1114a-194a8677`.
+
 ## 2027-01-02 · B11.13c · Uloženie ôsmeho boja, odmena a návrat
 
 [Firewall Guardian](docs/B11_FIREWALL.md) · Prešlo 272 regresných a 4 cielené skúšky vrátane opravenej skúšky Home Office. Kontrola s náhradami závislostí prehliadača a načítanie v samostatných procesoch Node prešli na všetkých troch zmluvách. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1113c-ec163ffe`.

@@ -473,7 +473,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.13a** Výber tímu a prenos špecializácie. [Overenie](docs/B11_FIREWALL.md)
 - [x] **B11.13b** Tri protokoly a päť útokov. [Overenie](docs/B11_FIREWALL.md)
 - [x] **B11.13c** Uloženie ôsmeho boja, odmena a návrat. [Overenie](docs/B11_FIREWALL.md)
-- [ ] **B11.14a** Pripraviť povinnú Hex, náhradníkov a dočasnú úroveň II pred Grand Auditorom.
+- [x] **B11.14a** Povinná Hex a dočasné vylepšenie. [Overenie](docs/B11_AUDITOR.md)
+- [ ] **B11.14b** Uložiť vstup do súboja s Grand Auditorom a overiť prvé avízo, dočasnú II a pravidlá ručnej schopnosti Hex.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

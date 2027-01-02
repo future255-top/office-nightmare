@@ -1,3 +1,4 @@
+import {mandatory,auditorPlan as planAudit,previewAuditor as previewAudit} from './auditor-prep.mjs'
 import {atFirewall,beforeFirewall,proposeFirewall} from './firewall-opening.mjs'
 import {validFirewall,extendsFirewall,firewallInventory,firewallReturn,proposeFirewallMove,proposeFirewallReward} from './firewall-path.mjs'
 export {currentFirewall,firewallInventory,firewallRetryOptions,firewallRewards,firewallVictory,firewallClaim} from './firewall-path.mjs'
@@ -515,4 +516,17 @@ export function commitFirewall(storage,p,move,onDegraded){
 }
 export function commitFirewallReward(storage,p,choice,onDegraded){
  return commitDecision(storage,p,choice,proposeFirewallReward,onDegraded)
+}
+
+// Inform before the player commits the eighth lineup. The story exception
+// itself applies only to a preview made after settling the eighth reward.
+export function auditorNotice(p){
+ if((p?.phase==='meetingDone'||atFirewall(p))&&ready(p))return {stage:9,required:mandatory}
+ return null
+}
+export function auditorPlan(p){
+ return p?.phase==='firewallDone'&&ready(p)?planAudit(p):null
+}
+export function previewAuditor(p,team,changes={}){
+ return p?.phase==='firewallDone'&&ready(p)?previewAudit(p,team,changes):null
 }
