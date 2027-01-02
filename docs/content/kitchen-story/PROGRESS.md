@@ -51,3 +51,4 @@
 - KS50 · Poradie prológov, prvej záchrany a druhej kamery. Nasleduje KS51.
 - KS51 · Výučba Inboxu pred potvrdením voľby. Nasleduje KS52.
 - KS52 · Prvá živá kuchynka a textový výber po zotavení. Nasleduje KS53.
+- KS53 · Dashboard, izolácia a význam počítadla. Nasleduje KS54.

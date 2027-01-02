@@ -29,6 +29,8 @@ export function storyAt(s,{p,event:e}){
   send('05b.K2',chapter.win.lines.slice(0,2))
   send('05b',chapter.win.lines.slice(2))
  }
+ if(phase==='dashboardOpening')send('07a',chapter.entry.lines)
+ if(phase==='free4')send('07b',[record('3 → 4. Každého, koho sme vyslobodili, systém zarátal medzi ohrozených.'),...chapter.win.lines])
  if(/^free[1-6]$/.test(phase)){
   if(e.rescued.length!==e.stage)throw Error('rescue count')
   const x=release(e.rescued[0],e.rescued)
@@ -38,6 +40,7 @@ export function storyAt(s,{p,event:e}){
 // These are ceilings on story material, not proof of owning a page or a tip.
 export function permitted(s,text){
  if(!s.known.includes('05b.K2')&&/navijak|reťaz na|reťaz (ťahá|povolila)|vrátila po Aegis|zachránila Aegis|prepaľ|prepáli/iu.test(text))return false
- if(!s.known.includes('07b')&&/počas ich izolácie|trvanie izolácie|počet zranení|v izolácii|každý oslobodený/iu.test(text))return false
+ if(!s.known.includes('07a')&&/počas ich izolácie/iu.test(text))return false
+ if(!s.known.includes('07b')&&/trvanie izolácie|počet zranení|v izolácii|každý oslobodený|zarátal medzi ohrozených/iu.test(text))return false
  return true
 }

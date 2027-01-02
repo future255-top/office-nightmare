@@ -51,3 +51,4 @@
 - KS50 · Poradie prológov, prvej záchrany a druhej kamery · learning-map.mjs, story5.mjs, verify-story5.mjs
 - KS51 · Výučba Inboxu pred potvrdením voľby · inbox5.mjs, verify-inbox5.mjs
 - KS52 · Prvá živá kuchynka a textový výber po zotavení · room5.mjs, verify-room5.mjs
+- KS53 · Dashboard, izolácia a význam počítadla · story5.mjs, verify-dashboard5.mjs, dashboard5.mjs
