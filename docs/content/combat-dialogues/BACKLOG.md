@@ -42,3 +42,4 @@
 - [x] **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky
 - [x] **BD41** Párovaná regresia a nezávislá vzorka klienta
 - [x] **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility
+- [x] **BD43** Potvrdené vstupy B03 až B06
