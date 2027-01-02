@@ -79,3 +79,4 @@
 - [x] MP68 · Jedna revízia ON/1 pre vstup, rozhodnutie, čas a výber odmeny Meeting Puppeteera
 - [x] MP69 · 116 kontrolných bodov Meeting, obe obmeny, odložený štít, nový pokus a oprava kopírovania keeper3.jsonl v run5
 - [x] MP70 · Záchrana Nox a karta Volt-3 na Nadčasoch, pád pred aj po uložení free7 na troch zmluvách
+- [x] MP71 · Všetkých 38 ponúk B07 na troch zmluvách, súbeh A a B aj obnova bez dvojitej odmeny
