@@ -29,3 +29,23 @@ Pri ukončení ťahu hráč môže namiesto obyčajného konca zvoliť príkaz `
 Pred vstupom do tretej kuchynky sa dá vrátiť do druhej. Náhľad uvádza stratu výhier 7 až 9 aj vylepšenia v rezerve. Objavy sa nestratia. Stav auditorDone je hranica tohto bloku.
 
 [Štyri skúšky](../v2/campaign/test-auditor-path.mjs) prešli nad obnovenými kampaňami. Samostatná kontrola v Node s náhradami závislostí prehliadača uložila každý krok od začiatku až po deviaty výsledok na troch zmluvách. Obnova z ďalšieho procesu potvrdila troch víťazov aj príjemcu bonusu. Pri semene 47 a použitých výberoch dostala na Home Office vylepšenie Volt, na zvyšných zmluvách Nox. Toto je výsledok konkrétnych zostáv.
+
+## B11.14e · Opakované čítanie pozície
+
+[Čítanie](../v2/campaign/path.mjs) vždy skontroluje obsah úložiska. Ak sa hlavný záznam D5 presne zhoduje s posledným overeným textom v tom istom úložisku, vráti novú kópiu bez opätovného prehratia kampane. Pri prvom čítaní, zmene, oprave staršej pozície alebo čítaní zálohy prebehne pôvodná kontrola. Pamäťová pomôcka sa neukladá do kampane.
+
+Medián siedmich párov meraní `readSave` v Node 24, semeno 47, stav po deviatej výhre. Poradie pôvodnej a novej verzie sa striedalo. Obe čítali rovnaký nezmenený záznam z pamäte po úvodnom overení. Súbežne bežali testy.
+
+| Zmluva | Pred úpravou | Po úprave |
+| --- | ---: | ---: |
+| Home Office | 126,37 ms | 0,13 ms |
+| Pracovný deň | 253,96 ms | 0,14 ms |
+| Nadčasy | 148,97 ms | 0,10 ms |
+
+Čísla platia len pre opakované čítanie v tomto prostredí. Prvé načítanie, čas zápisu aj výkon na Samsungu A36 treba zmerať samostatne.
+
+[Skúšky](../v2/campaign/test-verified-read.mjs) zahŕňajú zmenu kópie, zmazanie pozície, poškodenie pri rovnakej dĺžke, výpadok úložiska a obnovu zo zálohy. Pri samostatnom meraní pozmenená história námietky Hex vyvolala návrat k zálohe, bez zálohy sa odmietla. Pred zrýchlením prešlo 219 testov kampane. Po úprave prešlo 45 cielených skúšok, prechod po deviaty výsledok na troch zmluvách s náhradami rozhraní prehliadača a opakovaná kontrola KS72 s MP79 po siedmy výsledok.
+
+V [teste B4.1h](simulations/b4/auditor.test.mjs) sa aj na pôvodnom modeli zopakoval nesúlad s pravidlom oslabenia. Test očakával odmietnutie hodnoty 6. Teraz overuje presný účinok každého celého čísla od 2 do 6 aj odmietnutie hodnôt 1, 2,5 a 7. Útoky a balans sa nemenili.
+
+Po úprave prešlo všetkých 97 vybraných testov simulátora B4, B7 a B8 a všetky štyri skúšky test-auditor-path s vytvorením kampaní od začiatku vrátane prehry a opakovania.

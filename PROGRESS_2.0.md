@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.14e · Rýchlejšie čítanie overenej kampane
+
+Pri [nezmenenej pozícii D5](docs/B11_AUDITOR.md) už netreba opakovane prehrávať celú históriu. Prešlo 45 cielených skúšok vrátane výpadku a poškodenia, všetky tri zmluvy po Grand Auditora s náhradami prehliadača a príbeh s tromi slotmi po siedmu výhru. Opravený test B4.1h teraz overuje účinok oslabenia od 2 do 6 bodov. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114e-15e88d6d`.
+
 ## 2027-01-02 · B11.14d · Deviata výhra, pomoc a vylepšenie pre rezervu
 
 [Grand Auditor](docs/B11_AUDITOR.md) má uloženie, opakovanie a vyhodnotenie výhry. Prešli štyri cielené skúšky na obnovených trasách aj tri úplné prechody s náhradami prehliadača. Stav auditorDone sa obnovil aj po reštarte procesu. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114d-cc6e3b92`.

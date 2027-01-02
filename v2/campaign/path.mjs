@@ -217,8 +217,20 @@ export function migrate(r){
  return restore(p)
 }
 const backup=checkpoint+':backup'
+// Remember only the original bytes of the last verified, unchanged primary
+// save for each store. Every caller still reads storage and gets a new object.
+// Repaired, legacy and backup records always go through their normal decoder.
+const verifiedPrimary=new WeakMap()
 function readSlot(storage,key,decode=restore){
- try{return decode(JSON.parse(storage.getItem(key)))}catch{return null}
+ try{
+  const raw=storage.getItem(key)
+  const primary=key===checkpoint&&decode===restore&&typeof raw==='string'
+  if(primary&&verifiedPrimary.get(storage)===raw)return JSON.parse(raw)
+  const parsed=JSON.parse(raw),value=decode(parsed)
+  if(primary&&value&&value===parsed&&value.edition==='D5'&&JSON.stringify(value)===raw)
+   verifiedPrimary.set(storage,raw)
+  return value
+ }catch{return null}
 }
 export const sameRun=(a,b)=>a.mastery===b.mastery&&!!a.discoveries===!!b.discoveries&&a.edition===b.edition&&(a.run?.difficulty??a.difficulty)===(b.run?.difficulty??b.difficulty)&&a.campaignNo===b.campaignNo&&a.run?.seed===b.run?.seed&&a.route.join()===b.route.join()
 export function readSave(storage){

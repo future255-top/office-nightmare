@@ -300,5 +300,14 @@ test('B4.1h · reject invalid states, stale findings, missing keys and unavailab
     [{owner: 0}], [{key: 'v'}], [{owner: 3, key: 'x'}], [{owner: 1, key: 'a'}]]) {
     assert.throws(() => intent(start([10, 0, 4]), {actions}), RangeError)
   }
-  assert.throws(() => intent({...fresh(), weak: true}, {weakPower: 6}), RangeError)
+  for (const weakPower of [1, 2.5, 7]) {
+    assert.throws(() => intent({...fresh(), weak: true}, {weakPower}), RangeError)
+  }
+})
+
+test('B4.1h · every supported weakening subtracts its exact value from the first strike', () => {
+  for (const weakPower of [2, 3, 4, 5, 6]) {
+    const strike = intent({...fresh(), weak: true}, {weakPower})
+    assert.deepEqual(strike.forces, [16 - weakPower, 0, 0])
+  }
 })
