@@ -61,3 +61,4 @@
 - [x] KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5
 - [x] KS61 · Mapa verejných udalostí B07
 - [x] KS62 · Odchod z druhej kuchynky
+- [x] KS63 · Jediný vstup 11a pre všetky trojice

@@ -1,3 +1,4 @@
+import {meetingStory} from './meeting6.mjs'
 import {begin,admit,nextText,respond} from './journal5.mjs'
 import {storyAt} from './story5.mjs'
 import {enterRoom} from './room5.mjs'
@@ -39,6 +40,7 @@ export function project(api,last,x,channels={}){
   s.lastTeam=e.team
  }
  storyAt(s,x)
+ if(e.stage===7)meetingStory(s,x)
  enterRoom(s,x,api.path)
  const busy=!!(channels.emotion||channels.notice||channels.reward||channels.speaking||channels.spokenLesson)
  const guide=e.turn&&x.frame?guides[e.stage]?.(x.frame):null

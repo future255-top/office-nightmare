@@ -61,3 +61,4 @@
 - KS60 · Vstup a bod obnovy `87d01435e8d3d9519ba3b0d001eda5cb2086e71d`. Check5 prešiel, 79/79 KS, 190/190 B11, 3/3 platforma, 21/21 trás, dve ukážky a presná zhoda záznamov. Posilnená kontrola primárneho zápisu pri oneskorenej udalosti.
 - KS61 · Mapa verejných udalostí B07 · kontrola prešla (node --test verify-meeting6.mjs).
 - KS62 · Odchod z druhej kuchynky · kontrola prešla (node --test verify-meeting6.mjs).
+- KS63 · Jediný vstup 11a pre všetky trojice · kontrola prešla (node --test --test-name-pattern=KS63 verify-meeting6.mjs).

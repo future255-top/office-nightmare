@@ -48,3 +48,26 @@ test('KS62 · updated team, inactive card, lowest and failed departure',()=>{
  assert.deepEqual(lock.frame.choice.team,team)
  assert.equal(departure(c.book),null)
 })
+import {meetingStory} from './meeting6.mjs'
+import {skipMissing} from './flow5.mjs'
+test('KS63 · one introduction for 84 teams, no film, no tuition',()=>{
+ const c=initial()
+ c.book.mode='off'
+ const x=move(c,'confirmMeeting')
+ assert.equal(dispatch(c.book).film,null)
+ assert.equal(dispatch(c.book,{films:['11a']}).film,'11a')
+ const first=nextText(c.book)
+ assert.match(first.lines[0].text,/Za 10, proti 0/)
+ assert.doesNotMatch(JSON.stringify(first),/Chronosovu|chybu|väzenie|žiadosť/iu)
+ for(const team of p.kitchenTeams(cached)){
+  const s=journal('ks')
+  meetingStory(s,{event:{...x.event,team}})
+  assert.deepEqual(s.pending,[first])
+ }
+ c.book=skipMissing(c.book)
+ assert.equal(dispatch(c.book).owner,'quiet')
+ assert.deepEqual(archive(c.book),['11a'])
+ assert.deepEqual(c.book.profile.read,[])
+ assert.ok(move(c,'commitMeeting',['end']))
+ assert.equal(nextText(c.book),null)
+})

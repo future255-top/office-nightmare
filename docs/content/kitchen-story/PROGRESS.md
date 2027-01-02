@@ -61,3 +61,4 @@
 - KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5. Pripravené na prevzatie.
 - KS61 · Mapa verejných udalostí B07 — Priradenie fáz, potvrdení, návratu a archívu k registru 8A.
 - KS62 · Odchod z druhej kuchynky — Kontrola tímu, odloženej karty, minima obťažnosti a neúspešného potvrdenia.
+- KS63 · Jediný vstup 11a pre všetky trojice — Text pri chýbajúcom médiu a priechod pri vypnutej výučbe.
