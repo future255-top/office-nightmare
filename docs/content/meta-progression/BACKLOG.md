@@ -66,3 +66,4 @@
 - [x] MP55 · Obnova každého kroku Inboxu z MP52, spam, pomoc, skutočná remíza a 20 trojíc
 - [x] MP56 · Dashboard, nezávislé kryštály, výbava a jeden potvrdený nárok B04
 - [x] MP57 · Query, DISTINCT na piatom pokuse, ROLLBACK, odložená karta a nárok B05
+- [x] MP58 · Nositeľ makra a 6a v SAS, obnova zo zálohy a druhá kuchynka s 84 tímami
