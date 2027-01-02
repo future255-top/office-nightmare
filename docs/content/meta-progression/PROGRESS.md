@@ -79,3 +79,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP73 · Automatická obnova III-B, náhradná ponuka bez Chronosa a tri obsadené sloty po B07
 - [x] MP74 · Spoločný zápis BD55 a KS60, 484 bojových krokov B03–B06, kurzor 05b.K2 a umlčanie B07
 - [x] MP75 · Štyri rozsahy prenosu MP52, MP66 a B07, kontrola vetvy, poradia kariet a neúplných záznamov
+- [x] MP76 · Dve karty a blokovaná migrácia pripravené, náhrada B07 overená, skutočný IndexedDB zostáva otvorený
