@@ -134,3 +134,7 @@ Pred prvou výhrou stará čiastočná záloha nemá udalosť viazanú na slot. 
 ## MP90 · Samostatná skúška IndexedDB a pamäťová simulácia
 
 Overiť samostatne skutočný IndexedDB a fyzické zariadenie. Skúšobný pôvod je lokálny a databáza má jedinečný názov.
+
+## MP91 · Riadené prerušenia a súbeh nad rovnakou revíziou
+
+MP92 zmeria aj náklady na model a kontrolu prenosu oddelene od úložiska.

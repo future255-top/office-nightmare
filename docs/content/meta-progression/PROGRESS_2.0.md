@@ -129,3 +129,7 @@ Osem skúšok prešlo vrátane starých pozícií, všetkých štyroch rozsahov,
 ## MP90 · Samostatná skúška IndexedDB a pamäťová simulácia
 
 Pamäťová skúška prešla vrátane prerušenia, konfliktu, návratu a verzie databázy. browser7.py sa ukončil kódom 77. Pre Playwright chýba Chromium. Overiť samostatne skutočný IndexedDB a fyzické zariadenie. Skúšobný pôvod je lokálny a databáza má jedinečný názov.
+
+## MP91 · Riadené prerušenia a súbeh nad rovnakou revíziou
+
+Seed 7072027. V pamäti prešlo 50 porúch cez rozhranie príkazov a 9 950 nad pripraveným koreňom. Každá z 100 dvojíc mala jediného víťaza. Stav po prerušení zodpovedal celému starému alebo novému zápisu. MP92 zmeria aj náklady na model a kontrolu prenosu oddelene od úložiska.
