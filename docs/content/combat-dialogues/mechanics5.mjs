@@ -2,6 +2,7 @@
 export function details(r,step,add){
  const z=r.after.last.result
  if(r.stage===3)inbox(r,step,add)
+ if(r.stage===4)dashboard(r,step,add)
  if(z?.reflected>0)add('reflection',{amount:z.reflected})
 }
 
@@ -28,4 +29,24 @@ function inbox({before:a,after:b,move},step,add){
  if(z?.strike?.name==='Hlásenie o incidente')add('incident',{reduced:!!z.strike.hand.discarded.length})
  if(z?.strike?.name==='Duplicitné správy'&&b.battle.opening?.spam>0)add('spam',{count:b.battle.opening.spam})
  if(z?.strike?.name==='Odpovedať všetkým'&&z.strike.hand.remainingSpam>0)add('replyAll',{spam:z.strike.hand.remainingSpam})
+}
+
+function dashboard({before:a,after:b},step,add){
+ const x=a.battle.opening.crystals,y=b.battle.opening?.crystals
+ const z=b.last.result
+ for(const h of b.last.hits??[]){
+  if(h.target==='boss'){
+   if(h.lost>0)add('bossHit',{amount:h.lost})
+  }else if(['filter','dax'].includes(h.target)&&x[h.target]>0&&h.lost>0){
+   add('crystalHit',{target:h.target,amount:h.lost})
+  }
+ }
+ if(y)for(const id of ['filter','dax']){
+  if(x[id]>0&&y[id]===0&&b.last.hits?.some(h=>h.target===id&&h.lost>0))
+   add('shattered',{id,last:!y.filter&&!y.dax})
+ }
+ if(step.before.ward!==step.after.ward)add('ward',{from:step.before.ward,to:step.after.ward})
+ if(z?.restored?.amount>0)add('repair',{...z.restored})
+ if(z?.strike?.refresh&&z.interrupted===true)add('refreshFailed')
+ if(z?.strike?.name==='4a'&&z.strike.force===0&&!x[a.battle.tactics.crystal])add('beamOff')
 }

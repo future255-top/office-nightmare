@@ -45,3 +45,4 @@
 - **BD43** Prehratých 475 príkazov Elixir 47 na troch zmluvách vrátane oboch vetiev po free6. Záloha BD42 ostala mimo repozitára.
 - **BD44** readCommit kontroluje spätné načítanie, predchádzajúci denník a poslednú akciu. Jeden balík pre všetky účinky, bez boja v pamäti rečí.
 - **BD45** Skutočné kroky odlišujú voľbu od odhodenia. Odložená ulti v piatom ťahu zatvorila ponuku, štít pri 3a zmenil cieľ.
+- **BD46** Overené oba kryštály, priamy zásah, zánik štítu a zamietnutie mŕtveho cieľa v troch zmluvách. Kontrolovaný odraz ukončil výhru aj remízu.

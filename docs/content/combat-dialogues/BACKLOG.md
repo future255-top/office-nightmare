@@ -45,3 +45,4 @@
 - [x] **BD43** Potvrdené vstupy B03 až B06
 - [x] **BD44** Overený prírastok bojového denníka
 - [x] **BD45** Inbox, incident a uzatvorenie odhodenia
+- [x] **BD46** Dashboard a samostatné ciele zásahu
