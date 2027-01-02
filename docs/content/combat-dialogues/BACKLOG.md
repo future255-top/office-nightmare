@@ -52,3 +52,4 @@
 - [x] **BD50** Identita hlasov v troch pozíciách
 - [x] **BD51** Párované meranie rozostupov a významov
 - [x] **BD52** Prednosť filmu B+, výučby a záchrany
+- [x] **BD53** Obnova a potvrdenie skutočne počutých viet

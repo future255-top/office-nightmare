@@ -52,3 +52,4 @@
 - **BD50** Identita hlasov v troch pozíciách · 4 úspešných testov.
 - **BD51** Párované meranie rozostupov a významov · 3 úspešných testov.
 - **BD52** Prednosť filmu B+, výučby a záchrany · 4 úspešných testov.
+- **BD53** Obnova a potvrdenie skutočne počutých viet · 10 úspešných testov.
