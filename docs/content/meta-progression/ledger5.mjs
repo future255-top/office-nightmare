@@ -125,11 +125,24 @@ export function ledger5(deps,extra={}){
      }
      return true
    }}
- function restore(s){
+ // A single trusted revision can be displayed and previewed repeatedly.
+ // Never reuse imports by revision, hash, mutable reference or run alone.
+ let prior=null
+ function restore(s,revision){
    validateState(s,codecs)
    if(!s.path5)return ready(P,pathOf(s))
-   const p=ready(P,current(s))
-   const fields=projection(deps,p)
+   const p=current(s)
+   const reusable=extra.reuse!==false&&Number.isSafeInteger(revision)&&revision>=0
+   const raw=reusable?JSON.stringify(p):null
+   let fields
+   if(reusable&&prior&&prior.run===s.run&&prior.revision===revision&&
+      prior.raw===raw&&samePath(prior.snapshot,p)){
+     fields=prior.fields
+   }else{
+     ready(P,p)
+     fields=projection(deps,p)
+     if(reusable)prior={run:s.run,revision,raw,snapshot:clone(p),fields:clone(fields)}
+   }
    for(const k of Object.keys(fields))check(samePath(s[k],fields[k]),'PROJECTION')
    return p
  }
@@ -138,7 +151,7 @@ export function ledger5(deps,extra={}){
    check(slotOK(slot))
    const root=await db.read(),s=root.slots[slot-1]?.current
    if(!s?.path5)return null
-   const p=restore(s),store=scratch(P,p)
+   const p=restore(s,root.revision),store=scratch(P,p)
    const plan=P.previewKitchenReturn(store)
    if(!plan)return null
    const ticket={slot,run:s.run,expected:root.revision,plan}
