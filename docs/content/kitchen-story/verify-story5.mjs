@@ -6,6 +6,13 @@ import {route} from './route5.mjs'
 import {map} from './learning-map.mjs'
 import {notebook} from './clues4.mjs'
 import {chapters} from './campaign.mjs'
+import {bossBook} from './boss-guide.mjs'
+import {manual} from './handbook.mjs'
+import {main,at} from './reference4.mjs'
+import {loadingBank} from './loading-guide.mjs'
+import {readFileSync} from 'node:fs'
+const tips=await main('docs/loading/tips.mjs')
+const source=file=>readFileSync(new URL(at('main','docs/loading/'+file+'.md')),'utf8')
 test('KS50 · 01 iba raz, potvrdená voľba čaká na kľúč a kamera na výhru',()=>{
  let s=journal('a')
  route(1,'Oracle',x=>{
@@ -27,5 +34,11 @@ test('KS50 · 01 iba raz, potvrdená voľba čaká na kľúč a kamera na výhru
  assert.equal(nextText(n),null)
  assert.ok(!permitted(n,'Ember sa vrátila po Aegis.'))
  for(const t of map)assert.ok(permitted(n,JSON.stringify(t)))
+ const before={stage:3,wins:2,unlocked:map.map(t=>t.id)}
+ const pages=bossBook(chapters.slice(0,3).flatMap(({id:boss,stage})=>
+  (stage===3?['met']:['met','won','exit']).map(type=>({source:'commit',type,boss,stage}))))
+ assert.equal(pages.length,3)
+ assert.ok(permitted(n,JSON.stringify([manual(before),pages])))
+ for(const tip of loadingBank(tips,source('herne'),source('pracovne')).flat())assert.ok(permitted(n,tip.text))
  assert.ok(permitted(n,JSON.stringify(notebook({stage:2,seen:chapters.slice(0,2).map(x=>x.win.id)}))))
 })

@@ -58,3 +58,4 @@
 - KS57 · Šestnásť reakcií kolegov a voľba ticha · journal5.mjs, room5.mjs, echo5.mjs, verify-echo5.mjs
 - KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+ · FILM_5.md, flow5.mjs, verify-priority5.mjs
 - KS59 · Návrat, profil MP52, obnova textu a dvojica tipov · flow5.mjs, verify-return5.mjs, return5.mjs
+- KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5 · matrix5.mjs, source5.mjs, examples5.json, TEST_REPORT_5.md, HANDOFF_5.md, README.md, flow5.mjs, verify-priority5.mjs, demo5.mjs, verify-return5.mjs, check5.mjs, INTEGRATION_5.md, routes-1.json, echo5.mjs, routes-2.json, CURRENT_STATE.md, routes-0.json, verify-echo5.mjs, verify-story5.mjs

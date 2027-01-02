@@ -1,6 +1,8 @@
 # Kuchynka C2 · Office Nightmares 2.0
 
-Aktuálne odovzdanie je v [HANDOFF_4.md](HANDOFF_4.md). Pozri [rozhranie](INTEGRATION_4.md), [prvú návštevu](FIRST_KITCHEN_4.md) a [regresiu](TEST_REPORT_4.md). Plné integračné testy vyžadujú tri referenčné stromy.
+Aktuálne odovzdanie je v [HANDOFF_5.md](HANDOFF_5.md). Na pripojenie po druhú kuchynku použi [INTEGRATION_5.md](INTEGRATION_5.md). [Regresia KS60](TEST_REPORT_5.md) obsahuje spustenie z čistej kópie a odhady čítania.
+
+Predchádzajúca verzia je v [HANDOFF_4.md](HANDOFF_4.md). Pozri [rozhranie](INTEGRATION_4.md), [prvú návštevu](FIRST_KITCHEN_4.md) a [regresiu](TEST_REPORT_4.md). Plné integračné testy vyžadujú tri referenčné stromy.
 
 Samostatné slovenské scenáre a stavový modul pre štyri prestávky v kampani. Jadro C2 nemá externé závislosti. Obsahuje návrhy réžie, zvuku a pohybu pre budúce spracovanie v klientovi. Zdrojové dáta sú exporty ES modulov.
 

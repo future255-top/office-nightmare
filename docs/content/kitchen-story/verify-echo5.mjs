@@ -12,7 +12,10 @@ test('KS57 · model alternatív C2, presné podmienky a spoločný limit',()=>{
   s.done['IN-'+visit]='read'
   assert.ok(!options(s).some(x=>['team','loss'].includes(x.condition)))
   assert.equal(options(choose(s,'quiet')).length,0)
-  assert.ok(choose(choose(s,'quiet'),'Q-'+visit+'-ember-humor')!==s)
+  const quiet=choose(s,'quiet')
+  const reread=read(choose(quiet,'Q-'+visit+'-ember-humor'))
+  assert.equal(reread.done['Q-'+visit+'-ember-humor'],'read')
+  assert.equal(nextText(choose(reread,'Q-'+visit+'-ember-humor')).kind,'conversation')
   if(visit===1){
    s=read(choose(s,'P-ember-1'))
    assert.ok(options(s).some(x=>x.condition==='P-ember-1'))

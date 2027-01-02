@@ -58,3 +58,4 @@
 - [x] KS57 · Šestnásť reakcií kolegov a voľba ticha
 - [x] KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+
 - [x] KS59 · Návrat, profil MP52, obnova textu a dvojica tipov
+- [x] KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5

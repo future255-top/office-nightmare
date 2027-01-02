@@ -19,7 +19,7 @@ export const echoes=`
 2 31 Q-1-elixir-personal Tentoraz je tá lyžička pre teba.|A ty?|Svoju už mám. Aj čaj.
 2 54 - Tá prasklina prekročila hranicu kuchynky.|Predpovedala som to.|Dobre. Tak už máme svedka pre správu budovy.
 2 12 loss Po tej prehre si ma nepustila k dverám.|Stála som tam ja?|Áno. Prvýkrát si počkala, kým ti ich niekto otvorí.
-2 20 team Menili sme sa tak často, až som stratila prehľad.|Mám ti to rozpísať?|Nie. Posuň mi cukor. Ten je stále na svojom mieste.
+2 20 team Po tej výmene som stratila prehľad.|Mám ti to rozpísať?|Nie. Posuň mi cukor. Ten je stále na svojom mieste.
 2 60 - Zmerala som teplotu kávy.|A výsledok?|Zhoduje sa s číslom našej zasadačky.
 `.trim().split('\n').map((line,i)=>{
  const [v,ids,condition,...rest]=line.split(' '),requires=[...ids].map(n=>cast[n])

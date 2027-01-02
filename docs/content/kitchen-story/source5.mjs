@@ -37,6 +37,7 @@ export function confirmed(api,db,before,perform){
   attempt:frame?.attempt??(stage<=2?p.run?.attempt??0:0),drawn,
   turn:active?frame.battle.heroes.turn:opening?p.run.s.turn:0,
   outcome:frame?.battle.outcome??(opening?combat.outcome(p.run.s):null)}
+ if(phase==='03b'||phase==='04b')event.outcome=combat.outcome(p.run.s)
  if(room)event.present=room.roster
- return {p,event,frame}
+ return {p,event,frame,db,before}
 }

@@ -1,0 +1,1239 @@
+{
+ "sample": [
+  {
+   "phase": "01",
+   "window": "0/1/0/01",
+   "id": "01",
+   "kind": "story",
+   "lines": [
+    "Sedem tepov. Každý patrí niekomu z našej kancelárie."
+   ]
+  },
+  {
+   "phase": "02",
+   "window": "0/1/0/02",
+   "id": "02",
+   "kind": "story",
+   "lines": [
+    "Stále ich cítiš?",
+    "Áno. A už viem, kam ich odviedol.",
+    "Tak na čo čakáme?",
+    "Pozri sa na tie spojenia.",
+    "Všetky prechádzajú jedným miestom. Ak prelomíme jeho ochranu, dokážem otvoriť jedno z väzení.",
+    "Len jedno?",
+    "Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.",
+    "Dúfala som, že aspoň toto rozhodnutie za nás urobí niekto iný.",
+    "KOHO ZACHRÁNIME AKO PRVÉHO?"
+   ]
+  },
+  {
+   "phase": "02",
+   "window": "0/1/0/02",
+   "id": "02-choice",
+   "kind": "story",
+   "lines": [
+    "Zapamätaj si, kde sú ostatní.",
+    "Nemusím.",
+    "Počujem ich."
+   ]
+  },
+  {
+   "phase": "03a",
+   "window": "0/1/0/03a",
+   "id": "03a",
+   "kind": "story",
+   "lines": [
+    "Rozhodnutie bolo prijaté.",
+    "Jeden dostal prednosť.",
+    "Šiesti zostali čakať.",
+    "Podľa čoho ste určili jeho hodnotu?",
+    "Podľa schopností?",
+    "Alebo podľa toho, ako veľmi by vám chýbal?",
+    "Neviem, kto z nich sa tam bojí najviac.",
+    "A kým by sme na to prišli, zostali by tam všetci siedmi.",
+    "Ak majú pre vás všetci rovnakú hodnotu, prečo ste si vybrali práve tohto človeka?",
+    "Pretože si nám dovolila otvoriť iba jedno väzenie.",
+    "To nevysvetľuje váš výber.",
+    "Nevysvetľuje.",
+    "A aj keby sme tu stáli ďalších sto rokov, stále by niekto musel byť prvý.",
+    "Rozhodnutie bez dostatočných údajov. Prvá chyba."
+   ]
+  },
+  {
+   "phase": "hydra",
+   "window": "0/1/0/1",
+   "id": "hand",
+   "kind": "lesson",
+   "lines": [
+    "Karty patria hrdinom. Ich cenu platíš zo spoločnej energie."
+   ]
+  },
+  {
+   "phase": "hydra",
+   "window": "0/1/0/2",
+   "id": "intent",
+   "kind": "lesson",
+   "lines": [
+    "Avízo ukazuje zámer bossa a zasiahnuté ciele."
+   ]
+  },
+  {
+   "phase": "hydra",
+   "window": "0/1/0/3",
+   "id": "defend",
+   "kind": "lesson",
+   "lines": [
+    "Zásah prenikol k zdraviu. V avíze skontroluj aj to, komu hrozí."
+   ]
+  },
+  {
+   "phase": "hydra",
+   "window": "0/1/0/4",
+   "id": "budget",
+   "kind": "lesson",
+   "lines": [
+    "Nevyužitá energia sa bežne neprenáša."
+   ]
+  },
+  {
+   "phase": "hydra",
+   "window": "0/1/0/5",
+   "id": "area",
+   "kind": "lesson",
+   "lines": [
+    "Pri plošnom útoku je ohrozených viac hrdinov."
+   ]
+  },
+  {
+   "phase": "hydra",
+   "window": "0/1/0/6",
+   "id": "reset",
+   "kind": "lesson",
+   "lines": [
+    "Bežná ochrana je dočasná."
+   ]
+  },
+  {
+   "phase": "03b",
+   "window": "0/1/0/03b",
+   "id": "03b",
+   "kind": "story",
+   "lines": [
+    "V zelených úlomkoch zostal zlatý kľúč."
+   ]
+  },
+  {
+   "phase": "free1",
+   "window": "0/1/0/free1",
+   "id": "FREE-elixir",
+   "kind": "story",
+   "lines": [
+    "Ukáž mi ruku.",
+    "Elixir, veď sa celá trasieš.",
+    "To prejde. Ak sa mi podarí zastaviť krvácanie, zvyškom vás ochránim.",
+    "A čo potrebuješ ty?",
+    "Horúcu vodu. Mám tu čaj.",
+    "Tak ja postavím vodu."
+   ]
+  },
+  {
+   "phase": "03c",
+   "window": "0/1/0/03c",
+   "id": "03c",
+   "kind": "story",
+   "lines": [
+    "POČET OHROZENÝCH OSÔB · 3 → 4",
+    "Počkaj. Veď sme práve niekoho zachránili.",
+    "Vidím.",
+    "Chyba používateľa."
+   ]
+  },
+  {
+   "phase": "prize1",
+   "window": "0/1/0/prize1",
+   "id": "reward",
+   "kind": "lesson",
+   "lines": [
+    "Vylepši jednu kartu niekoho z víťaznej trojice."
+   ]
+  },
+  {
+   "phase": "04a",
+   "window": "0/2/0/04a",
+   "id": "04a",
+   "kind": "story",
+   "lines": [
+    "Človek má zvláštny vzťah k času.",
+    "Keď ho má dostatok, premrhá ho. Keď mu zostáva posledná sekunda, žiada ďalšiu.",
+    "Otvor nám cestu.",
+    "A koľko času by si potreboval na rozhodnutie, od ktorého závisí niečí život?",
+    "Toľko, koľko bude potrebné.",
+    "Taký čas ti nikto nezaručí."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/1",
+   "id": "mulligan",
+   "kind": "lesson",
+   "lines": [
+    "Pred prvým pokusom proti Keeperovi môžeš naslepo vymeniť jednu kartu."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/2",
+   "id": "pair",
+   "kind": "lesson",
+   "lines": [
+    "Niektoré karty spolupracujú v určenom poradí v jednom ťahu."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/4",
+   "id": "hp",
+   "kind": "lesson",
+   "lines": [
+    "HP ukazujú, koľko poškodenia hrdina ešte znesie."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/5",
+   "id": "sequence",
+   "kind": "lesson",
+   "lines": [
+    "Na objav rozhoduje dokončené poradie v jednom ťahu."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/6",
+   "id": "phase",
+   "kind": "lesson",
+   "lines": [
+    "Boss zmenil správanie. Prečítaj si nové avízo."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/7",
+   "id": "secret",
+   "kind": "lesson",
+   "lines": [
+    "Objavený postup nájdeš medzi zaznamenanými kombináciami."
+   ]
+  },
+  {
+   "phase": "keeper",
+   "window": "0/2/0/9",
+   "id": "fire",
+   "kind": "lesson",
+   "lines": [
+    "Na konci ťahu zhorí jedna dávka aj cez štít bossa."
+   ]
+  },
+  {
+   "phase": "04b",
+   "window": "0/2/0/04b",
+   "id": "04b",
+   "kind": "story",
+   "lines": [
+    "Na paneli svieti zelené 3/3. Chronos spustí uzáver. Aegis podoprie dvere štítom. Ember si drží poranené zápästie.",
+    "EMBER!",
+    "Ako je to možné? Videl som, že si prešla.",
+    "Prešla.",
+    "Tak prečo si bola na druhej strane?",
+    "Musela som sa vrátiť.",
+    "Predvídateľné.",
+    "Chyba používateľa."
+   ]
+  },
+  {
+   "phase": "free2",
+   "window": "0/2/0/free2",
+   "id": "FREE-oracle",
+   "kind": "story",
+   "lines": [
+    "Toto je tá chodba, v ktorej si mi podal kabát.",
+    "Nemám kabát.",
+    "Dobre. Tak ešte stále máme na výber.",
+    "Čo nás čaká?",
+    "Dokážem nám pridať možnosti. Ktorá bude správna, to ti nepoviem.",
+    "Necháme teda políčko prázdne."
+   ]
+  },
+  {
+   "phase": "prize2",
+   "window": "0/2/0/prize2",
+   "id": "fourth",
+   "kind": "lesson",
+   "lines": [
+    "Po druhej osobnej výhre získa hrdina štvrtú kartu."
+   ]
+  },
+  {
+   "phase": "done",
+   "window": "0/3/0/done",
+   "id": "equip",
+   "kind": "lesson",
+   "lines": [
+    "Hrdina má v boji tri aktívne karty."
+   ]
+  },
+  {
+   "phase": "inboxOpening",
+   "window": "0/3/0/1",
+   "id": "05a",
+   "kind": "story",
+   "lines": [
+    "Bezpečný priestor opustila dobrovoľne.",
+    "Napriek jednoznačnému pokynu sa vrátila do nebezpečenstva.",
+    "Výsledkom bolo zranenie.",
+    "Viem. Bola som tam.",
+    "Napriek následkom svojho konania neprejavuješ ľútosť?",
+    "Urobila by som to znova.",
+    "Práve preto potrebujete dohľad.",
+    "Počkaj. Nájdi všetky hlásenia, ktoré sa v tej chvíli týkali mňa.",
+    "Pri vašej osobe nebolo zaznamenané žiadne zranenie.",
+    "A vieš prečo?"
+   ]
+  },
+  {
+   "phase": "inboxOpening",
+   "window": "0/3/0/1",
+   "id": "flood",
+   "kind": "lesson",
+   "lines": [
+    "Duplicitné správy zaberú miesto v ďalšej ruke. Počet vidíš v avíze."
+   ]
+  },
+  {
+   "phase": "inbox",
+   "window": "0/3/0/2",
+   "id": "duplicates",
+   "kind": "lesson",
+   "lines": [
+    "Za každú odhodenú kartu ubudne jedna správa. Zvyšné posilnia zásah celého tímu. Po karte či ulti sa voľba uzavrie."
+   ]
+  },
+  {
+   "phase": "inbox",
+   "window": "0/3/0/3",
+   "id": "3a",
+   "kind": "lesson",
+   "lines": [
+    "Útok sleduje najvyšší súčet zdravia a štítu. Cieľ sa môže zmeniť. Kartu tu neodhadzuješ."
+   ]
+  },
+  {
+   "phase": "inbox",
+   "window": "0/3/0/6",
+   "id": "incident",
+   "kind": "lesson",
+   "lines": [
+    "Rozhoduje pôvodná ruka. Odhodenie jednej povolenej karty oslabí zásah. Prvá karta či ulti voľbu uzavrie."
+   ]
+  },
+  {
+   "phase": "free3",
+   "window": "0/3/0/free3",
+   "id": "05b.K2",
+   "kind": "story",
+   "lines": [
+    "Kamera 2. Reťaz ťahá Aegis späť do zasadačky.",
+    "Ember sa vráti k navijaku. Zničí ho práve vtedy, keď Chronos zatvára dvere."
+   ]
+  },
+  {
+   "phase": "free3",
+   "window": "0/3/0/free3",
+   "id": "05b",
+   "kind": "story",
+   "lines": [
+    "Myslela som si, že tá reťaz povolila sama.",
+    "Zaznamenal každú sekundu tvojho zranenia.",
+    "Ale nikde sa nepíše, čo by sa stalo, keby si sa nevrátila.",
+    "Pretože vďaka nej sa to nikdy nestalo.",
+    "Chyba používateľa."
+   ]
+  },
+  {
+   "phase": "free3",
+   "window": "0/3/0/free3",
+   "id": "FREE-hex",
+   "kind": "story",
+   "lines": [
+    "Čítali ste podmienky prepustenia?",
+    "Existujú nejaké?",
+    "Už áno. Dopísala som ich.",
+    "Aj mne takú knihu!",
+    "Opatrne. Kliatba sa zmestí aj pod čiaru.",
+    "Tým malým písmom?",
+    "To budem musieť zväčšiť."
+   ]
+  },
+  {
+   "phase": "room",
+   "window": "0/3/0/room",
+   "id": "TO-C2-1",
+   "kind": "story",
+   "lines": [
+    "Odo mňa už dnes žiadne hlásenie.",
+    "Stačí, keď mi tú ruku na chvíľu požičiaš."
+   ]
+  },
+  {
+   "phase": "room",
+   "window": "0/3/0/room",
+   "id": "IN-1",
+   "kind": "story",
+   "lines": [
+    "Káva tečie! Rýchlo, kým si nevypýta pracovný e-mail.",
+    "Najprv mi ukáž tú ruku.",
+    "Funguje. Pozri. Už aj drží kávu.",
+    "Tak ju na chvíľu polož.",
+    "Mal som na rozhodnutie necelé dve sekundy.",
+    "Čo si vtedy videl?",
+    "Zelené hlásenie. Potvrdenie, že chodba je prázdna.",
+    "Pýtam sa, či si videl mňa.",
+    "Nie.",
+    "Tak sa nabudúce pozri."
+   ]
+  },
+  {
+   "phase": "room",
+   "window": "0/3/0/room",
+   "id": "Q-1-ember-humor",
+   "kind": "conversation",
+   "lines": [
+    "Spálenou kávou. Tentoraz mám svedkov."
+   ]
+  },
+  {
+   "phase": "room",
+   "window": "0/3/0/room",
+   "id": "P-ember-1",
+   "kind": "conversation",
+   "lines": [
+    "Mám rozpísaný mail. Predmet je krátky.",
+    "Ako krátky?",
+    "Tri výkričníky.",
+    "A čo je vnútri?",
+    "Zatiaľ ďalších osem. Rozbieham sa."
+   ]
+  },
+  {
+   "phase": "room",
+   "window": "0/3/0/room",
+   "id": "C2-E2",
+   "kind": "conversation",
+   "lines": [
+    "V tom predmete ti chýba písmeno.",
+    "Ktoré?",
+    "Ľubovoľné."
+   ]
+  },
+  {
+   "phase": "dashboardOpening",
+   "window": "0/4/0/1",
+   "id": "07a",
+   "kind": "story",
+   "lines": [
+    "Počas ich izolácie nebolo zaznamenané jediné zranenie.",
+    "Po vašom zásahu sa výsledky zhoršili.",
+    "Držíte ich zavretých.",
+    "Chránime ich.",
+    "Pred čím?",
+    "Pred všetkým, čo ste schopní urobiť.",
+    "A sú tam šťastní?",
+    "Takýto ukazovateľ nebol definovaný.",
+    "Tak podľa čoho vieš, že im je tam lepšie?"
+   ]
+  },
+  {
+   "phase": "dashboardOpening",
+   "window": "0/4/0/1",
+   "id": "crystal",
+   "kind": "lesson",
+   "lines": [
+    "Kolosa môžeš zasiahnuť priamo. Filter posilňuje útok na jednotlivca, DAX plošný útok. Oba zvyšujú strop štítu."
+   ]
+  },
+  {
+   "phase": "dashboard",
+   "window": "0/4/0/2",
+   "id": "crystal-one",
+   "kind": "lesson",
+   "lines": [
+    "Zostal jeden kryštál. Strop štítu klesol. Prebytok úderu do kryštálu sa na Kolosa neprenesie."
+   ]
+  },
+  {
+   "phase": "dashboard",
+   "window": "0/4/0/3",
+   "id": "crystal-empty",
+   "kind": "lesson",
+   "lines": [
+    "Oba kryštály sú rozbité. Štít z nich už nečerpá kapacitu."
+   ]
+  },
+  {
+   "phase": "free4",
+   "window": "0/4/0/free4",
+   "id": "07b",
+   "kind": "story",
+   "lines": [
+    "3 → 4. Každého, koho sme vyslobodili, systém zarátal medzi ohrozených.",
+    "IZOLÁCIA · počet zranení 0. Dátum prepustenia neurčený.",
+    "Kedy ich plánoval pustiť?",
+    "Keď prestanú predstavovať riziko.",
+    "A kedy to bude?",
+    "Nikdy.",
+    "Nikto z nich by viac netrpel. Nikto z nich by nemusel žiť s následkami svojich rozhodnutí.",
+    "Ani ty.",
+    "Chyba používateľa."
+   ]
+  },
+  {
+   "phase": "free4",
+   "window": "0/4/0/free4",
+   "id": "FREE-aurora",
+   "kind": "story",
+   "lines": [
+    "Vidím ťa. A za tebou ešte niekoho.",
+    "To je môj tieň.",
+    "Po takom čase v tme by som pozdravila aj ten.",
+    "Nechaj si trochu svetla na cestu.",
+    "Práve zisťujem, komu z nás by sa zišlo najviac.",
+    "Pozri aj na svoje kolená."
+   ]
+  },
+  {
+   "phase": "free4",
+   "window": "0/4/0/free4",
+   "id": "Clue-4",
+   "kind": "note",
+   "lines": [
+    "Na zázname chýba dátum prepustenia. Nechám si jeho kópiu."
+   ]
+  },
+  {
+   "phase": "queryOpening",
+   "window": "0/5/0/1",
+   "id": "08a",
+   "kind": "story",
+   "lines": [
+    "Query Architect · správca dopytov. Vykonáva Architektove pravidlá.",
+    "Každý z vás žiada spravodlivosť.",
+    "Len málokto sa zaujíma o pravidlá, podľa ktorých ju máme určiť.",
+    "Ukáž mi, čo Architekt považuje za chybu.",
+    "To, čo nedokáže spoľahlivo predvídať.",
+    "Takže čokoľvek, čomu nerozumie.",
+    "Vaša nepredvídateľnosť už spôsobila priveľa škôd.",
+    "Čo ak sa osoba vracia, aby zachránila niekoho iného?",
+    "A čo ak sa vráti po človeka, o ktorom si iba myslí, že tam zostal?",
+    "Čo ak sa pri jeho záchrane sama zraní?",
+    "A čo ak ten človek pomoc odmietne?",
+    "Prestaň pridávať výnimky.",
+    "Takto vyzerá život."
+   ]
+  },
+  {
+   "phase": "queryOpening",
+   "window": "0/5/0/1",
+   "id": "join",
+   "kind": "lesson",
+   "lines": [
+    "INNER JOIN delí zásah medzi dva ciele. Ak zostal iba jeden hrdina, druhý podiel prepadne."
+   ]
+  },
+  {
+   "phase": "query",
+   "window": "0/5/0/2",
+   "id": "delete",
+   "kind": "lesson",
+   "lines": [
+    "DELETE odloží poslednú kartu ďalšieho rozdania na jeden ťah. Zabráni tomu zablokovanie aspoň 8 bodov zásahu."
+   ]
+  },
+  {
+   "phase": "query",
+   "window": "0/5/0/3",
+   "id": "rollback",
+   "kind": "lesson",
+   "lines": [
+    "ROLLBACK vracia stratené zdravie. Dve akcie za sebou, ktoré uberú zdravie, liečenie zastavia. Viac úderov jednej karty je jedna akcia."
+   ]
+  },
+  {
+   "phase": "free5",
+   "window": "0/5/0/free5",
+   "id": "08b",
+   "kind": "story",
+   "lines": [
+    "Každé sporné ľudské rozhodnutie s nezvratnými následkami musí byť pozastavené, kým ho neoverí niekto iný.",
+    "Už tomu rozumiem.",
+    "Čomu?",
+    "Nemal právo rozhodnúť za nás. Mohol nás iba zastaviť.",
+    "A nikto mu nepovedal, na ako dlho.",
+    "Chyba používateľa."
+   ]
+  },
+  {
+   "phase": "free5",
+   "window": "0/5/0/free5",
+   "id": "FREE-volt",
+   "kind": "story",
+   "lines": [
+    "Koľko som bola mimo? Kde je rozvádzač? Prečo stojíme?",
+    "Môžem odpovedať aspoň na jednu?",
+    "Prepáč. Keď začnem, ďalší výboj príde skoro sám.",
+    "A keď prestaneš?",
+    "Na to som zatiaľ nemala čas.",
+    "Tak teraz. Nádych."
+   ]
+  },
+  {
+   "phase": "sasOpening",
+   "window": "0/6/0/1",
+   "id": "09a",
+   "kind": "story",
+   "lines": [
+    "Na stole je zasa ranná polovica croissantu. Ember si prejde prstom po jazve na zápästí.",
+    "Každá predchádzajúca verzia tejto miestnosti stále existuje.",
+    "Každé rozhodnutie. Každý okamih predtým, ako si ho oľutoval.",
+    "Môžem vám vrátiť dnešné ráno.",
+    "Všetci budú na svojich miestach. Bez zranení. Bez strachu.",
+    "A čo sa stane s tým, čo sme odvtedy prežili?",
+    "Nebude dôvod, aby ste si to pamätali.",
+    "Keď si zatvoril tie dvere, bolelo to mňa.",
+    "Prečo sa pýtaš jeho, či na to chcem zabudnúť?",
+    "Ak nás vrátiš do rána, budem si pamätať, čo som urobil pri tých dverách?",
+    "Nie. Táto udalosť nikdy nenastane.",
+    "A keď sa jedného dňa dostanem do rovnakej situácie?",
+    "Pri rovnakých vstupných podmienkach možno očakávať rovnaké rozhodnutie."
+   ]
+  },
+  {
+   "phase": "sasOpening",
+   "window": "0/6/0/1",
+   "id": "carrier",
+   "kind": "lesson",
+   "lines": [
+    "Avízo označuje nositeľa. Úplné pokrytie priameho zásahu zabráni prenosu účinku."
+   ]
+  },
+  {
+   "phase": "sas",
+   "window": "0/6/0/2",
+   "id": "macro",
+   "kind": "lesson",
+   "lines": [
+    "Makro zostáva na pôvodnom nositeľovi, aj keď sa priamy zásah presunie na kolegu."
+   ]
+  },
+  {
+   "phase": "sas",
+   "window": "0/6/0/3",
+   "id": "overflow",
+   "kind": "lesson",
+   "lines": [
+    "Nositeľ teraz platí za svoje karty viac. Na ulti sa prirážka nevzťahuje."
+   ]
+  },
+  {
+   "phase": "sas",
+   "window": "0/6/0/5",
+   "id": "records",
+   "kind": "lesson",
+   "lines": [
+    "Záznamy sú samostatné ciele. Živé zvýšia súčet. Prebytok zásahu sa na správcu neprenesie."
+   ]
+  },
+  {
+   "phase": "sas",
+   "window": "0/6/0/10",
+   "id": "6a",
+   "kind": "lesson",
+   "lines": [
+    "Každý živý záznam posilňuje súčet. Za zničené záznamy sa pri odpovedi časť zásahu obráti proti správcovi."
+   ]
+  },
+  {
+   "phase": "free6",
+   "window": "0/6/0/free6",
+   "id": "09b",
+   "kind": "story",
+   "lines": [
+    "Dostal som príležitosť odstrániť vaše utrpenie.",
+    "Vy ste sa rozhodli ponechať si ho.",
+    "Chyba používateľa."
+   ]
+  },
+  {
+   "phase": "free6",
+   "window": "0/6/0/free6",
+   "id": "FREE-nexus",
+   "kind": "story",
+   "lines": [
+    "Chvíľu som počula každého z vás zvlášť.",
+    "A my teba vôbec.",
+    "Skús sa oprieť o túto stranu. Cítiš, ako štít drží aj na mojej?",
+    "Áno. Ako si to urobila?",
+    "Ty si podržal jeden koniec.",
+    "Tak prečo si sa na ten zoznam nenapísala aj ty?"
+   ]
+  },
+  {
+   "phase": "room2",
+   "window": "0/6/0/room2",
+   "id": "TO-C2-2",
+   "kind": "story",
+   "lines": [
+    "Tieto tri čísla sú písané rukou.",
+    "Poznám ten tlak. Keď píšem nahnevaná, pretlačím aj ďalšie dva listy."
+   ]
+  },
+  {
+   "phase": "room2",
+   "window": "0/6/0/room2",
+   "id": "IN-2",
+   "kind": "story",
+   "lines": [
+    "Je tu voľné?",
+    "Už desať minút.",
+    "Na chvíľu som nad tým naozaj premýšľal.",
+    "Ja viem.",
+    "Vrátiť sa. Urobiť to správne.",
+    "Aj ja som nad tým premýšľala.",
+    "Len by ma zaujímalo, koľkokrát by sme museli začínať odznova, kým by sme boli dosť dobrí.",
+    "A kto by povedal, že už stačí?",
+    "Architekt. Zase by sme sa pýtali jeho.",
+    "Čudné. Vždy sa máme opraviť my.",
+    "Kávu ti spravím novú. Ak chceš.",
+    "Chcem. A tú svoju už konečne vylej."
+   ]
+  },
+  {
+   "phase": "room2",
+   "window": "0/6/0/room2",
+   "id": "Q-2-ember-humor",
+   "kind": "conversation",
+   "lines": [
+    "Zisťujem. Zatiaľ sa všetci tvária ako obete."
+   ]
+  },
+  {
+   "phase": "room2",
+   "window": "0/6/0/room2",
+   "id": "P-ember-2",
+   "kind": "conversation",
+   "lines": [
+    "Dám do kópie celé oddelenie.",
+    "Aj tých, čo pri tom neboli?",
+    "Aspoň sa dozvedia, ako so mnou zaobchádzajú.",
+    "Čo chceš, aby urobili?",
+    "Chcem, aby mi konečne niekto odpovedal."
+   ]
+  },
+  {
+   "phase": "room2",
+   "window": "0/6/0/room2",
+   "id": "C2-E10",
+   "kind": "conversation",
+   "lines": [
+    "Jeden výkričník som zmazala.",
+    "To je začiatok.",
+    "Nechala som ho v koncepte. Na horšie časy."
+   ]
+  }
+ ],
+ "failure": {
+  "story": 593,
+  "optional": 243,
+  "blocks": 42,
+  "storyBlocks": 17,
+  "lessons": 22,
+  "seconds": [
+   418,
+   279,
+   209
+  ],
+  "reading": [
+   {
+    "phase": "01",
+    "window": "0/1/0/01",
+    "id": "01",
+    "kind": "story",
+    "lines": [
+     "Sedem tepov. Každý patrí niekomu z našej kancelárie."
+    ]
+   },
+   {
+    "phase": "02",
+    "window": "0/1/0/02",
+    "id": "02",
+    "kind": "story",
+    "lines": [
+     "Stále ich cítiš?",
+     "Áno. A už viem, kam ich odviedol.",
+     "Tak na čo čakáme?",
+     "Pozri sa na tie spojenia.",
+     "Všetky prechádzajú jedným miestom. Ak prelomíme jeho ochranu, dokážem otvoriť jedno z väzení.",
+     "Len jedno?",
+     "Áno. Ostatné zostanú uzamknuté. Budeme sa k nim musieť dostať postupne.",
+     "Dúfala som, že aspoň toto rozhodnutie za nás urobí niekto iný.",
+     "KOHO ZACHRÁNIME AKO PRVÉHO?"
+    ]
+   },
+   {
+    "phase": "02",
+    "window": "0/1/0/02",
+    "id": "02-choice",
+    "kind": "story",
+    "lines": [
+     "Zapamätaj si, kde sú ostatní.",
+     "Nemusím.",
+     "Počujem ich."
+    ]
+   },
+   {
+    "phase": "03a",
+    "window": "0/1/0/03a",
+    "id": "03a",
+    "kind": "story",
+    "lines": [
+     "Rozhodnutie bolo prijaté.",
+     "Jeden dostal prednosť.",
+     "Šiesti zostali čakať.",
+     "Podľa čoho ste určili jeho hodnotu?",
+     "Podľa schopností?",
+     "Alebo podľa toho, ako veľmi by vám chýbal?",
+     "Neviem, kto z nich sa tam bojí najviac.",
+     "A kým by sme na to prišli, zostali by tam všetci siedmi.",
+     "Ak majú pre vás všetci rovnakú hodnotu, prečo ste si vybrali práve tohto človeka?",
+     "Pretože si nám dovolila otvoriť iba jedno väzenie.",
+     "To nevysvetľuje váš výber.",
+     "Nevysvetľuje.",
+     "A aj keby sme tu stáli ďalších sto rokov, stále by niekto musel byť prvý.",
+     "Rozhodnutie bez dostatočných údajov. Prvá chyba."
+    ]
+   },
+   {
+    "phase": "hydra",
+    "window": "0/1/0/1",
+    "id": "hand",
+    "kind": "lesson",
+    "lines": [
+     "Karty patria hrdinom. Ich cenu platíš zo spoločnej energie."
+    ]
+   },
+   {
+    "phase": "hydra",
+    "window": "0/1/0/2",
+    "id": "intent",
+    "kind": "lesson",
+    "lines": [
+     "Avízo ukazuje zámer bossa a zasiahnuté ciele."
+    ]
+   },
+   {
+    "phase": "hydra",
+    "window": "0/1/0/3",
+    "id": "defend",
+    "kind": "lesson",
+    "lines": [
+     "Zásah prenikol k zdraviu. V avíze skontroluj aj to, komu hrozí."
+    ]
+   },
+   {
+    "phase": "hydra",
+    "window": "0/1/0/4",
+    "id": "budget",
+    "kind": "lesson",
+    "lines": [
+     "Nevyužitá energia sa bežne neprenáša."
+    ]
+   },
+   {
+    "phase": "hydra",
+    "window": "0/1/0/5",
+    "id": "area",
+    "kind": "lesson",
+    "lines": [
+     "Pri plošnom útoku je ohrozených viac hrdinov."
+    ]
+   },
+   {
+    "phase": "hydra",
+    "window": "0/1/0/6",
+    "id": "reset",
+    "kind": "lesson",
+    "lines": [
+     "Bežná ochrana je dočasná."
+    ]
+   },
+   {
+    "phase": "03b",
+    "window": "0/1/0/03b",
+    "id": "03b",
+    "kind": "story",
+    "lines": [
+     "V zelených úlomkoch zostal zlatý kľúč."
+    ]
+   },
+   {
+    "phase": "free1",
+    "window": "0/1/0/free1",
+    "id": "FREE-elixir",
+    "kind": "story",
+    "lines": [
+     "Ukáž mi ruku.",
+     "Elixir, veď sa celá trasieš.",
+     "To prejde. Ak sa mi podarí zastaviť krvácanie, zvyškom vás ochránim.",
+     "A čo potrebuješ ty?",
+     "Horúcu vodu. Mám tu čaj.",
+     "Tak ja postavím vodu."
+    ]
+   },
+   {
+    "phase": "03c",
+    "window": "0/1/0/03c",
+    "id": "03c",
+    "kind": "story",
+    "lines": [
+     "POČET OHROZENÝCH OSÔB · 3 → 4",
+     "Počkaj. Veď sme práve niekoho zachránili.",
+     "Vidím.",
+     "Chyba používateľa."
+    ]
+   },
+   {
+    "phase": "prize1",
+    "window": "0/1/0/prize1",
+    "id": "reward",
+    "kind": "lesson",
+    "lines": [
+     "Vylepši jednu kartu niekoho z víťaznej trojice."
+    ]
+   },
+   {
+    "phase": "04a",
+    "window": "0/2/0/04a",
+    "id": "04a",
+    "kind": "story",
+    "lines": [
+     "Človek má zvláštny vzťah k času.",
+     "Keď ho má dostatok, premrhá ho. Keď mu zostáva posledná sekunda, žiada ďalšiu.",
+     "Otvor nám cestu.",
+     "A koľko času by si potreboval na rozhodnutie, od ktorého závisí niečí život?",
+     "Toľko, koľko bude potrebné.",
+     "Taký čas ti nikto nezaručí."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/1",
+    "id": "mulligan",
+    "kind": "lesson",
+    "lines": [
+     "Pred prvým pokusom proti Keeperovi môžeš naslepo vymeniť jednu kartu."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/2",
+    "id": "pair",
+    "kind": "lesson",
+    "lines": [
+     "Niektoré karty spolupracujú v určenom poradí v jednom ťahu."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/4",
+    "id": "hp",
+    "kind": "lesson",
+    "lines": [
+     "HP ukazujú, koľko poškodenia hrdina ešte znesie."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/5",
+    "id": "sequence",
+    "kind": "lesson",
+    "lines": [
+     "Na objav rozhoduje dokončené poradie v jednom ťahu."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/6",
+    "id": "phase",
+    "kind": "lesson",
+    "lines": [
+     "Boss zmenil správanie. Prečítaj si nové avízo."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/7",
+    "id": "secret",
+    "kind": "lesson",
+    "lines": [
+     "Objavený postup nájdeš medzi zaznamenanými kombináciami."
+    ]
+   },
+   {
+    "phase": "keeper",
+    "window": "0/2/0/9",
+    "id": "fire",
+    "kind": "lesson",
+    "lines": [
+     "Na konci ťahu zhorí jedna dávka aj cez štít bossa."
+    ]
+   },
+   {
+    "phase": "04b",
+    "window": "0/2/0/04b",
+    "id": "04b",
+    "kind": "story",
+    "lines": [
+     "Na paneli svieti zelené 3/3. Chronos spustí uzáver. Aegis podoprie dvere štítom. Ember si drží poranené zápästie.",
+     "EMBER!",
+     "Ako je to možné? Videl som, že si prešla.",
+     "Prešla.",
+     "Tak prečo si bola na druhej strane?",
+     "Musela som sa vrátiť.",
+     "Predvídateľné.",
+     "Chyba používateľa."
+    ]
+   },
+   {
+    "phase": "free2",
+    "window": "0/2/0/free2",
+    "id": "FREE-oracle",
+    "kind": "story",
+    "lines": [
+     "Toto je tá chodba, v ktorej si mi podal kabát.",
+     "Nemám kabát.",
+     "Dobre. Tak ešte stále máme na výber.",
+     "Čo nás čaká?",
+     "Dokážem nám pridať možnosti. Ktorá bude správna, to ti nepoviem.",
+     "Necháme teda políčko prázdne."
+    ]
+   },
+   {
+    "phase": "prize2",
+    "window": "0/2/0/prize2",
+    "id": "fourth",
+    "kind": "lesson",
+    "lines": [
+     "Po druhej osobnej výhre získa hrdina štvrtú kartu."
+    ]
+   },
+   {
+    "phase": "done",
+    "window": "0/3/0/done",
+    "id": "equip",
+    "kind": "lesson",
+    "lines": [
+     "Hrdina má v boji tri aktívne karty."
+    ]
+   },
+   {
+    "phase": "inboxOpening",
+    "window": "0/3/0/1",
+    "id": "05a",
+    "kind": "story",
+    "lines": [
+     "Bezpečný priestor opustila dobrovoľne.",
+     "Napriek jednoznačnému pokynu sa vrátila do nebezpečenstva.",
+     "Výsledkom bolo zranenie.",
+     "Viem. Bola som tam.",
+     "Napriek následkom svojho konania neprejavuješ ľútosť?",
+     "Urobila by som to znova.",
+     "Práve preto potrebujete dohľad.",
+     "Počkaj. Nájdi všetky hlásenia, ktoré sa v tej chvíli týkali mňa.",
+     "Pri vašej osobe nebolo zaznamenané žiadne zranenie.",
+     "A vieš prečo?"
+    ]
+   },
+   {
+    "phase": "inboxOpening",
+    "window": "0/3/0/1",
+    "id": "flood",
+    "kind": "lesson",
+    "lines": [
+     "Duplicitné správy zaberú miesto v ďalšej ruke. Počet vidíš v avíze."
+    ]
+   },
+   {
+    "phase": "inbox",
+    "window": "0/3/0/2",
+    "id": "duplicates",
+    "kind": "lesson",
+    "lines": [
+     "Za každú odhodenú kartu ubudne jedna správa. Zvyšné posilnia zásah celého tímu. Po karte či ulti sa voľba uzavrie."
+    ]
+   },
+   {
+    "phase": "inbox",
+    "window": "0/3/0/3",
+    "id": "3a",
+    "kind": "lesson",
+    "lines": [
+     "Útok sleduje najvyšší súčet zdravia a štítu. Cieľ sa môže zmeniť. Kartu tu neodhadzuješ."
+    ]
+   },
+   {
+    "phase": "inbox",
+    "window": "0/3/0/6",
+    "id": "incident",
+    "kind": "lesson",
+    "lines": [
+     "Rozhoduje pôvodná ruka. Odhodenie jednej povolenej karty oslabí zásah. Prvá karta či ulti voľbu uzavrie."
+    ]
+   },
+   {
+    "phase": "free3",
+    "window": "0/3/0/free3",
+    "id": "05b.K2",
+    "kind": "story",
+    "lines": [
+     "Kamera 2. Reťaz ťahá Aegis späť do zasadačky.",
+     "Ember sa vráti k navijaku. Zničí ho práve vtedy, keď Chronos zatvára dvere."
+    ]
+   },
+   {
+    "phase": "free3",
+    "window": "0/3/0/free3",
+    "id": "05b",
+    "kind": "story",
+    "lines": [
+     "Myslela som si, že tá reťaz povolila sama.",
+     "Zaznamenal každú sekundu tvojho zranenia.",
+     "Ale nikde sa nepíše, čo by sa stalo, keby si sa nevrátila.",
+     "Pretože vďaka nej sa to nikdy nestalo.",
+     "Chyba používateľa."
+    ]
+   },
+   {
+    "phase": "free3",
+    "window": "0/3/0/free3",
+    "id": "FREE-hex",
+    "kind": "story",
+    "lines": [
+     "Čítali ste podmienky prepustenia?",
+     "Existujú nejaké?",
+     "Už áno. Dopísala som ich.",
+     "Aj mne takú knihu!",
+     "Opatrne. Kliatba sa zmestí aj pod čiaru.",
+     "Tým malým písmom?",
+     "To budem musieť zväčšiť."
+    ]
+   },
+   {
+    "phase": "room",
+    "window": "0/3/0/room",
+    "id": "TO-C2-1",
+    "kind": "story",
+    "lines": [
+     "Odo mňa už dnes žiadne hlásenie.",
+     "Stačí, keď mi tú ruku na chvíľu požičiaš."
+    ]
+   },
+   {
+    "phase": "room",
+    "window": "0/3/0/room",
+    "id": "IN-1",
+    "kind": "story",
+    "lines": [
+     "Káva tečie! Rýchlo, kým si nevypýta pracovný e-mail.",
+     "Najprv mi ukáž tú ruku.",
+     "Funguje. Pozri. Už aj drží kávu.",
+     "Tak ju na chvíľu polož.",
+     "Mal som na rozhodnutie necelé dve sekundy.",
+     "Čo si vtedy videl?",
+     "Zelené hlásenie. Potvrdenie, že chodba je prázdna.",
+     "Pýtam sa, či si videl mňa.",
+     "Nie.",
+     "Tak sa nabudúce pozri."
+    ]
+   },
+   {
+    "phase": "room",
+    "window": "0/3/0/room",
+    "id": "Q-1-ember-humor",
+    "kind": "conversation",
+    "lines": [
+     "Spálenou kávou. Tentoraz mám svedkov."
+    ]
+   },
+   {
+    "phase": "room",
+    "window": "0/3/0/room",
+    "id": "P-ember-1",
+    "kind": "conversation",
+    "lines": [
+     "Mám rozpísaný mail. Predmet je krátky.",
+     "Ako krátky?",
+     "Tri výkričníky.",
+     "A čo je vnútri?",
+     "Zatiaľ ďalších osem. Rozbieham sa."
+    ]
+   },
+   {
+    "phase": "room",
+    "window": "0/3/0/room",
+    "id": "C2-E2",
+    "kind": "conversation",
+    "lines": [
+     "V tom predmete ti chýba písmeno.",
+     "Ktoré?",
+     "Ľubovoľné."
+    ]
+   },
+   {
+    "phase": "dashboardOpening",
+    "window": "0/4/0/1",
+    "id": "07a",
+    "kind": "story",
+    "lines": [
+     "Počas ich izolácie nebolo zaznamenané jediné zranenie.",
+     "Po vašom zásahu sa výsledky zhoršili.",
+     "Držíte ich zavretých.",
+     "Chránime ich.",
+     "Pred čím?",
+     "Pred všetkým, čo ste schopní urobiť.",
+     "A sú tam šťastní?",
+     "Takýto ukazovateľ nebol definovaný.",
+     "Tak podľa čoho vieš, že im je tam lepšie?"
+    ]
+   },
+   {
+    "phase": "dashboardOpening",
+    "window": "0/4/0/1",
+    "id": "crystal",
+    "kind": "lesson",
+    "lines": [
+     "Kolosa môžeš zasiahnuť priamo. Filter posilňuje útok na jednotlivca, DAX plošný útok. Oba zvyšujú strop štítu."
+    ]
+   },
+   {
+    "phase": "dashboard",
+    "window": "0/4/0/6",
+    "id": "retry",
+    "kind": "lesson",
+    "lines": [
+     "Pri ďalšom pokuse si môžeš zvoliť pomoc alebo pokračovať bez nej. Obťažnosť zostáva rovnaká."
+    ]
+   }
+  ],
+  "warning": "Vrátiš sa do poslednej kuchynky. Postup od odchodu sa stratí. Objavy zostanú a odmenu za toho istého bossa nezískaš dvakrát.",
+  "after": "room"
+ }
+}
