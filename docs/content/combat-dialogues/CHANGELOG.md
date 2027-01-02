@@ -53,3 +53,4 @@
 - **BD51** Na dvanástich víťazných priebehoch salient 11/12 v pásme 3–4, reserve 10/12. Dva ťahy minimálny odstup. Výsledky vrátane kontrolnej skupiny v tuning5.json.
 - **BD52** Skutočné KS47 session/deliver nad izolovaným kontextom štyroch vstupov. Film mimo žurnálu, pri konflikte alebo obnove po pauze ticho.
 - **BD53** 487 obnovení vrátane vstupov, skutočný reštart remízy aj pokus s pomocou, návrat z free6, zastarané potvrdenia a oddelené kampane. MP formát bez zásahu.
+- **BD54** 10 428 potvrdených príkazov, všetky zmluvy a B03–B06, bez zmeny vstupov alebo výsledkov. Salient 177/182 v pásme pri bežnej dĺžke. Skryté údaje a neúspešné príkazy testované oddelene.
