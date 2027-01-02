@@ -1,0 +1,73 @@
+# C2 · Zmeny · 1. 1. 2027
+- KS1 · Panoráma a réžia štyroch návštev · room.mjs, KITCHEN_DESIGN.md
+- KS2 · Štyri vstupné scény s časovaním a prechodom · scenes.mjs
+- KS3 · Desať osobných oblúkov a väzby na epilógy · stories.mjs, PERSONAL_STORIES.md
+- KS4 · Dobrovoľné rozhovory pri všetkých návštevách · talks.mjs
+- KS5 · Rozhovory dvojíc a trojíc na pozadí · ambient.mjs
+- KS6 · Šesťdesiat interakcií a väzby na Osobný spis · objects.mjs
+- KS7 · Samostatný modul návštev, volieb a obnovy · kitchen.mjs
+- KS8 · Regresie trás, uloženia, odmien a obsahu · ambient.mjs, kitchen.test.mjs
+- KS9 · Redakcia, kontrola kompatibility a odovzdanie C2 · INTEGRATION.md, stories.mjs, README.md, objects.mjs, kitchen.mjs, TEST_REPORT.md, ambient.mjs, kitchen.test.mjs, talks.mjs, HANDOFF.md, KITCHEN_DESIGN.md
+- KS10 · Príbehová biblia a hranice poznania · STORY_BIBLE.md
+- KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich · campaign.mjs, approved.mjs
+- KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3 · rescues.mjs
+- KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí · witnesses.mjs
+- KS14 · Šesťdesiat podmienených reakcií mimo bojiska · continuity.mjs
+- KS15 · Štyri prechody C2 a register prostredí V8 · bridges.mjs, LOCATIONS.md
+- KS16 · Architekt, druhé dvere a podpora D · architect.mjs
+- KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov · ending.mjs
+- KS18 · Odmeny Osobného spisu a dodatočné odomknutie · bonuses.mjs
+- KS19 · Redakcia, prístupné dôkazy a rozsah čítania · pace.mjs, PACE.md, campaign.mjs, continuity.mjs, bonuses.mjs
+- KS20 · Riadenie príbehu, regresie a odovzdanie kampane · README.md, story.test.mjs, HANDOFF_2.md, story-flow.mjs, INTEGRATION_2.md, campaign.mjs, TEST_REPORT_2.md
+- KS21 · Mapa učenia a miesta s vysokou záťažou · learning-map.mjs, LEARNING.md
+- KS22 · Kontextový úvod s Hydrou · hydra-guide.mjs
+- KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou · keeper-guide.mjs
+- KS24 · Inbox, odovzdanie slova KS20 a učenie v C2 · inbox-guide.mjs
+- KS25 · Pokročilé pravidlá a overené podmienky D2 až D5 · advanced-guide.mjs
+- KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami · handbook.mjs
+- KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet · card-guide.mjs
+- KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku · discovery-book.mjs
+- KS29 · Denník pätnástich bossov podľa pozorovaní · boss-guide.mjs
+- KS30 · Situačné rady viazané na potvrdené udalosti prehry · loss-guide.mjs
+- KS31 · Dvojica tipov s históriou a samostatným návrhom opráv · more-tips.mjs, loading-guide.mjs, LOADING_AUDIT.md
+- KS32 · Riadenie frekvencie a obnova výučby · tutor.mjs
+- KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby · TEST_REPORT_3.md, learning-time.mjs, HANDOFF_3.md, INTEGRATION_3.md, tutor.mjs, README.md, check-sources.mjs, learning.test.mjs, CURRENT_STATE.md, boss-guide.mjs
+- KS34 · Pravidlá úvodu podľa B11.6a · learning-map.mjs, boss-guide.mjs, discovery-book.mjs, LEARNING.md, INTEGRATION_3.md, STORY_AUDIT_4.md
+- KS35 · Adaptér potvrdených krokov kampane · live-tutor.mjs, reference4.mjs, verify-live4.mjs, tutor.mjs
+- KS36 · Prvých tridsať minút podľa skutočného priebehu · first-half-hour.mjs, learning-map.mjs, tutor.mjs, live-tutor.mjs, verify-live4.mjs
+- KS37 · Dôkazy problémov a pravidlá mlčania · evidence4.mjs, continuation.test.mjs, tutor.mjs, live-tutor.mjs
+- KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu · priority4.mjs, verify-priority4.mjs, reference4.mjs, live-tutor.mjs
+- KS39 · Prítomnosť a znalosť udalostí na siedmich trasách · presence4.mjs, continuation.test.mjs
+- KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov · relations4.mjs, kitchen.mjs, continuation.test.mjs
+- KS41 · Odlišné osobné rozhodnutia a väzby na epilógy · arcs4.mjs, stories.mjs, continuation.test.mjs, STORY_AUDIT_4.md, story.test.mjs
+- KS42 · Postupné odhaľovanie Architektovej minulosti · clues4.mjs, continuation.test.mjs, STORY_AUDIT_4.md
+- KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37 · FIRST_KITCHEN_4.md, kitchen.mjs, kitchen4.mjs, verify-kitchen4.mjs
+- KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom · LOADING_AUDIT.md, loading-guide.mjs, loading4.mjs, verify-tips4.mjs
+- KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37 · pace4.mjs, PACE_4.md, PACE.md
+- KS46 · Slovenské názvy a ochrana voliteľných odhalení · learning-map.mjs, card-guide.mjs, talks.mjs, loss-guide.mjs, stories.mjs, more-tips.mjs, story.test.mjs, verify-language4.mjs, PACE_4.md, clues4.mjs, continuation.test.mjs, STORY_AUDIT_4.md
+- KS47 · Záverečná regresia a odovzdanie KS34 až KS47 · HANDOFF_4.md, INTEGRATION_4.md, TEST_REPORT_4.md, README.md, CURRENT_STATE.md, live-tutor.mjs, priority4.mjs, verify-live4.mjs
+- KS48 · Zdroje B01–B06 a potvrdený vstup kampane · source5.mjs, route5.mjs, verify-source5.mjs, SOURCES_5.md
+- KS49 · Životný cyklus ponuky a obnoviteľný kurzor · journal5.mjs, verify-journal5.mjs
+- KS50 · Poradie prológov, prvej záchrany a druhej kamery · learning-map.mjs, story5.mjs, verify-story5.mjs
+- KS51 · Výučba Inboxu pred potvrdením voľby · inbox5.mjs, verify-inbox5.mjs
+- KS52 · Prvá živá kuchynka a textový výber po zotavení · room5.mjs, verify-room5.mjs
+- KS53 · Dashboard, izolácia a význam počítadla · story5.mjs, verify-dashboard5.mjs, dashboard5.mjs
+- KS54 · Query Architect, odložená karta a prerušenie liečenia · story5.mjs, query5.mjs, verify-query5.mjs
+- KS55 · Makro, prirážka a šiesta záchrana · story5.mjs, verify-sas5.mjs, sas5.mjs
+- KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07 · verify-second5.mjs, room5.mjs
+- KS57 · Šestnásť reakcií kolegov a voľba ticha · journal5.mjs, room5.mjs, echo5.mjs, verify-echo5.mjs
+- KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+ · FILM_5.md, flow5.mjs, verify-priority5.mjs
+- KS59 · Návrat, profil MP52, obnova textu a dvojica tipov · flow5.mjs, verify-return5.mjs, return5.mjs
+- KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5 · matrix5.mjs, source5.mjs, examples5.json, TEST_REPORT_5.md, HANDOFF_5.md, README.md, flow5.mjs, verify-priority5.mjs, demo5.mjs, verify-return5.mjs, check5.mjs, INTEGRATION_5.md, routes-1.json, echo5.mjs, routes-2.json, CURRENT_STATE.md, routes-0.json, verify-echo5.mjs, verify-story5.mjs
+- KS61 · Priradenie fáz, potvrdení, návratu a archívu k registru 8A.
+- KS62 · Kontrola tímu, odloženej karty, minima obťažnosti a neúspešného potvrdenia.
+- KS63 · Text pri chýbajúcom médiu a priechod pri vypnutej výučbe.
+- KS64 · Päť krátkych rád a hesiel podľa avíza vrátane overenia oboch poradí 7a a 7b na troch zmluvách.
+- KS65 · Rada len k viditeľnému zásahu. Zmena tímu a pomoc bez liečenia. Remíza je modelová.
+- KS66 · Chronosova námietka pred potvrdeným Z06 alebo Z07. Prvý prejav všetkých siedmich podľa 8A.
+- KS67 · ALL-07 len po siedmich odlišných záchranách v poradí hry. Väzba na profil, slot a revíziu.
+- KS68 · Samostatná kontrola 40 úrovní II a 80 špecializácií proti progression. Živý výber patrí Path.
+- KS69 · Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.
+- KS70 · node joint6.mjs prešiel cez 182 potvrdení, 69 blokovaní reči, obnovu 05b.K2 a oba poradia konfliktu free6.
+- KS71 · node matrix6.mjs --report prešiel všetky pôvodné riadky aj predĺženia B07. Výsledky sú v routes6.json.
+- KS72 · node check6.mjs na čistých zdrojoch prešiel 93 KS + 200 B11, 21 trás, 58 kontrolných bodov a 3 platformové priechody. Pripravenosť 12.1a bez B08.

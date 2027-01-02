@@ -1,0 +1,32 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "storage": "ON/1 memory",
+  "n": 21,
+  "metrics": {
+    "stepMs": {
+      "median": 26.501,
+      "p95": 99.208
+    },
+    "restoreMs": {
+      "median": 784.731,
+      "p95": 1356.233
+    },
+    "exportMs": {
+      "median": 7.793,
+      "p95": 23.507
+    },
+    "returnMs": {
+      "median": 1573.437,
+      "p95": 2731.074
+    },
+    "bytes": {
+      "median": 42066,
+      "p95": 43321
+    },
+    "exportBytes": {
+      "median": 42009,
+      "p95": 43258
+    }
+  }
+}

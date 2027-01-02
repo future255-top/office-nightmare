@@ -1,0 +1,127 @@
+{
+    "seed": 6072027,
+    "storage": "ON/1 memory",
+    "points": [
+        "read",
+        "before",
+        "checked",
+        "staged",
+        "after"
+    ],
+    "operations": [
+        {
+            "name": "entry",
+            "slot": 1,
+            "counts": {
+                "read": 200,
+                "before": 200,
+                "checked": 200,
+                "staged": 200,
+                "after": 200
+            }
+        },
+        {
+            "name": "move",
+            "slot": 1,
+            "counts": {
+                "read": 200,
+                "before": 200,
+                "staged": 200,
+                "after": 200,
+                "checked": 200
+            }
+        },
+        {
+            "name": "loss",
+            "slot": 1,
+            "counts": {
+                "before": 200,
+                "checked": 200,
+                "read": 200,
+                "staged": 200,
+                "after": 200
+            }
+        },
+        {
+            "name": "retry",
+            "slot": 1,
+            "counts": {
+                "checked": 200,
+                "before": 200,
+                "read": 200,
+                "after": 200,
+                "staged": 200
+            }
+        },
+        {
+            "name": "rescue",
+            "slot": 1,
+            "counts": {
+                "read": 200,
+                "checked": 200,
+                "after": 200,
+                "staged": 200,
+                "before": 200
+            }
+        },
+        {
+            "name": "choice-II",
+            "slot": 1,
+            "counts": {
+                "after": 200,
+                "staged": 200,
+                "before": 200,
+                "checked": 200,
+                "read": 200
+            }
+        },
+        {
+            "name": "choice-A",
+            "slot": 1,
+            "counts": {
+                "read": 200,
+                "staged": 200,
+                "after": 200,
+                "checked": 200,
+                "before": 200
+            }
+        },
+        {
+            "name": "choice-B",
+            "slot": 1,
+            "counts": {
+                "before": 200,
+                "staged": 200,
+                "checked": 200,
+                "read": 200,
+                "after": 200
+            }
+        },
+        {
+            "name": "before-choice",
+            "slot": 1,
+            "counts": {
+                "checked": 200,
+                "after": 200,
+                "before": 200,
+                "staged": 200,
+                "read": 200
+            }
+        },
+        {
+            "name": "after-choice",
+            "slot": 2,
+            "counts": {
+                "after": 200,
+                "read": 200,
+                "checked": 200,
+                "before": 200,
+                "staged": 200
+            }
+        }
+    ],
+    "pathFaults": 50,
+    "preparedFaults": 9950,
+    "conflicts": 100,
+    "counterexample": null
+}

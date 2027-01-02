@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob:">
+<title>Office Nightmares · Export výsledku</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<section>
+<h1>Výsledok súboja</h1>
+<p>Ukážkové údaje a dočasná grafika. Obrázok sa uloží iba do zariadenia.</p>
+<label>Rozmer PNG
+<select id="format"><option value="1350">1080 × 1350</option><option value="1920">1080 × 1920</option></select>
+</label>
+<button id="save">Uložiť PNG</button><output aria-live="polite"></output>
+</section>
+<canvas aria-label="Náhľad výsledku"></canvas>
+</main>
+<script type="module" src="demo.mjs"></script>
+</html>

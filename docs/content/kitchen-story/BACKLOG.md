@@ -1,0 +1,73 @@
+# C2 · Stav balíka · 1. 1. 2027
+- [x] KS1 · Panoráma a réžia štyroch návštev
+- [x] KS2 · Štyri vstupné scény s časovaním a prechodom
+- [x] KS3 · Desať osobných oblúkov a väzby na epilógy
+- [x] KS4 · Dobrovoľné rozhovory pri všetkých návštevách
+- [x] KS5 · Rozhovory dvojíc a trojíc na pozadí
+- [x] KS6 · Šesťdesiat interakcií a väzby na Osobný spis
+- [x] KS7 · Samostatný modul návštev, volieb a obnovy
+- [x] KS8 · Regresie trás, uloženia, odmien a obsahu
+- [x] KS9 · Redakcia, kontrola kompatibility a odovzdanie C2
+- [x] KS10 · Príbehová biblia a hranice poznania
+- [x] KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich
+- [x] KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3
+- [x] KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí
+- [x] KS14 · Šesťdesiat podmienených reakcií mimo bojiska
+- [x] KS15 · Štyri prechody C2 a register prostredí V8
+- [x] KS16 · Architekt, druhé dvere a podpora D
+- [x] KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov
+- [x] KS18 · Odmeny Osobného spisu a dodatočné odomknutie
+- [x] KS19 · Redakcia, prístupné dôkazy a rozsah čítania
+- [x] KS20 · Riadenie príbehu, regresie a odovzdanie kampane
+- [x] KS21 · Mapa učenia a miesta s vysokou záťažou
+- [x] KS22 · Kontextový úvod s Hydrou
+- [x] KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou
+- [x] KS24 · Inbox, odovzdanie slova KS20 a učenie v C2
+- [x] KS25 · Pokročilé pravidlá a overené podmienky D2 až D5
+- [x] KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami
+- [x] KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet
+- [x] KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku
+- [x] KS29 · Denník pätnástich bossov podľa pozorovaní
+- [x] KS30 · Situačné rady viazané na potvrdené udalosti prehry
+- [x] KS31 · Dvojica tipov s históriou a samostatným návrhom opráv
+- [x] KS32 · Riadenie frekvencie a obnova výučby
+- [x] KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby
+- [x] KS34 · Pravidlá úvodu podľa B11.6a
+- [x] KS35 · Adaptér potvrdených krokov kampane
+- [x] KS36 · Prvých tridsať minút podľa skutočného priebehu
+- [x] KS37 · Dôkazy problémov a pravidlá mlčania
+- [x] KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu
+- [x] KS39 · Prítomnosť a znalosť udalostí na siedmich trasách
+- [x] KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov
+- [x] KS41 · Odlišné osobné rozhodnutia a väzby na epilógy
+- [x] KS42 · Postupné odhaľovanie Architektovej minulosti
+- [x] KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37
+- [x] KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom
+- [x] KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37
+- [x] KS46 · Slovenské názvy a ochrana voliteľných odhalení
+- [x] KS47 · Záverečná regresia a odovzdanie KS34 až KS47
+- [x] KS48 · Zdroje B01–B06 a potvrdený vstup kampane
+- [x] KS49 · Životný cyklus ponuky a obnoviteľný kurzor
+- [x] KS50 · Poradie prológov, prvej záchrany a druhej kamery
+- [x] KS51 · Výučba Inboxu pred potvrdením voľby
+- [x] KS52 · Prvá živá kuchynka a textový výber po zotavení
+- [x] KS53 · Dashboard, izolácia a význam počítadla
+- [x] KS54 · Query Architect, odložená karta a prerušenie liečenia
+- [x] KS55 · Makro, prirážka a šiesta záchrana
+- [x] KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07
+- [x] KS57 · Šestnásť reakcií kolegov a voľba ticha
+- [x] KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+
+- [x] KS59 · Návrat, profil MP52, obnova textu a dvojica tipov
+- [x] KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5
+- [x] KS61 · Mapa verejných udalostí B07
+- [x] KS62 · Odchod z druhej kuchynky
+- [x] KS63 · Jediný vstup 11a pre všetky trojice
+- [x] KS64 · Hlasy, obrana a poradie rečníkov
+- [x] KS65 · Prehra a nový pokus bez opakovania úvodu
+- [x] KS66 · Desiaty hlas a posledné väzenie
+- [x] KS67 · Opäť desiati a obnova čítania
+- [x] KS68 · Jedna odmena a aktuálne popisy oboch vetiev
+- [x] KS69 · Návrat a pamäť priechodu
+- [x] KS70 · Spoločný krok BD55, KS a MP66
+- [x] KS71 · Dvadsaťjeden trás až po odmenu a návrat
+- [x] KS72 · Redakcia, čistá regresia a odovzdanie B07

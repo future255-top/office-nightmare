@@ -1,0 +1,57 @@
+{
+  "source": "synthetic, Node v24.24.0 memory CAS Linux",
+  "samples": [
+    {
+      "campaigns": 1,
+      "archiveVisits": 10,
+      "repeatedChallenge": 5,
+      "events": 27,
+      "profileBytes": 17758,
+      "exportBytes": 21647,
+      "gzipBytes": 1167,
+      "writeVerifyMs": 56.96,
+      "readReplayMs": 13.76,
+      "heapBytes": 13193920,
+      "rssMaxKiB": 50628
+    },
+    {
+      "campaigns": 10,
+      "archiveVisits": 100,
+      "repeatedChallenge": 50,
+      "events": 270,
+      "profileBytes": 177191,
+      "exportBytes": 214039,
+      "gzipBytes": 4423,
+      "writeVerifyMs": 252.42,
+      "readReplayMs": 68.93,
+      "heapBytes": 31855472,
+      "rssMaxKiB": 92556
+    },
+    {
+      "campaigns": 20,
+      "archiveVisits": 200,
+      "repeatedChallenge": 100,
+      "events": 540,
+      "profileBytes": 355041,
+      "exportBytes": 428509,
+      "gzipBytes": 7886,
+      "writeVerifyMs": 390.19,
+      "readReplayMs": 96.96,
+      "heapBytes": 54617384,
+      "rssMaxKiB": 140988
+    },
+    {
+      "campaigns": 40,
+      "archiveVisits": 400,
+      "repeatedChallenge": 200,
+      "events": 1080,
+      "profileBytes": 710741,
+      "exportBytes": 857449,
+      "gzipBytes": 14706,
+      "writeVerifyMs": 322.04,
+      "readReplayMs": 313.48,
+      "heapBytes": 77984968,
+      "rssMaxKiB": 234008
+    }
+  ]
+}

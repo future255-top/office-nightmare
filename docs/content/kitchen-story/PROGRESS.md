@@ -1,0 +1,73 @@
+# C2 · Postup · 1. 1. 2027
+- KS1 · Panoráma a réžia štyroch návštev. Nasleduje KS2.
+- KS2 · Štyri vstupné scény s časovaním a prechodom. Nasleduje KS3.
+- KS3 · Desať osobných oblúkov a väzby na epilógy. Nasleduje KS4.
+- KS4 · Dobrovoľné rozhovory pri všetkých návštevách. Nasleduje KS5.
+- KS5 · Rozhovory dvojíc a trojíc na pozadí. Nasleduje KS6.
+- KS6 · Šesťdesiat interakcií a väzby na Osobný spis. Nasleduje KS7.
+- KS7 · Samostatný modul návštev, volieb a obnovy. Nasleduje KS8.
+- KS8 · Regresie trás, uloženia, odmien a obsahu. Nasleduje KS9.
+- KS9 · Redakcia, kontrola kompatibility a odovzdanie C2. Pripravené na nezávislé prevzatie.
+- KS10 · Príbehová biblia a hranice poznania. Nasleduje KS11.
+- KS11 · Pätnásť stretnutí podľa D4 a opätovné stretnutie desiatich. Nasleduje KS12.
+- KS12 · Sedem oslobodení a napojenie na katalógy B1 až B3. Nasleduje KS13.
+- KS13 · Povinné hrdinky, upozornenia a následky rozhodnutí. Nasleduje KS14.
+- KS14 · Šesťdesiat podmienených reakcií mimo bojiska. Nasleduje KS15.
+- KS15 · Štyri prechody C2 a register prostredí V8. Nasleduje KS16.
+- KS16 · Architekt, druhé dvere a podpora D. Nasleduje KS17.
+- KS17 · Jeden hlavný koniec, náhľad a dvadsať epilógov. Nasleduje KS18.
+- KS18 · Odmeny Osobného spisu a dodatočné odomknutie. Nasleduje KS19.
+- KS19 · Redakcia, prístupné dôkazy a rozsah čítania. Nasleduje KS20.
+- KS20 · Riadenie príbehu, regresie a odovzdanie kampane. Pripravené na prevzatie.
+- KS21 · Mapa učenia a miesta s vysokou záťažou. Nasleduje KS22.
+- KS22 · Kontextový úvod s Hydrou. Nasleduje KS23.
+- KS23 · Prvé odmeny a Keeper s vypínateľnou výmenou. Nasleduje KS24.
+- KS24 · Inbox, odovzdanie slova KS20 a učenie v C2. Nasleduje KS25.
+- KS25 · Pokročilé pravidlá a overené podmienky D2 až D5. Nasleduje KS26.
+- KS26 · Kancelárska príručka s vyhľadávaním a súvisiacimi heslami. Nasleduje KS27.
+- KS27 · Encyklopédia desiatich hrdinov a štyridsiatich kariet. Nasleduje KS28.
+- KS28 · Kniha objavov s oddeleným potvrdením postupu a účinku. Nasleduje KS29.
+- KS29 · Denník pätnástich bossov podľa pozorovaní. Nasleduje KS30.
+- KS30 · Situačné rady viazané na potvrdené udalosti prehry. Nasleduje KS31.
+- KS31 · Dvojica tipov s históriou a samostatným návrhom opráv. Nasleduje KS32.
+- KS32 · Riadenie frekvencie a obnova výučby. Nasleduje KS33.
+- KS33 · Spoločná regresia, rozsah čítania a odovzdanie výučby. Pripravené na prevzatie.
+- KS34 · Pravidlá úvodu podľa B11.6a. Nasleduje KS35.
+- KS35 · Adaptér potvrdených krokov kampane. Nasleduje KS36.
+- KS36 · Prvých tridsať minút podľa skutočného priebehu. Nasleduje KS37.
+- KS37 · Dôkazy problémov a pravidlá mlčania. Nasleduje KS38.
+- KS38 · Výhradná priorita príbehu, oznamu, odmeny, pomoci a hlasu. Nasleduje KS39.
+- KS39 · Prítomnosť a znalosť udalostí na siedmich trasách. Nasleduje KS40.
+- KS40 · Vzťahy všetkých 45 dvojíc a desať nových rozhovorov. Nasleduje KS41.
+- KS41 · Odlišné osobné rozhodnutia a väzby na epilógy. Nasleduje KS42.
+- KS42 · Postupné odhaľovanie Architektovej minulosti. Nasleduje KS43.
+- KS43 · Štyri návštevy C2 cez postup B11.5 a udalosti MP37. Nasleduje KS44.
+- KS44 · Dva tipy počas načítania a pokračovanie len tlačidlom. Nasleduje KS45.
+- KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37. Nasleduje KS46.
+- KS46 · Slovenské názvy a ochrana voliteľných odhalení. Nasleduje KS47.
+- KS47 · Záverečná regresia a odovzdanie KS34 až KS47. Pripravené na prevzatie.
+- KS48 · Zdroje B01–B06 a potvrdený vstup kampane. Nasleduje KS49.
+- KS49 · Životný cyklus ponuky a obnoviteľný kurzor. Nasleduje KS50.
+- KS50 · Poradie prológov, prvej záchrany a druhej kamery. Nasleduje KS51.
+- KS51 · Výučba Inboxu pred potvrdením voľby. Nasleduje KS52.
+- KS52 · Prvá živá kuchynka a textový výber po zotavení. Nasleduje KS53.
+- KS53 · Dashboard, izolácia a význam počítadla. Nasleduje KS54.
+- KS54 · Query Architect, odložená karta a prerušenie liečenia. Nasleduje KS55.
+- KS55 · Makro, prirážka a šiesta záchrana. Nasleduje KS56.
+- KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07. Nasleduje KS57.
+- KS57 · Šestnásť reakcií kolegov a voľba ticha. Nasleduje KS58.
+- KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+. Nasleduje KS59.
+- KS59 · Návrat, profil MP52, obnova textu a dvojica tipov. Nasleduje KS60.
+- KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5. Pripravené na prevzatie.
+- KS61 · Mapa verejných udalostí B07 — Priradenie fáz, potvrdení, návratu a archívu k registru 8A.
+- KS62 · Odchod z druhej kuchynky — Kontrola tímu, odloženej karty, minima obťažnosti a neúspešného potvrdenia.
+- KS63 · Jediný vstup 11a pre všetky trojice — Text pri chýbajúcom médiu a priechod pri vypnutej výučbe.
+- KS64 · Hlasy, obrana a poradie rečníkov — Päť krátkych rád a hesiel podľa avíza vrátane overenia oboch poradí 7a a 7b na troch zmluvách.
+- KS65 · Prehra a nový pokus bez opakovania úvodu — Rada len k viditeľnému zásahu. Zmena tímu a pomoc bez liečenia. Remíza je modelová.
+- KS66 · Desiaty hlas a posledné väzenie — Chronosova námietka pred potvrdeným Z06 alebo Z07. Prvý prejav všetkých siedmich podľa 8A.
+- KS67 · Opäť desiati a obnova čítania — ALL-07 len po siedmich odlišných záchranách v poradí hry. Väzba na profil, slot a revíziu.
+- KS68 · Jedna odmena a aktuálne popisy oboch vetiev — Samostatná kontrola 40 úrovní II a 80 špecializácií proti progression. Živý výber patrí Path.
+- KS69 · Návrat a pamäť priechodu — Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.
+- KS70 · Spoločný krok BD55, KS a MP66 — node joint6.mjs prešiel cez 182 potvrdení, 69 blokovaní reči, obnovu 05b.K2 a oba poradia konfliktu free6.
+- KS71 · Dvadsaťjeden trás až po odmenu a návrat — node matrix6.mjs --report prešiel všetky pôvodné riadky aj predĺženia B07. Výsledky sú v routes6.json.
+- KS72 · Redakcia, čistá regresia a odovzdanie B07 — node check6.mjs na čistých zdrojoch prešiel 93 KS + 200 B11, 21 trás, 58 kontrolných bodov a 3 platformové priechody. Pripravenosť 12.1a bez B08.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · B11.8g.1 · Príbeh a tri kampane po siedmu výhru
+
+[Spoločný zápis KS72 a MP79](docs/B11_SLOT_STORY.md) prešiel od Hydry po siedmu výhru vrátane obnovy druhej vety ALL-07, špecializácie III-B, importu a návratu. Prešlo 93 skúšok KS a 116 kontrol trasy MP. Chromium chýba, IndexedDB a telefón sú otvorené. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-ksmp6-155d943e`.
+
 ## 2027-01-02 · B11.14a · Povinná Hex a dočasné vylepšenie
 
 [Grand Auditor](docs/B11_AUDITOR.md) · Prešlo 5 kontrol vrátane 756 príprav v siedmich poradiach záchran. Na troch uložených trasách po Firewalle bolo podľa vyradených hrdinov dostupných 36, 21 a 28 trojíc. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1114a-194a8677`.

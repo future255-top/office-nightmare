@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {api,P,state,path,frame,memory,at,act,load,contracts,actions} from './exercise5.mjs'
+import {engine,buffer} from './sources5.mjs'
+const {beforeSecond}=await engine('campaign/second-kitchen')
+test('MP58 macro carrier, 6a and live record count',async()=>{
+ const early=frame(P,api.restore(state(load('6-1-8'))))
+ assert.equal(early.announcement.carrier,1)
+ assert.equal(early.battle.opening.macro,1)
+ const db=memory(load('6-1-42'))
+ const f=frame(P,api.restore(state(await db.read())))
+ assert.equal(f.announcement.name,'6a')
+ assert.deepEqual(f.battle.opening.minions,[6,0])
+ await act(db,actions(1,6)[43])
+ const restored=frame(P,api.restore(state(await db.read())))
+ assert.deepEqual(restored.battle.opening.minions,[0,0])
+ assert.equal(restored.battle.tactics.initial,1)
+ assert.deepEqual(restored,frame(P,path(load('6-1-43'))))
+})
+for(const [i,d] of contracts.entries())test('MP58 second visit, locked past and backup '+d,async()=>{
+ const s=load('free6'+i),old=path(s)
+ const db=memory(s)
+ assert.deepEqual(state(s).claims,['stage1','stage2','stage4','stage5'])
+ const room=await act(db,['commitKitchen',['enter']])
+ const visit=P.kitchenState(room)
+ assert.equal(visit.visit,2)
+ assert.equal(visit.roster.length,9)
+ assert.equal(P.kitchenTeams(room).length,84)
+ assert.equal(P.previewKitchenReturn(buffer(room)),null)
+ const team=['chronos','ember',visit.roster[8]]
+ await act(db,['commitKitchen',['team',team,{ember:'w'}]])
+ await act(db,['commitKitchen',['team',P.kitchenTeams(room).find(t=>!t.includes('ember')),{}]])
+ const changed=await act(db,['commitKitchen',['contract',contracts[(i+1)%3]]])
+ const source=buffer(changed)
+ source.slots.delete(P.checkpoint)
+ const backup=P.readSave(source)
+ assert.deepEqual(backup,changed)
+ assert.deepEqual(beforeSecond(backup),old)
+ assert.equal(P.kitchenState(backup).inactive.ember,'w')
+ assert.deepEqual(P.kitchenState(backup).book,visit.book)
+ assert.deepEqual(api.restore(state(await db.read())),changed)
+ assert.equal(backup.claims.length,4)
+})

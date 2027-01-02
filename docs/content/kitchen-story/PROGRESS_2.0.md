@@ -1,0 +1,73 @@
+# C2 · Overenia a body obnovy · 1. 1. 2027
+- KS1 · Vstup a bod obnovy `88bcfe0fae04208f1e2872b8d876f2eaf83e0cd9`. Štyri mapy po 25 rôznych kotvách v hraniciach plátna. Pred zásahom overená záloha backup/content-kitchen-story-before-ks1-88bcfe0f.
+- KS2 · Vstup a bod obnovy `e312e7c09f3570e56d9b65285d2f96a8a491b165`. 48 replík, rastúce časy, réžia a oprávnené obsadenie pri každej návšteve.
+- KS3 · Vstup a bod obnovy `e4a7bc78f9f33db110d83540f802f198b9cda912`. 40 kapitol, 200 replík. Overené poradie, hovoriaci a prítomnosť partnerov.
+- KS4 · Vstup a bod obnovy `5b82bb96fdae39932dcdda54573119ecf06f5774`. 120 unikátnych uzlov. Pre každú dvojicu hrdina a návšteva tri otázky s odpoveďou.
+- KS5 · Vstup a bod obnovy `b090f9cf774955d713f07f691315dc0ea5daf486`. 52 rozhovorov so 155 replikami. Overené počty replík, obsadenie a dostupnosť stálej trojice pri skorých návštevách.
+- KS6 · Vstup a bod obnovy `34b5aad27e53321237eab8927463e2ec914ee400`. 15 predmetov × 4 stavy, druhé preskúmanie a podmienená reakcia. DOC-01 až DOC-12 zhodné s mapou meta-progression b3a17b19, posledné tri len cez archív.
+- KS7 · Vstup a bod obnovy `d165dc3823c685b280500450fd059ec41956f498`. Prechod 3 → 6 → 9 → 12 s návratmi a obnovou. Dve vylepšenia mimo víťaznej trojice, bez zmeny enginu.
+- KS8 · Vstup a bod obnovy `4023d277325bb9196a7f31cfa141fa55e69991b5`. 14/14 testov. 5 040 poradí a 20 160 návštev, 823 rôznych textov vrátane otázok. Odstránené opakovanie otázky Elixir.
+- KS9 · Vstup a bod obnovy `f0eba299aac3d7ff021a2171d33d53dfc655aecf`. 18/18 testov, 823 rôznych textových položiek, overených 48 udalostí cez adaptér troch slotov. Klient ani nasadenie sa nemenili.
+- KS10 · Vstup a bod obnovy `7ed615c3bae36b681bff4e3379a7546c7fa5e978`. 15 správcov v poradí D4, overená záloha a prvotná zhoda 18 súborov KS9.
+- KS11 · Vstup a bod obnovy `cc1d693420ca9999c8f3f7ba2ef5ccdc671cba50`. 45 vstupov, prechodov a následkov, jedno spoločné stretnutie. Kontrola identifikátorov, podmienok a hovoriacich.
+- KS12 · Vstup a bod obnovy `42ddd3c0eaba24ff896ec90ed1c9fd6d8fbacf6b`. 49 potvrdení, zhoda všetkých trás B1, 21 základných kariet B2 a sedem profilov B3 z referenčného SHA.
+- KS13 · Vstup a bod obnovy `af3f71ed3a9756644f59d05dd4f8916e2a247919`. 24 scén vrátane štyroch upozornení predchádzajúcich výberu, kontrola ID schopností oproti bojovým dialógom.
+- KS14 · Vstup a bod obnovy `155432241d81e83ba63c22c74b1453922487c0f5`. 60 jedinečných ID, overenie voľby, aktívnej trojice, prítomnosti, zámku budúcich reakcií a chybnej trasy.
+- KS15 · Vstup a bod obnovy `af068e22b119430111c5a46619db154eebef4e7a`. Overené väzby na existujúce vstupy, počty postáv a register všetkých 15 miest súbojov.
+- KS16 · Vstup a bod obnovy `04f85793ec4f39c83ab49697419112946b5e1014`. Všetkých 12 600 rozdelení podpory cez 120 tímov, kontrola náhradnej scény bez vyradených.
+- KS17 · Vstup a bod obnovy `12493efe4a140a17bf8f97bf08f153645ca3e404`. Overené schválené citáty, desať dôsledkov, zákaz priameho potvrdenia náhľadu a 1 024 kombinácií epilógov.
+- KS18 · Vstup a bod obnovy `0ff02ea166e2337b2597de94278e15c8f913fdc8`. Overené štyri ID a názvy proti katalógom profilu 2541c130. Pôvod a Posledný odchádza iba po titulkoch.
+- KS19 · Vstup a bod obnovy `735a2c85a73a74f8d1d87e68e477600b476bb648`. 1 370 textových položiek v rozpočte, 8 498 slov. Bezstratové delenie replík do 96 znakov a kontrola opakovaní.
+- KS20 · Vstup a bod obnovy `f9b5865480cd16834aab73d997f536e22ab65ac9`. 30/30 testov. 12 600 kontrol zostáv na trasách, 12 600 rozdelení podpory a 1 024 kombinácií epilógov. Kontrola mapovania dialógov a profilu v troch slotoch.
+- KS21 · Vstup a bod obnovy `d1bd6173e4ab1f7e041e995f28569fa95b6de3b4`. 110 jedinečných tém, 20 kapitol, kontrola predpokladov bez cyklov. Záloha backup/content-kitchen-story-before-ks21-d1bd6173.
+- KS22 · Vstup a bod obnovy `3101dc4fae6f9553f81fc2d02a54f47c41842c00`. Cielené skúšky zvládnutia, odhaleného cieľa, preskočenia, nedostatku energie, nabitia a ulti.
+- KS23 · Vstup a bod obnovy `e2872b6c40c1b9090cb1973f7a522c28f4df50ab`. Overených sedem hraníc vrátane predvolene vypnutej výmeny, rozhodnutia bez odporúčania karty a potvrdeného prechodu.
+- KS24 · Vstup a bod obnovy `cd70d871922eaa5d5449e89212aad871134890a4`. Overené blokovanie počas príbehu a vstupu do kuchynky, osobný rozhovor, neprístupná III a potvrdený náhľad návratu.
+- KS25 · Vstup a bod obnovy `557f88405d99ca6d8bab53771b86cf0a56fa112a`. Kontrola dvoch vetiev pre 40 kariet, štyroch schopností a neprístupnej podpory.
+- KS26 · Vstup a bod obnovy `c4e582740e24dd5df255f34d48d56e45a2d2a414`. 20 kapitol, 110 rôznych hesiel, kontrola odkazov a vyhľadávanie bez diakritiky len v odomknutom obsahu.
+- KS27 · Vstup a bod obnovy `3c9cd14484ce9dceb6c11a9e494e234216fef42a`. B1, B2, B3 a vetvy III z referencie ff5d6e79. Overené počty, zhodné ceny, podmienky, príklady a odmietnutie neúplného katalógu.
+- KS28 · Vstup a bod obnovy `3cec08da572bb8270c2eb310e269dd537c1f4b3e`. Všetkých 85 názvov, ID a poradia kariet sa zhoduje s MP24. Neúplné postupnosti odmietnuté, pred objavom prázdny zoznam.
+- KS29 · Vstup a bod obnovy `52d4cb77b0b4a41dcb077569c4ca03b3ac062d05`. Prešlo 15 vstupov, skrytie budúcich fáz, rozlíšenie výsledku a príbehu aj opakovaný zásah.
+- KS30 · Vstup a bod obnovy `9ded89d70db28aecf1f3e5ad123155f46ba142cf`. 75 rôznych rád, päť na bossa. Neznámy dôvod, iný pokus, predpoveď a výhra nevrátili radu.
+- KS31 · Vstup a bod obnovy `3c981988de4a5b2942394b5d321bbd810a735556`. Preverených 200 pôvodných a 100 nových textov, obnova bez nového žrebovania a 325 výberov.
+- KS32 · Vstup a bod obnovy `fc4d3df6964ba18e8455c9dd6d3af7063c79a37d`. Overené režimy prvej a ďalšej kampane, vypnutie, prednosť scén a hlasov, obnovenie a jediná pripomienka pri 100 opakovaniach.
+- KS33 · Vstup a bod obnovy `3f0478228fb9bc1a3ef75f339431460729ad240b`. 44/44 testov, 315 vstupov, 630 projekcií kariet a samostatná kontrola MP24 a BD18. Nula povinných slov navyše. Bez nasadenia.
+- KS34 · Vstup a bod obnovy `57e4efeaa5df45b56d5ceb430837ef59775d8742`. Záloha 57e4efea, 14 kontrol výučby vrátane výmeny a dávkovania.
+- KS35 · Vstup a bod obnovy `7d88063ea6a2b245f6f86f4ad2300f8c60260637`. 21 priechodov B11.6a, odmietnutie nezapísaného kroku a samostatný objav dvojice.
+- KS36 · Vstup a bod obnovy `0e8202c5a0272c4f3a07f8adb5542276b14911b6`. Na 21 trasách sa zhoduje poradie s path.steps, scény bez prekrytia, prvá ruka a prvá odmena bez nútenej akcie.
+- KS37 · Vstup a bod obnovy `bfae315d53f3a7fc93a80ff93c225d15ddb73ade`. Test zámernej úspory, potvrdených otázok, rôznych ťahov, nedostatku energie a opakovanej prehry.
+- KS38 · Vstup a bod obnovy `2628458e662a44986f7e38eead66d0b8acd71ff9`. Reálny zásah z B11.6a v dialogueBridge BD29 s liveEvents a adaptive. Obnova všetkých piatich priorít bez prekrytia.
+- KS39 · Vstup a bod obnovy `6fb6a8bd144461cd1821e85a603d85c84ac7bdce`. 105 vstupov do kapitol, 28 kuchyniek a 2 100 zmien zdravotných príznakov. Znalosť stránky a zásahu vyžaduje potvrdenie.
+- KS40 · Vstup a bod obnovy `9199eb0314b0934d7b393166c0a8133c34232b26`. Overená dostupnosť každého nového rozhovoru, obnova, zachovaný limit dvoch aj pôvodné výbery.
+- KS41 · Vstup a bod obnovy `674ffd2bd14f825c9e993109bf724c7b95a530fd`. Desať oblúkov, štyridsať kapitol a 1 024 zostáv epilógov.
+- KS42 · Vstup a bod obnovy `a414cbd6e09e8654df3152c973a118ef3f1cd550`. Pätnásť postupných záznamov, hranica výpovede, konca a bonusu, žiadny preskok pri chýbajúcom dôkaze.
+- KS43 · Vstup a bod obnovy `2f05d951b928c34d623bc36af774415898469f83`. 84 návštev, kontrola stavu po každej obnove, zmluvy, III, rezervné odmeny, rozhovory, odchod a návrat.
+- KS44 · Vstup a bod obnovy `3e451f3996e1362aeb44c3fbbb35a74ecf6eb1b3`. Dva cykly 150 + 150 textov, 16 275 čiastkových výberov podľa etapy, obnova, staré a predčasné udalosti.
+- KS45 · Vstup a bod obnovy `bcd3cc6dbf9b7f912b3938c81712e08ff0741b19`. Tri rýchlosti, výpočet D5 bez dvojitého započítania opakovaní, kontrola zalomenia a referencií.
+- KS46 · Vstup a bod obnovy `e86c445977340c62f32017852aabb8fd28165ccb`. Kontrola dĺžok a zdvojených viet, terminológie a súkromia. Čas čítania prepočítaný po redakcii.
+- KS47 · Vstup a bod obnovy `86315c58f3af5bf54733d84493762fc34a84eea6`. 63/63 testov KS a 63/63 pôvodných testov B11. Všetkých 21 priechodov s BD29, obnova, výmena a okamžité ukončenie prvého ťahu.
+- KS48 · Vstup a bod obnovy `152eb3c304656f6c4e713eedc37ee05de511c69c`. B11.11a, záloha 152eb3c3, živá cesta po Inbox a porucha zápisu.
+- KS49 · Vstup a bod obnovy `2368cac39738feab43cdfa2817420353c19e2108`. Overená obnova v polovici textu, preskočenie a oddelenie archívu od prečítania.
+- KS50 · Vstup a bod obnovy `2d5c954e91737a5c2a77305c02c86661741678a6`. Skutočná Oracle, odomknutie 05b.K2 po Inboxe, nová hra bez starých znalostí deja.
+- KS51 · Vstup a bod obnovy `c0afc689e0fc8961c9ce307c65256e77fb1ddd31`. Skutočné prijatie aj odmietnutie, obnova, uzavretá voľba, sila incidentu a obmena 3a.
+- KS52 · Vstup a bod obnovy `9e380d3eb5c1861716706c31bc1249a6b194aa66`. Záchrana Nox ako prvej, 18 otázok, šesť osobných volieb, zmena zmluvy a tímu.
+- KS53 · Vstup a bod obnovy `c95f67f80b1c97f41a125520d7d70164f8cb2a98`. Potvrdený cieľ, tri stavy kryštálov, remíza odrazom, prehra a vyplatenie B04.
+- KS54 · Vstup a bod obnovy `dcea23c879d8c35713191a0502401bd85dd136a4`. Živé JOIN, DELETE a ROLLBACK. Izolované DISTINCT s rôznymi vlastníkmi a jednou trojicou zásahov.
+- KS55 · Vstup a bod obnovy `4f410414951400b2873fd835d4df8ef40481f4e2`. Živá prehra, obmena 6a a výhra bez piatej odmeny. Izolovaná prirážka a model remízy.
+- KS56 · Vstup a bod obnovy `e557bdbeb4cf9391cf68c86f001a2c1e094911e8`. B06, 9 dostupných osôb, 84 tímov a 27 otázok. Sedem poradí a kladná modelová skúška ALL-07.
+- KS57 · Vstup a bod obnovy `e7b0166e9d6f624388747adc51cf05bde803c213`. Dve návštevy × osem situácií, potvrdené osobné témy a spoločný limit s KS47.
+- KS58 · Vstup a bod obnovy `d0bc0e4c8382360459c390b4540cc14f89f4c9b4`. Skutočné prijatie úvodu Hydry v BD42, štyri súbehy a preskočenie bez zásahu do hry.
+- KS59 · Vstup a bod obnovy `605c6847ab4358a85646dbb463bb42abc4535f90`. Vetvenie po free6, presná strata výhier 4–6, zamietnutie starého kroku, ticho pri obnove, malé zásoby.
+- KS60 · Vstup a bod obnovy `87d01435e8d3d9519ba3b0d001eda5cb2086e71d`. Check5 prešiel, 79/79 KS, 190/190 B11, 3/3 platforma, 21/21 trás, dve ukážky a presná zhoda záznamov. Posilnená kontrola primárneho zápisu pri oneskorenej udalosti.
+- KS61 · Mapa verejných udalostí B07 · kontrola prešla (node --test verify-meeting6.mjs).
+- KS62 · Odchod z druhej kuchynky · kontrola prešla (node --test verify-meeting6.mjs).
+- KS63 · Jediný vstup 11a pre všetky trojice · kontrola prešla (node --test --test-name-pattern=KS63 verify-meeting6.mjs).
+- KS64 · Hlasy, obrana a poradie rečníkov · kontrola prešla (node --test --test-name-pattern=KS64 verify-meeting6.mjs).
+- KS65 · Prehra a nový pokus bez opakovania úvodu · kontrola prešla (node --test --test-name-pattern=KS65 verify-meeting6.mjs).
+- KS66 · Desiaty hlas a posledné väzenie · kontrola prešla (node --test --test-name-pattern=KS66 verify-meeting6.mjs).
+- KS67 · Opäť desiati a obnova čítania · kontrola prešla (node --test --test-name-pattern=KS67 verify-meeting6.mjs).
+- KS68 · Jedna odmena a aktuálne popisy oboch vetiev · kontrola prešla (node --test --test-name-pattern=KS68 verify-meeting6.mjs).
+- KS69 · Návrat a pamäť priechodu · kontrola prešla (node --test --test-name-pattern=KS69 verify-meeting6.mjs).
+- KS70 · Spoločný krok BD55, KS a MP66 · kontrola prešla (node --test verify-channels6.mjs).
+- KS71 · Dvadsaťjeden trás až po odmenu a návrat · kontrola prešla (node audit6.mjs).
+- KS72 · Redakcia, čistá regresia a odovzdanie B07 · kontrola prešla (node --test verify-editor6.mjs).

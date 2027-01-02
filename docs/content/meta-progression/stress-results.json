@@ -1,0 +1,70 @@
+{
+  "runtime": "v24.24.0",
+  "adapter": "memory",
+  "stats": {
+    "transitions": 10000,
+    "decisions": 5000,
+    "imports": 2000,
+    "returns": 2000,
+    "delivered": 1000,
+    "reloads": 1250,
+    "faults": {
+      "read": 1000,
+      "before": 1000,
+      "staged": 2000,
+      "after": 1000
+    },
+    "maxBytes": 8485,
+    "elapsedMs": 16671
+  },
+  "history": [
+    {
+      "events": 0,
+      "bytes": 4546,
+      "packMs": {
+        "median": 0.064,
+        "p95": 0.525
+      },
+      "restoreMs": {
+        "median": 0.442,
+        "p95": 1.796
+      }
+    },
+    {
+      "events": 100,
+      "bytes": 16426,
+      "packMs": {
+        "median": 0.892,
+        "p95": 1.806
+      },
+      "restoreMs": {
+        "median": 3.999,
+        "p95": 6.292
+      }
+    },
+    {
+      "events": 500,
+      "bytes": 64826,
+      "packMs": {
+        "median": 1.797,
+        "p95": 3.538
+      },
+      "restoreMs": {
+        "median": 12.221,
+        "p95": 18.741
+      }
+    },
+    {
+      "events": 1000,
+      "bytes": 125326,
+      "packMs": {
+        "median": 4.052,
+        "p95": 6.144
+      },
+      "restoreMs": {
+        "median": 19.465,
+        "p95": 48.996
+      }
+    }
+  ]
+}

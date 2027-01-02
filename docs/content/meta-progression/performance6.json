@@ -1,0 +1,265 @@
+{
+  "node": "v24.24.0",
+  "n": 30,
+  "storage": "ON/1 memory",
+  "cases": {
+    "free6": {
+      "before": {
+        "bytes": {
+          "median": 34404,
+          "p95": 34404
+        },
+        "validate": {
+          "median": 0.18,
+          "p95": 1.943
+        },
+        "replay": {
+          "median": 60.507,
+          "p95": 177.449
+        },
+        "stringify": {
+          "median": 0.24,
+          "p95": 1.992
+        },
+        "transaction": {
+          "median": 0.8,
+          "p95": 5.877
+        },
+        "restore": {
+          "median": 123.077,
+          "p95": 365.246
+        },
+        "preview": {
+          "median": 360.935,
+          "p95": 1701.357
+        },
+        "confirm": {
+          "median": 200.558,
+          "p95": 686.656
+        },
+        "returnMs": {
+          "median": 578.906,
+          "p95": 2320.263
+        },
+        "total": {
+          "median": 719.059,
+          "p95": 2644.24
+        }
+      },
+      "after": {
+        "bytes": {
+          "median": 34404,
+          "p95": 34404
+        },
+        "validate": {
+          "median": 0.213,
+          "p95": 1.559
+        },
+        "replay": {
+          "median": 70.918,
+          "p95": 189.473
+        },
+        "stringify": {
+          "median": 0.256,
+          "p95": 2.301
+        },
+        "transaction": {
+          "median": 0.851,
+          "p95": 10.28
+        },
+        "restore": {
+          "median": 126.454,
+          "p95": 507.415
+        },
+        "preview": {
+          "median": 208.431,
+          "p95": 732.678
+        },
+        "confirm": {
+          "median": 221.613,
+          "p95": 641.373
+        },
+        "returnMs": {
+          "median": 458.197,
+          "p95": 1173.864
+        },
+        "total": {
+          "median": 563.461,
+          "p95": 1756.341
+        }
+      }
+    },
+    "free7": {
+      "before": {
+        "bytes": {
+          "median": 41313,
+          "p95": 41313
+        },
+        "validate": {
+          "median": 0.196,
+          "p95": 2.965
+        },
+        "replay": {
+          "median": 85.718,
+          "p95": 212.011
+        },
+        "stringify": {
+          "median": 0.275,
+          "p95": 0.51
+        },
+        "transaction": {
+          "median": 0.913,
+          "p95": 8.738
+        },
+        "restore": {
+          "median": 105.361,
+          "p95": 417.41
+        },
+        "preview": {
+          "median": 179.325,
+          "p95": 499.626
+        },
+        "confirm": {
+          "median": 187.62,
+          "p95": 498.646
+        },
+        "returnMs": {
+          "median": 376.718,
+          "p95": 1002.066
+        },
+        "total": {
+          "median": 488.383,
+          "p95": 1308.412
+        }
+      },
+      "after": {
+        "bytes": {
+          "median": 41313,
+          "p95": 41313
+        },
+        "validate": {
+          "median": 0.192,
+          "p95": 1.741
+        },
+        "replay": {
+          "median": 82.464,
+          "p95": 276.932
+        },
+        "stringify": {
+          "median": 0.265,
+          "p95": 2.857
+        },
+        "transaction": {
+          "median": 0.938,
+          "p95": 11.971
+        },
+        "restore": {
+          "median": 91.07,
+          "p95": 247.424
+        },
+        "preview": {
+          "median": 89.961,
+          "p95": 223.361
+        },
+        "confirm": {
+          "median": 196.272,
+          "p95": 478.748
+        },
+        "returnMs": {
+          "median": 352.585,
+          "p95": 683.295
+        },
+        "total": {
+          "median": 454.008,
+          "p95": 845.074
+        }
+      }
+    },
+    "meetingDone": {
+      "before": {
+        "bytes": {
+          "median": 41599,
+          "p95": 41599
+        },
+        "validate": {
+          "median": 0.221,
+          "p95": 1.07
+        },
+        "replay": {
+          "median": 43.965,
+          "p95": 123.868
+        },
+        "stringify": {
+          "median": 0.274,
+          "p95": 2.977
+        },
+        "transaction": {
+          "median": 0.862,
+          "p95": 2.175
+        },
+        "restore": {
+          "median": 68.652,
+          "p95": 280.711
+        },
+        "preview": {
+          "median": 185.499,
+          "p95": 574.696
+        },
+        "confirm": {
+          "median": 135.843,
+          "p95": 611.041
+        },
+        "returnMs": {
+          "median": 362.693,
+          "p95": 1255.327
+        },
+        "total": {
+          "median": 436.028,
+          "p95": 1567.369
+        }
+      },
+      "after": {
+        "bytes": {
+          "median": 41599,
+          "p95": 41599
+        },
+        "validate": {
+          "median": 0.209,
+          "p95": 3.218
+        },
+        "replay": {
+          "median": 90.559,
+          "p95": 254.163
+        },
+        "stringify": {
+          "median": 0.262,
+          "p95": 2.38
+        },
+        "transaction": {
+          "median": 0.899,
+          "p95": 7.613
+        },
+        "restore": {
+          "median": 90.592,
+          "p95": 397.52
+        },
+        "preview": {
+          "median": 83.18,
+          "p95": 261.335
+        },
+        "confirm": {
+          "median": 172.635,
+          "p95": 386.336
+        },
+        "returnMs": {
+          "median": 256.384,
+          "p95": 707.912
+        },
+        "total": {
+          "median": 391.099,
+          "p95": 964.612
+        }
+      }
+    }
+  }
+}
