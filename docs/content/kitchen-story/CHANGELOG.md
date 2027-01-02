@@ -81,3 +81,4 @@
 - KS80 · Priznanie a dôvera predchádzajú auditu. Výpisy tvoria samostatný kontext až po uzavretí 13b.
 - KS81 · Projekcia viaže výpisy na uzavretú scénu a vylepšenie na inventár mimo trojice. Pri návrate obnoví druhú kuchynku.
 - KS82 · Overená pozícia, preskočenie a opakovaný príkaz pre každú vetu štyroch scén. Väzbu na slot potvrdzuje samostatný hostiteľský záznam.
+- KS83 · 21/21 cez auditorDone, 180 bodov. Po oprave polí kotvy opakované tri referenčné trasy, 15/15 cielených testov vrátane overenia histórie. Zostáva odovzdanie a kontrola platformy.

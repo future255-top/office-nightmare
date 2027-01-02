@@ -1,0 +1,621 @@
+{
+ "difficulty": "Pracovný deň",
+ "first": "Elixir",
+ "branch": "h-B",
+ "teams": [
+  [
+   "chronos",
+   "ember",
+   "nexus"
+  ],
+  [
+   "aegis",
+   "ember",
+   "elixir"
+  ],
+  [
+   "oracle",
+   "hex",
+   "volt"
+  ]
+ ],
+ "phase": "auditorDone",
+ "reason": "hranica B11.14e",
+ "prefix": 263,
+ "moves": [
+  41,
+  152,
+  28
+ ],
+ "reserve": {
+  "hero": "nox",
+  "key": "Nox-0",
+  "text": "Nox je v rezerve. Karta „Obsidián“ sa automaticky vylepšila na II."
+ },
+ "trace": [
+  {
+   "caseId": "meeting-settled",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "meetingDone",
+   "attempt": 0,
+   "step": 45,
+   "committed": true,
+   "owner": "KS",
+   "result": "h-B",
+   "routeId": "47-1-Elixir-main",
+   "revision": 308,
+   "eventId": "47-1-Elixir-main-308-meeting-settled",
+   "team": [
+    "chronos",
+    "ember",
+    "nexus"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "write-failed",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "meetingDone",
+   "attempt": 0,
+   "step": 45,
+   "committed": false,
+   "owner": "KS",
+   "result": "unchanged",
+   "routeId": "47-1-Elixir-main",
+   "revision": 308,
+   "eventId": "47-1-Elixir-main-308-write-failed",
+   "team": [
+    "chronos",
+    "ember",
+    "nexus"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "firewall-open",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "firewallOpening",
+   "attempt": 0,
+   "step": 46,
+   "committed": true,
+   "owner": "KS",
+   "result": "attack",
+   "routeId": "47-1-Elixir-main",
+   "revision": 309,
+   "eventId": "47-1-Elixir-main-309-firewall-open",
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "duplicate-confirm",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "firewallOpening",
+   "attempt": 0,
+   "step": 46,
+   "committed": false,
+   "owner": "KS",
+   "result": "rejected",
+   "routeId": "47-1-Elixir-main",
+   "revision": 309,
+   "eventId": "47-1-Elixir-main-309-duplicate-confirm",
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "firewall-retry",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "firewall",
+   "attempt": 1,
+   "step": 53,
+   "committed": true,
+   "owner": "KS",
+   "result": "loss → energy",
+   "routeId": "47-1-Elixir-retry8",
+   "revision": 316,
+   "eventId": "47-1-Elixir-retry8-316-firewall-retry",
+   "team": [
+    "aegis",
+    "ember",
+    "oracle"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "firewall-prize",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "prize8",
+   "attempt": 0,
+   "step": 198,
+   "committed": true,
+   "owner": "KS",
+   "result": "manual",
+   "routeId": "47-1-Elixir-main",
+   "revision": 461,
+   "eventId": "47-1-Elixir-main-461-firewall-prize",
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "firewall-settled",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "firewallDone",
+   "attempt": 0,
+   "step": 199,
+   "committed": true,
+   "owner": "KS",
+   "result": "v-A",
+   "routeId": "47-1-Elixir-main",
+   "revision": 462,
+   "eventId": "47-1-Elixir-main-462-firewall-settled",
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "auditor-open",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "auditorOpening",
+   "attempt": 0,
+   "step": 200,
+   "committed": true,
+   "owner": "KS",
+   "result": "Záznam o pochybení",
+   "routeId": "47-1-Elixir-main",
+   "revision": 463,
+   "eventId": "47-1-Elixir-main-463-auditor-open",
+   "team": [
+    "oracle",
+    "hex",
+    "volt"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "auditor-retry",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "auditor",
+   "attempt": 1,
+   "step": 208,
+   "committed": true,
+   "owner": "KS",
+   "result": "loss → energy",
+   "routeId": "47-1-Elixir-retry9",
+   "revision": 471,
+   "eventId": "47-1-Elixir-retry9-471-auditor-retry",
+   "team": [
+    "chronos",
+    "aegis",
+    "hex"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "hex-objection",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "auditor",
+   "attempt": 0,
+   "step": 227,
+   "committed": true,
+   "owner": "KS",
+   "result": "accepted",
+   "routeId": "47-1-Elixir-main",
+   "revision": 490,
+   "eventId": "47-1-Elixir-main-490-hex-objection",
+   "team": [
+    "oracle",
+    "hex",
+    "volt"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "auditor-settled",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "auditorDone",
+   "attempt": 0,
+   "step": 228,
+   "committed": true,
+   "owner": "KS",
+   "result": "nox/Nox-0",
+   "routeId": "47-1-Elixir-main",
+   "revision": 491,
+   "eventId": "47-1-Elixir-main-491-auditor-settled",
+   "team": [
+    "oracle",
+    "hex",
+    "volt"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "return-room2",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "room2",
+   "attempt": 0,
+   "step": 229,
+   "committed": true,
+   "owner": "KS",
+   "result": "auditorDone",
+   "routeId": "47-1-Elixir-return9",
+   "revision": 492,
+   "eventId": "47-1-Elixir-return9-492-return-room2",
+   "team": [
+    "chronos",
+    "ember",
+    "nexus"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "return-room2",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "room2",
+   "attempt": 0,
+   "step": 200,
+   "committed": true,
+   "owner": "KS",
+   "result": "firewallDone",
+   "routeId": "47-1-Elixir-return8",
+   "revision": 463,
+   "eventId": "47-1-Elixir-return8-463-return-room2",
+   "team": [
+    "chronos",
+    "ember",
+    "nexus"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "meeting-settled",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "meetingDone",
+   "attempt": 0,
+   "step": 242,
+   "committed": true,
+   "owner": "KS",
+   "result": "h-B",
+   "routeId": "47-1-Elixir-replay",
+   "revision": 505,
+   "eventId": "47-1-Elixir-replay-505-meeting-settled",
+   "team": [
+    "chronos",
+    "ember",
+    "nexus"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "firewall-open",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "firewallOpening",
+   "attempt": 0,
+   "step": 243,
+   "committed": true,
+   "owner": "KS",
+   "result": "attack",
+   "routeId": "47-1-Elixir-replay",
+   "revision": 506,
+   "eventId": "47-1-Elixir-replay-506-firewall-open",
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  },
+  {
+   "caseId": "replay-settled",
+   "seed": 47,
+   "difficulty": "Pracovný deň",
+   "slot": 1,
+   "phase": "firewallDone",
+   "attempt": 0,
+   "step": 395,
+   "committed": true,
+   "owner": "KS",
+   "result": "v-A",
+   "routeId": "47-1-Elixir-replay",
+   "revision": 658,
+   "eventId": "47-1-Elixir-replay-658-replay-settled",
+   "team": [
+    "aegis",
+    "ember",
+    "elixir"
+   ],
+   "branch": "h-B",
+   "version": "B11.14e"
+  }
+ ],
+ "prep": "Hex vie v knihe obnoviť poškodené záznamy. Na audit musí ísť s tebou. Vyber k nej ďalších dvoch hrdinov. Karta „Zápis do knihy“ má iba na tento súboj úroveň II.",
+ "pages": {
+  "protocol8-attack": "Útočný protokol zosilňuje základný útok. Pri zvláštnom útoku rozhoduje sila v avíze.",
+  "protocol8-shield": "Ochrana pridáva Firewallu štít. Zásah do štítu mu ešte neuberá zdravie.",
+  "protocol8-repair": "Opravu preruší strata 12 bodov zdravia v tomto ťahu. Počíta sa aj horenie na konci ťahu. Inak si Firewall môže obnoviť až 8 bodov.",
+  "variant-8a": "Karanténa zoslabne, ak má pôvodný cieľ aspoň 5 bodov štítu. Presmerovaním sa táto podmienka nezmení.",
+  "stop8": "Oprava sa prerušila. Firewall si neobnovil zdravie.",
+  "variant-8b": "Kým má Firewall štít, Otvorený port môže zasiahnuť aj druhý cieľ.",
+  "phase8": "Firewall začal ťah pod polovicou zdravia. Teraz strieda protokoly. Ani po oprave sa do prvej fázy nevráti.",
+  "variant-8c": "Núdzové vypnutie zoslabne pri strate 12 bodov zdravia v tomto ťahu. Započíta sa aj horenie.",
+  "firstIII": "Zahraná karta má číselný základ II a vetvu B. Účinok vetvy závisí od jej podmienky. Zmeniť ju môžeš iba v kuchynke.",
+  "burn8": "Do poškodenia, ktoré prerušilo opravu, sa započítalo aj horenie.",
+  "inspection9": "Auditor porovná každú schopnosť s poslednými dvoma, aj cez hranicu ťahu. Ráta aj ulti. Opakovanie môže zosilniť tento útok.",
+  "pair9": "Ak obaja oslovení zahrajú bežnú kartu, môže ubudnúť jedno zistenie. Ulti sa ako výpoveď nepočíta.",
+  "report9": "Zistenia zvyšujú silu správy. Po jej zásahu sa ich počet vynuluje, história schopností zostane.",
+  "waive9": "Raz za pokus môže živá Hex pri ukončení ťahu namietať proti prirážke základného útoku. Zruší len prirážku. Bežný koniec ťahu námietku neminie.",
+  "finding9": "Opakovanie schopnosti z posledných dvoch môže pridať zistenie. Dve zhody pri jednom použití sa rátajú iba raz.",
+  "accepted9": "Námietka Hex zrušila prirážku. Základný útok aj história schopností zostali. V tomto pokuse už ďalšiu námietku nemáš."
+ },
+ "read": [
+  {
+   "leg": "main",
+   "id": "12.1a",
+   "kind": "story",
+   "lines": [
+    "Pri bráne visí hasiaci prístroj. Za ňou horí. Medzi bariérami zostáva úzka štrbina.",
+    "Trojica prekĺzne na druhú stranu. Cestu jej zastúpi Firewall Guardian."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "protocol8-attack",
+   "kind": "lesson",
+   "lines": [
+    "Útočný protokol zosilňuje základný útok. Pri zvláštnom útoku rozhoduje sila v avíze."
+   ]
+  },
+  {
+   "leg": "retry8",
+   "id": "protocol8-shield",
+   "kind": "lesson",
+   "lines": [
+    "Ochrana pridáva Firewallu štít. Zásah do štítu mu ešte neuberá zdravie."
+   ]
+  },
+  {
+   "leg": "retry8",
+   "id": "variant-8a",
+   "kind": "lesson",
+   "lines": [
+    "Karanténa zoslabne, ak má pôvodný cieľ aspoň 5 bodov štítu. Presmerovaním sa táto podmienka nezmení."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "protocol8-shield",
+   "kind": "lesson",
+   "lines": [
+    "Ochrana pridáva Firewallu štít. Zásah do štítu mu ešte neuberá zdravie."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "protocol8-repair",
+   "kind": "lesson",
+   "lines": [
+    "Opravu preruší strata 12 bodov zdravia v tomto ťahu. Počíta sa aj horenie na konci ťahu. Inak si Firewall môže obnoviť až 8 bodov."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "stop8",
+   "kind": "lesson",
+   "lines": [
+    "Oprava sa prerušila. Firewall si neobnovil zdravie."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "variant-8b",
+   "kind": "lesson",
+   "lines": [
+    "Kým má Firewall štít, Otvorený port môže zasiahnuť aj druhý cieľ."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "variant-8a",
+   "kind": "lesson",
+   "lines": [
+    "Karanténa zoslabne, ak má pôvodný cieľ aspoň 5 bodov štítu. Presmerovaním sa táto podmienka nezmení."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "phase8",
+   "kind": "lesson",
+   "lines": [
+    "Firewall začal ťah pod polovicou zdravia. Teraz strieda protokoly. Ani po oprave sa do prvej fázy nevráti."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "variant-8c",
+   "kind": "lesson",
+   "lines": [
+    "Núdzové vypnutie zoslabne pri strate 12 bodov zdravia v tomto ťahu. Započíta sa aj horenie."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "firstIII",
+   "kind": "lesson",
+   "lines": [
+    "Zahraná karta má číselný základ II a vetvu B. Účinok vetvy závisí od jej podmienky. Zmeniť ju môžeš iba v kuchynke."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "burn8",
+   "kind": "lesson",
+   "lines": [
+    "Do poškodenia, ktoré prerušilo opravu, sa započítalo aj horenie."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "12.1b",
+   "kind": "story",
+   "lines": [
+    "V poškodenej bráne zostal protokol o porušení pravidla. Pod pečaťou vidno dátum.",
+    "O riadok nižšie je dátum účinnosti. Pravidlo začalo platiť až po tom, čo potvrdili jeho porušenie."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "13a",
+   "kind": "story",
+   "lines": [
+    "Hex otvorí knihu medzi dvoma priehradkami. Na papier dopadne pečiatka.",
+    "Žiadate preskúmanie rozhodnutí Architekta.",
+    "Vašej žiadosti možno vyhovieť.",
+    "Začneme však tvojimi.",
+    "Na zázname sa objavia bezpečnostné dvere.",
+    "Konali ste podľa dostupných údajov. Systém potvrdil bezpečnosť priechodu.",
+    "Môžem tento prípad uzavrieť bez pochybenia.",
+    "Tá stena bola zo skla.",
+    "Stačilo zdvihnúť hlavu.",
+    "Priznávaš teda vlastné zlyhanie?",
+    "Áno.",
+    "Považuješ tohto človeka za spôsobilého opäť rozhodovať o tvojom živote?",
+    "Chcem, aby v tom zázname zostalo, čo urobil.",
+    "A chcem, aby pri ďalších dverách stál práve on.",
+    "Rozsudok je v rozpore s dôkazmi."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "inspection9",
+   "kind": "lesson",
+   "lines": [
+    "Auditor porovná každú schopnosť s poslednými dvoma, aj cez hranicu ťahu. Ráta aj ulti. Opakovanie môže zosilniť tento útok."
+   ]
+  },
+  {
+   "leg": "retry9",
+   "id": "pair9",
+   "kind": "lesson",
+   "lines": [
+    "Ak obaja oslovení zahrajú bežnú kartu, môže ubudnúť jedno zistenie. Ulti sa ako výpoveď nepočíta."
+   ]
+  },
+  {
+   "leg": "retry9",
+   "id": "report9",
+   "kind": "lesson",
+   "lines": [
+    "Zistenia zvyšujú silu správy. Po jej zásahu sa ich počet vynuluje, história schopností zostane."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "pair9",
+   "kind": "lesson",
+   "lines": [
+    "Ak obaja oslovení zahrajú bežnú kartu, môže ubudnúť jedno zistenie. Ulti sa ako výpoveď nepočíta."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "report9",
+   "kind": "lesson",
+   "lines": [
+    "Zistenia zvyšujú silu správy. Po jej zásahu sa ich počet vynuluje, história schopností zostane."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "waive9",
+   "kind": "lesson",
+   "lines": [
+    "Raz za pokus môže živá Hex pri ukončení ťahu namietať proti prirážke základného útoku. Zruší len prirážku. Bežný koniec ťahu námietku neminie."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "accepted9",
+   "kind": "lesson",
+   "lines": [
+    "Námietka Hex zrušila prirážku. Základný útok aj história schopností zostali. V tomto pokuse už ďalšiu námietku nemáš."
+   ]
+  },
+  {
+   "leg": "main",
+   "id": "13b",
+   "kind": "story",
+   "lines": [
+    "Hex obnoví poškodené záznamy. V knihe vyhľadá Architektove rozhodnutia.",
+    "ZAZNAMENANÉ CHYBY – 0",
+    "Takže naozaj nikdy neurobil chybu?",
+    "Hex obráti list. Pod ním je druhý výpis.",
+    "POČET PRESKÚMANÝCH ROZHODNUTÍ – 0",
+    "Nikto nikdy neposudzoval, či sa rozhodol správne.",
+    "Ani on sám.",
+    "Našla som pôvodné nastavenie auditu.",
+    "Prečo sa naňho nevzťahovalo?",
+    "Pretože vzniklo ešte pred ním.",
+    "Keď ho vytvárali, nikoho nenapadlo, že raz bude potrebné kontrolovať aj toho, kto kontroluje ostatných.",
+    "Aj v pravidlách auditu urobili ľudia chybu. Hex odloží oba výpisy osobitne."
+   ]
+  }
+ ]
+}

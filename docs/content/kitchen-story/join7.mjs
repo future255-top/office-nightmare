@@ -7,6 +7,8 @@ export function settle7(path,p,book){
     !wholeTeam(book.rescued,book.present)||book.rescued.join()!==p.rescued.map(x=>x.toLowerCase()).join()||
     !path.ready(p))return null
  const s=structuredClone(book)
+ // KS72 creates optional room fields with undefined. Keep an explicit reset on JSON round trips.
+ if(s.anchor)for(const key of ['heard','mute','changed'])s.anchor[key]??=null
  const replay=p.secondKitchen.events.some(e=>e[0]==='return')&&s.profile.archive.includes('ALL-07')
  if(replay){
   for(const id of ['11b','FREE-'+s.rescued[6],'ALL-07']){

@@ -81,3 +81,4 @@
 - [x] KS80 · Dva výpisy pre budúcu scénu 15
 - [x] KS81 · Návrat a príjemca v rezerve
 - [x] KS82 · Obnova rozčítaného denníka
+- [x] KS83 · Dvadsaťjeden trás a bezpečný návrat
