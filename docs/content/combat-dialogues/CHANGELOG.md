@@ -70,3 +70,4 @@
 - **BD68** Záloha 214 súborov BD67 overená voči GitHubu. B11.14e oddeľuje avízo, žurnál a výsledok. Pôvodná úplná regresia beží oddelene.
 - **BD69** Tri trasy KS72 a MP79 s BD67. Priame hlasy B07 v MP79 zostávajú zavreté, vstup po uložení funguje.
 - **BD70** 45 krátkych replík s oddeleným avízom protokolu a výsledkom zásahu.
+- **BD71** Hranice 11, 12 a 13 bodov, vrátane horenia, smrteľného zásahu a uzamknutia fázy po liečení. Referencia 33 ťahov.

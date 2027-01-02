@@ -70,3 +70,4 @@
 - **BD68** Mapa dôkazov a potvrdené vstupy B08–B09 · 2 / 2 OK.
 - **BD69** Koniec Meetingu a spoločná skúška B07 · 2 / 2 OK.
 - **BD70** Slovník strážcu a päť spôsobov zásahu · 1 / 1 OK.
+- **BD71** Výsledok opravy, zásahu a zmeny fázy · 3 / 3 OK.
