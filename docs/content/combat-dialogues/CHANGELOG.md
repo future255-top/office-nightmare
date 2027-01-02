@@ -44,3 +44,4 @@
 - **BD42** Návod, príklad, 18 povinných a dva voliteľné moduly. Zhodné udalosti na d8b87ad0 a c990a006 pri 1 037 pároch Hydry a Keepera. Bez zlúčenia alebo nasadenia.
 - **BD43** Prehratých 475 príkazov Elixir 47 na troch zmluvách vrátane oboch vetiev po free6. Záloha BD42 ostala mimo repozitára.
 - **BD44** readCommit kontroluje spätné načítanie, predchádzajúci denník a poslednú akciu. Jeden balík pre všetky účinky, bez boja v pamäti rečí.
+- **BD45** Skutočné kroky odlišujú voľbu od odhodenia. Odložená ulti v piatom ťahu zatvorila ponuku, štít pri 3a zmenil cieľ.

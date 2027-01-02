@@ -44,3 +44,4 @@
 - [x] **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility
 - [x] **BD43** Potvrdené vstupy B03 až B06
 - [x] **BD44** Overený prírastok bojového denníka
+- [x] **BD45** Inbox, incident a uzatvorenie odhodenia

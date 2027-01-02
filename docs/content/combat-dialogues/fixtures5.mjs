@@ -10,3 +10,25 @@ export function receipts(run,b){
   source:'commit',confirmed:true,offset:i,before:b.frames[i-1]??null,after,move:i?moves[i-1]:null,
   discoveries:i?[...new Set([...b.start.discoveries,...after.found])]:b.start.discoveries}))
 }
+
+export function prefix(api,d,i){
+ const {start,end}=d
+ if(!i)return start
+ const id=start.phase.replace('Opening','')
+ const log=id+'Log'
+ const state={...start,phase:id,[log]:{v:1,events:end[log].events.slice(0,i)},
+  discoveries:[...new Set([...start.discoveries,...d.frames[i].found])]}
+ const view=api.p['current'+id[0].toUpperCase()+id.slice(1)](state)
+ if(!view||JSON.stringify(view.battle)!==JSON.stringify(d.frames[i].battle))throw Error('wrong prefix')
+ return state
+}
+export function fork(api,d,i){
+ const {p,memory}=api,stage=d.stage
+ let state=prefix(api,d,i)
+ const db=memory(state),name=['Inbox','Dashboard','Query','Sas'][stage-3]
+ return {db,get state(){return state},step(move){
+  const prior=state,next=p['commit'+name](db,state,move)
+  if(next)state=next
+  return {stage,source:'commit',prior,state:next,move}
+ }}
+}
