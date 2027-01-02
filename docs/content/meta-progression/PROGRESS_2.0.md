@@ -76,3 +76,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP70 · Záchrana Nox a karta Volt-3 na Nadčasoch, pád pred aj po uložení free7 na troch zmluvách
 - [x] MP71 · Všetkých 38 ponúk B07 na troch zmluvách, súbeh A a B aj obnova bez dvojitej odmeny
 - [x] MP72 · Výslovný návrat do room2 zo šiestich situácií, starý náhľad, prerušenie a zmena obťažnosti
+- [x] MP73 · Automatická obnova III-B, náhradná ponuka bez Chronosa a tri obsadené sloty po B07
