@@ -86,3 +86,4 @@
 - [x] MP75 · Štyri rozsahy prenosu MP52, MP66 a B07, kontrola vetvy, poradia kariet a neúplných záznamov
 - [x] MP76 · Dve karty a blokovaná migrácia pripravené, náhrada B07 overená, skutočný IndexedDB zostáva otvorený
 - [x] MP77 · 90 dvojíc s rovnakým výsledkom, jedno opätovné použitie overenej projekcie podľa revízie
+- [x] MP78 · 10 000 porúch B07, 100 sporov o odmenu a reálna remíza s odrazom Aegis na Nadčasoch
