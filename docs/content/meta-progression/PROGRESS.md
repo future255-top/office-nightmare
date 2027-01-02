@@ -93,3 +93,7 @@ SHA MP79 sedí. Kontrola 781 vstupov a 30 potvrdení free71 prešla. Pri zmieša
 ## MP81 · Spoločné okno BD67 a KS72 s obnovením ALL-07
 
 Prešli 2 skúšky vrátane obnovy druhej vety, dvoch vetiev doručenia jednej repliky, ručnej aj obnovenej voľby. Samostatný check-slot-story na presnom B11.14e prešiel.
+
+## MP82 · Odvodenie kapitoly po siedmej záchrane a vstup do Firewallu
+
+Jeden zápis B08 a spoločný preklad fáz vrátane B09. Vstup bez prezradenia ruky prešiel. Home Office a Nadčasy zhodné s priamym Path v 26 a 59 bodoch.

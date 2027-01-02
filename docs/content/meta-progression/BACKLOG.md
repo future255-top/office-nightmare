@@ -98,3 +98,7 @@ Prebieha samostatný run6. Zosúladiť voliteľné BD a KS s hostiteľom.
 ## MP81 · Spoločné okno BD67 a KS72 s obnovením ALL-07
 
 Za meetingDone ponechať KS72 a BD67 ticho. Po strate potvrdenia môže prevzatá veta ostať nevypočutá.
+
+## MP82 · Odvodenie kapitoly po siedmej záchrane a vstup do Firewallu
+
+Dokončiť samostatnú kontrolu dlhej trasy, protokolov a odmien.
