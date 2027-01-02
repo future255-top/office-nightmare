@@ -63,3 +63,4 @@
 - [x] **BD61** Vecná a suchá odpoveď druhého rečníka
 - [x] **BD62** Rytmus a pamäť počutých viet
 - [x] **BD63** Jeden vlastník okna s KS60
+- [x] **BD64** Obnova B07 a potvrdenia MP66
