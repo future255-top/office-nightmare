@@ -46,3 +46,4 @@
 - KS45 · Rozpočet celej kampane vrátane voliteľného čítania BD29 a MP37. Nasleduje KS46.
 - KS46 · Slovenské názvy a ochrana voliteľných odhalení. Nasleduje KS47.
 - KS47 · Záverečná regresia a odovzdanie KS34 až KS47. Pripravené na prevzatie.
+- KS48 · Zdroje B01–B06 a potvrdený vstup kampane. Nasleduje KS49.
