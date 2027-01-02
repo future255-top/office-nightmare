@@ -61,3 +61,4 @@
 - **BD59** Rečník podľa bežných kariet, príjemca podľa útoku. Vyradený hrdina bez účasti, nulový zásah pri plnom štíte a koniec horením.
 - **BD60** Hranica štítu a strop tlaku, oba smery dvojice, plošná strata. Skutočná kombinácia 10 posunula stav zo 77 na 75 HP pred avízom.
 - **BD61** Dvadsať hlasových variantov. Všetkých 30 pozícií na dvoch trasách, s kontrolou identity, vyradenia a nedostupnej záchrany.
+- **BD62** Dve identity kampane, tri kontrolované opakovania, rýchla prehra a dlhá partia 70003. Meranie významu, textu a odstupov bez zásahu do hry.
