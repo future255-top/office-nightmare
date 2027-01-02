@@ -1,6 +1,6 @@
 // The only durable writer is the root CAS. Path sees private scratch keys.
 import {check,count,cards} from './catalog.mjs'
-import {clone,slotOK,keys,validateState} from './campaign.mjs'
+import {clone,fresh,slotOK,keys,validateState} from './campaign.mjs'
 import {checkpoint,duplicate} from './autosave.mjs'
 import {opening4,pathOf} from './opening4.mjs'
 import {digest} from './transfer.mjs'
@@ -40,7 +40,7 @@ export function projection({P,Progress,Opening,Room,Dashboard,Query,Sas},p){
  const book=room?.book??win?.book??(chapter===3?Opening.openingProgress(p).book:
    chapter===4?Room.readRoom(Dashboard.beforeDashboard(p)).book:
    chapter===5?P.dashboardVictory(Query.beforeQuery(p)).book:P.queryVictory(Sas.beforeSas(p)).book)
- const health={},owned={},equipped={}
+ const health=fresh('projection',p.difficulty,p.route.map(h=>h.toLowerCase())).health,owned={},equipped={}
  const name=boss.toLowerCase()
  for(const [i,id] of Opening.poolIds(p).entries()){
    const t=f?.battle.heroes.team.find(h=>h.id===id)
@@ -77,7 +77,32 @@ export function ledger5(deps,extra={}){
    for(const k of Object.keys(fields))check(k==='health'?Object.entries(fields.health).every(([h,v])=>same(s.health[h],v)):same(s[k],fields[k]),'PROJECTION')
    return p
  }
- async function step(db,cmd,action){
+ const previews=new WeakMap()
+ async function preview(db,slot){
+   check(slotOK(slot))
+   const root=await db.read(),s=root.slots[slot-1]?.current
+   if(!s?.path5)return null
+   const p=restore(s),store=scratch(P,p)
+   const plan=P.previewKitchenReturn(store)
+   if(!plan)return null
+   const ticket={slot,run:s.run,expected:root.revision,plan}
+   previews.set(ticket,{store,db,original:JSON.stringify(ticket),snapshot:JSON.stringify(p)})
+   return ticket
+ }
+ async function confirm(db,cmd,ticket,confirmed){
+   const proof=previews.get(ticket)
+   check(proof&&proof.db===db&&proof.original===JSON.stringify(ticket),'INVALID_PREVIEW')
+   previews.delete(ticket)
+   check(cmd.slot===ticket.slot&&cmd.expected===ticket.expected&&cmd.run===ticket.run,'FOREIGN_PREVIEW')
+   if(confirmed===false){
+     P.confirmKitchenReturn(proof.store,ticket.plan,false)
+     return {cancelled:true}
+   }
+   check(confirmed===true,'CONFIRM')
+   return write(db,cmd,['kitchenReturn'],{...proof,plan:ticket.plan})
+ }
+ const step=(db,cmd,action)=>write(db,cmd,action,null)
+ async function write(db,cmd,action,proof){
    cmd=clone(cmd)
    action=clone(action)
    const root=await db.read()
@@ -100,9 +125,12 @@ export function ledger5(deps,extra={}){
      delete s.study
    }
    const x=s.path5
-   const q=decision(P,p,action)
+   if(proof)check(JSON.stringify(p)===proof.snapshot,'STALE')
+   const next=proof?P.confirmKitchenReturn(proof.store,proof.plan,true):decision(P,p,action)
+   check(next,'PATH_REJECTED')
+   const q=JSON.parse(JSON.stringify(next))
    const fields=projection(deps,q)
-   Object.assign(fields.health,Object.fromEntries(Object.entries(s.health).filter(([id])=>!fields.health[id])))
+
    Object.assign(s,fields)
    x.path=q
    x.check=digest(JSON.stringify(q))
@@ -132,5 +160,5 @@ export function ledger5(deps,extra={}){
    await db.cas(revision,root)
    return {revision:root.revision,duplicate:false,phase:q.phase,award:award?claim:null}
  }
- return {step,codecs,restore}
+ return {step,codecs,restore,preview,confirm}
 }

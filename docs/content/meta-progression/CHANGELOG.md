@@ -62,3 +62,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP56 · Dashboard, nezávislé kryštály, výbava a jeden potvrdený nárok B04
 - [x] MP57 · Query, DISTINCT na piatom pokuse, ROLLBACK, odložená karta a nárok B05
 - [x] MP58 · Nositeľ makra a 6a v SAS, obnova zo zálohy a druhá kuchynka s 84 tímami
+- [x] MP59 · Jednorazový potvrdený návrat s kontrolou slotu, strát, revízie a neskorého príkazu
