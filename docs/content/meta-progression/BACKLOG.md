@@ -138,3 +138,7 @@ Overiť samostatne skutočný IndexedDB a fyzické zariadenie. Skúšobný pôvo
 ## MP91 · Riadené prerušenia a súbeh nad rovnakou revíziou
 
 MP92 zmeria aj náklady na model a kontrolu prenosu oddelene od úložiska.
+
+## MP92 · Oddelené meranie modelu a úložiska po troch výhrach
+
+P1 pred aktiváciou zmerať prvé overenie a blokovanie hlavného vlákna na zariadení. Nikdy nevypínať validáciu kvôli rýchlosti.

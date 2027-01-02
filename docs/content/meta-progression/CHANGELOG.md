@@ -133,3 +133,7 @@ Samostatná skúška IndexedDB a pamäťová simulácia. Pamäťová skúška pr
 ## MP91 · Riadené prerušenia a súbeh nad rovnakou revíziou
 
 Riadené prerušenia a súbeh nad rovnakou revíziou. Seed 7072027. V pamäti prešlo 50 porúch cez rozhranie príkazov a 9 950 nad pripraveným koreňom. Každá z 100 dvojíc mala jediného víťaza. Stav po prerušení zodpovedal celému starému alebo novému zápisu.
+
+## MP92 · Oddelené meranie modelu a úložiska po troch výhrach
+
+Oddelené meranie modelu a úložiska po troch výhrach. Meranie má 20 vzoriek na fázu a oddelený párový import B07. Prvé overenie B09 cez unpack trvalo v jednej vzorke 33,79 s. Kontrola rovnako dlhého obsahu, revízie, slotu a chyby čítania prešla.
