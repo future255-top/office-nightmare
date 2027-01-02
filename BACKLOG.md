@@ -487,7 +487,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.15a** [Tretia kuchynka](docs/B11_KITCHEN.md), výbava, zmena špecializácií a zachovanie bonusu pre rezervu.
 - [x] **B11.16a** [KPI a Aurora](docs/B11_KPI.md), štyri ciele, šesť podôb útoku, dočasná II a ručné Svetlo pravdy.
 - [x] **B11.16b** [KPI Devourer](docs/B11_KPI.md) vrátane prehry, odmeny, návratu a obnovy.
-- [ ] **B11.17a** Pripraviť vstup do jedenásteho boja s Archivárom, výber voľnej trojice a kontrolu pravidiel pečatí.
+- [x] **B11.17a** [Voľný výber po KPI a rozdanie pre Archivára](docs/B11_ARCHIVIST.md).
+- [ ] **B11.17b** Pečate, odmena, dve fázy a útoky Archivára v porovnaní s D5.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

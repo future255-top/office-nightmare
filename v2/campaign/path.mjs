@@ -591,3 +591,11 @@ export function commitKpi(storage,p,move,onDegraded){
 export function commitKpiReward(storage,p,choice,onDegraded){
  return commitDecision(storage,p,choice,proposeKpiReward,onDegraded)
 }
+
+import {archivistPlan as archivePlan,previewArchivist as archivePreview} from './archivist-prep.mjs'
+export function archivistPlan(p){
+ return p?.phase==='kpiDone'&&ready(p)?archivePlan(p):null
+}
+export function previewArchivist(p,team,changes={}){
+ return p?.phase==='kpiDone'&&ready(p)?archivePreview(p,team,changes):null
+}

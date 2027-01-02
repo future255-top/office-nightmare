@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.17a · Voľba zostavy po KPI
+
+[Príprava na Archivára](docs/B11_ARCHIVIST.md) zachováva odmeny aj vyradenie padlých. Pri 360 otvoreniach sedí rozdanie D5. Prešlo 17 testov. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1117a-3e13340f`.
+
 ## 2027-01-02 · B11.16b · Uloženie desiateho súboja a návrat do tretej kuchynky
 
 [KPI s Aurorou](docs/B11_KPI.md) má ručnú schopnosť, pomoc po prehre, uloženie, siedmy výber a návrat do tretej kuchynky. Na troch zmluvách prešiel celý postup po desiatu výhru s náhradami rozhraní prehliadača aj skúška obnovy v nových procesoch po použití Svetla pravdy a po odmene. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1116b-985594e4`.
