@@ -110,3 +110,7 @@ Vstupy draw7 sú príkazy z osobitnej trasy Aegis, Volt a Nox. Tempo boja posúd
 ## MP84 · Doklad stage8 a jediná náhrada pri zmene tímu
 
 Použiť iba P.firewallRewards a po automatickej obnove nezobrazovať nový výber.
+
+## MP85 · Vstup s Hex vo všetkých troch pozíciách
+
+Pri B09 čítať dočasné hodnoty iba z rámca boja a oprávnenosť z auditorPlan.

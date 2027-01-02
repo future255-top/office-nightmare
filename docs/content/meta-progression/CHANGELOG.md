@@ -105,3 +105,7 @@ Obnova protokolov a skutočnej remízy Firewallu. Prešli 4 testy B08. Výpadky 
 ## MP84 · Doklad stage8 a jediná náhrada pri zmene tímu
 
 Doklad stage8 a jediná náhrada pri zmene tímu. Prešli oba testy všetkých ponúk zo vzorky prize80 vrátane súbehu III-A a III-B, straty odpovede, ďalšej výhry a výmeny zostavy.
+
+## MP85 · Vstup s Hex vo všetkých troch pozíciách
+
+Vstup s Hex vo všetkých troch pozíciách. Odmietnutý tím bez Hex. Prešli tri polohy a osobitná výhra B08 s vyradenou Hex po 47 príkazoch. Pri návrate má Hex 15 HP, dočasná II zostala mimo trvalej knihy.
