@@ -1,4 +1,6 @@
-import {atFirewall,beforeFirewall,proposeFirewall,validFirewall,extendsFirewall,firewallLoadout} from './firewall-opening.mjs'
+import {atFirewall,beforeFirewall,proposeFirewall} from './firewall-opening.mjs'
+import {validFirewall,extendsFirewall,firewallInventory,firewallReturn,proposeFirewallMove,proposeFirewallReward} from './firewall-path.mjs'
+export {currentFirewall,firewallInventory,firewallRetryOptions,firewallRewards,firewallVictory,firewallClaim} from './firewall-path.mjs'
 export {firewallTeams,previewFirewall,firewallEntry} from './firewall-opening.mjs'
 import {validMeeting,extendsMeeting,meetingReturn,meetingInventory,proposeMeetingMove,proposeMeetingReward} from './meeting-path.mjs'
 export {currentMeeting,meetingVictory,meetingRewards,meetingInventory,meetingClaim,meetingRetryOptions} from './meeting-path.mjs'
@@ -33,7 +35,7 @@ import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 const returnCount=p=>firstReturns(p)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -72,7 +74,7 @@ function valid(p){
  try{
   const seventh=beforeFirewall(p),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(p)
+   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(p,seventh)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -226,6 +228,7 @@ export function readSave(storage){
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
     (safe.phase===copy.phase&&((safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
+      (safe.firewallLog?.events.length??0)>(copy.firewallLog?.events.length??0)||
       (safe.meetingLog?.events.length??0)>(copy.meetingLog?.events.length??0)||
       (safe.sasLog?.events.length??0)>(copy.sasLog?.events.length??0)||
       (safe.queryLog?.events.length??0)>(copy.queryLog?.events.length??0)||
@@ -249,7 +252,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -321,14 +324,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
 }
 export function equipment(p,i){
  if(atMeeting(p)||atFirewall(p)){
-  const hero=poolIds(p)[i],base=beforeFirewall(p)
-  let owned=meetingInventory(base,hero)
-  if(atFirewall(p)){
-   const {team,changes}=p.firewallChoice
-   const inactive=firewallLoadout(base,team,changes).inactive
-   if(inactive[hero])owned=owned.map(c=>({...c,active:c.key!==inactive[hero]}))
-  }
-  return owned.filter(c=>c.active)
+  const read=atFirewall(p)?firewallInventory:meetingInventory
+  return read(p,poolIds(p)[i]).filter(c=>c.active)
   .map(({key,tier,branch})=>tier==='III'?{key,rank:3,branch}:{key,rank:tier==='II'?2:1})
  }
  if(atDashboard(p)||atQuery(p)||atSas(p)||p.phase==='room2'){
@@ -457,11 +454,11 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
-const returnPlan=p=>atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
+const returnPlan=p=>atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old))return null
+ if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old))return null
  const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
@@ -511,4 +508,11 @@ export function commitMeetingReward(storage,p,choice,onDegraded){
 
 export function confirmFirewall(storage,p,team,changes={},onDegraded){
  return commitDecision(storage,p,{team,changes},proposeFirewall,onDegraded)
+}
+
+export function commitFirewall(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeFirewallMove,onDegraded)
+}
+export function commitFirewallReward(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,proposeFirewallReward,onDegraded)
 }

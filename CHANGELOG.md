@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · B11.13c · Uloženie ôsmeho boja, odmena a návrat
+
+[Firewall Guardian](docs/B11_FIREWALL.md) · Prešlo 272 regresných a 4 cielené skúšky vrátane opravenej skúšky Home Office. Kontrola s náhradami závislostí prehliadača a načítanie v samostatných procesoch Node prešli na všetkých troch zmluvách. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1113c-ec163ffe`.
+
 ## 2027-01-02 · B11.13b · Tri protokoly a päť útokov
 
 [Firewall Guardian](docs/B11_FIREWALL.md) · Prešlo 17 kontrol pravidiel a jedna samostatná skúška špecializácií. Na Pracovnom dni sa zhodlo 336 porovnaní s D5, z toho 231 výhier automatickej stratégie. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1113b-a6ce0a76`.

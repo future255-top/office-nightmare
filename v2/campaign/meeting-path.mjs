@@ -1,11 +1,13 @@
 import {atMeeting,beforeMeeting,meetingAttempt} from './meeting-opening.mjs'
-import {kitchenState,kitchenTeams,rewardIdentity} from './second-kitchen.mjs'
+import {kitchenState,kitchenTeams} from './second-kitchen.mjs'
 import {gear} from './first-kitchen.mjs'
 import {poolIds,routeIds,rescueHealth} from './opening-rewards.mjs'
-import {inventory,recordVictory,confirmUpgrade,rewardChoices} from './progression.mjs'
+import {inventory,recordVictory,rewardChoices} from './progression.mjs'
 import {attemptLog,readEvents,extendsLog} from './attempt-log.mjs'
 import {recoverParty} from '../live/opening-recovery.mjs'
 import {replayMeeting} from '../live/meeting-rules.mjs'
+
+import {masteryClaim} from './mastery-claim.mjs'
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const paid=p=>p.phase==='meetingDone'
@@ -48,23 +50,9 @@ function victory(base,frame){
  const won=recordVictory(kitchenState(base).book,7,team,routeIds(base),base.run.seed)
  return {...won,team,inactive,hero,pool:recovery.pool,down:recovery.down.map(i=>ids[i])}
 }
-const previous=p=>p.secondKitchen.events.findLast(e=>e[0]==='return'&&e[1])?.[1].choice??null
-const claimFor=({key,tier,branch})=>tier==='III'?{kind:tier,key,branch}:{kind:tier,key}
-function restored(p,book){
- const old=previous(p)
- return old&&rewardChoices(book).some(c=>same(rewardIdentity(c),old))?old:null
-}
+const {previous,claimFor,settle,restored,offered}=masteryClaim(7,4)
 function resolveVictory(p,base,frame){
- const win=victory(base,frame),auto=restored(p,win.book)
- if(!paid(p)){
-  if(auto)throw Error('Chýba obnovená odmena')
-  return win
- }
- const claim=p.claims[4]
- const choice=rewardIdentity({key:claim.key,tier:claim.kind,branch:claim.branch})
- if(p.claims.length!==5||!same(claimFor(choice),claim)||auto&&!same(choice,auto))
-  throw Error('Neplatná siedma odmena')
- return {...win,choice,book:confirmUpgrade(win.book,choice)}
+ return settle(p,victory(base,frame),paid(p))
 }
 export function meetingVictory(p){
  if(!atMeeting(p)||!settled(p))return null
@@ -90,7 +78,7 @@ function apply(p,choice){
  return {...p,phase:'meetingDone',claims:[...p.claims,claimFor(choice)]}
 }
 export function proposeMeetingReward(p,choice){
- if(!choice||!meetingRewards(p).some(o=>same(o,choice)||same(rewardIdentity(o),choice)))return null
+ if(!offered(meetingRewards(p),choice))return null
  return apply(p,choice)
 }
 export function proposeMeetingMove(p,move){

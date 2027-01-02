@@ -17,6 +17,7 @@ const {dashboardLines}=await import(new URL('v2/campaign/dashboard-lines.mjs',ro
 const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
 const {sasLines}=await import(new URL('v2/campaign/sas-lines.mjs',root))
 const {meetingLines}=await import(new URL('v2/campaign/meeting-lines.mjs',root))
+const {firewallLines}=await import(new URL('v2/campaign/firewall-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
  const room=p.commitKitchen(db,won,['enter'])
@@ -71,14 +72,28 @@ for(let i=0;i<3;i++){
   assert.ok(seventh,JSON.stringify(move))
  }
  assert.equal(seventh.phase,'free7')
- const offer=p.meetingRewards(seventh).find(c=>c.branch==='B')
+ const offer=p.meetingRewards(seventh).find(c=>c.branch==='B'&&(i!==1||c.key==='h'))
  const final=p.commitMeetingReward(separate,seventh,offer)
  assert.equal(final.phase,'meetingDone')
  assert.equal(final.pool.length,10)
  assert.equal(p.meetingVictory(p.readSave(separate)).choice.branch,'B')
+ const eighth=memory(final),fw=firewallLines[i]
+ let current=p.confirmFirewall(eighth,final,fw.team)
+ assert.equal(current.phase,'firewallOpening')
+ for(const move of fw.line){
+  current=p.commitFirewall(eighth,current,move)
+  assert.ok(current,JSON.stringify(move))
+ }
+ assert.equal(current.phase,'prize8')
+ const end=p.commitFirewallReward(eighth,current,p.firewallRewards(current)[0])
+ assert.equal(end.phase,'firewallDone')
+ assert.equal(p.firewallVictory(p.readSave(eighth)).book.stage,8)
+ const preview=p.previewKitchenReturn(eighth)
+ assert.deepEqual(preview.lost.victories,[7,8])
+ assert.equal(p.confirmKitchenReturn(eighth,preview,true).phase,'room2')
  assert.equal(p.confirmKitchenReturn(separate,p.previewKitchenReturn(separate),true).phase,'room2')
  assert.deepEqual(p.previewKitchenReturn(db).lost.victories,[4,5,6])
  assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign settled Meeting Puppeteer, specialized and returned to both kitchens independently on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled Firewall Guardian, specialized and returned to both kitchens independently on 3 contracts with platform substitutes',...intercepted)

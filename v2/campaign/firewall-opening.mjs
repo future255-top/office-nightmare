@@ -5,11 +5,16 @@ import {partyOptions} from '../../docs/simulations/b3-parties.mjs'
 import {encounterDeal} from './encounter-deal.mjs'
 import {firewallHP,firewallFirst} from '../live/firewall-rules.mjs'
 
-export const atFirewall=p=>p?.phase==='firewallOpening'
+export const atFirewall=p=>['firewallOpening','firewall','prize8','firewallDone'].includes(p?.phase)
 export function beforeFirewall(p){
  if(!atFirewall(p))return p
- const {firewallChoice,...base}=p
- return {...base,phase:'meetingDone'}
+ const {firewallChoice,firewallLog,...base}=p
+ base.phase='meetingDone'
+ if(['prize8','firewallDone'].includes(p.phase)){
+  if(p.phase==='firewallDone')base.claims=p.claims.slice(0,5)
+  base.pool=meetingVictory(base).pool
+ }
+ return base
 }
 export function firewallHealth(p,win){
  return Object.fromEntries(poolIds(p).map((id,i)=>[id,{hp:p.pool[i].hp,
@@ -54,13 +59,4 @@ export function firewallEntry(p){
   const {battle,announcement}=firewallAttempt(base,gear)
   return {battle,announcement}
  }catch{return null}
-}
-
-export function validFirewall(p){
- if(!atFirewall(p))return p.firewallChoice===undefined&&p.firewallLog===undefined
- return !!firewallEntry(p)
-}
-export function extendsFirewall(old,p){
- if(!atFirewall(old))return !atFirewall(p)||old.phase==='meetingDone'&&p.phase==='firewallOpening'
- return atFirewall(p)&&JSON.stringify(old.firewallChoice)===JSON.stringify(p.firewallChoice)
 }

@@ -58,13 +58,16 @@ function read(p){
    const next=gear(book,available,choice.inactive,value,changes,p.discoveries)
    if(same(next.team,choice.team)&&same(next.inactive,choice.inactive))throw Error('Nezmenená zostava')
    choice=next
-  }else if(kind==='return'&&event.length===2){
-   if(value===null)continue
-   if(!value?.choice||!same(value,{team:value.team,choice:rewardIdentity(value.choice)}))
-    throw Error('Neplatný záznam odmeny')
-   const won=recordVictory(book,7,value.team,routeIds(p),p.run.seed)
-   // Verify the discarded victory without adding its upgrade to this visit.
-   confirmUpgrade(won.book,value.choice)
+  }else if(kind==='return'&&[2,3].includes(event.length)){
+   // Check both discarded rewards in order, without mutating this visit.
+   if(event.length===2&&value===null)continue
+   let prior=book
+   for(const [i,grant] of event.slice(1).entries()){
+    if(!grant?.choice||!same(grant,{team:grant.team,choice:rewardIdentity(grant.choice)}))
+     throw Error('Neplatný záznam odmeny')
+    const won=recordVictory(prior,7+i,grant.team,routeIds(p),p.run.seed)
+    prior=confirmUpgrade(won.book,grant.choice)
+   }
   }else throw Error('Neplatná voľba v druhej kuchynke')
  }
  return {...d,...choice,book,roster:poolIds(p),unlocked:win.unlocked}
