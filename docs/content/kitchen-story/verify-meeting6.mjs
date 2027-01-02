@@ -132,3 +132,32 @@ test('KS65 · defeat, revised team and retry, draw boundary',()=>{
  assert.deepEqual(y.event.team,team)
  assert.ok(!c.book.pending.some(t=>t.id==='11a'))
 })
+import {wholeTeam,firstSign} from './meeting6.mjs'
+import {cast} from './room.mjs'
+import {route as order} from './rescues.mjs'
+function model(first){
+ const rescued=order(first)
+ const event={phase:'free7',from:'meeting',turn:0,outcome:'win',rescued,present:cast}
+ const x={event,p:{pool:cast,rescued,route:rescued}}
+ const book=Object.assign(journal('example'),{phase:'free7',present:cast,rescued})
+ meetingStory(book,x,{meetingVictory:()=>({hero:rescued[6]})})
+ return book
+}
+test('KS66 · each rescue has one first sign. Objection belongs to Chronos',()=>{
+ const films=new Set()
+ for(const hero of cast.slice(3)){
+  const s=model(hero),[vote,last]=s.pending
+  assert.equal(vote.id,'11b')
+  assert.match(vote.lines[1].text,/Chronos/)
+  assert.equal(last.film,hero==='nox'?'Z06':'Z07')
+  assert.equal(last.lines[1].speaker,s.rescued[6])
+  for(const [n,id] of s.rescued.entries()){
+   assert.ok(!s.rescued.slice(0,n).includes(id))
+   films.add(firstSign(id).film)
+   assert.equal(firstSign(id).lines.at(-1).speaker,id)
+  }
+  assert.equal(s.present.length,10)
+ }
+ assert.equal(films.size,7)
+ assert.equal(firstSign('chronos'),null)
+})

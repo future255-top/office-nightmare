@@ -40,7 +40,7 @@ export function project(api,last,x,channels={}){
   s.lastTeam=e.team
  }
  storyAt(s,x)
- if(e.stage===7)meetingStory(s,x)
+ if(e.stage===7)meetingStory(s,x,api.path)
  enterRoom(s,x,api.path)
  const busy=!!(channels.emotion||channels.notice||channels.reward||channels.speaking||channels.spokenLesson)
  const guide=e.turn&&x.frame?guides[e.stage]?.(x.frame):null

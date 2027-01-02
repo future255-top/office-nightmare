@@ -64,3 +64,4 @@
 - [x] KS63 · Jediný vstup 11a pre všetky trojice
 - [x] KS64 · Hlasy, obrana a poradie rečníkov
 - [x] KS65 · Prehra a nový pokus bez opakovania úvodu
+- [x] KS66 · Desiaty hlas a posledné väzenie

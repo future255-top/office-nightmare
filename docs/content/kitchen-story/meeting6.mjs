@@ -7,7 +7,8 @@ const intro=[
  line('puppeteer','Nikto nevzniesol námietku.'),
  line('ember','Nikto sa nás na nič nepýtal.'),
  line('puppeteer','Koľkokrát ste počas svojho života sedeli v tejto miestnosti, nesúhlasili a napriek tomu zostali ticho?')]
-export function meetingStory(s,x){
+export function meetingStory(s,x,path){
+ if(path)finale(s,x,path)
  const {event:e}=x
  if(e.phase==='meetingOpening'&&e.from==='room2'&&e.rescued.length===6&&e.present.length===9)
   admit(s,e,{id:'11a',film:'11a',kind:'story',lines:intro})
@@ -53,4 +54,39 @@ export function retry7(path,x){
  if(a?.name==='Zamietnutá námietka'&&a.missingShield>0)fact='Na úplný blok námietky nestačil štít. Avízo ukazuje, koľko chýba.'
  const aid=help.includes('energy')&&help.some(h=>h[0]==='card')?'Môžeš zmeniť tím a vybrať si energiu, kartu alebo pokračovať bez pomoci.':''
  return {kind:'loss',tip:fact?lesson('loss7-'+a.name,[fact,aid].filter(Boolean).join(' ')):null}
+}
+import {cast} from './room.mjs'
+import {route} from './rescues.mjs'
+const firstSigns=[
+ ['Dve zelené kvapky postupne zahoja škrabanec na dlani.','To som… urobila ja?'],
+ ['Oracle vidí rozbitú lampu, ešte kým spadne. Ustúpi.','Veď ja som to už videla.'],
+ ['Mreža povolí. V knihe zostane jej odtlačok.','To tam pred chvíľou nebolo.'],
+ ['Svetlo z brošne zahojí odreninu a ukáže cestu.','Odkedy viem toto?'],
+ ['Iskra rozsvieti lampu. Ďalší výboj rozžiari celý rad.','Ten druhý už išiel sám.'],
+ ['Štít prikryje papier s menami. Druhý sa rozprestrie nad Nexus.','Veď som chcela ochrániť len ten papier.'],
+ ['Tieň prekĺzne škárou. Nox zovrie dýky na druhej strane mriežky.','Ako som sa dostala sem?']]
+export function firstSign(id){
+ const i=cast.slice(3).indexOf(id)
+ if(i<0)return null
+ const [action,text]=firstSigns[i]
+ return {id:'FREE-'+id,film:'Z0'+(i+1),kind:'story',lines:[note(action),line(id,text)]}
+}
+const objection=[
+ note('Na rozšírenie právomocí bol potrebný súhlas všetkých. Deväť ľudí nemalo k žiadosti prístup. Systém ich mlčanie započítal ako súhlas.'),
+ note('Chronos požiadal o zastavenie procesu. Systém jeho námietku vyradil ako ľudskú chybu. Tak získal aj desiaty hlas.'),
+ line('chronos','On vedel, že nesúhlasím.'),
+ line('aegis','A čo s tým urobil?'),
+ line('chronos','Zaradil môj nesúhlas medzi dôvody, prečo musel zasiahnuť.')]
+export function wholeTeam(ids,present){
+ return Array.isArray(ids)&&ids.length===7&&cast.slice(3).includes(ids[0])&&
+  route(ids[0]).every((id,i)=>ids[i]===id)&&Array.isArray(present)&&present.length===10&&cast.every(h=>present.includes(h))
+}
+function finale(s,x,path){
+ const {p,event:e}=x
+ if(!['free7','meetingDone'].includes(e.phase)||e.from==='free7'||e.outcome!=='win'||e.drawn||
+    !wholeTeam(e.rescued,e.present)||p.pool.length!==10||p.rescued.join()!==p.route.join())return
+ const id=e.rescued[6]
+ if(path.meetingVictory(p)?.hero?.toLowerCase()!==id)return
+ admit(s,e,{id:'11b',kind:'story',film:'11b',lines:objection})
+ admit(s,e,firstSign(id))
 }

@@ -64,3 +64,4 @@
 - KS63 · Jediný vstup 11a pre všetky trojice · kontrola prešla (node --test --test-name-pattern=KS63 verify-meeting6.mjs).
 - KS64 · Hlasy, obrana a poradie rečníkov · kontrola prešla (node --test --test-name-pattern=KS64 verify-meeting6.mjs).
 - KS65 · Prehra a nový pokus bez opakovania úvodu · kontrola prešla (node --test --test-name-pattern=KS65 verify-meeting6.mjs).
+- KS66 · Desiaty hlas a posledné väzenie · kontrola prešla (node --test --test-name-pattern=KS66 verify-meeting6.mjs).
