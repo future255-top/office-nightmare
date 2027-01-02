@@ -63,3 +63,4 @@
 - KS62 · Kontrola tímu, odloženej karty, minima obťažnosti a neúspešného potvrdenia.
 - KS63 · Text pri chýbajúcom médiu a priechod pri vypnutej výučbe.
 - KS64 · Päť krátkych rád a hesiel podľa avíza vrátane overenia oboch poradí 7a a 7b na troch zmluvách.
+- KS65 · Rada len k viditeľnému zásahu. Zmena tímu a pomoc bez liečenia. Remíza je modelová.

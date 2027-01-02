@@ -38,3 +38,19 @@ export function meetingAdvice(f){
 export function manual(s){
  return Object.values(pages).filter(([id])=>s.observed7?.includes(id)).map(([id,short,more])=>({id,short,more}))
 }
+// Observe only the confirmed last exchange. A missing vote need not be the cause of defeat.
+export function retry7(path,x){
+ const {event:e,p,frame:f}=x
+ if(e.back)return {kind:'return'}
+ if(e.drawn)return {kind:'draw'}
+ if(p.meetingLog?.events.at(-1)?.[0]==='retry')return {kind:'retry',team:e.team.slice(),attempt:e.attempt}
+ if(e.phase!=='meeting'||e.outcome!=='loss')return null
+ const help=path.meetingRetryOptions(p,e.team)?.help
+ if(!help)return null
+ const a=f.last?.result?.strike
+ let fact=''
+ if(a?.name==='Tichý súhlas'&&a.needed>0)fact='Pri poslednom hlasovaní chýbal hlas. Každý rečník sa počíta len raz.'
+ if(a?.name==='Zamietnutá námietka'&&a.missingShield>0)fact='Na úplný blok námietky nestačil štít. Avízo ukazuje, koľko chýba.'
+ const aid=help.includes('energy')&&help.some(h=>h[0]==='card')?'Môžeš zmeniť tím a vybrať si energiu, kartu alebo pokračovať bez pomoci.':''
+ return {kind:'loss',tip:fact?lesson('loss7-'+a.name,[fact,aid].filter(Boolean).join(' ')):null}
+}

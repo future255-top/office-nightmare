@@ -104,3 +104,31 @@ test('KS64 · announcements and actual order, three contract scales',()=>{
   }
  }
 })
+import {retry7} from './meeting6.mjs'
+function clear(c){
+ for(let i=0;nextText(c.book);i++){
+  assert.ok(i<60)
+  c.book=respond(c.book,nextText(c.book).status==='available'?'offer':'next')
+ }
+}
+test('KS65 · defeat, revised team and retry, draw boundary',()=>{
+ const c=initial()
+ let x=move(c,'confirmMeeting')
+ for(let n=0;n<30&&x.event.outcome==='active';n++){
+  clear(c)
+  x=move(c,'commitMeeting',['end'])
+ }
+ assert.equal(c.book.retry7,'loss')
+ assert.doesNotMatch(JSON.stringify(c.book.pending),/zdrav|lieč/iu)
+ assert.equal(retry7(p,{...x,frame:{}}).tip,null)
+ assert.equal(retry7(p,{...x,event:{...x.event,drawn:true}}).kind,'draw')
+ const team=meetingLines[1].team
+ assert.notDeepEqual(team,x.event.team)
+ assert.equal(move(c,'commitMeeting',['retry',team,{},'hp']),null)
+ clear(c)
+ const y=move(c,'commitMeeting',['retry',team,{},'energy'])
+ assert.equal(y.event.attempt,1)
+ assert.equal(c.book.retry7,'retry')
+ assert.deepEqual(y.event.team,team)
+ assert.ok(!c.book.pending.some(t=>t.id==='11a'))
+})

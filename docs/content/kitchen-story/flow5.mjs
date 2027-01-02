@@ -1,4 +1,4 @@
-import {meetingStory,meetingAdvice} from './meeting6.mjs'
+import {meetingStory,meetingAdvice,retry7} from './meeting6.mjs'
 import {begin,admit,nextText,respond} from './journal5.mjs'
 import {storyAt} from './story5.mjs'
 import {enterRoom} from './room5.mjs'
@@ -49,7 +49,15 @@ export function project(api,last,x,channels={}){
  if(e.stage>=3)s.pending=s.pending.filter(t=>t.kind!=='lesson'||t.id===guide?.tip?.id)
  if(e.drawn||e.outcome==='loss'||channels.spokenLesson||busy)s.pending=s.pending.filter(t=>t.kind!=='lesson')
  if(channels.spokenLesson)s.used=s.window
- if(e.outcome==='loss'&&!busy&&s.mode!=='off'){
+ if(e.stage===7||e.back){
+  const r=retry7(api.path,x)
+  s.retry7=r?.kind??null
+  if(r?.tip&&!busy&&s.mode!=='off'){
+   s.window+='/loss'
+   admit(s,e,r.tip)
+  }
+ }
+ if(e.stage!==7&&e.outcome==='loss'&&!busy&&s.mode!=='off'){
   const choices=e.stage<=2?api.path.retryChoices(x.p):api.path[['','','','retryOptions','dashboardRetryOptions','queryRetryOptions','sasRetryOptions','meetingRetryOptions'][e.stage]](x.p)
   if(choices?.length)admit(s,e,lesson('retry','Pri ďalšom pokuse si môžeš zvoliť pomoc alebo pokračovať bez nej. Obťažnosť zostáva rovnaká.'))
  }
