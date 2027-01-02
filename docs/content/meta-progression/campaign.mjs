@@ -2,6 +2,13 @@ import {mandatory,check,heroes,cards,card,teamOK,unique,difficulties,count,bosse
 import {createProfile,commit} from './profile.mjs'
 import {token,versions} from './contracts.mjs'
 
+// Key insertion order differs between B11.6a and B11.11a. Array order is significant.
+export function samePath(a,b){
+ if(a===b)return true
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
+ const keys=Object.keys(a)
+ return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&samePath(a[k],b[k]))
+}
 export const clone=structuredClone
 export const object=x=>!!x&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype
 export function keys(x,names){

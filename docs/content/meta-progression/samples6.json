@@ -1,0 +1,5 @@
+[
+  {"generation":"MP52","key":"inboxOpening0","phase":"inboxOpening","seed":47,"claims":[1,2]},
+  {"generation":"MP66","key":"room20","phase":"room2","seed":47,"claims":[1,2,4,5]},
+  {"generation":"MP75","key":"meetingDone0","phase":"meetingDone","seed":47,"claims":[1,2,4,5,7],"reward":{"key":"a","tier":"III","branch":"A"}}
+]

@@ -72,7 +72,8 @@ export function ledger5(deps,extra={}){
    keys(origin.start,['difficulty','first','seed','previous'])
    if(origin.start.previous!==null)keys(origin.start.previous,['campaignNo','discoveries'])
    check(Array.isArray(origin.log)&&origin.log.length<=4096&&log.length&&Array.isArray(receipts))
-   const key=JSON.stringify([origin,log,path,receipts,s.claims])
+   // The saved path must still match a verified replay, even on a cache hit.
+   const key=JSON.stringify([origin,log,receipts,s.claims])
    if(!verified.has(key)){
      let p=legacy.begin(origin.start)
      for(const a of origin.log)p=legacy.transition(p,a).next
@@ -104,8 +105,9 @@ export function ledger5(deps,extra={}){
      check(receipts.slice(at+1).every(r=>r.kind==='dialogue'),'MISSING_TAIL')
      check(samePath(JSON.parse(JSON.stringify(p)),path)&&same(paid,s.claims),'HISTORY')
      if(verified.size>=4)verified.delete(verified.keys().next().value)
-     verified.set(key,true)
+     verified.set(key,JSON.parse(JSON.stringify(p)))
    }
+   check(samePath(verified.get(key),path),'HISTORY')
    restore(s)
    return true
  }
@@ -128,7 +130,7 @@ export function ledger5(deps,extra={}){
    if(!s.path5)return ready(P,pathOf(s))
    const p=ready(P,current(s))
    const fields=projection(deps,p)
-   for(const k of Object.keys(fields))check(k==='health'?Object.entries(fields.health).every(([h,v])=>same(s.health[h],v)):same(s[k],fields[k]),'PROJECTION')
+   for(const k of Object.keys(fields))check(samePath(s[k],fields[k]),'PROJECTION')
    return p
  }
  const previews=new WeakMap()

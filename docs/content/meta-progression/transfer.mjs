@@ -1,6 +1,6 @@
 import {check,difficulties,count,unique} from './catalog.mjs'
 import {versions} from './contracts.mjs'
-import {keys,validateState,slotOK,clone} from './campaign.mjs'
+import {samePath,keys,validateState,slotOK,clone} from './campaign.mjs'
 import {commit,exportProfile,reconcile} from './profile.mjs'
 import {receipt} from './autosave.mjs'
 export const limitBytes=8*1024*1024
@@ -134,7 +134,7 @@ export function unpack(current,text,codecs={}){
      }
      if(old.receipts.length===value.receipts.length){
        for(const field of ['current','opening','previous','kitchen','updated'])
-         check(JSON.stringify(old[field])===JSON.stringify(value[field]),'CONFLICT')
+         check(samePath(old[field],value[field]),'CONFLICT')
        check(old.offset+old.pending.length===value.offset+value.pending.length,'QUEUE_CONFLICT')
      }
      check(s.playedMs>=old.current.playedMs,'CLOCK_ROLLBACK')

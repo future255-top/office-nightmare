@@ -1,18 +1,12 @@
 // Pure adapter. Inject pinned game modules. No production storage or RNG.
-import {fresh,keys,clone,object,v21Check} from './campaign.mjs'
+import {samePath,fresh,keys,clone,object,v21Check} from './campaign.mjs'
 import {cards,check,count} from './catalog.mjs'
 import {delivery} from './delivery.mjs'
 import {submit} from './autosave.mjs'
 import {digest} from './transfer.mjs'
 const json=x=>JSON.parse(JSON.stringify(x))
 const equal=(x,y)=>JSON.stringify(x)===JSON.stringify(y)
-// Key insertion order differs between B11.6a and B11.11a. Array order is significant.
-export function samePath(a,b){
- if(a===b)return true
- if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
- const keys=Object.keys(a)
- return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&samePath(a[k],b[k]))
-}
+export {samePath} from './campaign.mjs'
 const lower=a=>a.map(x=>x.toLowerCase())
 const active=p=>['hydra','keeper'].includes(p.phase)
 const idFor=key=>cards.find(c=>c.key===key).id
