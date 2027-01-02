@@ -1,5 +1,7 @@
-import {atAuditor,beforeAuditor,proposeAuditor,validAuditor,extendsAuditor,auditorInventory,auditorReturn} from './auditor-opening.mjs'
-export {auditorEntry,auditorInventory} from './auditor-opening.mjs'
+import {atAuditor,beforeAuditor,proposeAuditor} from './auditor-opening.mjs'
+export {auditorEntry} from './auditor-opening.mjs'
+import {validAuditor,extendsAuditor,auditorInventory,auditorReturn,proposeAuditorMove} from './auditor-path.mjs'
+export {auditorInventory,currentAuditor,auditorRetryOptions,auditorVictory} from './auditor-path.mjs'
 import {mandatory,auditorPlan as planAudit,previewAuditor as previewAudit} from './auditor-prep.mjs'
 import {atFirewall,beforeFirewall,proposeFirewall} from './firewall-opening.mjs'
 import {validFirewall,extendsFirewall,firewallInventory,firewallReturn,proposeFirewallMove,proposeFirewallReward} from './firewall-path.mjs'
@@ -38,7 +40,7 @@ import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 const returnCount=p=>firstReturns(p)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -231,6 +233,7 @@ export function readSave(storage){
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
     (safe.phase===copy.phase&&((safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
+      (safe.auditorLog?.events.length??0)>(copy.auditorLog?.events.length??0)||
       (safe.firewallLog?.events.length??0)>(copy.firewallLog?.events.length??0)||
       (safe.meetingLog?.events.length??0)>(copy.meetingLog?.events.length??0)||
       (safe.sasLog?.events.length??0)>(copy.sasLog?.events.length??0)||
@@ -255,7 +258,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -536,4 +539,8 @@ export function previewAuditor(p,team,changes={}){
 
 export function confirmAuditor(storage,p,team,changes={},onDegraded){
  return commitDecision(storage,p,{team,changes},proposeAuditor,onDegraded)
+}
+
+export function commitAuditor(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeAuditorMove,onDegraded)
 }

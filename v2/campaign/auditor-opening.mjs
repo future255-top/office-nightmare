@@ -1,15 +1,16 @@
 import {auditorLoadout,previewAuditor} from './auditor-prep.mjs'
-import {firewallVictory,firewallReturn} from './firewall-path.mjs'
+import {firewallVictory} from './firewall-path.mjs'
 import {poolIds} from './opening-rewards.mjs'
-import {inventory} from './progression.mjs'
 import {encounterDeal} from './encounter-deal.mjs'
 import {auditorHP,auditorFirst} from '../live/auditor-rules.mjs'
 
-export const atAuditor=p=>p?.phase==='auditorOpening'
+export const atAuditor=p=>['auditorOpening','auditor','auditorDone'].includes(p?.phase)
 export function beforeAuditor(p){
  if(!atAuditor(p))return p
- const {auditorChoice,...base}=p
- return {...base,phase:'firewallDone'}
+ const {auditorChoice,auditorLog,...base}=p
+ base.phase='firewallDone'
+ if(p.phase==='auditorDone')base.pool=firewallVictory(base).pool
+ return base
 }
 export function proposeAuditor(p,{team,changes}){
  const gear=previewAuditor(p,team,changes)
@@ -31,7 +32,7 @@ export function auditorAttempt(base,gear,attempt=0,choice='none'){
  return {...auditorFirst({...state,actions:[],previousHero:null},base.difficulty,seed),seed,aid}
 }
 export function auditorEntry(p){
- if(!atAuditor(p)||p.auditorLog!==undefined)return null
+ if(p?.phase!=='auditorOpening'||p.auditorLog!==undefined)return null
  try{
   const c=p.auditorChoice,base=beforeAuditor(p)
   if(Object.keys(c).length!==2||c.changes===undefined)return null
@@ -40,24 +41,4 @@ export function auditorEntry(p){
   const {battle,announcement}=auditorAttempt(base,choice)
   return {battle,announcement,choice}
  }catch{return null}
-}
-export function validAuditor(p){
- return atAuditor(p)?!!auditorEntry(p):p.auditorChoice===undefined&&p.auditorLog===undefined
-}
-export function extendsAuditor(old,p){
- if(!atAuditor(old))return !atAuditor(p)||old.phase==='firewallDone'
- return atAuditor(p)&&JSON.stringify(old.auditorChoice)===JSON.stringify(p.auditorChoice)
-}
-export function auditorInventory(p,hero){
- const gear=auditorEntry(p)?.choice
- if(!gear||!poolIds(p).includes(hero))return []
- return inventory(firewallVictory(beforeAuditor(p)).book,hero,gear.inactive)
-  .map(c=>c.key===gear.temporaryKey?{...c,tier:'II',temporary:true}:c)
-}
-export function auditorReturn(p){
- const plan=firewallReturn(beforeAuditor(p)),{battle,choice}=auditorEntry(p)
- plan.preview.from=p.phase
- Object.assign(plan.preview.lost,{team:choice.team,inactive:choice.inactive,
-  turn:1,attempt:0,won:false,health:battle.heroes.team.map(t=>({id:t.id,hp:t.hp}))})
- return plan
 }

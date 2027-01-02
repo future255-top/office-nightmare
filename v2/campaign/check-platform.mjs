@@ -18,6 +18,7 @@ const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
 const {sasLines}=await import(new URL('v2/campaign/sas-lines.mjs',root))
 const {meetingLines}=await import(new URL('v2/campaign/meeting-lines.mjs',root))
 const {firewallLines}=await import(new URL('v2/campaign/firewall-lines.mjs',root))
+const {auditorLines}=await import(new URL('v2/campaign/auditor-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
  const room=p.commitKitchen(db,won,['enter'])
@@ -88,6 +89,15 @@ for(let i=0;i<3;i++){
  const end=p.commitFirewallReward(eighth,current,p.firewallRewards(current)[0])
  assert.equal(end.phase,'firewallDone')
  assert.equal(p.firewallVictory(p.readSave(eighth)).book.stage,8)
+ const audit=memory(end),a=auditorLines[i]
+ let ninth=p.confirmAuditor(audit,end,a.team)
+ for(const move of a.line){
+  ninth=p.commitAuditor(audit,ninth,move)
+  assert.ok(ninth,JSON.stringify(move))
+ }
+ assert.equal(ninth.phase,'auditorDone')
+ assert.equal(p.auditorVictory(p.readSave(audit)).book.stage,9)
+ assert.equal(p.confirmKitchenReturn(audit,p.previewKitchenReturn(audit),true).phase,'room2')
  const preview=p.previewKitchenReturn(eighth)
  assert.deepEqual(preview.lost.victories,[7,8])
  assert.equal(p.confirmKitchenReturn(eighth,preview,true).phase,'room2')
@@ -96,4 +106,4 @@ for(let i=0;i<3;i++){
  assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign settled Firewall Guardian, specialized and returned to both kitchens independently on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled Grand Auditor, specialized and returned to both kitchens independently on 3 contracts with platform substitutes',...intercepted)

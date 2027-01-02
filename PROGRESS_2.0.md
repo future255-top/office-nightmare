@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.14d · Deviata výhra, pomoc a vylepšenie pre rezervu
+
+[Grand Auditor](docs/B11_AUDITOR.md) má uloženie, opakovanie a vyhodnotenie výhry. Prešli štyri cielené skúšky na obnovených trasách aj tri úplné prechody s náhradami prehliadača. Stav auditorDone sa obnovil aj po reštarte procesu. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114d-cc6e3b92`.
+
 ## 2027-01-02 · B11.14c · Päť útokov a ručná námietka Hex
 
 [Grand Auditor](docs/B11_AUDITOR.md) prešiel 84 porovnaniami s D5, 148 opakovaniami bojov a 39 regresiami staršieho modelu. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114c-8b6408ae`.
