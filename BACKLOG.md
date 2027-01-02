@@ -469,7 +469,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.11a** Druhá kuchynka po SAS, liečenie deviatich hrdinov, zmluva, výbava a voľba ďalšej zostavy. [Overenie](docs/B11_KITCHEN.md)
 - [x] **B11.12a** Vstup z druhej kuchynky. [Overenie](docs/B11_MEETING.md)
 - [x] **B11.12b** Hlasovanie, poradie rečníkov a dve obmeny útokov. [Overenie](docs/B11_MEETING.md)
-- [ ] **B11.12c** Pripojiť ukladanie, opakovanie, siedmu záchranu, špecializáciu a návrat do druhej kuchynky.
+- [x] **B11.12c** Siedma záchrana, špecializácie a návrat do druhej kuchynky. [Overenie](docs/B11_MEETING.md)
+- [ ] **B11.13a** Pripraviť vstup do ôsmeho boja s Firewall Guardianom vrátane výbavy so špecializáciami.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

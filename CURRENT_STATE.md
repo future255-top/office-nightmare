@@ -1,14 +1,14 @@
 # Office Nightmares · Aktuálny stav
 
-## 1. 1. 2027 · Vetva `v2-3d`
+## 2. 1. 2027 · Vetva `v2-3d`
 
 **Posledná hrateľná verzia** je [súkromná 21.0](docs/PWA_V21.md) z [8A.2](https://github.com/future255-top/office-nightmare/commit/6297b61626fb090c7675cff431c49808d0b7bfbe). Dva súboje, dve záchrany, dve odmeny. Z desiatich profilov majú bojové dáta Chronos, Aegis, Ember a Elixir. V tejto verzii idú pri Novej hre oba prológy za sebou. Ďalších šesť sád je v návrhu.
 
 **Schválené na vývoj** je [Q0 → B1–B8 → B8.5 → B9–B10 → potvrdenie mechaník → voľba štýlu → Q1–Q14](ROADMAP_2.0.md). Vo vývojovej vetve sú dokončené [Q0.1](docs/AUDIT_21.md#kontrola-opravy-q01), [Q0.2](docs/AUDIT_21.md#kontrola-q02), [Q0.3](docs/AUDIT_21.md#kontrola-q03), [B1.1–B1.2](docs/BALANS_2.0.md#b11--pracovný-katalóg-hrdinov) a [B2.1–B2.3](docs/AUDIT_21.md#kontrola-b23). V simulátore sú dokončené [schopnosti](docs/BALANS_2.0.md#b31) aj [zostavy B3](docs/BALANS_2.0.md#b32). [B4.1 a B4.2](#stav-po-b4) sú overené v simulátore. [B5](#stav-po-b5) je prevzatý. [B7.1](docs/AUDIT_21.md#b71f--opakovanie-keepera) pokrýva oba súboje v21 vrátane opakovania Keepera. [B8 na Hydre](#b8-na-hydre), [dávky D1 až D3](docs/AUDIT_21.md#prevzatie-dávok-b8) a [B8.2b · využitie kariet a ulti](docs/AUDIT_21.md#prevzatie-b82b) sú prevzaté. [B6](#stav-po-b6) je prevzatý. [B8.2c · načasovanie ulti na Hydre](docs/AUDIT_21.md#prevzatie-b82c) je prevzaté. Súkromná 21.0 tieto zmeny neobsahuje. Plán zahŕňa prvý prológ iba raz pred menu, nový Medzičas, merania obťažnosti kampane a nové filmové spracovanie. Tieto zmeny ešte čakajú na realizáciu.
 
-**Vývojové jadro B11.9c** na vetve `v2-3d` umožňuje prejsť od Hydry cez Keepera, Inbox Overlorda, prvú kuchynku a [Dashboard Colossa](docs/B11_DASHBOARD.md) po [výhru nad Query Architectom a potvrdenú odmenu](docs/B11_QUERY.md). Má päť záchran, osem dostupných hrdinov, štyri výbery vylepšenia a [návrat do kuchynky](docs/B11_KITCHEN.md) po potvrdení. Overené automatickými testami. Prepojenie troch slotov s aktuálnym jadrom, mobilné overenie a nasadenie zostávajú otvorené.
+**Vývojové jadro B11.12c** na vetve `v2-3d` umožňuje prejsť od Hydry cez SAS Necromancera a druhú kuchynku až po [Meeting Puppeteera](docs/B11_MEETING.md). Po siedmej záchrane je dostupných všetkých desať hrdinov. Piaty výber vylepšenia po prvýkrát ponúka aj špecializáciu A alebo B pre karty na úrovni II. Automatické kontroly pokrývajú aj potvrdený návrat do poslednej kuchynky. Prepojenie troch slotov s aktuálnym jadrom, mobilné overenie a nasadenie zostávajú otvorené.
 
-**Ďalší postup** je v [backlogu](BACKLOG.md). Ďalší boj v poradí je SAS Necromancer. [Rozhodnutia o hrateľnosti](docs/simulations/b8-campaign/DISKUSIA.md) a výsledky simulátora treba odlišovať od postupne zapracovaných mechaník v klientovi.
+**Ďalší postup** je v [backlogu](BACKLOG.md). Ôsmym bossom je Firewall Guardian. [Rozhodnutia o hrateľnosti](docs/simulations/b8-campaign/DISKUSIA.md) a výsledky simulátora treba odlišovať od postupne zapracovaných mechaník v klientovi.
 
 **Q1.0 · čaká sa na schválenie realizácie.** [Bojisko V8](docs/BOJISKO_V8.md) má schválený polygonálny smer 2.5D. Po B10 predložiť plán prototypov Hydry a Keepera a počkať na súhlas. Panel kariet a detail zostávajú otvorené.
 

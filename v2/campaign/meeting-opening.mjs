@@ -3,9 +3,20 @@ import {encounterDeal} from './encounter-deal.mjs'
 import {meeting} from '../../docs/simulations/b4/meeting.mjs'
 import {meetingFirst} from '../live/meeting-rules.mjs'
 
-export const atMeeting=p=>p?.phase==='meetingOpening'
+import {poolIds,rescueHealth} from './opening-rewards.mjs'
+import {recruit} from '../../docs/simulations/k29-injury.mjs'
+
+export const atMeeting=p=>['meetingOpening','meeting','free7','meetingDone'].includes(p?.phase)
 export function beforeMeeting(p){
- return atMeeting(p)?{...p,phase:'room2'}:p
+ if(!atMeeting(p))return p
+ const {meetingLog,...base}=p
+ base.phase='room2'
+ if(['free7','meetingDone'].includes(p.phase)){
+  base.rescued=p.rescued.slice(0,6)
+  base.pool=poolIds(base).map(id=>recruit(rescueHealth(id)))
+  if(p.phase==='meetingDone')base.claims=p.claims.slice(0,4)
+ }
+ return base
 }
 export function meetingAttempt(base,gear,attempt=0,choice='none'){
  const {state,seed,aid}=encounterDeal(base,gear,{stage:7,maximum:meeting.maxHp,attempt,choice})
@@ -14,19 +25,11 @@ export function meetingAttempt(base,gear,attempt=0,choice='none'){
  return {...meetingFirst(state,base.difficulty,seed),seed,aid}
 }
 export function meetingEntry(p){
- if(!atMeeting(p)||p.meetingLog!==undefined)return null
+ if(p?.phase!=='meetingOpening'||p.meetingLog!==undefined)return null
  try{
   const base=beforeMeeting(p),gear=kitchenState(base)
   if(!gear||gear.difficulty!==base.difficulty||gear.lowest!==base.lowest)return null
   const {battle,announcement}=meetingAttempt(base,gear)
   return {battle,announcement}
  }catch{return null}
-}
-export function validMeeting(p){
- return p.meetingLog===undefined&&(!atMeeting(p)||!!meetingEntry(p))
-}
-export function extendsMeeting(old,p){
- if(!atMeeting(old))return !atMeeting(p)||old.phase==='room2'&&
-  JSON.stringify(old.secondKitchen)===JSON.stringify(p.secondKitchen)
- return atMeeting(p)&&JSON.stringify(old.secondKitchen)===JSON.stringify(p.secondKitchen)
 }

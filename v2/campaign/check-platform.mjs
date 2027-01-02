@@ -16,6 +16,7 @@ const {thirdWin,memory}=await import(new URL('v2/campaign/inbox-fixtures.mjs',ro
 const {dashboardLines}=await import(new URL('v2/campaign/dashboard-lines.mjs',root))
 const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
 const {sasLines}=await import(new URL('v2/campaign/sas-lines.mjs',root))
+const {meetingLines}=await import(new URL('v2/campaign/meeting-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
  const room=p.commitKitchen(db,won,['enter'])
@@ -61,8 +62,23 @@ for(let i=0;i<3;i++){
  assert.equal(p.kitchenTeams(second).length,84)
  assert.equal(p.kitchenState(p.readSave(separate)).visit,2)
  assert.equal(p.previewKitchenReturn(separate),null)
+ const meeting=meetingLines[i]
+ const chosen=p.commitKitchen(separate,second,['team',meeting.team,{}])
+ let seventh=p.confirmMeeting(separate,chosen)
+ assert.equal(seventh.phase,'meetingOpening')
+ for(const move of meeting.line){
+  seventh=p.commitMeeting(separate,seventh,move)
+  assert.ok(seventh,JSON.stringify(move))
+ }
+ assert.equal(seventh.phase,'free7')
+ const offer=p.meetingRewards(seventh).find(c=>c.branch==='B')
+ const final=p.commitMeetingReward(separate,seventh,offer)
+ assert.equal(final.phase,'meetingDone')
+ assert.equal(final.pool.length,10)
+ assert.equal(p.meetingVictory(p.readSave(separate)).choice.branch,'B')
+ assert.equal(p.confirmKitchenReturn(separate,p.previewKitchenReturn(separate),true).phase,'room2')
  assert.deepEqual(p.previewKitchenReturn(db).lost.victories,[4,5,6])
  assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign settled SAS Necromancer, entered kitchen 2 and separately returned to kitchen 1 on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled Meeting Puppeteer, specialized and returned to both kitchens independently on 3 contracts with platform substitutes',...intercepted)

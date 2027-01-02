@@ -1,0 +1,34 @@
+// Campaign 47 with Elixir first, via the SAS fixture and kitchen 2.
+export const meetingLines=[
+ {team:["chronos","elixir","nexus"],line:[
+  ["x"],["Nexus-2"],["l",1],["r"],["t",0],["end"],
+  ["!0"],["Nexus-1"],["end"],
+  ["a"],["x"],["Nexus-2"],["l",0],["end"],
+  ["u"],["Nexus-0",0],["t",0],["end"],
+  ["a"],["x"],["Nexus-2"],["l",0],["end"],
+  ["u"],["a"],["Nexus-0",0],["r"],["t",1],["end"],
+  ["x"],["Nexus-2"],["Nexus-0",1],["end"],
+  ["u"],["t",0],["a"],["r"],["Nexus-1"],["end"],
+  ["a"]
+ ]},
+ {team:["chronos","ember","nexus"],line:[
+  ["Nexus-2"],["p"],["w"],["r"],["h"],["end"],
+  ["u"],["Nexus-0",0],["a"],["end"],
+  ["!0"],["Nexus-2"],["Nexus-0",0],["p"],["end"],
+  ["u"],["a"],["Nexus-1"],["end"],
+  ["Nexus-0",2],["p"],["r"],["Nexus-2"],["h"],["end"],
+  ["u"],["a"],["Nexus-0",0],["end"],
+  ["Nexus-2"],["w"],["Nexus-0",2],["p"],["h"],["end"],
+  ["Nexus-2"],["w"],["Nexus-0",1],["Nexus-1"],["end"],
+  ["Nexus-2"]
+ ]},
+ {team:["chronos","volt","nexus"],line:[
+  ["Volt-1"],["Nexus-2"],["Volt-0"],["Volt-2",2],["end"],
+  ["a"],["!1"],["Nexus-0",0],["Volt-2",0],["end"],
+  ["Volt-1"],["Volt-0"],["Nexus-2"],["Nexus-0",0],["end"],
+  ["Volt-2",1],["a"],["u"],["r"],["Nexus-1"],["end"],
+  ["Nexus-0",2],["Volt-1"],["r"],["Volt-0"],["Nexus-2"],["end"],
+  ["Nexus-1"],["u"],["end"],
+  ["Volt-1"],["Volt-0"]
+ ]}
+]

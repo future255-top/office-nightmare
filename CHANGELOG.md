@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · B11.12c · Siedma záchrana, špecializácie a návrat do druhej kuchynky
+
+[Meeting Puppeteer](docs/B11_MEETING.md) · Prešlo 247 testov kampane a pravidiel aj 4 nové testy postupu. Samostatná kontrola s náhradami závislostí prehliadača prešla na všetkých troch obťažnostiach. Telefón a reálny prehliadač zostávajú na overenie. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1112c-37345472`.
+
 ## 2027-01-02 · B11.12b · Hlasovanie, poradie rečníkov a dve obmeny útokov
 
 [Meeting Puppeteer](docs/B11_MEETING.md) · Zhodných 336 porovnaní s D5 na Pracovnom dni vrátane zdravia, útokov, presmerovaní, výsledku a prehratia príkazov. Priemerná automatická stratégia na jedinej trase 47 vyhrala 80, 64 a 38 z 84 súbojov podľa zmluvy. Nejde o úspešnosť ľudí. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1112b-5fdab1a3`.

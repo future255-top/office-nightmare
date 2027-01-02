@@ -1,4 +1,6 @@
-import {atMeeting,beforeMeeting,validMeeting,extendsMeeting} from './meeting-opening.mjs'
+import {validMeeting,extendsMeeting,meetingReturn,meetingInventory,proposeMeetingMove,proposeMeetingReward} from './meeting-path.mjs'
+export {currentMeeting,meetingVictory,meetingRewards,meetingInventory,meetingClaim,meetingRetryOptions} from './meeting-path.mjs'
+import {atMeeting,beforeMeeting} from './meeting-opening.mjs'
 export {meetingEntry} from './meeting-opening.mjs'
 import {validSas,extendsSas,proposeSasMove,sasInventory,sasReturn} from './sas-path.mjs'
 export {sasInventory,sasVictory,currentSas,sasRetryOptions} from './sas-path.mjs'
@@ -11,7 +13,7 @@ export {queryTeams,previewQuery,queryEntry} from './query-opening.mjs'
 import {kitchenReturn,atDashboard,beforeDashboard,validDashboardPath,extendsDashboard,proposeDashboard,proposeDashboardReward,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardClaim,currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
-import {returnCount,validKitchen,extendsKitchen,visited} from './first-kitchen.mjs'
+import {returnCount as firstReturns,validKitchen,extendsKitchen,visited} from './first-kitchen.mjs'
 import {validSecond,extendsSecond,beforeSecond,proposeKitchen,roomInventory} from './second-kitchen.mjs'
 export {kitchenTeams,kitchenState,previewKitchen} from './second-kitchen.mjs'
 import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from './inbox-path.mjs'
@@ -28,7 +30,8 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening']
+const returnCount=p=>firstReturns(p)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -221,6 +224,7 @@ export function readSave(storage){
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
     (safe.phase===copy.phase&&((safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
+      (safe.meetingLog?.events.length??0)>(copy.meetingLog?.events.length??0)||
       (safe.sasLog?.events.length??0)>(copy.sasLog?.events.length??0)||
       (safe.queryLog?.events.length??0)>(copy.queryLog?.events.length??0)||
       (safe.dashboardLog?.events.length??0)>(copy.dashboardLog?.events.length??0)||
@@ -243,7 +247,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -310,7 +314,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atMeeting(p))p=beforeMeeting(p)
+ if(atMeeting(p))return meetingInventory(p,poolIds(p)[i]).filter(c=>c.active)
+  .map(({key,tier,branch})=>tier==='III'?{key,rank:3,branch}:{key,rank:tier==='II'?2:1})
  if(atDashboard(p)||atQuery(p)||atSas(p)||p.phase==='room2'){
   const read=p.phase==='room2'?roomInventory:atSas(p)?sasInventory:atQuery(p)?queryInventory:dashboardInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
@@ -437,11 +442,11 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
-const returnPlan=p=>atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
+const returnPlan=p=>atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old))return null
+ if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old))return null
  const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
@@ -480,4 +485,11 @@ export function commitSas(storage,p,move,onDegraded){
 // Use only the configuration already saved in kitchen 2.
 export function confirmMeeting(storage,p,onDegraded){
  return commitDecision(storage,p,null,old=>old.phase==='room2'?go(old,'meetingOpening'):null,onDegraded)
+}
+
+export function commitMeeting(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeMeetingMove,onDegraded)
+}
+export function commitMeetingReward(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,proposeMeetingReward,onDegraded)
 }

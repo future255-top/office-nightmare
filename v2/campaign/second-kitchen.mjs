@@ -2,7 +2,7 @@ import {changeDifficulty} from '../live/contracts.mjs'
 import {partyOptions} from '../../docs/simulations/b3-parties.mjs'
 import {recruit} from '../../docs/simulations/k29-injury.mjs'
 import {poolIds,routeIds,rescueHealth} from './opening-rewards.mjs'
-import {inventory} from './progression.mjs'
+import {inventory,recordVictory,confirmUpgrade} from './progression.mjs'
 import {sasVictory} from './sas-path.mjs'
 import {gear,kitchenState as firstState,kitchenTeams as firstTeams,
  previewKitchen as previewFirst,proposeKitchen as proposeFirst} from './first-kitchen.mjs'
@@ -42,6 +42,9 @@ export function beforeSecond(p){
  const old=previous(p)
  return {...old,pool:result(old).pool}
 }
+export function rewardIdentity({key,tier,branch}){
+ return tier==='III'?{key,tier,branch}:{key,tier}
+}
 function read(p){
  const old=previous(p),win=result(old),available=kitchenTeams(p)
  const {book}=win
@@ -55,6 +58,13 @@ function read(p){
    const next=gear(book,available,choice.inactive,value,changes,p.discoveries)
    if(same(next.team,choice.team)&&same(next.inactive,choice.inactive))throw Error('Nezmenená zostava')
    choice=next
+  }else if(kind==='return'&&event.length===2){
+   if(value===null)continue
+   if(!value?.choice||!same(value,{team:value.team,choice:rewardIdentity(value.choice)}))
+    throw Error('Neplatný záznam odmeny')
+   const won=recordVictory(book,7,value.team,routeIds(p),p.run.seed)
+   // Verify the discarded victory without adding its upgrade to this visit.
+   confirmUpgrade(won.book,value.choice)
   }else throw Error('Neplatná voľba v druhej kuchynke')
  }
  return {...d,...choice,book,roster:poolIds(p),unlocked:win.unlocked}
@@ -75,7 +85,7 @@ export function roomInventory(p,hero){
  return state?.roster.includes(hero)?inventory(state.book,hero,state.inactive):[]
 }
 export function proposeKitchen(p,move){
- if(!Array.isArray(move))return null
+ if(!Array.isArray(move)||move[0]==='return')return null
  if(p.phase==='free6'&&same(move,['enter'])){
   return {...p,phase:'room2',pool:heal(p),secondKitchen:{visit:2,events:[]}}
  }
