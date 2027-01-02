@@ -57,3 +57,4 @@
 - [x] KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07
 - [x] KS57 · Šestnásť reakcií kolegov a voľba ticha
 - [x] KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+
+- [x] KS59 · Návrat, profil MP52, obnova textu a dvojica tipov

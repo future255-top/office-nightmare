@@ -25,9 +25,10 @@ export function project(api,last,x,channels={}){
  if(!x)return last
  const e=x.event,s=begin(last,x.seq,e)
  if(s===last)return last
+ s.present=e.present;s.rescued=e.rescued
  if(last.phase==='room'&&e.phase==='dashboardOpening'){
-  const {done,known,room,heard,mute,changed}=last
-  s.anchor=structuredClone({done,known,room,heard,mute,changed,pending:[]})
+  const {done,known,room,heard,mute,changed,losses}=last
+  s.anchor=structuredClone({done,known,room,heard,mute,changed,losses,pending:[]})
  }
  if(e.visit===2)delete s.anchor
  if(e.back)s.lastTeam=e.team
