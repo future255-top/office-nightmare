@@ -94,3 +94,7 @@
 ## MP80 · Mapa príkazov B11.14e a pôvodné meranie
 
 Prebieha samostatný run6. Zosúladiť voliteľné BD a KS s hostiteľom.
+
+## MP81 · Spoločné okno BD67 a KS72 s obnovením ALL-07
+
+Za meetingDone ponechať KS72 a BD67 ticho. Po strate potvrdenia môže prevzatá veta ostať nevypočutá.

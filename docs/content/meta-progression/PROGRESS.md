@@ -89,3 +89,7 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 ## MP80 · Mapa príkazov B11.14e a pôvodné meranie
 
 SHA MP79 sedí. Kontrola 781 vstupov a 30 potvrdení free71 prešla. Pri zmiešanej verzii bez BD reprodukovaný chýbajúci kurzor 05a.
+
+## MP81 · Spoločné okno BD67 a KS72 s obnovením ALL-07
+
+Prešli 2 skúšky vrátane obnovy druhej vety, dvoch vetiev doručenia jednej repliky, ručnej aj obnovenej voľby. Samostatný check-slot-story na presnom B11.14e prešiel.
