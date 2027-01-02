@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · B11.13a · Výber tímu a prenos špecializácie
+
+[Firewall Guardian](docs/B11_FIREWALL.md) · Prešlo 11 testov. Na trase 47 bolo dostupných 120, 84 a 120 trojíc podľa zmluvy, z toho 100 so špecializovanou kartou. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1113a-f795b2ee`.
+
 ## 2027-01-02 · B11.12c · Siedma záchrana, špecializácie a návrat do druhej kuchynky
 
 [Meeting Puppeteer](docs/B11_MEETING.md) · Prešlo 247 testov kampane a pravidiel aj 4 nové testy postupu. Samostatná kontrola s náhradami závislostí prehliadača prešla na všetkých troch obťažnostiach. Telefón a reálny prehliadač zostávajú na overenie. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1112c-37345472`.

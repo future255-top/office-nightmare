@@ -1,19 +1,18 @@
-// Standalone pacing prototypes, only used in the length study.
+// Campaign rules. The client can scale maximum HP without changing historical trials.
 import {highest,resolveTurn} from '../b4/turn.mjs'
 import {resolveBossTurn,ultimate} from '../b3-abilities.mjs'
 import {castModelCard} from '../b7-model-cards.mjs'
 import {modelMoves} from '../b7-model-moves.mjs'
 import {deal} from '../b7-trio.mjs'
-import {modelParty} from '../b7-model-entry.mjs'
+import {modelParty} from '../b7-model-party.mjs'
 export const draft={Firewall:158,Archivist:162,KPI:166,Replicator:170,Admin:174}
 // Explicit opt-in keeps the B8.5.8 pacing experiment reproducible.
-export function prototype(id,protocolSeed=null,keepPile=false){
+export function prototype(id,protocolSeed=null,keepPile=false,{max=draft[id]}={}){
  const firewall=id==='Firewall'&&protocolSeed!==null
  const metrics=id==='KPI'&&protocolSeed!==null
  const admin=id==='Admin'&&protocolSeed!==null
  const replica=id==='Replicator'&&protocolSeed!==null
  const archive=id==='Archivist'&&protocolSeed!==null
- const max=draft[id]
  const raw={
   intent(o,e){
    const living=o.life.flatMap((x,i)=>x?[i]:[])

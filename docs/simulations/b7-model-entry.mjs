@@ -1,7 +1,7 @@
 // Shared by Inbox and Dashboard. B5 keeps the original campaign seed.
 // Draw physical positions first. Only the paid deck identifies the spell.
-import {byId,cardsForHero} from './b2-cards.mjs'
-import {begin} from './b3-abilities.mjs'
+import {cardsForHero} from './b2-cards.mjs'
+export {modelParty} from './b7-model-party.mjs'
 import {beginAttempt} from './b5/retry.mjs'
 import {makeArena} from './k14-arena.mjs'
 import {keeperSeed} from './k16-match.mjs'
@@ -21,14 +21,4 @@ export function dealModel(economy,boss,maxHp,handSize=5){
  const attempt=beginAttempt(economy,{campaignNo,boss,seed,team},board)
  if(!attempt.result)throw Error('B5 · '+attempt.reason)
  return attempt
-}
-
-export function modelParty({board,battle:{team},deck:slots,max},ward=0){
- const deck=slots.map(card=>({...card,key:byId.get(card.id).key}))
- const active=new Map(deck.map(c=>[c.slot,c.key]))
- const stats=values=>Object.fromEntries(team.map((id,i)=>[id,values[i]]))
- const {life,boss,e,charge}=board
- const heroes=begin(team,{hp:stats(life),maxHp:stats(max),boss,maxBoss:boss,energy:e,charge,ward,
-  hand:board.hand.map(k=>active.get(k)),pile:board.pile.map(k=>active.get(k))})
- return {deck,heroes}
 }

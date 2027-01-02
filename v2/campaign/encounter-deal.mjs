@@ -11,15 +11,16 @@ import {poolIds} from './opening-rewards.mjs'
 
 const shuffle=makeArena()
 const byKey=new Map(cards.map(c=>[c.key,c]))
-export function encounterDeal(p,{team,active},{stage,maximum,ward=0,size=5,attempt=0,choice='none'}){
+export function encounterDeal(p,{team,active},{stage,maximum,drawIndex=stage,ward=0,size=5,attempt=0,choice='none'}){
  const ids=poolIds(p),party=team.map(id=>p.pool[ids.indexOf(id)])
  const {life,aid,card}=chosenSupport(party,p.difficulty,choice,active.map(c=>c.key))
  const deck=active.map(({key,tier,branch})=>{
   const {id,heroId}=byKey.get(key)
-  return {id,tier,owner:heroId,slot:key,key,...(branch?{branch}: {})}
+  // Tier III uses the rank II numerical record plus a separate mastery effect.
+  return {id,tier:branch?'II':tier,owner:heroId,slot:key,key,...(branch?{branch,d2:true,d3:true}: {})}
  })
  const seed=fightSeed(p.run.seed,stage,attempt)
- const draw={hand:[],pile:[],discard:deck.map(c=>c.key),rng:Math.imul(seed*37+stage,2654435761)>>>0}
+ const draw={hand:[],pile:[],discard:deck.map(c=>c.key),rng:Math.imul(seed*37+drawIndex,2654435761)>>>0}
  shuffle.draw(draw,size)
  if(card&&!draw.hand.includes(card)){
   draw.pile[draw.pile.indexOf(card)]=draw.hand.pop()
