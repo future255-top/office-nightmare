@@ -28,3 +28,18 @@ export function team7(r,partner=null){
    r.after.battle.heroes.team.every(h=>h.hp>h.max*.4))lines.push(say(partner,2))
  return lines
 }
+
+// A second hit after a long stalemate. Each speaker still needs a living actor
+// and actual damage from that actor's card.
+export const persistence7={
+ chronos:'Čas nám uteká. Jemu ubúda náskok.',
+ aegis:'Stále stojím. Ešte sa o mňa oprite.',
+ ember:'Tak dlho mi nevydržala ani ranná káva.',
+ elixir:'Pomaly. Aj po kvapkách to ide.',
+ oracle:'Tá istá cesta. Ďalšia stopa.',
+ hex:'O tomto predĺžení som v pravidlách nič nenašla.',
+ aurora:'Po všetkých tých pokusoch zas o kúsok bližšie.',
+ volt:'Ešte je tu prúd! Cítite to?',
+ nexus:'Ostávam na linke. Kým bude treba.',
+ nox:'Pomaly sa drobí.'
+}

@@ -1,13 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {colleagues,team7} from './team7.mjs'
+import {colleagues,team7,persistence7} from './team7.mjs'
 import {gate} from './gate7.mjs'
 import {audit} from './audit7.mjs'
 import {combatCatalog} from './dialogue.mjs'
 test('BD74 · individual voices, mobile and no repeated lines',()=>{
  const seen=new Set([...Object.values(gate).flat(),...Object.values(audit).flat(),...combatCatalog.flatMap(g=>g.lines.map(l=>l.text))])
  assert.equal(Object.keys(colleagues).length,10)
- for(const line of Object.values(colleagues).flat()){
+ assert.deepEqual(Object.keys(persistence7),Object.keys(colleagues))
+ for(const line of [...Object.values(colleagues).flat(),...Object.values(persistence7)]){
   assert.ok(!seen.has(line)&&line.split(' ').length<=14&&line.length<=74,line)
   seen.add(line)
  }

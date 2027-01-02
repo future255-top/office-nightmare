@@ -22,7 +22,7 @@ export function session7({run,slot,stage,seed=0,saved,current,lookup=lookup7,mut
      !positive(p.team)||p.team>2||!positive(p.boss)||p.boss>4||
      !Array.isArray(p.used)||p.used.length>6||p.used.length!==new Set(p.used).size||
      !p.used.every(label)||p.used.length<p.boss+Number(p.team>0)||p.used.length>p.boss+p.team)broken=true
-   else {book=s;book.policy.ally=null}
+   else book=s
   }catch{broken=true}
  }
  const skip=()=>{pending=null}

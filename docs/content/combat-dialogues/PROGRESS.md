@@ -77,3 +77,4 @@
 - **BD75** Tempo s rezervou pre neskorú fázu · 3 / 3 OK.
 - **BD76** Jedno hlasové okno po zápise a prednosť príbehu · 5 / 5 OK.
 - **BD77** Párové potvrdenia na troch zmluvách a bezpečné odpojenie · 9 / 9 OK.
+- **BD78** Šesťsto unikátnych bojov a doladenie dlhých prestávok · 13 / 13 OK.

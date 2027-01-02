@@ -14,5 +14,6 @@ export const audit={
  '9b':['Rozhodujúce je posledné podanie.','Do úvahy beriem poradie podaní.','Preskúmal som, kto podával ako posledný.'],
  accepted:['Námietke vyhovujem v rozsahu prirážky.','Prirážku vypúšťam. Základ zostáva v platnosti.','Prijaté. Zo zápisu odpočítam iba prirážku.'],
  phase:['Pokračujeme podrobnejším preskúmaním.','Druhú časť konania vediem osobne.','Podklady teraz podrobím prísnejšej kontrole.'],
+ low:['Aj na poslednom riadku trvám na presnosti.','Spis sa chýli ku koncu. Postup ostáva rovnaký.','Pred uzavretím spisu preverím aj dodatky.'],
  win:['Konanie sa týmto končí.','Ďalšie podklady už nevyžadujem.','Uzatváram túto časť spisu.']
 }

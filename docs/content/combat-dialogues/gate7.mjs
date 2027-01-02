@@ -14,5 +14,6 @@ export const gate={
  interrupted:['Opravu prerušil nepovolený zásah.','Údržbu pozastavujem. Toto pôjde do hlásenia.','Zásah do opravy je ďalší priestupok.'],
  phase:['Sprísňujem režim na oboch stranách brány.','Odteraz preverujem aj vlastnú hliadku.','Vstupné povolenia podliehajú druhej kontrole.'],
  block:['Váš štít nemá povolenie zastavovať kontrolu.','Zásah ostal na štíte. Spíšem prekážku.','Kto schválil takú hrubú prepážku?'],
+ low:['Brána praská. Zákaz vstupu stále platí.','Aj posledný pánt podlieha kontrole.','Priechod drží už len na predpisoch.'],
  win:['Brána povolila. Predpis ostáva.','Priechod je voľný. Súhlas som nevydal.','Službu končím. Zákaz tým nezaniká.']
 }

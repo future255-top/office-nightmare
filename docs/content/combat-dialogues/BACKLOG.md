@@ -77,3 +77,4 @@
 - [x] **BD75** Tempo s rezervou pre neskorú fázu
 - [x] **BD76** Jedno hlasové okno po zápise a prednosť príbehu
 - [x] **BD77** Párové potvrdenia na troch zmluvách a bezpečné odpojenie
+- [x] **BD78** Šesťsto unikátnych bojov a doladenie dlhých prestávok
