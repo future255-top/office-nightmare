@@ -42,15 +42,16 @@
 - **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky · 13 úspešných testov.
 - **BD41** Párovaná regresia a nezávislá vzorka klienta · 72 úspešných testov.
 - **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility · 72 úspešných testov.
-- **BD43** Potvrdené vstupy B03 až B06 · 3 úspešných testov.
+- **BD43** Potvrdené vstupy B03 až B06 · 3 úspešné testy.
 - **BD44** Overený prírastok bojového denníka · 5 úspešných testov.
 - **BD45** Inbox, incident a uzatvorenie odhodenia · 5 úspešných testov.
-- **BD46** Dashboard a samostatné ciele zásahu · 4 úspešných testov.
-- **BD47** Query, vlastníci kariet a návrat HP · 4 úspešných testov.
-- **BD48** SAS a prepočet preživších záznamov · 4 úspešných testov.
+- **BD46** Dashboard a samostatné ciele zásahu · 4 úspešné testy.
+- **BD47** Query, vlastníci kariet a návrat HP · 4 úspešné testy.
+- **BD48** SAS a prepočet preživších záznamov · 4 úspešné testy.
 - **BD49** Štyri hlasy a šestnásť situačných reakcií · 74 úspešných testov.
-- **BD50** Identita hlasov v troch pozíciách · 4 úspešných testov.
-- **BD51** Párované meranie rozostupov a významov · 3 úspešných testov.
-- **BD52** Prednosť filmu B+, výučby a záchrany · 4 úspešných testov.
+- **BD50** Identita hlasov v troch pozíciách · 4 úspešné testy.
+- **BD51** Párované meranie rozostupov a významov · 3 úspešné testy.
+- **BD52** Prednosť filmu B+, výučby a záchrany · 4 úspešné testy.
 - **BD53** Obnova a potvrdenie skutočne počutých viet · 10 úspešných testov.
-- **BD54** Nezávislá vzorka 240 bojov a štyri prepisy · 4 úspešných testov.
+- **BD54** Nezávislá vzorka 240 bojov a štyri prepisy · 4 úspešné testy.
+- **BD55** Odovzdanie B03–B06, reprodukcia a bezpečná obnova · 106 úspešných testov.

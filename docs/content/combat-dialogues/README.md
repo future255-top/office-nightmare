@@ -4,6 +4,10 @@ Samostatný slovenský obsah pre mobilné bubliny. Východisko [88bcfe0f](https:
 
 Poradie určuje [D4](../../simulations/b8-campaign/D4.md), účinky [D5](../../simulations/b8-campaign/D5.md) a hranice príbehu [rozhodnutia](../../ROZHODNUTIA_2.0.md). Hlasy vychádzajú z [diskusie](../../simulations/b8-campaign/DISKUSIA.md#osobnosti) a [útokov](../../simulations/b8-campaign/UTOKY_PRIBEH.md). Profily v PERSONALITIES.md sú réžia prejavu. Nepridávajú postavám schopnosti.
 
+## Piata etapa
+
+[Odovzdanie BD43–BD55](HANDOFF_5.md) · [Zapojenie B01–B06](INTEGRATION_5.md) · [Regresia a merania](TEST_REPORT_5.md) · [Prepisy](TRANSCRIPTS_5.md). Vstupom pre Inbox až SAS je [encounter5.mjs](encounter5.mjs). Reprodukciu spustí `node verify5.mjs /cesta/B11 /cesta/KS47 /cesta/MP52`. Pôvodný zoznam obsahu nižšie patrí prvej etape.
+
 ## Štvrtá etapa
 
 [Odovzdanie BD30–BD42](HANDOFF_4.md) · [Zapojenie a reprodukcia](INTEGRATION_4.md) · [Regresia](TEST_REPORT_4.md) · [Férovosť](FAIRNESS_4.md). Pre potvrdené akcie Hydry a Keepera je vstupom [client.mjs](client.mjs). Pôvodný mostík zostáva dostupný pre už normalizované udalosti.

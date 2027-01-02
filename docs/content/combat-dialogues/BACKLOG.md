@@ -54,3 +54,4 @@
 - [x] **BD52** Prednosť filmu B+, výučby a záchrany
 - [x] **BD53** Obnova a potvrdenie skutočne počutých viet
 - [x] **BD54** Nezávislá vzorka 240 bojov a štyri prepisy
+- [x] **BD55** Odovzdanie B03–B06, reprodukcia a bezpečná obnova
