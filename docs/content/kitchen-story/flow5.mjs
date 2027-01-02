@@ -1,3 +1,4 @@
+import {rewardGuide} from './reward6.mjs'
 import {meetingStory,meetingAdvice,retry7} from './meeting6.mjs'
 import {begin,admit,nextText,respond} from './journal5.mjs'
 import {storyAt} from './story5.mjs'
@@ -65,6 +66,7 @@ export function project(api,last,x,channels={}){
   if(e.stage<=2||e.phase==='done')firstTwo(api,s,x,busy)
   else if(!busy&&s.mode!=='off'&&guide?.tip)admit(s,e,guide.tip)
  }
+ if(!busy&&e.phase==='free7')rewardGuide(s,x,api.path)
  if(e.phase==='free4')admit(s,e,{id:'Clue-4',kind:'note',lines:[{speaker:'chronos',text:'Na zázname chýba dátum prepustenia. Nechám si jeho kópiu.'}]})
  return s
 }

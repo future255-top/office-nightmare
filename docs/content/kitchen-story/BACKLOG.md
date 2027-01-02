@@ -66,3 +66,4 @@
 - [x] KS65 · Prehra a nový pokus bez opakovania úvodu
 - [x] KS66 · Desiaty hlas a posledné väzenie
 - [x] KS67 · Opäť desiati a obnova čítania
+- [x] KS68 · Jedna odmena a aktuálne popisy oboch vetiev

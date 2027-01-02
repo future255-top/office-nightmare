@@ -186,3 +186,24 @@ test('KS67 · complete set, cursor, stale acknowledgement, archive and profile',
  assert.deepEqual(end,snapshot)
  assert.equal(replay12(model('nox')),null)
 })
+import {explainChoices} from './reward6.mjs'
+const {cards}=await main('docs/simulations/b2-cards.mjs')
+const progress=await main('v2/campaign/progression.mjs')
+test('KS68 · isolated catalogue, 40 II and 80 distinct specialization rows',()=>{
+ assert.equal(cards.length,40)
+ const branchIds=new Set()
+ for(const c of cards){
+  for(const tier of ['I','II']){
+   const book={stage:7,pending:[c.heroId],owned:{[c.id]:{tier}}}
+   const options=progress.rewardChoices(book),rows=explainChoices(cards,options)
+   assert.equal(rows.length,tier==='I'?1:2)
+   for(const r of rows){
+    const upgraded=progress.confirmUpgrade(book,r.choice)
+    assert.equal(r.text,progress.description(upgraded,c.key))
+    if(r.choice.branch)branchIds.add(r.id+r.choice.branch)
+   }
+  }
+ }
+ assert.equal(branchIds.size,80)
+ assert.throws(()=>explainChoices(cards,[{key:'absent',tier:'II'}]))
+})
