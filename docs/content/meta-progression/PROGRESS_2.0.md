@@ -1,5 +1,7 @@
 # Checkpointy vetvy content-meta-progression
 
+Šiesty balík začal na 29f16424. [Trasy](trace6.jsonl) a [integrácia](INTEGRATION_6.md) sa vzťahujú na B11.12c, BD55 a KS60. Aktívna verzia hry sa nezmenila.
+
 Druhý balík začal na 2541c130. Ďalšie kroky integrácie a otvorené závislosti sú v [HANDOFF_2.md](HANDOFF_2.md).
 
 Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
@@ -82,3 +84,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP76 · Dve karty a blokovaná migrácia pripravené, náhrada B07 overená, skutočný IndexedDB zostáva otvorený
 - [x] MP77 · 90 dvojíc s rovnakým výsledkom, jedno opätovné použitie overenej projekcie podľa revízie
 - [x] MP78 · 10 000 porúch B07, 100 sporov o odmenu a reálna remíza s odrazom Aegis na Nadčasoch
+- [x] MP79 · Odovzdanie B07 pre B11.8g, 413 testov Node bez chýb, 155 bodov stopy, IndexedDB otvorený

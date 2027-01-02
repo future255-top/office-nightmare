@@ -1,5 +1,7 @@
 # Office Nightmares 2.0 · Meta progres
 
+**MP67–MP79** · [Odovzdanie B07](HANDOFF_6.md) · [Integrácia](INTEGRATION_6.md) · [Testy](TEST_REPORT_6.md) · [Výkon](PERFORMANCE_6.md) · [Kontrolné body](trace6.jsonl). Tri kampane, siedma záchrana, špecializácia a potvrdený návrat do druhej kuchynky. Skutočný IndexedDB čaká na skúšku. B11.8g ostáva otvorené.
+
 **MP53–MP66** · [Odovzdanie pre B11.8g](HANDOFF_5.md) · [Integrácia](INTEGRATION_5.md) · [Testy](TEST_REPORT_5.md) · [Výkon](PERFORMANCE_5.md). Kontrola troch kampaní po druhú kuchynku. Prehliadač čaká na overenie.
 
 **MP38–MP52** · [Odovzdanie B11.6a, BD29 a KS33](HANDOFF_4.md) · [Integrácia](INTEGRATION_4.md) · [Testy](TEST_REPORT_4.md) · [Audit](AUDIT_4.md) · [Výkon](PERFORMANCE_4.md). Spustenie cez `bash run4.sh`. Skutočný IndexedDB ostáva na overenie.

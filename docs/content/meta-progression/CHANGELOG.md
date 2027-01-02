@@ -1,5 +1,7 @@
 # Zmeny samostatného balíka
 
+MP67–MP79 pridávajú Meeting Puppeteera, nárok stage7, voliteľné pripojenie obsahu B03–B06, spoločný čas a kontrolu jednorazového náhľadu. Nemenia povinné polia ON/1. [Odovzdanie](HANDOFF_6.md) uvádza hranice prenosu a otvorené podmienky.
+
 MP13–MP24 pridali samostatnú vrstvu zápisu, obnovy, prenosu a adaptéry KS9 a BD9. MP24 sprísnil ochranu nedoručených správ a prenos výbavy.
 
 MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát C2 a upresnil prerušenie opravy Firewallu. MP12 pridáva odovzdanie a čitateľné katalógy.
@@ -82,3 +84,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP76 · Dve karty a blokovaná migrácia pripravené, náhrada B07 overená, skutočný IndexedDB zostáva otvorený
 - [x] MP77 · 90 dvojíc s rovnakým výsledkom, jedno opätovné použitie overenej projekcie podľa revízie
 - [x] MP78 · 10 000 porúch B07, 100 sporov o odmenu a reálna remíza s odrazom Aegis na Nadčasoch
+- [x] MP79 · Odovzdanie B07 pre B11.8g, 413 testov Node bez chýb, 155 bodov stopy, IndexedDB otvorený

@@ -1,7 +1,9 @@
 # Otvorené pre klienta
 
 - [ ] Fyzický prehliadač a telefón, kvóta IndexedDB, výpadok počas transakcie.
-- [ ] Pravidlá pre neúplné údaje v21, dlhé denníky, autoritatívny stav bojov po Keeperovi.
+- [ ] Pravidlá pre neúplné údaje v21 a dlhé denníky. Jadro aj MP pokrývajú boje cez Meeting Puppeteera v izolovanej zostave.
+- [ ] B11.8g ostáva na hlavnom agentovi. Pred zapnutím overiť prehliadač, prepnutie slotov pri zmene aktívnej karty a trvalosť pri ukončení procesu.
+- [ ] Nový vstup pre BD a KS po druhej kuchynke. Dovtedy sú hlasy a výučba B07 vypnuté.
 
 - [ ] Napojenie C2, klientského úložiska a obnovy.
 - [ ] Vyváženie výziev, troch Uzávierok a podmienok ACH-24, 25, 46, 58.
@@ -87,3 +89,4 @@
 - [x] MP76 · Dve karty a blokovaná migrácia pripravené, náhrada B07 overená, skutočný IndexedDB zostáva otvorený
 - [x] MP77 · 90 dvojíc s rovnakým výsledkom, jedno opätovné použitie overenej projekcie podľa revízie
 - [x] MP78 · 10 000 porúch B07, 100 sporov o odmenu a reálna remíza s odrazom Aegis na Nadčasoch
+- [x] MP79 · Odovzdanie B07 pre B11.8g, 413 testov Node bez chýb, 155 bodov stopy, IndexedDB otvorený

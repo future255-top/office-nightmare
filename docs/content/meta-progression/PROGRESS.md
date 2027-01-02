@@ -1,5 +1,7 @@
 # Meta progres · Stav odovzdania
 
+Aktuálny [balík MP67–MP79](HANDOFF_6.md) overuje samostatné ukladanie po B07 vrátane druhého návratu. [Výsledky](TEST_REPORT_6.md) uvádzajú skúšky prehliadača oddelene. Všetky staršie počty platia pre ich pôvodné revízie.
+
 MP13–MP24 dopĺňa ukladanie ON/1. Spoločný beh 126/126 a 10 000 prechodov v pamäti. [Výsledky](TEST_REPORT_2.md) · [Prevzatie](HANDOFF_2.md). Údaje MP1–MP12 nižšie sú historické.
 
 Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17 a ďalšie kontroly uvádza [správa](TEST_REPORT.md). Ďalšie kroky sú v [odovzdaní](HANDOFF.md).
@@ -82,3 +84,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP76 · Dve karty a blokovaná migrácia pripravené, náhrada B07 overená, skutočný IndexedDB zostáva otvorený
 - [x] MP77 · 90 dvojíc s rovnakým výsledkom, jedno opätovné použitie overenej projekcie podľa revízie
 - [x] MP78 · 10 000 porúch B07, 100 sporov o odmenu a reálna remíza s odrazom Aegis na Nadčasoch
+- [x] MP79 · Odovzdanie B07 pre B11.8g, 413 testov Node bez chýb, 155 bodov stopy, IndexedDB otvorený
