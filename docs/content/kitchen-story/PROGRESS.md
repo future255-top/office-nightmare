@@ -72,3 +72,4 @@
 - KS71 · Dvadsaťjeden trás až po odmenu a návrat — node matrix6.mjs --report prešiel všetky pôvodné riadky aj predĺženia B07. Výsledky sú v routes6.json.
 - KS72 · Redakcia, čistá regresia a odovzdanie B07 — node check6.mjs na čistých zdrojoch prešiel 93 KS + 200 B11, 21 trás, 58 kontrolných bodov a 3 platformové priechody. Pripravenosť 12.1a bez B08.
 - KS73 · Mapa udalostí po siedmej odmene — Register 8A, overená záloha KS72 a presné hranice siedmich nových fáz B11.14e.
+- KS74 · Návrat po siedmej odmene a avízo Hex — Oddelené zobrazenie uzavretého stretnutia a spustiteľná skúška troch revízií. Výsledok celej trasy patrí do KS83.

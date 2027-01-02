@@ -72,3 +72,4 @@
 - [x] KS71 · Dvadsaťjeden trás až po odmenu a návrat
 - [x] KS72 · Redakcia, čistá regresia a odovzdanie B07
 - [x] KS73 · Mapa udalostí po siedmej odmene
+- [x] KS74 · Návrat po siedmej odmene a avízo Hex
