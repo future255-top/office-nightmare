@@ -114,3 +114,21 @@ test('KS79 · acceptance is separate from availability and attack history',()=>{
  auditorGuide(s,{...e,outcome:'loss'},f)
  assert.ok(page7(s,'accepted9'))
 })
+import {close9,papers7} from './papers7.mjs'
+test('KS80 · admission, trust and two separate records',()=>{
+ const e={phase:'auditorOpening',from:'firewallDone',team:['nox','hex','volt']}
+ let s={...journal('9'),phase:e.phase}
+ enter9(s,e)
+ const text=nextText(s).lines.map(l=>l.text).join(' ')
+ assert.match(text,/Stačilo zdvihnúť hlavu.*Áno\..*pri ďalších dverách/)
+ assert.doesNotMatch(text,/PRESKÚMANÝCH/)
+ s=respond(respond(s,'offer'),'skip')
+ e.phase=s.phase='auditorDone'
+ close9(s,{...e,outcome:'win'})
+ assert.equal(papers7(s),null)
+ const t=nextText(s).lines
+ assert.ok(t[1].text.startsWith('ZAZNAMENANÉ')&&t[4].text.startsWith('POČET'))
+ assert.equal(t[2].speaker,'ember')
+ assert.equal(t[5].speaker,'hex')
+ assert.equal(papers7(respond(respond(s,'offer'),'skip')).sheets.length,2)
+})

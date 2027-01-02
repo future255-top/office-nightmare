@@ -78,3 +78,4 @@
 - KS77 · Výsledok pri bráne a pomoc — Scéna 12.1b patrí víťazstvu. Ručnú ponuku a obnovenie nároku určuje jadro.
 - KS78 · Príprava Hex a priznanie pri audite — Zostava a dočasná II vychádzajú z náhľadu jadra. Pevné repliky 13a sú oddelené od výberu trojice.
 - KS79 · Dôkazy, história a dobrovoľná námietka — Heslá vznikajú z avíza, prijatého príkazu alebo výsledku zásahu. Prístupná námietka ešte nie je použitá.
+- KS80 · Dva výpisy pre budúcu scénu 15 — Priznanie a dôvera predchádzajú auditu. Výpisy tvoria samostatný kontext až po uzavretí 13b.

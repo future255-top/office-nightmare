@@ -78,3 +78,4 @@
 - [x] KS77 · Výsledok pri bráne a pomoc
 - [x] KS78 · Príprava Hex a priznanie pri audite
 - [x] KS79 · Dôkazy, história a dobrovoľná námietka
+- [x] KS80 · Dva výpisy pre budúcu scénu 15
