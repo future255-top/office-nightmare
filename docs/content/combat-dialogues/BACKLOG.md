@@ -73,3 +73,4 @@
 - [x] **BD71** Výsledok opravy, zásahu a zmeny fázy
 - [x] **BD72** Slovník Grand Auditora a priebeh konania
 - [x] **BD73** Námietka Hex podľa záznamu súboja
+- [x] **BD74** Hlasy desiatich kolegov podľa totožnosti

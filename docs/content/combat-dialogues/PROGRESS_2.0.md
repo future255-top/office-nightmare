@@ -73,3 +73,4 @@
 - **BD71** [Vstup](https://github.com/future255-top/office-nightmare/commit/447544edd3536c43a75676fdfb7451aafea594eb) · Hranice 11, 12 a 13 bodov, vrátane horenia, smrteľného zásahu a uzamknutia fázy po liečení. Referencia 33 ťahov.
 - **BD72** [Vstup](https://github.com/future255-top/office-nightmare/commit/45c7be8889e9e9ec2d9cdf05c99df1308e6f6fd0) · 45 formulácií vrátane troch dôkazov, zistení, správy a obmedzeného účinku námietky.
 - **BD73** [Vstup](https://github.com/future255-top/office-nightmare/commit/49005664d26a9b40c2d809a02168a4010bb45db7) · Ponuka a odmietnutie, prijatie iba po skutočnom zásahu, pretrvanie zistení, nemožnosť druhého použitia a koniec horením.
+- **BD74** [Vstup](https://github.com/future255-top/office-nightmare/commit/b438796ae80562b8844dec3a9d3acee06684005c) · Dve situácie a odpoveď pre každého. Kontrola roly, všetkých miest, cudzej karty, chýbajúceho a vyradeného rečníka.
