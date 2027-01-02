@@ -75,3 +75,4 @@
 - KS74 · Návrat po siedmej odmene a avízo Hex · kontrola prešla (node --test verify7.mjs).
 - KS75 · Brána a prvé zahranie špecializácie · kontrola prešla (node --test verify7.mjs).
 - KS76 · Príručka troch protokolov · kontrola prešla (node --test verify7.mjs).
+- KS77 · Výsledok pri bráne a pomoc · kontrola prešla (node --test verify7.mjs).

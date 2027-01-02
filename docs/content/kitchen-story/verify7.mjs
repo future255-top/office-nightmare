@@ -54,3 +54,20 @@ test('KS76 · a preview never confirms an interruption',()=>{
  assert.ok(page7(s,'phase8')&&page7(s,'burn8'))
  assert.equal(nextText(s).id,'stop8')
 })
+import {outcome8,retry7} from './result7.mjs'
+test('KS77 · date belongs to the win, not payment or failure',()=>{
+ for(const phase of ['prize8','firewallDone']){
+  const s=journal('8'),e={phase,outcome:'win',from:'firewall'}
+  for(const partial of [{draw:true},{retry:true},{outcome:'loss'}]){
+   outcome8(s,{...e,...partial})
+   assert.equal(nextText(s),null)
+  }
+  outcome8(s,e)
+  assert.equal(nextText(s).id,'12.1b')
+  assert.match(s.result7,phase==='prize8'?/Vyber/:/opäť/)
+  const after=respond(respond(s,'offer'),'skip')
+  outcome8(after,{...e,from:'prize8',phase:'firewallDone'})
+  assert.equal(nextText(after),null)
+  assert.equal(retry7(P,{phase}),null)
+ }
+})
