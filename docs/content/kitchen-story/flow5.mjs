@@ -26,7 +26,7 @@ export function project(api,last,x,channels={}){
  const e=x.event,s=begin(last,x.seq,e)
  if(s===last)return last
  s.present=e.present;s.rescued=e.rescued
- if(last.phase==='room'&&e.phase==='dashboardOpening'){
+ if(last.phase==='room'&&e.phase==='dashboardOpening'||last.phase==='room2'&&e.phase==='meetingOpening'){
   const {done,known,room,heard,mute,changed,losses}=last
   s.anchor=structuredClone({done,known,room,heard,mute,changed,losses,pending:[]})
  }
@@ -41,13 +41,13 @@ export function project(api,last,x,channels={}){
  storyAt(s,x)
  enterRoom(s,x,api.path)
  const busy=!!(channels.emotion||channels.notice||channels.reward||channels.speaking||channels.spokenLesson)
- const guide=e.turn&&x.frame?guides[e.stage](x.frame):null
+ const guide=e.turn&&x.frame?guides[e.stage]?.(x.frame):null
  s.forecast=guide?.status??null
  if(e.stage>=3)s.pending=s.pending.filter(t=>t.kind!=='lesson'||t.id===guide?.tip?.id)
  if(e.drawn||e.outcome==='loss'||channels.spokenLesson||busy)s.pending=s.pending.filter(t=>t.kind!=='lesson')
  if(channels.spokenLesson)s.used=s.window
  if(e.outcome==='loss'&&!busy&&s.mode!=='off'){
-  const choices=e.stage<=2?api.path.retryChoices(x.p):api.path[['','','','retryOptions','dashboardRetryOptions','queryRetryOptions','sasRetryOptions'][e.stage]](x.p)
+  const choices=e.stage<=2?api.path.retryChoices(x.p):api.path[['','','','retryOptions','dashboardRetryOptions','queryRetryOptions','sasRetryOptions','meetingRetryOptions'][e.stage]](x.p)
   if(choices?.length)admit(s,e,lesson('retry','Pri ďalšom pokuse si môžeš zvoliť pomoc alebo pokračovať bez nej. Obťažnosť zostáva rovnaká.'))
  }
  if(!e.drawn&&e.outcome!=='loss'){

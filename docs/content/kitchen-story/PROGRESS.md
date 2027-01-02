@@ -60,3 +60,4 @@
 - KS59 · Návrat, profil MP52, obnova textu a dvojica tipov. Nasleduje KS60.
 - KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5. Pripravené na prevzatie.
 - KS61 · Mapa verejných udalostí B07 — Priradenie fáz, potvrdení, návratu a archívu k registru 8A.
+- KS62 · Odchod z druhej kuchynky — Kontrola tímu, odloženej karty, minima obťažnosti a neúspešného potvrdenia.

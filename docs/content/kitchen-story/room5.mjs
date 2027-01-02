@@ -11,7 +11,7 @@ export function inspectRoom(path,p){
  if(!v||v.roster.length!==3+3*v.visit||v.roster.some((id,i)=>!cast.includes(id)||
   p.pool[i]?.hp!==p.pool[i]?.max||p.pool[i]?.wound!==false))throw Error('unconfirmed recovery')
  return {visit:v.visit,people:v.roster,selected:v.team,fighting:[],canChange:true,
-  contract:v.difficulty,inactive:v.inactive,trace:v.visit===1?['dve šálky','utierka','jazva na zápästí']:['prasklina','studená káva','jazva na zápästí']}
+  contract:v.difficulty,lowest:v.lowest,returned:!!p.secondKitchen?.events.some(a=>a[0]==='return'),inactive:v.inactive,trace:v.visit===1?['dve šálky','utierka','jazva na zápästí']:['prasklina','studená káva','jazva na zápästí']}
 }
 const explain=[
  ['party','V kuchynke sú všetci zachránení. Do ďalšieho súboja vyberáš troch.'],
@@ -47,4 +47,11 @@ export function reunionReady(rescued){
 }
 export function absent(rescued){
  return cast.slice(3).filter(id=>!rescued.includes(id))
+}
+export function departure(s){
+ const r=menu(s)
+ if(s.phase!=='room2'||r?.visit!==2||r.people.length!==9||s.pending.some(x=>x.kind!=='lesson')||
+    new Set(r.selected).size!==3||!r.selected.every(h=>r.people.includes(h)))return null
+ return {team:r.selected.slice(),inactive:{...r.inactive},difficulty:r.contract,lowest:r.lowest,
+  text:r.returned?'Sme späť v kuchynke. Pred poradou môžeš upraviť zostavu.':'Na poradu pôjdu traja. Skontroluj zostavu a výbavu.'}
 }

@@ -60,3 +60,4 @@
 - [x] KS59 · Návrat, profil MP52, obnova textu a dvojica tipov
 - [x] KS60 · Kontrola 21 trás, ukážky čítania a odovzdanie balíka 5
 - [x] KS61 · Mapa verejných udalostí B07
+- [x] KS62 · Odchod z druhej kuchynky
