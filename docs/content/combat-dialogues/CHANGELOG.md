@@ -51,3 +51,4 @@
 - **BD49** 48 krátkych viet navyše. Výber z potvrdených faktov, pôvodné katalógy a identifikátory zachované.
 - **BD50** Osem identít × tri pozície v potvrdených zostavách, Nexus a Nox osobitne. Izolovaná ulti a opakovaná kontrola oboch hovoriacich po zmene zostavy či HP.
 - **BD51** Na dvanástich víťazných priebehoch salient 11/12 v pásme 3–4, reserve 10/12. Dva ťahy minimálny odstup. Výsledky vrátane kontrolnej skupiny v tuning5.json.
+- **BD52** Skutočné KS47 session/deliver nad izolovaným kontextom štyroch vstupov. Film mimo žurnálu, pri konflikte alebo obnove po pauze ticho.

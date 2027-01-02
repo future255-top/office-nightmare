@@ -51,3 +51,4 @@
 - [x] **BD49** Štyri hlasy a šestnásť situačných reakcií
 - [x] **BD50** Identita hlasov v troch pozíciách
 - [x] **BD51** Párované meranie rozostupov a významov
+- [x] **BD52** Prednosť filmu B+, výučby a záchrany
