@@ -45,6 +45,10 @@ test('B07 · one host, ALL-07, interrupted speech, manual and automatic reward',
    for(const m of line.line){
      const x=await d()
      assert.equal(x.cfg.stage,7)
+     if(x.lock.owner==='BD'){
+       assert.equal(x.book.used,x.book.window)
+       assert.equal(api.inspect(await read(),1).cursor,null)
+     }
      if(x.lock.owner==='BD'&&!lost){
        assert.ok(!Journal.nextText(x.book))
        const root=await read()
@@ -95,4 +99,10 @@ test('KS72 without BD and no optional content',async()=>{
    await host.step(db,command(r),open)
    assert.equal(host.inspect(await db.read(),1).cursor?.id,options.Source?'11a':undefined)
  }
+})
+test('a failed projection cannot erase an installed journal',async()=>{
+ const r=load('jointRoom0'),db=memory(r)
+ const host=make({...opt,onContentError:undefined,Flow:{...opt.Flow,project(){throw Error('BROKEN_PROJECT')}}})
+ await assert.rejects(host.step(db,command(r),open),/BROKEN_PROJECT/)
+ assert.deepEqual(await db.read(),r)
 })

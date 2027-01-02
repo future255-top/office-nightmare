@@ -142,3 +142,7 @@ MP92 zmeria aj náklady na model a kontrolu prenosu oddelene od úložiska.
 ## MP92 · Oddelené meranie modelu a úložiska po troch výhrach
 
 P1 pred aktiváciou zmerať prvé overenie a blokovanie hlavného vlákna na zariadení. Nikdy nevypínať validáciu kvôli rýchlosti.
+
+## MP93 · Odovzdanie troch kampaní po Auditorovi
+
+Ďalší krok hlavného agenta je izolované zapojenie podľa HANDOFF_7.md, meranie prvého importu a overenie skutočného IndexedDB aj telefónu. Bez zapnutia nad živými dátami.

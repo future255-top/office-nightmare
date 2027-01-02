@@ -56,6 +56,9 @@ export function channels6({P,Live,Opening,Inbox,limits,Source,Flow,Journal,BD,Se
          confirmed:true,owner:busy?'KS':'quiet'},restart?null:old.lock)
        check(lock,'BD_ORDER')
        d.lock=lock.lock
+       // KS persists this window across moves. A later guide in the same
+       // turn must respect the BD claim, even after a crash before take.
+       if(d.lock.owner==='BD')book.used=book.window
      }else check(v?.accept(r,busy),'BD_ORDER')
      Object.assign(d,{cfg,voice:v.save(rev),voiceRevision:rev,heard:v.heard()})
     }catch(error){onContentError?.(error)}
@@ -64,7 +67,12 @@ export function channels6({P,Live,Opening,Inbox,limits,Source,Flow,Journal,BD,Se
  }
  // The host chooses whether a missing optional module mutes content or fails a test.
  function stage(s,p,q,action,cmd){
-   try{return prepare(s,p,q,action,cmd)}catch(error){onContentError?.(error);return null}
+   try{return prepare(s,p,q,action,cmd)}catch(error){
+     onContentError?.(error)
+     // Do not discard a journal the host has already committed.
+     if(s.dialogue?.version===6)throw error
+     return null
+   }
  }
  const bind=cmd=>({state:s,p,next})=>{s.dialogue=stage(s,p,json(next),['confirmInbox'],cmd)}
  const pending=new WeakMap()

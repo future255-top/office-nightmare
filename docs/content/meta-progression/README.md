@@ -1,5 +1,7 @@
 # Office Nightmares 2.0 · Meta progres
 
+**MP80–MP93** · [Odovzdanie po Auditorovi](HANDOFF_7.md) · [Zapojenie](INTEGRATION_7.md) · [Skúšky](TEST_REPORT_7.md) · [Merania](PERFORMANCE_7.md) · [Stopa](trace7.jsonl). Tri sloty po B09, návrat do room2 a obnova nárokov. Skutočný IndexedDB a telefón zostávajú otvorené.
+
 **MP67–MP79** · [Odovzdanie B07](HANDOFF_6.md) · [Integrácia](INTEGRATION_6.md) · [Testy](TEST_REPORT_6.md) · [Výkon](PERFORMANCE_6.md) · [Kontrolné body](trace6.jsonl). Tri kampane, siedma záchrana, špecializácia a potvrdený návrat do druhej kuchynky. Skutočný IndexedDB čaká na skúšku. B11.8g ostáva otvorené.
 
 **MP53–MP66** · [Odovzdanie pre B11.8g](HANDOFF_5.md) · [Integrácia](INTEGRATION_5.md) · [Testy](TEST_REPORT_5.md) · [Výkon](PERFORMANCE_5.md). Kontrola troch kampaní po druhú kuchynku. Prehliadač čaká na overenie.

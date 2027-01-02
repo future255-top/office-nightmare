@@ -137,3 +137,7 @@ Seed 7072027. V pamäti prešlo 50 porúch cez rozhranie príkazov a 9 950 nad p
 ## MP92 · Oddelené meranie modelu a úložiska po troch výhrach
 
 Meranie má 20 vzoriek na fázu a oddelený párový import B07. Prvé overenie B09 cez unpack trvalo v jednej vzorke 33,79 s. Kontrola rovnako dlhého obsahu, revízie, slotu a chyby čítania prešla. P1 pred aktiváciou zmerať prvé overenie a blokovanie hlavného vlákna na zariadení. Nikdy nevypínať validáciu kvôli rýchlosti.
+
+## MP93 · Odovzdanie troch kampaní po Auditorovi
+
+Pôvodné sady MP79 prešli 413 testami, B11.14e 225 a záverečná zostava 35. Demo7 prenieslo 166 387 bajtov a zachovalo prvý i tretí slot. Stopa má 30 zhodných záznamov. Skutočné prehliadačové skúšky MP79 aj MP93 skončili kódom 77. Ďalší krok hlavného agenta je izolované zapojenie podľa HANDOFF_7.md, meranie prvého importu a overenie skutočného IndexedDB aj telefónu. Bez zapnutia nad živými dátami.
