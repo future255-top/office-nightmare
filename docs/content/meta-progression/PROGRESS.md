@@ -77,3 +77,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP71 · Všetkých 38 ponúk B07 na troch zmluvách, súbeh A a B aj obnova bez dvojitej odmeny
 - [x] MP72 · Výslovný návrat do room2 zo šiestich situácií, starý náhľad, prerušenie a zmena obťažnosti
 - [x] MP73 · Automatická obnova III-B, náhradná ponuka bez Chronosa a tri obsadené sloty po B07
+- [x] MP74 · Spoločný zápis BD55 a KS60, 484 bojových krokov B03–B06, kurzor 05b.K2 a umlčanie B07

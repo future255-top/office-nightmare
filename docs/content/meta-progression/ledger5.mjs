@@ -193,6 +193,7 @@ export function ledger5(deps,extra={}){
    const fields=projection(deps,q)
 
    Object.assign(s,fields)
+   if(extra.stage)s.dialogue=extra.stage(s,clone(p),clone(q),action,cmd)
    x.path=q
    x.check=digest(JSON.stringify(q))
    x.log.push({id:cmd.id,action})
