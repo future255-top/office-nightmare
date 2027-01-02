@@ -118,3 +118,7 @@ Pri B09 čítať dočasné hodnoty iba z rámca boja a oprávnenosť z auditorPl
 ## MP86 · Ručná námietka a obnovenie po prehre
 
 Nepridávať námietku pri automatickom pokračovaní. Vstup len explicitným end s hex.
+
+## MP87 · Automatické vylepšenie rezervy bez ôsmej záchrany
+
+Koniec podpory je auditorDone. Tretiu kuchynku dodá hlavný agent.

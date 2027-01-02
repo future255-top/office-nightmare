@@ -113,3 +113,7 @@ Odmietnutý tím bez Hex. Prešli tri polohy a osobitná výhra B08 s vyradenou 
 ## MP86 · Ručná námietka a obnovenie po prehre
 
 Prešiel priamy aj obyčajný koniec ťahu, odmietnutie, opakovaný príkaz, štyri poruchy a nový pokus s energiou. Na Pracovnom dni overených aj všetkých 152 akcií v 33 ťahoch B08. Nepridávať námietku pri automatickom pokračovaní. Vstup len explicitným end s hex.
+
+## MP87 · Automatické vylepšenie rezervy bez ôsmej záchrany
+
+Všetky tri auditorDone sa obnovili v novej inštancii. Príjemcu a kartu určuje auditorVictory. Zhoduje sa 120 snímok B09. Sedem záchran, šesť ručných volieb, žiadna trvalá dočasná II. Koniec podpory je auditorDone. Tretiu kuchynku dodá hlavný agent.
