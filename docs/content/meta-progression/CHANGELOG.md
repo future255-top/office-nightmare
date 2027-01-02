@@ -73,3 +73,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP67 · Inventúra MP66, záloha, tri pripnuté stromy a 30 meraní free6
 - [x] MP68 · Jedna revízia ON/1 pre vstup, rozhodnutie, čas a výber odmeny Meeting Puppeteera
 - [x] MP69 · 116 kontrolných bodov Meeting, obe obmeny, odložený štít, nový pokus a oprava kopírovania keeper3.jsonl v run5
+- [x] MP70 · Záchrana Nox a karta Volt-3 na Nadčasoch, pád pred aj po uložení free7 na troch zmluvách
