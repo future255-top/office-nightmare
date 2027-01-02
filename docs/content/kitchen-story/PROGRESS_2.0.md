@@ -71,3 +71,4 @@
 - KS70 · Spoločný krok BD55, KS a MP66 · kontrola prešla (node --test verify-channels6.mjs).
 - KS71 · Dvadsaťjeden trás až po odmenu a návrat · kontrola prešla (node audit6.mjs).
 - KS72 · Redakcia, čistá regresia a odovzdanie B07 · kontrola prešla (node --test verify-editor6.mjs).
+- KS73 · Mapa udalostí po siedmej odmene · kontrola prešla (node --test verify7.mjs).

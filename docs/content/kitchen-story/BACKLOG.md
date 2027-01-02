@@ -71,3 +71,4 @@
 - [x] KS70 · Spoločný krok BD55, KS a MP66
 - [x] KS71 · Dvadsaťjeden trás až po odmenu a návrat
 - [x] KS72 · Redakcia, čistá regresia a odovzdanie B07
+- [x] KS73 · Mapa udalostí po siedmej odmene
