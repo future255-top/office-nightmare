@@ -55,3 +55,4 @@
 - **BD53** 487 obnovení vrátane vstupov, skutočný reštart remízy aj pokus s pomocou, návrat z free6, zastarané potvrdenia a oddelené kampane. MP formát bez zásahu.
 - **BD54** 10 428 potvrdených príkazov, všetky zmluvy a B03–B06, bez zmeny vstupov alebo výsledkov. Salient 177/182 v pásme pri bežnej dĺžke. Skryté údaje a neúspešné príkazy testované oddelene.
 - **BD55** 106 testov BD a 189 kampane bez zlyhaní a vynechaní. Platforma, oddelený zber 240 bojov, kontrola KS47 a čítania pre MP52, spustiteľná ukážka. Bez nasadenia.
+- **BD56** Záloha BD55, kontrola žurnálu B07 a primárneho zápisu. Avízo, prepočet a zásah majú oddelené dôkazy.

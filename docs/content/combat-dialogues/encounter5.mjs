@@ -1,9 +1,10 @@
-// Browser-safe B11.11a adapter. The caller owns persistence and the commit callback.
+// Browser-safe B11.11a / B11.12c adapter. The caller owns persistence and the commit callback.
 import {dialogueBridge} from './safe.mjs'
 import {bosses} from './roster.mjs'
 import {resolve5} from './reactions5.mjs'
 import {details} from './mechanics5.mjs'
-const ids=['Inbox','Dashboard','Query','Sas']
+import {meetingFacts} from './mechanics6.mjs'
+const ids=['Inbox','Dashboard','Query','Sas','Meeting']
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const alive=h=>h.team.filter(x=>x.hp>0).map(x=>x.id)
 const party=h=>h.team.map(t=>t.id)
@@ -11,13 +12,15 @@ const board=h=>({maxBoss:h.maxBoss,boss:h.boss,ward:h.ward,team:h.team.map(({id,
 const position=(s,id)=>s[id+'Log']?.events??[]
 export function lineage(s){
  return JSON.stringify([s.campaignNo,s.run.seed,s.route[0],s.difficulty,
-  s.kitchen?.events?.filter(e=>e[0]==='return').length??0])
+  s.kitchen?.events?.filter(e=>e[0]==='return').length??0,
+  ...(s.secondKitchen?[s.secondKitchen.events]:[])])
 }
 // This is the live trust boundary. No previews, cached commands or proposed transitions.
 export function readCommit(path,storage,{source,stage,prior,state,move}={}){
  try{
   const name=ids[stage-3],id=name.toLowerCase(),read=path['current'+name]
   if(source!=='commit'||!state||!same(path.readSave(storage),state)||state.edition!=='D5')return null
+  if(stage===7&&storage.getItem(path.checkpoint)!==JSON.stringify(state))return null
   const log=position(state,id)
   const after=read(state)
   if(!after)return null
@@ -28,7 +31,7 @@ export function readCommit(path,storage,{source,stage,prior,state,move}={}){
    return {...base,before:null,move:null}
   }
   if(![id,id+'Opening'].includes(prior.phase)||lineage(prior)!==base.lineage||
-    ![id,'free'+stage].includes(state.phase)||move[0]==='draw')return null
+    !([id,'free'+stage].includes(state.phase)||stage===7&&state.phase==='meetingDone'&&prior.secondKitchen.events.some(e=>e[0]==='return'&&e[1]))||move[0]==='draw')return null
   const old=position(prior,id),tail=log.slice(old.length)
   if(!same(log.slice(0,old.length),old)||!same(tail[0],move))return null
   const draw=tail.length===2&&same(tail[1],['draw'])
@@ -66,6 +69,7 @@ export function project5(cfg,r){
   if(!Number.isSafeInteger(seq)||seq<1||opening!==(!move&&!before&&!after.last)||
     !opening&&(!same(move,after.last.move)||before.attempt!==after.attempt||
       !same(before.announcement,after.last.announcement)||before.battle.outcome!=='active'))return null
+  if(cfg.stage===7&&!opening&&!before.legal.moves.some(m=>same(m,move)))return null
   const prev=before??after,a=prev.battle.heroes,b=after.battle.heroes
   if(!same(cfg.party,party(a))||!same(cfg.party,party(b)))return null
   const phase=after.announcement?.phase??prev.announcement.phase,previousPhase=prev.announcement.phase
@@ -99,7 +103,8 @@ export function project5(cfg,r){
    for(const id of alive(a))if(!alive(b).includes(id))add('down',{id})
    if(phase>previousPhase)add('phase',{phase})
    details(r,step,add)
-   resolve5(cfg.boss,facts,step)
+   if(r.stage===7)meetingFacts(r,step,add,facts)
+   else resolve5(cfg.boss,facts,step)
    if(after.battle.outcome!=='active')add(after.battle.outcome)
   }
   if((opening||a.turn!==b.turn)&&after.announcement)add('announcement',{name:after.announcement.name,
