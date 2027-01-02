@@ -77,3 +77,4 @@
 - KS76 · Príručka troch protokolov · kontrola prešla (node --test verify7.mjs).
 - KS77 · Výsledok pri bráne a pomoc · kontrola prešla (node --test verify7.mjs).
 - KS78 · Príprava Hex a priznanie pri audite · kontrola prešla (node --test verify7.mjs).
+- KS79 · Dôkazy, história a dobrovoľná námietka · kontrola prešla (node --test verify7.mjs).

@@ -99,3 +99,18 @@ test('KS78 · prepared boundary states with real preparation and reserve',async(
   }
  }
 })
+import {auditorGuide} from './auditor7.mjs'
+test('KS79 · acceptance is separate from availability and attack history',()=>{
+ const s=journal('9'),e={phase:'auditor',outcome:'active',turn:1}
+ const f={announcement:{name:'Záznam o pochybení'},legal:{moves:[['end']]},battle:{}}
+ auditorGuide(s,e,f)
+ for(const id of ['waive9','finding9','accepted9','report9','strip9'])assert.equal(page7(s,id),null)
+ f.legal.moves.push(['end','hex'])
+ auditorGuide(s,e,f)
+ assert.ok(page7(s,'waive9'))
+ assert.equal(page7(s,'accepted9'),null)
+ f.last={move:['end','hex']}
+ f.battle.hexUsed=true
+ auditorGuide(s,{...e,outcome:'loss'},f)
+ assert.ok(page7(s,'accepted9'))
+})

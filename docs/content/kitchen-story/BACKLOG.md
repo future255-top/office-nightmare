@@ -77,3 +77,4 @@
 - [x] KS76 · Príručka troch protokolov
 - [x] KS77 · Výsledok pri bráne a pomoc
 - [x] KS78 · Príprava Hex a priznanie pri audite
+- [x] KS79 · Dôkazy, história a dobrovoľná námietka
