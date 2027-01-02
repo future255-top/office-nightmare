@@ -30,7 +30,8 @@ export function replayEncounter(stage,m,options,battle,moves,aid){
   check(move,legal)
   const {count}=effects,at=count.used.length,paid=count.refunds
   if(m.prepareEnd&&move[0]==='end')battle=m.prepareEnd(battle,move,announcement)
-  const step=effects.play(battle,move)
+  // The story reaction consumes neither a card nor a combo position.
+  const step=move[0]==='aurora'&&m.freeAction?{state:m.freeAction(battle)}:effects.play(battle,move)
   if(step.result&&aid==='energy'&&battle.heroes.turn===1&&step.state.outcome==='active')
    step.state.opening.e=++step.state.heroes.energy
   last={move,announcement,result:step.result,earned:count.used.slice(at),refund:count.refunds-paid}

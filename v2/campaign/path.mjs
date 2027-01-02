@@ -564,3 +564,16 @@ export function confirmAuditor(storage,p,team,changes={},onDegraded){
 export function commitAuditor(storage,p,move,onDegraded){
  return commitDecision(storage,p,move,proposeAuditorMove,onDegraded)
 }
+
+import {requiredKpi,kpiPlan as planKpi,kpiLoadout} from './kpi-opening.mjs'
+export function kpiNotice(p){
+ if((p?.phase==='firewallDone'||atAuditor(p)||p?.phase==='room3')&&ready(p))return {stage:10,required:requiredKpi}
+ return null
+}
+export function kpiPlan(p){
+ return p?.phase==='room3'&&ready(p)?planKpi(p):null
+}
+export function previewKpi(p,team,changes={}){
+ if(p?.phase!=='room3'||!ready(p))return null
+ try{return kpiLoadout(p,team,changes)}catch{return null}
+}

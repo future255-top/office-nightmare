@@ -20,8 +20,8 @@ export function met(k){
   default:throw Error(k.kind)
  }
 }
-export function settle(s,n,result,seed){
- const h=n.heroes,k={...s.kpi},phase=s.opening.before<83?2:1
+export function settle(s,n,result,seed,max=166){
+ const h=n.heroes,k={...s.kpi},phase=s.opening.before<max/2?2:1
  const damage=s.opening.before-h.boss
  function overload(value){
   h.boss=Math.max(0,h.boss-value)

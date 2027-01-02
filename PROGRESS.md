@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-02 · B11.16a · KPI Devourer a Svetlo pravdy
+
+[Pravidlá KPI](docs/B11_KPI.md) a obmedzenie na 36 trojíc s Aurorou. Na obnovených trasách prešlo 216 prehratí, z toho 144 zhodných s D5. Uloženie priebehu do kampane je samostatný krok. Prešlo tiež všetkých 30 kontrol balíka BD67 na obnovených testovacích vstupoch. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1116a-b0c93542`.
+
 ## 2027-01-02 · B11.15a · Tretia kuchynka a bezplatné zmeny špecializácií
 
 [Po audite](docs/B11_KITCHEN.md) sa vyliečia všetci desiati. Prenáša sa bonus pre rezervu, výbava a najnižšia zmluva. Prešlo 27 skúšok vrátane troch zmlúv po tretiu kuchynku. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1115a-5cd7a6ad`.
