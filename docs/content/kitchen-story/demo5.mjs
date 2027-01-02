@@ -39,13 +39,13 @@ function drain(j,e,reading,optional=false){
  }
  return {j,ids}
 }
-function report(reading){
+export function report(reading){
  const sum=kind=>words(reading.filter(t=>t.kind===kind).flatMap(t=>t.lines))
  const story=sum('story'),optional=sum('lesson')+sum('note')+sum('conversation')
  return {story,optional,blocks:reading.length,storyBlocks:reading.filter(t=>t.kind==='story').length,
   lessons:reading.filter(t=>t.kind==='lesson').length,seconds:[120,180,240].map(rate=>Math.round((story+optional)*60/rate))}
 }
-export function run(i,first,details=false){
+export function run(i,first,details=false,onRoom=null){
  const log=[],reading=[],id='r-'+i+'-'+first
  let j=journal(id),lost,alternative=false
  function observe(x){
@@ -79,7 +79,11 @@ export function run(i,first,details=false){
  }
  const {db,s,seq}=route(i,first,observe)
  assert.equal(seq,log.length)
- assert.deepEqual([...new Set(log.map(row=>row[0]))],p.steps.slice(0,-1))
+ // KS60 covers the same 30 phases through free6 even on a longer engine.
+ const prefix=p.steps.slice(0,p.steps.indexOf('room2')+1)
+ assert.equal(prefix.at(-2),'free6')
+ assert.equal(prefix.length,31)
+ assert.deepEqual([...new Set(log.map(row=>row[0]))],prefix.slice(0,-1))
  assert.equal(s.claims.length,4)
  const prior=j
  const second=memory(s)
@@ -90,6 +94,7 @@ export function run(i,first,details=false){
  assert.equal(p.previewKitchenReturn(second),null)
  assert.equal(p.commitKitchen(second,active.p,['enter']),null)
  assert.equal(active.p.claims.length,4)
+ onRoom?.(active.p,j,structuredClone(reading))
  j=prior
  const plan=p.previewKitchenReturn(db)
  assert.deepEqual(plan.lost.victories,[4,5,6])

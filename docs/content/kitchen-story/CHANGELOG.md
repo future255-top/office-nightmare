@@ -69,3 +69,4 @@
 - KS68 · Samostatná kontrola 40 úrovní II a 80 špecializácií proti progression. Živý výber patrí Path.
 - KS69 · Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.
 - KS70 · node joint6.mjs prešiel cez 182 potvrdení, 69 blokovaní reči, obnovu 05b.K2 a oba poradia konfliktu free6.
+- KS71 · node matrix6.mjs --report prešiel všetky pôvodné riadky aj predĺženia B07. Výsledky sú v routes6.json.

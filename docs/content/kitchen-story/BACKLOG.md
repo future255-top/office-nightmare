@@ -69,3 +69,4 @@
 - [x] KS68 · Jedna odmena a aktuálne popisy oboch vetiev
 - [x] KS69 · Návrat a pamäť priechodu
 - [x] KS70 · Spoločný krok BD55, KS a MP66
+- [x] KS71 · Dvadsaťjeden trás až po odmenu a návrat
