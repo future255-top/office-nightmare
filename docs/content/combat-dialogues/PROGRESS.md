@@ -68,3 +68,4 @@
 - **BD66** Kontrolná vzorka B01–B07 a meranie rytmu · 5 / 5 OK.
 - **BD67** Odovzdanie Meeting Puppeteer a spoločná regresia · 136 / 136 OK.
 - **BD68** Mapa dôkazov a potvrdené vstupy B08–B09 · 2 / 2 OK.
+- **BD69** Koniec Meetingu a spoločná skúška B07 · 2 / 2 OK.
