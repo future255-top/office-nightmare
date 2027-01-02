@@ -65,3 +65,4 @@
 - KS64 · Hlasy, obrana a poradie rečníkov — Päť krátkych rád a hesiel podľa avíza vrátane overenia oboch poradí 7a a 7b na troch zmluvách.
 - KS65 · Prehra a nový pokus bez opakovania úvodu — Rada len k viditeľnému zásahu. Zmena tímu a pomoc bez liečenia. Remíza je modelová.
 - KS66 · Desiaty hlas a posledné väzenie — Chronosova námietka pred potvrdeným Z06 alebo Z07. Prvý prejav všetkých siedmich podľa 8A.
+- KS67 · Opäť desiati a obnova čítania — ALL-07 len po siedmich odlišných záchranách v poradí hry. Väzba na profil, slot a revíziu.

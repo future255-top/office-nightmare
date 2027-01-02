@@ -65,3 +65,4 @@
 - [x] KS64 · Hlasy, obrana a poradie rečníkov
 - [x] KS65 · Prehra a nový pokus bez opakovania úvodu
 - [x] KS66 · Desiaty hlas a posledné väzenie
+- [x] KS67 · Opäť desiati a obnova čítania

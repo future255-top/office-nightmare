@@ -89,4 +89,50 @@ function finale(s,x,path){
  if(path.meetingVictory(p)?.hero?.toLowerCase()!==id)return
  admit(s,e,{id:'11b',kind:'story',film:'11b',lines:objection})
  admit(s,e,firstSign(id))
+ admit(s,e,reunion)
+}
+import {answer,resume,terminal,archive} from './journal5.mjs'
+const reunion={id:'ALL-07',film:'12',kind:'story',lines:[
+ note('V poškodenej kancelárii sa opäť stretnú všetci desiati. Aegis pozrie na svoju dlaň.'),
+ line('aegis','Vtedy… keď si ku mne vystrela ruku…'),
+ line('aegis','Stále som mala pocit, že mi chýbal jediný centimeter.'),
+ line('elixir','Dotkla si sa ma.'),
+ line('elixir','Nevedela som, kde som. Nič som nevidela.'),
+ line('elixir','Ale celý čas som si pamätala, že si sa ma pokúsila chytiť.'),
+ note('Objímu sa. Sedem svetiel postupne zhasne.'),
+ line('ember','Tak sme všetci.'),
+ line('architect','Desať ľudských premenných.'),
+ line('architect','Desať nevyriešených chýb.'),
+ note('Kľučka cvakne. Dvere sú stále zamknuté.')]}
+export function replay12(s){
+ return archive(s).includes(reunion.id)&&wholeTeam(s.rescued,s.present)?structuredClone(reunion):null
+}
+// Compare against a trusted host revision, never one taken from an imported book.
+const identity=({profile,run,slot,revision})=>JSON.stringify([profile,run,slot,revision])
+function valid(s,h){
+ return !!h.profile&&s.run===h.run&&Number.isInteger(h.slot)&&h.slot>=1&&h.slot<=3&&Number.isSafeInteger(h.revision)&&h.revision>=0
+}
+export function packet(s,h){
+ return valid(s,h)?{binding:identity(h),seq:s.seq,raw:JSON.stringify(s)}:null
+}
+export function reopen(box,h,path,p){
+ try{
+  if(box.binding!==identity(h)||!path.ready(p))return null
+  const s=resume(box.raw,h.run,box.seq)
+  if(!valid(s,h)||p.campaignNo!==s.campaign||s.phase!==p.phase||p.rescued.map(x=>x.toLowerCase()).join()!==s.rescued.join())return null
+  if(['free7','meetingDone'].includes(p.phase)){
+   if(!wholeTeam(s.rescued,s.present)||p.pool.length!==10||path.meetingVictory(p)?.hero!==p.rescued[6])return null
+   const expected=['11b','FREE-'+s.rescued[6],'ALL-07']
+   const pending=s.pending.filter(t=>t.kind==='story')
+   if(pending.map(t=>t.id).join()!==expected.filter(id=>!terminal(s,id)).join())return null
+   if(pending.some((t,i)=>t.scope!==s.phase||i>0&&(t.at!==0||t.status!=='available')||
+      t.status==='available'&&t.at!==0||t.at<0||JSON.stringify(t.lines)!==JSON.stringify(
+       t.id==='11b'?objection:t.id==='ALL-07'?reunion.lines:firstSign(s.rescued[6]).lines)))return null
+  }else if(s.pending.some(t=>['ALL-07','11b'].includes(t.id)))return null
+  return s
+ }catch{return null}
+}
+export function acknowledge(s,command){
+ if(command.id==='ALL-07'&&(!wholeTeam(s.rescued,s.present)||!terminal(s,'11b')||!terminal(s,'FREE-'+s.rescued[6])))return s
+ return answer(s,command)
 }

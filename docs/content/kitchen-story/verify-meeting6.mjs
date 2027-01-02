@@ -161,3 +161,28 @@ test('KS66 · each rescue has one first sign. Objection belongs to Chronos',()=>
  assert.equal(films.size,7)
  assert.equal(firstSign('chronos'),null)
 })
+import {replay12,packet,reopen,acknowledge} from './meeting6.mjs'
+test('KS67 · complete set, cursor, stale acknowledgement, archive and profile',()=>{
+ const ids=order('hex')
+ for(const wrong of [ids.slice(0,6),ids.toReversed(),[...ids.slice(0,6),ids[0]]])assert.equal(wholeTeam(wrong,cast),false)
+ assert.equal(wholeTeam(ids,cast.slice(1)),false)
+ const host={run:'example',profile:'a',slot:1,revision:94}
+ const path={ready:p=>p.valid,meetingVictory:p=>({hero:p.rescued[6]})}
+ const p={phase:'free7',pool:cast,rescued:ids,valid:true}
+ let s=skipMissing(skipMissing(model('hex')))
+ assert.equal(nextText(s).id,'ALL-07')
+ s=respond(respond(s,'offer'),'next')
+ const box=packet(s,host)
+ assert.deepEqual(reopen(box,host,path,p),s)
+ for(const change of [{profile:'b'},{slot:2},{run:'other'},{revision:95}])assert.equal(reopen(box,{...host,...change},path,p),null)
+ assert.equal(reopen(box,host,path,{...p,valid:false}),null)
+ const cmd={...nextText(s),run:s.run,seq:s.seq,type:'next'}
+ const a=acknowledge(s,cmd)
+ assert.equal(acknowledge(a,cmd),a)
+ s.pending[0].at=900
+ assert.equal(reopen(packet(s,host),host,path,p),null)
+ const end=skipMissing(a),snapshot=structuredClone(end)
+ replay12(end).lines.pop()
+ assert.deepEqual(end,snapshot)
+ assert.equal(replay12(model('nox')),null)
+})
