@@ -82,3 +82,4 @@
 - [x] KS81 · Návrat a príjemca v rezerve
 - [x] KS82 · Obnova rozčítaného denníka
 - [x] KS83 · Dvadsaťjeden trás a bezpečný návrat
+- [x] KS84 · Odovzdanie, tempo a reprodukcia KS73–84

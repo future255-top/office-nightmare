@@ -82,3 +82,4 @@
 - KS81 · Návrat a príjemca v rezerve · kontrola prešla (node --test verify7.mjs).
 - KS82 · Obnova rozčítaného denníka · kontrola prešla (node --test verify7.mjs).
 - KS83 · Dvadsaťjeden trás a bezpečný návrat · kontrola prešla (node --test verify7.mjs && node --check matrix7.mjs && node --check route7.mjs).
+- KS84 · Odovzdanie, tempo a reprodukcia KS73–84 · kontrola prešla (node demo7.mjs --check && node --check check7.mjs && node --test verify7.mjs).

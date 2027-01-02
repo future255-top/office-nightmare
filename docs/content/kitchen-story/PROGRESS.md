@@ -82,3 +82,4 @@
 - KS81 · Návrat a príjemca v rezerve — Projekcia viaže výpisy na uzavretú scénu a vylepšenie na inventár mimo trojice. Pri návrate obnoví druhú kuchynku.
 - KS82 · Obnova rozčítaného denníka — Overená pozícia, preskočenie a opakovaný príkaz pre každú vetu štyroch scén. Väzbu na slot potvrdzuje samostatný hostiteľský záznam.
 - KS83 · Dvadsaťjeden trás a bezpečný návrat — 21/21 cez auditorDone, 180 bodov. Po oprave polí kotvy opakované tri referenčné trasy, 15/15 cielených testov vrátane overenia histórie. Zostáva odovzdanie a kontrola platformy.
+- KS84 · Odovzdanie, tempo a reprodukcia KS73–84 — Prešlo 93 + 15 testov KS, 200 + 225 testov jadra, 21 trás a 4 ukážky. Integrácia atómového uloženia B08 a B09 ostáva na hostiteľovi.
