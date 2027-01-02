@@ -488,7 +488,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.16a** [KPI a Aurora](docs/B11_KPI.md), štyri ciele, šesť podôb útoku, dočasná II a ručné Svetlo pravdy.
 - [x] **B11.16b** [KPI Devourer](docs/B11_KPI.md) vrátane prehry, odmeny, návratu a obnovy.
 - [x] **B11.17a** [Voľný výber po KPI a rozdanie pre Archivára](docs/B11_ARCHIVIST.md).
-- [ ] **B11.17b** Pečate, odmena, dve fázy a útoky Archivára v porovnaní s D5.
+- [x] **B11.17b** [Bojové pravidlá Archivára a kontrola pečatí po štíte](docs/B11_ARCHIVIST.md).
+- [ ] **B11.17c** Napojenie Archivára na uloženie, prehru, odmenu a návrat do tretej kuchynky.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

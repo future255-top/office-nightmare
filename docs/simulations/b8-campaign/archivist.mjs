@@ -6,7 +6,7 @@ const shield=h=>h.team.reduce((n,t)=>n+t.shield,0)
 const ordinary=k=>!k.startsWith('!')
 const feasible=(s,key)=>basic.moves(s).filter(([k,t])=>k!==key&&t!==key)
 export function limits(h,d3=false){
- const second=h.boss<81
+ const second=h.boss<(h.maxBoss??162)/2
  if(d3)return {phase:second?2:1,damage:second?16:12,shield:second?11:8,team:second?3:2}
  return {phase:second?2:1,damage:second?10:8,shield:second?7:5,team:2}
 }
@@ -58,24 +58,27 @@ export function select(s,seed,previous,d3=false){
  }
  return null
 }
-export function archivist(seed,reward=true,d3=false){
+export function archivist(seed,reward=true,d3=false,model=basic,defer=false){
  function start(s,broken=0,previous=null,rest=false){
   const next={...s,blocked:[],broken,rest,archiveBonus:false}
   const picked=rest||s.outcome!=='active'?null:select(next,seed,previous,d3)
   return {...next,seal:picked?.seal??null,marked:picked?.seal.key??null}
  }
  function intent(s){
-  const p=basic.intent(s)
+  const p=model.intent(s)
   if(!p)return null
-  return {...p,phase:limits({boss:s.opening.before}).phase,seal:s.seal?{...s.seal,remaining:s.seal.need-progress(s.seal,s.heroes)}:null}
+  return {...p,phase:limits({boss:s.opening.before,maxBoss:s.heroes.maxBoss}).phase,seal:s.seal?{...s.seal,remaining:s.seal.need-progress(s.seal,s.heroes)}:null}
  }
  function step(s,move){
   if(move[0]==='end'){
-   const r=basic.step(s,move)
+   const r=model.step(s,move)
+   // The live encounter finishes counters, shields and delayed combo effects
+   // before examining the new hand. Historical experiments keep their order.
+   if(defer)return {...r,state:{...r.state,blocked:[],broken:s.broken,rest:s.archiveBonus}}
    return {...r,state:start(r.state,s.broken,s.marked,s.archiveBonus)}
   }
   if(s.seal&&move.includes(s.seal.key))throw Error('Zapečatená karta')
-  const r=basic.step(s,move),n=r.state
+  const r=model.step(s,move),n=r.state
   if(s.seal&&progress(s.seal,n.heroes)>=s.seal.need){
    n.seal=null
    n.broken=s.broken+1

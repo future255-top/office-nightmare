@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-02 · B11.17b · Pečate a útoky Archivára
+
+[Dve fázy a odmena za tretiu pečať](docs/B11_ARCHIVIST.md). Výber po štíte a oneskorených efektoch chráni splniteľnosť. Prešlo 17 testov a 240 porovnaní s D5 pri rovnakom poradí vyhodnotenia. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1117b-1bdd3b72`.
+
 ## 2027-01-02 · B11.17a · Voľba zostavy po KPI
 
 [Príprava na Archivára](docs/B11_ARCHIVIST.md) zachováva odmeny aj vyradenie padlých. Pri 360 otvoreniach sedí rozdanie D5. Prešlo 17 testov. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1117a-3e13340f`.

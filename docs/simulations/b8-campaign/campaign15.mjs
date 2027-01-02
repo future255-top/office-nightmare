@@ -209,6 +209,12 @@ export function duel(p,stage,team,slots,seed,style,loadout,accuracy,previous,foc
    stats.lockTurns=(stats.lockTurns??0)+Number(s.locks.length>0)
    stats.keysUsed=(stats.keysUsed??0)+Number(s.usedKeys)
   }
+  // Optional live parity check. Preserve the historical D5 experiments.
+  if(k==='end'&&stage===10&&trial?.settledSeals&&step.state.outcome==='active'){
+   const n=step.state
+   n.opening.before=n.heroes.boss
+   step.state=original.start(n,n.broken,s.marked,n.rest)
+  }
   s=step.state
   if(k==='end'){
    if(trial?.aid==='energy'&&h.turn===1&&s.outcome==='active')s.heroes.energy++
