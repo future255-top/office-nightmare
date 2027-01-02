@@ -59,3 +59,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP53 · Inventúra ON/1 a hranice MP52 na troch zmluvách B11.11a
 - [x] MP54 · Jeden zápis Path a ON/1 s kontrolou revízie a obnovením po neistej odpovedi
 - [x] MP55 · Obnova každého kroku Inboxu z MP52, spam, pomoc, skutočná remíza a 20 trojíc
+- [x] MP56 · Dashboard, nezávislé kryštály, výbava a jeden potvrdený nárok B04
