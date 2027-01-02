@@ -79,3 +79,4 @@
 - KS78 · Príprava Hex a priznanie pri audite · kontrola prešla (node --test verify7.mjs).
 - KS79 · Dôkazy, história a dobrovoľná námietka · kontrola prešla (node --test verify7.mjs).
 - KS80 · Dva výpisy pre budúcu scénu 15 · kontrola prešla (node --test verify7.mjs).
+- KS81 · Návrat a príjemca v rezerve · kontrola prešla (node --test verify7.mjs).

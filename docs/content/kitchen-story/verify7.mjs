@@ -132,3 +132,13 @@ test('KS80 · admission, trust and two separate records',()=>{
  assert.equal(t[5].speaker,'hex')
  assert.equal(papers7(respond(respond(s,'offer'),'skip')).sheets.length,2)
 })
+import {reserve7,view7,result7} from './flow7.mjs'
+test('KS81 · no invented reserve or advance publication',()=>{
+ const p={phase:'auditorDone'},s={...journal('9'),phase:p.phase}
+ close9(s,{phase:p.phase,outcome:'win',team:['hex']})
+ assert.equal(result7(s,P,p,cards),null)
+ const fake={auditorVictory:()=>({team:['ember'],free:{hero:'ember',key:'h'}})}
+ assert.equal(reserve7(fake,p,cards),null)
+ assert.equal(view7(s,{speaking:true}).owner,'dialogue')
+ assert.equal(view7(s,{reward:true}).owner,'story')
+})
