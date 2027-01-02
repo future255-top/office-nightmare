@@ -49,3 +49,4 @@
 - KS48 · Vstup a bod obnovy `152eb3c304656f6c4e713eedc37ee05de511c69c`. B11.11a, záloha 152eb3c3, živá cesta po Inbox a porucha zápisu.
 - KS49 · Vstup a bod obnovy `2368cac39738feab43cdfa2817420353c19e2108`. Overená obnova v polovici textu, preskočenie a oddelenie archívu od prečítania.
 - KS50 · Vstup a bod obnovy `2d5c954e91737a5c2a77305c02c86661741678a6`. Skutočná Oracle, odomknutie 05b.K2 po Inboxe, nová hra bez starých znalostí deja.
+- KS51 · Vstup a bod obnovy `c0afc689e0fc8961c9ce307c65256e77fb1ddd31`. Skutočné prijatie aj odmietnutie, obnova, uzavretá voľba, sila incidentu a obmena 3a.

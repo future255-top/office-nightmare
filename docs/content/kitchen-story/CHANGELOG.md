@@ -49,3 +49,4 @@
 - KS48 · Zdroje B01–B06 a potvrdený vstup kampane · source5.mjs, route5.mjs, verify-source5.mjs, SOURCES_5.md
 - KS49 · Životný cyklus ponuky a obnoviteľný kurzor · journal5.mjs, verify-journal5.mjs
 - KS50 · Poradie prológov, prvej záchrany a druhej kamery · learning-map.mjs, story5.mjs, verify-story5.mjs
+- KS51 · Výučba Inboxu pred potvrdením voľby · inbox5.mjs, verify-inbox5.mjs

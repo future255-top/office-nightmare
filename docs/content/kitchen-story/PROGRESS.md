@@ -49,3 +49,4 @@
 - KS48 · Zdroje B01–B06 a potvrdený vstup kampane. Nasleduje KS49.
 - KS49 · Životný cyklus ponuky a obnoviteľný kurzor. Nasleduje KS50.
 - KS50 · Poradie prológov, prvej záchrany a druhej kamery. Nasleduje KS51.
+- KS51 · Výučba Inboxu pred potvrdením voľby. Nasleduje KS52.
