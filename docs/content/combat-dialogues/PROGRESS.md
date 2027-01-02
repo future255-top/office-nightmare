@@ -75,3 +75,4 @@
 - **BD73** Námietka Hex podľa záznamu súboja · 3 / 3 OK.
 - **BD74** Hlasy desiatich kolegov podľa totožnosti · 3 / 3 OK.
 - **BD75** Tempo s rezervou pre neskorú fázu · 3 / 3 OK.
+- **BD76** Jedno hlasové okno po zápise a prednosť príbehu · 5 / 5 OK.

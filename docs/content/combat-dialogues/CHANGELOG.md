@@ -75,3 +75,4 @@
 - **BD73** Ponuka a odmietnutie, prijatie iba po skutočnom zásahu, pretrvanie zistení, nemožnosť druhého použitia a koniec horením.
 - **BD74** Dve situácie a odpoveď pre každého. Kontrola roly, všetkých miest, cudzej karty, chýbajúceho a vyradeného rečníka.
 - **BD75** Na 33-ťahovej trase prvé meranie odhalilo 12 tichých ťahov za sebou. Upravený výber zachováva odstup a limity.
+- **BD76** BD7 kontroluje pôvod udalosti, slot, revíziu a živý tím. Povinné scény, vážne priznanie, odmena a prerušenie rušia ponuku. Obnova z nej nič neprehrá.

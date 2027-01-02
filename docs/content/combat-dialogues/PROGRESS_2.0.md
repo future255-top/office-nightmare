@@ -75,3 +75,4 @@
 - **BD73** [Vstup](https://github.com/future255-top/office-nightmare/commit/49005664d26a9b40c2d809a02168a4010bb45db7) · Ponuka a odmietnutie, prijatie iba po skutočnom zásahu, pretrvanie zistení, nemožnosť druhého použitia a koniec horením.
 - **BD74** [Vstup](https://github.com/future255-top/office-nightmare/commit/b438796ae80562b8844dec3a9d3acee06684005c) · Dve situácie a odpoveď pre každého. Kontrola roly, všetkých miest, cudzej karty, chýbajúceho a vyradeného rečníka.
 - **BD75** [Vstup](https://github.com/future255-top/office-nightmare/commit/1f11ad4ad8630893c85f75f7c7ff8c4fe0d183b0) · Na 33-ťahovej trase prvé meranie odhalilo 12 tichých ťahov za sebou. Upravený výber zachováva odstup a limity.
+- **BD76** [Vstup](https://github.com/future255-top/office-nightmare/commit/4526aa73213fcd241bdb6becf8921e073cedb69a) · BD7 kontroluje pôvod udalosti, slot, revíziu a živý tím. Povinné scény, vážne priznanie, odmena a prerušenie rušia ponuku. Obnova z nej nič neprehrá.

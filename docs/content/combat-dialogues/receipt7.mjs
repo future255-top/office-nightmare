@@ -6,7 +6,16 @@ export function branch7(s,stage){
   s.secondKitchen?.events,s.meetingLog,s.firewallChoice,stage===9?s.firewallLog:null,
   stage===9?s.auditorChoice:null,s.claims])
 }
+const verified=new WeakMap()
+export const verified7=r=>verified.has(r)&&verified.get(r)===JSON.stringify(r)
 export function readBattle7(path,storage,input){
+ try{
+  const r=read(path,storage,input)
+  if(r)verified.set(r,JSON.stringify(r))
+  return r
+ }catch{return null}
+}
+function read(path,storage,input){
  try{
   const {source,stage,state,prior,move}=input
   if(![8,9].includes(stage)||source!=='commit'||state?.edition!=='D5'||

@@ -75,3 +75,4 @@
 - [x] **BD73** Námietka Hex podľa záznamu súboja
 - [x] **BD74** Hlasy desiatich kolegov podľa totožnosti
 - [x] **BD75** Tempo s rezervou pre neskorú fázu
+- [x] **BD76** Jedno hlasové okno po zápise a prednosť príbehu
