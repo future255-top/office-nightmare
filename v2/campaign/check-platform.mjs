@@ -18,6 +18,7 @@ const {queryLines}=await import(new URL('v2/campaign/query-lines.mjs',root))
 const {sasLines}=await import(new URL('v2/campaign/sas-lines.mjs',root))
 const {meetingLines}=await import(new URL('v2/campaign/meeting-lines.mjs',root))
 const {firewallLines}=await import(new URL('v2/campaign/firewall-lines.mjs',root))
+const {kpiLines}=await import(new URL('v2/campaign/kpi-lines.mjs',root))
 const {auditorLines}=await import(new URL('v2/campaign/auditor-lines.mjs',root))
 for(let i=0;i<3;i++){
  const {db,won}=thirdWin(i)
@@ -97,6 +98,23 @@ for(let i=0;i<3;i++){
  }
  assert.equal(ninth.phase,'auditorDone')
  assert.equal(p.auditorVictory(p.readSave(audit)).book.stage,9)
+ const last=memory(ninth),third=p.commitKitchen(last,ninth,['enter'])
+ assert.equal(third.phase,'room3')
+ assert.equal(p.kpiPlan(third).teams.length,36)
+ const k=kpiLines[i],ready=p.commitKitchen(last,third,['team',k.team,{}])
+ let tenth=p.confirmKpi(last,ready)
+ assert.equal(tenth.phase,'kpiOpening')
+ for(const move of k.line){
+  tenth=p.commitKpi(last,tenth,move)
+  assert.ok(tenth,JSON.stringify(move))
+  assert.deepEqual(p.readSave(last),tenth)
+ }
+ assert.equal(tenth.phase,'prize10')
+ assert.equal(p.currentKpi(tenth).battle.auroraUsed,true)
+ const tenthDone=p.commitKpiReward(last,tenth,p.kpiRewards(tenth)[0])
+ assert.equal(p.kpiVictory(p.readSave(last)).book.stage,10)
+ assert.equal(tenthDone.claims.length,7)
+ assert.equal(p.confirmKitchenReturn(last,p.previewKitchenReturn(last),true).phase,'room3')
  assert.equal(p.confirmKitchenReturn(audit,p.previewKitchenReturn(audit),true).phase,'room2')
  const preview=p.previewKitchenReturn(eighth)
  assert.deepEqual(preview.lost.victories,[7,8])
@@ -106,4 +124,4 @@ for(let i=0;i<3;i++){
  assert.equal(p.confirmKitchenReturn(db,p.previewKitchenReturn(db),true).phase,'room')
 }
 hooks.deregister()
-console.log('Campaign settled Grand Auditor, specialized and returned to both kitchens independently on 3 contracts with platform substitutes',...intercepted)
+console.log('Campaign settled KPI Devourer, specialized and returned to all three kitchens independently on 3 contracts with platform substitutes',...intercepted)

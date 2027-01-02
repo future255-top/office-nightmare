@@ -486,7 +486,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [ ] **B11.14f** Zmerať prvé načítanie, čas zápisu aj opakované čítanie na fyzickom Samsungu A36.
 - [x] **B11.15a** [Tretia kuchynka](docs/B11_KITCHEN.md), výbava, zmena špecializácií a zachovanie bonusu pre rezervu.
 - [x] **B11.16a** [KPI a Aurora](docs/B11_KPI.md), štyri ciele, šesť podôb útoku, dočasná II a ručné Svetlo pravdy.
-- [ ] **B11.16b** Prepojiť KPI s uložením, opakovaním boja, odmenou a návratom do tretej kuchynky.
+- [x] **B11.16b** [KPI Devourer](docs/B11_KPI.md) vrátane prehry, odmeny, návratu a obnovy.
+- [ ] **B11.17a** Pripraviť vstup do jedenásteho boja s Archivárom, výber voľnej trojice a kontrolu pravidiel pečatí.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 

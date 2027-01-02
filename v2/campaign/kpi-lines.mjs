@@ -1,0 +1,6 @@
+// Elixir first, seed 47, retained kitchen loadout except for the team.
+export const kpiLines=[
+ {"team":["chronos","aurora","volt"],"line":[["a"],["Volt-0"],["Volt-2",1],["Aurora-1"],["Aurora-0",1],["end"],["Volt-1"],["!0"],["Volt-0"],["end"],["aurora"],["a"],["Volt-0"],["Volt-2",0],["Aurora-1"],["Aurora-0",1],["end"],["Volt-1"],["Volt-0"],["u"],["end"],["Aurora-0",0],["a"],["u"],["Aurora-1"],["Volt-2",0],["end"],["Volt-1"]]},
+ {"team":["chronos","aurora","volt"],"line":[["a"],["Volt-0"],["Volt-2",1],["Aurora-1"],["Aurora-0",1],["end"],["Volt-1"],["!0"],["Volt-0"],["end"],["aurora"],["a"],["Aurora-0",1],["Volt-0"],["Volt-2",1],["Aurora-1"],["end"],["Volt-1"],["u"],["Aurora-0",1],["end"],["a"],["Volt-0"],["Volt-2",0],["Aurora-1"],["Aurora-0",0],["end"],["Volt-1"],["u"]]},
+ {"team":["aurora","volt","nexus"],"line":[["Volt-1"],["Volt-0"],["Nexus-2"],["Aurora-0",0],["end"],["Nexus-1"],["!1"],["Volt-0"],["end"],["Volt-1"],["Volt-0"],["Nexus-2"],["Nexus-0",2],["end"],["Aurora-2"],["Volt-0"],["Volt-2",2],["Aurora-1"],["end"],["aurora"],["Nexus-0",0],["Volt-1"],["Nexus-2"],["Volt-2",0],["end"],["Aurora-2"],["Volt-0"],["Nexus-2"],["Aurora-1"],["end"],["Aurora-0",1],["Volt-1"],["Volt-2",1],["Nexus-0",1],["end"],["Volt-0"]]}
+]

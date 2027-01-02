@@ -5,8 +5,8 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 // A kitchen return can carry consecutive claims. A later abandoned attempt
 // with no reward must not erase the last paid selection for that stage.
 export function masteryClaim(stage,index){
- const slot=stage-6
- const previous=p=>p.secondKitchen.events.findLast(e=>e[0]==='return'&&e[slot])?.[slot].choice??null
+ const slot=stage>=10?stage-9:stage-6
+ const previous=p=>(stage>=10?p.thirdKitchen:p.secondKitchen).events.findLast(e=>e[0]==='return'&&e[slot])?.[slot].choice??null
  const claimFor=({key,tier,branch})=>tier==='III'?{kind:tier,key,branch}:{kind:tier,key}
  function restored(p,book){
   const old=previous(p)

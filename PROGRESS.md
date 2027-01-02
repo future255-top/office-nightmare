@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-02 · B11.16b · Uloženie desiateho súboja a návrat do tretej kuchynky
+
+[KPI s Aurorou](docs/B11_KPI.md) má ručnú schopnosť, pomoc po prehre, uloženie, siedmy výber a návrat do tretej kuchynky. Na troch zmluvách prešiel celý postup po desiatu výhru s náhradami rozhraní prehliadača aj skúška obnovy v nových procesoch po použití Svetla pravdy a po odmene. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1116b-985594e4`.
+
 ## 2027-01-02 · B11.16a · KPI Devourer a Svetlo pravdy
 
 [Pravidlá KPI](docs/B11_KPI.md) a obmedzenie na 36 trojíc s Aurorou. Na obnovených trasách prešlo 216 prehratí, z toho 144 zhodných s D5. Uloženie priebehu do kampane je samostatný krok. Prešlo tiež všetkých 30 kontrol balíka BD67 na obnovených testovacích vstupoch. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1116a-b0c93542`.

@@ -2,8 +2,8 @@ import {changeDifficulty} from '../live/contracts.mjs'
 import {trios} from '../../docs/simulations/b3-parties.mjs'
 import {cards} from '../../docs/simulations/b2-cards.mjs'
 import {recruit} from '../../docs/simulations/k29-injury.mjs'
-import {poolIds,rescueHealth} from './opening-rewards.mjs'
-import {inventory} from './progression.mjs'
+import {poolIds,rescueHealth,routeIds} from './opening-rewards.mjs'
+import {inventory,recordVictory,confirmUpgrade} from './progression.mjs'
 import {auditorVictory} from './auditor-path.mjs'
 import {gear} from './first-kitchen.mjs'
 import * as earlier from './second-kitchen.mjs'
@@ -71,6 +71,13 @@ function read(p){
   }else if(op==='branches'&&event.length===2){
    changeBranches(book,v)
    choice=gear(book,teams,choice.inactive,choice.team,{},p.discoveries)
+  }else if(op==='return'&&event.length===2){
+   if(v===null)continue
+   if(!v?.choice||!same(v,{team:v.team,choice:earlier.rewardIdentity(v.choice)}))
+    throw Error('Chybná história KPI')
+   // Validate against the book at this point, before any later branch changes.
+   const won=recordVictory(book,10,v.team,routeIds(p),p.run.seed)
+   confirmUpgrade(won.book,v.choice)
   }else throw Error('Neplatná voľba v tretej kuchynke')
  }
  return {...d,...choice,book,roster:poolIds(p),unlocked:win.unlocked,free:win.free}
@@ -91,7 +98,7 @@ export function roomInventory(p,hero){
  return s?.roster.includes(hero)?inventory(s.book,hero,s.inactive):[]
 }
 export function proposeKitchen(p,move){
- if(!Array.isArray(move))return null
+ if(!Array.isArray(move)||move[0]==='return')return null
  if(p.phase==='auditorDone'&&same(move,['enter']))
   return {...p,phase:'room3',thirdKitchen:{visit:3,events:[]},pool:heal(p)}
  if(!here(p))return earlier.proposeKitchen(p,move)
@@ -112,5 +119,5 @@ export function extendsThird(old,p){
  if(!here(old))return !here(p)||old.phase==='auditorDone'&&!p.thirdKitchen.events.length
  if(!here(p))return false
  const a=old.thirdKitchen.events,b=p.thirdKitchen.events
- return same(a,b.slice(0,a.length))&&b.length<=a.length+1
+ return same(a,b.slice(0,a.length))&&(a.length===b.length||b.length===a.length+1&&b.at(-1)[0]!=='return')
 }

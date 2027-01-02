@@ -1,3 +1,5 @@
+import {atKpi,beforeKpi,validKpi,extendsKpi,kpiInventory,kpiReturn,proposeKpiMove,proposeKpiReward} from './kpi-path.mjs'
+export {kpiInventory,currentKpi,kpiRetryOptions,kpiVictory,kpiRewards,kpiClaim} from './kpi-path.mjs'
 import {atAuditor,beforeAuditor,proposeAuditor} from './auditor-opening.mjs'
 export {auditorEntry} from './auditor-opening.mjs'
 import {validAuditor,extendsAuditor,auditorInventory,auditorReturn,proposeAuditorMove} from './auditor-path.mjs'
@@ -40,8 +42,8 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-const returnCount=p=>firstReturns(p)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3']
+const returnCount=p=>firstReturns(p)+(p.thirdKitchen?.events.filter(e=>e[0]==='return').length??0)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3','kpiOpening','kpi','prize10','kpiDone']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -78,9 +80,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const ninth=beforeThird(p),eighth=beforeAuditor(ninth),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  const third=beforeKpi(p),ninth=beforeThird(third),eighth=beforeAuditor(ninth),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(ninth)&&validThird(p)
+   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(ninth)&&validThird(third)&&validKpi(p,third)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -245,7 +247,8 @@ export function readSave(storage){
   if(sameRun(copy,safe)&&returnCount(copy)!==returnCount(safe))
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&((safe.thirdKitchen?.events.length??0)>(copy.thirdKitchen?.events.length??0)||
+    (safe.phase===copy.phase&&((safe.kpiLog?.events.length??0)>(copy.kpiLog?.events.length??0)||
+      (safe.thirdKitchen?.events.length??0)>(copy.thirdKitchen?.events.length??0)||
       (safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
       (safe.auditorLog?.events.length??0)>(copy.auditorLog?.events.length??0)||
       (safe.firewallLog?.events.length??0)>(copy.firewallLog?.events.length??0)||
@@ -272,7 +275,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3','kpiOpening','kpi','prize10','kpiDone'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -307,7 +310,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsNinth(old,p)||
+    !extendsKpi(old,p)||!extendsNinth(beforeKpi(old),beforeKpi(p))||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -350,8 +353,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atMeeting(p)||atFirewall(p)||atAuditor(p)||p.phase==='room3'){
-  const read=p.phase==='room3'?roomInventory:atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
+ if(atKpi(p)||atMeeting(p)||atFirewall(p)||atAuditor(p)||p.phase==='room3'){
+  const read=atKpi(p)?kpiInventory:p.phase==='room3'?roomInventory:atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
   .map(({key,tier,branch})=>tier==='III'?{key,rank:3,branch}:{key,rank:tier==='II'?2:1})
  }
@@ -481,11 +484,11 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
-const returnPlan=p=>atAuditor(p)?auditorReturn(p):atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
+const returnPlan=p=>atKpi(p)?kpiReturn(p):atAuditor(p)?auditorReturn(p):atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old)&&!atAuditor(old))return null
+ if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old)&&!atAuditor(old)&&!atKpi(old))return null
  const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
@@ -576,4 +579,15 @@ export function kpiPlan(p){
 export function previewKpi(p,team,changes={}){
  if(p?.phase!=='room3'||!ready(p))return null
  try{return kpiLoadout(p,team,changes)}catch{return null}
+}
+
+// Only the already saved kitchen loadout can reveal the first hand.
+export function confirmKpi(storage,p,onDegraded){
+ return commitDecision(storage,p,null,old=>old.phase==='room3'?go(old,'kpiOpening'):null,onDegraded)
+}
+export function commitKpi(storage,p,move,onDegraded){
+ return commitDecision(storage,p,move,proposeKpiMove,onDegraded)
+}
+export function commitKpiReward(storage,p,choice,onDegraded){
+ return commitDecision(storage,p,choice,proposeKpiReward,onDegraded)
 }
