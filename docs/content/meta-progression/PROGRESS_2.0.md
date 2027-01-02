@@ -58,3 +58,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP52 · Odovzdanie MP38 až MP52, audit a overený príklad, skutočný IndexedDB čaká na Chromium
 - [x] MP53 · Inventúra ON/1 a hranice MP52 na troch zmluvách B11.11a
 - [x] MP54 · Jeden zápis Path a ON/1 s kontrolou revízie a obnovením po neistej odpovedi
+- [x] MP55 · Obnova každého kroku Inboxu z MP52, spam, pomoc, skutočná remíza a 20 trojíc
