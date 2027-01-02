@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.13b · Tri protokoly a päť útokov
+
+[Firewall Guardian](docs/B11_FIREWALL.md) · Prešlo 17 kontrol pravidiel a jedna samostatná skúška špecializácií. Na Pracovnom dni sa zhodlo 336 porovnaní s D5, z toho 231 výhier automatickej stratégie. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1113b-a6ce0a76`.
+
 ## 2027-01-02 · B11.13a · Výber tímu a prenos špecializácie
 
 [Firewall Guardian](docs/B11_FIREWALL.md) · Prešlo 11 testov. Na trase 47 bolo dostupných 120, 84 a 120 trojíc podľa zmluvy, z toho 100 so špecializovanou kartou. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1113a-f795b2ee`.

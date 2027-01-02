@@ -7,7 +7,7 @@ import {deal} from '../b7-trio.mjs'
 import {modelParty} from '../b7-model-party.mjs'
 export const draft={Firewall:158,Archivist:162,KPI:166,Replicator:170,Admin:174}
 // Explicit opt-in keeps the B8.5.8 pacing experiment reproducible.
-export function prototype(id,protocolSeed=null,keepPile=false,{max=draft[id]}={}){
+export function prototype(id,protocolSeed=null,keepPile=false,{max=draft[id],price,baseEnergy=5}={}){
  const firewall=id==='Firewall'&&protocolSeed!==null
  const metrics=id==='KPI'&&protocolSeed!==null
  const admin=id==='Admin'&&protocolSeed!==null
@@ -26,8 +26,8 @@ export function prototype(id,protocolSeed=null,keepPile=false,{max=draft[id]}={}
    const notice=firewall?{protocol:o.protocol,remaining:o.protocol==='repair'?Math.max(0,12-o.before+o.boss):null}:{}
    return {...notice,name:id,target,spread,phase,force,forces:o.life.map((_,i)=>target.includes(i)?force+(replica&&i===aim?e.extra:0):0)}
   },
-  resolve(o,e){
-   const r=resolveTurn(o,e,raw.intent(o,e))
+  resolve(o,e,plan=raw.intent(o,e)){
+   const r=resolveTurn(o,e,plan)
    if(firewall&&o.protocol==='repair'&&r.outcome==='active'){
     r.interrupted=o.before-o.boss+r.tick>=12
     r.healed=r.interrupted?0:Math.min(8,max-r.after.boss)
@@ -67,7 +67,9 @@ export function prototype(id,protocolSeed=null,keepPile=false,{max=draft[id]}={}
  function step(s,move){
   const [k]=move
   if(k==='end'){
-   const {heroes,opening,result}=resolveBossTurn(s.heroes,raw,s.opening,effects(s),{energy:5-s.loan,regen:s.regen})
+   // Supply the live quote only to this resolution, without a global trial hook.
+   const resolver=price?{resolve:(o,e)=>raw.resolve(o,e,price(s,raw.intent(o,e)))}:raw
+   const {heroes,opening,result}=resolveBossTurn(s.heroes,resolver,s.opening,effects(s),{energy:baseEnergy-s.loan,regen:s.regen})
    const n=deal(heroes,s.rng,(archive||metrics||keepPile)?s.heroes.pile:heroes.pile,s.discard.concat(s.heroes.hand),!!opening,
     id==='Admin'&&!admin&&heroes.turn%2===1?4:id==='Archivist'&&s.archiveBonus?6:5)
    const banned=id==='Archivist'?s.played.filter(x=>!x.startsWith('!')).slice(-2):[]

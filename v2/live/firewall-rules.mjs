@@ -1,3 +1,5 @@
+import {replayEncounter} from './encounter-combat.mjs'
+import {cardCost,limits} from '../../docs/simulations/b3-abilities.mjs'
 import {prototype,draft} from '../../docs/simulations/b8-campaign/prototypes.mjs'
 import {bonus,increase} from '../../docs/simulations/b8-campaign/balance.mjs'
 import {rewardPlan} from '../../docs/simulations/b8-campaign/b10-weak.mjs'
@@ -28,7 +30,8 @@ function variation(s,p){
 export function firewallRules(difficulty,seed){
  const scale=encounterScale(difficulty),max=scale.health(firewallHP)
  const {rate,redirect}=contract(difficulty)
- const model=prototype('Firewall',seed,true,{max})
+ // The shared client combo layer adds the fifth point after settlement.
+ const model=prototype('Firewall',seed,true,{max,price,baseEnergy:4})
  function price(s,raw){
   if(!raw)return null
   const p=rewardPlan(s,variation(s,raw))
@@ -66,9 +69,29 @@ export function firewallRules(difficulty,seed){
   }
   return next
  }
- return {intent,announce,start:s=>announce(model.startProtocols(s))}
+ function advance(s,out){
+  if(!out.result||out.state.outcome!=='active')return out
+  const n=out.state
+  if(s.tactics.variant){
+   n.opening.before=n.heroes.boss
+   n.opening.openingLife=n.heroes.team.map(t=>t.hp)
+  }
+  return {...out,state:announce(n,{...s.tactics,blocked:out.result.fullBlocks>0})}
+ }
+ return {...model,intent,announce,advance,start:s=>announce(model.startProtocols(s))}
 }
 export function firewallFirst(state,difficulty,seed){
  const m=firewallRules(difficulty,seed),battle=m.start(state)
  return {battle,announcement:m.intent(battle)}
+}
+
+export function replayFirewall(battle,difficulty,seed,moves,aid='none'){
+ const m=firewallRules(difficulty,seed)
+ function options(s,plan){
+  if(!plan)return {moves:[],prices:{}}
+  const moves=m.moves(s)
+  const prices=Object.fromEntries(moves.map(([k])=>[k,k.startsWith('!')?limits.cost:cardCost(s.heroes,k)]))
+  return {moves:[...moves,['end']],prices}
+ }
+ return replayEncounter(8,m,options,battle,moves,aid)
 }

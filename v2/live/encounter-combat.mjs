@@ -20,7 +20,10 @@ function check(move,{moves,discard}){
 // externally supplied HP, hand, refunds, queued effects or a victory flag.
 export function replayEncounter(stage,m,options,battle,moves,aid){
  if(!Array.isArray(moves))throw Error('Chýbajú akcie')
- const effects=comboEffects(stage,m,endings,{energy:stage===3?4:5,revised:true})
+ // Mastery records trigger the once-per-turn branches and deferred effects.
+ // Rebuild these only for this replay, never persist or reuse them across attempts.
+ const trace=battle.deck.some(c=>c.branch)?{play:[],fire:[]}:null
+ const effects=comboEffects(stage,m,endings,{energy:stage===3?4:5,revised:true,trace})
  let announcement=m.intent(battle),legal=options(battle,announcement)
  let last=null
  for(const move of moves){
