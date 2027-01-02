@@ -67,3 +67,4 @@
 - **BD65** Siedmy súboj v dvoch nezávislých kópiách · 7 / 7 OK.
 - **BD66** Kontrolná vzorka B01–B07 a meranie rytmu · 5 / 5 OK.
 - **BD67** Odovzdanie Meeting Puppeteer a spoločná regresia · 136 / 136 OK.
+- **BD68** Mapa dôkazov a potvrdené vstupy B08–B09 · 2 / 2 OK.
