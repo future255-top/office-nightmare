@@ -60,3 +60,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP54 · Jeden zápis Path a ON/1 s kontrolou revízie a obnovením po neistej odpovedi
 - [x] MP55 · Obnova každého kroku Inboxu z MP52, spam, pomoc, skutočná remíza a 20 trojíc
 - [x] MP56 · Dashboard, nezávislé kryštály, výbava a jeden potvrdený nárok B04
+- [x] MP57 · Query, DISTINCT na piatom pokuse, ROLLBACK, odložená karta a nárok B05
