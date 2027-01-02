@@ -62,3 +62,4 @@
 - **BD60** Hranica štítu a strop tlaku, oba smery dvojice, plošná strata. Skutočná kombinácia 10 posunula stav zo 77 na 75 HP pred avízom.
 - **BD61** Dvadsať hlasových variantov. Všetkých 30 pozícií na dvoch trasách, s kontrolou identity, vyradenia a nedostupnej záchrany.
 - **BD62** Dve identity kampane, tri kontrolované opakovania, rýchla prehra a dlhá partia 70003. Meranie významu, textu a odstupov bez zásahu do hry.
+- **BD63** Skutočné KS60 a BD55 na troch trasách. 487 bodov, 31 výukových okien, 12 záchran, tri obnovenia počas 05b.K2 a nulové kolízie. B07 má voliteľné blokovanie hostiteľom.

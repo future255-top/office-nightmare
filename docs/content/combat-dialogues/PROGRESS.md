@@ -62,3 +62,4 @@
 - **BD60** Námietka, dvojice pri 7b a odložený zásah · 5 / 5 OK.
 - **BD61** Vecná a suchá odpoveď druhého rečníka · 5 / 5 OK.
 - **BD62** Rytmus a pamäť počutých viet · 5 / 5 OK.
+- **BD63** Jeden vlastník okna s KS60 · 6 / 6 OK.

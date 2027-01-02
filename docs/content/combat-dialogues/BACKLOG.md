@@ -62,3 +62,4 @@
 - [x] **BD60** Námietka, dvojice pri 7b a odložený zásah
 - [x] **BD61** Vecná a suchá odpoveď druhého rečníka
 - [x] **BD62** Rytmus a pamäť počutých viet
+- [x] **BD63** Jeden vlastník okna s KS60
