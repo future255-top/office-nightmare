@@ -58,3 +58,4 @@
 - **BD56** Potvrdené dvojice stavov Meeting Puppeteera · 2 / 2 OK.
 - **BD57** Predsedajúci a deväť bodov programu · 3 / 3 OK.
 - **BD58** Tichý súhlas podľa účastníkov · 4 / 4 OK.
+- **BD59** Povinná účasť a poradie pri 7a · 4 / 4 OK.

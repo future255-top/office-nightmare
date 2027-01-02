@@ -58,3 +58,4 @@
 - **BD56** [Vstup](https://github.com/future255-top/office-nightmare/commit/60870bee90af2542062d8fceb50fe6fac75c6398) · Záloha BD55, kontrola žurnálu B07 a primárneho zápisu. Avízo, prepočet a zásah majú oddelené dôkazy.
 - **BD57** [Vstup](https://github.com/future255-top/office-nightmare/commit/f73573059fc6a18c3266f737076b8a98ec3eb6db) · 27 nových replík, po tri na význam. Katalógy BD55 a význam scény 11b ostali zachované.
 - **BD58** [Vstup](https://github.com/future255-top/office-nightmare/commit/9885fdd223b4133536f5eb00984524db5ba0529b) · Platný hlas z karty aj ulti, opakovaný rečník bez prírastku. Program až po potvrdení, obe poradia overené.
+- **BD59** [Vstup](https://github.com/future255-top/office-nightmare/commit/e70157acbe53098208d554ec35b32c636dcadedc) · Rečník podľa bežných kariet, príjemca podľa útoku. Vyradený hrdina bez účasti, nulový zásah pri plnom štíte a koniec horením.

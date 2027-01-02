@@ -58,3 +58,4 @@
 - [x] **BD56** Potvrdené dvojice stavov Meeting Puppeteera
 - [x] **BD57** Predsedajúci a deväť bodov programu
 - [x] **BD58** Tichý súhlas podľa účastníkov
+- [x] **BD59** Povinná účasť a poradie pri 7a

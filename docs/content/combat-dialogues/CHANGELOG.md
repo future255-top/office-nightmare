@@ -58,3 +58,4 @@
 - **BD56** Záloha BD55, kontrola žurnálu B07 a primárneho zápisu. Avízo, prepočet a zásah majú oddelené dôkazy.
 - **BD57** 27 nových replík, po tri na význam. Katalógy BD55 a význam scény 11b ostali zachované.
 - **BD58** Platný hlas z karty aj ulti, opakovaný rečník bez prírastku. Program až po potvrdení, obe poradia overené.
+- **BD59** Rečník podľa bežných kariet, príjemca podľa útoku. Vyradený hrdina bez účasti, nulový zásah pri plnom štíte a koniec horením.

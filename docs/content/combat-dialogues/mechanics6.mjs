@@ -4,12 +4,18 @@ export function meetingFacts(r,step,add,facts){
  const x=a.announcement,y=b.announcement,z=b.last.result
  if(step.action!=='end'){
   voteAction(a,b,step,add)
+  if(y&&x.target.length===1&&y.target.length===1&&x.target[0]!==y.target[0]&&
+    b.battle.redirect===y.target[0]&&b.battle.heroes.team[y.target[0]].hp>0){
+   add('redirect',{to:b.battle.heroes.team[y.target[0]].id})
+   step.cue='redirect'
+  }
   const price=a.legal.prices[move[0]]
   if(Number.isInteger(price))add('cost',{actor:step.actor,price})
   if(y&&x.forces.some((v,i)=>y.forces[i]!==v))
    add('amended',{name:y.name,forces:[...y.forces]})
  }else if(z?.strike){
   voteResult(a,b,step,add)
+  attendance(a,b,step,add)
   const ids=a.battle.heroes.team.map(t=>t.id)
   if(z.loss.some(n=>n>0))add('impact',{heroes:ids.filter((_,i)=>z.loss[i]>0)})
   if(z.strike.name!==x.name)throw Error('Different attack')
@@ -34,4 +40,22 @@ function voteResult(a,b,step,add){
  add('agenda',{speakers:speakers.map(i=>a.battle.heroes.team[i].id),swapped:x.swapped,order:[...x.upcoming]})
  if(x.swapped&&x.needed>0)step.cue='silence'
  if(!x.swapped&&x.needed===0&&speakers.length>=2)step.cue='quorum'
+}
+
+function attendance(a,b,step,add){
+ const z=b.last.result,x=z.strike,s=a.battle
+ const living=s.heroes.team.map((t,i)=>t.hp?i:-1).filter(i=>i>=0)
+ if(x.name==='Povinná účasť'){
+  const spoke=s.opening.spoke
+  add('attendance',{present:living.filter(i=>spoke.includes(i)).map(i=>s.heroes.team[i].id)})
+  if(living.length>=2&&living.every(i=>spoke.includes(i)))step.cue='floor'
+ }
+ if(x.name!=='7a'||x.target.length!==1||x.chair!==s.tactics.chair||!living.includes(x.chair))return
+ const id=i=>s.heroes.team[i].id
+ const actors=s.sequence.map(key=>s.deck.find(c=>c.key===key)?.owner)
+ const chair=id(x.chair),at=actors.indexOf(chair)
+ if(!actors.every(h=>living.some(i=>id(i)===h))||!living.includes(x.target[0]))return
+ const reply=at<0?null:actors.slice(at+1).find(h=>h!==chair)??null
+ add('chairOrder',{chair,reply,target:id(x.target[0]),redirected:x.target[0]!==x.chair})
+ if(reply)step.cue='answer'
 }
