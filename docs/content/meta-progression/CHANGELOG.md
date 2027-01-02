@@ -121,3 +121,7 @@ Automatické vylepšenie rezervy bez ôsmej záchrany. Všetky tri auditorDone s
 ## MP88 · Návraty do druhej kuchynky v troch kampaniach
 
 Návraty do druhej kuchynky v troch kampaniach. Šesť návratov z B08 a B09 prešlo vrátane kontroly náhľadu, času, histórie a nemennosti susedných slotov. Opätovná výhra druhého slotu vrátila Aurora-0.
+
+## MP89 · Overenie vlastníka a konca histórie pri importe
+
+Overenie vlastníka a konca histórie pri importe. Osem skúšok prešlo vrátane starých pozícií, všetkých štyroch rozsahov, chýbajúceho konca, prepočítaného súčtu, presunu slotu a zlyhania pred zápisom. Demo troch slotov prešlo čistým importom.

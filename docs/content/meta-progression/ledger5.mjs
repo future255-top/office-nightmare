@@ -3,7 +3,7 @@ import {check,count,cards} from './catalog.mjs'
 import {bossAt,clone,fresh,slotOK,keys,validateState} from './campaign.mjs'
 import {credit} from './clock5.mjs'
 import {checkpoint} from './autosave.mjs'
-import {opening4,pathOf,samePath} from './opening4.mjs'
+import {checkFirstClear,opening4,pathOf,samePath} from './opening4.mjs'
 import {digest} from './transfer.mjs'
 export const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 export const current=s=>s.path5?.path??pathOf(s)
@@ -78,17 +78,24 @@ export function ledger5(deps,extra={}){
  const {P}=deps,legacy=opening4(deps,extra)
  // Never cache by digest. Only byte-identical histories may skip repeated replay.
  const verified=new Map()
- function replay5(s,receipts){
+ function replay5(s,receipts,slot,row){
    const {origin,log,path}=s.path5
    keys(origin,['start','log'])
    keys(origin.start,['difficulty','first','seed','previous'])
    if(origin.start.previous!==null)keys(origin.start.previous,['campaignNo','discoveries'])
    check(Array.isArray(origin.log)&&origin.log.length<=4096&&log.length&&Array.isArray(receipts))
+   // Reject truncated, substituted and trailing actions before costly replay.
+   // A matching tail never substitutes for the complete check below.
+   const last=receipts.findLast(r=>r.kind!=='dialogue')
+   check(last&&last.id===log.at(-1).id&&last.intent===JSON.stringify(log.at(-1).action),'MISSING_TAIL')
    // The saved path must still match a verified replay, even on a cache hit.
    const key=JSON.stringify([origin,log,receipts,s.claims])
    if(!verified.has(key)){
-     let p=legacy.begin(origin.start)
-     for(const a of origin.log)p=legacy.transition(p,a).next
+     let p=legacy.begin(origin.start),firstTeam
+     for(const a of origin.log){
+       p=legacy.transition(p,a).next
+       if(!firstTeam&&p.rescued.length)firstTeam=legacy.project(p).team
+     }
      check(p.phase==='inboxOpening','ORIGIN')
      const awards=origin.log.filter(a=>a.type==='reward')
      const evidence=receipts.filter(r=>r.kind==='reward')
@@ -117,9 +124,13 @@ export function ledger5(deps,extra={}){
      check(receipts.slice(at+1).every(r=>r.kind==='dialogue'),'MISSING_TAIL')
      check(samePath(JSON.parse(JSON.stringify(p)),path)&&same(paid,s.claims),'HISTORY')
      if(verified.size>=4)verified.delete(verified.keys().next().value)
-     verified.set(key,JSON.parse(JSON.stringify(p)))
+     verified.set(key,{path:JSON.parse(JSON.stringify(p)),firstTeam})
    }
-   check(samePath(verified.get(key),path),'HISTORY')
+   const accepted=verified.get(key)
+   check(samePath(accepted.path,path),'HISTORY')
+   // Bind a partial archive to the original owner even without its profile.
+   // Always check this outside the replay cache. Slot and run are external to Path.
+   checkFirstClear(row,slot,s,accepted.firstTeam,origin.start.difficulty)
    restore(s)
    return true
  }

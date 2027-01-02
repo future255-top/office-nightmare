@@ -43,11 +43,11 @@ export function pack(root,scope='full',slot){
  if(scope==='full')data.archive=root.archive
  return bounded(JSON.stringify({data,check:digest(JSON.stringify(data))}))
 }
-function validateSlot(row,codecs){
+function validateSlot(row,codecs,slot){
  keys(row,['current','previous','opening','kitchen','receipts','pending','delivered','offset','updated'])
  const s=validateState(row.current,codecs)
- if(s.path5)check(codecs.replay5?.(s,row.receipts)===true,'REPLAY5')
- if(s.path4)check(codecs.replay4?.(s,row.receipts)===true,'REPLAY')
+ if(s.path5)check(codecs.replay5?.(s,row.receipts,slot,row)===true,'REPLAY5')
+ if(s.path4)check(codecs.replay4?.(s,row.receipts,slot,row)===true,'REPLAY')
  for(const x of [row.previous,row.opening,row.kitchen])if(x!==null){
    check(validateState(x,codecs).run===s.run&&x.route.join()===s.route.join()&&x.playedMs<=s.playedMs)
    if(x.path5)check(codecs.replay5?.(x,row.receipts)===true,'REPLAY5')
@@ -70,7 +70,7 @@ export function validateRoot(root,codecs={}){
  check(root.slots.filter(r=>r?.current.clock5).length<=1,'CLOCK_CONFLICT')
  check(root.archive===null||codecs.archive?.(root.archive,root.profile)===true)
  for(const [i,row] of root.slots.entries())if(row!==null){
-   validateSlot(row,codecs)
+   validateSlot(row,codecs,i+1)
    check(row.current.run===root.profile.slots[i])
    const projected=row.pending.length?codecs.pending?.(root,i+1):root.profile
    const run=projected?.runs.find(r=>r.id===row.current.run)
@@ -104,7 +104,7 @@ export function unpack(current,text,codecs={}){
    check(slotOK(slot))
    const old=current.slots[slot-1]
    if(value===null){check(n===3&&!old&&stage===null);continue}
-   validateSlot(value,codecs)
+   validateSlot(value,codecs,slot)
    const s=value.current
    check(count(stage)&&stage<=15&&(s.chapter<=stage+1||value.pending.length))
    if(old){

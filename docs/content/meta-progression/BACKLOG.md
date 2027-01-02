@@ -126,3 +126,7 @@ Koniec podpory je auditorDone. Tretiu kuchynku dodá hlavný agent.
 ## MP88 · Návraty do druhej kuchynky v troch kampaniach
 
 MP89 preverí aj zámenu vlastníka pri čiastočnom importe.
+
+## MP89 · Overenie vlastníka a konca histórie pri importe
+
+Pred prvou výhrou stará čiastočná záloha nemá udalosť viazanú na slot. Integrita offline záznamu nepotvrdzuje pôvod súboru.

@@ -1,5 +1,5 @@
 // Pure adapter. Inject pinned game modules. No production storage or RNG.
-import {samePath,fresh,keys,clone,object,v21Check} from './campaign.mjs'
+import {bossAt,samePath,fresh,keys,clone,object,v21Check} from './campaign.mjs'
 import {cards,check,count} from './catalog.mjs'
 import {delivery} from './delivery.mjs'
 import {submit} from './autosave.mjs'
@@ -11,6 +11,17 @@ const lower=a=>a.map(x=>x.toLowerCase())
 const active=p=>['hydra','keeper'].includes(p.phase)
 const idFor=key=>cards.find(c=>c.key===key).id
 export const pathOf=s=>s.battle?.payload??s.path4.idle
+// Partial exports lack the profile. Reconstruct the original slot-bound event
+// from the first confirmed victory, including the original property order.
+export function checkFirstClear(row,slot,s,team,difficulty){
+ if(!row||!team)return
+ const key=s.run+'/clear/1'
+ const event={type:'clear',key,slot,run:s.run,mode:'campaign',first:s.route[0],
+   stage:1,boss:bossAt(1),team,difficulty}
+ const delivered=row.delivered.find(x=>x.id==='event/'+key)
+ const pending=row.pending.find(x=>x.event.key===key)
+ check(delivered?delivered.hash===digest(JSON.stringify(event)):samePath(pending?.event,event),'OWNER')
+}
 export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
  function begin({difficulty,first,seed,previous}){
    check(Number.isSafeInteger(seed)&&seed>0)
@@ -115,7 +126,7 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
        }
      }
    },
-   replay4:(s,receipts)=>{
+   replay4:(s,receipts,slot,row)=>{
      const {start,log}=s.path4
      keys(start,['difficulty','first','seed','previous'])
      if(start.previous!==null)keys(start.previous,['campaignNo','discoveries'])
@@ -123,8 +134,12 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
      const evidence=receipts.filter(r=>r.kind==='reward')
      check(awards.length===s.claims.length&&awards.every((a,i)=>
        evidence[i]?.claim==='stage'+a.stage&&evidence[i].intent===JSON.stringify(a)),'REWARD_CONFLICT')
-     let p=begin(start)
-     for(const a of log)p=transition(p,a).next
+     let p=begin(start),team
+     for(const a of log){
+       p=transition(p,a).next
+       if(row&&!team&&p.rescued.length)team=project(p).team
+     }
+     checkFirstClear(row,slot,s,team,start.difficulty)
      return samePath(p,pathOf(s))&&p.claims.every((_,i)=>s.claims.includes('stage'+(i+1)))
    }}
  function step(db,cmd,a,observe){
