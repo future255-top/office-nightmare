@@ -137,6 +137,9 @@ export function ledger5(deps,extra={}){
    x.path=q
    x.check=digest(JSON.stringify(q))
    x.log.push({id:cmd.id,action})
+   // A notice is bound to this exact decision only. No guessed BD or KS IDs.
+   const cue=proof?null:extra.notice?.(clone(q))
+   x.mail=cue?[{id:cue,status:'queued',key:s.run+'/'+cmd.id}]:[]
    const stage=q.rescued.length,events=[]
    const event={run:s.run,slot:cmd.slot,mode:'campaign'}
    const has=key=>row.delivered.some(d=>d.id==='event/'+key)||row.pending.some(d=>d.event.key===key)
