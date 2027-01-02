@@ -16,16 +16,18 @@ export function ready(P,p){
  return p
 }
 const allowed={commitInbox:1,commitKitchen:1,confirmDashboard:0,commitDashboard:1,
- commitDashboardReward:1,confirmQuery:2,commitQuery:1,commitQueryReward:1,confirmSas:2,commitSas:1}
+ commitDashboardReward:1,confirmQuery:2,commitQuery:1,commitQueryReward:1,confirmSas:2,commitSas:1,
+ confirmMeeting:0,commitMeeting:1,commitMeetingReward:1}
 export function decision(P,p,action){
  const [op,...args]=action
  check(Object.hasOwn(allowed,op)&&args.length===allowed[op],'COMMAND')
+ check(typeof P[op]==='function','UNSUPPORTED')
  const db=scratch(P,p)
  const next=P[op](db,p,...args)
  check(next&&same(JSON.parse(db.getItem(P.checkpoint)),next),'PATH_REJECTED')
  return JSON.parse(db.getItem(P.checkpoint))
 }
-const encounters=['Inbox','Dashboard','Query','Sas']
+const encounters=['Inbox','Dashboard','Query','Sas','Meeting']
 export function frame(P,p){
  const name=encounters.find(n=>p.phase.startsWith(n.toLowerCase()))
  return name&&!p.phase.endsWith('Done')?P['current'+name](p):null
@@ -40,7 +42,7 @@ export function projection({P,Progress,Opening,Room,Dashboard,Query,Sas},p){
  const team=gear.team
  const book=room?.book??win?.book??(chapter===3?Opening.openingProgress(p).book:
    chapter===4?Room.readRoom(Dashboard.beforeDashboard(p)).book:
-   chapter===5?P.dashboardVictory(Query.beforeQuery(p)).book:P.queryVictory(Sas.beforeSas(p)).book)
+   chapter===5?P.dashboardVictory(Query.beforeQuery(p)).book:chapter===6?P.queryVictory(Sas.beforeSas(p)).book:null)
  const health=fresh('projection',p.difficulty,p.route.map(h=>h.toLowerCase())).health,owned={},equipped={}
  const name=boss.toLowerCase()
  for(const [i,id] of Opening.poolIds(p).entries()){
@@ -48,18 +50,18 @@ export function projection({P,Progress,Opening,Room,Dashboard,Query,Sas},p){
    const hp=t?.hp??p.pool[i].hp
    health[id]={hp,down:!hp||!!win?.down?.includes(id),injured:p.pool[i].wound}
    equipped[id]=[]
-   for(const {key,active,...value} of Progress.inventory(book,id,gear.inactive)){
+   for(const {key,active,...value} of chapter===7?P.meetingInventory(p,id):Progress.inventory(book,id,gear.inactive)){
      const cid=ids.get(key)
      check(cid,'CARD')
      owned[cid]=value
      if(active)equipped[id].push(cid)
    }
  }
- const battle=f?{engine:'B1111a',boss:name,id:name+'-'+f.attempt,rng:f.battle.rng,payload:{phase:p.phase}}:null
+ const battle=f?{engine:chapter===7?'B1112c':'B1111a',boss:name,id:name+'-'+f.attempt,rng:f.battle.rng,payload:{phase:p.phase}}:null
  return {chapter,team,health,owned,equipped,battle,difficulty:p.difficulty,lowest:p.lowest,
    route:p.route.map(v=>v.toLowerCase()),rescued:p.rescued.map(v=>v.toLowerCase())}
 }
-const claimStages=[1,2,4,5]
+const claimStages=[1,2,4,5,7]
 export function ledger5(deps,extra={}){
  const {P}=deps,legacy=opening4(deps,extra)
  // Never cache by digest. Only byte-identical histories may skip repeated replay.
@@ -108,7 +110,7 @@ export function ledger5(deps,extra={}){
    return true
  }
  const codecs={...legacy.codecs,replay5,
-   battle:(b,s)=>s.path5?b.engine==='B1111a':legacy.codecs.battle(b,s),
+   battle:(b,s)=>s.path5?b.engine===(s.chapter===7?'B1112c':'B1111a'):legacy.codecs.battle(b,s),
    path5:s=>{
      const x=s.path5
      keys(x,['v','path','origin','log','check','legacy','mail'])
@@ -161,6 +163,12 @@ export function ledger5(deps,extra={}){
    check(slotOK(cmd.slot)&&cmd.confirmed===true&&count(cmd.time),'CONFIRM')
    const row=root.slots[cmd.slot-1]
    check(row?.current.run===cmd.run,'WRONG_RUN')
+   // The label may be localised. Let Path validate the offered identity.
+   if(action[0]==='commitMeetingReward'&&action.length===2&&action[1]&&Object.hasOwn(action[1],'text')){
+     const {text,...identity}=action[1]
+     check(typeof text==='string','LABEL')
+     action[1]=identity
+   }
    const intent=JSON.stringify(action)
    const prior=row.receipts.find(r=>r.id===cmd.id)
    if(prior){

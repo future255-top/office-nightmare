@@ -71,3 +71,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP65 · Desaťtisíc porúch B03 až B06, sto súbehov a 21 vzoriek studenej obnovy a návratu
 - [x] MP66 · Odovzdanie pre B11.8g, 585 úspešných testov a tri sloty po reštarte, reálny IndexedDB ostáva otvorený
 - [x] MP67 · Inventúra MP66, záloha, tri pripnuté stromy a 30 meraní free6
+- [x] MP68 · Jedna revízia ON/1 pre vstup, rozhodnutie, čas a výber odmeny Meeting Puppeteera
