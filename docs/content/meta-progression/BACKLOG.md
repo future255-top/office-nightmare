@@ -130,3 +130,7 @@ MP89 preverí aj zámenu vlastníka pri čiastočnom importe.
 ## MP89 · Overenie vlastníka a konca histórie pri importe
 
 Pred prvou výhrou stará čiastočná záloha nemá udalosť viazanú na slot. Integrita offline záznamu nepotvrdzuje pôvod súboru.
+
+## MP90 · Samostatná skúška IndexedDB a pamäťová simulácia
+
+Overiť samostatne skutočný IndexedDB a fyzické zariadenie. Skúšobný pôvod je lokálny a databáza má jedinečný názov.

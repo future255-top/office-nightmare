@@ -125,3 +125,7 @@ Návraty do druhej kuchynky v troch kampaniach. Šesť návratov z B08 a B09 pre
 ## MP89 · Overenie vlastníka a konca histórie pri importe
 
 Overenie vlastníka a konca histórie pri importe. Osem skúšok prešlo vrátane starých pozícií, všetkých štyroch rozsahov, chýbajúceho konca, prepočítaného súčtu, presunu slotu a zlyhania pred zápisom. Demo troch slotov prešlo čistým importom.
+
+## MP90 · Samostatná skúška IndexedDB a pamäťová simulácia
+
+Samostatná skúška IndexedDB a pamäťová simulácia. Pamäťová skúška prešla vrátane prerušenia, konfliktu, návratu a verzie databázy. browser7.py sa ukončil kódom 77. Pre Playwright chýba Chromium.
