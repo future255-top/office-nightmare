@@ -73,3 +73,4 @@
 - KS72 · Redakcia, čistá regresia a odovzdanie B07 · kontrola prešla (node --test verify-editor6.mjs).
 - KS73 · Mapa udalostí po siedmej odmene · kontrola prešla (node --test verify7.mjs).
 - KS74 · Návrat po siedmej odmene a avízo Hex · kontrola prešla (node --test verify7.mjs).
+- KS75 · Brána a prvé zahranie špecializácie · kontrola prešla (node --test verify7.mjs).

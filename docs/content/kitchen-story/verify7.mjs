@@ -23,3 +23,21 @@ test('KS74 · closed reunion remains known after return, not on a new run',()=>{
  assert.equal(settle7(fake,p,book).notice,null)
  assert.equal(book.pending.length,1)
 })
+import {specialization,enter8} from './source7.mjs'
+import {journal,nextText,respond} from './journal5.mjs'
+test('KS75 · first confirmed III, not a benched owner or another equipped card',()=>{
+ const f={choice:{team:['hex','volt','ember'],active:[{key:'h',tier:'III',branch:'B'}]},
+  battle:{deck:[{owner:'ember',key:'h',branch:'B'}]},last:{move:['a']}}
+ const s=journal('attempt'),e={phase:'firewall',outcome:'active',turn:1}
+ s.window='fw'
+ enter8(s,e,f,{})
+ assert.equal(nextText(s),null)
+ for(const patch of [{team:['hex','volt','nox']},{active:[]},{active:[{key:'p',branch:'B',tier:'III'}]}]){
+  assert.equal(specialization({...f,choice:{...f.choice,...patch}}).length,0)
+ }
+ f.last.move=['h']
+ enter8(s,e,f,{})
+ assert.equal(nextText(s).id,'firstIII')
+ assert.match(nextText(s).lines[0].text,/vetvu B/)
+ assert.equal(s.profile.read.length,0)
+})

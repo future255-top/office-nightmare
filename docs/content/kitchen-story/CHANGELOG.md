@@ -73,3 +73,4 @@
 - KS72 · node check6.mjs na čistých zdrojoch prešiel 93 KS + 200 B11, 21 trás, 58 kontrolných bodov a 3 platformové priechody. Pripravenosť 12.1a bez B08.
 - KS73 · Register 8A, overená záloha KS72 a presné hranice siedmich nových fáz B11.14e.
 - KS74 · Oddelené zobrazenie uzavretého stretnutia a spustiteľná skúška troch revízií. Výsledok celej trasy patrí do KS83.
+- KS75 · Vstup 12.1a a prvá vetva III závisia od potvrdeného stavu, aktívnej výbavy a ťahu.
