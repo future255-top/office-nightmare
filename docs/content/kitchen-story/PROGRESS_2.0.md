@@ -47,3 +47,4 @@
 - KS46 · Vstup a bod obnovy `e86c445977340c62f32017852aabb8fd28165ccb`. Kontrola dĺžok a zdvojených viet, terminológie a súkromia. Čas čítania prepočítaný po redakcii.
 - KS47 · Vstup a bod obnovy `86315c58f3af5bf54733d84493762fc34a84eea6`. 63/63 testov KS a 63/63 pôvodných testov B11. Všetkých 21 priechodov s BD29, obnova, výmena a okamžité ukončenie prvého ťahu.
 - KS48 · Vstup a bod obnovy `152eb3c304656f6c4e713eedc37ee05de511c69c`. B11.11a, záloha 152eb3c3, živá cesta po Inbox a porucha zápisu.
+- KS49 · Vstup a bod obnovy `2368cac39738feab43cdfa2817420353c19e2108`. Overená obnova v polovici textu, preskočenie a oddelenie archívu od prečítania.
