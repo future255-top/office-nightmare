@@ -56,14 +56,14 @@ function audit(s, actions, living, move) {
   return {recent: history, repeats, lastRepeated, added, findings: findings + added, distinct: used.size}
 }
 
-export function intent(s, effects = {}) {
+export function intent(s, effects = {}, maximum = auditor.maxHp) {
   const {turn, life, openingLife = life, boss, before, sh = [0, 0, 0], weak = false} = s
   const {redirect = null, weakPower = 3, actions = []} = effects
   checkParty(life)
   checkParty(openingLife)
   checkParty(sh)
   if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || !points(before) ||
-      before < boss || before > auditor.maxHp) throw new RangeError('Invalid Auditor turn or HP')
+      before < boss || before > maximum) throw new RangeError('Invalid Auditor turn or HP')
   const living = slots.filter(i => life[i] > 0)
   if (!boss || !living.length) return null
   if (weak && ![2, 3, 4, 5, 6].includes(weakPower)) throw new RangeError('Invalid weakening')
@@ -84,8 +84,8 @@ export function intent(s, effects = {}) {
     bonus, needed, stripped, ...log}
 }
 
-export function resolve(s, effects = {}) {
-  const plan = intent(s, effects)
+export function resolve(s, effects = {}, maximum, price = p => p) {
+  const plan = price(intent(s, effects, maximum))
   // Removed protection is not a block and cannot power a counter. A lethal
   // fire tick cancels the entire move, including shield removal.
   const effective = plan && s.sh ? s.sh.map((n, i) => n - plan.stripped[i]) : s.sh

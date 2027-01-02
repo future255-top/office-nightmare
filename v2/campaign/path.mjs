@@ -1,3 +1,5 @@
+import {atAuditor,beforeAuditor,proposeAuditor,validAuditor,extendsAuditor,auditorInventory,auditorReturn} from './auditor-opening.mjs'
+export {auditorEntry,auditorInventory} from './auditor-opening.mjs'
 import {mandatory,auditorPlan as planAudit,previewAuditor as previewAudit} from './auditor-prep.mjs'
 import {atFirewall,beforeFirewall,proposeFirewall} from './firewall-opening.mjs'
 import {validFirewall,extendsFirewall,firewallInventory,firewallReturn,proposeFirewallMove,proposeFirewallReward} from './firewall-path.mjs'
@@ -36,7 +38,7 @@ import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 const returnCount=p=>firstReturns(p)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -73,9 +75,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const seventh=beforeFirewall(p),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  const eighth=beforeAuditor(p),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(p,seventh)
+   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(p)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -253,7 +255,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -281,7 +283,8 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsFirewall(old,p)||!extendsSeventh(old,p)||
+    !extendsAuditor(old,p)||!extendsFirewall(beforeAuditor(old),beforeAuditor(p))||
+    !extendsSeventh(beforeAuditor(old),beforeAuditor(p))||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -324,8 +327,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atMeeting(p)||atFirewall(p)){
-  const read=atFirewall(p)?firewallInventory:meetingInventory
+ if(atMeeting(p)||atFirewall(p)||atAuditor(p)){
+  const read=atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
   .map(({key,tier,branch})=>tier==='III'?{key,rank:3,branch}:{key,rank:tier==='II'?2:1})
  }
@@ -455,11 +458,11 @@ export function commitDashboardReward(storage,p,choice,onDegraded){
 
 // The approval is local to this slot and this exact saved revision. A
 // plain writeSave must never bypass the normal monotone progress checks.
-const returnPlan=p=>atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
+const returnPlan=p=>atAuditor(p)?auditorReturn(p):atFirewall(p)?firewallReturn(p):atMeeting(p)?meetingReturn(p):atSas(p)?sasReturn(p):atQuery(p)?queryReturn(p):kitchenReturn(p)
 const previews=new WeakMap()
 export function previewKitchenReturn(storage){
  const old=readSave(storage)
- if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old))return null
+ if(!old||!atDashboard(old)&&!atQuery(old)&&!atSas(old)&&!atMeeting(old)&&!atFirewall(old)&&!atAuditor(old))return null
  const {preview}=returnPlan(old)
  previews.set(preview,{storage,snapshot:JSON.stringify(old)})
  return preview
@@ -529,4 +532,8 @@ export function auditorPlan(p){
 }
 export function previewAuditor(p,team,changes={}){
  return p?.phase==='firewallDone'&&ready(p)?previewAudit(p,team,changes):null
+}
+
+export function confirmAuditor(storage,p,team,changes={},onDegraded){
+ return commitDecision(storage,p,{team,changes},proposeAuditor,onDegraded)
 }

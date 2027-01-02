@@ -1,5 +1,9 @@
 # Office Nightmares · Postup
 
+## 2027-01-02 · B11.14b · Grand Auditor a prvé avízo
+
+[Vstup s Hex](docs/B11_AUDITOR.md) prešiel na troch uložených trasách vrátane obnovy, odmietnutia zmeneného tímu a návratu. [Regresie slotov](docs/B11_SLOT_STORY.md) zahŕňajú 24 skúšok MP, 10 000 simulovaných porúch a 100 konfliktov v pamäti. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114b-01eb5eab`.
+
 ## 2027-01-02 · 8A.R4 · Prológ 01 R4 a kontinuita Volt
 
 [Prológ 01 R4](PROLOGUE_2.0.md) je schválenou hlavnou predlohou. Obe verzie majú 08:04 a 14 520 snímok. R8.5 a B-009 platia pre ďalšiu tvorbu. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-01r4-715467e2`.
