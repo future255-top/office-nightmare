@@ -1,7 +1,7 @@
 import {confirmedLiveFrame} from './events.mjs'
 import {confirmedFrame} from './adapter.mjs'
 import {liveDialogue,readMemory,initialMemory} from './memory.mjs'
-import {battleCatalog as catalog} from './dialogue.mjs'
+import {combatCatalog as catalog} from './dialogue.mjs'
 const version='bd-live-2'
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const check=x=>{if(!x)throw Error('dialogue state mismatch')}

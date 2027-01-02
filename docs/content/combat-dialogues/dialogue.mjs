@@ -4,6 +4,7 @@ import {secrets} from './adapter.mjs'
 import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
 import {reactionLines} from './reactions5.mjs'
+import {chairLines} from './voices6.mjs'
 import {bossLines} from './bosses.mjs'
 import {ultVoices} from './ult-voices.mjs'
 import {heroLines} from './heroes.mjs'
@@ -20,9 +21,10 @@ function freeze(x){
 export const catalog=freeze([...bossLines,...heroLines,...pairLines,...storyLines,...architectLines,...contextLines])
 export const deliveryCatalog=freeze([...catalog,...ultVoices])
 export const battleCatalog=freeze([...deliveryCatalog,...reactionLines])
-const byId=new Map(battleCatalog.map(x=>[x.id,x]))
+export const combatCatalog=freeze([...battleCatalog,...chairLines])
+const byId=new Map(combatCatalog.map(x=>[x.id,x]))
 const byEvent=new Map()
-for(const x of battleCatalog){
+for(const x of combatCatalog){
  if(!byEvent.has(x.event))byEvent.set(x.event,[])
  byEvent.get(x.event).push(x)
 }

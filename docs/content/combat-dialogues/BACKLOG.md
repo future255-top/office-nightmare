@@ -56,3 +56,4 @@
 - [x] **BD54** Nezávislá vzorka 240 bojov a štyri prepisy
 - [x] **BD55** Odovzdanie B03–B06, reprodukcia a bezpečná obnova
 - [x] **BD56** Potvrdené dvojice stavov Meeting Puppeteera
+- [x] **BD57** Predsedajúci a deväť bodov programu

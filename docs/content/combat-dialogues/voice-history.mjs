@@ -1,4 +1,4 @@
-import {battleCatalog as catalog} from './dialogue.mjs'
+import {combatCatalog as catalog} from './dialogue.mjs'
 import {readMemory} from './memory.mjs'
 const index=new Map(catalog.flatMap(x=>x.lines.map(l=>[l.id,x])))
 const ids=new Set(catalog.map(x=>x.id))

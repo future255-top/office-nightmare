@@ -1,4 +1,5 @@
 import {confirmedFrame} from './adapter.mjs'
+import {chairCue} from './voices6.mjs'
 import {validCue} from './reactions5.mjs'
 import {reward} from './rewards.mjs'
 
@@ -37,7 +38,7 @@ export function confirmedLiveFrame(config,packet){
  const h=packet.steps.at(-1).after
  f.ratio=Math.min(1,h.boss/h.maxBoss)
  for(const s of packet.steps){
-  if(config.stage===packet.model&&validCue(config.boss,s.cue))f.events.push({type:'reaction',cue:s.cue})
+  if(config.stage===packet.model&&(config.boss==='meeting'?chairCue(s.cue):validCue(config.boss,s.cue)))f.events.push({type:'reaction',cue:s.cue})
   if(s.action!=='card'||!f.alive.includes(s.actor))continue
   for(const id of new Set(s.recipes??[])){
    const r=reward(id)

@@ -56,3 +56,4 @@
 - **BD54** Nezávislá vzorka 240 bojov a štyri prepisy · 4 úspešné testy.
 - **BD55** Odovzdanie B03–B06, reprodukcia a bezpečná obnova · 106 úspešných testov.
 - **BD56** Potvrdené dvojice stavov Meeting Puppeteera · 2 / 2 OK.
+- **BD57** Predsedajúci a deväť bodov programu · 3 / 3 OK.
