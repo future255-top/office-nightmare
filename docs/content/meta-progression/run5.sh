@@ -14,7 +14,7 @@ temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 export ON_CACHE="$temp/results"
 mkdir -p "$ON_CACHE" "$temp/own/.inputs"
-cp "$root"/*.{mjs,py,sh,json,sha256,md} "$temp/own/"
+cp "$root"/*.{mjs,py,sh,json,jsonl,sha256,md} "$temp/own/"
 cd "$temp/own"
 python3 refs5.py
 if [[ $# == 5 ]]; then

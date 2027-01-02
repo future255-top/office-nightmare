@@ -72,3 +72,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP66 · Odovzdanie pre B11.8g, 585 úspešných testov a tri sloty po reštarte, reálny IndexedDB ostáva otvorený
 - [x] MP67 · Inventúra MP66, záloha, tri pripnuté stromy a 30 meraní free6
 - [x] MP68 · Jedna revízia ON/1 pre vstup, rozhodnutie, čas a výber odmeny Meeting Puppeteera
+- [x] MP69 · 116 kontrolných bodov Meeting, obe obmeny, odložený štít, nový pokus a oprava kopírovania keeper3.jsonl v run5
