@@ -27,7 +27,7 @@ export function admit(s,e,item){
 }
 export function nextText(s,{busy=false,optional=false}={}){
  if(busy)return null
- const first=s.pending.find(x=>x.kind==='story')??s.pending.find(x=>x.kind==='lesson'&&s.used!==s.window)
+ const first=s.pending.find(x=>x.kind==='story')??s.pending.find(x=>x.kind==='conversation')??s.pending.find(x=>x.kind==='lesson'&&s.used!==s.window)
  return first??(optional?s.pending.find(x=>x.kind==='note'):null)??null
 }
 export function answer(s,command){

@@ -35,7 +35,7 @@ export function enterRoom(s,x,path){
 export function menu(s){
  const r=s.room
  if(!r||!terminal(s,'IN-'+r.visit))return null
- const people=r.people,read=s.profile.conversations??[]
+ const people=r.people,read=Object.keys(s.done).filter(id=>s.done[id]==='read')
  return {...r,help:explain.map(([id,text])=>({id,text})),
   talks:talks.filter(t=>t.visit===r.visit&&people.includes(t.speaker)),
   personal:people.map(id=>chapters.find(c=>c.hero===id&&c.visit<=r.visit&&!read.includes(c.id))).filter(Boolean)}

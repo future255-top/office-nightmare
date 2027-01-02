@@ -55,3 +55,4 @@
 - KS54 · Query Architect, odložená karta a prerušenie liečenia. Nasleduje KS55.
 - KS55 · Makro, prirážka a šiesta záchrana. Nasleduje KS56.
 - KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07. Nasleduje KS57.
+- KS57 · Šestnásť reakcií kolegov a voľba ticha. Nasleduje KS58.

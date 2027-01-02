@@ -55,3 +55,4 @@
 - KS54 · Query Architect, odložená karta a prerušenie liečenia · story5.mjs, query5.mjs, verify-query5.mjs
 - KS55 · Makro, prirážka a šiesta záchrana · story5.mjs, verify-sas5.mjs, sas5.mjs
 - KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07 · verify-second5.mjs, room5.mjs
+- KS57 · Šestnásť reakcií kolegov a voľba ticha · journal5.mjs, room5.mjs, echo5.mjs, verify-echo5.mjs
