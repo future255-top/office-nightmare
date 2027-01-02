@@ -1,5 +1,7 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 ## 2027-01-02 · Réžia príbehov
 
 Pri ďalšej práci podľa [scenára](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) overiť na 01, 04a a Z01 zrozumiteľnosť aj s nehybnou kresbou. Pri každej ďalšej scéne skontrolovať jej vlastný rozpis a podmienky registra. Schvaľovanie exportov a integrácia zostávajú oddelené.
@@ -95,7 +97,7 @@ Predchádzajúci stav je v [súkromnej v20.0](docs/PWA_V20.md). Obe strany majú
 | 6 | Prvá kompletná verzia · I5 | Prejsť cestu od menu a prológu cez Hydru, odmenu, prvú záchranu a zmenu trojice až po Keepera. Overiť mapu, detaily hrdinov, všetky štyri trojice zo štyroch hrdinov, 16 kariet, uloženie a pokračovanie. Vyskúšať Chrome aj nainštalovanú PWA na Androide, celú obrazovku, dotyk a hranie bez siete. Vyhodnotiť spätnú väzbu pred rozšírením. |
 | 7 | Ďalší hrdinovia · I6 | Po schválení prvej verzie postupne pripraviť Oracle, Hex, Auroru, Volt, Nexus a Nox. Pri každej postave prejsť návrh kariet, pasívnu schopnosť, ulti, ilustrácie, pózy, animácie, zvuky, zostavy a výkon. Umožniť všetkých sedem volieb [prvej záchrany](PROLOGUE_2.0.md). Poradie ďalších záchran bez duplicít ešte schváliť. |
 | 8 | Kampaň · I6 | S novými hrdinami postupne dopĺňať [bossov 3 až 10](BOSSES.md), arény, vlastné útoky, povinnú animáciu porážky každého bossa, miesta pre príbehové scény, odmeny a mapu so skrytými ďalšími súpermi. Po 3., 6. a 9. bossovi zaradiť [kuchynku](docs/K2_9_KUCHYNKA.md) s voľbou medzi úplným uzdravením tímu a vylepšením jednej karty. Skontrolovať zranenia, návrat padlých, uloženie a dokončenie kampane. |
-| **8A** | **[Príbehové scény v kampani](BACKLOG.md#príbehové-scény-v-kampani)** | [Scenár a dialógy](docs/8A_SCENAR_KAMPANE.md) sú schválené vrátane zmien po prvom návrhu. [Prológ V4 R4](PROLOGUE_2.0.md) ostáva bez zmien. Prvá záchrana má nové znenie iba v scenári. Výroba scén a prepojenie s kampaňou ostávajú otvorené. Do overenia všetkých siedmich záchran účinkujú za hrdinov iba Chronos, Aegis a Ember. |
+| **8A** | **[Príbehové scény v kampani](BACKLOG.md#príbehové-scény-v-kampani)** | [Scenár a dialógy](docs/8A_SCENAR_KAMPANE.md) sú schválené vrátane zmien po prvom návrhu. [Prológ 01 R4](PROLOGUE_2.0.md) je schválený ako predloha. Prvá záchrana má nové znenie iba v scenári. Výroba scén a prepojenie s kampaňou ostávajú otvorené. Do overenia všetkých siedmich záchran účinkujú za hrdinov iba Chronos, Aegis a Ember. |
 | 9 | Finálne ladenie | Preveriť náročnosť, dostupné zostavy, všetky animácie, pamäť a prechody naprieč kampaňou. Overiť nadväznosť scén pri rôznom poradí záchran, preskočení a pokračovaní. Zopakovať testy po aktualizácii a bez siete. |
 | 10 | Vydanie | Na priebežné hranie ponechať súkromnú PWA cez Chrome. Pre [Android](docs/ANDROID_APP_2.0.md) samostatne preveriť aktualizáciu testovacieho APK a zachovanie postupu. Pred prípadným vydaním cez Google Play skontrolovať práva ku grafike a zvukom, podpis a balík AAB. |
 

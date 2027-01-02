@@ -1,5 +1,7 @@
 # Filmová akcia B+ · Office Nightmares 2.0
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](../PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 **[Prvky anime](8A_SCENAR_KAMPANE.md#prvky-anime) sú vítané najmä v boji.** Pri 03a môžu čiary za čeľusťami Hydry ukázať smer výpadu. Pri kontakte so štítom vynikne silueta Aegis. Potom drž celok s padajúcimi črepinami. Zachovaj pevné pózy, čitateľný priestor a čas na dialóg.
 
 **Tempo a text.** Podľa [pravidiel scenára](8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.

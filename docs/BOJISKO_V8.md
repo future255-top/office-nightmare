@@ -1,5 +1,7 @@
 # Bojisko V8 · 1. január 2027
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](../PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 **Schválený je výtvarný smer.** Po B9 a B10 predložiť rozsah prvého prototypu a počkať na výslovný súhlas v [Q1.0](../BACKLOG.md#q1). Panel a gesto detailu majú samostatné schválenie. Dovtedy zostáva klient bez vizuálnych zásahov. Pokračujú práce na pravidlách aj obsahu.
 
 ## Podklady a hranice

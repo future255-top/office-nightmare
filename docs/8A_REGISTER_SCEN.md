@@ -10,7 +10,7 @@
 
 Pôvodné čísla 01–19 ostávajú. Nové podčasti majú bodku. Riadky sú v poradí hrania, číslo za B označuje súboj. Napríklad 13a je film pred deviatym bossom. Písmeno a znamená nástup, b následok výhry, 03c je návrat z mapy. Toto sú výrobné označenia. Nemeň podľa nich kľúče uložených hier.
 
-Prerábame aj oba prológy. Pôvodný schválený záber je predloha. Novú verziu eviduj osobitne, kým nepríde súhrn s konkrétnym výstupom. Staršie znenie „ponechať“ pri filme sa na prerábku nevzťahuje. Vzhľad desiatich hrdinov stále určuje **prológ č. 1 V4 R4**.
+**01 R4 · R8.5 · B-009.** Výroba 01.1–01.9 dokončená, hlavná predloha schválená. Otvorené sú kontrola C, A36, prechod do menu, integrácia a nasadenie. [Pravidlá kontinuity](../PROLOGUE_2.0.md). Z05 sa posudzuje samostatne.
 
 ## Čo sa dá pripraviť teraz
 
@@ -18,7 +18,7 @@ Prerábame aj oba prológy. Pôvodný schválený záber je predloha. Novú verz
 
 | ID | Rozsah | Práca a hranica odovzdania |
 |---|---|---|
-| 01 | Výroba · prvý prológ | Jeden film z deviatich úsekov nižšie. Od rána po titul a menu. Zachovať fialovú projekciu, ľudskú podobu Architekta neukazovať. |
+| 01 | R4 · schválená predloha | Jeden film z deviatich úsekov nižšie. Od rána po titul a menu. Zachovať fialovú projekciu, ľudskú podobu Architekta neukazovať. |
 | 02 | Výroba · Prvá záchrana | Po voľbe Nová hra nadviazať na sedem tepov. Pred voľbou, čakanie bez limitu a spoločné pokračovanie oddelene. Portrét a kryštál určí hra. Tri páry zelených očí zľava, sprava, v strede. Nadviaže 03a. |
 | 03a | Výroba · verdikt Hydry | V8 open space. Pred dialógom výmena úderov a zásah štítu. Po verdikte sa trojica zíde vedľa seba. Kamera prejde nad štítom na tri vyčkávajúce hlavy. Rozbitý stôl zostane na okraji. |
 | 03b | Výroba · kľúč | Začať po dopade troch hláv. Posledný výdych, prasknutie znaku, kľúč. Odlesk kľúča napojiť na celok vybraného väzenia v Z. Jediný rozpad, potom samostatné predstavenie a mapa podľa výberu. |
@@ -67,7 +67,7 @@ Použiť spoločný plán dverí, madla, panelu a navijaka približne tri metre 
 
 | Film | Udalosť | Názov | Navyše | Rozsah alebo podmienka |
 |---|---|---|---|---|
-| 01 | štart | Prológ č. 1 | — | Výroba. Po prvom prehratí menu. |
+| 01 | štart | Prológ č. 1 | — | R4 schválená. Prechod do menu čaká na overenie. |
 | 02 | Nová hra | Prvá záchrana | — | Výroba. Voľba zostáva interaktívna. |
 | 03a–c | B01 | Excel Hydra | — | Výroba. Medzi 03b a 03c patrí skutočná záchrana a mapa. |
 | 04a–b | B02 | Deadline Keeper | — | Výroba. Prvý uhol dverí. |

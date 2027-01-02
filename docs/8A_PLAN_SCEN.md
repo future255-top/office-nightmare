@@ -1,5 +1,7 @@
 # Office Nightmares · Výroba príbehu po častiach
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](../PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 **Tempo a text.** Podľa [pravidiel scenára](8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
 
 **Pri každej novej verzii** začni [rozpisom v scenári](8A_SCENAR_KAMPANE.md#réžia-všetkých-scén). Každé ID má určený pevný obraz, pohyblivú vrstvu a strih. Historické záznamy nezadávajú animáciu postáv.
@@ -8,11 +10,11 @@
 
 Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Kliknutie na názov otvorí príslušnú scénu. Číslo vľavo označuje časť filmu. Číslo v názve stretnutia označuje poradie bossa.
 
-**Aktuálna výroba od 1. 1. 2027** sa riadi [registrom scén](8A_REGISTER_SCEN.md). Všetky filmy vrátane oboch prológov pripravujeme nanovo. Pôvodný V4 R4 zostáva záväznou predlohou vzhľadu hrdinov. Pôvodné tabuľky, pokyny na zachovanie strihu a nasadenie v21.0 nižšie dokumentujú staršiu verziu s desiatimi stretnutiami. Pre novú verziu platí 15 bossov, štyri kuchynky a [aktuálne rozhodnutia o závere](ROZHODNUTIA_2.0.md).
+**Aktuálna výroba od 1. 1. 2027** sa riadi [registrom scén](8A_REGISTER_SCEN.md). Prerábka 01 je schválená vo verzii R4. Ďalšie scény schvaľujeme samostatne. Pôvodné tabuľky, pokyny na zachovanie strihu a nasadenie v21.0 nižšie dokumentujú staršiu verziu s desiatimi stretnutiami. Pre novú verziu platí 15 bossov, štyri kuchynky a [aktuálne rozhodnutia o závere](ROZHODNUTIA_2.0.md).
 
 **Historický stav**
 
-Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#záznam-03--excel-hydra-r2). [Vydanie 21.0](PWA_V21.md) obsahuje aj časť 04 pred bojom a po ňom, [schválené prechody](#návrh-prechodov-v-kampani) a sedem [predstavení](#predstavenie-zachránenej-postavy). Nové zábery a poradie po prvej voľbe čakajú na posúdenie v hre. Časti 05 až 19 zostávajú v pláne.
+V staršom pláne boli schválené 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#záznam-03--excel-hydra-r2). [Vydanie 21.0](PWA_V21.md) obsahuje aj časť 04 pred bojom a po ňom, [schválené prechody](#návrh-prechodov-v-kampani) a sedem [predstavení](#predstavenie-zachránenej-postavy). Nové zábery a poradie po prvej voľbe čakajú na posúdenie v hre. Časti 05 až 19 zostávajú v pláne.
 
 ## Príprava na boj
 
@@ -41,7 +43,7 @@ Pri medzifáze so samotným bossom ukázať jeho pripravenosť bez dopĺňania h
 
 | Časť | Scenár | Podklady alebo fáza | Čo musí byť vidieť | Pohyb a zvuk |
 |---|---|---|---|---|
-| 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | V4 R4 schválené | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
+| 01 | [Prológ č. 1](8A_SCENAR_KAMPANE.md#prológ-č-1) | 01 R4 schválené pre ďalšiu tvorbu | Ranné stoly, croissant, natiahnuté ruky, fialový črep a prísaha. Uchovať uhol rúk aj kancelárie pre 12 a 19. | Ponechať finálny zvuk, sedem rôznych tepov a prechod do menu. |
 | 02 | [Prológ č. 2](8A_SCENAR_KAMPANE.md#prológ-č-2) | R4 schválené | Po voľbe Nová hra prejsť od črepu cez mapu k siedmim portrétom. Voľba rozsvieti jeden kryštál. Cez dvere vidíme tri páry očí. | Sedem trás do jedného bodu. Hudba čaká na výber. Po ňom tep pri dlani a nádych v tme. |
 | 03 | [1. The Excel Hydra](8A_SCENAR_KAMPANE.md#1-the-excel-hydra) | R2 schválené | Začať celkovým záberom na trojicu pred Hydrou. Prvé tri repliky prebehnú v jednom zábere. Po boji získať kľúč, otvoriť jedno väzenie, ukázať 3 → 4. | Hlavy hovoria jednotlivo a potom spolu. Po páde posledný výdych a rozpad Hydry. Pri počítadle hudba ustúpi. Význam odložiť do 07. |
 | 04 | [2. The Deadline Keeper](8A_SCENAR_KAMPANE.md#2-the-deadline-keeper) | 21.0 · 49,5 s + 71,5 s | Jantárová zasadačka, hodinky v pravej ruke. Po boji pohľad od panelu, tri prechody, zelené 3/3, zlatý článok, sklo, štít a zápästie. | Hodiny sa rozídu a zastavia. Pri jazve krátke ticho. Zostrihať len to, čo môže vidieť Chronos. |

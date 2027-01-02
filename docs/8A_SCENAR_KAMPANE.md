@@ -1,5 +1,7 @@
 # Office Nightmares · Scenár kampane
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](../PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 **Blok 8A · Nová réžia 2. 1. 2027 · Pôvodný scenár z 30. 12. 2026**
 
 [Tempo a dialógy](#tempo-a-dialógy) · [Prvky anime](#prvky-anime) · [Réžia podľa ID](#réžia-všetkých-scén) · [Objavy desiatich hrdinov](#prvý-prejav-schopnosti) · [Od Hydry](#od-hydry-po-návrat-desiatich) · [Od protokolu](#od-protokolu-po-serverovňu) · [Medzifázy](#medzifázy-v-boji) · [Záver](#jeden-koniec-a-dva-samostatné-bonusy)
@@ -12,7 +14,7 @@ Od ranného smiechu nad dvanástimi kalkuláciami po odchod desiateho človeka. 
 
 ## Réžia všetkých scén
 
-**8A · 2. 1. 2027 · Filmový polygonálny komiks 2.5D.** Toto je výrobná časť scenára. Otvor riadok podľa ID z [registra](8A_REGISTER_SCEN.md) aj pri oprave staršej scény. Nižšie zachované slovesá ako beží, otáča sa, vstane či objíme určujú výsledok deja. Spôsob zobrazenia určuje tento rozpis. Platí aj pre bossov, odrazy, spomienky, ilúzie a tiché rozhovory. Vzhľad podľa V4 R4 a [predlôh](../HEROES.md). Nové repliky pri záchranách sú pracovné, na posúdenie v strihu. Toto nie je povolenie začať výrobu čakajúcej scény.
+**8A · 2. 1. 2027 · Filmový polygonálny komiks 2.5D.** Toto je výrobná časť scenára. Otvor riadok podľa ID z [registra](8A_REGISTER_SCEN.md) aj pri oprave staršej scény. Nižšie zachované slovesá ako beží, otáča sa, vstane či objíme určujú výsledok deja. Spôsob zobrazenia určuje tento rozpis. Platí aj pre bossov, odrazy, spomienky, ilúzie a tiché rozhovory. Vzhľad podľa 01 R4 s [výnimkou pre Volt](../HEROES.md). Nové repliky pri záchranách sú pracovné, na posúdenie v strihu. Toto nie je povolenie začať výrobu čakajúcej scény.
 
 **Pravidlo jedného obrazu.** Každý záber stojí na jednej hotovej kresbe postavy. Zásadná zmena postoja patrí za strih a musí priniesť novú informáciu. Plynulý beh nahraď zvukom krokov, preletom kamery popri zárubni a strihom na cieľ. Detail z tej istej kresby stačí, ak sa zmenil iba predmet pozornosti. Nepridávaj susedné kresby na vyplnenie pohybu, ani cez sériu rýchlych strihov. Bez cyklov chôdze, rozhýbaných kĺbov, prelievania tvárí a póz, generovaných medzisnímok, posúvania výrezu človeka po podlahe a pohybu úst podľa replík. MP4 je spôsob prehrávania. Kresba môže vydržať cez celú repliku.
 
@@ -207,7 +209,7 @@ Architekt bol človekom. Jeho minulosť neodhaľovať predčasne. V boji môže 
 
 ## Prológ č. 1
 
-*Schválený strih V4 R4. Bežné ráno, desať ľudí. Číslovanie záberov patrí k existujúcemu filmu. V texte nižšie spájame časti viet, ktoré sa vo videu objavujú postupne.*
+*Historický rozpis V4 R4. Hlavná predloha je teraz 01 R4. Bežné ráno, desať ľudí. Číslovanie záberov patrí k existujúcemu filmu. V texte nižšie spájame časti viet, ktoré sa vo videu objavujú postupne.*
 
 ### U01–U08 · Jedna červená fabia
 

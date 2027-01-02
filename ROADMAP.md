@@ -1,5 +1,7 @@
 # Aktualizačné bloky
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 ## 2027-01-02 · Réžia príbehov
 
 Pri ďalšej práci podľa [scenára](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) overiť na 01, 04a a Z01 zrozumiteľnosť aj s nehybnou kresbou. Pri každej ďalšej scéne skontrolovať jej vlastný rozpis a podmienky registra. Schvaľovanie exportov a integrácia zostávajú oddelené.

@@ -1,5 +1,7 @@
 # Office Nightmares – pravidlá projektu
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 [Prvky anime](docs/8A_SCENAR_KAMPANE.md#prvky-anime) sú povolené vo všetkých príbehových scénach, najmä v boji. Zachovať pevné kresby, štýl 2.5D, pokojný rytmus dialógov a čas na vnímanie prostredia.
 
 **Tempo a text.** Podľa [pravidiel scenára](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) ponechaj priestor ilustrácii aj po dočítaní. V pokoji drž viac replík v jednej kompozícii. Krátky dôraz v boji vystrieda čitateľný následok. Dialógové titulky sú zakázané. Text umiestni pri hlave alebo ramene viditeľného hovoriaceho. Predĺž záber aj celý film vždy, keď treba.
@@ -14,7 +16,7 @@ Pri prerábke platí [B+](docs/8A_AKCIA_B_PLUS.md) a [register](docs/8A_REGISTER
 
 ## 2027-01-01 · 8A · Prerábka príbehových scén
 
-Pre všetky filmy vrátane oboch prológov použiť [register scén](docs/8A_REGISTER_SCEN.md) a [pravidlo jedného nástupu na bossa](docs/8A_PLAN_SCEN.md#príprava-na-boj). Pri rozpore s pôvodným poradím 19 častí má prednosť register pre 15 bossov a štyri kuchynky. V4 R4 určuje vzhľad hrdinov. Hráčovu zostavu zobrazí až hra. Pri preberaní súhrnov oddeliť výrobu, schválenie a nasadenie.
+Pre všetky filmy vrátane oboch prológov použiť [register scén](docs/8A_REGISTER_SCEN.md) a [pravidlo jedného nástupu na bossa](docs/8A_PLAN_SCEN.md#príprava-na-boj). Pri rozpore s pôvodným poradím 19 častí má prednosť register pre 15 bossov a štyri kuchynky. 01 R4 určuje vzhľad hrdinov s výnimkou B-009. Hráčovu zostavu zobrazí až hra. Pri preberaní súhrnov oddeliť výrobu, schválenie a nasadenie.
 
 ## 2026-12-31 · Schválený plán kvality a vyváženia
 
@@ -37,7 +39,7 @@ Pri porovnaní s pôvodnou kampaňou používaj `B4_MODELS=docs/simulations/b4/v
 - Najskôr Q0, potom [B1–B8](docs/BALANS_2.0.md) pre celú kampaň, [B8.5](BACKLOG.md#b85), B9 a B10, potom [rozhodnutie o štýle](docs/KVALITA_2.0.md#rozhodnutie-o-vizuálnom-štýle) a [Q1–Q14](docs/KVALITA_2.0.md) pre prvé dve kapitoly. Plánovanie všetkých hrdinov a bossov prebieha v simulátore. Zápis plánu ani simulácia neznamená nasadenie.
 - **Po B8 sa zastav pred ladením.** Otázky zbieraj priebežne bez zmeny herných pravidiel. V [B8.5](docs/BALANS_2.0.md#b85--herný-dizajn-a-vyhodnotenie-simulácií) predlož výsledky celej kampane vrátane počtu ulti a [postupného odomykania možností](docs/BALANS_2.0.md#postupné-odomykanie-možností). Spolu s používateľom rozhodnite, ktoré varianty porovnať v B9. Po B10 si nechaj potvrdiť výsledné mechaniky a zvlášť otvor Q1.0.
 - **Pred prvou výtvarnou prácou na hre sa zastav.** Po B10, prípadne skôr pri požiadavke na vizuálny zásah, otvor s používateľom [Q1.0](BACKLOG.md#q1). Porovnajte súčasný polygonálny štýl s vybranými alternatívami. Kým používateľ výslovne nerozhodne o smere a rozsahu, nezačínaj meniť postavy, scény, menu, rozhranie ani efekty. Samostatné návrhy sú nezáväzné. Všeobecné „pokračuj“ štýl neurčuje. Toto pravidlo má prednosť pred staršími pokynmi o vzhľade.
-- Prológ 01 V4 R4 a pôvodné predlohy zostávajú referenciou kvality a identity postáv. R6 je východisko pre ovládanie. Nevyhovujúci výstup prerobiť od základu, samostatne skontrolovať a skúšku opakovať, kým každá oblasť splní 9,5/10. Neoverené vlastnosti označiť. Súkromné médiá a osobné údaje do repozitára nepatria.
+- Hlavnou predlohou je Prológ 01 R4 s výnimkou B-009. R6 je východisko pre ovládanie. Nevyhovujúci výstup prerobiť od základu, samostatne skontrolovať a skúšku opakovať, kým každá oblasť splní 9,5/10. Neoverené vlastnosti označiť. Súkromné médiá a osobné údaje do repozitára nepatria.
 - V textoch pre hráča je názov **pasívna schopnosť**. Pri celej zostave používaj **pasívne schopnosti**. „Pasívka“ je iba pracovná skratka. Rovnaké pravidlo platí v profile, návode, boji, odmenách, výučbe aj pri oslobodení hrdinu. Používaj [spoločné názvy](v2/live/guide.mjs) a over dĺžku textu na mobile.
 - Cieľom je 01 iba pri prvom otvorení → menu, ďalšie prehratie iba cez Postup. Nová hra → 02. Bežné odmeny zjednotiť v Medzičase. Kuchynka ostáva po 3., 6. a 9. výhre. Bubliny patria výhradne do boja, pri príbehových scénach zachovať 8A.
 - Pracovať po malých podblokoch. Pred úpravou záloha, po nej testy, aktualizácia `PROGRESS.md`, `PROGRESS_2.0.md`, `BACKLOG.md`, `CHANGELOG.md` a commit. Pri súbehu skontrolovať novší stav vetvy, zmeny iných neprepisovať.

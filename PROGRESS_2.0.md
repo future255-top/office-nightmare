@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · 8A.R4 · Prológ 01 R4 a kontinuita Volt
+
+[Prológ 01 R4](PROLOGUE_2.0.md) je schválenou hlavnou predlohou. Obe verzie majú 08:04 a 14 520 snímok. R8.5 a B-009 platia pre ďalšiu tvorbu. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-01r4-715467e2`.
+
 ## 2027-01-02 · B11.8g.1 · Príbeh a tri kampane po siedmu výhru
 
 [Spoločný zápis KS72 a MP79](docs/B11_SLOT_STORY.md) prešiel od Hydry po siedmu výhru vrátane obnovy druhej vety ALL-07, špecializácie III-B, importu a návratu. Prešlo 93 skúšok KS a 116 kontrol trasy MP. Chromium chýba, IndexedDB a telefón sú otvorené. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-ksmp6-155d943e`.

@@ -1,5 +1,7 @@
 # Hrdinovia
 
+**2. 1. 2027 · R8.5.** [Prológ 01 R4](PROLOGUE_2.0.md) je hlavná predloha celej hry. Jedinou výnimkou je farba vlasov Volt podľa B-009. Dej a repliky určuje aktuálne ID v scenári 8A, nástupy do boja pravidlá B+. Integrácia a nasadenie R4 čakajú.
+
 ## 2026-12-31 · Spoločný model desiatich postáv
 
 [Inventár B1–B3](docs/BALANS_2.0.md#hrdinovia) spája štyri hrateľné sady v21.0 a šesť návrhov. Pri výrobe platia [vizuálne predlohy, gestá, hlášky a kontrola](docs/KVALITA_2.0.md). Všetky záchrany musia zobrazovať aktuálne údaje o kartách. Predchádzajúce návrhy názvov a hodnôt porovnať s [kontrolným katalógom](v2/campaign/catalog.mjs).
@@ -32,7 +34,7 @@ Schválená Aegis. [Ember K2.3](docs/K2_3_EMBER.md) používa jantárovú paletu
 - Používateľ 29.12.2026 výslovne schválil obe nové súhrnné predlohy všetkých 10 hrdinov (civilnú aj magickú). Sú záväznými vizuálnymi referenciami, individuálne schválené predlohy naďalej určujú presné detaily. Produkčné pózy, VFX a integrácia šiestich postáv mimo MVP čakajú na budúce podbloky. Žiadna zmena enginu, buildu či nasadenia. Presné SHA-256 oboch prehľadov sú uvedené v sekcii Súhrnné predlohy desiatich hrdinov 2.0.
 
 ## Volt, Nexus a Nox – R2 schválená vizuálna identita (29.12.2026)
-- **Volt:** pôvodná montáž dolná ľavá bunka. Dlhé svetlohnedé vlasy, voľný čierny sveter s výrazným bielym diagonálnym geometrickým vzorom, modré džínsy, svetlé tenisky a šalviovozelená kabelka. Zlatý bleskový prívesok, žlto-biele a svetlomodré elektrické výboje z rúk; bez palice.
+- **Volt:** pôvodná montáž dolná ľavá bunka. Dlhé teplé orieškovo svetlohnedé vlasy podľa B-009 aj v protisvetle, ostatné črty podľa U14 z 01 R4, voľný čierny sveter s výrazným bielym diagonálnym geometrickým vzorom, modré džínsy, svetlé tenisky a šalviovozelená kabelka. Zlatý bleskový prívesok, žlto-biele a svetlomodré elektrické výboje z rúk; bez palice.
 - **Nexus:** pôvodná montáž dolná pravá bunka. Dlhé vlnité tmavohnedé vlasy, biela blúzka s drobným čiernym bodkovaním, čierne nohavice a tmavé topánky. Vysoká kúzelná palica s dvoma prepojenými zlatými kruhmi okolo tyrkysového kryštálu, svetelné uzly siete po palici, tyrkysová sieťová podpora; malý uzlový prívesok na opasku.
 - **Nox:** pôvodná montáž stredná pravá bunka. Dlhé rovné čierne vlasy, čierny civilný outfit a nohavice, čierne topánky, červená zamestnanecká šnúrka s kartičkou. Dve obsidiánové dýky s temnofialovými ostriami, drobný fialový kryštál a čierno-fialová tieňová hmla, výrazná temná identita.
 - R2 1752 × 897 px, súkromná predloha SHA-256 `5c332414d5a742af1b86cf1dcd6494b5923b84e33e02d5bcaac6ccf432daac41`. Výslovne schválená; nevkladať súkromné zdrojové fotografie do repozitára.

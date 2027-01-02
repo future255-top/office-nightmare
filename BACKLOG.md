@@ -2,6 +2,8 @@
 
 ## Aktuálny plán
 
+- [x] **8A.R4** [Prológ 01 R4 a výnimka Volt B-009](PROLOGUE_2.0.md) sú zapísané.
+- [ ] 8A · Overiť kontrolu C a A36. Po schválení integrácie overiť prechod 01 → menu → Nová hra → 02 vrátane hudby a kontinuity siedmich pulzov.
 - [x] 8A · Zahrnúť do réžie [voliteľné prvky anime](docs/8A_SCENAR_KAMPANE.md#prvky-anime), najmä pri akcii.
 
 - [x] 8A · [Tempo a text pri postave](docs/8A_SCENAR_KAMPANE.md#tempo-a-dialógy) pre každú scénu a medzifázu.

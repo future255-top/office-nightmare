@@ -1,5 +1,15 @@
 # Office Nightmares 2.0 – Prológ a Prológ č. 2
 
+## Prológ 01 R4 · hlavná predloha hry
+
+Používateľ 2. 1. 2027 schválil celý film 01.1–01.9 (08:04) ako hlavnú predlohu pre vzhľad postáv, prostredie, kameru, strih, efekty, písmo a zvuk. Podľa R8.5 nahrádza strih R3 aj pôvodný V4 R4. Starší V4 R4 môže doplniť iba chýbajúci uhol pri úplnej zhode. V5 R2 a jeho podklady sú vyradené. Staršie záznamy nižšie dokumentujú históriu. Pre dej a repliky platí [scenár podľa ID](docs/8A_SCENAR_KAMPANE.md), pre boj [B+](docs/8A_AKCIA_B_PLUS.md).
+
+**Volt · B-009.** V ďalších záberoch vrátane skupín, odrazov aj pohľadu cez kryštál zachovať teplé orieškovo svetlohnedé vlasy. Prameň pri uchu aj cez plece ostáva hnedý v protisvetle. Porovnať tiež stredné tóny. Ostatné črty, účes, odev a predmety podľa U14 z 01 R4. Schválený film ostáva bez úprav. Z05 má vlastné schvaľovanie.
+
+**Nadväznosť.** Pri prvom otvorení má po dohraní hudby a obrazu nasledovať pôvodné menu s vlastnou hudbou. Prvá záchrana 02 až po voľbe „Nová hra“. Pri príprave 02 zachovať farby, polohy, rytmus a ticho pri siedmich pulzoch na jednom úlomku v 06:23–06:32. Poradie postáv v kryštáloch neurčuje výber hráča. Záver 01 neprechádza do boja.
+
+**Stav.** Výroba všetkých deviatich častí a schválenie sú uzavreté. Oba exporty majú 14 520 snímok pri 30 snímkach za sekundu. Kontrola C, súvislé divácke sledovanie so zvukom, Samsung A36 a prechod do menu v hre ostávajú otvorené. R4 zatiaľ nebol integrovaný ani nasadený. Zdroje, paleta a exporty zostávajú v súkromnom projekte.
+
 ## 2026-12-30 – 8A · Schválený scenár kampane
 
 [Scenár, scény a repliky celej kampane](docs/8A_SCENAR_KAMPANE.md) nadväzujú na schválený strih V4 R4. Po Nová hra platí pre budúce spracovanie [nové znenie Prvej záchrany](docs/8A_SCENAR_KAMPANE.md#prológ-č-2). Staršie rozpisy a prototyp R2 dokumentujú predchádzajúce znenie. Menu, výber zo siedmich kryštálov a odomknutie po Hydre zostávajú zachované. Bez úprav v hre a bez nasadenia.
