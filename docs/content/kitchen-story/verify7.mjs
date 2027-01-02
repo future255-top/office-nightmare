@@ -142,3 +142,37 @@ test('KS81 · no invented reserve or advance publication',()=>{
  assert.equal(view7(s,{speaking:true}).owner,'dialogue')
  assert.equal(view7(s,{reward:true}).owner,'story')
 })
+import {seal7,reopen7,token7,acknowledge7} from './restore7.mjs'
+import {enter8 as start8} from './source7.mjs'
+test('KS82 · all scene cursors before/after, skip, duplicate, import and foreign slot',async()=>{
+ const team=['aegis','volt','hex'],ready={ready:()=>true}
+ for(const [phase,from,make] of [
+  ['firewallOpening','meetingDone',start8],['prize8','firewall',outcome8],
+  ['auditorOpening','firewallDone',enter9],['auditorDone','auditor',close9]]){
+  const p={campaignNo:1,phase,rescued:rescues('elixir')},before=structuredClone(p)
+  let s={...journal('x'),campaign:1,phase,rescued:p.rescued}
+  make(s,{phase,from,team,outcome:'win',turn:0},{choice:{active:[]},battle:{deck:[]}})
+  const h={run:'x',slot:1,profile:'fixture',seq:0,revision:0}
+  const id=nextText(s).id
+  for(;;){
+   const {box,stamp}=await seal7(s,h,p)
+   const host={...h,stamp}
+   assert.deepEqual(await reopen7(structuredClone(box),host,ready,p),s)
+   for(const patch of [{slot:2},{revision:-1},{revision:h.revision+1},{profile:'x'},{seq:4}])
+    assert.equal(await reopen7(box,{...host,...patch},ready,p),null)
+   assert.equal(await reopen7(null,host,ready,p),null)
+   assert.equal(await reopen7({...box,raw:box.raw.replace('"epoch":0','"epoch":2')},host,ready,p),null)
+   if(!nextText(s))break
+   const token=token7(s,h)
+   assert.equal(token7(s,h,{speaking:true}),null)
+   const action=token.status==='available'?'offer':'next'
+   if(action==='next')assert.equal(acknowledge7(s,h,token,'skip').done[id],'skipped')
+   const n=acknowledge7(s,h,token,action)
+   assert.notEqual(n,s)
+   assert.equal(acknowledge7(n,h,token,action),n)
+   s=n;h.revision++
+  }
+  assert.equal(s.done[id],'read')
+  assert.deepEqual(p,before)
+ }
+})

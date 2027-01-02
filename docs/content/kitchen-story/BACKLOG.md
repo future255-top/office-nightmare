@@ -80,3 +80,4 @@
 - [x] KS79 · Dôkazy, história a dobrovoľná námietka
 - [x] KS80 · Dva výpisy pre budúcu scénu 15
 - [x] KS81 · Návrat a príjemca v rezerve
+- [x] KS82 · Obnova rozčítaného denníka
