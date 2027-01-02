@@ -69,3 +69,4 @@
 - **BD67** Sedem overených prepisov, 138 kontrolných bodov a 29 modulov na prevzatie. Z čistej kópie prešlo 136 testov BD a 199 kampane, tri kontroly BD55 navyše, platformová skúška a 42 zhodných stavov ukážky. Bez integrácie a nasadenia.
 - **BD68** Záloha 214 súborov BD67 overená voči GitHubu. B11.14e oddeľuje avízo, žurnál a výsledok. Pôvodná úplná regresia beží oddelene.
 - **BD69** Tri trasy KS72 a MP79 s BD67. Priame hlasy B07 v MP79 zostávajú zavreté, vstup po uložení funguje.
+- **BD70** 45 krátkych replík s oddeleným avízom protokolu a výsledkom zásahu.

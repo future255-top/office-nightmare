@@ -69,3 +69,4 @@
 - [x] **BD67** Odovzdanie Meeting Puppeteer a spoločná regresia
 - [x] **BD68** Mapa dôkazov a potvrdené vstupy B08–B09
 - [x] **BD69** Koniec Meetingu a spoločná skúška B07
+- [x] **BD70** Slovník strážcu a päť spôsobov zásahu
