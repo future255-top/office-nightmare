@@ -3,6 +3,7 @@ import {reward} from './rewards.mjs'
 import {secrets} from './adapter.mjs'
 import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
+import {reactionLines} from './reactions5.mjs'
 import {bossLines} from './bosses.mjs'
 import {ultVoices} from './ult-voices.mjs'
 import {heroLines} from './heroes.mjs'
@@ -18,14 +19,15 @@ function freeze(x){
 }
 export const catalog=freeze([...bossLines,...heroLines,...pairLines,...storyLines,...architectLines,...contextLines])
 export const deliveryCatalog=freeze([...catalog,...ultVoices])
-const byId=new Map(deliveryCatalog.map(x=>[x.id,x]))
+export const battleCatalog=freeze([...deliveryCatalog,...reactionLines])
+const byId=new Map(battleCatalog.map(x=>[x.id,x]))
 const byEvent=new Map()
-for(const x of deliveryCatalog){
+for(const x of battleCatalog){
  if(!byEvent.has(x.event))byEvent.set(x.event,[])
  byEvent.get(x.event).push(x)
 }
 const priority={
- recall:101,narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
+ reaction:92,recall:101,narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
  defeated:120,powerUsed:115,phase:110,interrupted:108,secondMiss:107,support:105,
  retry:100,open:100,critical:94,denied:91,mechanic:89,protocolHit:88,repeatForecast:86,
  flaw:85,powerReady:84,ultimate:80,heavy:79,combo:77,rewardCombo:77,blocked:72,firstHit:70,
@@ -41,7 +43,7 @@ function index(str,n){
  for(const c of str)value=(Math.imul(value,31)+c.codePointAt(0))>>>0
  return value%n
 }
-const slot=x=>[x.boss??'-',x.event,x.kind,x.phase,...x.lines.map(y=>y.speaker).sort()].join('/')
+const slot=x=>[x.boss??'-',x.cue??x.event,x.kind,x.phase,...x.lines.map(y=>y.speaker).sort()].join('/')
 const memoryMax=48
 function choose(options,memory,key){
  if(!options.length)return
@@ -63,6 +65,7 @@ function eligible(x,e,ctx){
  if(e.type==='retry'&&(attempt===1||turn!==1))return false
  if(e.type==='phase'&&!ctx.changed)return false
  if(e.type==='cycle'&&turn<4)return false
+ if(x.cue&&x.cue!==e.cue)return false
  if(x.mechanic&&e.mechanic!==x.mechanic)return false
  if(boss==='architect'){
   if(phase===3&&['mechanic','denied','forecast','repeatForecast','secondMiss'].includes(e.type))return false
@@ -119,7 +122,7 @@ function select(ctx,events){
  const heroLeft=(tutorial?1:2)-heroCount
  const picks=[]
  for(const e of events){
-  const occurrence=e.type==='phase'?'phase/'+ctx.phase:e.type==='rewardCombo'?'combo':e.type
+  const occurrence=e.type==='reaction'?'reaction/'+e.cue:e.type==='phase'?'phase/'+ctx.phase:e.type==='rewardCombo'?'combo':e.type
   if(used.includes(occurrence))continue
   const types=[e.type==='rewardCombo'?'combo':e.type]
   if(buddy[e.type])types.push(buddy[e.type])

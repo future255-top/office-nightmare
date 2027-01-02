@@ -1,4 +1,4 @@
-import {deliveryCatalog as catalog,startDialogue} from './dialogue.mjs'
+import {battleCatalog as catalog,startDialogue} from './dialogue.mjs'
 import {bosses} from './roster.mjs'
 const ids=new Set(catalog.map(x=>x.id))
 export const initialMemory=campaignId=>({version:1,campaignId,texts:[],story:[],last:null})

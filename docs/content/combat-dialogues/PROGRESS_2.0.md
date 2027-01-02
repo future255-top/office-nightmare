@@ -48,3 +48,4 @@
 - **BD46** [Vstup](https://github.com/future255-top/office-nightmare/commit/a7fa1415c7efe58624e3c927f6f8cd695f4b1763) · Overené oba kryštály, priamy zásah, zánik štítu a zamietnutie mŕtveho cieľa v troch zmluvách. Kontrolovaný odraz ukončil výhru aj remízu.
 - **BD47** [Vstup](https://github.com/future255-top/office-nightmare/commit/7f137800c5f85527be35d460e66e7b826423b8c4) · Overený dočasný DELETE, úspešný aj prerušený ROLLBACK. V riadenej situácii 5a dve karty rovnakého vlastníka a ulti pridali jediného aktéra.
 - **BD48** [Vstup](https://github.com/future255-top/office-nightmare/commit/532f52a0595b2c26ed22213ea9176248c04e5c42) · Oddelené makro a pretečenie, potvrdená cena karty, izolovaná ulti, posledný záznam a spätný zásah 6a.
+- **BD49** [Vstup](https://github.com/future255-top/office-nightmare/commit/76c66e8f7ee3175d813f844aad4ddb3454a612d9) · 48 krátkych viet navyše. Výber z potvrdených faktov, pôvodné katalógy a identifikátory zachované.

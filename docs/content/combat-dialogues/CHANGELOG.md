@@ -48,3 +48,4 @@
 - **BD46** Overené oba kryštály, priamy zásah, zánik štítu a zamietnutie mŕtveho cieľa v troch zmluvách. Kontrolovaný odraz ukončil výhru aj remízu.
 - **BD47** Overený dočasný DELETE, úspešný aj prerušený ROLLBACK. V riadenej situácii 5a dve karty rovnakého vlastníka a ulti pridali jediného aktéra.
 - **BD48** Oddelené makro a pretečenie, potvrdená cena karty, izolovaná ulti, posledný záznam a spätný zásah 6a.
+- **BD49** 48 krátkych viet navyše. Výber z potvrdených faktov, pôvodné katalógy a identifikátory zachované.

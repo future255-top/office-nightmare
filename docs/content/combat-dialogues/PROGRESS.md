@@ -48,3 +48,4 @@
 - **BD46** Dashboard a samostatné ciele zásahu · 4 úspešných testov.
 - **BD47** Query, vlastníci kariet a návrat HP · 4 úspešných testov.
 - **BD48** SAS a prepočet preživších záznamov · 4 úspešných testov.
+- **BD49** Štyri hlasy a šestnásť situačných reakcií · 74 úspešných testov.

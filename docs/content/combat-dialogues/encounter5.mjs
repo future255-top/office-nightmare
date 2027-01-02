@@ -1,6 +1,7 @@
 // Browser-safe B11.11a adapter. The caller owns persistence and the commit callback.
 import {dialogueBridge} from './safe.mjs'
 import {bosses} from './roster.mjs'
+import {resolve5} from './reactions5.mjs'
 import {details} from './mechanics5.mjs'
 const ids=['Inbox','Dashboard','Query','Sas']
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
@@ -98,6 +99,7 @@ export function project5(cfg,r){
    for(const id of alive(a))if(!alive(b).includes(id))add('down',{id})
    if(phase>previousPhase)add('phase',{phase})
    details(r,step,add)
+   resolve5(cfg.boss,facts,step)
    if(after.battle.outcome!=='active')add(after.battle.outcome)
   }
   if((opening||a.turn!==b.turn)&&after.announcement)add('announcement',{name:after.announcement.name,

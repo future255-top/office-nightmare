@@ -10,7 +10,7 @@ export function windowFor(ctx,events){
  const {timing,boss,bossCount,heroCount,turn,phase,last,tutorial}=ctx
  const salient=timing==='salient'
  const important=events.some(e=>moments.has(e.type)||salient&&
-  ['denied','heavy','ultimate','combo','rewardCombo','blocked','secondMiss'].includes(e.type))
+  ['reaction','denied','heavy','ultimate','combo','rewardCombo','blocked','secondMiss'].includes(e.type))
  const minGap=timing==='spaced'?3:2
  if(turn-last<minGap||tutorial&&turn-last<3)return null
  if(!reservedTiming(timing)||tutorial)return events

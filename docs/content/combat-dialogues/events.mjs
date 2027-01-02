@@ -1,4 +1,5 @@
 import {confirmedFrame} from './adapter.mjs'
+import {validCue} from './reactions5.mjs'
 import {reward} from './rewards.mjs'
 
 // Only the selected, committed transition may reach this function.
@@ -36,6 +37,7 @@ export function confirmedLiveFrame(config,packet){
  const h=packet.steps.at(-1).after
  f.ratio=Math.min(1,h.boss/h.maxBoss)
  for(const s of packet.steps){
+  if(config.stage===packet.model&&validCue(config.boss,s.cue))f.events.push({type:'reaction',cue:s.cue})
   if(s.action!=='card'||!f.alive.includes(s.actor))continue
   for(const id of new Set(s.recipes??[])){
    const r=reward(id)
