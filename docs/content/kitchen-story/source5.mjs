@@ -6,9 +6,10 @@ const stages=[
  ['done','inboxOpening','inbox','free3','room'],
  ['dashboardOpening','dashboard','free4','dashboardDone'],
  ['queryOpening','query','free5','queryDone'],
- ['sasOpening','sas','free6','room2']
+ ['sasOpening','sas','free6','room2'],
+ ['meetingOpening','meeting','free7','meetingDone']
 ]
-const names=['Hydra','Keeper','Inbox','Dashboard','Query','Sas']
+const names=['Hydra','Keeper','Inbox','Dashboard','Query','Sas','Meeting']
 export const stageOf=phase=>stages.findIndex(group=>group.includes(phase))+1
 export const frameOf=(path,p)=>path['current'+names[stageOf(p.phase)-1]]?.(p)
 export const matches=(path,db,p)=>!!p&&same(path.readSave(db),p)&&db.getItem(path.checkpoint)===JSON.stringify(p)
@@ -26,11 +27,11 @@ export function confirmed(api,db,before,perform){
  const room=phase==='room'||phase==='room2'?path.kitchenState(p):null
  const opening=phase==='hydra'||phase==='keeper'
  const active=stage>2&&phase.startsWith(names[stage-1].toLowerCase())&&!phase.endsWith('Done')
- const frame=active||/^free[3-6]$/.test(phase)?frameOf(path,p):null
+ const frame=active||stage===7||/^free[3-6]$/.test(phase)?frameOf(path,p):null
  if(active&&!frame)throw Error('missing confirmed battle')
  const log=p[names[stage-1].toLowerCase()+'Log']?.events??[]
  const drawn=stage<=2?p.retry==='draw':log.at(-1)?.[0]==='draw'
- const back=phase==='room'&&stageOf(before?.phase)>3
+ const back=phase==='room'&&stageOf(before?.phase)>3||phase==='room2'&&stageOf(before?.phase)===7
  const event={phase,stage,from:before?.phase??null,campaign:p.campaignNo,difficulty:p.difficulty,
   rescued:p.rescued.map(x=>x.toLowerCase()),present:rewards.poolIds(p),claims:p.claims.length,
   visit:room?.visit??0,back,team:room?.team??frame?.choice.team??(opening?path.partyFor(p).map(x=>x.toLowerCase()):[]),
