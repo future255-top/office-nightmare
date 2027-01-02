@@ -6,6 +6,13 @@ import {submit} from './autosave.mjs'
 import {digest} from './transfer.mjs'
 const json=x=>JSON.parse(JSON.stringify(x))
 const equal=(x,y)=>JSON.stringify(x)===JSON.stringify(y)
+// Key insertion order differs between B11.6a and B11.11a. Array order is significant.
+export function samePath(a,b){
+ if(a===b)return true
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
+ const keys=Object.keys(a)
+ return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&samePath(a[k],b[k]))
+}
 const lower=a=>a.map(x=>x.toLowerCase())
 const active=p=>['hydra','keeper'].includes(p.phase)
 const idFor=key=>cards.find(c=>c.key===key).id
@@ -124,7 +131,7 @@ export function opening4({P,Live,Opening,Progress,Inbox},extra={}){
        evidence[i]?.claim==='stage'+a.stage&&evidence[i].intent===JSON.stringify(a)),'REWARD_CONFLICT')
      let p=begin(start)
      for(const a of log)p=transition(p,a).next
-     return equal(p,pathOf(s))&&p.claims.every((_,i)=>s.claims.includes('stage'+(i+1)))
+     return samePath(p,pathOf(s))&&p.claims.every((_,i)=>s.claims.includes('stage'+(i+1)))
    }}
  function step(db,cmd,a,observe){
    const kind=a.type==='play'?(a.op==='end'?'turn':a.op.startsWith('!')?'ulti':'card'):

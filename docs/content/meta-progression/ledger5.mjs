@@ -3,7 +3,7 @@ import {check,count,cards} from './catalog.mjs'
 import {clone,fresh,slotOK,keys,validateState} from './campaign.mjs'
 import {credit} from './clock5.mjs'
 import {checkpoint} from './autosave.mjs'
-import {opening4,pathOf} from './opening4.mjs'
+import {opening4,pathOf,samePath} from './opening4.mjs'
 import {digest} from './transfer.mjs'
 export const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 export const current=s=>s.path5?.path??pathOf(s)
@@ -62,12 +62,63 @@ export function projection({P,Progress,Opening,Room,Dashboard,Query,Sas},p){
 const claimStages=[1,2,4,5]
 export function ledger5(deps,extra={}){
  const {P}=deps,legacy=opening4(deps,extra)
- const codecs={...legacy.codecs,
+ // Never cache by digest. Only byte-identical histories may skip repeated replay.
+ const verified=new Map()
+ function replay5(s,receipts){
+   const {origin,log,path}=s.path5
+   keys(origin,['start','log'])
+   keys(origin.start,['difficulty','first','seed','previous'])
+   if(origin.start.previous!==null)keys(origin.start.previous,['campaignNo','discoveries'])
+   check(Array.isArray(origin.log)&&origin.log.length<=4096&&log.length&&Array.isArray(receipts))
+   const key=JSON.stringify([origin,log,path,receipts,s.claims])
+   if(!verified.has(key)){
+     let p=legacy.begin(origin.start)
+     for(const a of origin.log)p=legacy.transition(p,a).next
+     check(p.phase==='inboxOpening','ORIGIN')
+     const awards=origin.log.filter(a=>a.type==='reward')
+     const evidence=receipts.filter(r=>r.kind==='reward')
+     check(awards.length===2&&awards.every((a,i)=>evidence[i]?.intent===JSON.stringify(a)&&evidence[i].claim==='stage'+a.stage),'ORIGIN_CLAIMS')
+     const paid=['stage1','stage2']
+     let at=receipts.findIndex((r,i)=>i>receipts.indexOf(evidence[1])&&r.intent===JSON.stringify(origin.log.at(-1)))
+     check(at>=0,'MISSING_ORIGIN')
+     for(const entry of log){
+       keys(entry,['id','action'])
+       const {id,action}=entry
+       while(++at<receipts.length&&receipts[at].id!==id)check(receipts[at].kind==='dialogue','MISSING_MOVE')
+       const r=receipts[at]
+       check(r&&r.intent===JSON.stringify(action),'LOST_RECEIPT')
+       let q
+       if(same(action,['kitchenReturn'])){
+         const db=scratch(P,p)
+         q=P.confirmKitchenReturn(db,P.previewKitchenReturn(db),true)
+         check(q,'RETURN_REPLAY')
+       }else q=decision(P,p,action)
+       const claim='stage'+claimStages[q.claims.length-1]
+       const earns=q.claims.length>p.claims.length&&!paid.includes(claim)
+       check(r.claim===(earns?claim:null)&&r.kind===(earns?'reward':q.difficulty!==p.difficulty?'difficulty':'confirm'),'ENTITLEMENT')
+       if(earns)paid.push(claim)
+       p=q
+     }
+     check(receipts.slice(at+1).every(r=>r.kind==='dialogue'),'MISSING_TAIL')
+     check(samePath(JSON.parse(JSON.stringify(p)),path)&&same(paid,s.claims),'HISTORY')
+     if(verified.size>=4)verified.delete(verified.keys().next().value)
+     verified.set(key,true)
+   }
+   restore(s)
+   return true
+ }
+ const codecs={...legacy.codecs,replay5,
    battle:(b,s)=>s.path5?b.engine==='B1111a':legacy.codecs.battle(b,s),
    path5:s=>{
      const x=s.path5
      keys(x,['v','path','origin','log','check','legacy','mail'])
      check(x.v===1&&Array.isArray(x.log)&&x.log.length<=4096&&x.check===digest(JSON.stringify(x.path)),'PATH_DATA')
+     check(Array.isArray(x.mail)&&x.mail.length<=1)
+     for(const m of x.mail){
+       keys(m,['id','status','key'])
+       check(typeof m.id==='string'&&m.id.length<=160&&m.key===s.run+'/'+x.log.at(-1)?.id&&
+          ['queued','delivered','acknowledged','consumed'].includes(m.status),'MAIL')
+     }
      return true
    }}
  function restore(s){
@@ -117,7 +168,7 @@ export function ledger5(deps,extra={}){
      return {duplicate:true,revision:root.revision}
    }
    check(root.revision===cmd.expected,'STALE')
-   const s=clone(row.current),p=current(s)
+   const s=clone(validateState(row.current,codecs)),p=current(s)
    if(!s.path5){
      check(s.path4&&p.phase==='inboxOpening','NOT_INBOX')
      const {start,log}=s.path4

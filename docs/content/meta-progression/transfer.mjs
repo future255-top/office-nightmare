@@ -46,9 +46,11 @@ export function pack(root,scope='full',slot){
 function validateSlot(row,codecs){
  keys(row,['current','previous','opening','kitchen','receipts','pending','delivered','offset','updated'])
  const s=validateState(row.current,codecs)
+ if(s.path5)check(codecs.replay5?.(s,row.receipts)===true,'REPLAY5')
  if(s.path4)check(codecs.replay4?.(s,row.receipts)===true,'REPLAY')
  for(const x of [row.previous,row.opening,row.kitchen])if(x!==null){
    check(validateState(x,codecs).run===s.run&&x.route.join()===s.route.join()&&x.playedMs<=s.playedMs)
+   if(x.path5)check(codecs.replay5?.(x,row.receipts)===true,'REPLAY5')
    if(x.path4)check(codecs.replay4?.(x,row.receipts)===true,'REPLAY')
  }
  if(row.opening)check(row.opening.battle&&row.opening.battle.id===s.battle?.id)
@@ -65,6 +67,7 @@ function validateSlot(row,codecs){
 export function validateRoot(root,codecs={}){
  keys(root,['revision','format','slots','profile','archive'])
  check(root.format===versions.campaign&&count(root.revision)&&Array.isArray(root.slots)&&root.slots.length===3)
+ check(root.slots.filter(r=>r?.current.clock5).length<=1,'CLOCK_CONFLICT')
  check(root.archive===null||codecs.archive?.(root.archive,root.profile)===true)
  for(const [i,row] of root.slots.entries())if(row!==null){
    validateSlot(row,codecs)
@@ -105,7 +108,16 @@ export function unpack(current,text,codecs={}){
    const s=value.current
    check(count(stage)&&stage<=15&&(s.chapter<=stage+1||value.pending.length))
    if(old){
-     if(old.current.path4){
+     if(old.current.path5){
+       const prior=old.current.path5,next=s.path5
+       check(next&&JSON.stringify(prior.origin)===JSON.stringify(next.origin)&&
+         JSON.stringify(prior.log)===JSON.stringify(next.log.slice(0,prior.log.length)),'OLDER_PATH')
+     }
+     if(old.current.path4&&s.path5){
+       const before=old.current.path4,origin=s.path5.origin
+       check(JSON.stringify(before.start)===JSON.stringify(origin.start)&&
+         JSON.stringify(before.log)===JSON.stringify(origin.log.slice(0,before.log.length)),'OLDER_PATH')
+     }else if(old.current.path4){
        check(s.path4&&JSON.stringify(old.current.path4.start)===JSON.stringify(s.path4.start),'START_CONFLICT')
        check(!!s.study===!!old.current.study,'STUDY_CONFLICT')
      }
