@@ -46,3 +46,4 @@
 - **BD44** Overený prírastok bojového denníka · 5 úspešných testov.
 - **BD45** Inbox, incident a uzatvorenie odhodenia · 5 úspešných testov.
 - **BD46** Dashboard a samostatné ciele zásahu · 4 úspešných testov.
+- **BD47** Query, vlastníci kariet a návrat HP · 4 úspešných testov.

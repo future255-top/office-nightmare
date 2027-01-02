@@ -3,6 +3,7 @@ export function details(r,step,add){
  const z=r.after.last.result
  if(r.stage===3)inbox(r,step,add)
  if(r.stage===4)dashboard(r,step,add)
+ if(r.stage===5)query(r,step,add)
  if(z?.reflected>0)add('reflection',{amount:z.reflected})
 }
 
@@ -49,4 +50,24 @@ function dashboard({before:a,after:b},step,add){
  if(z?.restored?.amount>0)add('repair',{...z.restored})
  if(z?.strike?.refresh&&z.interrupted===true)add('refreshFailed')
  if(z?.strike?.name==='4a'&&z.strike.force===0&&!x[a.battle.tactics.crystal])add('beamOff')
+}
+
+function query({before:a,after:b},step,add){
+ const z=b.last.result,x=a.announcement
+ if(x.name==='5a'&&step.action==='card'){
+  const then=a.battle.tactics.actors,now=b.battle.tactics?.actors
+  if(now&&!then.includes(step.actor)&&now.includes(step.actor)&&now.length===then.length+1)
+   add('distinctOwner',{actor:step.actor,count:now.length})
+ }
+ if(!z?.strike)return
+ if(z.strike.name==='INNER JOIN')add('join',{targets:z.strike.target.length})
+ if(z.strike.name==='5a')add('distinct',{owners:new Set(a.battle.tactics.actors).size})
+ if(z.strike.name==='DELETE'){
+  if(z.interrupted===true)add('deleteBlocked')
+  if(z.interrupted===false&&typeof b.battle.removed==='string')add('setAside')
+ }
+ if(z.strike.name==='ROLLBACK'){
+  if(z.healed>0)add('restoredHP',{amount:z.healed})
+  else if(z.healed===0&&z.interrupted===true)add('rollbackDenied')
+ }
 }
