@@ -64,3 +64,4 @@ Rozsah MP1 až MP12 je samostatný návrh s funkčnými modulmi. Výsledky 17/17
 - [x] MP58 · Nositeľ makra a 6a v SAS, obnova zo zálohy a druhá kuchynka s 84 tímami
 - [x] MP59 · Jednorazový potvrdený návrat s kontrolou slotu, strát, revízie a neskorého príkazu
 - [x] MP60 · Druhý priechod B04 a B05 s rovnakou aj inou trojicou bez opakovania nárokov
+- [x] MP61 · Tri živé kampane, monotónny čas, pauza, pád, prepínanie a súbeh dvoch relácií

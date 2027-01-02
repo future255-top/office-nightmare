@@ -1,4 +1,5 @@
 import {check,count,difficulties} from './catalog.mjs'
+import {credit} from './clock5.mjs'
 import {token} from './contracts.mjs'
 import {validateState,slotOK,clone} from './campaign.mjs'
 export const kinds=['open','card','ulti','target','confirm','turn','reward','rescue','conversation',
@@ -54,7 +55,9 @@ export async function submit(store,cmd,transition,codecs={}){
  check(cmd.expected===root.revision,'STALE')
  const result=transition(clone(slot.current))
  check(result&&result.state&&!result.then)
- checkpoint(slot,cmd,clone(result.state),codecs)
+ const staged=clone(result.state)
+ credit(root,cmd,staged)
+ checkpoint(slot,cmd,staged,codecs)
  if(result.events?.length){
    check(typeof codecs.enqueue==='function')
    codecs.enqueue(root,cmd.slot,result.events)

@@ -30,6 +30,11 @@ export function unlockCards(owned,equipped,h){
 export function validateState(s,codecs={}){
  const fields='run chapter route rescued health team owned equipped difficulty lowest playedMs story kitchen battle dialogue claims'.split(' ')
  if(s&&Object.hasOwn(s,'path4'))fields.push('path4')
+ if(s&&Object.hasOwn(s,'clock5')){
+   fields.push('clock5')
+   keys(s.clock5,['session','mark'])
+   check(token(s.clock5.session)&&count(s.clock5.mark))
+ }
  if(s&&Object.hasOwn(s,'path5'))fields.push('path5')
  if(s&&Object.hasOwn(s,'study'))fields.push('study')
  keys(s,fields)

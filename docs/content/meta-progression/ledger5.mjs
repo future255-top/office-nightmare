@@ -1,7 +1,8 @@
 // The only durable writer is the root CAS. Path sees private scratch keys.
 import {check,count,cards} from './catalog.mjs'
 import {clone,fresh,slotOK,keys,validateState} from './campaign.mjs'
-import {checkpoint,duplicate} from './autosave.mjs'
+import {credit} from './clock5.mjs'
+import {checkpoint} from './autosave.mjs'
 import {opening4,pathOf} from './opening4.mjs'
 import {digest} from './transfer.mjs'
 export const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
@@ -65,7 +66,7 @@ export function ledger5(deps,extra={}){
    battle:(b,s)=>s.path5?b.engine==='B1111a':legacy.codecs.battle(b,s),
    path5:s=>{
      const x=s.path5
-     keys(x,['v','path','origin','log','check','legacy','mail','clock'])
+     keys(x,['v','path','origin','log','check','legacy','mail'])
      check(x.v===1&&Array.isArray(x.log)&&x.log.length<=4096&&x.check===digest(JSON.stringify(x.path)),'PATH_DATA')
      return true
    }}
@@ -120,11 +121,12 @@ export function ledger5(deps,extra={}){
    if(!s.path5){
      check(s.path4&&p.phase==='inboxOpening','NOT_INBOX')
      const {start,log}=s.path4
-     s.path5={v:1,path:p,origin:{start,log},log:[],check:'',legacy:s.study??null,mail:[],clock:null}
+     s.path5={v:1,path:p,origin:{start,log},log:[],check:'',legacy:s.study??null,mail:[]}
      delete s.path4
      delete s.study
    }
    const x=s.path5
+   credit(root,cmd,s)
    if(proof)check(JSON.stringify(p)===proof.snapshot,'STALE')
    const next=proof?P.confirmKitchenReturn(proof.store,proof.plan,true):decision(P,p,action)
    check(next,'PATH_REJECTED')

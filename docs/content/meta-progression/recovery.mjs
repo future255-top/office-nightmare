@@ -36,6 +36,8 @@ export async function restorePoint(db,plan,{confirm,id,time},codecs={}){
  const old=slot.current,s=clone(slot[plan.target])
  s.lowest=lower(old.lowest,s.difficulty)
  s.playedMs=old.playedMs
+ delete s.clock5
+ if(old.clock5)s.clock5=clone(old.clock5)
  // Claims are permanent entitlements. Restoring equipment does not mint another claim.
  s.claims=[...old.claims]
  if(plan.target==='kitchen'){
