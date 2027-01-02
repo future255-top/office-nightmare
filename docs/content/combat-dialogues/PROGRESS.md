@@ -74,3 +74,4 @@
 - **BD72** Slovník Grand Auditora a priebeh konania · 1 / 1 OK.
 - **BD73** Námietka Hex podľa záznamu súboja · 3 / 3 OK.
 - **BD74** Hlasy desiatich kolegov podľa totožnosti · 3 / 3 OK.
+- **BD75** Tempo s rezervou pre neskorú fázu · 3 / 3 OK.

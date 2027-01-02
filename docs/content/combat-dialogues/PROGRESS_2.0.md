@@ -74,3 +74,4 @@
 - **BD72** [Vstup](https://github.com/future255-top/office-nightmare/commit/45c7be8889e9e9ec2d9cdf05c99df1308e6f6fd0) · 45 formulácií vrátane troch dôkazov, zistení, správy a obmedzeného účinku námietky.
 - **BD73** [Vstup](https://github.com/future255-top/office-nightmare/commit/49005664d26a9b40c2d809a02168a4010bb45db7) · Ponuka a odmietnutie, prijatie iba po skutočnom zásahu, pretrvanie zistení, nemožnosť druhého použitia a koniec horením.
 - **BD74** [Vstup](https://github.com/future255-top/office-nightmare/commit/b438796ae80562b8844dec3a9d3acee06684005c) · Dve situácie a odpoveď pre každého. Kontrola roly, všetkých miest, cudzej karty, chýbajúceho a vyradeného rečníka.
+- **BD75** [Vstup](https://github.com/future255-top/office-nightmare/commit/1f11ad4ad8630893c85f75f7c7ff8c4fe0d183b0) · Na 33-ťahovej trase prvé meranie odhalilo 12 tichých ťahov za sebou. Upravený výber zachováva odstup a limity.

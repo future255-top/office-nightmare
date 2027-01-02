@@ -74,3 +74,4 @@
 - **BD72** 45 formulácií vrátane troch dôkazov, zistení, správy a obmedzeného účinku námietky.
 - **BD73** Ponuka a odmietnutie, prijatie iba po skutočnom zásahu, pretrvanie zistení, nemožnosť druhého použitia a koniec horením.
 - **BD74** Dve situácie a odpoveď pre každého. Kontrola roly, všetkých miest, cudzej karty, chýbajúceho a vyradeného rečníka.
+- **BD75** Na 33-ťahovej trase prvé meranie odhalilo 12 tichých ťahov za sebou. Upravený výber zachováva odstup a limity.
