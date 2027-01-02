@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.12b · Hlasovanie, poradie rečníkov a dve obmeny útokov
+
+[Meeting Puppeteer](docs/B11_MEETING.md) · Zhodných 336 porovnaní s D5 na Pracovnom dni vrátane zdravia, útokov, presmerovaní, výsledku a prehratia príkazov. Priemerná automatická stratégia na jedinej trase 47 vyhrala 80, 64 a 38 z 84 súbojov podľa zmluvy. Nejde o úspešnosť ľudí. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1112b-5fdab1a3`.
+
 ## 2027-01-02 · B11.12a · Vstup z druhej kuchynky
 
 [Meeting Puppeteer](docs/B11_MEETING.md) · Prešlo 24 kontrol vstupu, kuchynky a pravidiel hlasovania aj 33 historických testov B7. Na trase 47 bolo overených 84 zostáv na každej z troch zmlúv. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1112a-5e57060b`.
