@@ -60,3 +60,4 @@
 - [x] **BD58** Tichý súhlas podľa účastníkov
 - [x] **BD59** Povinná účasť a poradie pri 7a
 - [x] **BD60** Námietka, dvojice pri 7b a odložený zásah
+- [x] **BD61** Vecná a suchá odpoveď druhého rečníka

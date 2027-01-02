@@ -4,6 +4,7 @@ export function meetingFacts(r,step,add,facts){
  const x=a.announcement,y=b.announcement,z=b.last.result
  if(step.action!=='end'){
   voteAction(a,b,step,add)
+  if(facts.some(f=>f.type==='vote'&&f.count===2&&f.needed===0))step.secondVoice=true
   if(y&&x.target.length===1&&y.target.length===1&&x.target[0]!==y.target[0]&&
     b.battle.redirect===y.target[0]&&b.battle.heroes.team[y.target[0]].hp>0){
    add('redirect',{to:b.battle.heroes.team[y.target[0]].id})

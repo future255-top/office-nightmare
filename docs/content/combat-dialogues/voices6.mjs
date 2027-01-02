@@ -15,3 +15,18 @@ export const chairCue=cue=>Object.hasOwn(chair,cue)
 export const chairLines=Object.entries(chair).flatMap(([cue,texts])=>texts.map((text,i)=>
  line('chair.'+cue+'.'+(i+1),'boss','meeting','reaction',cue==='paired'||cue==='spread'?2:0,
  ['meeting'],[text],{cue})))
+
+const responses={
+ chronos:['Druhý hlas prišiel načas.','Dve sekundy na nesúhlas. Nový rekord.'],
+ aegis:['Stojím za tým, čo tu odznelo.','Za štítom ma hádam počuť.'],
+ ember:['Aj ja som proti. Nahlas.','Podpíšem sa. Papier radšej odlož.'],
+ elixir:['Pridávam hlas. Už sme dvaja.','Dva hlasy. To už je účinná dávka.'],
+ oracle:['Vidím dve zdvihnuté ruky.','Predsa sa dá hlasovať aj v prítomnosti.'],
+ hex:['Žiadam zapísať aj môj hlas.','Drobným písmom sa môj hlas nezmenší.'],
+ aurora:['Aj môj hlas je za zmenu.','Na druhý podpis ešte posvietim.'],
+ volt:['Mikrofón funguje. Som proti.','Druhý hlas. Poistky zatiaľ držia.'],
+ nexus:['Potvrdzujem spojenie aj druhý hlas.','Pripájam sa. Bez ďalšej pozvánky.'],
+ nox:['Počítaj aj mňa.','Ticho mám rada. Súhlas menej.']
+}
+export const floorLines=Object.entries(responses).flatMap(([actor,variants])=>variants.map((text,i)=>
+ line('floor.'+actor+'.'+i,'hero','meeting','floorReply',0,[actor],[text],{tone:i?'dry':'plain'})))

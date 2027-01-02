@@ -4,7 +4,7 @@ import {secrets} from './adapter.mjs'
 import {contextLines} from './context.mjs'
 import {heroes,bosses,required,phases} from './roster.mjs'
 import {reactionLines} from './reactions5.mjs'
-import {chairLines} from './voices6.mjs'
+import {chairLines,floorLines} from './voices6.mjs'
 import {bossLines} from './bosses.mjs'
 import {ultVoices} from './ult-voices.mjs'
 import {heroLines} from './heroes.mjs'
@@ -21,7 +21,7 @@ function freeze(x){
 export const catalog=freeze([...bossLines,...heroLines,...pairLines,...storyLines,...architectLines,...contextLines])
 export const deliveryCatalog=freeze([...catalog,...ultVoices])
 export const battleCatalog=freeze([...deliveryCatalog,...reactionLines])
-export const combatCatalog=freeze([...battleCatalog,...chairLines])
+export const combatCatalog=freeze([...battleCatalog,...chairLines,...floorLines])
 const byId=new Map(combatCatalog.map(x=>[x.id,x]))
 const byEvent=new Map()
 for(const x of combatCatalog){
@@ -29,7 +29,7 @@ for(const x of combatCatalog){
  byEvent.get(x.event).push(x)
 }
 const priority={
- reaction:92,recall:101,narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
+ floorReply:74,reaction:92,recall:101,narrow:125,down:96,saved:114,alone:112,break:87,turnaround:102,triple:109,loss:1,quit:1,draw:1,limit:1,
  defeated:120,powerUsed:115,phase:110,interrupted:108,secondMiss:107,support:105,
  retry:100,open:100,critical:94,denied:91,mechanic:89,protocolHit:88,repeatForecast:86,
  flaw:85,powerReady:84,ultimate:80,heavy:79,combo:77,rewardCombo:77,blocked:72,firstHit:70,
@@ -67,6 +67,7 @@ function eligible(x,e,ctx){
  if(e.type==='retry'&&(attempt===1||turn!==1))return false
  if(e.type==='phase'&&!ctx.changed)return false
  if(e.type==='cycle'&&turn<4)return false
+ if(x.event==='floorReply'&&(e.count!==2||ctx.tutorial||!alive.includes(e.actor)))return false
  if(x.cue&&x.cue!==e.cue)return false
  if(x.mechanic&&e.mechanic!==x.mechanic)return false
  if(boss==='architect'){

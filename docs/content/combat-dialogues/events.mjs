@@ -38,6 +38,8 @@ export function confirmedLiveFrame(config,packet){
  const h=packet.steps.at(-1).after
  f.ratio=Math.min(1,h.boss/h.maxBoss)
  for(const s of packet.steps){
+  if(config.stage===7&&packet.model===7&&s.secondVoice&&f.alive.includes(s.actor))
+   f.events.push({type:'floorReply',actor:s.actor,count:2})
   if(config.stage===packet.model&&(config.boss==='meeting'?chairCue(s.cue):validCue(config.boss,s.cue)))f.events.push({type:'reaction',cue:s.cue})
   if(s.action!=='card'||!f.alive.includes(s.actor))continue
   for(const id of new Set(s.recipes??[])){
