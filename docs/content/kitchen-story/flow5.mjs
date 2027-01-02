@@ -1,4 +1,4 @@
-import {meetingStory} from './meeting6.mjs'
+import {meetingStory,meetingAdvice} from './meeting6.mjs'
 import {begin,admit,nextText,respond} from './journal5.mjs'
 import {storyAt} from './story5.mjs'
 import {enterRoom} from './room5.mjs'
@@ -9,7 +9,7 @@ import {sasAdvice} from './sas5.mjs'
 import {liveContext} from './live-tutor.mjs'
 import {session,deliver,closeLesson} from './priority4.mjs'
 
-const guides=[null,null,null,inboxAdvice,dashboardAdvice,queryAdvice,sasAdvice]
+const guides=[null,null,null,inboxAdvice,dashboardAdvice,queryAdvice,sasAdvice,meetingAdvice]
 function firstTwo(api,s,x,busy){
  const {db,p,before,receipt,seq}=x
  const c=liveContext(api,db,p,s.context,{run:s.run,before,receipt:p.retry==='draw'?null:receipt,seq})
@@ -44,6 +44,7 @@ export function project(api,last,x,channels={}){
  enterRoom(s,x,api.path)
  const busy=!!(channels.emotion||channels.notice||channels.reward||channels.speaking||channels.spokenLesson)
  const guide=e.turn&&x.frame?guides[e.stage]?.(x.frame):null
+ if(e.stage===7&&guide)s.observed7=[...new Set([...(s.observed7??[]),guide.tip.id])]
  s.forecast=guide?.status??null
  if(e.stage>=3)s.pending=s.pending.filter(t=>t.kind!=='lesson'||t.id===guide?.tip?.id)
  if(e.drawn||e.outcome==='loss'||channels.spokenLesson||busy)s.pending=s.pending.filter(t=>t.kind!=='lesson')

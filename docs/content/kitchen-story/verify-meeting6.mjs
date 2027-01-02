@@ -71,3 +71,36 @@ test('KS63 · one introduction for 84 teams, no film, no tuition',()=>{
  assert.ok(move(c,'commitMeeting',['end']))
  assert.equal(nextText(c.book),null)
 })
+import {meetingAdvice,manual} from './meeting6.mjs'
+const {meetingRules}=await main('v2/live/meeting-rules.mjs')
+const {meetingAttempt}=await main('v2/campaign/meeting-opening.mjs')
+test('KS64 · announcements and actual order, three contract scales',()=>{
+ const {s}=initial(),gear=p.previewKitchen(s,['aegis','chronos','ember'])
+ for(const difficulty of contracts){
+  const {battle,seed}=meetingAttempt({...s,difficulty},gear)
+  const m=meetingRules(difficulty,seed)
+  const show=b=>meetingAdvice({battle:b,announcement:m.intent(b)})
+  assert.equal(show(battle).status.needed,2)
+  assert.deepEqual(manual({}),[])
+  const voted=structuredClone(battle)
+  voted.opening.spoke=[0,1]
+  assert.equal(show(voted).status.needed,0)
+  assert.notDeepEqual(show(battle).status.order,show(voted).status.order)
+  for(const [turn,variant,seq] of [[2,'7a',['d','r']],[3,'7b',['r','d']]]){
+   const b=structuredClone(battle)
+   delete b.redirect
+   b.heroes.turn=b.opening.turn=turn
+   b.heroes.boss=b.opening.before=b.opening.boss=76
+   b.opening.swapped=false
+   b.tactics={variant,chair:0}
+   b.sequence=seq
+   const {status,tip}=show(b)
+   assert.equal(status.name,variant)
+   assert.equal(status.chair,'aegis')
+   assert.deepEqual(status.forces,m.step(b,['end']).result.strike.forces)
+   assert.deepEqual(status.ordinary,turn===2?['aegis','chronos']:['chronos','aegis'])
+   assert.ok(status.forces[0]<show({...b,sequence:seq.toReversed()}).status.forces[0])
+   assert.equal(manual({observed7:[tip.id]}).length,1)
+  }
+ }
+})

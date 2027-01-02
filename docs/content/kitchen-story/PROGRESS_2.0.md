@@ -62,3 +62,4 @@
 - KS61 · Mapa verejných udalostí B07 · kontrola prešla (node --test verify-meeting6.mjs).
 - KS62 · Odchod z druhej kuchynky · kontrola prešla (node --test verify-meeting6.mjs).
 - KS63 · Jediný vstup 11a pre všetky trojice · kontrola prešla (node --test --test-name-pattern=KS63 verify-meeting6.mjs).
+- KS64 · Hlasy, obrana a poradie rečníkov · kontrola prešla (node --test --test-name-pattern=KS64 verify-meeting6.mjs).

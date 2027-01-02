@@ -62,3 +62,4 @@
 - [x] KS61 · Mapa verejných udalostí B07
 - [x] KS62 · Odchod z druhej kuchynky
 - [x] KS63 · Jediný vstup 11a pre všetky trojice
+- [x] KS64 · Hlasy, obrana a poradie rečníkov

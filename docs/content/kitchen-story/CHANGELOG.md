@@ -62,3 +62,4 @@
 - KS61 · Priradenie fáz, potvrdení, návratu a archívu k registru 8A.
 - KS62 · Kontrola tímu, odloženej karty, minima obťažnosti a neúspešného potvrdenia.
 - KS63 · Text pri chýbajúcom médiu a priechod pri vypnutej výučbe.
+- KS64 · Päť krátkych rád a hesiel podľa avíza vrátane overenia oboch poradí 7a a 7b na troch zmluvách.
