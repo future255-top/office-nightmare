@@ -47,3 +47,4 @@
 - **BD45** Inbox, incident a uzatvorenie odhodenia · 5 úspešných testov.
 - **BD46** Dashboard a samostatné ciele zásahu · 4 úspešných testov.
 - **BD47** Query, vlastníci kariet a návrat HP · 4 úspešných testov.
+- **BD48** SAS a prepočet preživších záznamov · 4 úspešných testov.

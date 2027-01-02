@@ -4,6 +4,7 @@ export function details(r,step,add){
  if(r.stage===3)inbox(r,step,add)
  if(r.stage===4)dashboard(r,step,add)
  if(r.stage===5)query(r,step,add)
+ if(r.stage===6)sas(r,step,add)
  if(z?.reflected>0)add('reflection',{amount:z.reflected})
 }
 
@@ -69,5 +70,36 @@ function query({before:a,after:b},step,add){
  if(z.strike.name==='ROLLBACK'){
   if(z.healed>0)add('restoredHP',{amount:z.healed})
   else if(z.healed===0&&z.interrupted===true)add('rollbackDenied')
+ }
+}
+
+function sas({before:a,after:b,move},step,add){
+ const o=a.battle.opening,next=b.battle.opening,z=b.last.result
+ const team=a.battle.heroes.team
+ const owner=team.findIndex(t=>t.id===step.actor)
+ // The B11 quote includes the discount and surcharge. Energy deltas may include refunds.
+ const price=a.legal.prices?.[move[0]]
+ if(owner>=0&&Number.isInteger(price)&&price<=a.battle.heroes.energy){
+  if(step.action==='card'&&owner===o.overflow&&price>=1&&
+     a.legal.moves.some(m=>JSON.stringify(m)===JSON.stringify(move)))
+   add('surcharge',{actor:step.actor,paid:price,extra:1})
+  if(step.action==='ultimate')add('ultiCost',{actor:step.actor,paid:price,extra:0})
+ }
+ if(next&&z?.strike){
+  if(next.macro!=null&&next.macro!==o.macro)add('macro',{carrier:team[next.macro].id})
+  if(next.overflow!=null&&next.overflow!==o.overflow)add('overflow',{carrier:team[next.overflow].id})
+  if(!o.minions.some(Boolean)&&next.minions.some(Boolean))
+   add('records',{alive:next.minions.filter(Boolean).length})
+ }
+ for(const [i,id] of ['batch1','batch2'].entries()){
+  if(o.minions[i]>0&&next?.minions[i]===0&&b.last.hits?.some(h=>h.target===id&&h.lost>0))
+   add('recordDown',{id,alive:next.minions.filter(Boolean).length})
+ }
+ if(z?.strike?.name==='6a'){
+  const survivors=o.minions.filter(Boolean).length
+  add('legacy',{survivors})
+  const n=z.strike.rebound
+  if(z.outcome==='active'&&n>0&&z.after.boss>0&&b.battle.heroes.boss===Math.max(0,z.after.boss-n))
+   add('rebound',{damage:Math.min(n,z.after.boss)})
  }
 }
