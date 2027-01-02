@@ -13,3 +13,11 @@ Prešlo 5 kontrol vrátane 756 príprav v siedmich poradiach záchran. Na troch 
 Po výbere ôsmej odmeny confirmAuditor uloží zostavu a zmeny výbavy. auditorEntry obnoví ruku, zdravie a prvý Záznam o pochybení. Semeno sa počíta pre deviaty boj so zachovaním pôvodnej postupnosti kariet D5. Na troch zmluvách má boss 151, 168 a 173 HP. Prvý útok má silu 14, 16 a 17. Dočasná II patrí iba do súboja. Námietka Hex vyžaduje živú Hex a kladnú prirážku pri základnom útoku. Na začiatku nie je dostupná.
 
 Na troch uložených trasách semena 47 prešli náhradná kópia v pamäti, odmietnutie duplicitnej a pozmenenej zostavy, zlyhanie zápisu aj návrat do druhej kuchynky so stratou siedmej a ôsmej výhry. [Skúšky](../v2/campaign/test-auditor-opening.mjs) v repozitári vytvárajú trasy od začiatku.
+
+## B11.14c · Útoky, história a ručná námietka
+
+[Pravidlá](../v2/live/auditor-rules.mjs) používajú rovnaké akcie ako B7. Inšpekcia sleduje dve posledné schopnosti, nedostatok troch rôznych dôkazov môže odobrať štíty a záverečná správa vynuluje počet zistení. Pri obmene 9a môžu dvaja oslovení bežnými kartami ubrať jedno zistenie. Pri 9b rozhoduje posledný hráč bežnej karty. Zmena cieľa sa riadi miernejším pravidlom D5.
+
+Pri ukončení ťahu hráč môže namiesto obyčajného konca zvoliť príkaz `["end","hex"]`. Raz za pokus zruší kladnú prirážku základného útoku. História schopností a základný útok ostanú. Bez rozhodnutia hráča sa schopnosť neminie. V automatickom porovnaní ju stratégia použila pri prvej možnosti rovnako ako simulátor.
+
+[Porovnanie D5](../v2/campaign/test-auditor-combat.mjs) na Pracovnom dni prešlo v 84 prípadoch (21 trojíc × štyri rozdané ruky). Zhodli sa avíza, vykonané útoky, presmerovania, zdravie, výsledok, dvojice, trojice, ulti a použitie námietky. Stratégia average vyhrala 63 súbojov, námietku použila v 12. Ide o jedinú trasu s rôznymi rozdaniami. Na všetkých troch zmluvách sa zhodovalo prehratie 148 záznamov s priamym bojom. Prešlo tiež 39 regresií B7 po vyčlenení spoločných akcií.

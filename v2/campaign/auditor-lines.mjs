@@ -1,0 +1,28 @@
+// Elixir first, seed 47, seventhWin, first Firewall reward.
+export const auditorLines=[
+ {"team":["aegis","elixir","hex"],"line":[["x"],["l",0],["t",1],["end"],
+  ["Hex-2"],["!2"],["Hex-0"],["end"],
+  ["x"],["Hex-0"],["l",0],["Hex-1"],["end","hex"],["Hex-2"],["x"],["d"],["end"],
+  ["Hex-0"],["g"],["l",0],["Hex-1"],["end"],
+  ["Hex-2"],["x"],["d"],["end"],
+  ["Hex-0"],["x"],["v",1],["l",0],["end"],
+  ["Hex-2"],["Hex-0"],["t",0],["end"],
+  ["x"],["v",2],["l",0],["Hex-1"],["end"],
+  ["Hex-2"],["Hex-0"],["x"]]},
+ {"team":["oracle","hex","volt"],"line":[["Volt-1"],["Hex-2"],["Hex-0"],["end"],
+  ["Volt-0"],["!2"],["Hex-0"],["Volt-2",1],["end"],
+  ["Volt-1"],["Hex-2"],["Hex-0"],["end"],
+  ["Volt-1"],["Volt-0"],["Oracle-1"],["Volt-2",2],["end"],
+  ["Oracle-2"],["Volt-1"],["Hex-0"],["end"],
+  ["Volt-1"],["Volt-0"],["Oracle-1"],["Hex-1"],["end","hex"],["Hex-2"]]},
+ {"team":["ember","elixir","hex"],"line":[["x"],["l",1],["p"],["Hex-1"],["end"],
+  ["Hex-2"],["!0"],["Hex-0"],["end"],
+  ["x"],["Hex-0"],["t",0],["end","hex"],["Hex-2"],["x"],["p"],["end"],
+  ["Hex-0"],["t",0],["Hex-1"],["l",0],["end"],
+  ["Hex-2"],["x"],["l",0],["end"],
+  ["t",2],["Hex-0"],["x"],["end"],
+  ["t",0],["Hex-2"],["w"],["end"],
+  ["x"],["Hex-0"],["p"],["Hex-1"],["end"],
+  ["l",1],["x"],["t",1],["end"],
+  ["t",1],["Hex-2"],["Hex-0"]]}
+]

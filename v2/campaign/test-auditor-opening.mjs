@@ -2,17 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as p from './path.mjs'
 import {memory} from './inbox-fixtures.mjs'
-import {seventhWin} from './firewall-fixtures.mjs'
-import {firewallLines} from './firewall-lines.mjs'
+import {eighthWin as complete} from './auditor-fixtures.mjs'
 import {canWaive} from '../live/auditor-rules.mjs'
 import {contracts} from '../live/contracts.mjs'
 
-function complete(i){
- const {db,done}=seventhWin(i),fw=firewallLines[i]
- let current=p.confirmFirewall(db,done,fw.team)
- for(const m of fw.line)current=p.commitFirewall(db,current,m)
- return p.commitFirewallReward(db,current,p.firewallRewards(current)[0])
-}
 for(const [i,name] of contracts.entries())test(name+' · Grand Auditor entry, reload, stale team and return',()=>{
  const final=complete(i),db=memory(final),[team,other]=p.auditorPlan(final).teams
  assert.equal(p.confirmAuditor(db,final,['chronos','ember','aegis']),null)

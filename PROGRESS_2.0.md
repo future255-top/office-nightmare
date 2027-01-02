@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.14c · Päť útokov a ručná námietka Hex
+
+[Grand Auditor](docs/B11_AUDITOR.md) prešiel 84 porovnaniami s D5, 148 opakovaniami bojov a 39 regresiami staršieho modelu. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114c-8b6408ae`.
+
 ## 2027-01-02 · B11.14b · Grand Auditor a prvé avízo
 
 [Vstup s Hex](docs/B11_AUDITOR.md) prešiel na troch uložených trasách vrátane obnovy, odmietnutia zmeneného tímu a návratu. [Regresie slotov](docs/B11_SLOT_STORY.md) zahŕňajú 24 skúšok MP, 10 000 simulovaných porúch a 100 konfliktov v pamäti. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114b-01eb5eab`.

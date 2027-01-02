@@ -29,6 +29,7 @@ export function replayEncounter(stage,m,options,battle,moves,aid){
  for(const move of moves){
   check(move,legal)
   const {count}=effects,at=count.used.length,paid=count.refunds
+  if(m.prepareEnd&&move[0]==='end')battle=m.prepareEnd(battle,move,announcement)
   const step=effects.play(battle,move)
   if(step.result&&aid==='energy'&&battle.heroes.turn===1&&step.state.outcome==='active')
    step.state.opening.e=++step.state.heroes.energy
