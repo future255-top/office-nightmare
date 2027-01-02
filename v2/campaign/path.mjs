@@ -23,8 +23,9 @@ import {kitchenReturn,atDashboard,beforeDashboard,validDashboardPath,extendsDash
 export {dashboardClaim,currentDashboard,dashboardRetryOptions,dashboardVictory,dashboardRewards,dashboardInventory} from './dashboard-path.mjs'
 export {dashboardEntry} from './dashboard-opening.mjs'
 import {returnCount as firstReturns,validKitchen,extendsKitchen,visited} from './first-kitchen.mjs'
-import {validSecond,extendsSecond,beforeSecond,proposeKitchen,roomInventory} from './second-kitchen.mjs'
-export {kitchenTeams,kitchenState,previewKitchen} from './second-kitchen.mjs'
+import {validSecond,extendsSecond,beforeSecond} from './second-kitchen.mjs'
+import {beforeThird,validThird,extendsThird,proposeKitchen,roomInventory} from './third-kitchen.mjs'
+export {kitchenTeams,kitchenState,previewKitchen,roomInventory} from './third-kitchen.mjs'
 import {validInboxPath,afterInbox,beforeInbox,extendsInbox,proposeInbox} from './inbox-path.mjs'
 export {currentInbox,retryOptions,inboxVictory} from './inbox-path.mjs'
 import {previewInbox,inboxEntry} from './inbox-opening.mjs'
@@ -40,7 +41,7 @@ import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
 const returnCount=p=>firstReturns(p)+(p.secondKitchen?.events.filter(e=>e[0]==='return').length??0)
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -77,9 +78,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const eighth=beforeAuditor(p),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  const ninth=beforeThird(p),eighth=beforeAuditor(ninth),seventh=beforeFirewall(eighth),room=beforeMeeting(seventh),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(p)
+   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(seventh,room)&&validFirewall(eighth,seventh)&&validAuditor(ninth)&&validThird(p)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -244,7 +245,8 @@ export function readSave(storage){
   if(sameRun(copy,safe)&&returnCount(copy)!==returnCount(safe))
    return returnCount(safe)>returnCount(copy)?safe:copy
   if(sameRun(copy,safe)&&(index(safe.phase)>index(copy.phase)||
-    (safe.phase===copy.phase&&((safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
+    (safe.phase===copy.phase&&((safe.thirdKitchen?.events.length??0)>(copy.thirdKitchen?.events.length??0)||
+      (safe.secondKitchen?.events.length??0)>(copy.secondKitchen?.events.length??0)||
       (safe.auditorLog?.events.length??0)>(copy.auditorLog?.events.length??0)||
       (safe.firewallLog?.events.length??0)>(copy.firewallLog?.events.length??0)||
       (safe.meetingLog?.events.length??0)>(copy.meetingLog?.events.length??0)||
@@ -270,7 +272,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening','meeting','free7','meetingDone','firewallOpening','firewall','prize8','firewallDone','auditorOpening','auditor','auditorDone','room3'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -291,6 +293,13 @@ function extendsSixth(old,p){
  const a=beforeSecond(old),b=beforeSecond(p)
  return extendsSecond(old,p)&&extendsSas(a,b)&&extendsFifth(a,b)
 }
+function extendsNinth(old,p){
+ if(!extendsThird(old,p))return false
+ const a=beforeThird(old),b=beforeThird(p)
+ if(!extendsAuditor(a,b))return false
+ const c=beforeAuditor(a),d=beforeAuditor(b)
+ return extendsFirewall(c,d)&&extendsSeventh(c,d)
+}
 export function writeSave(storage,p,onDegraded){
  if(!ready(p))return false
  if(p.mastery||p.edition&&['04a','keeper'].includes(p.phase)){
@@ -298,8 +307,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsAuditor(old,p)||!extendsFirewall(beforeAuditor(old),beforeAuditor(p))||
-    !extendsSeventh(beforeAuditor(old),beforeAuditor(p))||
+    !extendsNinth(old,p)||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -342,8 +350,8 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
- if(atMeeting(p)||atFirewall(p)||atAuditor(p)){
-  const read=atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
+ if(atMeeting(p)||atFirewall(p)||atAuditor(p)||p.phase==='room3'){
+  const read=p.phase==='room3'?roomInventory:atAuditor(p)?auditorInventory:atFirewall(p)?firewallInventory:meetingInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
   .map(({key,tier,branch})=>tier==='III'?{key,rank:3,branch}:{key,rank:tier==='II'?2:1})
  }

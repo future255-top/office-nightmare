@@ -36,3 +36,11 @@ Prešlo 190 testov jadra kampane, 352 kontrol simulátora a skúška závislost�
 Rozhrania kitchenState, kitchenTeams a previewKitchen sa používajú rovnako ako pri prvej návšteve. Aj tu sú potvrdené voľby ['team', team, changes] a ['contract', name]. Hra uchová poradie trojice, odložené karty, získané úrovne a historicky najnižšiu obťažnosť. Pri obnove spätne vyhodnotí zmluvu pre štvrtý až šiesty súboj z rozhodnutí v prvej kuchynke. Druhá návšteva má oddelené udalosti. Starý náhľad návratu do prvej kuchynky po vstupe zanikne.
 
 [Test druhej návštevy](../v2/campaign/test-second-kitchen.mjs) overil 84 trojíc na každej z troch zmlúv na trase 47 s prvou záchranou Elixir. Zahŕňa opakovanú zmenu obťažnosti v prvej aj druhej kuchynke, výmenu a návrat vybavenia, neúspešný zápis a obnovu zo zálohy. [Skúška závislostí](../v2/campaign/check-platform.mjs) preverila dva samostatné postupy po šiestej výhre, vstup do druhej kuchynky aj návrat do prvej pred týmto vstupom. Ide o hernú logiku bez obrazovky. Nasleduje príprava na Meeting Puppeteera.
+
+## B11.15a · Tretia kuchynka
+
+Po víťazstve nad Grand Auditorom uloží príkaz `['enter']` fázu room3. [Tretia návšteva](../v2/campaign/third-kitchen.mjs) vylieči všetkých desať hrdinov vrátane rezervy. Výsledok auditu sa obnovuje z pôvodnej histórie. Zmena zmluvy ani zostavy nepremiestni bonus pre rezervu, neopakuje záchranu a nezmení povinnú účasť Hex v odohratom boji. Návrat do druhej kuchynky je dostupný naposledy pred vstupom do tretej.
+
+Príkazy pre zmluvu a zostavu ostali rovnaké. Príkaz `['branches', [['a','A']]]` napríklad zmení už vlastnenú špecializáciu karty a z B na A. Naraz možno zmeniť aj viac kariet vrátane rezerv. Hra odmietne celú skupinu, ak sa kľúč opakuje, karta nemá III, chýba nová vetva alebo je rovnaká ako pôvodná. Zmeny sú bezplatné a nemenia pôvodné nároky. Kuchynka umožňuje porovnať všetkých 120 tímov. Do KPI patrí iba tím s Aurorou.
+
+[Skúšky](../v2/campaign/test-third-kitchen.mjs) prešli na všetkých troch zmluvách s prvou záchranou Elixir a semenom 47. V každej sa preverilo 120 náhľadov, odmietnutý zápis, oneskorená voľba, zmena a obnova vetiev, prenos bonusu, zmena zmluvy a poškodená hlavná pozícia so staršou kópiou. Spolu s regresiami druhej kuchynky, návratov, ukladania a auditu prešlo 27 testov. Trojica samostatných slotov má vlastný integračný postup.

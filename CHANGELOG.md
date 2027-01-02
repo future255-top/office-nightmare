@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · B11.15a · Tretia kuchynka a bezplatné zmeny špecializácií
+
+[Po audite](docs/B11_KITCHEN.md) sa vyliečia všetci desiati. Prenáša sa bonus pre rezervu, výbava a najnižšia zmluva. Prešlo 27 skúšok vrátane troch zmlúv po tretiu kuchynku. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1115a-5cd7a6ad`.
+
 ## 2027-01-02 · B11.8g.3 · Bojové hlasy v uloženej porade
 
 Pripojené [BD67 k KS72 a MP79](docs/B11_SLOT_STORY.md). Prešiel návrat do kuchynky, ručná aj automaticky obnovená odmena na Home Office, obnova textu a kontrola poradia vrátane starého potvrdenia. Zhoduje sa 300 simulácií porady a 362 párových krokov. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b118g3-ceacac84`.

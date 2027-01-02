@@ -484,7 +484,8 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.14d** [Deviaty boj vrátane výsledku](docs/B11_AUDITOR.md), pomoci a návratu.
 - [x] **B11.14e** [Opakované čítanie nezmenenej pozície D5](docs/B11_AUDITOR.md) vrátane kontroly poškodenia, zálohy a zlyhania čítania.
 - [ ] **B11.14f** Zmerať prvé načítanie, čas zápisu aj opakované čítanie na fyzickom Samsungu A36.
-- [ ] **B11.15a** Pripraviť tretiu kuchynku po deviatej výhre, preniesť vylepšenie rezervy a obslúžiť zmenu špecializácií.
+- [x] **B11.15a** [Tretia kuchynka](docs/B11_KITCHEN.md), výbava, zmena špecializácií a zachovanie bonusu pre rezervu.
+- [ ] **B11.16a** Povinná Aurora pri KPI, dočasná II, úvodné rozdanie a pravidlá cieľov.
 
 - [ ] **B10.1** Zopakovať na nezávislých rozdaniach, uzavrieť prijaté hodnoty, rozdiely oproti v21, limity a podklady na test s ľuďmi. Oddeliť simulácie od skutočnej úspešnosti. Pred Q1.0 sa zastaviť na spoločné potvrdenie mechaník a poradia odomykania.
 
