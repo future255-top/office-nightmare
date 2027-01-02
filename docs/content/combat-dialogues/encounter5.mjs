@@ -16,7 +16,7 @@ export function lineage(s){
   ...(s.secondKitchen?[s.secondKitchen.events]:[])])
 }
 // This is the live trust boundary. No previews, cached commands or proposed transitions.
-export function readCommit(path,storage,{source,stage,prior,state,move}={}){
+export function readCommit(path,storage,{source,stage,prior,state,move,recipes}={}){
  try{
   const name=ids[stage-3],id=name.toLowerCase(),read=path['current'+name]
   if(source!=='commit'||!state||!same(path.readSave(storage),state)||state.edition!=='D5')return null
@@ -26,6 +26,7 @@ export function readCommit(path,storage,{source,stage,prior,state,move}={}){
   if(!after)return null
   const base={source,stage,campaignNo:state.campaignNo,contract:state.difficulty,confirmed:true,
    discoveries:state.discoveries,after,lineage:lineage(state),offset:log.length}
+  if(stage===7&&recipes)base.recipes=recipes
   if(!move){
    if(state.phase!==id+'Opening'||log.length||after.last)return null
    return {...base,before:null,move:null}

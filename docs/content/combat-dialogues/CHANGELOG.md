@@ -59,3 +59,4 @@
 - **BD57** 27 nových replík, po tri na význam. Katalógy BD55 a význam scény 11b ostali zachované.
 - **BD58** Platný hlas z karty aj ulti, opakovaný rečník bez prírastku. Program až po potvrdení, obe poradia overené.
 - **BD59** Rečník podľa bežných kariet, príjemca podľa útoku. Vyradený hrdina bez účasti, nulový zásah pri plnom štíte a koniec horením.
+- **BD60** Hranica štítu a strop tlaku, oba smery dvojice, plošná strata. Skutočná kombinácia 10 posunula stav zo 77 na 75 HP pred avízom.

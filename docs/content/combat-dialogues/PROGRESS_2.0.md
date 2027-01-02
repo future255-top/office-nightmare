@@ -59,3 +59,4 @@
 - **BD57** [Vstup](https://github.com/future255-top/office-nightmare/commit/f73573059fc6a18c3266f737076b8a98ec3eb6db) · 27 nových replík, po tri na význam. Katalógy BD55 a význam scény 11b ostali zachované.
 - **BD58** [Vstup](https://github.com/future255-top/office-nightmare/commit/9885fdd223b4133536f5eb00984524db5ba0529b) · Platný hlas z karty aj ulti, opakovaný rečník bez prírastku. Program až po potvrdení, obe poradia overené.
 - **BD59** [Vstup](https://github.com/future255-top/office-nightmare/commit/e70157acbe53098208d554ec35b32c636dcadedc) · Rečník podľa bežných kariet, príjemca podľa útoku. Vyradený hrdina bez účasti, nulový zásah pri plnom štíte a koniec horením.
+- **BD60** [Vstup](https://github.com/future255-top/office-nightmare/commit/268f8625dfdb17c5802ab940caff2e8c6e797a64) · Hranica štítu a strop tlaku, oba smery dvojice, plošná strata. Skutočná kombinácia 10 posunula stav zo 77 na 75 HP pred avízom.

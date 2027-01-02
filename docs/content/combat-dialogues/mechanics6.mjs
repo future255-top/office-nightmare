@@ -16,6 +16,7 @@ export function meetingFacts(r,step,add,facts){
  }else if(z?.strike){
   voteResult(a,b,step,add)
   attendance(a,b,step,add)
+  objections(r,step,add)
   const ids=a.battle.heroes.team.map(t=>t.id)
   if(z.loss.some(n=>n>0))add('impact',{heroes:ids.filter((_,i)=>z.loss[i]>0)})
   if(z.strike.name!==x.name)throw Error('Different attack')
@@ -58,4 +59,37 @@ function attendance(a,b,step,add){
  const reply=at<0?null:actors.slice(at+1).find(h=>h!==chair)??null
  add('chairOrder',{chair,reply,target:id(x.target[0]),redirected:x.target[0]!==x.chair})
  if(reply)step.cue='answer'
+}
+
+// Optional engine combo rows. Only already discovered ordered pairs can be named.
+// The rule for 7b checks the actual sequence, not whether a refund was paid.
+function objections({before:a,after:b,discoveries,recipes},step,add){
+ const z=b.last.result,x=z.strike,s=a.battle
+ if(x.name==='Zamietnutá námietka'){
+  const i=x.target[0],n=x.forces[i],old=s.opening.discussionBonus,next=b.battle.opening?.discussionBonus
+  if(n>0&&Number.isInteger(next)){
+   const stopped=z.fullBlocks===1&&z.blocked[i]===n&&z.loss[i]===0
+   add('objection',{stopped,old,next,missing:x.missingShield})
+   if(stopped&&next===0)step.cue='sustained'
+   else if(z.loss[i]>0&&next>old)step.cue='pressure'
+  }
+ }
+ if(x.name==='7b'){
+  const owner=k=>s.deck.find(t=>t.key===k)?.owner
+  const living=x.target.map(i=>s.heroes.team[i]).filter(t=>t.hp>0).map(t=>t.id)
+  const paired=new Set()
+  for(const row of recipes??[]){
+   if(row.length!==4||!discoveries?.includes(row[0]))continue
+   const [,,k,l]=row,at=s.sequence.indexOf(k)
+   if(at<0||s.sequence.indexOf(l)<=at)continue
+   const u=owner(k),v=owner(l)
+   if(u!==v&&living.includes(u)&&living.includes(v)){paired.add(u);paired.add(v)}
+  }
+  add('rollCall',{living,paired:[...paired],forces:[...x.forces]})
+  if(paired.size>=2)step.cue='paired'
+  else if(z.loss.filter(n=>n>0).length>=2)step.cue='spread'
+ }
+ const o=b.battle.opening,h=b.battle.heroes
+ if(['7a','7b'].includes(x.name)&&o&&z.after&&o.before===h.boss&&z.after.boss>h.boss)
+  add('laterDamage',{amount:z.after.boss-h.boss,phase:b.announcement.phase})
 }

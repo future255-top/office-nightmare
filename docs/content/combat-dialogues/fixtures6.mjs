@@ -6,6 +6,7 @@ export const external=(root,file)=>import(pathToFileURL(resolve(root,file+'.mjs'
 const api=f=>external(process.env.B11_ROOT,'v2/'+f)
 export const [p,{memory},{meetingLines},{meetingRules,replayMeeting},{meetingAttempt},{simulateMeeting}]=await Promise.all(
  ['campaign/path','campaign/inbox-fixtures','campaign/meeting-lines','live/meeting-rules','campaign/meeting-opening','campaign/meeting-fixtures'].map(api))
+export const recipes=(await api('live/combo-data')).default
 export const rooms=()=>common().map(t=>t.second)
 export function start(room,team,seed=room.run.seed){
  const gear=p.previewKitchen(room,team)
@@ -18,7 +19,7 @@ export function frame(room,entry,moves=[],attempt=0){
  return {...replayMeeting(battle,difficulty,seed,moves,aid),attempt,aid}
 }
 export function local(room,before,after,offset){
- return {stage:7,confirmed:true,source:'commit',offset,campaignNo:room.campaignNo,contract:room.difficulty,
+ return {stage:7,recipes,confirmed:true,source:'commit',offset,campaignNo:room.campaignNo,contract:room.difficulty,
   lineage:lineage(room),before,after,move:after.last?.move??null,discoveries:[...new Set([...room.discoveries,...after.found])]}
 }
 export function isolated(room,start,moves){
