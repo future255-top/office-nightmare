@@ -97,3 +97,7 @@ Prešli 2 skúšky vrátane obnovy druhej vety, dvoch vetiev doručenia jednej r
 ## MP82 · Odvodenie kapitoly po siedmej záchrane a vstup do Firewallu
 
 Jeden zápis B08 a spoločný preklad fáz vrátane B09. Vstup bez prezradenia ruky prešiel. Home Office a Nadčasy zhodné s priamym Path v 26 a 59 bodoch.
+
+## MP83 · Obnova protokolov a skutočnej remízy Firewallu
+
+Prešli 4 testy B08. Výpadky pri krokoch 4, 6, 22 a 78 preverili protokol, horenie, opravu aj druhú fázu. Na Nadčasoch sa po odraze Aegis obnovil rovnaký pokus bez pomoci.

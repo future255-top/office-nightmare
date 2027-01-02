@@ -44,6 +44,7 @@ export async function walk(i,n){
    if(j%25===0)console.log(n,i,j,p.phase)
  }
  assert.equal(p.phase,fw?'prize8':'auditorDone')
+ if(fw&&i===1)assert.equal(read(p).turns,33)
  assert.equal(r.profile.runs.find(x=>x.id===state(r).run).stage,n)
  save(p.phase+i,r)
  if(fw){

@@ -102,3 +102,7 @@ Za meetingDone ponechať KS72 a BD67 ticho. Po strate potvrdenia môže prevzat�
 ## MP82 · Odvodenie kapitoly po siedmej záchrane a vstup do Firewallu
 
 Dokončiť samostatnú kontrolu dlhej trasy, protokolov a odmien.
+
+## MP83 · Obnova protokolov a skutočnej remízy Firewallu
+
+Vstupy draw7 sú príkazy z osobitnej trasy Aegis, Volt a Nox. Tempo boja posúdiť na telefóne.
