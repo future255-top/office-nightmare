@@ -114,3 +114,7 @@ Použiť iba P.firewallRewards a po automatickej obnove nezobrazovať nový výb
 ## MP85 · Vstup s Hex vo všetkých troch pozíciách
 
 Pri B09 čítať dočasné hodnoty iba z rámca boja a oprávnenosť z auditorPlan.
+
+## MP86 · Ručná námietka a obnovenie po prehre
+
+Nepridávať námietku pri automatickom pokračovaní. Vstup len explicitným end s hex.

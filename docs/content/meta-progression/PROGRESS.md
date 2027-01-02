@@ -109,3 +109,7 @@ Prešli oba testy všetkých ponúk zo vzorky prize80 vrátane súbehu III-A a I
 ## MP85 · Vstup s Hex vo všetkých troch pozíciách
 
 Odmietnutý tím bez Hex. Prešli tri polohy a osobitná výhra B08 s vyradenou Hex po 47 príkazoch. Pri návrate má Hex 15 HP, dočasná II zostala mimo trvalej knihy.
+
+## MP86 · Ručná námietka a obnovenie po prehre
+
+Prešiel priamy aj obyčajný koniec ťahu, odmietnutie, opakovaný príkaz, štyri poruchy a nový pokus s energiou. Na Pracovnom dni overených aj všetkých 152 akcií v 33 ťahoch B08.
