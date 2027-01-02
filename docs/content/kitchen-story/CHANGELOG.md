@@ -74,3 +74,4 @@
 - KS73 · Register 8A, overená záloha KS72 a presné hranice siedmich nových fáz B11.14e.
 - KS74 · Oddelené zobrazenie uzavretého stretnutia a spustiteľná skúška troch revízií. Výsledok celej trasy patrí do KS83.
 - KS75 · Vstup 12.1a a prvá vetva III závisia od potvrdeného stavu, aktívnej výbavy a ťahu.
+- KS76 · Opravu a prerušenie vrátane horenia odlišuje potvrdený výsledok. Spoločná skúška KS72, BD67 a MP79 prešla cez 126 krokov B07.

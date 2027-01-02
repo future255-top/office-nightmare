@@ -74,3 +74,4 @@
 - KS73 · Mapa udalostí po siedmej odmene — Register 8A, overená záloha KS72 a presné hranice siedmich nových fáz B11.14e.
 - KS74 · Návrat po siedmej odmene a avízo Hex — Oddelené zobrazenie uzavretého stretnutia a spustiteľná skúška troch revízií. Výsledok celej trasy patrí do KS83.
 - KS75 · Brána a prvé zahranie špecializácie — Vstup 12.1a a prvá vetva III závisia od potvrdeného stavu, aktívnej výbavy a ťahu.
+- KS76 · Príručka troch protokolov — Opravu a prerušenie vrátane horenia odlišuje potvrdený výsledok. Spoločná skúška KS72, BD67 a MP79 prešla cez 126 krokov B07.

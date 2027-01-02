@@ -41,3 +41,16 @@ test('KS75 · first confirmed III, not a benched owner or another equipped card'
  assert.match(nextText(s).lines[0].text,/vetvu B/)
  assert.equal(s.profile.read.length,0)
 })
+import {firewallGuide,page7} from './firewall7.mjs'
+test('KS76 · a preview never confirms an interruption',()=>{
+ const s=journal('8'),e={outcome:'active',phase:'firewall',turn:1}
+ s.window='a'
+ const announcement={phase:1,protocol:'repair',remaining:0}
+ firewallGuide(s,e,{announcement},{speaking:true})
+ assert.equal(nextText(s),null)
+ for(const key of ['phase8','stop8','burn8','protocol8-shield'])assert.equal(page7(s,key),null)
+ assert.match(page7(s,'protocol8-repair'),/horenie/)
+ firewallGuide(s,e,{announcement:{phase:2,protocol:'attack'},last:{announcement,result:{tick:4,interrupted:true}}})
+ assert.ok(page7(s,'phase8')&&page7(s,'burn8'))
+ assert.equal(nextText(s).id,'stop8')
+})
