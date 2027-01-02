@@ -71,3 +71,4 @@
 - [x] **BD69** Koniec Meetingu a spoločná skúška B07
 - [x] **BD70** Slovník strážcu a päť spôsobov zásahu
 - [x] **BD71** Výsledok opravy, zásahu a zmeny fázy
+- [x] **BD72** Slovník Grand Auditora a priebeh konania

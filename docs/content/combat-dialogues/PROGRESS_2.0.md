@@ -71,3 +71,4 @@
 - **BD69** [Vstup](https://github.com/future255-top/office-nightmare/commit/28a1d817a18464ca4b864d00eb56b4563bcc6269) · Tri trasy KS72 a MP79 s BD67. Priame hlasy B07 v MP79 zostávajú zavreté, vstup po uložení funguje.
 - **BD70** [Vstup](https://github.com/future255-top/office-nightmare/commit/d3d3a260e321064a74086a4b3ff76ba2b3bc7cc1) · 45 krátkych replík s oddeleným avízom protokolu a výsledkom zásahu.
 - **BD71** [Vstup](https://github.com/future255-top/office-nightmare/commit/447544edd3536c43a75676fdfb7451aafea594eb) · Hranice 11, 12 a 13 bodov, vrátane horenia, smrteľného zásahu a uzamknutia fázy po liečení. Referencia 33 ťahov.
+- **BD72** [Vstup](https://github.com/future255-top/office-nightmare/commit/45c7be8889e9e9ec2d9cdf05c99df1308e6f6fd0) · 45 formulácií vrátane troch dôkazov, zistení, správy a obmedzeného účinku námietky.
