@@ -53,3 +53,4 @@
 - KS52 · Prvá živá kuchynka a textový výber po zotavení. Nasleduje KS53.
 - KS53 · Dashboard, izolácia a význam počítadla. Nasleduje KS54.
 - KS54 · Query Architect, odložená karta a prerušenie liečenia. Nasleduje KS55.
+- KS55 · Makro, prirážka a šiesta záchrana. Nasleduje KS56.

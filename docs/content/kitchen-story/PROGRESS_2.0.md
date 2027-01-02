@@ -53,3 +53,4 @@
 - KS52 · Vstup a bod obnovy `9e380d3eb5c1861716706c31bc1249a6b194aa66`. Záchrana Nox ako prvej, 18 otázok, šesť osobných volieb, zmena zmluvy a tímu.
 - KS53 · Vstup a bod obnovy `c95f67f80b1c97f41a125520d7d70164f8cb2a98`. Potvrdený cieľ, tri stavy kryštálov, remíza odrazom, prehra a vyplatenie B04.
 - KS54 · Vstup a bod obnovy `dcea23c879d8c35713191a0502401bd85dd136a4`. Živé JOIN, DELETE a ROLLBACK. Izolované DISTINCT s rôznymi vlastníkmi a jednou trojicou zásahov.
+- KS55 · Vstup a bod obnovy `4f410414951400b2873fd835d4df8ef40481f4e2`. Živá prehra, obmena 6a a výhra bez piatej odmeny. Izolovaná prirážka a model remízy.

@@ -33,6 +33,9 @@ export function storyAt(s,{p,event:e}){
  if(phase==='free4')send('07b',[record('3 → 4. Každého, koho sme vyslobodili, systém zarátal medzi ohrozených.'),...chapter.win.lines])
  if(phase==='queryOpening')send('08a',[record('Query Architect · správca dopytov. Vykonáva Architektove pravidlá.'),...chapter.entry.lines])
  if(phase==='free5')send('08b',chapter.win.lines)
+ if(phase==='sasOpening')send('09a',[record('Na stole je zasa ranná polovica croissantu. Ember si prejde prstom po jazve na zápästí.'),...chapter.entry.lines])
+ if(phase==='free6'&&e.outcome==='win'&&!e.drawn)send('09b',chapter.win.lines)
+ if(phase==='free6'&&(e.outcome!=='win'||e.drawn))return
  if(/^free[1-6]$/.test(phase)){
   if(e.rescued.length!==e.stage)throw Error('rescue count')
   const x=release(e.rescued[0],e.rescued)

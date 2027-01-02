@@ -53,3 +53,4 @@
 - KS52 · Prvá živá kuchynka a textový výber po zotavení · room5.mjs, verify-room5.mjs
 - KS53 · Dashboard, izolácia a význam počítadla · story5.mjs, verify-dashboard5.mjs, dashboard5.mjs
 - KS54 · Query Architect, odložená karta a prerušenie liečenia · story5.mjs, query5.mjs, verify-query5.mjs
+- KS55 · Makro, prirážka a šiesta záchrana · story5.mjs, verify-sas5.mjs, sas5.mjs
