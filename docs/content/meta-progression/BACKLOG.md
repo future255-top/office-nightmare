@@ -90,3 +90,7 @@
 - [x] MP77 · 90 dvojíc s rovnakým výsledkom, jedno opätovné použitie overenej projekcie podľa revízie
 - [x] MP78 · 10 000 porúch B07, 100 sporov o odmenu a reálna remíza s odrazom Aegis na Nadčasoch
 - [x] MP79 · Odovzdanie B07 pre B11.8g, 413 testov Node bez chýb, 155 bodov stopy, IndexedDB otvorený
+
+## MP80 · Mapa príkazov B11.14e a pôvodné meranie
+
+Prebieha samostatný run6. Zosúladiť voliteľné BD a KS s hostiteľom.
