@@ -50,3 +50,4 @@
 - **BD48** Oddelené makro a pretečenie, potvrdená cena karty, izolovaná ulti, posledný záznam a spätný zásah 6a.
 - **BD49** 48 krátkych viet navyše. Výber z potvrdených faktov, pôvodné katalógy a identifikátory zachované.
 - **BD50** Osem identít × tri pozície v potvrdených zostavách, Nexus a Nox osobitne. Izolovaná ulti a opakovaná kontrola oboch hovoriacich po zmene zostavy či HP.
+- **BD51** Na dvanástich víťazných priebehoch salient 11/12 v pásme 3–4, reserve 10/12. Dva ťahy minimálny odstup. Výsledky vrátane kontrolnej skupiny v tuning5.json.

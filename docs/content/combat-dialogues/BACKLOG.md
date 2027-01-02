@@ -50,3 +50,4 @@
 - [x] **BD48** SAS a prepočet preživších záznamov
 - [x] **BD49** Štyri hlasy a šestnásť situačných reakcií
 - [x] **BD50** Identita hlasov v troch pozíciách
+- [x] **BD51** Párované meranie rozostupov a významov
