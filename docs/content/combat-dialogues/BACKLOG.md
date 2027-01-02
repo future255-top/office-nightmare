@@ -78,3 +78,12 @@
 - [x] **BD76** Jedno hlasové okno po zápise a prednosť príbehu
 - [x] **BD77** Párové potvrdenia na troch zmluvách a bezpečné odpojenie
 - [x] **BD78** Šesťsto unikátnych bojov a doladenie dlhých prestávok
+
+### Otvorené body pre hlavného agenta po siedmej etape
+
+- [ ] MP a KS · zosúladiť hlasy B07 s potvrdením poslednej akcie a obnovou nároku.
+- [ ] MP a KS · zaviesť spoločný zápis B08 a B09 s overeným slotom a opätovne spustiť párové skúšky.
+- [ ] Hráčsky test · overiť tempo pri 33 a 67 ťahoch, odozvu telefónu a obnovu v skutočnom úložisku.
+
+### Odovzdanie siedmej etapy
+- [x] **BD79** Odovzdanie B08 a B09, regresie a dvanásť skutočných prepisov

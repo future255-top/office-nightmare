@@ -4,6 +4,10 @@ Samostatný slovenský obsah pre mobilné bubliny. Východisko [88bcfe0f](https:
 
 Poradie určuje [D4](../../simulations/b8-campaign/D4.md), účinky [D5](../../simulations/b8-campaign/D5.md) a hranice príbehu [rozhodnutia](../../ROZHODNUTIA_2.0.md). Hlasy vychádzajú z [diskusie](../../simulations/b8-campaign/DISKUSIA.md#osobnosti) a [útokov](../../simulations/b8-campaign/UTOKY_PRIBEH.md). Profily v PERSONALITIES.md sú réžia prejavu. Nepridávajú postavám schopnosti.
 
+## Siedma etapa
+
+[Odovzdanie BD68–BD79](HANDOFF_7.md) · [Zapojenie Firewallu a Auditora](INTEGRATION_7.md) · [Merania](TEST_REPORT_7.md) · [Prepisy](TRANSCRIPTS_7.md). Vstupom pre B08 a B09 je voliteľný [bridge7.mjs](bridge7.mjs). Reprodukciu spustí `bash verify7.sh /ref/B11.14e /ref/BD67 /ref/KS72 /ref/MP79`. MP79 ešte nepotvrdzuje hlas B07 ani spoločné sloty ďalších dvoch bojov.
+
 ## Šiesta etapa
 
 [Odovzdanie BD56–BD67](HANDOFF_6.md) · [Zapojenie Meeting Puppeteer](INTEGRATION_6.md) · [Testy](TEST_REPORT_6.md) · [Prepisy](TRANSCRIPTS_6.md). V adresári bojových dialógov spusti `bash verify6.sh /cesty/B11.12c /cesty/BD55 /cesty/KS60 /cesty/MP66`. Voliteľná vrstva B07 nepriznáva odmeny ani nezapisuje do profilu.

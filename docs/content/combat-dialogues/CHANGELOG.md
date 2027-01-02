@@ -78,3 +78,4 @@
 - **BD76** BD7 kontroluje pôvod udalosti, slot, revíziu a živý tím. Povinné scény, vážne priznanie, odmena a prerušenie rušia ponuku. Obnova z nej nič neprehrá.
 - **BD77** Zhodných 1 015 dvojíc, 771 bojových vstupov B08 a B09, 12 riadne zamietnutých zápisov alebo opakovaní. Samostatný vstup pre voliteľný import a skutočný doklad MP po B07.
 - **BD78** B08 a B09 po 300 overených prehratí. 343 z 386 bežných bojov spĺňa oba ciele, 10 výmen, bez opakovania významu v boji. Maximum na 67-ťahovej trase kleslo z 37 na 24.
+- **BD79** 33 miestnych skúšok, 224 testov B11.14e a 136 opakovaných regresií. Overené prepisy, 69 kontrolných bodov, ukážka a reprodukčný príkaz. Spoločná správa slotov po B07 ostáva otvorená.

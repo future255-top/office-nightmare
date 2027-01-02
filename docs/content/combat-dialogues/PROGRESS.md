@@ -78,3 +78,4 @@
 - **BD76** Jedno hlasové okno po zápise a prednosť príbehu · 5 / 5 OK.
 - **BD77** Párové potvrdenia na troch zmluvách a bezpečné odpojenie · 9 / 9 OK.
 - **BD78** Šesťsto unikátnych bojov a doladenie dlhých prestávok · 13 / 13 OK.
+- **BD79** Odovzdanie B08 a B09, regresie a dvanásť skutočných prepisov · 33 / 33 OK.
