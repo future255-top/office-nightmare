@@ -1,5 +1,9 @@
 # Office Nightmares – pravidlá projektu
 
+## 2027-01-02 · Filmový polygonálny komiks 2.5D
+
+Pred výrobou či opravou každej scény prečítať [réžiu daného ID](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) aj susedné zábery. Držať jednu kompozíciu postavy na záber. Zmenu postoja riešiť významovým strihom. Bez série kresieb na rozanimovanie gesta, deformácií alebo interpolácie. Jemný pohyb môže doplniť kameru, svetlo a prostredie. Pravidlo platí aj pre akciu B+, staré zadania a budúce ID. Pri 01 a Z01–Z07 overiť [prvý prejav všetkých desiatich](docs/8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti). Výrobu a integráciu evidovať zvlášť. Herné kúzla a ovládanie sa tým nemenia.
+
 ## 2027-01-02 · Filmová akcia B+
 
 Pri prerábke platí [B+](docs/8A_AKCIA_B_PLUS.md) a [register](docs/8A_REGISTER_SCEN.md). Prvý zásah aj protiútok môžu byť vo filme. Po výmene sa príbehové postavy zídu vedľa seba. Kamera prejde na pripraveného bossa, ktorý vyčkáva. Až hra zobrazí vybranú trojicu a rozhodne o výsledku. Film nesmie meniť bojové hodnoty. Schválenie réžie nemení rozsah schválených vizuálnych prác.
@@ -63,7 +67,7 @@ Aegis má neutrálnu sivú bundu s vysokým golierom a vyhrnutými rukávmi, kr�
 
 **Vzhľad postáv porovnávať vždy priamo s pôvodnými schválenými predlohami.** Pri každom novom uhle postaviť vedľa seba pôvodný portrét, celú postavu, nový záber a susedné zábery v strihu. Skontrolovať aj postavy v pozadí a zozadu. Porovnať proporcie, tvár, vlasy, oči, okuliare, bradu, strih aj farbu oblečenia, obuv, šperky, hodinky a drobné stopy poškodenia. Odchýlky opraviť pred skladaním. Držať sa polygonálnej kresby prológov. Filmovú atmosféru vytvárať najmä tempom, kompozíciou, pauzami a hudbou. Pracovať striedmo so svetlom, hĺbkou ostrosti a textúrou tvárí. [Podrobnosti a vzory](docs/8A_PLAN_SCEN.md#kontinuita-naprieč-časťami).
 
-Pri výrobe každej časti dodržať [plán scén](docs/8A_PLAN_SCEN.md#ako-postupovať-pri-každej-časti). Pred strihom si samostatne pripraviť chýbajúce predlohy postáv, bossov, prostredí a fáz pohybu. Dopriať divákovi čas prečítať repliku, prezrieť si obraz a vnímať reakciu aj doznievanie hudby. Dĺžku záberu určuje dej. Za kontrolu kvality zodpovedá autor spracovania. Nájdené chyby logiky, obrazu, animácie, textu a zvuku opraviť z vlastnej iniciatívy a opravu pred odovzdaním znova skontrolovať.
+Pri výrobe každej časti dodržať [plán scén](docs/8A_PLAN_SCEN.md#ako-postupovať-pri-každej-časti). Pred strihom si samostatne pripraviť chýbajúce predlohy postáv, bossov, prostredí a samostatných kompozícií. Dopriať divákovi čas prečítať repliku, prezrieť si obraz a vnímať reakciu aj doznievanie hudby. Dĺžku záberu určuje dej. Za kontrolu kvality zodpovedá autor spracovania. Nájdené chyby logiky, obrazu, animácie, textu a zvuku opraviť z vlastnej iniciatívy a opravu pred odovzdaním znova skontrolovať.
 
 ## 2026-12-30 – A4.10 · Rozsah schválenia a tempo súbojov
 

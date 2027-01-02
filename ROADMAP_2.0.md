@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – ilustrovaná kartová hra
 
+## 2027-01-02 · Réžia príbehov
+
+Pri ďalšej práci podľa [scenára](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) overiť na 01, 04a a Z01 zrozumiteľnosť aj s nehybnou kresbou. Pri každej ďalšej scéne skontrolovať jej vlastný rozpis a podmienky registra. Schvaľovanie exportov a integrácia zostávajú oddelené.
+
 ## 2027-01-02 · Akcia v príbehových scénach
 
 [Réžia B+](docs/8A_AKCIA_B_PLUS.md) dopĺňa [výrobný register](docs/8A_REGISTER_SCEN.md). Pri 03a a 04a porovnať návrat hrdinov k sebe a vyčkávajúceho bossa s prvým herným pohľadom. Potom preveriť Keeperovu premenu a 04b s 05b.K2. Integrácia, skúška na A36 a rozšírenie na ďalšie arény zostávajú samostatnými krokmi podľa Q1.0.

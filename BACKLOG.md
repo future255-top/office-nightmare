@@ -2,6 +2,9 @@
 
 ## Aktuálny plán
 
+- [x] 8A · [Réžia po ID](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) a prvý prejav desiatich schopností v scenári.
+- [ ] Pri najbližšej revízii 01, 04a a Z01 porovnať použité kresby s rozpisom. Overiť bez zvuku čitateľnosť 01.6–7 a všetkých Z aj pri prvej voľbe. Schváliť nové repliky a overiť napojenie 03b → Z → mapa → 03c na telefóne.
+
 **1. 1. 2027 · B1 až B8 sú uzavreté v simulátore.** [Sedem rozhodnutí po D5](docs/ROZHODNUTIA_2.0.md) je schválených. Ďalej preveriť prenos pravidiel do testovacieho klienta a dokončiť otvorené kontroly modelu. [Plán](ROADMAP_2.0.md) · [Audit](docs/AUDIT_21.md)
 
 - [ ] Pripraviť test v21 od prológu po druhú odmenu vrátane obnovy po prerušení, tutoriálu a merania na A36.

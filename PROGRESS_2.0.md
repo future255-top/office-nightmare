@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · 8A · Filmový komiks 2.5D
+
+[Scenár](docs/8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) obsahuje pevné kompozície, kameru a strih pre celú kampaň, [objavy všetkých desiatich postáv](docs/8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti) a kontrolu série póz. Zladené pravidlá výroby, register aj B+. Kontrola dokumentácie pokrýva 27 riadkov kampane, 9 úsekov prológu, 7 záchran, 15 nástupov, 5 medzifáz a oba bonusy. Záloha `backup/v2-before-8a-rezia-25d-20270102`. Bez nových exportov, zmeny hry či nasadenia. Vývoj pokračuje z B11.11a.
+
 ## 2027-01-02 · B11.11a · Deväť hrdinov po šiestej záchrane
 
 [Druhá kuchynka](docs/B11_KITCHEN.md) · Prešlo 190 testov jadra kampane, 352 kontrol simulátora a skúška závislostí na troch zmluvách. Druhá návšteva zahŕňa 252 náhľadov trojíc na vzorovej trase. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1111a-4884c6b6`.

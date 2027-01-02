@@ -1,6 +1,8 @@
 # Office Nightmares 2.0 · Register filmových scén
 
-**8A · 2. 1. 2027 · Plán prerábky, revízia 2**
+**Pred každým záberom** otvor [réžiu podľa ID](8A_SCENAR_KAMPANE.md#réžia-všetkých-scén) a pozri aj susedné riadky. Na jednotlivých kresbách drž postoj. Dej prenesie kamera, priestor, zvuk a strih. Séria fáz toho istého gesta porušuje štýl aj pri rýchlom strihu. Pri 01.6–7 a Z01–Z07 over aj [vznik schopností](8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti).
+
+**8A · 2. 1. 2027 · Plán prerábky, revízia 3**
 
 [Filmová akcia B+](8A_AKCIA_B_PLUS.md) povoľuje prvý zásah i protiútok pred bojom. Po dokončení výmeny sa hrdinovia znova zídu vedľa seba, kamera ich opustí a ukáže pripraveného bossa, ktorý vyčkáva. Skutočnú zostavu ukáže až hra. Pri každom nástupe si pozri príslušný riadok B+ vrátane zamýšľanej medzifázy. Stav výroby sa tým nemení.
 
@@ -17,7 +19,7 @@ Prerábame aj oba prológy. Pôvodný schválený záber je predloha. Novú verz
 | 01 | Výroba · prvý prológ | Jeden film z deviatich úsekov nižšie. Od rána po titul a menu. Zachovať fialovú projekciu, ľudskú podobu Architekta neukazovať. |
 | 02 | Výroba · Prvá záchrana | Po voľbe Nová hra nadviazať na sedem tepov. Pred voľbou, čakanie bez limitu a spoločné pokračovanie oddelene. Portrét a kryštál určí hra. Tri páry zelených očí zľava, sprava, v strede. Nadviaže 03a. |
 | 03a | Výroba · verdikt Hydry | V8 open space. Pred dialógom výmena úderov a zásah štítu. Po verdikte sa trojica zíde vedľa seba. Kamera prejde nad štítom na tri vyčkávajúce hlavy. Rozbitý stôl zostane na okraji. |
-| 03b | Výroba · kľúč | Začať po dopade troch hláv. Posledný výdych, prasknutie znaku, kľúč. Pripraviť napojenie na prasklinu vybraného kryštálu. Jediný rozpad, potom samostatné predstavenie a mapa podľa výberu. |
+| 03b | Výroba · kľúč | Začať po dopade troch hláv. Posledný výdych, prasknutie znaku, kľúč. Odlesk kľúča napojiť na celok vybraného väzenia v Z. Jediný rozpad, potom samostatné predstavenie a mapa podľa výberu. |
 | 03c | Výroba · počítadlo | Po mape sa 3 zmení na 4, reagujú Ember a Chronos. Význam ostáva skrytý až do 07. Odložiť čistý záber zasadačky a tikot pre 04. |
 | 04a | Výroba · Keeper | V8 zasadačka, jantár a bronz. Hodinky v pravej ruke, ľavá voľná. Po súboji o čas sa Chronos vráti k ostatným. Cez ciferník prejsť na Keepera pripraveného v pokoji. Použiť rovnakú os a tikot pri vstupe do hry. |
 | 04b | Výroba · dvere od panelu | Po poslednom tiknutí a zhasnutí siluety vidíme iba Chronosov uhol. Traja prešli prahom, zelené 3/3, uzáver, štít a poranené zápästie Ember. Skryť príčinu návratu. |
@@ -42,7 +44,7 @@ Pri 03b a 04b ponechať prvý záber upraviteľný do porovnania so skutočným 
 
 ### Z01–Z07 · Samostatné predstavenia
 
-**Výroba po overení konkrétnej postavy.** Zábery možno pripraviť nezávisle od ďalších bossov. Každý trvá približne 6–8 sekúnd. Jedna postava, otvorenie kryštálu, krok a gesto podľa overenej predlohy. Pri chýbajúcej podobe, rekvizite alebo mágii odložiť len dotknutý záber. Vyradenú scénu „Si prvá“ nepoužívať.
+**Výroba po overení konkrétnej postavy.** Zábery možno pripraviť nezávisle od ďalších bossov. Jeden človek celý viditeľný v obrovskom väzení, jediný rozpad, prenos kódu, nečakaný účinok a osobná reakcia. Pracovné tempo okolo 15 sekúnd podľa čitateľnosti. Pri chýbajúcej podobe, rekvizite alebo mágii odložiť len dotknutý záber. Vyradenú scénu „Si prvá“ nepoužívať.
 
 | ID | Postava | ID | Postava |
 |---|---|---|---|
@@ -51,7 +53,7 @@ Pri 03b a 04b ponechať prvý záber upraviteľný do porovnania so skutočným 
 | Z03 | Hex | Z07 | Nox |
 | Z04 | Aurora | — | — |
 
-ID patrí postave po celý čas. Poradie vyslobodenia vychádza z uloženia. Bez bossa, čísla výhry, kariet, číselných hodnôt schopností či pevnej prvej voľby. Prasklinu zladiť s 03b. [Pravidlá predstavenia](8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy) a [zoznam postáv](../v2/campaign/catalog.mjs).
+ID patrí postave po celý čas. Poradie vyslobodenia vychádza z uloženia. Bez bossa, čísla výhry, kariet, číselných hodnôt schopností či pevnej prvej voľby. Pri prvej záchrane zladiť svetlo s 03b. Kryštál praskne až v Z. [Pravidlá predstavenia](8A_PLAN_SCEN.md#predstavenie-zachránenej-postavy) a [zoznam postáv](../v2/campaign/catalog.mjs).
 
 ### 04b a 05b.K2 · Jedna udalosť z dvoch uhlov
 
@@ -100,7 +102,7 @@ Pri každej zmene agent odovzdá používateľovi jeden stručný súhrn na prep
 - **Dátum, ID, názov, revízia** a prípadná nahrádzaná verzia.
 - **Stav výroby** od rozpisu cez skúšobný strih po export. Ktoré zábery pribudli, ktoré chýbajú, dĺžka, MP4, ZIP, prípadne interaktívny náhľad.
 - **Nadväznosť** na predošlý a ďalší krok. Pri boji uviesť časy posledného kontaktu, návratu skupiny, pohybu kamery, vyčkávania bossa a prestrihu. Priložiť poslednú snímku, poškodenie, smer, zvuk, prvý očakávaný herný pohľad a čo má doplniť hra.
-- **Kontroly** predlohy, osoby, obraz bez zvuku, mix, texty, časovanie, zariadenie, stav archívu. Uviesť výsledok a neoverené body.
+- **Kontroly** zoznam pevných kresieb, dôvod každého strihu, jemné pohyby s časmi, čitateľnosť objavu bez textu, predlohy, osoby, obraz bez zvuku, mix, texty, časovanie, zariadenie, stav archívu. Uviesť výsledok a neoverené body.
 - **Schválenie a nasadenie** uviesť oddelene s dôkazom alebo „nepotvrdené“. Ďalší krok, chýbajúci podklad a rozhodnutie, ak je potrebné.
 
 Súkromné výstupy a odkazy na ne posielať iba používateľovi. Do verejného projektu sa prenáša ID, revízia, overený stav a otvorené úlohy.

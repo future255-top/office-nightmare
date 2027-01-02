@@ -1,5 +1,7 @@
 # Office Nightmares · Výroba príbehu po častiach
 
+**Pri každej novej verzii** začni [rozpisom v scenári](8A_SCENAR_KAMPANE.md#réžia-všetkých-scén). Každé ID má určený pevný obraz, pohyblivú vrstvu a strih. Historické záznamy nezadávajú animáciu postáv.
+
 **8A · 30. 12. 2026 · 19 častí vrátane prvého prológu**
 
 Základom je [schválený scenár a presné repliky](8A_SCENAR_KAMPANE.md). Kliknutie na názov otvorí príslušnú scénu. Číslo vľavo označuje časť filmu. Číslo v názve stretnutia označuje poradie bossa.
@@ -14,7 +16,7 @@ Schválené sú 01 Prológ V4 R4, 02 Prvá záchrana R4 a [03 Excel Hydra R2](#z
 
 **Jeden spoločný predbojový film na bossa. V kampani je 15 nástupov.** Nevyrábať verzie podľa výberu, poradia ani počtu dostupných hrdinov. Ani posledný záber sa nevyrába pre jednotlivé trojice.
 
-Každá scéna, po ktorej bezprostredne nasleduje hrateľný súboj, sa skončí viditeľnou prípravou na stret. Posledná replika má dozvuk v pohybe. Hrdinovia sa obrátia k hrozbe, zaujmú postoj alebo pripravia schopnosť. Boss odpovie pohybom. Podľa [B+](8A_AKCIA_B_PLUS.md) môže už film obsahovať prvý zásah, protiútok aj dopad. Ukončiť celú výmenu a ukázať, ako sa hrdinovia opäť postavia vedľa seba. Karty, herné hodnoty a výsledok určuje hra.
+Každá scéna, po ktorej bezprostredne nasleduje hrateľný súboj, sa skončí viditeľnou prípravou na stret. Po replike nechaj doznieť účinok a prestri na spoločný postoj oproti hrozbe. Boss odpovie svetlom, tieňom alebo drobným gestom. Podľa [B+](8A_AKCIA_B_PLUS.md) môže už film obsahovať prvý zásah, protiútok aj dopad. Ukončiť celú výmenu a ukázať, ako sa hrdinovia opäť postavia vedľa seba. Karty, herné hodnoty a výsledok určuje hra.
 
 **Obsadenie filmu.** Bežný nástup vedú Chronos, Aegis a Ember. Spoločný film je rovnaký pre všetky hráčske zostavy. Pri štyroch povinných stretnutiach dostane pred bojom vlastný viditeľný moment aj príslušná hrdinka. Je súčasťou tej istej scény s pôvodnou trojicou. Ukázať, prečo je pri tomto stretnutí osobne dôležitá. Štyri postavy v príbehu neznamenajú štyri miesta na bojisku. V boji obsadí jedno z troch miest, ďalšie dve vyberá hráč. Nepriraďovať jej pevný bojový slot. Ostatné príbehové výstupy a skupinové scény tým zostávajú zachované.
 
@@ -60,7 +62,7 @@ Pri medzifáze so samotným bossom ukázať jeho pripravenosť bez dopĺňania h
 ## Ako postupovať pri každej časti
 
 1. **Najprv overiť dej.** Prečítať schválené repliky a určiť, čo hráč v tej chvíli vie. Pozrieť posledný záber predchádzajúcej časti a pri boji aj skutočný koniec animácie porážky. Určiť, kto je prítomný, čo sa mení a na ktorý obraz má nadviazať ďalšia scéna.
-2. **Pripraviť predlohy pred skladaním.** Rozpísať zábery a porovnať ich s dostupnými obrázkami. Chýbajúce si vytvoriť vopred podľa schválených vzorov. Podľa potreby pripraviť nový uhol bossa, poškodený pancier, výraz tváre, pohľad cez dvere z opačnej strany, čisté pozadie či detail rekvizity. Pri animácii overiť aspoň rozhodujúce polohy pohybu a prechod medzi nimi. Najprv porovnať susedné obrazy vedľa seba. Ak nesedí poloha, anatómia alebo svetlo, opraviť predlohu pred strihom.
+2. **Pripraviť predlohy pred skladaním.** Rozpísať zábery a porovnať ich s dostupnými obrázkami. Chýbajúce si vytvoriť vopred podľa schválených vzorov. Podľa potreby pripraviť nový uhol bossa, poškodený pancier, výraz tváre, pohľad cez dvere z opačnej strany, čisté pozadie či detail rekvizity. Pred kreslením pomenovať dôvod strihu. Zakázať sekvenciu fáz tej istej pózy. Najprv porovnať susedné obrazy vedľa seba. Ak nesedí poloha, anatómia alebo svetlo, opraviť predlohu pred strihom.
 3. **Viesť scénu filmovým tempom.** Ku každému záberu zapísať čas, obraz, hovoriaceho, text, pohyb, zvuk a prechod. Repliku umiestniť k viditeľnému hovoriacemu v polygonálnom písme a farbách z 01. Hlásenia patria na displej. Čas na čítanie posudzovať od zobrazenia posledného slova. Keď sa v rovnakom okamihu ukazuje dôležitý detail, dať mu vlastný priestor. Pred odhalením sa môže ozvať dych, po bolestivej replike môže kamera zostať pri tvári aj po zmiznutí textu. Strihať podľa významu, pohybu a hudobnej frázy. Dlhší záber môže stáť na tichu, svetle alebo drobnom geste. Odhady v scenári sú orientačné.
 4. **Samostatne skontrolovať a opraviť výsledok.** Prehrať celý diel bežnou rýchlosťou s hudbou. Prvýkrát ho sledovať ako divák a overiť, či sa dá naraz čítať aj vnímať dej. Potom skontrolovať prechody vrátane úsekov pred a po boji. Overiť príčinu a následok, vedomosti a dostupnosť postáv, smer pohľadov, ruky, jazvy, rekvizity, mierku, svetlo a pokračovanie pohybu. Bez zvuku musí byť jasné, kto hovorí a čo sa stalo. So zvukom skontrolovať nástup, hlasitosť, ticho a doznenie. Každú zistenú nelogickosť alebo chybu spracovania opraviť bez čakania na pripomienku hráča. Znova prehrať opravený úsek aj s okolím a skontrolovať celý export. Overiť čitateľnosť na mobilných rozmeroch, voľby a ZIP. Rozlíšiť test prehliadača od skúšky na telefóne.
 5. **Odovzdať celý diel** v očíslovanom ZIPe s kompletným MP4 vrátane hudby. Pri voľbe pribaliť aj samostatný interaktívny náhľad. Pri bežnom bossovi obsahuje film dej pred aj po súboji s rozpoznateľným predelom. Pre budúcu hru uchovať oba úseky oddelene. Samotný kartový boj vedie hra. Pri neskoršom zapojení nadviazať na koniec existujúcej animácie porážky bossa, aby sa jeho pád neprehral dvakrát. Finále je rozdelené podľa fáz na 16, 17 a 18.
@@ -167,12 +169,12 @@ Zdrojová ilustrácia mapy je v `Zdroje/art/offices.webp`. Pri ďalších šiest
 
 ## Predstavenie zachránenej postavy
 
-**Schválený princíp, spracovanie vo v21.0 na posúdenie.** Sedem krátkych predstavení pre sedem hrdinov. Patria k hernému oznámeniu o odomknutí v rámci existujúcich 19 častí. Schválené filmy 01 až 03 zostávajú v pôvodnom strihu.
+**Pre nové spracovanie platí objav schopnosti.** Sedem krátkych predstavení pre sedem hrdinov. Patria k hernému oznámeniu o odomknutí v rámci existujúcich 19 častí. Pôvodné exporty ostávajú ako referencia.
 
 ### Čo uvidí hráč
 
-- **Pri otvorení väzenia** ponechať približne 6 až 8 sekúnd na praskliny, prvý krok a jedno gesto charakteristické pre postavu. Pri Hydre už kľúč rozbíja kryštál. V hernom strihu v21.0 sa vložený záber napája na tú istú prasklinu a vráti sa k svetlu putujúcemu po mape. Kryštál sa rozbije len raz. Neprerušiť počítadlo ani reakciu Ember. Pri ostatných bossoch vybrať miesto podľa deja, aby sa zachoval súvislý pohyb pri úniku či rozhovore.
-- **Príklad s Elixir.** Cez prasklinu presvitá smaragdové svetlo. Elixir sa oprie dlaňou o stenu, vystúpi z črepov a zachytí kvapku nad fľaštičkou. Druhá kvapka príde o úder srdca neskôr. Hráč si tento obraz môže spojiť s pasívkou Druhá dávka. Pri Nox by záblesk na hranách črepov prešiel na dve obsidiánové dýky.
+- **Pri otvorení väzenia** ukáž celú postavu v kryštáli vedľa predmetu známej veľkosti. Pri Hydre ukonči 03b na odlesku kľúča. Jedinú prasklinu a rozpad ukáže príslušné Z, potom mapa, 03c a reakcia Ember. Pri ostatných záchranách zachovaj rovnakú logiku bez kľúča od Hydry.
+- **Objav** má sedem odlišných [scenárov Z01–Z07](8A_SCENAR_KAMPANE.md#prvý-prejav-schopnosti). Po uvoľnení sa znak z väzenia vpíše do postavy. Až teraz príde prvý prejav a prekvapenie. Pri Elixir detail dlane ukáže dve fázy hojenia. Na celú scénu rátaj orientačne s 15 sekundami podľa čitateľnosti. Osobitne skontroluj celok bez textu na telefóne.
 - Hrdina je v zábere sám. Zachovať pôvodnú podobu a oblečenie. Vyhnúť sa stopám po konkrétnom bossovi, číslu záchrany a rozhovoru s trojicou. Naďalej platí [pravidlo účasti v príbehu](8A_SCENAR_KAMPANE.md#kto-môže-byť-v-zábere). Spoločná scéna Opäť desiati sa môže spustiť až po overení všetkých siedmich rôznych záchran.
 - **Pri najbližšom rozhodnutí** sa z rovnakého portrétu rozvinie prehľad schopností. Po Hydre to bude pri hodinách v zasadačke. Hráč môže bez časového limitu čítať alebo rovno vybrať odmenu. Po 3. a 6. výhre sprístupniť prehľad pri kuchynke. Žiadna ďalšia povinná voľba ani dodatočná odmena. Prehľad sa dá znova otvoriť pri zostave.
 
