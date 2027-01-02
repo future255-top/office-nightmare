@@ -57,3 +57,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP51 · Čistá regresia 206 + 158 testov a 336 kampaní D5, ochrana výmeny, checkpointov a potvrdení odmien
 - [x] MP52 · Odovzdanie MP38 až MP52, audit a overený príklad, skutočný IndexedDB čaká na Chromium
 - [x] MP53 · Inventúra ON/1 a hranice MP52 na troch zmluvách B11.11a
+- [x] MP54 · Jeden zápis Path a ON/1 s kontrolou revízie a obnovením po neistej odpovedi

@@ -30,6 +30,7 @@ export function unlockCards(owned,equipped,h){
 export function validateState(s,codecs={}){
  const fields='run chapter route rescued health team owned equipped difficulty lowest playedMs story kitchen battle dialogue claims'.split(' ')
  if(s&&Object.hasOwn(s,'path4'))fields.push('path4')
+ if(s&&Object.hasOwn(s,'path5'))fields.push('path5')
  if(s&&Object.hasOwn(s,'study'))fields.push('study')
  keys(s,fields)
  check(token(s.run)&&count(s.chapter)&&s.chapter>=1&&s.chapter<=15&&count(s.playedMs))
@@ -42,7 +43,7 @@ export function validateState(s,codecs={}){
  for(const {id,hp} of heroes){
    const h=s.health[id]
    keys(h,['hp','down','injured'])
-   check(count(h.hp)&&h.hp<=hp&&(h.down===(h.hp===0)||(s.path4&&h.down===true&&h.hp>0))&&typeof h.injured==='boolean')
+   check(count(h.hp)&&h.hp<=hp&&(h.down===(h.hp===0)||((s.path4||s.path5)&&h.down===true&&h.hp>0))&&typeof h.injured==='boolean')
  }
  check(difficulties.includes(s.lowest)&&difficulties.indexOf(s.lowest)<=difficulties.indexOf(s.difficulty))
  check(object(s.owned))
@@ -69,6 +70,7 @@ export function validateState(s,codecs={}){
    check(!mandatory[s.chapter]||s.team.includes(mandatory[s.chapter]))
    check(codecs.battle?.(b,s)===true,'Chýba platný adaptér boja')
  }
+ if(s.path5!==undefined)check(!s.path4&&!s.study&&codecs.path5?.(s)===true,'B11.11a')
  if(s.path4!==undefined)check(codecs.path4?.(s)===true,'B11.6a')
  if(s.study!==undefined)check(codecs.study?.(s)===true,'KS33')
  if(s.kitchen!==null)check(codecs.kitchen?.(s.kitchen,s)===true,'Chybná kuchynka')

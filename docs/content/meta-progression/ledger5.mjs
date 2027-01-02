@@ -1,0 +1,136 @@
+// The only durable writer is the root CAS. Path sees private scratch keys.
+import {check,count,cards} from './catalog.mjs'
+import {clone,slotOK,keys,validateState} from './campaign.mjs'
+import {checkpoint,duplicate} from './autosave.mjs'
+import {opening4,pathOf} from './opening4.mjs'
+import {digest} from './transfer.mjs'
+export const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+export const current=s=>s.path5?.path??pathOf(s)
+export function scratch(P,p){
+ const data=new Map([[P.checkpoint,JSON.stringify(p)]])
+ return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}
+}
+export function ready(P,p){
+ check(same(P.readSave(scratch(P,p)),p),'PATH_RESTORE')
+ return p
+}
+const allowed={commitInbox:1,commitKitchen:1,confirmDashboard:0,commitDashboard:1,
+ commitDashboardReward:1,confirmQuery:2,commitQuery:1,commitQueryReward:1,confirmSas:2,commitSas:1}
+export function decision(P,p,action){
+ const [op,...args]=action
+ check(Object.hasOwn(allowed,op)&&args.length===allowed[op],'COMMAND')
+ const db=scratch(P,p)
+ const next=P[op](db,p,...args)
+ check(next&&same(JSON.parse(db.getItem(P.checkpoint)),next),'PATH_REJECTED')
+ return JSON.parse(db.getItem(P.checkpoint))
+}
+const encounters=['Inbox','Dashboard','Query','Sas']
+export function frame(P,p){
+ const name=encounters.find(n=>p.phase.startsWith(n.toLowerCase()))
+ return name&&!p.phase.endsWith('Done')?P['current'+name](p):null
+}
+const ids=new Map(cards.map(c=>[c.key,c.id]))
+export function projection({P,Progress,Opening,Room,Dashboard,Query,Sas},p){
+ const room=P.kitchenState(p),f=frame(P,p)
+ const chapter=f?p.rescued.length+1:p.rescued.length
+ const boss=encounters[chapter-3]
+ const win=!f&&!room?P[boss.toLowerCase()+'Victory'](p):null
+ const gear=f?.choice??room??win
+ const team=gear.team
+ const book=room?.book??win?.book??(chapter===3?Opening.openingProgress(p).book:
+   chapter===4?Room.readRoom(Dashboard.beforeDashboard(p)).book:
+   chapter===5?P.dashboardVictory(Query.beforeQuery(p)).book:P.queryVictory(Sas.beforeSas(p)).book)
+ const health={},owned={},equipped={}
+ const name=boss.toLowerCase()
+ for(const [i,id] of Opening.poolIds(p).entries()){
+   const t=f?.battle.heroes.team.find(h=>h.id===id)
+   const hp=t?.hp??p.pool[i].hp
+   health[id]={hp,down:!hp||!!win?.down?.includes(id),injured:p.pool[i].wound}
+   equipped[id]=[]
+   for(const {key,active,...value} of Progress.inventory(book,id,gear.inactive)){
+     const cid=ids.get(key)
+     check(cid,'CARD')
+     owned[cid]=value
+     if(active)equipped[id].push(cid)
+   }
+ }
+ const battle=f?{engine:'B1111a',boss:name,id:name+'-'+f.attempt,rng:f.battle.rng,payload:{phase:p.phase}}:null
+ return {chapter,team,health,owned,equipped,battle,difficulty:p.difficulty,lowest:p.lowest,
+   route:p.route.map(v=>v.toLowerCase()),rescued:p.rescued.map(v=>v.toLowerCase())}
+}
+const claimStages=[1,2,4,5]
+export function ledger5(deps,extra={}){
+ const {P}=deps,legacy=opening4(deps,extra)
+ const codecs={...legacy.codecs,
+   battle:(b,s)=>s.path5?b.engine==='B1111a':legacy.codecs.battle(b,s),
+   path5:s=>{
+     const x=s.path5
+     keys(x,['v','path','origin','log','check','legacy','mail','clock'])
+     check(x.v===1&&Array.isArray(x.log)&&x.log.length<=4096&&x.check===digest(JSON.stringify(x.path)),'PATH_DATA')
+     return true
+   }}
+ function restore(s){
+   validateState(s,codecs)
+   if(!s.path5)return ready(P,pathOf(s))
+   const p=ready(P,current(s))
+   const fields=projection(deps,p)
+   for(const k of Object.keys(fields))check(k==='health'?Object.entries(fields.health).every(([h,v])=>same(s.health[h],v)):same(s[k],fields[k]),'PROJECTION')
+   return p
+ }
+ async function step(db,cmd,action){
+   cmd=clone(cmd)
+   action=clone(action)
+   const root=await db.read()
+   check(slotOK(cmd.slot)&&cmd.confirmed===true&&count(cmd.time),'CONFIRM')
+   const row=root.slots[cmd.slot-1]
+   check(row?.current.run===cmd.run,'WRONG_RUN')
+   const intent=JSON.stringify(action)
+   const prior=row.receipts.find(r=>r.id===cmd.id)
+   if(prior){
+     check(prior.intent===intent,'CONFLICT')
+     return {duplicate:true,revision:root.revision}
+   }
+   check(root.revision===cmd.expected,'STALE')
+   const s=clone(row.current),p=current(s)
+   if(!s.path5){
+     check(s.path4&&p.phase==='inboxOpening','NOT_INBOX')
+     const {start,log}=s.path4
+     s.path5={v:1,path:p,origin:{start,log},log:[],check:'',legacy:s.study??null,mail:[],clock:null}
+     delete s.path4
+     delete s.study
+   }
+   const x=s.path5
+   const q=decision(P,p,action)
+   const fields=projection(deps,q)
+   Object.assign(fields.health,Object.fromEntries(Object.entries(s.health).filter(([id])=>!fields.health[id])))
+   Object.assign(s,fields)
+   x.path=q
+   x.check=digest(JSON.stringify(q))
+   x.log.push({id:cmd.id,action})
+   const stage=q.rescued.length,events=[]
+   const event={run:s.run,slot:cmd.slot,mode:'campaign'}
+   const has=key=>row.delivered.some(d=>d.id==='event/'+key)||row.pending.some(d=>d.event.key===key)
+   if(stage>p.rescued.length){
+     const key=s.run+'/clear/'+stage
+     if(!has(key))events.push({...event,key,type:'clear',first:s.route[0],stage,
+       boss:encounters[stage-3].toLowerCase(),team:s.team,difficulty:q.difficulty})
+   }
+   if(q.difficulty!==p.difficulty)events.push({...event,type:'difficulty',key:s.run+'/difficulty/'+cmd.id,at:stage,difficulty:q.difficulty})
+   if(action[0]==='commitKitchen'&&action[1][0]==='enter'){
+     const key=s.run+'/kitchen/'+stage
+     if(!has(key))events.push({...event,key,type:'kitchen',visit:P.kitchenState(q).visit})
+   }
+   const claim='stage'+claimStages[q.claims.length-1]
+   const award=q.claims.length>p.claims.length&&!s.claims.includes(claim)
+   const kind=award?'reward':q.difficulty!==p.difficulty?'difficulty':'confirm'
+   checkpoint(row,{id:cmd.id,time:cmd.time,intent,kind,claim:award?claim:null},s,codecs)
+   row.previous=null
+   row.opening=null
+   row.kitchen=null
+   if(events.length)codecs.enqueue(root,cmd.slot,events)
+   const revision=root.revision++
+   await db.cas(revision,root)
+   return {revision:root.revision,duplicate:false,phase:q.phase,award:award?claim:null}
+ }
+ return {step,codecs,restore}
+}

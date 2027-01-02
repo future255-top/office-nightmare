@@ -5,6 +5,7 @@ import {commit} from './profile.mjs'
 const diff=(a,b)=>a.filter(x=>!b.includes(x))
 export function preview(root,slot,target='kitchen',codecs={}){
  const row=readSlot(root,slot)
+ check(!row.current.path5,'PATH_RETURN_ONLY')
  check(['opening','kitchen','previous'].includes(target)&&row[target]&&!row.pending.length,'MISSING_OR_PENDING')
  const s=row.current,t=validateState(row[target],codecs)
  check(t.run===s.run)
