@@ -54,3 +54,4 @@
 - [x] KS53 · Dashboard, izolácia a význam počítadla
 - [x] KS54 · Query Architect, odložená karta a prerušenie liečenia
 - [x] KS55 · Makro, prirážka a šiesta záchrana
+- [x] KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07

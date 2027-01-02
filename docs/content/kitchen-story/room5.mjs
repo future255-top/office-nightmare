@@ -40,3 +40,11 @@ export function menu(s){
   talks:talks.filter(t=>t.visit===r.visit&&people.includes(t.speaker)),
   personal:people.map(id=>chapters.find(c=>c.hero===id&&c.visit<=r.visit&&!read.includes(c.id))).filter(Boolean)}
 }
+export function reunionReady(rescued){
+ if(!Array.isArray(rescued))return false
+ const unique=new Set(rescued)
+ return cast.slice(3).every(id=>unique.has(id))
+}
+export function absent(rescued){
+ return cast.slice(3).filter(id=>!rescued.includes(id))
+}

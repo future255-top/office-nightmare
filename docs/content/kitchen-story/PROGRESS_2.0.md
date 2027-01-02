@@ -54,3 +54,4 @@
 - KS53 · Vstup a bod obnovy `c95f67f80b1c97f41a125520d7d70164f8cb2a98`. Potvrdený cieľ, tri stavy kryštálov, remíza odrazom, prehra a vyplatenie B04.
 - KS54 · Vstup a bod obnovy `dcea23c879d8c35713191a0502401bd85dd136a4`. Živé JOIN, DELETE a ROLLBACK. Izolované DISTINCT s rôznymi vlastníkmi a jednou trojicou zásahov.
 - KS55 · Vstup a bod obnovy `4f410414951400b2873fd835d4df8ef40481f4e2`. Živá prehra, obmena 6a a výhra bez piatej odmeny. Izolovaná prirážka a model remízy.
+- KS56 · Vstup a bod obnovy `e557bdbeb4cf9391cf68c86f001a2c1e094911e8`. B06, 9 dostupných osôb, 84 tímov a 27 otázok. Sedem poradí a kladná modelová skúška ALL-07.

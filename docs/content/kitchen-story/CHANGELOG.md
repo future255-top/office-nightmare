@@ -54,3 +54,4 @@
 - KS53 · Dashboard, izolácia a význam počítadla · story5.mjs, verify-dashboard5.mjs, dashboard5.mjs
 - KS54 · Query Architect, odložená karta a prerušenie liečenia · story5.mjs, query5.mjs, verify-query5.mjs
 - KS55 · Makro, prirážka a šiesta záchrana · story5.mjs, verify-sas5.mjs, sas5.mjs
+- KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07 · verify-second5.mjs, room5.mjs
