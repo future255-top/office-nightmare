@@ -122,3 +122,7 @@ Nepridávať námietku pri automatickom pokračovaní. Vstup len explicitným en
 ## MP87 · Automatické vylepšenie rezervy bez ôsmej záchrany
 
 Koniec podpory je auditorDone. Tretiu kuchynku dodá hlavný agent.
+
+## MP88 · Návraty do druhej kuchynky v troch kampaniach
+
+MP89 preverí aj zámenu vlastníka pri čiastočnom importe.

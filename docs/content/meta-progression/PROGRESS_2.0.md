@@ -117,3 +117,7 @@ Prešiel priamy aj obyčajný koniec ťahu, odmietnutie, opakovaný príkaz, št
 ## MP87 · Automatické vylepšenie rezervy bez ôsmej záchrany
 
 Všetky tri auditorDone sa obnovili v novej inštancii. Príjemcu a kartu určuje auditorVictory. Zhoduje sa 120 snímok B09. Sedem záchran, šesť ručných volieb, žiadna trvalá dočasná II. Koniec podpory je auditorDone. Tretiu kuchynku dodá hlavný agent.
+
+## MP88 · Návraty do druhej kuchynky v troch kampaniach
+
+Šesť návratov z B08 a B09 prešlo vrátane kontroly náhľadu, času, histórie a nemennosti susedných slotov. Opätovná výhra druhého slotu vrátila Aurora-0. MP89 preverí aj zámenu vlastníka pri čiastočnom importe.
