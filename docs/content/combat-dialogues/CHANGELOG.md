@@ -72,3 +72,4 @@
 - **BD70** 45 krátkych replík s oddeleným avízom protokolu a výsledkom zásahu.
 - **BD71** Hranice 11, 12 a 13 bodov, vrátane horenia, smrteľného zásahu a uzamknutia fázy po liečení. Referencia 33 ťahov.
 - **BD72** 45 formulácií vrátane troch dôkazov, zistení, správy a obmedzeného účinku námietky.
+- **BD73** Ponuka a odmietnutie, prijatie iba po skutočnom zásahu, pretrvanie zistení, nemožnosť druhého použitia a koniec horením.
