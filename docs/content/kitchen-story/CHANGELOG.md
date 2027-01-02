@@ -48,3 +48,4 @@
 - KS47 · Záverečná regresia a odovzdanie KS34 až KS47 · HANDOFF_4.md, INTEGRATION_4.md, TEST_REPORT_4.md, README.md, CURRENT_STATE.md, live-tutor.mjs, priority4.mjs, verify-live4.mjs
 - KS48 · Zdroje B01–B06 a potvrdený vstup kampane · source5.mjs, route5.mjs, verify-source5.mjs, SOURCES_5.md
 - KS49 · Životný cyklus ponuky a obnoviteľný kurzor · journal5.mjs, verify-journal5.mjs
+- KS50 · Poradie prológov, prvej záchrany a druhej kamery · learning-map.mjs, story5.mjs, verify-story5.mjs

@@ -48,3 +48,4 @@
 - [x] KS47 · Záverečná regresia a odovzdanie KS34 až KS47
 - [x] KS48 · Zdroje B01–B06 a potvrdený vstup kampane
 - [x] KS49 · Životný cyklus ponuky a obnoviteľný kurzor
+- [x] KS50 · Poradie prológov, prvej záchrany a druhej kamery

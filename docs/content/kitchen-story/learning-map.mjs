@@ -88,7 +88,7 @@ down 1 hp|Vyradenie|Hrdina bez HP už v boji nemôže hrať svoje karty.|Kým ni
 wound w1 hp|Zranenie|Po páde môže klesnúť dostupné maximum zdravia.|Staršie zranenie obmedzí zdravie, stále však môžeš hrdinu vybrať. Kto padol u Keepera, do Inboxu nenastúpi.|potvrdené zranenie
 heal w1 goal|Obnova po výhre|Po víťazstve sa obnoví polovica chýbajúceho zdravia preživších.|Po Keeperovi získajú aj náhradníci ďalšie 4 HP. Home Office pridá účastníkom po oboch úvodných bojoch 2 HP. Bonusy vynechajú práve vyradených a rešpektujú strop.|vyúčtovanie obnovy
 revive w3 kitchen|Návrat kolegov|Kuchynka vráti aj vyradené postavy.|Obnoví plné zdravie a odstráni zranenia aj v rezerve. Vyberáš zo všetkých zachránených.|potvrdené zotavenie
-aid 1 -|Pomoc po prehre|Na nový pokus dostaneš pomoc podľa situácie.|V úvodných bojoch môže ísť o zdravie, kartu v prvej ruke alebo energiu v prvom ťahu. Prečítaj si, čo sa tentoraz zmenilo. Zmluva ostáva rovnaká.|potvrdená pomoc na nový pokus
+aid 1 -|Pomoc po prehre|Pri opakovaní si môžeš vybrať aj pokus bez pomoci.|V úvodných bojoch môže ísť o zdravie, kartu v prvej ruke alebo energiu v prvom ťahu. Prečítaj si, čo sa tentoraz zmenilo. Zmluva ostáva rovnaká.|potvrdená pomoc na nový pokus
 `,`
 contract 1 -|Pracovná zmluva|Zmluva určuje obťažnosť kampane.|Home Office je miernejší, Pracovný deň je základ a Nadčasy sú náročnejšie. Príbeh ostáva spoločný.|voľba obťažnosti
 scale 1 contract|Sila protivníka|Čísla v avíze už zohľadňujú tvoju zmluvu.|Pri porovnaní s iným priechodom skontroluj obťažnosť. K zobrazenému zásahu už nepripočítavaj ďalšiu úpravu.|zobrazený upravený útok

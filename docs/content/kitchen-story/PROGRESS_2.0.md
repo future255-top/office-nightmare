@@ -48,3 +48,4 @@
 - KS47 · Vstup a bod obnovy `86315c58f3af5bf54733d84493762fc34a84eea6`. 63/63 testov KS a 63/63 pôvodných testov B11. Všetkých 21 priechodov s BD29, obnova, výmena a okamžité ukončenie prvého ťahu.
 - KS48 · Vstup a bod obnovy `152eb3c304656f6c4e713eedc37ee05de511c69c`. B11.11a, záloha 152eb3c3, živá cesta po Inbox a porucha zápisu.
 - KS49 · Vstup a bod obnovy `2368cac39738feab43cdfa2817420353c19e2108`. Overená obnova v polovici textu, preskočenie a oddelenie archívu od prečítania.
+- KS50 · Vstup a bod obnovy `2d5c954e91737a5c2a77305c02c86661741678a6`. Skutočná Oracle, odomknutie 05b.K2 po Inboxe, nová hra bez starých znalostí deja.
