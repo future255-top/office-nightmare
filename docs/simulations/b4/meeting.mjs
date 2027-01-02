@@ -23,13 +23,13 @@ export function start(life) {
   return {turn: 1, life: [...life], boss: meeting.maxHp, before: meeting.maxHp, ward: 0, ...reset()}
 }
 
-function current(s) {
+function current(s, maximum = meeting.maxHp) {
   const {turn, before, boss, life, openingLife = life, sh, swapped, spoke, discussionBonus} = s
   checkParty(life)
   checkParty(openingLife)
   if (sh !== undefined) checkParty(sh)
   if (!Number.isSafeInteger(turn) || turn < 1 || !points(boss) || !points(before) ||
-      before < boss || before > meeting.maxHp) throw new RangeError('Invalid turn or boss HP')
+      before < boss || before > maximum) throw new RangeError('Invalid turn or boss HP')
   const living = slots.filter(i => life[i] > 0)
   if (!boss || !living.length) return null
   const index = (turn - 1) % meeting.cycle.length
@@ -49,8 +49,8 @@ function current(s) {
 
 // The caller supplies the owners of legal, affordable cards and ultimates
 // before this choice. Recompute after each cast, draw or energy change.
-export function allowed(s, candidates) {
-  const active = current(s)
+export function allowed(s, candidates, maximum) {
+  const active = current(s, maximum)
   if (!active) return []
   if (!Array.isArray(candidates) || ![...candidates].every(i => active.living.includes(i))) {
     throw new RangeError('Expected playable owners in the living party')
@@ -62,8 +62,8 @@ export function allowed(s, candidates) {
 }
 
 // Record one confirmed player action, never an individual hit or passive.
-export function speak(s, owner, candidates) {
-  if (!allowed(s, candidates).includes(owner)) throw new RangeError('Speaker is not eligible')
+export function speak(s, owner, candidates, maximum) {
+  if (!allowed(s, candidates, maximum).includes(owner)) throw new RangeError('Speaker is not eligible')
   const spoke = slots.filter(i => i === owner || s.spoke.includes(i))
   const next = {...s, life: [...s.life], spoke}
   if (s.openingLife) next.openingLife = [...s.openingLife]
@@ -71,8 +71,8 @@ export function speak(s, owner, candidates) {
   return next
 }
 
-export function intent(s, effects = {}) {
-  return forecast(s, effects, current(s))
+export function intent(s, effects = {}, maximum) {
+  return forecast(s, effects, current(s, maximum))
 }
 
 function forecast(s, effects, active) {
@@ -99,9 +99,9 @@ function forecast(s, effects, active) {
     bonus, missingShield, needed, swapped, upcoming: upcoming.map(m => m.name)}
 }
 
-export function resolve(s, effects = {}) {
-  const active = current(s)
-  const result = resolveTurn(s, effects, forecast(s, effects, active))
+export function resolve(s, effects = {}, maximum, price = plan => plan) {
+  const active = current(s, maximum)
+  const result = resolveTurn(s, effects, price(forecast(s, effects, active)))
   const {strike, after} = result
   Object.assign(after, reset())
   if (result.outcome !== 'active') return result

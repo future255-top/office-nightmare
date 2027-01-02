@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 · B11.12a · Vstup z druhej kuchynky
+
+[Meeting Puppeteer](docs/B11_MEETING.md) · Prešlo 24 kontrol vstupu, kuchynky a pravidiel hlasovania aj 33 historických testov B7. Na trase 47 bolo overených 84 zostáv na každej z troch zmlúv. Bez vizuálu a nasadenia. Záloha `backup/v2-before-b1112a-5e57060b`.
+
 ## 2027-01-02 · 8A · Prvky anime
 
 [Scenár](docs/8A_SCENAR_KAMPANE.md#prvky-anime) a B+ povoľujú prvky anime najmä v boji. Príklady pre Hydru a Keepera zachovávajú tempo a pevné kompozície. Kontrola ID, odkazov a replík. Záloha `backup/v2-before-8a-anime-8201585d`. Bez úprav videí a hry. Vývoj pokračuje z B11.11a.

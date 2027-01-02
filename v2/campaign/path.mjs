@@ -1,3 +1,5 @@
+import {atMeeting,beforeMeeting,validMeeting,extendsMeeting} from './meeting-opening.mjs'
+export {meetingEntry} from './meeting-opening.mjs'
 import {validSas,extendsSas,proposeSasMove,sasInventory,sasReturn} from './sas-path.mjs'
 export {sasInventory,sasVictory,currentSas,sasRetryOptions} from './sas-path.mjs'
 import {atSas,beforeSas,proposeSas} from './sas-opening.mjs'
@@ -26,7 +28,7 @@ import {roster} from '../../docs/simulations/k29-injury.mjs'
 import {rescuable,info} from './catalog.mjs'
 import {known,contract,encounterScale} from '../live/contracts.mjs'
 import {restoreAnnouncement} from '../live/keeper-phase.mjs'
-export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2']
+export const steps=['01','02','03a','hydra','03b','free1','map','03c','prize1','04a','keeper','04b','free2','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening']
 export const films=['01','02','03a','03b','free1','map','03c','04a','04b','free2']
 export const index=id=>steps.indexOf(id)
 export function fresh(previous,difficulty,edition){
@@ -63,9 +65,9 @@ const locked=run=>run?.exchange!==undefined
 const sameEntry=run=>JSON.stringify(run.s)===JSON.stringify(run.entry)
 function valid(p){
  try{
-  const sixth=beforeSecond(p),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
+  const room=beforeMeeting(p),sixth=beforeSecond(room),fifth=beforeSas(sixth),fourth=beforeQuery(fifth),base=beforeDashboard(fourth)
   return validThroughKitchen(base)&&validDashboardPath(fourth,base)&&validQuery(fifth,fourth)&&
-   validSas(sixth,fifth)&&validSecond(p)
+   validSas(sixth,fifth)&&validSecond(room)&&validMeeting(p,room)
  }catch{return false}
 }
 function validThroughKitchen(p){
@@ -241,7 +243,7 @@ function protect(storage,p,value){
   const start={...p,run:replayEntry(p.run,p.pool)}
   delete start.retry
   value=JSON.stringify(start)
- }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2'].includes(p.phase)||p.elapsed>0)return
+ }else if(!['01','03b','prize1','04a','04b','prize2','done','inboxOpening','inbox','free3','room','dashboardOpening','dashboard','free4','dashboardDone','queryOpening','query','free5','queryDone','sasOpening','sas','free6','room2','meetingOpening'].includes(p.phase)||p.elapsed>0)return
  // The pending choice is safe until the primary contains the confirmed
  // result. Then 04a / done replace it, including healing and claims.
  if(storage.getItem(safeCheckpoint)!==value)writeSlot(storage,safeCheckpoint,value)
@@ -265,7 +267,7 @@ export function writeSave(storage,p,onDegraded){
   if(old&&sameRun(old,p)&&(returnCount(old)!==returnCount(p)||index(old.phase)>index(p.phase)||
     old.run?.attempt>p.run?.attempt&&old.phase===p.phase||
     battle(old)&&p.phase===old.phase&&old.run.attempt===p.run.attempt&&JSON.stringify(old.run.help)!==JSON.stringify(p.run.help)||
-    !extendsSixth(old,p)||
+    !extendsMeeting(old,p)||!extendsSixth(beforeMeeting(old),beforeMeeting(p))||
     p.mastery&&old.claims.some((c,i)=>c.key!==p.claims[i]?.key)||
     p.mastery&&old.claims.length&&old.run.team!==p.run.team||
     locked(old.run)&&old.run.exchange!==p.run?.exchange))return false
@@ -308,6 +310,7 @@ export function confirmOpening(storage,p,slot,onDegraded){
  return writeSave(storage,next,onDegraded)?next:null
 }
 export function equipment(p,i){
+ if(atMeeting(p))p=beforeMeeting(p)
  if(atDashboard(p)||atQuery(p)||atSas(p)||p.phase==='room2'){
   const read=p.phase==='room2'?roomInventory:atSas(p)?sasInventory:atQuery(p)?queryInventory:dashboardInventory
   return read(p,poolIds(p)[i]).filter(c=>c.active)
@@ -472,4 +475,9 @@ export function confirmSas(storage,p,team,changes={},onDegraded){
 
 export function commitSas(storage,p,move,onDegraded){
  return commitDecision(storage,p,move,proposeSasMove,onDegraded)
+}
+
+// Use only the configuration already saved in kitchen 2.
+export function confirmMeeting(storage,p,onDegraded){
+ return commitDecision(storage,p,null,old=>old.phase==='room2'?go(old,'meetingOpening'):null,onDegraded)
 }

@@ -6,8 +6,8 @@ function mix(n){
  return (n^(n>>>16))>>>0
 }
 export const fightSeed=(seed,stage,attempt=0)=>mix(seed*65537+stage*251+attempt*89)||1
-export function noviceTarget(seed,turn,life,max,original,damage,redirect,prior){
- if(prior?.redirected||mix(seed+turn)/2**32/redirect>=(prior?.blocked ? .46 : .31))return
+export function noviceTarget(seed,turn,life,max,original,damage,redirect,prior,mild=false){
+ if(prior?.redirected||mix(seed+turn)/2**32/redirect>=(mild?(prior?.blocked ? .39 : .26):(prior?.blocked ? .46 : .31)))return
  return [0,1,2].filter(i=>i!==original&&life[i]>Math.max(max[i]/2,damage))
   .sort((a,b)=>life[b]-life[a])[0]
 }
