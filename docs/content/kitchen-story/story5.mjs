@@ -31,6 +31,8 @@ export function storyAt(s,{p,event:e}){
  }
  if(phase==='dashboardOpening')send('07a',chapter.entry.lines)
  if(phase==='free4')send('07b',[record('3 → 4. Každého, koho sme vyslobodili, systém zarátal medzi ohrozených.'),...chapter.win.lines])
+ if(phase==='queryOpening')send('08a',[record('Query Architect · správca dopytov. Vykonáva Architektove pravidlá.'),...chapter.entry.lines])
+ if(phase==='free5')send('08b',chapter.win.lines)
  if(/^free[1-6]$/.test(phase)){
   if(e.rescued.length!==e.stage)throw Error('rescue count')
   const x=release(e.rescued[0],e.rescued)

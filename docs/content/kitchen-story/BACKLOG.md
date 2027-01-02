@@ -52,3 +52,4 @@
 - [x] KS51 · Výučba Inboxu pred potvrdením voľby
 - [x] KS52 · Prvá živá kuchynka a textový výber po zotavení
 - [x] KS53 · Dashboard, izolácia a význam počítadla
+- [x] KS54 · Query Architect, odložená karta a prerušenie liečenia
