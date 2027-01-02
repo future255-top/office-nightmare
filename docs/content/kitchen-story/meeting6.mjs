@@ -10,8 +10,12 @@ const intro=[
 export function meetingStory(s,x,path){
  if(path)finale(s,x,path)
  const {event:e}=x
- if(e.phase==='meetingOpening'&&e.from==='room2'&&e.rescued.length===6&&e.present.length===9)
-  admit(s,e,{id:'11a',film:'11a',kind:'story',lines:intro})
+ if(e.phase==='meetingOpening'&&e.from==='room2'&&e.rescued.length===6&&e.present.length===9){
+  if(s.epoch>0&&s.profile.archive.includes('11a')){
+   s.done['11a']='skipped'
+   if(!s.known.includes('11a'))s.known.push('11a')
+  }else admit(s,e,{id:'11a',film:'11a',kind:'story',lines:intro})
+ }
 }
 import {lesson} from './inbox5.mjs'
 const pages={
@@ -135,4 +139,11 @@ export function reopen(box,h,path,p){
 export function acknowledge(s,command){
  if(command.id==='ALL-07'&&(!wholeTeam(s.rescued,s.present)||!terminal(s,'11b')||!terminal(s,'FREE-'+s.rescued[6])))return s
  return answer(s,command)
+}
+export function reread7(s,id){
+ if(id==='11a'&&archive(s).includes(id))return structuredClone(intro)
+ if(id==='ALL-07')return replay12(s)?.lines??null
+ if(id==='11b'&&archive(s).includes(id)&&wholeTeam(s.rescued,s.present))return structuredClone(objection)
+ const page=manual(s).find(t=>t.id===id)
+ return page?[note(page.short),note(page.more)]:null
 }

@@ -67,3 +67,4 @@
 - KS66 · Chronosova námietka pred potvrdeným Z06 alebo Z07. Prvý prejav všetkých siedmich podľa 8A.
 - KS67 · ALL-07 len po siedmich odlišných záchranách v poradí hry. Väzba na profil, slot a revíziu.
 - KS68 · Samostatná kontrola 40 úrovní II a 80 špecializácií proti progression. Živý výber patrí Path.
+- KS69 · Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.

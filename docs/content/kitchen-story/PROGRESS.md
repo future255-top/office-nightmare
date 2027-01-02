@@ -67,3 +67,4 @@
 - KS66 · Desiaty hlas a posledné väzenie — Chronosova námietka pred potvrdeným Z06 alebo Z07. Prvý prejav všetkých siedmich podľa 8A.
 - KS67 · Opäť desiati a obnova čítania — ALL-07 len po siedmich odlišných záchranách v poradí hry. Väzba na profil, slot a revíziu.
 - KS68 · Jedna odmena a aktuálne popisy oboch vetiev — Samostatná kontrola 40 úrovní II a 80 špecializácií proti progression. Živý výber patrí Path.
+- KS69 · Návrat a pamäť priechodu — Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.

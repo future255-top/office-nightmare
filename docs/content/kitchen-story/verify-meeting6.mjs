@@ -207,3 +207,32 @@ test('KS68 · isolated catalogue, 40 II and 80 distinct specialization rows',()=
  assert.equal(branchIds.size,80)
  assert.throws(()=>explainChoices(cards,[{key:'absent',tier:'II'}]))
 })
+import {reread7} from './meeting6.mjs'
+import {begin,admit} from './journal5.mjs'
+import {lesson} from './inbox5.mjs'
+test('KS69 · profile knowledge does not populate the kitchen or a new campaign',()=>{
+ const c={book:model('elixir')}
+ clear(c)
+ const s=c.book
+ s.profile.archive.push('11a')
+ s.profile.read.push('vote7')
+ s.observed7=['vote7']
+ s.anchor={done:{'IN-2':'read'},known:['IN-2'],pending:[]}
+ const back=begin(s,1,{back:true,phase:'room2',stage:6})
+ back.present=cast.slice(0,9)
+ back.rescued=back.present.slice(3)
+ assert.equal(reread7(back,'ALL-07'),null)
+ assert.equal(reread7(back,'11b'),null)
+ assert.equal(reread7(back,'vote7').length,2)
+ const event={phase:'meetingOpening',from:'room2',stage:7,turn:1,present:back.present,rescued:back.rescued}
+ const again=begin(back,2,event)
+ meetingStory(again,{event})
+ admit(again,event,lesson('vote7','test'))
+ assert.equal(nextText(again),null)
+ assert.ok(reread7(again,'11a'))
+ const fresh=journal('new',again.profile)
+ assert.equal(reread7(fresh,'vote7'),null)
+ assert.deepEqual(archive(fresh),[])
+ meetingStory(fresh,{event})
+ assert.equal(nextText(fresh).id,'11a')
+})
