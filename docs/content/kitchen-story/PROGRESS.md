@@ -50,3 +50,4 @@
 - KS49 · Životný cyklus ponuky a obnoviteľný kurzor. Nasleduje KS50.
 - KS50 · Poradie prológov, prvej záchrany a druhej kamery. Nasleduje KS51.
 - KS51 · Výučba Inboxu pred potvrdením voľby. Nasleduje KS52.
+- KS52 · Prvá živá kuchynka a textový výber po zotavení. Nasleduje KS53.
