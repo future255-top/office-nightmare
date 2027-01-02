@@ -57,3 +57,4 @@
 - **BD55** 106 testov BD a 189 kampane bez zlyhaní a vynechaní. Platforma, oddelený zber 240 bojov, kontrola KS47 a čítania pre MP52, spustiteľná ukážka. Bez nasadenia.
 - **BD56** Záloha BD55, kontrola žurnálu B07 a primárneho zápisu. Avízo, prepočet a zásah majú oddelené dôkazy.
 - **BD57** 27 nových replík, po tri na význam. Katalógy BD55 a význam scény 11b ostali zachované.
+- **BD58** Platný hlas z karty aj ulti, opakovaný rečník bez prírastku. Program až po potvrdení, obe poradia overené.
