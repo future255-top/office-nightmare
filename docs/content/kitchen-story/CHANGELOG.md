@@ -56,3 +56,4 @@
 - KS55 · Makro, prirážka a šiesta záchrana · story5.mjs, verify-sas5.mjs, sas5.mjs
 - KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07 · verify-second5.mjs, room5.mjs
 - KS57 · Šestnásť reakcií kolegov a voľba ticha · journal5.mjs, room5.mjs, echo5.mjs, verify-echo5.mjs
+- KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+ · FILM_5.md, flow5.mjs, verify-priority5.mjs

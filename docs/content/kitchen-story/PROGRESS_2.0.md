@@ -56,3 +56,4 @@
 - KS55 · Vstup a bod obnovy `4f410414951400b2873fd835d4df8ef40481f4e2`. Živá prehra, obmena 6a a výhra bez piatej odmeny. Izolovaná prirážka a model remízy.
 - KS56 · Vstup a bod obnovy `e557bdbeb4cf9391cf68c86f001a2c1e094911e8`. B06, 9 dostupných osôb, 84 tímov a 27 otázok. Sedem poradí a kladná modelová skúška ALL-07.
 - KS57 · Vstup a bod obnovy `e7b0166e9d6f624388747adc51cf05bde803c213`. Dve návštevy × osem situácií, potvrdené osobné témy a spoločný limit s KS47.
+- KS58 · Vstup a bod obnovy `d0bc0e4c8382360459c390b4540cc14f89f4c9b4`. Skutočné prijatie úvodu Hydry v BD42, štyri súbehy a preskočenie bez zásahu do hry.

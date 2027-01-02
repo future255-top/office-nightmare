@@ -56,3 +56,4 @@
 - [x] KS55 · Makro, prirážka a šiesta záchrana
 - [x] KS56 · Druhá kuchynka, chýbajúci hrdina a hranica ALL-07
 - [x] KS57 · Šestnásť reakcií kolegov a voľba ticha
+- [x] KS58 · Súbeh BD42, príbehu, výučby a textová náhrada B+
