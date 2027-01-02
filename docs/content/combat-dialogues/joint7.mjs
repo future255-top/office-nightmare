@@ -23,7 +23,7 @@ const [BD,Session,{empty,install},{memory},{drain},{hydraSteps},{starters,winLin
 const i=Number(process.argv[2]),slot=i+1,run='shared'+i,api=storySlots({BD,Session})
 const db=memory(install(empty(),slot,api.create(run,{difficulty:contracts[i],first:'Elixir',seed:47}),api.codecs))
 const state=root=>root.slots[slot-1].current
-const game=root=>api.restore(state(root))
+const game=root=>api.restore(state(root),root.revision)
 const command=({revision:r})=>({slot,run,id:'j'+r,time:r,expected:r,confirmed:true})
 const view=async()=>api.inspect(await db.read(),slot)
 async function advance(a){
@@ -37,7 +37,7 @@ async function fight(list,phase){
  }
  for(let n=0;n<10&&!game(await db.read()).phase.startsWith('prize');n++)await advance({type:'advance'})
 }
-let observed=0,native=0,spoken=0,early=0,v
+let observed=0,native=0,spoken=0,early=0,v,receipt
 const sceneIds=new Set()
 async function clear(){
  for(let n=0;n<30;n++){
@@ -68,7 +68,17 @@ async function step(op,...args){
   for(let n=0;n<ack.count;n++){assert.ok(v.next(ack.view));spoken++}
   assert.deepEqual(await db.read(),root)
  }
- if(op==='commitMeetingReward')assert.equal(meetingInput7(p,prior,q,[op,...args]),null)
+ if(op==='commitMeetingReward'){
+  assert.equal(meetingInput7(p,prior,q,[op,...args]),null)
+  assert.ok(root.slots[slot-1].receipts.some(r=>r.id===cmd.id))
+  assert.equal(q.phase,'meetingDone')
+  assert.deepEqual(q.meetingLog.events,meetingLines[i].line)
+  receipt={caseId:'meeting-settled',seed:q.run.seed,difficulty:q.difficulty,slot,phase:q.phase,
+   attempt:0,step:q.meetingLog.events.length,committed:true,owner:'MP',result:'chosen',
+   routeId:'Elixir47-'+i+'-storySlots',revision:root.revision,eventId:cmd.id,
+   version:'ceacac8410bd3392b98ac07d5c07d1070250ebfa',stage:7,
+   team:meetingLines[i].team,claims:q.claims.slice(4)}
+ }
  await drain(db,slot,run)
 }
 await fight([...hydraSteps,'d'],'hydra')
@@ -103,7 +113,7 @@ assert.ok(['11a','11b','ALL-07'].every(id=>sceneIds.has(id)))
 assert.equal(game(await db.read()).phase,'meetingDone')
 assert.equal(observed,line.length+1)
 assert.ok(early>0&&spoken>0)
-const result={i,slot,early,observed,native,spoken,phase:(await view()).phase}
+const result={i,slot,early,observed,native,spoken,receipt,phase:(await view()).phase}
 console.log(result)
 save('joint'+i,result)
 if(process.argv.includes('--require-native'))assert.ok(native>0,'Host did not retain a B07 voice session')

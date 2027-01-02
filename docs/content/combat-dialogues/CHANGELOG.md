@@ -76,3 +76,4 @@
 - **BD74** Dve situácie a odpoveď pre každého. Kontrola roly, všetkých miest, cudzej karty, chýbajúceho a vyradeného rečníka.
 - **BD75** Na 33-ťahovej trase prvé meranie odhalilo 12 tichých ťahov za sebou. Upravený výber zachováva odstup a limity.
 - **BD76** BD7 kontroluje pôvod udalosti, slot, revíziu a živý tím. Povinné scény, vážne priznanie, odmena a prerušenie rušia ponuku. Obnova z nej nič neprehrá.
+- **BD77** Zhodných 1 015 dvojíc, 771 bojových vstupov B08 a B09, 12 riadne zamietnutých zápisov alebo opakovaní. Samostatný vstup pre voliteľný import a skutočný doklad MP po B07.

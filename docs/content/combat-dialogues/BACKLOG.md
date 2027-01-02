@@ -76,3 +76,4 @@
 - [x] **BD74** Hlasy desiatich kolegov podľa totožnosti
 - [x] **BD75** Tempo s rezervou pre neskorú fázu
 - [x] **BD76** Jedno hlasové okno po zápise a prednosť príbehu
+- [x] **BD77** Párové potvrdenia na troch zmluvách a bezpečné odpojenie
