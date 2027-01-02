@@ -43,3 +43,4 @@
 - **BD41** Párovaná regresia a nezávislá vzorka klienta · 72 úspešných testov.
 - **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility · 72 úspešných testov.
 - **BD43** Potvrdené vstupy B03 až B06 · 3 úspešných testov.
+- **BD44** Overený prírastok bojového denníka · 5 úspešných testov.
