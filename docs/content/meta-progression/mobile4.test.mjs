@@ -2,42 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {indexed} from './storage.mjs'
 import {session,play} from './helpers4.mjs'
-// Simulated IDB transaction lifecycle. No actual browser APIs exercised here.
-function simulated(initial){
- let root=structuredClone(initial),cause=null,tail=Promise.resolve()
- const factory={open(){
-   let closed=false
-   const db={
-     close(){closed=true},
-     transaction(){
-       if(closed)throw new DOMException('Closed','InvalidStateError')
-       let aborted=false,write
-       const tx={abort(){aborted=true},objectStore(){return {
-         get(){
-           const read={}
-           tail=tail.then(()=>{
-             read.result=structuredClone(root)
-             read.onsuccess()
-             if(write&&cause){
-               tx.error=new DOMException(cause,cause)
-               cause=null
-               aborted=true
-             }
-             if(aborted)tx.onabort()
-             else{if(write)root=write;tx.oncomplete()}
-           })
-           return read
-         },put(x){write=structuredClone(x)}
-       }}}
-       return tx
-     }
-   }
-   const req={result:db}
-   queueMicrotask(()=>req.onsuccess())
-   return req
- }}
- return {factory,fail:name=>cause=name}
-}
+import {simulated} from './double5.mjs'
 test('MP47 replacement only · abort, quota, reopen and two sessions',async()=>{
  const h=session(),start=await h.db.read()
  await h.act(play('u'))

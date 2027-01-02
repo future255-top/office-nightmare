@@ -67,3 +67,4 @@ MP11 sprísnil kontrolu importu, rozlíšil konflikt kľúčov, povolil formát 
 - [x] MP61 · Tri živé kampane, monotónny čas, pauza, pád, prepínanie a súbeh dvoch relácií
 - [x] MP62 · Potvrdenia BD42 a KS47, oddelený profilový front a expirácia oznamu po návrate i opakovaní
 - [x] MP63 · Kontrola prehratia MP52 aj B11.11a, štyri režimy prenosu a ochrana pôvodného koreňa
+- [x] MP64 · Pripravený lokálny test IndexedDB a overená náhrada, Chromium nedostupný, prehliadač otvorený na overenie
