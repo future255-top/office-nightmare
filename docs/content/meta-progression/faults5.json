@@ -1,0 +1,115 @@
+{
+  "storage": "ON/1 memory",
+  "points": [
+    "read",
+    "before",
+    "checked",
+    "staged",
+    "after"
+  ],
+  "operations": [
+    {
+      "name": "win3",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "room3",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "win4",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "reward4",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "win5",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "reward5",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "win6",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "room6",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "returnMid",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    },
+    {
+      "name": "return6",
+      "counts": {
+        "read": 200,
+        "before": 200,
+        "checked": 200,
+        "staged": 200,
+        "after": 200
+      }
+    }
+  ],
+  "actualCommands": 50,
+  "preparedRootWrites": 9950,
+  "staleRaces": 100
+}
