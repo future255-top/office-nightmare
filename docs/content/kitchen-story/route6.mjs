@@ -6,7 +6,7 @@ import {memory} from './route5.mjs'
 import {confirmed} from './source5.mjs'
 import {project,dispatch} from './flow5.mjs'
 import {archive,nextText,respond} from './journal5.mjs'
-import {wholeTeam,packet,reopen,replay12,reread7} from './meeting6.mjs'
+import {firewallReady,wholeTeam,packet,reopen,replay12,reread7} from './meeting6.mjs'
 import {offers} from './reward6.mjs'
 import {departure} from './room5.mjs'
 const {cards}=await main('docs/simulations/b2-cards.mjs')
@@ -106,6 +106,7 @@ function pay(c,pick){
  step(c,'commitMeetingReward',pick)
  assert.equal(c.p.phase,'meetingDone')
  assert.equal(c.p.claims.length,5)
+ assert.equal(firewallReady(P,c.p,c.book)?.id,'12.1a')
  assert.equal(P.commitMeetingReward(c.db,before,pick),null)
  assert.deepEqual(P.meetingRewards(c.p),[])
  assert.equal(P.meetingClaim(c.p).confirmed.key,pick.key)

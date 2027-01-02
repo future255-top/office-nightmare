@@ -70,3 +70,4 @@
 - KS69 · Návrat a pamäť priechodu · kontrola prešla (node --test --test-name-pattern=KS69 verify-meeting6.mjs).
 - KS70 · Spoločný krok BD55, KS a MP66 · kontrola prešla (node --test verify-channels6.mjs).
 - KS71 · Dvadsaťjeden trás až po odmenu a návrat · kontrola prešla (node audit6.mjs).
+- KS72 · Redakcia, čistá regresia a odovzdanie B07 · kontrola prešla (node --test verify-editor6.mjs).

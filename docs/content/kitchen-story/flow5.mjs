@@ -54,7 +54,6 @@ export function project(api,last,x,channels={}){
   const r=retry7(api.path,x)
   s.retry7=r?.kind??null
   if(r?.tip&&!busy&&s.mode!=='off'){
-   s.window+='/loss'
    admit(s,e,r.tip)
   }
  }

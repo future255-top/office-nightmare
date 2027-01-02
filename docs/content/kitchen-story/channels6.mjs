@@ -27,7 +27,7 @@ export function bridge55(bd,path,s,x,move,previous,host,flags={}){
   let cfg=previous?.cfg,voice=previous?.voice
   if(!r.move){
    cfg=bd.config5(r,{run:s.run,seed:host.voiceSeed})
-   voice=bd.session5(cfg,{profile:host.profile})
+   voice=bd.session5(cfg,{profile:host.profile,heard:previous?.voice.heard()})
   }
   if(!voice||cfg.campaignId!==s.run||cfg.stage!==stage)return null
   const {view}=bd.project5(cfg,r)

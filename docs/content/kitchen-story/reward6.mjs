@@ -17,9 +17,17 @@ export function rewardGuide(s,x,path){
  const options=path.meetingRewards(p)
  if(!options.length)return
  const both=options.some(o=>o.tier==='III')
- const tip=both?'Zvoľ jedno vylepšenie. Karta I prejde na II. Pri prechode z II na III vyber A alebo B. Špecializáciu neskôr zmeníš iba v kuchynke.':
+ admit(s,e,lesson(both?'branch7':'level7',instruction(both)))
+}
+export function rewardPage(s){
+ if(!wholeTeam(s.rescued,s.present)||!terminal(s,'ALL-07'))return null
+ const both=terminal(s,'branch7')
+ return both||terminal(s,'level7')?instruction(both):null
+}
+function instruction(both){
+ return both?'Zvoľ jedno vylepšenie. Karta I prejde na II. Pri prechode z II na III vyber A alebo B. Špecializáciu neskôr zmeníš iba v kuchynke.':
   'Vyber jedno vylepšenie na úroveň II z kariet víťazného tímu.'
- admit(s,e,lesson(both?'branch7':'level7',tip))
+
 }
 export function offers(path,cards,p,s){
  if(p.phase!=='free7'||s.phase!==p.phase||s.campaign!==p.campaignNo||!terminal(s,'ALL-07')||

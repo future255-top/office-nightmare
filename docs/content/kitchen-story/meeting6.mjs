@@ -32,7 +32,7 @@ const pages={
 }
 export function meetingAdvice(f){
  const a=f?.announcement,b=f?.battle,page=pages[a?.name]
- if(!page||b?.outcome!=='active')return null
+ if(!Array.isArray(page)||b?.outcome!=='active')return null
  const [id,short]=page,hero=i=>b.heroes.team[i].id
  const status={name:a.name,targets:a.target.map(hero),forces:[...a.forces],needed:a.needed,
   speakers:b.opening.spoke.map(hero),chair:a.chair==null?null:hero(a.chair),missingShield:a.missingShield,
@@ -128,8 +128,9 @@ export function reopen(box,h,path,p){
    if(!wholeTeam(s.rescued,s.present)||p.pool.length!==10||path.meetingVictory(p)?.hero!==p.rescued[6])return null
    const expected=['11b','FREE-'+s.rescued[6],'ALL-07']
    const pending=s.pending.filter(t=>t.kind==='story')
+   if(expected.some((id,i)=>terminal(s,id)&&expected.slice(0,i).some(prev=>!terminal(s,prev))))return null
    if(pending.map(t=>t.id).join()!==expected.filter(id=>!terminal(s,id)).join())return null
-   if(pending.some((t,i)=>t.scope!==s.phase||i>0&&(t.at!==0||t.status!=='available')||
+   if(pending.some((t,i)=>t.film!==(t.id==='11b'?'11b':t.id==='ALL-07'?'12':firstSign(s.rescued[6]).film)||t.scope!==s.phase||i>0&&(t.at!==0||t.status!=='available')||
       t.status==='available'&&t.at!==0||t.at<0||JSON.stringify(t.lines)!==JSON.stringify(
        t.id==='11b'?objection:t.id==='ALL-07'?reunion.lines:firstSign(s.rescued[6]).lines)))return null
   }else if(s.pending.some(t=>['ALL-07','11b'].includes(t.id)))return null
@@ -146,4 +147,13 @@ export function reread7(s,id){
  if(id==='11b'&&archive(s).includes(id)&&wholeTeam(s.rescued,s.present))return structuredClone(objection)
  const page=manual(s).find(t=>t.id===id)
  return page?[note(page.short),note(page.more)]:null
+}
+// This is an eligibility check for the host, never an instruction to start B08.
+export function firewallReady(path,p,s){
+ if(p?.phase!=='meetingDone'||s?.phase!==p.phase||s.campaign!==p.campaignNo||
+    s.pending.length||!wholeTeam(s.rescued,s.present)||p.pool.length!==10||
+    p.rescued.map(x=>x.toLowerCase()).join()!==s.rescued.join()||
+    !['11b','FREE-'+s.rescued[6],'ALL-07'].every(id=>terminal(s,id))||
+    !path.ready(p)||!path.meetingClaim(p)?.confirmed)return null
+ return {id:'12.1a',eligible:true}
 }

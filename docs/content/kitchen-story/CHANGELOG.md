@@ -70,3 +70,4 @@
 - KS69 · Oddelenie profilu, dostupného archívu a príručky. Po návrate sa úvod nevnucuje.
 - KS70 · node joint6.mjs prešiel cez 182 potvrdení, 69 blokovaní reči, obnovu 05b.K2 a oba poradia konfliktu free6.
 - KS71 · node matrix6.mjs --report prešiel všetky pôvodné riadky aj predĺženia B07. Výsledky sú v routes6.json.
+- KS72 · node check6.mjs na čistých zdrojoch prešiel 93 KS + 200 B11, 21 trás, 58 kontrolných bodov a 3 platformové priechody. Pripravenosť 12.1a bez B08.
