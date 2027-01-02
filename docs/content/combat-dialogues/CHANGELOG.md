@@ -64,3 +64,4 @@
 - **BD62** Dve identity kampane, tri kontrolované opakovania, rýchla prehra a dlhá partia 70003. Meranie významu, textu a odstupov bez zásahu do hry.
 - **BD63** Skutočné KS60 a BD55 na troch trasách. 487 bodov, 31 výukových okien, 12 záchran, tri obnovenia počas 05b.K2 a nulové kolízie. B07 má voliteľné blokovanie hostiteľom.
 - **BD64** MP66 overený na starších trasách a oboch vetvách free6. channel6 odmietne cudziu revíziu, slot a pokus. Riadená remíza s modelovým obalom obnovy neprizná zásah.
+- **BD65** 362 dvojíc potvrdení B07 vrátane vstupov a resetov. Zhodné stavy, ceny aj RNG. Otestované tri voľby na kópiách, chybný zápis, návraty, zmena zmluvy a dve formy novej výhry.

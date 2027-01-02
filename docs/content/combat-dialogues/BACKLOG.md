@@ -64,3 +64,4 @@
 - [x] **BD62** Rytmus a pamäť počutých viet
 - [x] **BD63** Jeden vlastník okna s KS60
 - [x] **BD64** Obnova B07 a potvrdenia MP66
+- [x] **BD65** Siedmy súboj v dvoch nezávislých kópiách
