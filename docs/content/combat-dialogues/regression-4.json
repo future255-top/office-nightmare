@@ -1,0 +1,257 @@
+{
+ "reference": "d8b87ad0c7073d55166387aa1cd4c12b87b10a69",
+ "models": {
+  "home": {
+   "routes": 168,
+   "finished": 168,
+   "battles": 2562,
+   "retries": 42,
+   "byBoss": {
+    "architect": 186,
+    "hallucination": 186,
+    "inbox": 171,
+    "auditor": 170,
+    "firewall": 169,
+    "admin": 168,
+    "archivist": 168,
+    "dashboard": 168,
+    "hydra": 168,
+    "keeper": 168,
+    "kpi": 168,
+    "meeting": 168,
+    "query": 168,
+    "replica": 168,
+    "sas": 168
+   },
+   "outcome": {
+    "win": 2520,
+    "loss": 42
+   },
+   "digest": "316537fd7b51517f6b706621545b84395cca6966aea512998e7b76ccc2a908f0"
+  },
+  "day": {
+   "routes": 336,
+   "finished": 336,
+   "battles": 5817,
+   "retries": 777,
+   "byBoss": {
+    "architect": 519,
+    "keeper": 461,
+    "inbox": 430,
+    "hallucination": 411,
+    "auditor": 404,
+    "firewall": 386,
+    "admin": 378,
+    "dashboard": 368,
+    "kpi": 366,
+    "query": 362,
+    "replica": 358,
+    "sas": 354,
+    "meeting": 348,
+    "archivist": 336,
+    "hydra": 336
+   },
+   "outcome": {
+    "win": 5040,
+    "loss": 776,
+    "limit": 1
+   },
+   "digest": "a6990d1c690c0c03da548a0f4dd83188cbecf13d95b4dc6cdfb965070b33c2fd"
+  },
+  "extra2": {
+   "routes": 168,
+   "finished": 162,
+   "battles": 3251,
+   "retries": 791,
+   "byBoss": {
+    "inbox": 295,
+    "architect": 292,
+    "keeper": 256,
+    "hallucination": 235,
+    "auditor": 222,
+    "firewall": 217,
+    "admin": 213,
+    "kpi": 211,
+    "meeting": 209,
+    "query": 206,
+    "replica": 196,
+    "dashboard": 186,
+    "sas": 182,
+    "hydra": 168,
+    "archivist": 163
+   },
+   "outcome": {
+    "win": 2454,
+    "loss": 797
+   },
+   "digest": "53cf0ccd294000176cde03fe208239ab351045faf62177f2942ea4826b6e9880"
+  }
+ },
+ "validation": {
+  "routes": 216,
+  "done": 216,
+  "battles": 519,
+  "actions": 15528,
+  "previews": 11357,
+  "spoken": 2326,
+  "keeperTeams": {
+   "0": 71,
+   "1": 77,
+   "2": 65,
+   "3": 60
+  },
+  "swaps": 180,
+  "aid": {
+   "none": 432,
+   "energy": 54,
+   "hp": 25,
+   "card": 8
+  },
+  "result": {
+   "hydra/win": 216,
+   "keeper/win": 216,
+   "keeper/loss": 57,
+   "hydra/loss": 30
+  },
+  "events": {
+   "blocked": 291,
+   "card": 10898,
+   "combination": 426,
+   "down": 424,
+   "healing": 5175,
+   "immediate": 147,
+   "loss": 87,
+   "open": 432,
+   "partial": 2078,
+   "pending": 142,
+   "phase": 243,
+   "redirected": 359,
+   "retry": 87,
+   "settled": 137,
+   "targetChanged": 707,
+   "ultimate": 459,
+   "win": 432
+  },
+  "timing": {
+   "normal": 236,
+   "boss": 805,
+   "team": 349,
+   "both": 213,
+   "pairs": 8,
+   "long": 65,
+   "secondHalf": 64,
+   "maxGap": 16
+  },
+  "expired": [
+   {
+    "n": 79,
+    "contract": "Pracovný deň",
+    "boss": "hydra",
+    "attempt": 1,
+    "id": 10,
+    "turn": 5,
+    "reason": "cardFinish"
+   },
+   {
+    "n": 100,
+    "contract": "Pracovný deň",
+    "boss": "hydra",
+    "attempt": 1,
+    "id": 10,
+    "turn": 5,
+    "reason": "cardFinish"
+   },
+   {
+    "n": 102,
+    "contract": "Pracovný deň",
+    "boss": "keeper",
+    "attempt": 1,
+    "id": 10,
+    "turn": 21,
+    "reason": "burn"
+   },
+   {
+    "n": 99,
+    "contract": "Nadčasy",
+    "boss": "hydra",
+    "attempt": 1,
+    "id": 10,
+    "turn": 5,
+    "reason": "cardFinish"
+   },
+   {
+    "n": 126,
+    "contract": "Home Office",
+    "boss": "hydra",
+    "attempt": 2,
+    "id": 10,
+    "turn": 5,
+    "reason": "cardFinish"
+   }
+  ],
+  "contracts": {
+   "Home Office": {
+    "routes": 72,
+    "entries": 72,
+    "battles": 164
+   },
+   "Pracovný deň": {
+    "routes": 72,
+    "entries": 72,
+    "battles": 169
+   },
+   "Nadčasy": {
+    "routes": 72,
+    "entries": 72,
+    "battles": 186
+   }
+  }
+ },
+ "combined": {
+  "routes": 432,
+  "done": 430,
+  "battles": 1037,
+  "actions": 30988,
+  "previews": 22614,
+  "spoken": 4584,
+  "keeperTeams": {
+   "0": 138,
+   "1": 152,
+   "2": 129,
+   "3": 123
+  },
+  "swaps": 360,
+  "aid": {
+   "none": 864,
+   "energy": 118,
+   "hp": 44,
+   "card": 11
+  },
+  "result": {
+   "hydra/win": 432,
+   "keeper/win": 430,
+   "keeper/loss": 112,
+   "hydra/loss": 63
+  },
+  "events": {
+   "blocked": 610,
+   "card": 21703,
+   "combination": 827,
+   "down": 852,
+   "healing": 10276,
+   "immediate": 298,
+   "loss": 175,
+   "open": 864,
+   "partial": 4107,
+   "pending": 267,
+   "phase": 479,
+   "redirected": 670,
+   "retry": 173,
+   "settled": 262,
+   "targetChanged": 1398,
+   "ultimate": 911,
+   "win": 862
+  }
+ },
+ "digest": "a5f8864b82bbd4152ceb67dfb9bc0fcbe7ffa589fcba7283f6d290fe0a37fb01"
+}

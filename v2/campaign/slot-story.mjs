@@ -1,4 +1,5 @@
 // Explicit opt-in. The host supplies the database. No access to live v21 keys.
+import {meetingSpeech} from './meeting-speech.mjs'
 import * as P from './path.mjs'
 import * as Live from '../live/combat.mjs'
 import * as Opening from './opening-rewards.mjs'
@@ -22,8 +23,8 @@ import {departure} from '../../docs/content/kitchen-story/room5.mjs'
 
 const deps={P,Live,Opening,Progress,Inbox,Room,Dashboard,Query,Sas}
 export function storySlots({BD,Session}={}){
- const channels=channels6({...deps,limits,Source,Flow,BD,Session,
-  Journal:{...Journal,answer:acknowledge}})
+ const channels=meetingSpeech(channels6({...deps,limits,Source,Flow,BD,Session,
+  Journal:{...Journal,answer:acknowledge}}),P,Flow,BD,Session)
  const entry=opening4(deps,channels),api=ledger5(deps,channels)
  const advance=(db,cmd,a)=>entry.step(db,cmd,a,a.type==='inbox'?channels.bind(cmd):undefined)
  const answer=(db,cmd,op,cursor)=>channels.interact(db,cmd,api.codecs,op,cursor)

@@ -1,0 +1,609 @@
+{
+  "reference": "a4e380060baed2c2f9fe1306241dfb81e5a72eb3",
+  "pairedCampaigns": 336,
+  "actions": 253395,
+  "diagnostic": {
+    "fights": 20,
+    "actions": 1655
+  },
+  "groups": {
+    "whole": {
+      "early": {
+        "n": 5817,
+        "boss": 20530,
+        "hero": 8645,
+        "pairs": 48,
+        "atTarget": 5281,
+        "withHero": 5385,
+        "final": 5388,
+        "voicedFinal": 4763
+      },
+      "spaced": {
+        "n": 5817,
+        "boss": 17002,
+        "hero": 5818,
+        "pairs": 23,
+        "atTarget": 4107,
+        "withHero": 4187,
+        "final": 5388,
+        "voicedFinal": 4266
+      },
+      "reserve": {
+        "n": 5817,
+        "boss": 20302,
+        "hero": 8774,
+        "pairs": 56,
+        "atTarget": 5269,
+        "withHero": 5466,
+        "final": 5388,
+        "voicedFinal": 4968
+      }
+    },
+    "short": {
+      "early": {
+        "n": 585,
+        "boss": 1417,
+        "hero": 520,
+        "pairs": 4,
+        "atTarget": 272,
+        "withHero": 445,
+        "final": 318,
+        "voicedFinal": 198
+      },
+      "spaced": {
+        "n": 585,
+        "boss": 1141,
+        "hero": 145,
+        "pairs": 1,
+        "atTarget": 0,
+        "withHero": 134,
+        "final": 318,
+        "voicedFinal": 240
+      },
+      "reserve": {
+        "n": 585,
+        "boss": 1417,
+        "hero": 518,
+        "pairs": 4,
+        "atTarget": 272,
+        "withHero": 445,
+        "final": 318,
+        "voicedFinal": 198
+      }
+    },
+    "normal": {
+      "early": {
+        "n": 4414,
+        "boss": 15855,
+        "hero": 6554,
+        "pairs": 30,
+        "atTarget": 4192,
+        "withHero": 4122,
+        "final": 4266,
+        "voicedFinal": 3958
+      },
+      "spaced": {
+        "n": 4414,
+        "boss": 12708,
+        "hero": 4257,
+        "pairs": 18,
+        "atTarget": 3296,
+        "withHero": 3250,
+        "final": 4266,
+        "voicedFinal": 3324
+      },
+      "reserve": {
+        "n": 4414,
+        "boss": 15657,
+        "hero": 6679,
+        "pairs": 35,
+        "atTarget": 4185,
+        "withHero": 4203,
+        "final": 4266,
+        "voicedFinal": 3970
+      }
+    },
+    "long": {
+      "early": {
+        "n": 818,
+        "boss": 3258,
+        "hero": 1571,
+        "pairs": 14,
+        "atTarget": 817,
+        "withHero": 818,
+        "final": 804,
+        "voicedFinal": 607
+      },
+      "spaced": {
+        "n": 818,
+        "boss": 3153,
+        "hero": 1416,
+        "pairs": 4,
+        "atTarget": 811,
+        "withHero": 803,
+        "final": 804,
+        "voicedFinal": 702
+      },
+      "reserve": {
+        "n": 818,
+        "boss": 3228,
+        "hero": 1577,
+        "pairs": 17,
+        "atTarget": 812,
+        "withHero": 818,
+        "final": 804,
+        "voicedFinal": 800
+      }
+    },
+    "extreme": {
+      "early": {
+        "n": 11,
+        "boss": 44,
+        "hero": 22,
+        "pairs": 0,
+        "atTarget": 11,
+        "withHero": 11,
+        "final": 10,
+        "voicedFinal": 7
+      },
+      "spaced": {
+        "n": 11,
+        "boss": 44,
+        "hero": 22,
+        "pairs": 0,
+        "atTarget": 11,
+        "withHero": 11,
+        "final": 10,
+        "voicedFinal": 7
+      },
+      "reserve": {
+        "n": 11,
+        "boss": 41,
+        "hero": 22,
+        "pairs": 0,
+        "atTarget": 10,
+        "withHero": 11,
+        "final": 10,
+        "voicedFinal": 9
+      }
+    },
+    "arch3": {
+      "early": {
+        "n": 426,
+        "boss": 1618,
+        "hero": 764,
+        "pairs": 6,
+        "atTarget": 419,
+        "withHero": 425,
+        "final": 426,
+        "voicedFinal": 308
+      },
+      "spaced": {
+        "n": 426,
+        "boss": 1436,
+        "hero": 533,
+        "pairs": 0,
+        "atTarget": 370,
+        "withHero": 359,
+        "final": 426,
+        "voicedFinal": 321
+      },
+      "reserve": {
+        "n": 426,
+        "boss": 1616,
+        "hero": 750,
+        "pairs": 5,
+        "atTarget": 420,
+        "withHero": 425,
+        "final": 426,
+        "voicedFinal": 425
+      }
+    }
+  },
+  "byBoss": {
+    "hydra": {
+      "n": 336,
+      "boss": 826,
+      "hero": 448,
+      "pairs": 0,
+      "atTarget": 168,
+      "withHero": 336,
+      "final": 0,
+      "voicedFinal": 0,
+      "retries": 0,
+      "wins": 336,
+      "powers": 0
+    },
+    "keeper": {
+      "n": 461,
+      "boss": 1588,
+      "hero": 694,
+      "pairs": 0,
+      "atTarget": 406,
+      "withHero": 440,
+      "final": 461,
+      "voicedFinal": 369,
+      "retries": 125,
+      "wins": 336,
+      "powers": 0
+    },
+    "inbox": {
+      "n": 430,
+      "boss": 1543,
+      "hero": 703,
+      "pairs": 0,
+      "atTarget": 402,
+      "withHero": 410,
+      "final": 430,
+      "voicedFinal": 397,
+      "retries": 94,
+      "wins": 336,
+      "powers": 0
+    },
+    "dashboard": {
+      "n": 368,
+      "boss": 1298,
+      "hero": 575,
+      "pairs": 0,
+      "atTarget": 340,
+      "withHero": 360,
+      "final": 368,
+      "voicedFinal": 317,
+      "retries": 32,
+      "wins": 336,
+      "powers": 0
+    },
+    "query": {
+      "n": 362,
+      "boss": 1248,
+      "hero": 432,
+      "pairs": 0,
+      "atTarget": 340,
+      "withHero": 311,
+      "final": 362,
+      "voicedFinal": 335,
+      "retries": 26,
+      "wins": 336,
+      "powers": 0
+    },
+    "sas": {
+      "n": 354,
+      "boss": 1218,
+      "hero": 471,
+      "pairs": 0,
+      "atTarget": 328,
+      "withHero": 329,
+      "final": 354,
+      "voicedFinal": 326,
+      "retries": 18,
+      "wins": 336,
+      "powers": 0
+    },
+    "meeting": {
+      "n": 348,
+      "boss": 1186,
+      "hero": 358,
+      "pairs": 5,
+      "atTarget": 326,
+      "withHero": 294,
+      "final": 348,
+      "voicedFinal": 324,
+      "retries": 12,
+      "wins": 336,
+      "powers": 0
+    },
+    "firewall": {
+      "n": 386,
+      "boss": 1402,
+      "hero": 528,
+      "pairs": 1,
+      "atTarget": 368,
+      "withHero": 358,
+      "final": 386,
+      "voicedFinal": 354,
+      "retries": 50,
+      "wins": 336,
+      "powers": 0
+    },
+    "auditor": {
+      "n": 404,
+      "boss": 1426,
+      "hero": 738,
+      "pairs": 0,
+      "atTarget": 371,
+      "withHero": 401,
+      "final": 404,
+      "voicedFinal": 369,
+      "retries": 68,
+      "wins": 336,
+      "powers": 89
+    },
+    "kpi": {
+      "n": 366,
+      "boss": 1383,
+      "hero": 701,
+      "pairs": 10,
+      "atTarget": 359,
+      "withHero": 360,
+      "final": 366,
+      "voicedFinal": 357,
+      "retries": 30,
+      "wins": 336,
+      "powers": 290
+    },
+    "archivist": {
+      "n": 336,
+      "boss": 1198,
+      "hero": 334,
+      "pairs": 3,
+      "atTarget": 331,
+      "withHero": 258,
+      "final": 336,
+      "voicedFinal": 330,
+      "retries": 0,
+      "wins": 336,
+      "powers": 0
+    },
+    "replica": {
+      "n": 358,
+      "boss": 1285,
+      "hero": 621,
+      "pairs": 2,
+      "atTarget": 342,
+      "withHero": 350,
+      "final": 358,
+      "voicedFinal": 334,
+      "retries": 22,
+      "wins": 336,
+      "powers": 282
+    },
+    "admin": {
+      "n": 378,
+      "boss": 1484,
+      "hero": 743,
+      "pairs": 23,
+      "atTarget": 375,
+      "withHero": 378,
+      "final": 378,
+      "voicedFinal": 371,
+      "retries": 42,
+      "wins": 336,
+      "powers": 280
+    },
+    "hallucination": {
+      "n": 411,
+      "boss": 1401,
+      "hero": 528,
+      "pairs": 5,
+      "atTarget": 369,
+      "withHero": 363,
+      "final": 411,
+      "voicedFinal": 360,
+      "retries": 75,
+      "wins": 336,
+      "powers": 0
+    },
+    "architect": {
+      "n": 519,
+      "boss": 1816,
+      "hero": 900,
+      "pairs": 7,
+      "atTarget": 444,
+      "withHero": 518,
+      "final": 426,
+      "voicedFinal": 425,
+      "retries": 183,
+      "wins": 336,
+      "powers": 0
+    }
+  },
+  "byHero": {
+    "chronos": {
+      "present": 3387,
+      "spoke": 1588,
+      "pair": 6
+    },
+    "aegis": {
+      "present": 4186,
+      "spoke": 2319,
+      "pair": 26
+    },
+    "ember": {
+      "present": 4031,
+      "spoke": 1448,
+      "pair": 18
+    },
+    "elixir": {
+      "present": 1164,
+      "spoke": 654,
+      "pair": 4
+    },
+    "oracle": {
+      "present": 688,
+      "spoke": 246,
+      "pair": 12
+    },
+    "hex": {
+      "present": 847,
+      "spoke": 559,
+      "pair": 2
+    },
+    "aurora": {
+      "present": 892,
+      "spoke": 599,
+      "pair": 20
+    },
+    "volt": {
+      "present": 606,
+      "spoke": 241,
+      "pair": 3
+    },
+    "nexus": {
+      "present": 783,
+      "spoke": 601,
+      "pair": 19
+    },
+    "nox": {
+      "present": 867,
+      "spoke": 519,
+      "pair": 2
+    }
+  },
+  "events": {
+    "open": 5040,
+    "hit": 87041,
+    "firstHit": 5572,
+    "strike": 39637,
+    "protect": 50049,
+    "ultimate": 5812,
+    "heavy": 438,
+    "cycle": 322,
+    "defeated": 5040,
+    "phase": 5890,
+    "blocked": 7210,
+    "critical": 5591,
+    "criticalHero": 7384,
+    "danger": 7384,
+    "down": 3918,
+    "alone": 1259,
+    "loss": 776,
+    "retry": 777,
+    "combo": 4985,
+    "break": 5147,
+    "narrow": 220,
+    "heal": 19721,
+    "turnaround": 1151,
+    "denied": 3185,
+    "powerUsed": 941,
+    "mechanic": 2299,
+    "secondMiss": 49,
+    "support": 811,
+    "interrupted": 157,
+    "protocolHit": 261,
+    "saved": 48,
+    "triple": 60,
+    "limit": 1
+  },
+  "long": [
+    [
+      40001,
+      "elixir",
+      false,
+      "architect",
+      2,
+      80,
+      "win",
+      72
+    ],
+    [
+      50003,
+      "elixir",
+      false,
+      "architect",
+      4,
+      120,
+      "quit",
+      3
+    ],
+    [
+      40005,
+      "nexus",
+      true,
+      "inbox",
+      2,
+      44,
+      "win",
+      25
+    ],
+    [
+      60002,
+      "aurora",
+      false,
+      "firewall",
+      2,
+      44,
+      "win",
+      18
+    ],
+    [
+      60002,
+      "volt",
+      false,
+      "firewall",
+      2,
+      47,
+      "win",
+      18
+    ],
+    [
+      60005,
+      "aurora",
+      false,
+      "kpi",
+      1,
+      43,
+      "loss",
+      6
+    ],
+    [
+      60005,
+      "aurora",
+      false,
+      "kpi",
+      2,
+      52,
+      "win",
+      8
+    ],
+    [
+      70005,
+      "nox",
+      false,
+      "architect",
+      1,
+      48,
+      "win",
+      32
+    ],
+    [
+      70002,
+      "nox",
+      true,
+      "kpi",
+      1,
+      48,
+      "loss",
+      26
+    ],
+    [
+      70003,
+      "elixir",
+      true,
+      "kpi",
+      2,
+      44,
+      "win",
+      16
+    ],
+    [
+      70003,
+      "aurora",
+      true,
+      "kpi",
+      2,
+      40,
+      "loss",
+      7
+    ],
+    [
+      50003,
+      "elixir",
+      false,
+      "architect",
+      4,
+      193,
+      "win",
+      180
+    ]
+  ]
+}

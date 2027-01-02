@@ -13,3 +13,13 @@ ON/1 v tomto bode podporuje hru po meetingDone vrátane nároku stage7. Priprave
 ## Regresie po prevzatí
 
 Na aktuálnom jadre prešlo aj 24 skúšok MP6 s predchádzajúcim KS60 a BD55. Kombináciu KS72 s MP79 a bez BD overuje samostatný check-slot-story. Test stress6 so semenom 6072027 v pamäti prešiel cez 50 porúch pri celom príkaze, 9 950 porúch pri zápise pripravených údajov a 100 konfliktných dvojíc. V každej dvojici sa potvrdila práve jedna voľba. Skúška trvalého úložiska zostáva otvorená.
+
+## B11.8g.3 · Reakcie počas porady
+
+Prevzatý celý [BD67](content/combat-dialogues/HANDOFF_6.md) na revízii 72c55b8f. Balík 7 zostáva na samostatnej vetve. [Adaptér](../v2/campaign/meeting-speech.mjs) dopĺňa MP79 iba tam, kde ešte nepripravil vlastnú reč. Štandardné `storySlots()` funguje bez BD. Na zapnutie poskytnúť moduly encounter5.mjs a session5.mjs ako BD a Session podľa [skúšky](../v2/campaign/check-slot-story.mjs). Údaje z už potvrdenej ponuky prijíma ten istý hostiteľ cez take a ack. Identitu určuje uložená kampaň a revízia, samotné semeno nestačí.
+
+Reč sa pripraví v tej istej transakcii ako denník. Hra ju smie ponúknuť len po úspešnom zápise. Pri príbehu, výučbe, obsadenom okne, siedmej záchrane a automatickom vyrovnaní odmeny ostane ticho. Potvrdenie ručnej odmeny nie je ďalší útok. Pri chýbajúcom hlasovom zázname uprostred rozbehnutého boja ostáva zachovaný denník.
+
+Prešli oba príkazy `node v2/campaign/check-slot-story.mjs` a `node v2/campaign/check-slot-story.mjs --speech`. Na Home Office, semeno 47, boli v dvoch priechodoch B07 potvrdené spolu dve ponuky. Po prehratí cez návrat do kuchynky zostal jeden nárok stage7. Overené aj prerušenie ALL-07, odmietnutý token, blokovanie hlasu pri 11a a obnova III-B. Táto trasa nepreukazuje typickú frekvenciu v hre. Prioritu má príbeh.
+
+Na overenie BD boli nanovo vytvorené vstupy vrátane 362 párov krokov B07, 300 samostatných bojov a skúšok KS a MP. Výsledkový súbor validation6.json aj prepisy sa zhodujú s odovzdaním. Testy používajú pamäťové úložisko. Skutočná databáza, obnova na telefóne a aktivácia v klientovi sú otvorené.

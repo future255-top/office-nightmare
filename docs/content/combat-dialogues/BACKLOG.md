@@ -1,0 +1,69 @@
+# Bojové dialógy · Pridelené úlohy
+
+- [x] **BD1** Osobnosti
+- [x] **BD2** Hlasy správcov
+- [x] **BD3** Hrdinovia
+- [x] **BD4** Rozhovory dvojíc
+- [x] **BD5** Príbehové výmeny
+- [x] **BD6** Architekt
+- [x] **BD7** Výber dialógov
+- [x] **BD8** Automatické overenie
+- [x] **BD9** Redakčná kontrola a odovzdanie
+- [x] **BD10** Audit stabilných replík
+- [x] **BD11** Potvrdené udalosti D5
+- [x] **BD12** Tri stratégie časovania
+- [x] **BD13** Pamäť pokusu a kampane
+- [x] **BD14** 204 kontextových replík
+- [x] **BD15** Vzťahy všetkých 45 dvojíc
+- [x] **BD16** Párový test kampaní D5 a extrémov B10
+- [x] **BD17** Bezpečné doručenie a obnova
+- [x] **BD18** Odovzdanie živých dialógov
+- [x] **BD19** Mapa správania D5
+- [x] **BD20** Predvídateľnosť útokov
+- [x] **BD21** Štyri úrovne a skryté údaje
+- [x] **BD22** Návrhy osobností
+- [x] **BD23** Pamäť posledného stretnutia
+- [x] **BD24** Rizikové bojové situácie
+- [x] **BD25** Osem štýlov a tri intenzity reakcie
+- [x] **BD26** Potvrdené mechaniky a odmenové dvojice
+- [x] **BD27** Rozostupy hlasov a ticho v dlhom súboji
+- [x] **BD28** Párované súboje na troch obťažnostiach
+- [x] **BD29** Odovzdanie auditu a integračná kontrola
+- [x] **BD30** Mapa potvrdených stavov klienta D5
+- [x] **BD31** Adaptér potvrdených krokov klienta
+- [x] **BD32** Párované súboje Hydry a Keepera
+- [x] **BD33** Časovanie podľa významu potvrdenej udalosti
+- [x] **BD34** Úsporná pamäť počutých viet
+- [x] **BD35** Reakcie desiatich hrdinov na vlastnú ulti
+- [x] **BD36** Mapa 85 receptov V3 a ich potvrdených výsledkov
+- [x] **BD37** Rozbor piatich zastavení na Inboxe
+- [x] **BD38** Férovosť 15 bossov a alternatívy pri skorom vyradení
+- [x] **BD39** Kontrola inteligencie a pamäti bossov
+- [x] **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky
+- [x] **BD41** Párovaná regresia a nezávislá vzorka klienta
+- [x] **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility
+- [x] **BD43** Potvrdené vstupy B03 až B06
+- [x] **BD44** Overený prírastok bojového denníka
+- [x] **BD45** Inbox, incident a uzatvorenie odhodenia
+- [x] **BD46** Dashboard a samostatné ciele zásahu
+- [x] **BD47** Query, vlastníci kariet a návrat HP
+- [x] **BD48** SAS a prepočet preživších záznamov
+- [x] **BD49** Štyri hlasy a šestnásť situačných reakcií
+- [x] **BD50** Identita hlasov v troch pozíciách
+- [x] **BD51** Párované meranie rozostupov a významov
+- [x] **BD52** Prednosť filmu B+, výučby a záchrany
+- [x] **BD53** Obnova a potvrdenie skutočne počutých viet
+- [x] **BD54** Nezávislá vzorka 240 bojov a štyri prepisy
+- [x] **BD55** Odovzdanie B03–B06, reprodukcia a bezpečná obnova
+- [x] **BD56** Potvrdené dvojice stavov Meeting Puppeteera
+- [x] **BD57** Predsedajúci a deväť bodov programu
+- [x] **BD58** Tichý súhlas podľa účastníkov
+- [x] **BD59** Povinná účasť a poradie pri 7a
+- [x] **BD60** Námietka, dvojice pri 7b a odložený zásah
+- [x] **BD61** Vecná a suchá odpoveď druhého rečníka
+- [x] **BD62** Rytmus a pamäť počutých viet
+- [x] **BD63** Jeden vlastník okna s KS60
+- [x] **BD64** Obnova B07 a potvrdenia MP66
+- [x] **BD65** Siedmy súboj v dvoch nezávislých kópiách
+- [x] **BD66** Kontrolná vzorka B01–B07 a meranie rytmu
+- [x] **BD67** Odovzdanie Meeting Puppeteer a spoločná regresia

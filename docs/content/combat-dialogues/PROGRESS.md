@@ -1,0 +1,69 @@
+# Bojové dialógy · Postup
+
+- **BD1** Osobnosti · 25 profilov a 25 rôznych identít.
+- **BD2** Hlasy správcov · 585 unikátnych viet a skupín ID.
+- **BD3** Hrdinovia · 270 jedinečných replík v 90 skupinách.
+- **BD4** Rozhovory dvojíc · 90 rozhovorov, 180 jedinečných replík.
+- **BD5** Príbehové výmeny · 48 výmen a 96 rôznych replík.
+- **BD6** Architekt · 58 osobitných replík navyše, z toho desať viazaných na zdroj pomoci.
+- **BD7** Výber dialógov · 3/3 skúšky výberu, tutoriálu a obnovy.
+- **BD8** Automatické overenie · 14/14 testov, 3 600 syntetických priebehov.
+- **BD9** Redakčná kontrola a odovzdanie · 16/16 testov, 3 600 syntetických priebehov, 1 189 rôznych replík a 45 dvojíc zhodných s KOMBA.md.
+- **BD10** Audit stabilných replík · 18 testov prešlo.
+- **BD11** Potvrdené udalosti D5 · 20 testov prešlo.
+- **BD12** Tri stratégie časovania · 22 testov prešlo.
+- **BD13** Pamäť pokusu a kampane · 24 testov prešlo.
+- **BD14** 204 kontextových replík · 25 testov prešlo.
+- **BD15** Vzťahy všetkých 45 dvojíc · 26 testov prešlo.
+- **BD16** Párový test kampaní D5 a extrémov B10 · 27 testov prešlo.
+- **BD17** Bezpečné doručenie a obnova · 34 testov prešlo.
+- **BD18** Odovzdanie živých dialógov · 34 testov prešlo.
+- **BD19** Mapa správania D5 · 35 úspešných testov.
+- **BD20** Predvídateľnosť útokov · 2 úspešných testov.
+- **BD21** Štyri úrovne a skryté údaje · 2 úspešných testov.
+- **BD22** Návrhy osobností · 2 úspešných testov.
+- **BD23** Pamäť posledného stretnutia · 3 úspešných testov.
+- **BD24** Rizikové bojové situácie · 2 úspešných testov.
+- **BD25** Osem štýlov a tri intenzity reakcie · 2 úspešných testov.
+- **BD26** Potvrdené mechaniky a odmenové dvojice · 22 úspešných testov.
+- **BD27** Rozostupy hlasov a ticho v dlhom súboji · 16 úspešných testov.
+- **BD28** Párované súboje na troch obťažnostiach · 5 úspešných testov.
+- **BD29** Odovzdanie auditu a integračná kontrola · 51 úspešných testov.
+- **BD30** Mapa potvrdených stavov klienta D5 · 13 úspešných testov.
+- **BD31** Adaptér potvrdených krokov klienta · 14 úspešných testov.
+- **BD32** Párované súboje Hydry a Keepera · 4 úspešných testov.
+- **BD33** Časovanie podľa významu potvrdenej udalosti · 10 úspešných testov.
+- **BD34** Úsporná pamäť počutých viet · 5 úspešných testov.
+- **BD35** Reakcie desiatich hrdinov na vlastnú ulti · 28 úspešných testov.
+- **BD36** Mapa 85 receptov V3 a ich potvrdených výsledkov · 10 úspešných testov.
+- **BD37** Rozbor piatich zastavení na Inboxe · 3 úspešných testov.
+- **BD38** Férovosť 15 bossov a alternatívy pri skorom vyradení · 4 úspešných testov.
+- **BD39** Kontrola inteligencie a pamäti bossov · 6 úspešných testov.
+- **BD40** Prerušenia, viacnásobné udalosti a extrémne dĺžky · 13 úspešných testov.
+- **BD41** Párovaná regresia a nezávislá vzorka klienta · 72 úspešných testov.
+- **BD42** Odovzdanie adaptéra, regresie a kontroly kompatibility · 72 úspešných testov.
+- **BD43** Potvrdené vstupy B03 až B06 · 3 úspešné testy.
+- **BD44** Overený prírastok bojového denníka · 5 úspešných testov.
+- **BD45** Inbox, incident a uzatvorenie odhodenia · 5 úspešných testov.
+- **BD46** Dashboard a samostatné ciele zásahu · 4 úspešné testy.
+- **BD47** Query, vlastníci kariet a návrat HP · 4 úspešné testy.
+- **BD48** SAS a prepočet preživších záznamov · 4 úspešné testy.
+- **BD49** Štyri hlasy a šestnásť situačných reakcií · 74 úspešných testov.
+- **BD50** Identita hlasov v troch pozíciách · 4 úspešné testy.
+- **BD51** Párované meranie rozostupov a významov · 3 úspešné testy.
+- **BD52** Prednosť filmu B+, výučby a záchrany · 4 úspešné testy.
+- **BD53** Obnova a potvrdenie skutočne počutých viet · 10 úspešných testov.
+- **BD54** Nezávislá vzorka 240 bojov a štyri prepisy · 4 úspešné testy.
+- **BD55** Odovzdanie B03–B06, reprodukcia a bezpečná obnova · 106 úspešných testov.
+- **BD56** Potvrdené dvojice stavov Meeting Puppeteera · 2 / 2 OK.
+- **BD57** Predsedajúci a deväť bodov programu · 3 / 3 OK.
+- **BD58** Tichý súhlas podľa účastníkov · 4 / 4 OK.
+- **BD59** Povinná účasť a poradie pri 7a · 4 / 4 OK.
+- **BD60** Námietka, dvojice pri 7b a odložený zásah · 5 / 5 OK.
+- **BD61** Vecná a suchá odpoveď druhého rečníka · 5 / 5 OK.
+- **BD62** Rytmus a pamäť počutých viet · 5 / 5 OK.
+- **BD63** Jeden vlastník okna s KS60 · 6 / 6 OK.
+- **BD64** Obnova B07 a potvrdenia MP66 · 6 / 6 OK.
+- **BD65** Siedmy súboj v dvoch nezávislých kópiách · 7 / 7 OK.
+- **BD66** Kontrolná vzorka B01–B07 a meranie rytmu · 5 / 5 OK.
+- **BD67** Odovzdanie Meeting Puppeteer a spoločná regresia · 136 / 136 OK.

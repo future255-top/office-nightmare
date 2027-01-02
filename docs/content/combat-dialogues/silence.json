@@ -1,0 +1,902 @@
+{
+ "campaigns": 336,
+ "steps": 253395,
+ "all": {
+  "bd18": {
+   "n": 5817,
+   "boss": 20302,
+   "hero": 8774,
+   "target": 5269,
+   "pair": 56,
+   "meanGap": 2.050541516245487,
+   "p95": 6,
+   "max": 114,
+   "meanTail": 1.4106927969743854
+  },
+  "reserve": {
+   "n": 5817,
+   "boss": 20831,
+   "hero": 8268,
+   "target": 5519,
+   "pair": 49,
+   "meanGap": 2.042805569881382,
+   "p95": 6,
+   "max": 114,
+   "meanTail": 1.481175863847344
+  },
+  "interval": {
+   "n": 5817,
+   "boss": 20804,
+   "hero": 8294,
+   "target": 5515,
+   "pair": 71,
+   "meanGap": 1.974041602200447,
+   "p95": 6,
+   "max": 114,
+   "meanTail": 1.2241705346398488
+  },
+  "health": {
+   "n": 5817,
+   "boss": 20704,
+   "hero": 8409,
+   "target": 5515,
+   "pair": 120,
+   "meanGap": 2.006532576929689,
+   "p95": 6,
+   "max": 110,
+   "meanTail": 1.1201650335224342
+  },
+  "adaptive": {
+   "n": 5817,
+   "boss": 20698,
+   "hero": 8408,
+   "target": 5517,
+   "pair": 82,
+   "meanGap": 1.987794395736634,
+   "p95": 6,
+   "max": 69,
+   "meanTail": 1.0967852845109163
+  }
+ },
+ "normal": {
+  "bd18": {
+   "n": 4414,
+   "boss": 15657,
+   "hero": 6679,
+   "target": 4185,
+   "pair": 35,
+   "meanGap": 1.3588581785228817,
+   "p95": 3,
+   "max": 5,
+   "meanTail": 0.7038966923425465
+  },
+  "reserve": {
+   "n": 4414,
+   "boss": 16006,
+   "hero": 6344,
+   "target": 4278,
+   "pair": 31,
+   "meanGap": 1.3226098776619846,
+   "p95": 3,
+   "max": 5,
+   "meanTail": 0.7360670593565927
+  },
+  "interval": {
+   "n": 4414,
+   "boss": 15994,
+   "hero": 6372,
+   "target": 4276,
+   "pair": 47,
+   "meanGap": 1.3588581785228817,
+   "p95": 2,
+   "max": 5,
+   "meanTail": 0.6570004531037608
+  },
+  "health": {
+   "n": 4414,
+   "boss": 15915,
+   "hero": 6480,
+   "target": 4277,
+   "pair": 86,
+   "meanGap": 1.336202990484821,
+   "p95": 3,
+   "max": 6,
+   "meanTail": 0.6622111463525148
+  },
+  "adaptive": {
+   "n": 4414,
+   "boss": 15908,
+   "hero": 6482,
+   "target": 4277,
+   "pair": 61,
+   "meanGap": 1.3375623017671048,
+   "p95": 3,
+   "max": 6,
+   "meanTail": 0.658586316266425
+  }
+ },
+ "short": {
+  "bd18": {
+   "n": 585,
+   "boss": 1417,
+   "hero": 518,
+   "target": 272,
+   "pair": 4,
+   "meanGap": 1.0256410256410255,
+   "p95": 1,
+   "max": 2,
+   "meanTail": 0.7863247863247863
+  },
+  "reserve": {
+   "n": 585,
+   "boss": 1588,
+   "hero": 349,
+   "target": 428,
+   "pair": 4,
+   "meanGap": 1.0256410256410255,
+   "p95": 1,
+   "max": 2,
+   "meanTail": 0.7863247863247863
+  },
+  "interval": {
+   "n": 585,
+   "boss": 1586,
+   "hero": 350,
+   "target": 426,
+   "pair": 6,
+   "meanGap": 1.0256410256410255,
+   "p95": 1,
+   "max": 2,
+   "meanTail": 0.7863247863247863
+  },
+  "health": {
+   "n": 585,
+   "boss": 1585,
+   "hero": 351,
+   "target": 425,
+   "pair": 7,
+   "meanGap": 1.0256410256410255,
+   "p95": 1,
+   "max": 2,
+   "meanTail": 0.7863247863247863
+  },
+  "adaptive": {
+   "n": 585,
+   "boss": 1586,
+   "hero": 350,
+   "target": 426,
+   "pair": 6,
+   "meanGap": 1.0256410256410255,
+   "p95": 1,
+   "max": 2,
+   "meanTail": 0.7863247863247863
+  }
+ },
+ "long": {
+  "bd18": {
+   "n": 818,
+   "boss": 3228,
+   "hero": 1577,
+   "target": 812,
+   "pair": 17,
+   "meanGap": 6.515892420537897,
+   "p95": 15,
+   "max": 114,
+   "meanTail": 5.6711491442542785
+  },
+  "reserve": {
+   "n": 818,
+   "boss": 3237,
+   "hero": 1575,
+   "target": 813,
+   "pair": 14,
+   "meanGap": 6.656479217603912,
+   "p95": 16,
+   "max": 114,
+   "meanTail": 5.99877750611247
+  },
+  "interval": {
+   "n": 818,
+   "boss": 3224,
+   "hero": 1572,
+   "target": 813,
+   "pair": 18,
+   "meanGap": 5.971882640586797,
+   "p95": 14,
+   "max": 114,
+   "meanTail": 4.597799511002445
+  },
+  "health": {
+   "n": 818,
+   "boss": 3204,
+   "hero": 1578,
+   "target": 813,
+   "pair": 27,
+   "meanGap": 6.32518337408313,
+   "p95": 15,
+   "max": 110,
+   "meanTail": 3.8300733496332517
+  },
+  "adaptive": {
+   "n": 818,
+   "boss": 3204,
+   "hero": 1576,
+   "target": 814,
+   "pair": 15,
+   "meanGap": 6.184596577017115,
+   "p95": 15,
+   "max": 69,
+   "meanTail": 3.6833740831295843
+  }
+ },
+ "extreme": {
+  "bd18": {
+   "n": 11,
+   "boss": 41,
+   "hero": 22,
+   "target": 10,
+   "pair": 0,
+   "meanGap": 37.45454545454545,
+   "p95": 114,
+   "max": 114,
+   "meanTail": 33.81818181818182
+  },
+  "reserve": {
+   "n": 11,
+   "boss": 41,
+   "hero": 22,
+   "target": 10,
+   "pair": 0,
+   "meanGap": 37.45454545454545,
+   "p95": 114,
+   "max": 114,
+   "meanTail": 33.81818181818182
+  },
+  "interval": {
+   "n": 11,
+   "boss": 41,
+   "hero": 22,
+   "target": 10,
+   "pair": 0,
+   "meanGap": 36.90909090909091,
+   "p95": 114,
+   "max": 114,
+   "meanTail": 30.90909090909091
+  },
+  "health": {
+   "n": 11,
+   "boss": 40,
+   "hero": 22,
+   "target": 10,
+   "pair": 0,
+   "meanGap": 35.45454545454545,
+   "p95": 110,
+   "max": 110,
+   "meanTail": 27.636363636363637
+  },
+  "adaptive": {
+   "n": 11,
+   "boss": 41,
+   "hero": 21,
+   "target": 11,
+   "pair": 0,
+   "meanGap": 30.90909090909091,
+   "p95": 69,
+   "max": 69,
+   "meanTail": 19.727272727272727
+  }
+ },
+ "rewards": {
+  "58": 2,
+  "59": 4,
+  "60": 168,
+  "61": 292,
+  "62": 167,
+  "63": 29,
+  "64": 176,
+  "65": 2,
+  "66": 209,
+  "67": 83,
+  "71": 1,
+  "73": 3,
+  "74": 3,
+  "75": 5,
+  "76": 1,
+  "78": 70,
+  "79": 81,
+  "80": 3,
+  "81": 1,
+  "82": 9,
+  "83": 8,
+  "84": 20,
+  "85": 28
+ },
+ "mechanics": {
+  "spam/mechanic": 1739,
+  "lock/denied": 1607,
+  "lock/mechanic": 1457,
+  "prediction/mechanic": 1338,
+  "seal/denied": 1129,
+  "goal/denied": 1059,
+  "finding/denied": 1029,
+  "goal/mechanic": 961,
+  "overtime/mechanic": 845,
+  "illusion/denied": 829,
+  "silence/denied": 814,
+  "protocol/denied": 712,
+  "rollback/denied": 451,
+  "records/mechanic": 423,
+  "protocol/mechanic": 374,
+  "refresh/denied": 353,
+  "rollback/mechanic": 305,
+  "illusion/mechanic": 294,
+  "prediction/denied": 276,
+  "dataProtection/mechanic": 266,
+  "refresh/mechanic": 199,
+  "copy/mechanic": 157,
+  "dataProtection/denied": 154,
+  "seal/mechanic": 115,
+  "copy/denied": 113,
+  "finding/mechanic": 59,
+  "silence/mechanic": 4
+ },
+ "extras": {
+  "alone": 1259,
+  "secondMiss": 49,
+  "support": 811
+ },
+ "details": [
+  {
+   "id": "40001/elixir/false/15/1",
+   "turns": 80,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 72,
+     "gap": 48,
+     "tail": 8
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 72,
+     "gap": 48,
+     "tail": 8
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 72,
+     "gap": 48,
+     "tail": 8
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 72,
+     "gap": 44,
+     "tail": 8
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 72,
+     "gap": 40,
+     "tail": 8
+    }
+   }
+  },
+  {
+   "id": "50003/elixir/false/15/3",
+   "turns": 120,
+   "results": {
+    "bd18": {
+     "boss": 2,
+     "hero": 2,
+     "pair": 0,
+     "last": 6,
+     "gap": 114,
+     "tail": 114
+    },
+    "reserve": {
+     "boss": 2,
+     "hero": 2,
+     "pair": 0,
+     "last": 6,
+     "gap": 114,
+     "tail": 114
+    },
+    "interval": {
+     "boss": 2,
+     "hero": 2,
+     "pair": 0,
+     "last": 6,
+     "gap": 114,
+     "tail": 114
+    },
+    "health": {
+     "boss": 2,
+     "hero": 2,
+     "pair": 0,
+     "last": 10,
+     "gap": 110,
+     "tail": 110
+    },
+    "adaptive": {
+     "boss": 3,
+     "hero": 1,
+     "pair": 0,
+     "last": 97,
+     "gap": 69,
+     "tail": 23
+    }
+   }
+  },
+  {
+   "id": "40005/nexus/true/3/1",
+   "turns": 44,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 25,
+     "gap": 19,
+     "tail": 19
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 25,
+     "gap": 19,
+     "tail": 19
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 25,
+     "gap": 19,
+     "tail": 19
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 37,
+     "gap": 15,
+     "tail": 7
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 37,
+     "gap": 11,
+     "tail": 7
+    }
+   }
+  },
+  {
+   "id": "60002/aurora/false/8/1",
+   "turns": 44,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 18,
+     "gap": 26,
+     "tail": 26
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 18,
+     "gap": 26,
+     "tail": 26
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 18,
+     "gap": 26,
+     "tail": 26
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 33,
+     "gap": 15,
+     "tail": 11
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 33,
+     "gap": 14,
+     "tail": 11
+    }
+   }
+  },
+  {
+   "id": "60002/volt/false/8/1",
+   "turns": 47,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 18,
+     "gap": 29,
+     "tail": 29
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 18,
+     "gap": 29,
+     "tail": 29
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 18,
+     "gap": 29,
+     "tail": 29
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 39,
+     "gap": 20,
+     "tail": 8
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 39,
+     "gap": 20,
+     "tail": 8
+    }
+   }
+  },
+  {
+   "id": "60005/aurora/false/10/0",
+   "turns": 43,
+   "results": {
+    "bd18": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 8,
+     "gap": 35,
+     "tail": 35
+    },
+    "reserve": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 8,
+     "gap": 35,
+     "tail": 35
+    },
+    "interval": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 9,
+     "gap": 34,
+     "tail": 34
+    },
+    "health": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 8,
+     "gap": 35,
+     "tail": 35
+    },
+    "adaptive": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 8,
+     "gap": 35,
+     "tail": 35
+    }
+   }
+  },
+  {
+   "id": "60005/aurora/false/10/1",
+   "turns": 52,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 10,
+     "gap": 42,
+     "tail": 42
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 10,
+     "gap": 42,
+     "tail": 42
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 11,
+     "gap": 41,
+     "tail": 41
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 10,
+     "gap": 42,
+     "tail": 42
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 10,
+     "gap": 42,
+     "tail": 42
+    }
+   }
+  },
+  {
+   "id": "70005/nox/false/15/0",
+   "turns": 48,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 32,
+     "gap": 16,
+     "tail": 16
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 32,
+     "gap": 16,
+     "tail": 16
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 32,
+     "gap": 16,
+     "tail": 16
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 32,
+     "gap": 16,
+     "tail": 16
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 32,
+     "gap": 16,
+     "tail": 16
+    }
+   }
+  },
+  {
+   "id": "70002/nox/true/10/0",
+   "turns": 48,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 26,
+     "gap": 22,
+     "tail": 22
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 26,
+     "gap": 22,
+     "tail": 22
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 26,
+     "gap": 22,
+     "tail": 22
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 42,
+     "gap": 32,
+     "tail": 6
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 42,
+     "gap": 32,
+     "tail": 6
+    }
+   }
+  },
+  {
+   "id": "70003/elixir/true/10/1",
+   "turns": 44,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 16,
+     "gap": 28,
+     "tail": 28
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 16,
+     "gap": 28,
+     "tail": 28
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 16,
+     "gap": 28,
+     "tail": 28
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 16,
+     "gap": 28,
+     "tail": 28
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 16,
+     "gap": 28,
+     "tail": 28
+    }
+   }
+  },
+  {
+   "id": "70003/aurora/true/10/1",
+   "turns": 40,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 7,
+     "gap": 33,
+     "tail": 33
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 7,
+     "gap": 33,
+     "tail": 33
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 37,
+     "gap": 29,
+     "tail": 3
+    },
+    "health": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 7,
+     "gap": 33,
+     "tail": 33
+    },
+    "adaptive": {
+     "boss": 3,
+     "hero": 2,
+     "pair": 0,
+     "last": 7,
+     "gap": 33,
+     "tail": 33
+    }
+   }
+  },
+  {
+   "id": "50003/elixir/false/15/3",
+   "turns": 193,
+   "results": {
+    "bd18": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 180,
+     "gap": 159,
+     "tail": 13
+    },
+    "reserve": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 180,
+     "gap": 159,
+     "tail": 13
+    },
+    "interval": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 180,
+     "gap": 159,
+     "tail": 13
+    },
+    "health": {
+     "boss": 4,
+     "hero": 2,
+     "pair": 0,
+     "last": 180,
+     "gap": 155,
+     "tail": 13
+    },
+    "adaptive": {
+     "boss": 4,
+     "hero": 1,
+     "pair": 0,
+     "last": 180,
+     "gap": 82,
+     "tail": 13
+    }
+   }
+  }
+ ]
+}

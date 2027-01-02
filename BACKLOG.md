@@ -457,6 +457,7 @@ V B8.5 zostáva posúdiť, či pred potvrdením ukázať stratenú odmenu, ako v
 - [x] **B11.8f** Návrat do prvej kuchynky v jadre kampane po upozornení a potvrdení, zachovanie objavov a najnižšej obťažnosti.
 - [x] **B11.8g.1** [KS72 a MP79 po siedmu výhru](docs/B11_SLOT_STORY.md) vrátane obnovenia rozhovoru.
 - [ ] **B11.8g.2** Rozšíriť správu troch slotov o Firewall a ďalšie boje, zachovať históriu nárokov a podporu starších pozícií.
+- [x] **B11.8g.3** [BD67, KS72 a MP79](docs/B11_SLOT_STORY.md) spolu v pamäťovej skúške po siedmu výhru.
 - [ ] **B11.8g** Prepojiť návrat so správou troch kampaní po rozšírení podpory MP52, vrátane nárokov, času, frontu udalostí a skúšky v prehliadači.
 [Prvý ťah piateho bossa](docs/B11_QUERY.md) · 105 vstupov, 35 porovnaní rozdaní s modelom a 512 predpovedí obmeny a cieľov. Prešlo 20 testov aj kontrola závislostí na troch zmluvách. Záloha `backup/v2-before-b119a-4b0aa6ce`.
 

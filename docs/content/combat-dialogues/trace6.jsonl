@@ -1,0 +1,138 @@
+{"caseId":"inbox-open","seed":47,"difficulty":"Home Office","slot":null,"phase":"inboxOpening","attempt":0,"step":1,"committed":true,"owner":"KS","result":"05a","campaign":1,"revision":61}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Home Office","slot":null,"phase":"free3","attempt":0,"step":1,"committed":true,"owner":"KS","result":"offered","campaign":1,"revision":86}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Home Office","slot":null,"phase":"free3","attempt":0,"step":2,"committed":true,"owner":"KS","result":"resumed:1","campaign":1,"revision":86}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Home Office","slot":null,"phase":"free3","attempt":0,"step":3,"committed":false,"owner":"KS","result":"late","campaign":1,"revision":86}
+{"caseId":"fork-free6","seed":47,"difficulty":"Home Office","slot":null,"phase":"free6","attempt":null,"step":1,"committed":false,"owner":"KS","result":"cancel","campaign":1,"revision":197}
+{"caseId":"fork-free6","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":2,"committed":true,"owner":"KS","result":"room2","campaign":1,"revision":198}
+{"caseId":"fork-free6","seed":47,"difficulty":"Home Office","slot":null,"phase":"room","attempt":null,"step":3,"committed":true,"owner":"KS","result":"return","campaign":1,"revision":198}
+{"caseId":"inbox-open","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"inboxOpening","attempt":0,"step":1,"committed":true,"owner":"KS","result":"05a","campaign":1,"revision":79}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free3","attempt":0,"step":1,"committed":true,"owner":"KS","result":"offered","campaign":1,"revision":116}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free3","attempt":0,"step":2,"committed":true,"owner":"KS","result":"resumed:1","campaign":1,"revision":116}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free3","attempt":0,"step":3,"committed":false,"owner":"KS","result":"late","campaign":1,"revision":116}
+{"caseId":"fork-free6","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free6","attempt":null,"step":1,"committed":false,"owner":"KS","result":"cancel","campaign":1,"revision":263}
+{"caseId":"fork-free6","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":2,"committed":true,"owner":"KS","result":"room2","campaign":1,"revision":264}
+{"caseId":"fork-free6","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room","attempt":null,"step":3,"committed":true,"owner":"KS","result":"return","campaign":1,"revision":264}
+{"caseId":"inbox-open","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"inboxOpening","attempt":0,"step":1,"committed":true,"owner":"KS","result":"05a","campaign":1,"revision":79}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free3","attempt":0,"step":1,"committed":true,"owner":"KS","result":"offered","campaign":1,"revision":108}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free3","attempt":0,"step":2,"committed":true,"owner":"KS","result":"resumed:1","campaign":1,"revision":108}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free3","attempt":0,"step":3,"committed":false,"owner":"KS","result":"late","campaign":1,"revision":108}
+{"caseId":"fork-free6","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free6","attempt":null,"step":1,"committed":false,"owner":"KS","result":"cancel","campaign":1,"revision":252}
+{"caseId":"fork-free6","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":2,"committed":true,"owner":"KS","result":"room2","campaign":1,"revision":253}
+{"caseId":"fork-free6","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room","attempt":null,"step":3,"committed":true,"owner":"KS","result":"return","campaign":1,"revision":253}
+{"caseId":"inbox-open","seed":47,"difficulty":"Home Office","slot":1,"phase":"inboxOpening","attempt":0,"step":1,"committed":true,"owner":"MP","result":"reloaded","campaign":"trial","revision":57,"eventId":"a56"}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Home Office","slot":1,"phase":"free3","attempt":0,"step":1,"committed":true,"owner":"MP","result":"checkpoint only","campaign":"trial","revision":83,"eventId":"m81"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Home Office","slot":1,"phase":"free6","attempt":0,"step":1,"committed":true,"owner":"MP","result":"snapshot","campaign":"trial","revision":198,"eventId":"m196"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Home Office","slot":1,"phase":"room","attempt":null,"step":2,"committed":true,"owner":"MP","result":"return","campaign":"trial","revision":199,"eventId":"m198"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Home Office","slot":1,"phase":"room2","attempt":null,"step":3,"committed":true,"owner":"MP","result":"enter on copy","campaign":"trial","revision":200,"eventId":"m198"}
+{"caseId":"inbox-open","seed":47,"difficulty":"Pracovný deň","slot":1,"phase":"inboxOpening","attempt":0,"step":1,"committed":true,"owner":"MP","result":"reloaded","campaign":"trial","revision":75,"eventId":"a74"}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Pracovný deň","slot":1,"phase":"free3","attempt":0,"step":1,"committed":true,"owner":"MP","result":"checkpoint only","campaign":"trial","revision":113,"eventId":"m111"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Pracovný deň","slot":1,"phase":"free6","attempt":0,"step":1,"committed":true,"owner":"MP","result":"snapshot","campaign":"trial","revision":264,"eventId":"m262"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Pracovný deň","slot":1,"phase":"room","attempt":null,"step":2,"committed":true,"owner":"MP","result":"return","campaign":"trial","revision":265,"eventId":"m264"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Pracovný deň","slot":1,"phase":"room2","attempt":null,"step":3,"committed":true,"owner":"MP","result":"enter on copy","campaign":"trial","revision":266,"eventId":"m264"}
+{"caseId":"inbox-open","seed":47,"difficulty":"Nadčasy","slot":1,"phase":"inboxOpening","attempt":0,"step":1,"committed":true,"owner":"MP","result":"reloaded","campaign":"trial","revision":75,"eventId":"a74"}
+{"caseId":"pause-05b-K2","seed":47,"difficulty":"Nadčasy","slot":1,"phase":"free3","attempt":0,"step":1,"committed":true,"owner":"MP","result":"checkpoint only","campaign":"trial","revision":105,"eventId":"m103"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Nadčasy","slot":1,"phase":"free6","attempt":0,"step":1,"committed":true,"owner":"MP","result":"snapshot","campaign":"trial","revision":253,"eventId":"m251"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Nadčasy","slot":1,"phase":"room","attempt":null,"step":2,"committed":true,"owner":"MP","result":"return","campaign":"trial","revision":254,"eventId":"m253"}
+{"caseId":"fork-free6","seed":47,"difficulty":"Nadčasy","slot":1,"phase":"room2","attempt":null,"step":3,"committed":true,"owner":"MP","result":"enter on copy","campaign":"trial","revision":255,"eventId":"m253"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":1,"committed":true,"owner":"BD","result":"team","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingOpening","attempt":0,"step":2,"committed":true,"owner":"BD","result":"primary start","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":3,"committed":true,"owner":"BD","result":"primary move","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":42,"committed":false,"owner":"BD","result":"write failed","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"free7","attempt":0,"step":43,"committed":true,"owner":"BD","result":"primary win","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":44,"committed":true,"owner":"BD","result":"copy II","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":45,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":46,"committed":true,"owner":"BD","result":"copy IIIA","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":47,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":48,"committed":true,"owner":"BD","result":"copy IIIB","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":49,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"free7","attempt":0,"step":1,"committed":false,"owner":"BD","result":"cancel","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":2,"committed":true,"owner":"BD","result":"from free7","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":3,"committed":false,"owner":"BD","result":"stale","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":4,"committed":false,"owner":"BD","result":"cancel","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":5,"committed":true,"owner":"BD","result":"from meetingDone","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":6,"committed":false,"owner":"BD","result":"stale","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":7,"committed":true,"owner":"BD","result":"contract","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingOpening","attempt":0,"step":8,"committed":true,"owner":"BD","result":"contract start","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":9,"committed":true,"owner":"BD","result":"contract move","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingOpening","attempt":0,"step":1,"committed":true,"owner":"BD","result":"loss start","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":2,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":6,"committed":true,"owner":"BD","result":"loss loss","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":1,"step":7,"committed":true,"owner":"BD","result":"loss retry","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":1,"step":8,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingOpening","attempt":0,"step":1,"committed":true,"owner":"BD","result":"restore start","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":2,"committed":true,"owner":"BD","result":"restore move","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingDone","attempt":0,"step":41,"committed":true,"owner":"BD","result":"restore win","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":42,"committed":true,"owner":"BD","result":"team","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingOpening","attempt":0,"step":43,"committed":true,"owner":"BD","result":"different start","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":44,"committed":true,"owner":"BD","result":"different move","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Home Office","slot":null,"phase":"free7","attempt":0,"step":68,"committed":true,"owner":"BD","result":"different win","campaign":1,"origin":"Home Office"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":1,"committed":true,"owner":"BD","result":"team","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingOpening","attempt":0,"step":2,"committed":true,"owner":"BD","result":"primary start","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":3,"committed":true,"owner":"BD","result":"primary move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":43,"committed":false,"owner":"BD","result":"write failed","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free7","attempt":0,"step":44,"committed":true,"owner":"BD","result":"primary win","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":45,"committed":true,"owner":"BD","result":"copy II","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":46,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":47,"committed":true,"owner":"BD","result":"copy IIIA","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":48,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":49,"committed":true,"owner":"BD","result":"copy IIIB","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":50,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free7","attempt":0,"step":1,"committed":false,"owner":"BD","result":"cancel","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":2,"committed":true,"owner":"BD","result":"from free7","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":3,"committed":false,"owner":"BD","result":"stale","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":4,"committed":false,"owner":"BD","result":"cancel","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":5,"committed":true,"owner":"BD","result":"from meetingDone","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":6,"committed":false,"owner":"BD","result":"stale","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":7,"committed":true,"owner":"BD","result":"contract","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingOpening","attempt":0,"step":8,"committed":true,"owner":"BD","result":"contract start","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":9,"committed":true,"owner":"BD","result":"contract move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingOpening","attempt":0,"step":1,"committed":true,"owner":"BD","result":"loss start","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":2,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":6,"committed":true,"owner":"BD","result":"loss loss","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":1,"step":7,"committed":true,"owner":"BD","result":"loss retry","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":1,"step":8,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":1,"step":11,"committed":true,"owner":"BD","result":"loss loss","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":2,"step":12,"committed":true,"owner":"BD","result":"loss retry","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":2,"step":13,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":2,"step":18,"committed":true,"owner":"BD","result":"loss loss","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":3,"step":19,"committed":true,"owner":"BD","result":"loss retry","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":3,"step":20,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingOpening","attempt":0,"step":1,"committed":true,"owner":"BD","result":"restore start","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":2,"committed":true,"owner":"BD","result":"restore move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingDone","attempt":0,"step":42,"committed":true,"owner":"BD","result":"restore win","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"room2","attempt":null,"step":43,"committed":true,"owner":"BD","result":"team","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meetingOpening","attempt":0,"step":44,"committed":true,"owner":"BD","result":"different start","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"meeting","attempt":0,"step":45,"committed":true,"owner":"BD","result":"different move","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Pracovný deň","slot":null,"phase":"free7","attempt":0,"step":72,"committed":true,"owner":"BD","result":"different win","campaign":1,"origin":"Pracovný deň"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":1,"committed":true,"owner":"BD","result":"team","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingOpening","attempt":0,"step":2,"committed":true,"owner":"BD","result":"primary start","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":3,"committed":true,"owner":"BD","result":"primary move","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":34,"committed":false,"owner":"BD","result":"write failed","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free7","attempt":0,"step":35,"committed":true,"owner":"BD","result":"primary win","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":36,"committed":true,"owner":"BD","result":"copy II","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":37,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":38,"committed":true,"owner":"BD","result":"copy IIIA","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":39,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":40,"committed":true,"owner":"BD","result":"copy IIIB","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-win","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":41,"committed":false,"owner":"BD","result":"duplicate rejected","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free7","attempt":0,"step":1,"committed":false,"owner":"BD","result":"cancel","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":2,"committed":true,"owner":"BD","result":"from free7","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":3,"committed":false,"owner":"BD","result":"stale","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":4,"committed":false,"owner":"BD","result":"cancel","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":5,"committed":true,"owner":"BD","result":"from meetingDone","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":6,"committed":false,"owner":"BD","result":"stale","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"room2","attempt":null,"step":7,"committed":true,"owner":"BD","result":"contract","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"meetingOpening","attempt":0,"step":8,"committed":true,"owner":"BD","result":"contract start","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-return","seed":47,"difficulty":"Home Office","slot":null,"phase":"meeting","attempt":0,"step":9,"committed":true,"owner":"BD","result":"contract move","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingOpening","attempt":0,"step":1,"committed":true,"owner":"BD","result":"loss start","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":2,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":5,"committed":true,"owner":"BD","result":"loss loss","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":1,"step":6,"committed":true,"owner":"BD","result":"loss retry","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-retry","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":1,"step":7,"committed":true,"owner":"BD","result":"loss move","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingOpening","attempt":0,"step":1,"committed":true,"owner":"BD","result":"restore start","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":2,"committed":true,"owner":"BD","result":"restore move","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingDone","attempt":0,"step":33,"committed":true,"owner":"BD","result":"restore win","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"room2","attempt":null,"step":34,"committed":true,"owner":"BD","result":"team","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meetingOpening","attempt":0,"step":35,"committed":true,"owner":"BD","result":"different start","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"meeting","attempt":0,"step":36,"committed":true,"owner":"BD","result":"different move","campaign":1,"origin":"Nadčasy"}
+{"caseId":"b07-rewin","seed":47,"difficulty":"Nadčasy","slot":null,"phase":"free7","attempt":0,"step":68,"committed":true,"owner":"BD","result":"different win","campaign":1,"origin":"Nadčasy"}

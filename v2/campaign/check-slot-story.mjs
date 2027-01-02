@@ -14,7 +14,12 @@ import {meetingLines} from './meeting-lines.mjs'
 import * as P from './path.mjs'
 
 const run='story7',slot=2,cmd=({revision:r})=>({run,slot,id:'c'+r,time:r,expected:r,confirmed:true})
-let api=storySlots(),db=memory(install(empty(),slot,api.create(run,{difficulty:'Home Office',first:'Elixir',seed:47}),api.codecs))
+const speech=process.argv.includes('--speech')
+const modules=speech?{
+ BD:await import('../../docs/content/combat-dialogues/encounter5.mjs'),
+ Session:await import('../../docs/content/combat-dialogues/session5.mjs')
+}:{}
+let api=storySlots(modules),db=memory(install(empty(),slot,api.create(run,{difficulty:'Home Office',first:'Elixir',seed:47}),api.codecs))
 const state=r=>r.slots[slot-1].current
 const game=async()=>api.restore(state(await db.read()))
 const view=async()=>api.inspect(await db.read(),slot)
@@ -71,7 +76,36 @@ const {team,line}=meetingLines[0]
 if(P.kitchenState(await game()).team.join()!==team.join())await step('commitKitchen',['team',team,{}])
 await step('confirmMeeting')
 assert.equal((await view()).cursor.id,'11a')
-for(const m of line)await step('commitMeeting',m)
+let heard=0
+async function meetingStep(m){
+ await step('commitMeeting',m)
+ if(!speech)return
+ const d=state(await db.read()).dialogue
+ assert.equal(d.cfg?.stage,7)
+ assert.ok(d.voice)
+ const v=await view()
+ if(v.cursor||v.phase!=='meeting'||d.voice.view.scene)return
+ const {output}=await text('take')
+ if(!output)return
+ const snapshot=await db.read()
+ await assert.rejects(text('ack','wrong-token'),/EXPIRED/)
+ assert.deepEqual(await db.read(),snapshot)
+ await text('ack',output.token)
+ heard++
+}
+if(speech){
+ const root=await db.read()
+ assert.equal(state(root).dialogue.voice.view.scene,true)
+ await assert.rejects(text('take'),/BUSY/)
+ db.failOnce('staged')
+ await assert.rejects(text('offer',(await view()).cursor),/FAULT_staged/)
+ assert.deepEqual(await db.read(),root)
+}
+for(const m of line)await meetingStep(m)
+if(speech){
+ assert.ok(heard>0)
+ assert.equal(state(await db.read()).dialogue.voice.view.scene,true)
+}
 for(const id of ['11b','FREE-nox']){
  const {cursor,rewards}=await view()
  assert.equal(cursor.id,id)
@@ -87,7 +121,7 @@ db.failOnce('staged')
 await assert.rejects(text('next',old),/FAULT_staged/)
 assert.deepEqual(await db.read(),before)
 await text('next',old)
-api=storySlots()
+api=storySlots(modules)
 db=memory(JSON.parse(JSON.stringify(await db.read())))
 assert.equal((await view()).cursor.at,1)
 await assert.rejects(text('next',old),/STALE_CURSOR/)
@@ -105,3 +139,15 @@ assert.equal((await view()).phase,'room2')
 assert.equal(state(await db.read()).claims.filter(x=>x==='stage7').length,1)
 assert.equal(state(await db.read()).dialogue.book.epoch,1)
 console.log('PASS KS72 + MP79 · B01–B07, ALL-07, III-B, export, room2')
+
+if(speech){
+ assert.equal(state(await db.read()).dialogue.voice,null)
+ await clear()
+ if(P.kitchenState(await game()).team.join()!==team.join())await step('commitKitchen',['team',team,{}])
+ await step('confirmMeeting')
+ for(const m of line)await meetingStep(m)
+ assert.equal((await view()).phase,'meetingDone')
+ assert.equal(state(await db.read()).dialogue.voice.view.scene,true)
+ assert.equal(state(await db.read()).claims.filter(x=>x==='stage7').length,1)
+ console.log('PASS BD67 · B07, automatic reward, confirmed lines',heard)
+}

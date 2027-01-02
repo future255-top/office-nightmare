@@ -1,0 +1,508 @@
+{
+ "live": {
+  "Home Office": {
+   "checks": 6912,
+   "hydra": 284,
+   "keeper": 144,
+   "redirects": 629
+  },
+  "Pracovný deň": {
+   "checks": 6912,
+   "hydra": 346,
+   "keeper": 186,
+   "redirects": 788
+  },
+  "Nadčasy": {
+   "checks": 6912,
+   "hydra": 388,
+   "keeper": 212,
+   "redirects": 782
+  }
+ },
+ "memory": {
+  "hallucination": [
+   {
+    "index": [
+     4,
+     5,
+     16
+    ],
+    "steps": 43,
+    "protocol": 0,
+    "hash": "7de1ea26ac34107e61590b4939f53a899785ff746719a1e6af8dc126df01d41a"
+   },
+   {
+    "index": [
+     5,
+     5,
+     16
+    ],
+    "steps": 36,
+    "protocol": 0,
+    "hash": "858528e4936d1c4507461546390f12b922c8865dca52c80282b7692dda8d23a4"
+   },
+   {
+    "index": [
+     9,
+     1,
+     15
+    ],
+    "steps": 39,
+    "protocol": 0,
+    "hash": "864decd3d123473a1ddf47df33e4f1cb581b3c15988e106d9d5241f8a66dc496"
+   },
+   {
+    "index": [
+     9,
+     3,
+     16
+    ],
+    "steps": 39,
+    "protocol": 0,
+    "hash": "6f5b089fc8e3bfc5d2785d558e321c16977046e362dcf98c200a988ba86f3ad0"
+   },
+   {
+    "index": [
+     9,
+     4,
+     15
+    ],
+    "steps": 37,
+    "protocol": 0,
+    "hash": "99a3feaa4a803143515de6fe883fd0e528e4af91fe9ab48274457c09e9dfe991"
+   },
+   {
+    "index": [
+     9,
+     6,
+     14
+    ],
+    "steps": 41,
+    "protocol": 0,
+    "hash": "01520728d72eacefa0372d6ff27cd3d2bd36dafa977da7b8ff8242132d53540a"
+   },
+   {
+    "index": [
+     12,
+     3,
+     18
+    ],
+    "steps": 56,
+    "protocol": 0,
+    "hash": "2ebea8c2a949e7e83db16cb2acbaeb70e3f893e2dcaa024c53fa69cee0592c73"
+   },
+   {
+    "index": [
+     12,
+     4,
+     15
+    ],
+    "steps": 45,
+    "protocol": 0,
+    "hash": "adec924d2267ae19924e5ddfe814a5c765f2fe05f2e5f483a457510dea8250cd"
+   },
+   {
+    "index": [
+     13,
+     0,
+     15
+    ],
+    "steps": 40,
+    "protocol": 0,
+    "hash": "91efdd0c5fd48af16f3b3915c05f7593e13c51c3cff2d059d70320b3bcb25adc"
+   },
+   {
+    "index": [
+     13,
+     1,
+     15
+    ],
+    "steps": 36,
+    "protocol": 0,
+    "hash": "8740ec95acffa6264a9b07d4ab1f8abb9fb89c3b9c0a50b2c3ff520ce816c429"
+   },
+   {
+    "index": [
+     13,
+     2,
+     15
+    ],
+    "steps": 52,
+    "protocol": 0,
+    "hash": "00c758e64ef6a102ea24169163980a441bf5809feed7153a5d1dd72266af390a"
+   },
+   {
+    "index": [
+     14,
+     0,
+     16
+    ],
+    "steps": 51,
+    "protocol": 0,
+    "hash": "fdc95c55836d0b3a33b6d9fbf5aba5b1b6255e736faa56bdb7069a5b8f052b31"
+   },
+   {
+    "index": [
+     14,
+     2,
+     14
+    ],
+    "steps": 54,
+    "protocol": 0,
+    "hash": "9e9c929390c773f8fa5241f73defed9cb951de6832f49742f9b45a51d549ebe7"
+   },
+   {
+    "index": [
+     14,
+     3,
+     14
+    ],
+    "steps": 40,
+    "protocol": 0,
+    "hash": "2627aff2dc5816e3906f441c6eafcce0034da89e07af9dcd2e3e728b5fe361c9"
+   },
+   {
+    "index": [
+     14,
+     5,
+     19
+    ],
+    "steps": 48,
+    "protocol": 0,
+    "hash": "59800a095c101cf21359c42cb6e420ccefee6ececfd6f1122f1793dceac1bd4d"
+   },
+   {
+    "index": [
+     14,
+     6,
+     15
+    ],
+    "steps": 38,
+    "protocol": 0,
+    "hash": "8b28689e3b5e60b0ca1d44b04afbc6dfce9eec2b23889cf4159752a34101189b"
+   },
+   {
+    "index": [
+     15,
+     0,
+     16
+    ],
+    "steps": 42,
+    "protocol": 0,
+    "hash": "255c0469bef574031e17f6c40372a941b2dac600b82297cea4d3e209ccb132ca"
+   },
+   {
+    "index": [
+     15,
+     1,
+     15
+    ],
+    "steps": 47,
+    "protocol": 0,
+    "hash": "43fa290707a0e1f5042ddb2f32f87e0316ef1fbfcd6105f9d97901e955736e28"
+   },
+   {
+    "index": [
+     15,
+     5,
+     15
+    ],
+    "steps": 49,
+    "protocol": 0,
+    "hash": "e6c797f7e09676098f4769fa664a644c4c64d03045fa6dddb286cd023f0a2b23"
+   },
+   {
+    "index": [
+     16,
+     1,
+     15
+    ],
+    "steps": 42,
+    "protocol": 0,
+    "hash": "662898a72bc8ed3a206fd715f18dd47071abbd70575a12e2bd8c9e85dbb28c21"
+   },
+   {
+    "index": [
+     16,
+     2,
+     16
+    ],
+    "steps": 45,
+    "protocol": 0,
+    "hash": "6208e1bdf55362828b79d398bf4251b20e8b98de299874061e3a6bbc92ed08b7"
+   },
+   {
+    "index": [
+     16,
+     3,
+     15
+    ],
+    "steps": 46,
+    "protocol": 0,
+    "hash": "85a4857e8e399a85d3e817d8cee24f0ff4104f3d8771fa37f9d163eccb418766"
+   },
+   {
+    "index": [
+     16,
+     5,
+     17
+    ],
+    "steps": 53,
+    "protocol": 0,
+    "hash": "8031f9ae04245cbce5fdb96f2bf8e9bccbbf84065e939e8a534fd65c8fcca191"
+   },
+   {
+    "index": [
+     16,
+     6,
+     15
+    ],
+    "steps": 46,
+    "protocol": 0,
+    "hash": "e918c30702733322f85bf749c2acec2fb24ecdc5c576e86471b759cc71a87027"
+   }
+  ],
+  "architect": [
+   {
+    "index": [
+     0,
+     0,
+     16
+    ],
+    "steps": 349,
+    "protocol": 39,
+    "hash": "d144a15dc7cc61eb155c70b705ea31b45935d060424444a8e99d81fb711333b1"
+   },
+   {
+    "index": [
+     1,
+     6,
+     15
+    ],
+    "steps": 56,
+    "protocol": 14,
+    "hash": "e8c60dc7ff514beb8534d8a69eee817921b595313484851e6bb44b1b9ecd8fba"
+   },
+   {
+    "index": [
+     1,
+     6,
+     16
+    ],
+    "steps": 48,
+    "protocol": 12,
+    "hash": "2b02437bbdfd9021f520347c4a70f17dfddb33920f01a7b656ce1fd8634e5f7c"
+   },
+   {
+    "index": [
+     2,
+     1,
+     19
+    ],
+    "steps": 67,
+    "protocol": 22,
+    "hash": "961666393d223e0be5854c52b78c997f132573cce0fb04f5cf76d5ccfe9a4caa"
+   },
+   {
+    "index": [
+     3,
+     0,
+     15
+    ],
+    "steps": 85,
+    "protocol": 34,
+    "hash": "7cb09782d76f4a4f7d979b02a6a40f5c2cc255d565ab93d9ee5c3f90e9e35ce3"
+   },
+   {
+    "index": [
+     3,
+     1,
+     16
+    ],
+    "steps": 51,
+    "protocol": 15,
+    "hash": "0ab0e1582928ac002a4bdf271c896ccb4a191e4dbcb4b03b49831c10c53bc4e7"
+   },
+   {
+    "index": [
+     3,
+     6,
+     16
+    ],
+    "steps": 67,
+    "protocol": 25,
+    "hash": "4592d87e9d9e6c374a69d3a438795bbfd5f0e0042152f61013d2e04bf37c00ca"
+   },
+   {
+    "index": [
+     3,
+     6,
+     17
+    ],
+    "steps": 50,
+    "protocol": 14,
+    "hash": "05cf1639d1b65ece71199d694d0682f2e30e000682186d3f15d129b35479b34f"
+   },
+   {
+    "index": [
+     4,
+     0,
+     18
+    ],
+    "steps": 96,
+    "protocol": 25,
+    "hash": "4221ff0a205db6ec9c8e12e5761edfd0713a49594da4d7d65ad09693c5488b9c"
+   },
+   {
+    "index": [
+     4,
+     0,
+     19
+    ],
+    "steps": 47,
+    "protocol": 19,
+    "hash": "a0502acbab9ec07bf35c6b8c7cd732777ccc985e05ee541d74a63ee223776c96"
+   },
+   {
+    "index": [
+     4,
+     4,
+     18
+    ],
+    "steps": 92,
+    "protocol": 26,
+    "hash": "45e12f059c6cab1962154ddc845eb0ae6161c44d5e2bd9ccfd4db0ed348e0f66"
+   },
+   {
+    "index": [
+     4,
+     4,
+     19
+    ],
+    "steps": 33,
+    "protocol": 0,
+    "hash": "1b565be190690d53bcfe8196de8684270e423fbdee1a0326baffab1922b2e0a4"
+   },
+   {
+    "index": [
+     5,
+     6,
+     16
+    ],
+    "steps": 43,
+    "protocol": 10,
+    "hash": "a05c39f0f2af7dda14f3465570c40670cf84b6f9dc702ac7b5a30fde81297af3"
+   },
+   {
+    "index": [
+     6,
+     1,
+     16
+    ],
+    "steps": 64,
+    "protocol": 19,
+    "hash": "af85591de21d33d39bc1af325c78bc29ed22c2b48452d5920f9ec2b8fc5a6128"
+   },
+   {
+    "index": [
+     6,
+     5,
+     15
+    ],
+    "steps": 51,
+    "protocol": 12,
+    "hash": "f912e772a5d91c93bfb0044e22bce9dde10792d88624b9e406cef3f3dcac16f7"
+   },
+   {
+    "index": [
+     7,
+     6,
+     19
+    ],
+    "steps": 67,
+    "protocol": 32,
+    "hash": "7983151c63b2866eb50f0d86499fa97b1342f45192acdbc554b73f3e80600380"
+   },
+   {
+    "index": [
+     8,
+     0,
+     17
+    ],
+    "steps": 67,
+    "protocol": 0,
+    "hash": "2a036ce2488f479ad9bc7870a4a20eeda3d6280366c9ddeede842a7f80b88593"
+   },
+   {
+    "index": [
+     8,
+     0,
+     18
+    ],
+    "steps": 36,
+    "protocol": 0,
+    "hash": "af47fcc22cc5af52ba35b99f5c80a0e6c777afb00ca48467ebc7db9533b6b7f6"
+   },
+   {
+    "index": [
+     8,
+     0,
+     19
+    ],
+    "steps": 491,
+    "protocol": 0,
+    "hash": "26c99d94509d5da6b92c7e46806328f5ca835f4a8ed205ca98df14a9262a23b1"
+   },
+   {
+    "index": [
+     8,
+     0,
+     20
+    ],
+    "steps": 109,
+    "protocol": 41,
+    "hash": "ad97ec928d736f9502b3412f8428668351340ccc7af10ae6db3c12f7d1b65706"
+   },
+   {
+    "index": [
+     8,
+     1,
+     18
+    ],
+    "steps": 52,
+    "protocol": 17,
+    "hash": "5710dcdde7f324f1d2b2893169c9f1906ef652b0743110618bf9fb3d56d6d252"
+   },
+   {
+    "index": [
+     8,
+     2,
+     17
+    ],
+    "steps": 74,
+    "protocol": 32,
+    "hash": "edafae76eccf74fe0cc39e0694f296e08793ac0d0bfa7a09e6880b9cbf25b655"
+   },
+   {
+    "index": [
+     8,
+     3,
+     16
+    ],
+    "steps": 67,
+    "protocol": 24,
+    "hash": "f019d76b3b9845931b6951935a33ad0c40cbb2f128388a7556d5d556269ff06f"
+   },
+   {
+    "index": [
+     8,
+     6,
+     18
+    ],
+    "steps": 56,
+    "protocol": 21,
+    "hash": "1635888442f4be4a2f8dd94ed04e05b5499c0ed0eebdad28ed496570697ef538"
+   }
+  ]
+ }
+}

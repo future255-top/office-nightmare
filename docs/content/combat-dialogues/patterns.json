@@ -1,0 +1,1689 @@
+{
+ "hydra": {
+  "fights": 336,
+  "resolved": 1638,
+  "phases": {
+   "1": {
+    "freq": {
+     "Chyba vzorca": 560,
+     "Trojité hodnotenie": 546,
+     "Ochrana dát": 420,
+     "1a": 112
+    },
+    "entropyBits": 1.826,
+    "options": {
+     "cycle": 1302,
+     "roll": 336
+    }
+   }
+  },
+  "attacks": {
+   "Chyba vzorca": 560,
+   "Trojité hodnotenie": 546,
+   "Ochrana dát": 420,
+   "1a": 112
+  },
+  "sequences": 8,
+  "adjacent": [
+   0,
+   1302
+  ],
+  "mostCommon": [
+   [
+    "Chyba vzorca → Trojité hodnotenie → Ochrana dát",
+    378
+   ],
+   [
+    "Trojité hodnotenie → Ochrana dát → Chyba vzorca",
+    224
+   ],
+   [
+    "Ochrana dát → Chyba vzorca → Trojité hodnotenie",
+    140
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    1,
+    336,
+    336
+   ],
+   [
+    4,
+    2,
+    224,
+    322
+   ],
+   [
+    5,
+    2,
+    140,
+    210
+   ]
+  ],
+  "retry": {
+   "pairs": 0,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    0,
+    0
+   ],
+   "first4": [
+    0,
+    0
+   ],
+   "first5": [
+    0,
+    0
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    28,
+    28
+   ],
+   "first4": [
+    0,
+    28
+   ],
+   "first5": [
+    0,
+    14
+   ]
+  }
+ },
+ "keeper": {
+  "fights": 461,
+  "resolved": 4201,
+  "phases": {
+   "1": {
+    "freq": {
+     "Tlak termínu": 846,
+     "Nadčas": 711,
+     "Časová pečiatka": 541
+    },
+    "entropyBits": 1.562,
+    "options": {
+     "cycle": 2098
+    }
+   },
+   "2": {
+    "freq": {
+     "Časová pečiatka": 725,
+     "Tlak termínu": 697,
+     "Nadčas": 515,
+     "2a": 166
+    },
+    "entropyBits": 1.844,
+    "options": {
+     "cycle": 1465,
+     "roll": 638
+    }
+   }
+  },
+  "attacks": {
+   "Tlak termínu": 1543,
+   "Časová pečiatka": 1266,
+   "Nadčas": 1226,
+   "2a": 166
+  },
+  "sequences": 25,
+  "adjacent": [
+   0,
+   3740
+  ],
+  "mostCommon": [
+   [
+    "Tlak termínu → Nadčas → Časová pečiatka",
+    1118
+   ],
+   [
+    "Nadčas → Časová pečiatka → Tlak termínu",
+    970
+   ],
+   [
+    "Časová pečiatka → Tlak termínu → Nadčas",
+    765
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    1,
+    461,
+    461
+   ],
+   [
+    4,
+    1,
+    461,
+    461
+   ],
+   [
+    5,
+    2,
+    412,
+    461
+   ]
+  ],
+  "retry": {
+   "pairs": 125,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    125,
+    125
+   ],
+   "first4": [
+    125,
+    125
+   ],
+   "first5": [
+    113,
+    125
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 5,
+   "first3": [
+    28,
+    28
+   ],
+   "first4": [
+    28,
+    28
+   ],
+   "first5": [
+    28,
+    28
+   ]
+  }
+ },
+ "inbox": {
+  "fights": 430,
+  "resolved": 4886,
+  "phases": {
+   "1": {
+    "freq": {
+     "Duplicitné správy": 1007,
+     "Odpovedať všetkým": 825,
+     "3a": 377,
+     "Hlásenie o incidente": 315
+    },
+    "entropyBits": 1.841,
+    "options": {
+     "cycle": 1832,
+     "roll": 692
+    }
+   },
+   "2": {
+    "freq": {
+     "Odpovedať všetkým": 796,
+     "Duplicitné správy": 759,
+     "Hlásenie o incidente": 464,
+     "3a": 343
+    },
+    "entropyBits": 1.921,
+    "options": {
+     "cycle": 1652,
+     "roll": 710
+    }
+   }
+  },
+  "attacks": {
+   "Duplicitné správy": 1766,
+   "Odpovedať všetkým": 1621,
+   "Hlásenie o incidente": 779,
+   "3a": 720
+  },
+  "sequences": 121,
+  "adjacent": [
+   0,
+   4456
+  ],
+  "mostCommon": [
+   [
+    "Duplicitné správy → Odpovedať všetkým → Hlásenie o incidente",
+    779
+   ],
+   [
+    "Duplicitné správy → Odpovedať všetkým → 3a",
+    720
+   ],
+   [
+    "Odpovedať všetkým → Hlásenie o incidente → Duplicitné správy",
+    672
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    2,
+    216,
+    430
+   ],
+   [
+    4,
+    2,
+    216,
+    430
+   ],
+   [
+    5,
+    2,
+    216,
+    430
+   ]
+  ],
+  "retry": {
+   "pairs": 94,
+   "sameLengthAndOrder": 2,
+   "first3": [
+    59,
+    94
+   ],
+   "first4": [
+    59,
+    94
+   ],
+   "first5": [
+    59,
+    94
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    14,
+    28
+   ],
+   "first5": [
+    14,
+    28
+   ]
+  }
+ },
+ "dashboard": {
+  "fights": 368,
+  "resolved": 3146,
+  "phases": {
+   "1": {
+    "freq": {
+     "Miera rizika": 740,
+     "Filter ohrozených": 675,
+     "Obnova dát": 552,
+     "4a": 91
+    },
+    "entropyBits": 1.766,
+    "options": {
+     "cycle": 1553,
+     "roll": 505
+    }
+   },
+   "2": {
+    "freq": {
+     "Filter ohrozených": 414,
+     "Prerušený vzťah": 361,
+     "Miera rizika": 276,
+     "4a": 37
+    },
+    "entropyBits": 1.726,
+    "options": {
+     "cycle": 859,
+     "roll": 229
+    }
+   }
+  },
+  "attacks": {
+   "Filter ohrozených": 1089,
+   "Miera rizika": 1016,
+   "Obnova dát": 552,
+   "Prerušený vzťah": 361,
+   "4a": 128
+  },
+  "sequences": 40,
+  "adjacent": [
+   0,
+   2778
+  ],
+  "mostCommon": [
+   [
+    "Miera rizika → Obnova dát → Filter ohrozených",
+    512
+   ],
+   [
+    "Obnova dát → Filter ohrozených → Miera rizika",
+    478
+   ],
+   [
+    "Filter ohrozených → Miera rizika → Obnova dát",
+    475
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    2,
+    308,
+    368
+   ],
+   [
+    4,
+    3,
+    280,
+    368
+   ],
+   [
+    5,
+    3,
+    280,
+    368
+   ]
+  ],
+  "retry": {
+   "pairs": 32,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    18,
+    32
+   ],
+   "first4": [
+    7,
+    32
+   ],
+   "first5": [
+    7,
+    32
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 12,
+   "first3": [
+    28,
+    28
+   ],
+   "first4": [
+    28,
+    28
+   ],
+   "first5": [
+    28,
+    28
+   ]
+  }
+ },
+ "query": {
+  "fights": 362,
+  "resolved": 2821,
+  "phases": {
+   "1": {
+    "freq": {
+     "INNER JOIN": 623,
+     "DELETE": 475,
+     "ROLLBACK": 405,
+     "5a": 83
+    },
+    "entropyBits": 1.776,
+    "options": {
+     "cycle": 880,
+     "roll": 706
+    }
+   },
+   "2": {
+    "freq": {
+     "DELETE": 438,
+     "ROLLBACK": 419,
+     "INNER JOIN": 295,
+     "5a": 83
+    },
+    "entropyBits": 1.815,
+    "options": {
+     "cycle": 875,
+     "roll": 360
+    }
+   }
+  },
+  "attacks": {
+   "INNER JOIN": 918,
+   "DELETE": 913,
+   "ROLLBACK": 824,
+   "5a": 166
+  },
+  "sequences": 39,
+  "adjacent": [
+   0,
+   2459
+  ],
+  "mostCommon": [
+   [
+    "INNER JOIN → DELETE → ROLLBACK",
+    722
+   ],
+   [
+    "DELETE → ROLLBACK → INNER JOIN",
+    581
+   ],
+   [
+    "ROLLBACK → INNER JOIN → DELETE",
+    450
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    2,
+    337,
+    362
+   ],
+   [
+    4,
+    3,
+    280,
+    362
+   ],
+   [
+    5,
+    3,
+    280,
+    362
+   ]
+  ],
+  "retry": {
+   "pairs": 26,
+   "sameLengthAndOrder": 6,
+   "first3": [
+    15,
+    26
+   ],
+   "first4": [
+    14,
+    26
+   ],
+   "first5": [
+    14,
+    26
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    0,
+    28
+   ],
+   "first5": [
+    0,
+    28
+   ]
+  }
+ },
+ "sas": {
+  "fights": 354,
+  "resolved": 2610,
+  "phases": {
+   "1": {
+    "freq": {
+     "Opakovaný výpočet": 372,
+     "Chýbajúca hodnota": 364,
+     "Spojenie tabuliek": 360,
+     "Obnovené záznamy": 278,
+     "Celkový súčet": 60
+    },
+    "entropyBits": 2.158,
+    "options": {
+     "cycle": 1434
+    }
+   },
+   "2": {
+    "freq": {
+     "Opakovaný výpočet": 341,
+     "6a": 261,
+     "Chýbajúca hodnota": 233,
+     "Obnovené záznamy": 147,
+     "Spojenie tabuliek": 130,
+     "Celkový súčet": 64
+    },
+    "entropyBits": 2.417,
+    "options": {
+     "cycle": 851,
+     "roll": 325
+    }
+   }
+  },
+  "attacks": {
+   "Opakovaný výpočet": 713,
+   "Chýbajúca hodnota": 597,
+   "Spojenie tabuliek": 490,
+   "Obnovené záznamy": 425,
+   "6a": 261,
+   "Celkový súčet": 124
+  },
+  "sequences": 25,
+  "adjacent": [
+   0,
+   2256
+  ],
+  "mostCommon": [
+   [
+    "Opakovaný výpočet → Chýbajúca hodnota → Spojenie tabuliek",
+    490
+   ],
+   [
+    "Chýbajúca hodnota → Spojenie tabuliek → Obnovené záznamy",
+    425
+   ],
+   [
+    "Spojenie tabuliek → Obnovené záznamy → 6a",
+    261
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    1,
+    354,
+    354
+   ],
+   [
+    4,
+    1,
+    354,
+    354
+   ],
+   [
+    5,
+    2,
+    234,
+    353
+   ]
+  ],
+  "retry": {
+   "pairs": 18,
+   "sameLengthAndOrder": 5,
+   "first3": [
+    18,
+    18
+   ],
+   "first4": [
+    18,
+    18
+   ],
+   "first5": [
+    13,
+    18
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 3,
+   "first3": [
+    28,
+    28
+   ],
+   "first4": [
+    28,
+    28
+   ],
+   "first5": [
+    9,
+    28
+   ]
+  }
+ },
+ "meeting": {
+  "fights": 348,
+  "resolved": 2198,
+  "phases": {
+   "1": {
+    "freq": {
+     "Tichý súhlas": 526,
+     "Zamietnutá námietka": 348,
+     "7a": 194,
+     "Povinná účasť": 160
+    },
+    "entropyBits": 1.843,
+    "options": {
+     "cycle": 874,
+     "roll": 354
+    }
+   },
+   "2": {
+    "freq": {
+     "Tichý súhlas": 296,
+     "7b": 233,
+     "7a": 223,
+     "Povinná účasť": 145,
+     "Zamietnutá námietka": 73
+    },
+    "entropyBits": 2.195,
+    "options": {
+     "roll": 655,
+     "cycle": 315
+    }
+   }
+  },
+  "attacks": {
+   "Tichý súhlas": 822,
+   "Zamietnutá námietka": 421,
+   "7a": 417,
+   "Povinná účasť": 305,
+   "7b": 233
+  },
+  "sequences": 34,
+  "adjacent": [
+   0,
+   1850
+  ],
+  "mostCommon": [
+   [
+    "Tichý súhlas → 7a → Zamietnutá námietka",
+    219
+   ],
+   [
+    "Zamietnutá námietka → Tichý súhlas → 7a",
+    218
+   ],
+   [
+    "7a → Zamietnutá námietka → Tichý súhlas",
+    209
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    2,
+    189,
+    348
+   ],
+   [
+    4,
+    2,
+    189,
+    348
+   ],
+   [
+    5,
+    7,
+    131,
+    347
+   ]
+  ],
+  "retry": {
+   "pairs": 12,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    4,
+    12
+   ],
+   "first4": [
+    4,
+    12
+   ],
+   "first5": [
+    2,
+    11
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    14,
+    28
+   ],
+   "first5": [
+    14,
+    28
+   ]
+  }
+ },
+ "firewall": {
+  "fights": 386,
+  "resolved": 3974,
+  "phases": {
+   "1": {
+    "freq": {
+     "one": 757,
+     "area": 509,
+     "8a": 500,
+     "8b": 137
+    },
+    "entropyBits": 1.818,
+    "options": {
+     "roll": 1389,
+     "forced": 338,
+     "cycle": 176
+    }
+   },
+   "2": {
+    "freq": {
+     "area": 591,
+     "one": 549,
+     "8c": 475,
+     "8a": 348,
+     "8b": 108
+    },
+    "entropyBits": 2.166,
+    "options": {
+     "roll": 1139,
+     "fixed": 475,
+     "cycle": 236,
+     "forced": 221
+    }
+   }
+  },
+  "attacks": {
+   "one": 1306,
+   "area": 1100,
+   "8a": 848,
+   "8c": 475,
+   "8b": 245
+  },
+  "sequences": 207,
+  "adjacent": [
+   0,
+   3588
+  ],
+  "mostCommon": [
+   [
+    "one → 8a → area",
+    401
+   ],
+   [
+    "area → one → 8a",
+    351
+   ],
+   [
+    "area → 8c → one",
+    290
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    10,
+    179,
+    386
+   ],
+   [
+    4,
+    13,
+    145,
+    386
+   ],
+   [
+    5,
+    16,
+    130,
+    384
+   ]
+  ],
+  "retry": {
+   "pairs": 50,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    11,
+    50
+   ],
+   "first4": [
+    6,
+    50
+   ],
+   "first5": [
+    5,
+    48
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    0,
+    28
+   ],
+   "first4": [
+    0,
+    28
+   ],
+   "first5": [
+    0,
+    28
+   ]
+  }
+ },
+ "auditor": {
+  "fights": 404,
+  "resolved": 3349,
+  "phases": {
+   "1": {
+    "freq": {
+     "Záznam o pochybení": 739,
+     "Záverečná správa": 481,
+     "9a": 398,
+     "Nedostatok dôkazov": 217
+    },
+    "entropyBits": 1.877,
+    "options": {
+     "cycle": 1220,
+     "roll": 615
+    }
+   },
+   "2": {
+    "freq": {
+     "Záverečná správa": 511,
+     "9a": 310,
+     "9b": 309,
+     "Nedostatok dôkazov": 192,
+     "Záznam o pochybení": 192
+    },
+    "entropyBits": 2.221,
+    "options": {
+     "roll": 963,
+     "cycle": 551
+    }
+   }
+  },
+  "attacks": {
+   "Záverečná správa": 992,
+   "Záznam o pochybení": 931,
+   "9a": 708,
+   "Nedostatok dôkazov": 409,
+   "9b": 309
+  },
+  "sequences": 95,
+  "adjacent": [
+   0,
+   2945
+  ],
+  "mostCommon": [
+   [
+    "Záznam o pochybení → 9a → Záverečná správa",
+    528
+   ],
+   [
+    "9a → Záverečná správa → Záznam o pochybení",
+    342
+   ],
+   [
+    "Záznam o pochybení → Nedostatok dôkazov → Záverečná správa",
+    306
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    2,
+    257,
+    404
+   ],
+   [
+    4,
+    4,
+    216,
+    404
+   ],
+   [
+    5,
+    8,
+    126,
+    404
+   ]
+  ],
+  "retry": {
+   "pairs": 68,
+   "sameLengthAndOrder": 2,
+   "first3": [
+    40,
+    68
+   ],
+   "first4": [
+    33,
+    68
+   ],
+   "first5": [
+    23,
+    68
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 1,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    10,
+    28
+   ],
+   "first5": [
+    10,
+    28
+   ]
+  }
+ },
+ "kpi": {
+  "fights": 366,
+  "resolved": 4334,
+  "phases": {
+   "1": {
+    "freq": {
+     "one": 757,
+     "area": 489,
+     "11b": 205,
+     "11a": 193,
+     "11c": 82
+    },
+    "entropyBits": 1.964,
+    "options": {
+     "roll": 871,
+     "cycle": 620,
+     "forced": 235
+    }
+   },
+   "2": {
+    "freq": {
+     "one": 868,
+     "area": 744,
+     "11d": 309,
+     "11a": 293,
+     "11b": 279,
+     "11c": 115
+    },
+    "entropyBits": 2.307,
+    "options": {
+     "cycle": 889,
+     "roll": 885,
+     "forced": 716,
+     "fixed": 118
+    }
+   }
+  },
+  "attacks": {
+   "one": 1625,
+   "area": 1233,
+   "11a": 486,
+   "11b": 484,
+   "11d": 309,
+   "11c": 197
+  },
+  "sequences": 246,
+  "adjacent": [
+   0,
+   3968
+  ],
+  "mostCommon": [
+   [
+    "one → area → one",
+    305
+   ],
+   [
+    "one → 11b → area",
+    269
+   ],
+   [
+    "area → one → 11a",
+    268
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    9,
+    162,
+    366
+   ],
+   [
+    4,
+    16,
+    80,
+    366
+   ],
+   [
+    5,
+    23,
+    66,
+    364
+   ]
+  ],
+  "retry": {
+   "pairs": 30,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    14,
+    30
+   ],
+   "first4": [
+    3,
+    30
+   ],
+   "first5": [
+    2,
+    30
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    0,
+    28
+   ],
+   "first5": [
+    0,
+    28
+   ]
+  }
+ },
+ "archivist": {
+  "fights": 336,
+  "resolved": 2281,
+  "phases": {
+   "1": {
+    "freq": {
+     "10b": 450,
+     "10a": 369,
+     "one": 335,
+     "area": 178
+    },
+    "entropyBits": 1.931,
+    "options": {
+     "roll": 1209,
+     "forced": 114,
+     "cycle": 9
+    }
+   },
+   "2": {
+    "freq": {
+     "one": 245,
+     "10b": 188,
+     "10a": 185,
+     "10c": 167,
+     "area": 164
+    },
+    "entropyBits": 2.306,
+    "options": {
+     "roll": 432,
+     "cycle": 228,
+     "fixed": 167,
+     "forced": 122
+    }
+   }
+  },
+  "attacks": {
+   "10b": 638,
+   "one": 580,
+   "10a": 554,
+   "area": 342,
+   "10c": 167
+  },
+  "sequences": 132,
+  "adjacent": [
+   0,
+   1945
+  ],
+  "mostCommon": [
+   [
+    "10b → 10a → 10b",
+    168
+   ],
+   [
+    "one → 10a → 10b",
+    133
+   ],
+   [
+    "area → one → 10a",
+    103
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    9,
+    97,
+    336
+   ],
+   [
+    4,
+    13,
+    70,
+    336
+   ],
+   [
+    5,
+    17,
+    42,
+    335
+   ]
+  ],
+  "retry": {
+   "pairs": 0,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    0,
+    0
+   ],
+   "first4": [
+    0,
+    0
+   ],
+   "first5": [
+    0,
+    0
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    0,
+    28
+   ],
+   "first4": [
+    0,
+    28
+   ],
+   "first5": [
+    0,
+    27
+   ]
+  }
+ },
+ "replica": {
+  "fights": 358,
+  "resolved": 2686,
+  "phases": {
+   "1": {
+    "freq": {
+     "one": 744,
+     "area": 390,
+     "12a": 273,
+     "12b": 84,
+     "12c": 23
+    },
+    "entropyBits": 1.777,
+    "options": {
+     "cycle": 962,
+     "roll": 299,
+     "forced": 253
+    }
+   },
+   "2": {
+    "freq": {
+     "one": 425,
+     "area": 397,
+     "12d": 175,
+     "12a": 102,
+     "12b": 62,
+     "12c": 11
+    },
+    "entropyBits": 2.063,
+    "options": {
+     "cycle": 720,
+     "forced": 156,
+     "roll": 154,
+     "fixed": 142
+    }
+   }
+  },
+  "attacks": {
+   "one": 1169,
+   "area": 787,
+   "12a": 375,
+   "12d": 175,
+   "12b": 146,
+   "12c": 34
+  },
+  "sequences": 138,
+  "adjacent": [
+   0,
+   2328
+  ],
+  "mostCommon": [
+   [
+    "one → area → one",
+    373
+   ],
+   [
+    "one → 12a → area",
+    206
+   ],
+   [
+    "area → one → area",
+    174
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    4,
+    235,
+    358
+   ],
+   [
+    4,
+    13,
+    134,
+    358
+   ],
+   [
+    5,
+    13,
+    132,
+    352
+   ]
+  ],
+  "retry": {
+   "pairs": 22,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    9,
+    22
+   ],
+   "first4": [
+    0,
+    22
+   ],
+   "first5": [
+    0,
+    22
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    2,
+    28
+   ],
+   "first4": [
+    0,
+    28
+   ],
+   "first5": [
+    0,
+    28
+   ]
+  }
+ },
+ "admin": {
+  "fights": 378,
+  "resolved": 4330,
+  "phases": {
+   "1": {
+    "freq": {
+     "one": 907,
+     "area": 623,
+     "13b": 462,
+     "13a": 271
+    },
+    "entropyBits": 1.876,
+    "options": {
+     "roll": 1760,
+     "forced": 352,
+     "cycle": 151
+    }
+   },
+   "2": {
+    "freq": {
+     "area": 556,
+     "13d": 525,
+     "one": 502,
+     "13b": 214,
+     "13a": 172,
+     "13c": 98
+    },
+    "entropyBits": 2.353,
+    "options": {
+     "roll": 1260,
+     "fixed": 525,
+     "forced": 221,
+     "cycle": 61
+    }
+   }
+  },
+  "attacks": {
+   "one": 1409,
+   "area": 1179,
+   "13b": 676,
+   "13d": 525,
+   "13a": 443,
+   "13c": 98
+  },
+  "sequences": 230,
+  "adjacent": [
+   0,
+   3952
+  ],
+  "mostCommon": [
+   [
+    "area → 13d → one",
+    284
+   ],
+   [
+    "one → area → one",
+    282
+   ],
+   [
+    "one → 13b → area",
+    273
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    11,
+    188,
+    378
+   ],
+   [
+    4,
+    16,
+    164,
+    378
+   ],
+   [
+    5,
+    23,
+    136,
+    378
+   ]
+  ],
+  "retry": {
+   "pairs": 42,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    13,
+    42
+   ],
+   "first4": [
+    8,
+    42
+   ],
+   "first5": [
+    7,
+    42
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    14,
+    28
+   ],
+   "first5": [
+    0,
+    28
+   ]
+  }
+ },
+ "hallucination": {
+  "fights": 411,
+  "resolved": 3074,
+  "phases": {
+   "1": {
+    "freq": {
+     "Falošný odraz": 793,
+     "Cena ilúzie": 451,
+     "Naučený vzorec": 445,
+     "14a": 75,
+     "14b": 34
+    },
+    "entropyBits": 1.819,
+    "options": {
+     "cycle": 1244,
+     "roll": 554
+    }
+   },
+   "2": {
+    "freq": {
+     "Cena ilúzie": 463,
+     "Naučený vzorec": 369,
+     "Falošný odraz": 364,
+     "14a": 51,
+     "14b": 21,
+     "14c": 8
+    },
+    "entropyBits": 1.894,
+    "options": {
+     "cycle": 827,
+     "roll": 449
+    }
+   }
+  },
+  "attacks": {
+   "Falošný odraz": 1157,
+   "Cena ilúzie": 914,
+   "Naučený vzorec": 814,
+   "14a": 126,
+   "14b": 55,
+   "14c": 8
+  },
+  "sequences": 51,
+  "adjacent": [
+   0,
+   2663
+  ],
+  "mostCommon": [
+   [
+    "Falošný odraz → Naučený vzorec → Cena ilúzie",
+    736
+   ],
+   [
+    "Naučený vzorec → Cena ilúzie → Falošný odraz",
+    596
+   ],
+   [
+    "Cena ilúzie → Falošný odraz → Naučený vzorec",
+    479
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    3,
+    335,
+    411
+   ],
+   [
+    4,
+    3,
+    335,
+    411
+   ],
+   [
+    5,
+    8,
+    249,
+    411
+   ]
+  ],
+  "retry": {
+   "pairs": 75,
+   "sameLengthAndOrder": 3,
+   "first3": [
+    51,
+    75
+   ],
+   "first4": [
+    51,
+    75
+   ],
+   "first5": [
+    27,
+    75
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 5,
+   "first3": [
+    28,
+    28
+   ],
+   "first4": [
+    28,
+    28
+   ],
+   "first5": [
+    14,
+    28
+   ]
+  }
+ },
+ "architect": {
+  "fights": 519,
+  "resolved": 4958,
+  "phases": {
+   "1": {
+    "freq": {
+     "Ľudská chyba": 1221,
+     "Ochranný protokol": 863,
+     "Prepočet rizika": 474,
+     "15a": 302,
+     "15b": 253
+    },
+    "entropyBits": 2.077,
+    "options": {
+     "cycle": 2136,
+     "roll": 977
+    }
+   },
+   "2": {
+    "freq": {
+     "Chyba modelu": 511,
+     "15a": 228,
+     "Ľudská chyba": 208,
+     "15d": 157,
+     "Prepočet rizika": 154,
+     "15b": 101,
+     "15c": 101,
+     "Ochranný protokol": 29
+    },
+    "entropyBits": 2.659,
+    "options": {
+     "cycle": 739,
+     "roll": 593,
+     "fixed": 157
+    }
+   },
+   "3": {
+    "freq": {
+     "Posledný protokol": 356
+    },
+    "entropyBits": 0,
+    "options": {
+     "fixed": 356
+    }
+   }
+  },
+  "attacks": {
+   "Ľudská chyba": 1429,
+   "Ochranný protokol": 892,
+   "Prepočet rizika": 628,
+   "15a": 530,
+   "Chyba modelu": 511,
+   "Posledný protokol": 356,
+   "15b": 354,
+   "15d": 157,
+   "15c": 101
+  },
+  "sequences": 318,
+  "adjacent": [
+   144,
+   4439
+  ],
+  "mostCommon": [
+   [
+    "Ľudská chyba → Prepočet rizika → Ochranný protokol",
+    414
+   ],
+   [
+    "Prepočet rizika → Ochranný protokol → Ľudská chyba",
+    352
+   ],
+   [
+    "Ľudská chyba → 15a → Ochranný protokol",
+    249
+   ]
+  ],
+  "opening": [
+   [
+    3,
+    4,
+    250,
+    519
+   ],
+   [
+    4,
+    7,
+    242,
+    519
+   ],
+   [
+    5,
+    21,
+    79,
+    517
+   ]
+  ],
+  "retry": {
+   "pairs": 183,
+   "sameLengthAndOrder": 0,
+   "first3": [
+    88,
+    183
+   ],
+   "first4": [
+    80,
+    183
+   ],
+   "first5": [
+    13,
+    182
+   ]
+  },
+  "reroll": {
+   "pairs": 28,
+   "sameLengthAndOrder": 1,
+   "first3": [
+    14,
+    28
+   ],
+   "first4": [
+    12,
+    28
+   ],
+   "first5": [
+    2,
+    28
+   ]
+  }
+ }
+}

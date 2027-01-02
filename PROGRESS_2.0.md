@@ -1,5 +1,9 @@
 # Office Nightmares 2.0 – checkpointy
 
+## 2027-01-02 · B11.8g.3 · Bojové hlasy v uloženej porade
+
+Pripojené [BD67 k KS72 a MP79](docs/B11_SLOT_STORY.md). Prešiel návrat do kuchynky, ručná aj automaticky obnovená odmena na Home Office, obnova textu a kontrola poradia vrátane starého potvrdenia. Zhoduje sa 300 simulácií porady a 362 párových krokov. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b118g3-ceacac84`.
+
 ## 2027-01-02 · B11.14e · Rýchlejšie čítanie overenej kampane
 
 Pri [nezmenenej pozícii D5](docs/B11_AUDITOR.md) už netreba opakovane prehrávať celú históriu. Prešlo 45 cielených skúšok vrátane výpadku a poškodenia, všetky tri zmluvy po Grand Auditora s náhradami prehliadača a príbeh s tromi slotmi po siedmu výhru. Opravený test B4.1h teraz overuje účinok oslabenia od 2 do 6 bodov. Bez vizuálnych zmien a nasadenia. Záloha `backup/v2-before-b1114e-15e88d6d`.

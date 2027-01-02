@@ -1,0 +1,69 @@
+# Bojové dialógy · Zmeny
+
+- **BD1** Profily podľa D4, D5 a schválených hlasov. Poradie KPI pred Archivárom.
+- **BD2** Po 13 situácií s tromi variantmi. Špecifické mechaniky majú vlastný identifikátor.
+- **BD3** Výkon, prijatá pomoc a varovanie rozlišujú aktéra, cieľ a pozorovateľa.
+- **BD4** Dve výmeny pre každú zo 45 kombinácií podľa KOMBA.md vrátane smeru prípravy a dokončenia.
+- **BD5** Štyri väzby D4, každá so šiestimi situáciami a dvomi rôznymi výmenami. Účinok nastáva až po potvrdení.
+- **BD6** Pokoj, frustrácia a popieranie v troch fázach. Podpora má vlastnú vetu pre každého zo siedmich možných náhradníkov ľubovoľnej trojice.
+- **BD7** Deterministický výber s prioritami, odstupom, pamäťou, režimom tutoriálu a obnovou. Hydra používa nový cyklus bez fiktívnej druhej fázy.
+- **BD8** Cielené sondy vyvolali všetkých 1 051 záznamov. Dávka porovnala prehratie s obnovou aj bez nej.
+- **BD9** Druhé čítanie všetkých replík, samostatné reakcie na oba prechody Architekta, verzia bd-sk-2 a overený príklad pre integráciu.
+- **BD10** Kontrola 1 189 pôvodných ID, slovných podobností, načasovania príbehu a reakcií po vyradení. Pozri AUDIT.md.
+- **BD11** Adaptér confirmedFrame rozlišuje číslo modelu od poradia D4. Vyžaduje potvrdenú dávku aj potvrdený krok, členstvo v boji a skutočný výsledok.
+- **BD12** Porovnávame early s odstupom dva, spaced s odstupom tri a reserve s miestom pre budúce fázy. Cielené skúšky trvajú 3 až 193 ťahov.
+- **BD13** Oddelené použité ID, potvrdené príbehové víťazstvá a jediná spomienka na blok v bezprostrednom opakovaní posledných dvoch bossov. Bez vstupu do AI.
+- **BD14** Nové podmienky pre záchranu, osamotenie, tesný výsledok, stratu kolegu, zvrat, prerazenie štítu, tajné trojice, odvetu a príbehové zásahy. Každý nový variant má pozitívnu aj negatívnu skúšku.
+- **BD15** Vzťahové poznámky sú návrhy réžie bez zmeny príbehu. Miera humoru riadi výber. Ohrozenie, záchrana, strata kolegu a výučba majú prednosť pred vtipom.
+- **BD16** 336 kampaní, 5 817 párov bojov a 253 395 pozorovaných krokov na stranu. Bez rozdielu v zaznamenanom stave. Diagnostický beh so 193 ťahmi zvlášť. Pozri D5.md a STATISTICS.md.
+- **BD17** dialogueBridge oddeľuje výber od prehratia. Overené prerušenie dvojice, uloženie kurzora, chyba obsahu, stíšenie, vynechanie, zmena tímu, poškodený záznam a staršia verzia.
+- **BD18** HANDOFF_2.md obsahuje rozhranie, výsledky a limity. Diagnostika obnovila 144 snímok nad 384 rámcami. Overené aj ID 45 dvojíc a desiatich tajných trojíc priamo oproti D5.
+- **BD19** Mapa 15 bossov a 35 obmien s pravidlami cieľov, reakcií a oprávnených odchýlok modelu. Záloha backup/content-combat-dialogues-bd18-471edb6f.
+- **BD20** 5 817 pokusov D5 a 420 kontrolných rozdaní. Porovnanie frekvencií, sekvencií a troch dĺžok úvodu podľa súpera.
+- **BD21** Samostatné meranie na štyroch kampaniach. 625 volieb akcie, 625 volieb cieľa a 22 823 prepočtov osobnosti bez zakázaného prístupu.
+- **BD22** Samostatné profily 15 bossov, preferencie, tvrdohlavosť, omyl a okamih zmeny taktiky. Návrhy nemenia povinné mechaniky ani aktívne pravidlá.
+- **BD23** 48 odviet v troch režimoch, 144 zhodných prehratí, 52 druhých omylov zo 158 opakovaní.
+- **BD24** Kontrola 50 130 posledných avíz bez rozdielu síl. Filter obranných slučiek po doplnení obnovy zachytil aj Elixir 50003 pri limite a pri 193 ťahoch.
+- **BD25** Porovnanie D5 a troch úprav na 1 680 vstupoch, spolu 6 720 izolovaných súbojov.
+- **BD26** Voliteľný adaptér overuje všetkých 30 receptov a zachováva pôvodné ID replík. Kontrola BD18 zopakovala 384 rámcov a 144 obnovení.
+- **BD27** Porovnanie BD18, rozšírenej rezervy a troch časovaní na 5 817 pároch. Adaptívny režim mal 61 rozhovorov v 4 414 bežných pokusoch.
+- **BD28** 12 504 behov na 3 126 vstupoch, zvlášť 504 prirodzených ciest s 8 719 pokusmi. Nadčasy podľa extra2.
+- **BD29** HANDOFF_3.md a reprodukcia dávok. Zhodných 7 agregátov, zhodné odtlačky oboch mostíkov, 45 základných položiek a 35 obmien doložených meraním.
+- **BD30** Overené exporty a prechody d8b87ad0. 61 izolovaných testov klienta. Rozlíšené avízo, potvrdenie, remíza a vstup do Inboxu.
+- **BD31** Oddelené pozorované fakty a hovorené udalosti, overenie zápisu, pokusu, zostavy a remízy.
+- **BD32** Zhodných 518 párov klientských pokusov na troch obťažnostiach. 15 460 akcií na stranu.
+- **BD33** Tri politiky nad tými istými klientskými akciami. Nový režim splnil oba ciele v 232 z 258 bežných pokusov.
+- **BD34** 216 úvodov kampane rovnakého poslucháča. Pamäť chráni opakované pokusy bez prenosu stavu boja.
+- **BD35** Doplnených 10 voliteľných viet. Overené tri pozície každého aktéra aj vylúčenie padlých.
+- **BD36** Všetkých 85 postupov overených v rozpoznávači. Oddelené objavy, energia, čakanie na úder a skutočný účinok.
+- **BD37** Kontrola a sedem izolovaných alternatív na 36 pôvodných pokusoch. Bez zmeny balansu.
+- **BD38** 11 630 opakovaných stôp, 97 730 porovnaní avíza a 17 úvodov so svedkom prežitia celého tímu.
+- **BD39** Štyri modelové úrovne, 20 736 klientskych dvojíc rozhodnutí a 48 trojíc opakovaných bojov bez vplyvu pozdravu na boj.
+- **BD40** 2 473 obnovení v klientskych stopách vrátane 324 počas výmeny. Samostatná remíza odrazom a diagnostika Elixir 50003.
+- **BD41** 11 630 modelových bojov, 1 037 klientskych párov bez rozdielu a 216 overených vstupov do Inboxu. Pôvodných 61 testov kampane prešlo.
+- **BD42** Návod, príklad, 18 povinných a dva voliteľné moduly. Zhodné udalosti na d8b87ad0 a c990a006 pri 1 037 pároch Hydry a Keepera. Bez zlúčenia alebo nasadenia.
+- **BD43** Prehratých 475 príkazov Elixir 47 na troch zmluvách vrátane oboch vetiev po free6. Záloha BD42 ostala mimo repozitára.
+- **BD44** readCommit kontroluje spätné načítanie, predchádzajúci denník a poslednú akciu. Jeden balík pre všetky účinky, bez boja v pamäti rečí.
+- **BD45** Skutočné kroky odlišujú voľbu od odhodenia. Odložená ulti v piatom ťahu zatvorila ponuku, štít pri 3a zmenil cieľ.
+- **BD46** Overené oba kryštály, priamy zásah, zánik štítu a zamietnutie mŕtveho cieľa v troch zmluvách. Kontrolovaný odraz ukončil výhru aj remízu.
+- **BD47** Overený dočasný DELETE, úspešný aj prerušený ROLLBACK. V riadenej situácii 5a dve karty rovnakého vlastníka a ulti pridali jediného aktéra.
+- **BD48** Oddelené makro a pretečenie, potvrdená cena karty, izolovaná ulti, posledný záznam a spätný zásah 6a.
+- **BD49** 48 krátkych viet navyše. Výber z potvrdených faktov, pôvodné katalógy a identifikátory zachované.
+- **BD50** Osem identít × tri pozície v potvrdených zostavách, Nexus a Nox osobitne. Izolovaná ulti a opakovaná kontrola oboch hovoriacich po zmene zostavy či HP.
+- **BD51** Na dvanástich víťazných priebehoch salient 11/12 v pásme 3–4, reserve 10/12. Dva ťahy minimálny odstup. Výsledky vrátane kontrolnej skupiny v tuning5.json.
+- **BD52** Skutočné KS47 session/deliver nad izolovaným kontextom štyroch vstupov. Film mimo žurnálu, pri konflikte alebo obnove po pauze ticho.
+- **BD53** 487 obnovení vrátane vstupov, skutočný reštart remízy aj pokus s pomocou, návrat z free6, zastarané potvrdenia a oddelené kampane. MP formát bez zásahu.
+- **BD54** 10 428 potvrdených príkazov, všetky zmluvy a B03–B06, bez zmeny vstupov alebo výsledkov. Salient 177/182 v pásme pri bežnej dĺžke. Skryté údaje a neúspešné príkazy testované oddelene.
+- **BD55** 106 testov BD a 189 kampane bez zlyhaní a vynechaní. Platforma, oddelený zber 240 bojov, kontrola KS47 a čítania pre MP52, spustiteľná ukážka. Bez nasadenia.
+- **BD56** Záloha BD55, kontrola žurnálu B07 a primárneho zápisu. Avízo, prepočet a zásah majú oddelené dôkazy.
+- **BD57** 27 nových replík, po tri na význam. Katalógy BD55 a význam scény 11b ostali zachované.
+- **BD58** Platný hlas z karty aj ulti, opakovaný rečník bez prírastku. Program až po potvrdení, obe poradia overené.
+- **BD59** Rečník podľa bežných kariet, príjemca podľa útoku. Vyradený hrdina bez účasti, nulový zásah pri plnom štíte a koniec horením.
+- **BD60** Hranica štítu a strop tlaku, oba smery dvojice, plošná strata. Skutočná kombinácia 10 posunula stav zo 77 na 75 HP pred avízom.
+- **BD61** Dvadsať hlasových variantov. Všetkých 30 pozícií na dvoch trasách, s kontrolou identity, vyradenia a nedostupnej záchrany.
+- **BD62** Dve identity kampane, tri kontrolované opakovania, rýchla prehra a dlhá partia 70003. Meranie významu, textu a odstupov bez zásahu do hry.
+- **BD63** Skutočné KS60 a BD55 na troch trasách. 487 bodov, 31 výukových okien, 12 záchran, tri obnovenia počas 05b.K2 a nulové kolízie. B07 má voliteľné blokovanie hostiteľom.
+- **BD64** MP66 overený na starších trasách a oboch vetvách free6. channel6 odmietne cudziu revíziu, slot a pokus. Riadená remíza s modelovým obalom obnovy neprizná zásah.
+- **BD65** 362 dvojíc potvrdení B07 vrátane vstupov a resetov. Zhodné stavy, ceny aj RNG. Otestované tri voľby na kópiách, chybný zápis, návraty, zmena zmluvy a dve formy novej výhry.
+- **BD66** B07 overený v 300 prehratiach pravidiel s 13 474 snímkami. V 187 zo 194 bežných bojov zazneli tri alebo štyri vety bossa. Bez kolízie a opakovania významu. BD55 kontrola 519 a 240 pokusov.
+- **BD67** Sedem overených prepisov, 138 kontrolných bodov a 29 modulov na prevzatie. Z čistej kópie prešlo 136 testov BD a 199 kampane, tri kontroly BD55 navyše, platformová skúška a 42 zhodných stavov ukážky. Bez integrácie a nasadenia.
