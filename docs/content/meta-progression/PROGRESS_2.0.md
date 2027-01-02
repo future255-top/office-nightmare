@@ -69,3 +69,4 @@ Východisko 88bcfe0f. Pripravené pre audit hlavného agenta, bez nasadenia.
 - [x] MP63 · Kontrola prehratia MP52 aj B11.11a, štyri režimy prenosu a ochrana pôvodného koreňa
 - [x] MP64 · Pripravený lokálny test IndexedDB a overená náhrada, Chromium nedostupný, prehliadač otvorený na overenie
 - [x] MP65 · Desaťtisíc porúch B03 až B06, sto súbehov a 21 vzoriek studenej obnovy a návratu
+- [x] MP66 · Odovzdanie pre B11.8g, 585 úspešných testov a tri sloty po reštarte, reálny IndexedDB ostáva otvorený
