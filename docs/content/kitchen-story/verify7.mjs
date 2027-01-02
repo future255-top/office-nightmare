@@ -71,3 +71,31 @@ test('KS77 · date belongs to the win, not payment or failure',()=>{
   assert.equal(retry7(P,{phase}),null)
  }
 })
+import {hexBrief,enter9} from './hex7.mjs'
+const {cards}=await main('docs/simulations/b2-cards.mjs')
+test('KS78 · prepared boundary states with real preparation and reserve',async()=>{
+ const {auditorLoadout,auditorRoster}=await main('v2/campaign/auditor-prep.mjs')
+ const {initialBook}=await main('v2/campaign/progression.mjs')
+ const {firstRoutes}=await main('docs/simulations/b1-routes.mjs')
+ const {poolIds,rescueHealth}=await main('v2/campaign/opening-rewards.mjs')
+ const {recruit}=await main('docs/simulations/k29-injury.mjs')
+ for(const route of firstRoutes)for(const down of [[],['hex']])for(const reserve of [false,true]){
+  const p={route,rescued:route.slice(),phase:'firewallDone',discoveries:[]}
+  p.pool=poolIds(p).map(id=>recruit(rescueHealth(id)))
+  if(down.length)Object.assign(p.pool[poolIds(p).indexOf('hex')],{hp:1,wound:true})
+  const win={book:{...initialBook(),stage:8},down,inactive:{}}
+  if(reserve)win.book.owned['hex-dodatok']={tier:'III',branch:'A'}
+  const testOnly={auditorPlan:()=>auditorRoster(p,win),previewAuditor:(_,team)=>auditorLoadout(p,win,team,{})}
+  for(let i=0;i<3;i++){
+   const team=['aegis','volt'];team.splice(i,0,'hex')
+   const brief=hexBrief(testOnly,p,cards,team)
+   assert.equal(brief.recovered,!!down.length)
+   if(down.length)assert.equal(brief.hp,Math.ceil(rescueHealth('hex')/2))
+   assert.equal(brief.temporaryKey,reserve?null:'Hex-0')
+   const s=journal('9')
+   enter9(s,{phase:'auditorOpening',from:'firewallDone',team})
+   assert.ok(nextText(s).lines.some(l=>l.speaker==='chronos'))
+   assert.equal(team.includes('chronos'),false)
+  }
+ }
+})

@@ -76,3 +76,4 @@
 - [x] KS75 · Brána a prvé zahranie špecializácie
 - [x] KS76 · Príručka troch protokolov
 - [x] KS77 · Výsledok pri bráne a pomoc
+- [x] KS78 · Príprava Hex a priznanie pri audite

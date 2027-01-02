@@ -76,3 +76,4 @@
 - KS75 · Brána a prvé zahranie špecializácie — Vstup 12.1a a prvá vetva III závisia od potvrdeného stavu, aktívnej výbavy a ťahu.
 - KS76 · Príručka troch protokolov — Opravu a prerušenie vrátane horenia odlišuje potvrdený výsledok. Spoločná skúška KS72, BD67 a MP79 prešla cez 126 krokov B07.
 - KS77 · Výsledok pri bráne a pomoc — Scéna 12.1b patrí víťazstvu. Ručnú ponuku a obnovenie nároku určuje jadro.
+- KS78 · Príprava Hex a priznanie pri audite — Zostava a dočasná II vychádzajú z náhľadu jadra. Pevné repliky 13a sú oddelené od výberu trojice.

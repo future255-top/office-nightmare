@@ -76,3 +76,4 @@
 - KS75 · Vstup 12.1a a prvá vetva III závisia od potvrdeného stavu, aktívnej výbavy a ťahu.
 - KS76 · Opravu a prerušenie vrátane horenia odlišuje potvrdený výsledok. Spoločná skúška KS72, BD67 a MP79 prešla cez 126 krokov B07.
 - KS77 · Scéna 12.1b patrí víťazstvu. Ručnú ponuku a obnovenie nároku určuje jadro.
+- KS78 · Zostava a dočasná II vychádzajú z náhľadu jadra. Pevné repliky 13a sú oddelené od výberu trojice.
